@@ -7,9 +7,9 @@ import com.google.android.play.core.integrity.IntegrityTokenResponse;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wv2 implements OnSuccessListener, OnFailureListener, ohb {
+public final /* synthetic */ class wv2 implements OnSuccessListener, OnFailureListener, qhb {
     public final /* synthetic */ int a;
     public final /* synthetic */ long b;
     public final /* synthetic */ int c;
@@ -22,22 +22,22 @@ public final /* synthetic */ class wv2 implements OnSuccessListener, OnFailureLi
         this.d = str;
     }
 
-    @Override // ohb
-    public final void a(nhb nhbVar, boolean z) {
+    @Override // qhb
+    public final void a(phb phbVar, boolean z) {
         String str;
-        vhb vhbVar = (vhb) this.d;
+        xhb xhbVar = (xhb) this.d;
         String[] strArr = new String[1];
         boolean[] zArr = new boolean[1];
         int i = this.a;
         lp3 lp3Var = null;
-        if (!z && nhbVar != null && nhbVar.a != null) {
+        if (!z && phbVar != null && phbVar.a != null) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
             try {
-                lp3Var = DictationAsr.t(nhbVar.a, strArr, zArr);
+                lp3Var = DictationAsr.t(phbVar.a, strArr, zArr);
             } catch (Throwable th) {
                 cg4.e("Dictation: captions: can't hear the video", th);
             }
-            StringBuilder l = qs9.l(i, "Dictation: captions: chunk ", " heard in ");
+            StringBuilder l = ss9.l(i, "Dictation: captions: chunk ", " heard in ");
             l.append(SystemClock.elapsedRealtime() - elapsedRealtime);
             l.append(" ms (decoded in ");
             l.append(elapsedRealtime - this.b);
@@ -53,9 +53,9 @@ public final /* synthetic */ class wv2 implements OnSuccessListener, OnFailureLi
                     str = "no verdict";
                 }
             }
-            qs9.r(str, l);
+            ss9.r(str, l);
         }
-        bm.f3(new pl7(vhbVar, i, z, this.c, lp3Var, zArr, nhbVar, strArr));
+        bm.f3(new rl7(xhbVar, i, z, this.c, lp3Var, zArr, phbVar, strArr));
     }
 
     @Override // com.google.android.gms.tasks.OnFailureListener
@@ -68,8 +68,8 @@ public final /* synthetic */ class wv2 implements OnSuccessListener, OnFailureLi
         ConnectionsManager.lambda$onIntegrityCheckClassic$25(this.a, this.b, this.c, (String) this.d, (IntegrityTokenResponse) obj);
     }
 
-    public /* synthetic */ wv2(vhb vhbVar, int i, long j, int i2) {
-        this.d = vhbVar;
+    public /* synthetic */ wv2(xhb xhbVar, int i, long j, int i2) {
+        this.d = xhbVar;
         this.a = i;
         this.b = j;
         this.c = i2;

@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class fqe implements gz7 {
-    public static final fqe a = new fqe();
+public abstract class fqe {
+    public static lta a;
 
-    static {
-        l4c.y(l4c.q(e0e.class, new wyd(1)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final void a() {
+        try {
+            lta ltaVar = a;
+            if (ltaVar == null) {
+                ltaVar = (lta) ((o83) ((jn4) jm4.c().b(jn4.class))).o.get();
+                ltaVar.getClass();
+                a = ltaVar;
+            }
+            if (ltaVar == null) {
+                gy5.e("sharedSessionRepository");
+                throw null;
+            }
+            if (ltaVar.i) {
+                if (ltaVar != null) {
+                    ltaVar.a();
+                } else {
+                    gy5.e("sharedSessionRepository");
+                    throw null;
+                }
+            }
+        } catch (Exception unused) {
         }
-        throw null;
     }
 }

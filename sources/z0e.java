@@ -1,12 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class z0e {
-    public static final byte a(char c) {
-        if (c < '~') {
-            return jl1.b[c];
+public final class z0e implements iz7 {
+    public static final z0e a = new z0e();
+
+    static {
+        n4c.y(n4c.o(fod.class, new ymd(1)));
+    }
+
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return (byte) 0;
+        throw null;
     }
 }

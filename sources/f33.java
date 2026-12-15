@@ -33,7 +33,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class f33 implements Runnable {
     public final /* synthetic */ byte a;
@@ -65,8 +65,8 @@ public final /* synthetic */ class f33 implements Runnable {
         long nativeFileNew;
         String nativeFileNext;
         int i;
-        m9d m9dVar;
-        m9d m9dVar2;
+        o9d o9dVar;
+        o9d o9dVar2;
         SQLiteCursor sQLiteCursor;
         byte b = 23;
         long j = 0;
@@ -184,7 +184,7 @@ public final /* synthetic */ class f33 implements Runnable {
                 String str = a.split(",")[0];
                 nativeSessionNew = DictationAsr.nativeSessionNew(i5, a, str, DictationAsr.F() ? 4 : 2, !DictationAsr.F());
                 StringBuilder sb2 = new StringBuilder("Dictation: tinyasr: session ");
-                e37.u(sb2, op3Var.b.a, " in ", a, " (from ");
+                g37.u(sb2, op3Var.b.a, " in ", a, " (from ");
                 sb2.append(str);
                 sb2.append("), audio from ");
                 sb2.append(i4);
@@ -268,10 +268,10 @@ public final /* synthetic */ class f33 implements Runnable {
                 jq3Var.a(null, 0L, i9);
                 return;
             case 4:
-                zmc zmcVar = (zmc) this.c;
+                cnc cncVar = (cnc) this.c;
                 int i10 = this.b;
                 ExecutorService executorService2 = DictationLid.a;
-                zmcVar.a(Integer.valueOf(i10));
+                cncVar.a(Integer.valueOf(i10));
                 return;
             case 5:
                 ((b04) this.c).C0(this.b);
@@ -332,27 +332,27 @@ public final /* synthetic */ class f33 implements Runnable {
                 int i13 = this.b;
                 boolean z3 = FilesMigrationService.c;
                 zu2.o();
-                ((NotificationManager) filesMigrationService.getSystemService("notification")).notify(sv7.X4, al.a(filesMigrationService, qx7.k0).setContentTitle(ii6.M0(2131748141, null)).setContentText(i13 + "/" + filesMigrationService.a).setSmallIcon(R.drawable.notification).setAutoCancel(false).setProgress(filesMigrationService.a, i13, false).build());
+                ((NotificationManager) filesMigrationService.getSystemService("notification")).notify(uv7.X4, al.a(filesMigrationService, sx7.k0).setContentTitle(ki6.M0(2131748141, null)).setContentText(i13 + "/" + filesMigrationService.a).setSmallIcon(R.drawable.notification).setAutoCancel(false).setProgress(filesMigrationService.a, i13, false).build());
                 return;
             case 11:
                 ((k44) this.c).B0(this.b, 0, null);
                 return;
             case 12:
-                ((h25) this.c).A0(this.b, true);
+                ((j25) this.c).A0(this.b, true);
                 return;
             case 13:
                 int i14 = this.b;
-                oo6 oo6Var = (oo6) this.c;
+                qo6 qo6Var = (qo6) this.c;
                 c D = c.D(i14);
-                sv7 f = sv7.f(i14);
-                q85 q85Var = new q85(f, oo6Var, D);
-                f.a(q85Var, 256);
-                bm.g3(q85Var, 10000L);
+                uv7 f = uv7.f(i14);
+                s85 s85Var = new s85(f, qo6Var, D);
+                f.a(s85Var, 256);
+                bm.g3(s85Var, 10000L);
                 if (D.e == null && D.D < 0) {
                     D.l0();
                 }
                 D.j0();
-                q85Var.a();
+                s85Var.a();
                 return;
             case 14:
                 c cVar = (c) this.c;
@@ -365,19 +365,19 @@ public final /* synthetic */ class f33 implements Runnable {
                 }
                 return;
             case 15:
-                sv7.f(this.b).n((ib5) this.c, 256);
+                uv7.f(this.b).n((lb5) this.c, 256);
                 return;
             case 16:
-                xe5 xe5Var = (xe5) this.c;
+                ze5 ze5Var = (ze5) this.c;
                 int i16 = this.b;
-                vf5 vf5Var = xe5Var.b;
+                xf5 xf5Var = ze5Var.b;
                 VoIPService sharedInstance = VoIPService.getSharedInstance();
                 if (sharedInstance != null) {
                     sharedInstance.setAudioOutput(i16);
-                    vf5Var.j5 = Integer.valueOf(i16);
+                    xf5Var.j5 = Integer.valueOf(i16);
                 }
-                m41 m41Var = new m41(vf5Var.E, new r83());
-                Resources resources = vf5Var.getContext().getResources();
+                m41 m41Var = new m41(xf5Var.E, new r83());
+                Resources resources = xf5Var.getContext().getResources();
                 if (i16 == 2) {
                     i = R.drawable.msg_voice_bluetooth;
                 } else if (i16 == 0) {
@@ -386,19 +386,19 @@ public final /* synthetic */ class f33 implements Runnable {
                     VoIPService sharedInstance2 = VoIPService.getSharedInstance();
                     i = (sharedInstance2 == null || !sharedInstance2.isHeadsetPlugged()) ? R.drawable.msg_voice_phone : R.drawable.msg_voice_headphones;
                 }
-                m41Var.M(resources.getDrawable(i).mutate(), vf5.S0(i16)).k(vf5Var.a1());
+                m41Var.M(resources.getDrawable(i).mutate(), xf5.S0(i16)).k(xf5Var.a1());
                 return;
             case 17:
-                cj5 cj5Var = (cj5) this.c;
+                ej5 ej5Var = (ej5) this.c;
                 int i17 = this.b;
                 AnimatorSet animatorSet = new AnimatorSet();
-                int childCount = cj5Var.n.getChildCount();
+                int childCount = ej5Var.n.getChildCount();
                 for (int i18 = 0; i18 < childCount; i18++) {
-                    View childAt = cj5Var.n.getChildAt(i18);
-                    cj5Var.n.getClass();
+                    View childAt = ej5Var.n.getChildAt(i18);
+                    ej5Var.n.getClass();
                     if (RecyclerView.T(childAt) >= i17) {
                         childAt.setAlpha(0.0f);
-                        int min2 = (int) ((Math.min(cj5Var.n.getMeasuredHeight(), Math.max(0, childAt.getTop())) / cj5Var.n.getMeasuredHeight()) * 100.0f);
+                        int min2 = (int) ((Math.min(ej5Var.n.getMeasuredHeight(), Math.max(0, childAt.getTop())) / ej5Var.n.getMeasuredHeight()) * 100.0f);
                         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
                         ofFloat.setStartDelay(min2);
                         ofFloat.setDuration(200L);
@@ -408,21 +408,21 @@ public final /* synthetic */ class f33 implements Runnable {
                 animatorSet.start();
                 return;
             case 18:
-                iy5 iy5Var = (iy5) this.c;
+                ky5 ky5Var = (ky5) this.c;
                 int i19 = this.b;
-                int i20 = iy5.E;
-                iy5Var.a(R.drawable.intro_powerful_mask, 17, i19, true);
-                iy5Var.c();
-                iy5Var.b(iy5Var.w, 23, true);
-                iy5Var.d();
+                int i20 = ky5.E;
+                ky5Var.a(R.drawable.intro_powerful_mask, 17, i19, true);
+                ky5Var.c();
+                ky5Var.b(ky5Var.w, 23, true);
+                ky5Var.d();
                 Intro.a(i19);
                 return;
             case 19:
-                zk8 zk8Var = (zk8) this.c;
+                bl8 bl8Var = (bl8) this.c;
                 int i21 = this.b;
-                nqb nqbVar = zk8Var.l1;
-                zk8Var.o0(nqbVar, null);
-                rf8.e(i21).j(nqbVar.c);
+                pqb pqbVar = bl8Var.l1;
+                bl8Var.o0(pqbVar, null);
+                tf8.e(i21).j(pqbVar.c);
                 return;
             case 20:
                 LaunchActivity launchActivity = (LaunchActivity) this.c;
@@ -431,7 +431,7 @@ public final /* synthetic */ class f33 implements Runnable {
                 ConnectionsManager.getInstance(launchActivity.P).cancelRequest(i22, true);
                 return;
             case 21:
-                ((yl6) this.c).a.f[this.b].E(1.0f);
+                ((am6) this.c).a.f[this.b].E(1.0f);
                 return;
             case 22:
                 de deVar = (de) this.c;
@@ -474,9 +474,9 @@ public final /* synthetic */ class f33 implements Runnable {
                 mediaController.l0();
                 return;
             case 24:
-                fu6 fu6Var = (fu6) this.c;
+                hu6 hu6Var = (hu6) this.c;
                 int i25 = this.b;
-                MediaController mediaController2 = fu6Var.a;
+                MediaController mediaController2 = hu6Var.a;
                 if (i25 == 1) {
                     if (mediaController2.H(mediaController2.v0) && !mediaController2.G()) {
                         mediaController2.P(mediaController2.v0, true);
@@ -484,10 +484,10 @@ public final /* synthetic */ class f33 implements Runnable {
                         mediaController2.A0(2, 0, false, false);
                     }
                     ky3 ky3Var = ky3.N1;
-                    if (ky3Var != null && (m9dVar2 = ky3Var.i1) != null && m9dVar2.x) {
-                        m9dVar2.a.f0();
-                        m9dVar2.n();
-                        m9dVar2.g0.d(true, true);
+                    if (ky3Var != null && (o9dVar2 = ky3Var.i1) != null && o9dVar2.x) {
+                        o9dVar2.a.f0();
+                        o9dVar2.n();
+                        o9dVar2.g0.d(true, true);
                     }
                     mediaController2.X = true;
                     return;
@@ -498,21 +498,21 @@ public final /* synthetic */ class f33 implements Runnable {
                 }
                 if (i25 == 2) {
                     ky3 ky3Var2 = ky3.N1;
-                    if (ky3Var2 != null && (m9dVar = ky3Var2.i1) != null && m9dVar.x) {
-                        m9dVar.a.f0();
-                        m9dVar.n();
-                        m9dVar.g0.d(true, true);
+                    if (ky3Var2 != null && (o9dVar = ky3Var2.i1) != null && o9dVar.x) {
+                        o9dVar.a.f0();
+                        o9dVar.n();
+                        o9dVar.g0.d(true, true);
                     }
                     mediaController2.X = true;
                     return;
                 }
                 return;
             case 25:
-                qy6 qy6Var = (qy6) this.c;
+                sy6 sy6Var = (sy6) this.c;
                 int i26 = this.b;
-                qy6Var.W[i26] = false;
-                qy6Var.X[i26] = true;
-                Runnable[] runnableArr = qy6Var.V;
+                sy6Var.W[i26] = false;
+                sy6Var.X[i26] = true;
+                Runnable[] runnableArr = sy6Var.V;
                 Runnable runnable = runnableArr[i26];
                 if (runnable != null) {
                     runnable.run();
@@ -521,13 +521,13 @@ public final /* synthetic */ class f33 implements Runnable {
                 }
                 return;
             case 26:
-                ((g97) this.c).b.b.I(this.b);
+                ((i97) this.c).b.b.I(this.b);
                 return;
             case 27:
                 int i27 = this.b;
                 TLRPC.TL_help_appConfig tL_help_appConfig = (TLRPC.TL_help_appConfig) this.c;
                 try {
-                    SQLiteDatabase sQLiteDatabase = am7.a0(i27).b;
+                    SQLiteDatabase sQLiteDatabase = cm7.a0(i27).b;
                     if (sQLiteDatabase != null) {
                         sQLiteDatabase.executeFast("DELETE FROM app_config").stepThis().dispose();
                         if (tL_help_appConfig != null) {
@@ -552,7 +552,7 @@ public final /* synthetic */ class f33 implements Runnable {
                 int i28 = this.b;
                 TLRPC.messages_AvailableEffects messages_availableeffects = (TLRPC.messages_AvailableEffects) this.c;
                 try {
-                    SQLiteDatabase sQLiteDatabase2 = am7.a0(i28).b;
+                    SQLiteDatabase sQLiteDatabase2 = cm7.a0(i28).b;
                     if (sQLiteDatabase2 != null) {
                         sQLiteDatabase2.executeFast("DELETE FROM effects").stepThis().dispose();
                         if (messages_availableeffects != null) {
@@ -575,25 +575,25 @@ public final /* synthetic */ class f33 implements Runnable {
                 }
             default:
                 ?? r1 = this.b;
-                smc smcVar = (smc) this.c;
+                vmc vmcVar = (vmc) this.c;
                 try {
                     try {
-                        SQLiteDatabase sQLiteDatabase3 = am7.a0(r1).b;
+                        SQLiteDatabase sQLiteDatabase3 = cm7.a0(r1).b;
                         if (sQLiteDatabase3 != null) {
                             sQLiteCursor = sQLiteDatabase3.queryFinalized("SELECT data FROM web_browser_settings", new Object[0]);
                             try {
-                                TL_account.WebBrowserSettings webBrowserSettings = sQLiteCursor.next() ? (TL_account.WebBrowserSettings) sQLiteCursor.tlObjectValue(0, new j57(b), true) : null;
+                                TL_account.WebBrowserSettings webBrowserSettings = sQLiteCursor.next() ? (TL_account.WebBrowserSettings) sQLiteCursor.tlObjectValue(0, new l57(b), true) : null;
                                 if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
                                     TL_account.TL_webBrowserSettings tL_webBrowserSettings = (TL_account.TL_webBrowserSettings) webBrowserSettings;
-                                    smcVar.a(Long.valueOf(tL_webBrowserSettings.hash), tL_webBrowserSettings);
+                                    vmcVar.a(Long.valueOf(tL_webBrowserSettings.hash), tL_webBrowserSettings);
                                 } else {
-                                    smcVar.a(0L, null);
+                                    vmcVar.a(0L, null);
                                 }
                                 sQLiteCursor2 = sQLiteCursor;
                             } catch (Exception e5) {
                                 e = e5;
                                 cg4.g(e, true);
-                                smcVar.a(0L, null);
+                                vmcVar.a(0L, null);
                                 if (sQLiteCursor != null) {
                                     sQLiteCursor.dispose();
                                     return;

@@ -1,79 +1,51 @@
 // default package
 
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.IBinder;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class zh9 implements IBinder.DeathRecipient {
-    public final Messenger a;
-    public final cd b;
-    public final Messenger c;
+public final class zh9 extends c4 {
+    public static final Parcelable.Creator<zh9> CREATOR = new rvf((byte) 10);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
     public int f;
-    public int h;
-    public final /* synthetic */ fi9 r;
-    public int d = 1;
-    public int e = 1;
-    public final SparseArray n = new SparseArray();
+    public final String h;
 
-    public zh9(fi9 fi9Var, Messenger messenger) {
-        this.r = fi9Var;
-        this.a = messenger;
-        cd cdVar = new cd(this);
-        this.b = cdVar;
-        this.c = new Messenger(cdVar);
+    public zh9(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.h = "fcm-25.1.3";
     }
 
-    public final void a(int i) {
-        int i2 = this.d;
-        this.d = i2 + 1;
-        b(5, i2, i, null, null);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.l(parcel, 1, this.a);
+        q9f.l(parcel, 2, this.b);
+        q9f.l(parcel, 3, this.c);
+        q9f.l(parcel, 4, this.d);
+        q9f.l(parcel, 5, this.e);
+        int i2 = this.f;
+        q9f.q(parcel, 6, 4);
+        parcel.writeInt(i2);
+        q9f.l(parcel, 7, this.h);
+        q9f.s(parcel, r);
     }
 
-    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
-        Message obtain = Message.obtain();
-        obtain.what = i;
-        obtain.arg1 = i2;
-        obtain.arg2 = i3;
-        obtain.obj = obj;
-        obtain.setData(bundle);
-        obtain.replyTo = this.c;
-        try {
-            this.a.send(obtain);
-            return true;
-        } catch (DeadObjectException unused) {
-            return false;
-        } catch (RemoteException e) {
-            if (i == 2) {
-                return false;
-            }
-            Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
-            return false;
-        }
-    }
-
-    @Override // android.os.IBinder.DeathRecipient
-    public final void binderDied() {
-        this.r.s.post(new yh9(this, (byte) 1));
-    }
-
-    public final void c(int i, int i2) {
-        Bundle j = e37.j(i2, "volume");
-        int i3 = this.d;
-        this.d = i3 + 1;
-        b(7, i3, i, null, j);
-    }
-
-    public final void d(int i, int i2) {
-        Bundle j = e37.j(i2, "volume");
-        int i3 = this.d;
-        this.d = i3 + 1;
-        b(8, i3, i, null, j);
+    public zh9(String str, String str2, String str3, String str4, String str5, int i, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = i;
+        this.h = str6;
     }
 }

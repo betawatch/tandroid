@@ -1,48 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class nv9 extends AnimatorListenerAdapter {
+public final /* synthetic */ class nv9 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ov9 b;
+    public final /* synthetic */ qv9 b;
 
-    public /* synthetic */ nv9(ov9 ov9Var, byte b) {
+    public /* synthetic */ nv9(qv9 qv9Var, byte b) {
         this.a = b;
-        this.b = ov9Var;
+        this.b = qv9Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ov9 ov9Var = this.b;
+        qv9 qv9Var = this.b;
         switch (b) {
             case 0:
-                if (ov9Var.h != null) {
-                    ov9Var.h = null;
-                    ov9Var.e = 0.0f;
-                    ov9Var.g();
-                    ov9Var.n.e();
-                    nl3 nl3Var = ov9Var.a;
-                    if (nl3Var != null) {
-                        nl3Var.onPause();
-                        ov9Var.a.onFragmentDestroy();
-                        ov9Var.removeAllViews();
-                        ov9Var.a = null;
-                        sv7.e().k(sv7.w4, new Object[0]);
-                    }
-                    ov9Var.d(false);
-                    break;
-                }
+                qv9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qv9Var.g();
                 break;
             default:
-                if (ov9Var.h != null) {
-                    ov9Var.h = null;
-                    ov9Var.d(true);
-                    break;
-                }
+                qv9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qv9Var.g();
                 break;
         }
     }

@@ -14,7 +14,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class l34 implements gz2 {
     public final /* synthetic */ p54 a;
@@ -36,7 +36,7 @@ public final class l34 implements gz2 {
     @Override // gz2
     public final void C(TLRPC.Document document) {
         TLRPC.TL_stickers_removeStickerFromSet tL_stickers_removeStickerFromSet = new TLRPC.TL_stickers_removeStickerFromSet();
-        tL_stickers_removeStickerFromSet.sticker = qy6.c0(document, "").document;
+        tL_stickers_removeStickerFromSet.sticker = sy6.c0(document, "").document;
         ConnectionsManager.getInstance(this.a.d1).sendRequest(tL_stickers_removeStickerFromSet, new tf(this, (byte) 23));
     }
 
@@ -44,14 +44,14 @@ public final class l34 implements gz2 {
     public final String D(boolean z) {
         p54 p54Var = this.a;
         if (z) {
-            jg9 adapter = p54Var.i0.getAdapter();
+            lg9 adapter = p54Var.i0.getAdapter();
             u44 u44Var = p54Var.k0;
             if (adapter == u44Var) {
                 return u44Var.x;
             }
             return null;
         }
-        jg9 adapter2 = p54Var.Q.getAdapter();
+        lg9 adapter2 = p54Var.Q.getAdapter();
         p44 p44Var = p54Var.T;
         if (adapter2 == p44Var) {
             return p44Var.w;
@@ -61,12 +61,12 @@ public final class l34 implements gz2 {
 
     @Override // gz2
     public final void E(TLRPC.Document document) {
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(bb7.U(document));
+        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(db7.U(document));
         valueOf.setSpan(new bn(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
         if (bm.g(valueOf)) {
             p54 p54Var = this.a;
             e eVar = p54Var.Z1;
-            (eVar != null ? m41.b0(eVar) : new m41(p54Var.r, p54Var.a2)).i(ii6.M0(2131751143, null)).j();
+            (eVar != null ? m41.b0(eVar) : new m41(p54Var.r, p54Var.a2)).i(ki6.M0(2131751143, null)).j();
         }
     }
 
@@ -76,7 +76,7 @@ public final class l34 implements gz2 {
     }
 
     @Override // gz2
-    public final t06 G(ViewGroup viewGroup) {
+    public final v06 G(ViewGroup viewGroup) {
         return null;
     }
 
@@ -121,10 +121,10 @@ public final class l34 implements gz2 {
     @Override // gz2
     public final Boolean S(TLRPC.Document document) {
         TLRPC.User f;
-        if (!glc.h(glc.t0).p() || (f = glc.h(glc.t0).f()) == null) {
+        if (!ilc.h(ilc.t0).p() || (f = ilc.h(ilc.t0).f()) == null) {
             return null;
         }
-        Long i = tlc.i(f);
+        Long i = wlc.i(f);
         return Boolean.valueOf(document != null && (i == null || i.longValue() != document.id));
     }
 
@@ -188,10 +188,10 @@ public final class l34 implements gz2 {
         if (!(eVar instanceof gw1) || !((gw1) eVar).M4()) {
             return false;
         }
-        if (glc.h(glc.t0).p()) {
+        if (ilc.h(ilc.t0).p()) {
             return true;
         }
-        return ((gw1) eVar).h() != null && tlc.D(((gw1) eVar).h());
+        return ((gw1) eVar).h() != null && wlc.D(((gw1) eVar).h());
     }
 
     @Override // gz2
@@ -216,7 +216,7 @@ public final class l34 implements gz2 {
             }
         }
         p54 p54Var = this.a;
-        qeb.B0(p54Var.Z1, qy6.d0(p54Var.d1).n0(inputStickerSet, true), document);
+        seb.B0(p54Var.Z1, sy6.d0(p54Var.d1).n0(inputStickerSet, true), document);
     }
 
     @Override // gz2
@@ -266,7 +266,7 @@ public final class l34 implements gz2 {
         p54 p54Var = this.a;
         FrameLayout frameLayout = p54Var.r;
         e eVar = p54Var.Z1;
-        ayb aybVar = p54Var.a2;
+        cyb cybVar = p54Var.a2;
         if (document == null) {
             emojiStatus = new TLRPC.TL_emojiStatusEmpty();
         } else {
@@ -274,22 +274,22 @@ public final class l34 implements gz2 {
             tL_emojiStatus.document_id = document.id;
             emojiStatus = tL_emojiStatus;
         }
-        TLRPC.User f = glc.h(glc.t0).f();
+        TLRPC.User f = ilc.h(ilc.t0).f();
         Object tL_emojiStatusEmpty = f == null ? new TLRPC.TL_emojiStatusEmpty() : f.emoji_status;
-        mj7.s1(p54Var.d1).w5(emojiStatus, null);
+        oj7.s1(p54Var.d1).w5(emojiStatus, null);
         vj3 vj3Var = new vj3(this, tL_emojiStatusEmpty, (byte) 29);
         if (document != null) {
-            (eVar != null ? m41.b0(eVar) : new m41(frameLayout, aybVar)).r(document, ii6.M0(2131745179, null), ii6.M0(2131743443, null), vj3Var).j();
+            (eVar != null ? m41.b0(eVar) : new m41(frameLayout, cybVar)).r(document, ki6.M0(2131745179, null), ki6.M0(2131743443, null), vj3Var).j();
             return;
         }
-        w31 w31Var = new w31(p54Var.getContext(), aybVar);
-        w31Var.b.setText(ii6.M0(2131745929, null));
+        w31 w31Var = new w31(p54Var.getContext(), cybVar);
+        w31Var.b.setText(ki6.M0(2131745929, null));
         ImageView imageView = w31Var.a;
         imageView.setImageResource(R.drawable.msg_settings_premium);
         imageView.setScaleX(0.8f);
         imageView.setScaleY(0.8f);
-        gzb.s(imageView, eyb.t9, aybVar, PorterDuff.Mode.MULTIPLY);
-        c41 c41Var = new c41(aybVar, p54Var.getContext(), true);
+        izb.s(imageView, gyb.t9, cybVar, PorterDuff.Mode.MULTIPLY);
+        c41 c41Var = new c41(cybVar, p54Var.getContext(), true);
         c41Var.b = vj3Var;
         w31Var.setButton(c41Var);
         if (eVar != null) {
@@ -316,7 +316,7 @@ public final class l34 implements gz2 {
     }
 
     @Override // gz2
-    public final bb7 x() {
+    public final db7 x() {
         return null;
     }
 
@@ -334,7 +334,7 @@ public final class l34 implements gz2 {
     }
 
     @Override // gz2
-    public final void J(kga kgaVar) {
+    public final void J(mga mgaVar) {
     }
 
     @Override // gz2

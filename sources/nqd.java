@@ -1,160 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Looper;
+import android.text.TextUtils;
 import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
+import java.net.UnknownHostException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class nqd extends i27 {
-    public static final cl6 f = new cl6("MRDiscoveryCallback", null);
-    public final fza e;
-    public final Map c = DesugarCollections.synchronizedMap(new HashMap());
-    public final LinkedHashSet d = new LinkedHashSet();
-    public final Set b = DesugarCollections.synchronizedSet(new LinkedHashSet());
-    public final kqd a = new kqd(this);
+public abstract class nqd {
+    public static final Object a = new Object();
 
-    public nqd(Context context) {
-        this.e = new fza(context, (byte) 16);
-    }
-
-    @Override // i27
-    public final void d(n27 n27Var) {
-        f.b("MediaRouterDiscoveryCallback.onRouteAdded.", new Object[0]);
-        o(n27Var, true);
-    }
-
-    @Override // i27
-    public final void e(n27 n27Var) {
-        f.b("MediaRouterDiscoveryCallback.onRouteChanged.", new Object[0]);
-        o(n27Var, true);
-    }
-
-    @Override // i27
-    public final void f(n27 n27Var) {
-        f.b("MediaRouterDiscoveryCallback.onRouteRemoved.", new Object[0]);
-        o(n27Var, false);
-    }
-
-    public final void m() {
-        cl6 cl6Var = f;
-        cl6Var.b(jo4.n(this.d.size(), "Starting RouteDiscovery with ", " IDs"), new Object[0]);
-        cl6Var.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            n();
+    public static String a(String str, Throwable th) {
+        String replace;
+        if (th != null) {
+            synchronized (a) {
+                Throwable th2 = th;
+                while (true) {
+                    if (th2 == null) {
+                        replace = Log.getStackTraceString(th).trim().replace("\t", "    ");
+                        break;
+                    }
+                    if (th2 instanceof UnknownHostException) {
+                        replace = "UnknownHostException (no network)";
+                        break;
+                    }
+                    th2 = th2.getCause();
+                }
+            }
         } else {
-            new bi9(Looper.getMainLooper(), (byte) 3).post(new rpd(this, (byte) 1));
+            replace = null;
+        }
+        if (TextUtils.isEmpty(replace)) {
+            return str;
+        }
+        return str + "\n  " + replace.replace("\n", "\n  ") + '\n';
+    }
+
+    public static void b(String str, String str2) {
+        synchronized (a) {
+            Log.d(str, a(str2, null));
         }
     }
 
-    public final void n() {
-        fza fzaVar = this.e;
-        p27 p27Var = (p27) fzaVar.c;
-        if (p27Var == null) {
-            p27Var = p27.d((Context) fzaVar.b);
-            fzaVar.c = p27Var;
+    public static void c(String str, String str2) {
+        synchronized (a) {
+            Log.e(str, a(str2, null));
         }
-        p27Var.h(this);
-        synchronized (this.d) {
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                String str = (String) it.next();
-                String a = m6e.a(str);
-                ArrayList<String> arrayList = new ArrayList<>();
-                if (!arrayList.contains(a)) {
-                    arrayList.add(a);
-                }
-                Bundle bundle = new Bundle();
-                bundle.putStringArrayList("controlCategories", arrayList);
-                h27 h27Var = new h27(bundle, arrayList);
-                if (((eqd) this.c.get(str)) == null) {
-                    this.c.put(str, new eqd(h27Var));
-                }
-                f.b("Adding mediaRouter callback for control category " + m6e.a(str), new Object[0]);
-                fza fzaVar2 = this.e;
-                p27 p27Var2 = (p27) fzaVar2.c;
-                if (p27Var2 == null) {
-                    p27Var2 = p27.d((Context) fzaVar2.b);
-                    fzaVar2.c = p27Var2;
-                }
-                p27Var2.a(h27Var, this, 4);
-            }
-        }
-        f.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
     }
 
-    public final void o(n27 n27Var, boolean z) {
-        boolean z2;
-        Set z3;
-        boolean remove;
-        cl6 cl6Var = f;
-        cl6Var.b("MediaRouterDiscoveryCallback.updateRouteToAppIds (add=%b) route %s", Boolean.valueOf(z), n27Var);
-        synchronized (this.c) {
-            cl6Var.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
-            z2 = false;
-            for (Map.Entry entry : this.c.entrySet()) {
-                String str = (String) entry.getKey();
-                eqd eqdVar = (eqd) entry.getValue();
-                if (n27Var.h(eqdVar.b)) {
-                    cl6 cl6Var2 = f;
-                    if (z) {
-                        cl6Var2.b("Adding/updating route for appId " + str, new Object[0]);
-                        remove = eqdVar.a.add(n27Var);
-                        if (!remove) {
-                            Log.w(cl6Var2.a, cl6Var2.d("Route " + String.valueOf(n27Var) + " already exists for appId " + str, new Object[0]));
-                        }
-                    } else {
-                        cl6Var2.b("Removing route for appId " + str, new Object[0]);
-                        remove = eqdVar.a.remove(n27Var);
-                        if (!remove) {
-                            Log.w(cl6Var2.a, cl6Var2.d("Route " + String.valueOf(n27Var) + " already removed from appId " + str, new Object[0]));
-                        }
-                    }
-                    z2 = remove;
-                }
-            }
+    public static void d(String str, String str2, Throwable th) {
+        synchronized (a) {
+            Log.e(str, a(str2, th));
         }
-        if (z2) {
-            f.b("Invoking callback.onRouteUpdated.", new Object[0]);
-            synchronized (this.b) {
-                HashMap hashMap = new HashMap();
-                synchronized (this.c) {
-                    try {
-                        for (String str2 : this.c.keySet()) {
-                            eqd eqdVar2 = (eqd) this.c.get(ohf.a(str2));
-                            if (eqdVar2 == null) {
-                                int i = jke.r;
-                                z3 = yme.G;
-                            } else {
-                                LinkedHashSet linkedHashSet = eqdVar2.a;
-                                int i2 = jke.r;
-                                Object[] array = linkedHashSet.toArray();
-                                z3 = jke.z(array.length, array);
-                            }
-                            if (!z3.isEmpty()) {
-                                hashMap.put(str2, z3);
-                            }
-                        }
-                    } finally {
-                    }
-                }
-                and.b(hashMap.entrySet());
-                Iterator it = this.b.iterator();
-                if (it.hasNext()) {
-                    if (it.next() != null) {
-                        throw new ClassCastException();
-                    }
-                    throw null;
-                }
-            }
+    }
+
+    public static void e(String str, String str2) {
+        synchronized (a) {
+            Log.i(str, a(str2, null));
+        }
+    }
+
+    public static void f(String str, String str2) {
+        synchronized (a) {
+            Log.w(str, a(str2, null));
+        }
+    }
+
+    public static void g(String str, String str2, Throwable th) {
+        synchronized (a) {
+            Log.w(str, a(str2, th));
         }
     }
 }

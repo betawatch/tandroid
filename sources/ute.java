@@ -1,44 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ute extends kve {
-    public final boolean a;
+public final class ute implements iz7 {
+    public static final ute a = new ute();
 
-    public ute(boolean z) {
-        this.a = z;
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)));
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        kve kveVar = (kve) obj;
-        int zza = kveVar.zza();
-        int c = kve.c((byte) -32);
-        if (c != zza) {
-            return c - kveVar.zza();
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return (true != this.a ? 20 : 21) - (true != ((ute) kveVar).a ? 20 : 21);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && ute.class == obj.getClass() && this.a == ((ute) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(kve.c((byte) -32)), Boolean.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Boolean.toString(this.a);
-    }
-
-    @Override // kve
-    public final int zza() {
-        return kve.c((byte) -32);
+        throw null;
     }
 }

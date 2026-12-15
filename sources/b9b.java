@@ -1,130 +1,203 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class b9b extends hic {
-    public static final /* synthetic */ int b = 0;
+public final class b9b extends wz0 implements qv7 {
+    public final long O1;
+    public final ms0 P1;
+    public final FrameLayout Q1;
+    public final rn4 R1;
+    public Runnable S1;
+    public final TLRPC.InputPeer T1;
+    public final boolean U1;
+    public vjc V1;
+    public boolean W1;
 
-    static {
-        hic.h(new b9b());
-    }
-
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        String r;
-        boolean z2;
-        boolean z3;
-        long j;
-        c9b c9bVar = (c9b) view;
-        TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) iicVar.H;
-        wva wvaVar = c9bVar.d;
-        mf0 mf0Var = c9bVar.c;
-        ayb aybVar = c9bVar.b;
-        TextView textView = c9bVar.f;
-        TextView textView2 = c9bVar.e;
-        TextView textView3 = c9bVar.h;
-        TextView textView4 = c9bVar.n;
-        long n = si3.n(starsSubscription.peer);
-        c9bVar.r = !TextUtils.isEmpty(starsSubscription.title);
-        int i = c9bVar.a;
-        if (n < 0) {
-            TLRPC.Chat M0 = mj7.s1(i).M0(Long.valueOf(-n));
-            ad0 ad0Var = new ad0((ayb) null);
-            ad0Var.p(M0);
-            mf0Var.g(M0, ad0Var);
-            r = M0 != null ? M0.title : null;
-            z2 = false;
+    /* JADX WARN: Code restructure failed: missing block: B:49:0x0103, code lost:
+    
+        if ((r8.startsWith("LOC_ERR") ? null : r8) != null) goto L35;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public b9b(Context context, cyb cybVar, long j, int i, String str, Runnable runnable, long j2) {
+        super(context, null, false, false, cybVar);
+        String str2;
+        this.q1 = 0.2f;
+        this.S1 = runnable;
+        TLRPC.InputPeer j1 = j2 == 0 ? null : oj7.s1(this.a).j1(j2);
+        this.T1 = j1;
+        byte b = 1;
+        boolean j3 = (j1 == null || !oj7.s1(g7b.v(this.a, false).a).n4.u0.f) ? true : mj0.h().j();
+        this.U1 = j3;
+        G();
+        gg9 gg9Var = this.j1;
+        int i2 = this.s0;
+        gg9Var.setPadding(i2, 0, i2, 0);
+        this.j1.setOnItemClickListener(new jc9(this, (byte) 14));
+        this.j1.y1();
+        ve3 ve3Var = new ve3();
+        ve3Var.m = false;
+        ve3Var.C = false;
+        ve3Var.o(f73.h);
+        ve3Var.n(350L);
+        this.j1.setItemAnimator(ve3Var);
+        p0(gyb.c5);
+        this.O1 = j;
+        ms0 ms0Var = new ms0(this.a, cybVar, context);
+        TextView textView = (TextView) ms0Var.e;
+        this.P1 = ms0Var;
+        ((TextView) ms0Var.b).setText(ki6.G((int) Math.max(0L, j - g7b.v(this.a, false).m().amount), "StarsNeededTitle", new Object[0]));
+        if (i == 1) {
+            str2 = "StarsNeededTextBuySubscription";
         } else {
-            TLRPC.User X1 = mj7.s1(i).X1(Long.valueOf(n));
-            ad0 ad0Var2 = new ad0((ayb) null);
-            ad0Var2.q(X1);
-            mf0Var.g(X1, ad0Var2);
-            r = tlc.r(X1);
-            z2 = !tlc.v(X1);
-        }
-        long currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-        wvaVar.l(o40.f(wvaVar, r, false, null, 0), false);
-        if (TextUtils.isEmpty(starsSubscription.title)) {
-            z3 = z2;
-            j = currentTime;
-            textView2.setVisibility(8);
-        } else {
-            textView2.setVisibility(0);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            if (starsSubscription.photo != null) {
-                bu5 bu5Var = new bu5(14.0f, i, textView2);
-                bu5Var.a(4.0f);
-                bu5Var.f = false;
-                SpannableString spannableString = new SpannableString("x");
-                z3 = z2;
-                j = currentTime;
-                spannableString.setSpan(bu5Var, 0, 1, 33);
-                bu5Var.b.d0(tt5.p(n8d.c(starsSubscription.photo)), "14_14", null, null, 0, 0);
-                spannableStringBuilder.append((CharSequence) spannableString).append((CharSequence) " ");
-            } else {
-                z3 = z2;
-                j = currentTime;
-            }
-            spannableStringBuilder.append(o40.f(wvaVar, starsSubscription.title, false, null, 0));
-            textView2.setText(spannableStringBuilder);
-        }
-        textView.setTextSize(1, c9bVar.r ? 13.0f : 14.0f);
-        if (starsSubscription.canceled || starsSubscription.bot_canceled) {
-            long j2 = starsSubscription.until_date;
-            textView.setText(ii6.a0(null, null, j2 >= j ? 2131744544 : 2131744550, ii6.u(j2, false)));
-            textView3.setVisibility(8);
-            gzb.X(textView4, eyb.fk, aybVar);
-            textView4.setText(ii6.M0(starsSubscription.bot_canceled ? z3 ? 2131744535 : 2131744534 : 2131744533, null));
-        } else {
-            long j3 = starsSubscription.until_date;
-            if (j3 < j) {
-                textView.setText(ii6.a0(null, null, 2131744550, ii6.u(j3, false)));
-                textView3.setVisibility(8);
-                dt8.y(textView4, eyb.fk, aybVar, null, 2131744532);
-            } else {
-                textView.setText(ii6.a0(null, null, 2131744537, ii6.u(j3, false)));
-                textView3.setVisibility(0);
-                textView3.setText(k9b.c1(false, "⭐️ " + Long.toString(starsSubscription.pricing.amount), 0.8f, null));
-                gzb.X(textView4, eyb.t6, aybVar);
-                int i2 = starsSubscription.pricing.period;
-                if (i2 == 2592000) {
-                    textView4.setText(ii6.M0(2131744616, null));
-                } else if (i2 == 60) {
-                    textView4.setText("per minute");
-                } else if (i2 == 300) {
-                    textView4.setText("per 5 minutes");
+            String str3 = "StarsNeededTextKeepSubscription";
+            if (i != 2) {
+                if (i == 7) {
+                    str2 = "StarsNeededTextKeepBotSubscription";
+                } else if (i == 8) {
+                    str2 = "StarsNeededTextKeepBizSubscription";
+                } else if (i != 3) {
+                    if (i == 4) {
+                        str2 = "StarsNeededTextLink";
+                        if (str == null) {
+                            str3 = "StarsNeededTextLink";
+                        } else {
+                            str3 = "StarsNeededTextLink_" + str.toLowerCase();
+                        }
+                        String N0 = ki6.N0(str3);
+                    } else {
+                        str2 = i == 5 ? "StarsNeededTextReactions" : i == 6 ? "StarsNeededTextGift" : i == 12 ? "StarsNeededTextGiftChannel" : i == 13 ? "StarsNeededTextPrivateMessage" : i == 10 ? "StarsNeededTextGiftUpgrade" : i == 11 ? "StarsNeededTextGiftTransfer" : i == 9 ? "StarsNeededBizText" : i == 14 ? "StarsNeededTextGiftBuyResale" : i == 15 ? "StarsNeededTextSearch" : i == 16 ? "StarsNeededRemoveGiftDescription" : i == 17 ? "StarsNeededLiveComments" : "StarsNeededText";
+                    }
                 }
             }
+            str2 = str3;
         }
-        c9bVar.s = z;
-        c9bVar.setWillNotDraw(!z);
+        if (TextUtils.isEmpty(str2)) {
+            textView.setText("");
+        } else {
+            String a0 = ki6.a0(str2, null, 0, str);
+            a0 = a0.startsWith("LOC_ERR") ? null : a0;
+            textView.setText(bm.V2(a0 == null ? ki6.N0(str2) : a0));
+            textView.setMaxWidth(xm5.a(textView.getText(), textView.getPaint()));
+        }
+        this.k1.setTitle(E0());
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.Q1 = frameLayout;
+        id6 id6Var = new id6(context, cybVar);
+        frameLayout.setPadding(0, bm.M(11.0f), 0, bm.M(11.0f));
+        id6Var.setTextSize(1, 12.0f);
+        izb.X(id6Var, gyb.v6, cybVar);
+        izb.G(id6Var, gyb.Rc, cybVar);
+        if (j3) {
+            id6Var.setText(bm.Q2(ki6.M0(2131744527, null), -1, 0, new g8b(this, b), null));
+        } else {
+            id6Var.setText(bm.V2(ki6.M0(2131744609, null)));
+        }
+        id6Var.setGravity(17);
+        id6Var.setMaxWidth(xm5.a(id6Var.getText(), id6Var.getPaint()));
+        frameLayout.addView(id6Var, l3f.e(-2, -1, 17));
+        izb.h(gyb.b5, cybVar, frameLayout);
+        rn4 rn4Var = new rn4(getContext());
+        this.R1 = rn4Var;
+        this.b.addView(rn4Var, l3f.c(-1.0f, -1));
+        vjc vjcVar = this.V1;
+        if (vjcVar != null) {
+            vjcVar.O(false);
+        }
     }
 
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new c9b(i, aybVar, context);
+    @Override // wz0
+    public final fg9 B0(gg9 gg9Var) {
+        vjc vjcVar = new vjc(this.j1, getContext(), this.a, 0, true, new ir8(this, (byte) 28), this.H0);
+        this.V1 = vjcVar;
+        return vjcVar;
     }
 
-    @Override // hic
-    public final boolean e(iic iicVar, iic iicVar2) {
-        Object obj = iicVar.H;
-        if (!(obj instanceof TL_stars.StarsSubscription)) {
-            return false;
+    @Override // wz0
+    public final CharSequence E0() {
+        ms0 ms0Var = this.P1;
+        if (ms0Var == null) {
+            return null;
         }
-        Object obj2 = iicVar2.H;
-        if (obj2 instanceof TL_stars.StarsSubscription) {
-            return TextUtils.equals(((TL_stars.StarsSubscription) obj).id, ((TL_stars.StarsSubscription) obj2).id);
+        return ((TextView) ms0Var.b).getText();
+    }
+
+    @Override // vy0
+    public final void F() {
+        super.F();
+        uv7.f(this.a).n(this, uv7.y3);
+        uv7.f(this.a).n(this, uv7.B3);
+    }
+
+    @Override // qv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        Runnable runnable;
+        if (i == uv7.y3 || i == uv7.B3) {
+            vjc vjcVar = this.V1;
+            if (vjcVar != null) {
+                vjcVar.O(true);
+            }
+            long j = g7b.v(this.a, false).m().amount;
+            TextView textView = (TextView) this.P1.b;
+            long j2 = this.O1;
+            textView.setText(ki6.H(',', "StarsNeededTitle", (int) (j2 - j)));
+            sz0 sz0Var = this.k1;
+            if (sz0Var != null) {
+                sz0Var.setTitle(E0());
+            }
+            if (j < j2 || (runnable = this.S1) == null) {
+                return;
+            }
+            runnable.run();
+            this.S1 = null;
+            dismiss();
         }
-        return false;
+    }
+
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        super.dismiss();
+        ms0 ms0Var = this.P1;
+        if (ms0Var != null) {
+            ((jx4) ms0Var.c).setPaused(true);
+        }
+    }
+
+    @Override // vy0, android.app.Dialog
+    public final void show() {
+        ws1 ws1Var;
+        if (!this.U1) {
+            zu2.u(null, 2131747039, new m41(x21.a(getContext()), this.H0), R.raw.stars_topup, 36);
+            return;
+        }
+        if (g7b.v(this.a, false).m().amount >= this.O1) {
+            Runnable runnable = this.S1;
+            if (runnable != null) {
+                runnable.run();
+                this.S1 = null;
+                return;
+            }
+            return;
+        }
+        e Q = LaunchActivity.Q();
+        if (Q instanceof gw1) {
+            gw1 gw1Var = (gw1) Q;
+            if (gw1Var.U7() && (ws1Var = gw1Var.a0) != null) {
+                ws1Var.V();
+            }
+        }
+        super.show();
+        uv7.f(this.a).b(this, uv7.y3);
+        uv7.f(this.a).b(this, uv7.B3);
     }
 }

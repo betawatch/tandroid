@@ -2,28 +2,28 @@
 
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ys extends ob6 {
+public final class ys extends qb6 {
     public final /* synthetic */ byte I;
 
     public ys(ih1 ih1Var) {
         this.I = (byte) 2;
     }
 
-    @Override // ob6
-    public final int V0(ch9 ch9Var) {
+    @Override // qb6
+    public final int V0(eh9 eh9Var) {
         switch (this.I) {
             case 4:
                 return 5000;
             case 12:
                 return bm.M(4000.0f);
             default:
-                return super.V0(ch9Var);
+                return super.V0(eh9Var);
         }
     }
 
-    @Override // ob6, qg9
+    @Override // qb6, sg9
     public final boolean e() {
         switch (this.I) {
             case 7:
@@ -33,26 +33,26 @@ public final class ys extends ob6 {
         }
     }
 
-    @Override // qg9
-    public final void u0(RecyclerView recyclerView, ch9 ch9Var, int i) {
+    @Override // sg9
+    public final void u0(RecyclerView recyclerView, eh9 eh9Var, int i) {
         switch (this.I) {
             case 2:
-                qb6 qb6Var = new qb6(recyclerView.getContext(), 0);
-                qb6Var.a = i;
-                v0(qb6Var);
+                sb6 sb6Var = new sb6(recyclerView.getContext(), 0);
+                sb6Var.a = i;
+                v0(sb6Var);
                 break;
             case 11:
-                jk8 jk8Var = new jk8(recyclerView.getContext());
-                jk8Var.a = i;
-                v0(jk8Var);
+                lk8 lk8Var = new lk8(recyclerView.getContext());
+                lk8Var.a = i;
+                v0(lk8Var);
                 break;
             default:
-                super.u0(recyclerView, ch9Var, i);
+                super.u0(recyclerView, eh9Var, i);
                 break;
         }
     }
 
-    @Override // ob6, qg9
+    @Override // qb6, sg9
     public final boolean x0() {
         switch (this.I) {
             case 0:

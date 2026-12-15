@@ -1,114 +1,67 @@
 // default package
 
-import java.util.Collection;
-import java.util.Deque;
-import java.util.List;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.content.Context;
+import com.google.android.gms.tasks.TaskExecutors;
+import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
+import java.util.ArrayList;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class cn7 implements ExecutorService, AutoCloseable {
-    public static final ThreadLocal b = new ThreadLocal();
-    public final ThreadPoolExecutor a;
+public final class cn7 {
+    public static final Object b = new Object();
+    public static cn7 c;
+    public it2 a;
 
-    public cn7() {
-        ThreadFactory defaultThreadFactory = Executors.defaultThreadFactory();
-        int availableProcessors = Runtime.getRuntime().availableProcessors();
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(availableProcessors, availableProcessors, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new rf3(defaultThreadFactory, (byte) 2));
-        this.a = threadPoolExecutor;
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.e(this);
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        Deque deque = (Deque) b.get();
-        if (deque == null || deque.size() > 1) {
-            this.a.execute(new n1a(runnable, (byte) 3));
-            return;
+    public static cn7 c() {
+        cn7 cn7Var;
+        synchronized (b) {
+            n7f.j("MlKitContext has not been initialized", c != null);
+            cn7Var = c;
+            n7f.h(cn7Var);
         }
-        deque.add(runnable);
-        if (deque.size() <= 1) {
-            do {
-                runnable.run();
-                deque.removeFirst();
-                runnable = (Runnable) deque.peekFirst();
-            } while (runnable != null);
+        return cn7Var;
+    }
+
+    public static void d(Context context) {
+        synchronized (b) {
+            e(context, TaskExecutors.MAIN_THREAD);
         }
     }
 
-    @Override // java.util.concurrent.ExecutorService
-    public final List invokeAll(Collection collection) {
-        return this.a.invokeAll(collection);
+    public static cn7 e(Context context, Executor executor) {
+        cn7 cn7Var;
+        synchronized (b) {
+            boolean z = false;
+            n7f.j("MlKitContext is already initialized", c == null);
+            cn7 cn7Var2 = new cn7();
+            c = cn7Var2;
+            Context applicationContext = context.getApplicationContext();
+            if (applicationContext != null) {
+                context = applicationContext;
+            }
+            ArrayList A = new x37(context, new pv2(MlKitComponentDiscoveryService.class), z, (byte) 15).A();
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            p32 p32Var = ft2.q;
+            arrayList.addAll(A);
+            arrayList2.add(qs2.c(context, Context.class, new Class[0]));
+            arrayList2.add(qs2.c(cn7Var2, cn7.class, new Class[0]));
+            it2 it2Var = new it2(executor, arrayList, arrayList2, p32Var);
+            cn7Var2.a = it2Var;
+            it2Var.n(true);
+            cn7Var = c;
+        }
+        return cn7Var;
     }
 
-    @Override // java.util.concurrent.ExecutorService
-    public final Object invokeAny(Collection collection) {
-        return this.a.invokeAny(collection);
+    public final Object a(Class cls) {
+        n7f.j("MlKitContext has been deleted", c == this);
+        n7f.h(this.a);
+        return this.a.a(cls);
     }
 
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable) {
-        return this.a.submit(runnable);
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAll(collection, j, timeUnit);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAny(collection, j, timeUnit);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable, Object obj) {
-        return this.a.submit(runnable, obj);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final Future submit(Callable callable) {
-        return this.a.submit(callable);
+    public final Context b() {
+        return (Context) a(Context.class);
     }
 }

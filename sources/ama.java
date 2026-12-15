@@ -1,64 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.Build;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class ama extends View {
-    public int a;
-    public final int b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final class ama {
+    public static final Matrix e = new Matrix();
+    public static final float[] f = new float[4];
+    public final Shader.TileMode a;
+    public WeakReference b;
     public boolean c;
-    public boolean d;
+    public BitmapShader d;
 
-    public ama(Context context, qs9 qs9Var) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.a = 12;
-        int i = this.b;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
+    public ama(Shader.TileMode tileMode) {
+        this.a = tileMode;
+    }
+
+    public static boolean a(float f2) {
+        return Math.abs(f2 - 1.0f) <= 1.0E-4f;
+    }
+
+    public static void d(Matrix matrix, float[] fArr) {
+        Matrix matrix2 = e;
+        matrix.invert(matrix2);
+        float[] fArr2 = f;
+        fArr2[0] = 0.0f;
+        fArr2[1] = 0.0f;
+        fArr2[2] = 1.0f;
+        fArr2[3] = 1.0f;
+        matrix2.mapPoints(fArr2);
+        fArr[0] = fArr2[2] - fArr2[0];
+        fArr[1] = fArr2[3] - fArr2[1];
+        fArr[2] = fArr2[0];
+        fArr[3] = fArr2[1];
+    }
+
+    public final void b(boolean z) {
+        if (this.c != z) {
+            this.c = z;
+            BitmapShader bitmapShader = this.d;
+            if (bitmapShader == null || Build.VERSION.SDK_INT < 33) {
+                return;
+            }
+            bitmapShader.setFilterMode(z ? 1 : 2);
         }
     }
 
-    private int getBackgroundResId() {
-        boolean z = this.c;
-        boolean z2 = this.d;
-        return z ? z2 ? R.drawable.greydivider : R.drawable.greydivider_bottom : z2 ? R.drawable.greydivider_top : R.drawable.transparent;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(this.a), TLObject.FLAG_30));
-    }
-
-    public void setSize(int i) {
-        this.a = i;
-    }
-
-    public ama(Context context, Object obj) {
-        this(context, (qs9) null);
-    }
-
-    public ama(Context context) {
-        this(context, (qs9) null);
-    }
-
-    public ama(Context context, int i, int i2) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.b = i;
-        this.a = 12;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
+    public final boolean c(Bitmap bitmap) {
+        WeakReference weakReference;
+        if (this.d != null && (weakReference = this.b) != null && weakReference.get() == bitmap) {
+            return false;
         }
+        this.b = new WeakReference(bitmap);
+        Shader.TileMode tileMode = this.a;
+        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+        this.d = bitmapShader;
+        if (Build.VERSION.SDK_INT >= 33) {
+            bitmapShader.setFilterMode(this.c ? 1 : 2);
+        }
+        return true;
     }
 }

@@ -1,117 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ay7 extends dg9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public zx7 f;
-    public final q4a h;
-    public final /* synthetic */ NotificationsCustomSettingsActivity n;
+public final class ay7 extends na {
+    public int c;
+    public int d;
+    public String e;
+    public String f;
+    public fy7 g;
+    public int h;
+    public boolean i;
 
-    public ay7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, Context context) {
-        this.n = notificationsCustomSettingsActivity;
-        this.c = context;
-        q4a q4aVar = new q4a(true);
-        this.h = q4aVar;
-        q4aVar.a = new us6(this, (byte) 19);
+    public static ay7 b(int i, String str, boolean z) {
+        ay7 ay7Var = new ay7(1, true);
+        ay7Var.c = i;
+        ay7Var.e = str;
+        ay7Var.i = z;
+        return ay7Var;
     }
 
-    @Override // dg9
-    public final boolean D(fh9 fh9Var) {
-        return true;
+    public static ay7 c(int i, String str, String str2) {
+        ay7 ay7Var = new ay7(5, true);
+        ay7Var.c = i;
+        ay7Var.e = str;
+        ay7Var.f = str2;
+        return ay7Var;
     }
 
-    public final Object E(int i) {
-        ArrayList arrayList = this.h.e;
-        if (i >= 0 && i < this.d.size()) {
-            return this.d.get(i);
+    public static ay7 d(int i, String str) {
+        ay7 ay7Var = new ay7(4, true);
+        ay7Var.c = i;
+        ay7Var.e = str;
+        return ay7Var;
+    }
+
+    @Override // na
+    public final boolean a(na naVar) {
+        if (this == naVar) {
+            return true;
         }
-        int i2 = zu2.i(1, i, this.d);
-        if (i2 < 0 || i2 >= arrayList.size()) {
-            return null;
+        if (ay7.class != naVar.getClass()) {
+            return false;
         }
-        return arrayList.get(i2);
+        ay7 ay7Var = (ay7) naVar;
+        return this.c == ay7Var.c && this.d == ay7Var.d && this.h == ay7Var.h && this.i == ay7Var.i && Objects.equals(this.e, ay7Var.e) && Objects.equals(this.f, ay7Var.f) && this.g == ay7Var.g;
     }
 
-    public final void F(String str) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        byte b = 0;
-        if (str != null) {
-            tr3 tr3Var = Utilities.g;
-            zx7 zx7Var = new zx7(this, str, b);
-            this.f = zx7Var;
-            tr3Var.c(zx7Var, 300L);
-            return;
+        if (obj == null || ay7.class != obj.getClass()) {
+            return false;
         }
-        this.d.clear();
-        this.e.clear();
-        this.h.f(null, null);
-        q4a q4aVar = this.h;
-        int i = this.n.s;
-        q4aVar.g(null, true, (i == 1 || i == 3) ? false : true, true, false, 0L, false, 0, 0);
-        f();
-    }
-
-    @Override // jg9
-    public final int b() {
-        int size = this.d.size();
-        ArrayList arrayList = this.h.e;
-        return !arrayList.isEmpty() ? arrayList.size() + 1 + size : size;
-    }
-
-    @Override // jg9
-    public final int d(int i) {
-        return i == this.d.size() ? 1 : 0;
-    }
-
-    @Override // jg9
-    public final void t(fh9 fh9Var, int i) {
-        int i2 = fh9Var.f;
-        View view = fh9Var.a;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                return;
+        ay7 ay7Var = (ay7) obj;
+        if (this.c != ay7Var.c || this.h != ay7Var.h) {
+            return false;
+        }
+        if (this.a != 8) {
+            if (this.d != ay7Var.d || !Objects.equals(this.e, ay7Var.e)) {
+                return false;
             }
-            ((vb5) view).setText(ii6.M0(2131754369, "AddToExceptions"));
-            return;
+            if (this.a != 6 && !Objects.equals(this.f, ay7Var.f)) {
+                return false;
+            }
         }
-        clc clcVar = (clc) view;
-        int size = this.d.size();
-        ArrayList arrayList = this.d;
-        if (i < size) {
-            clcVar.f((dy7) arrayList.get(i), (CharSequence) this.e.get(i), i != this.d.size() - 1);
-            clcVar.setAddButtonVisible(false);
-        } else {
-            int i3 = zu2.i(1, i, arrayList);
-            ArrayList arrayList2 = this.h.e;
-            clcVar.d((TLObject) arrayList2.get(i3), null, ii6.M0(2131747534, "NotificationsOn"), i3 != arrayList2.size() - 1);
-            clcVar.setAddButtonVisible(true);
-        }
-    }
-
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        View clcVar;
-        if (i != 0) {
-            clcVar = new vb5(this.c, null);
-            clcVar.setBackgroundColor(0);
-            clcVar.setTag(-33024);
-        } else {
-            clcVar = new clc(4, 0, null, this.c, false, true);
-        }
-        return new of9(clcVar);
+        return this.g == ay7Var.g;
     }
 }

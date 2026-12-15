@@ -3,7 +3,7 @@
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sb implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,10 +21,10 @@ public final /* synthetic */ class sb implements Runnable {
         fc fcVar = this.b;
         switch (b) {
             case 0:
-                v11.u(fcVar.getParentActivity(), ii6.M0((fcVar.Z || fcVar.b0.end_date != 0) ? 2131754299 : 2131754312, null));
+                v11.u(fcVar.getParentActivity(), ki6.M0((fcVar.Z || fcVar.b0.end_date != 0) ? 2131754299 : 2131754312, null));
                 break;
             case 1:
-                fcVar.W.g(fcVar.b0.end_date != 0 ? dca.f((r3 - fcVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
+                fcVar.W.g(fcVar.b0.end_date != 0 ? fca.f((r3 - fcVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
                 if (fcVar.b0.end_date != 0 && fcVar.e0) {
                     bm.g3(fcVar.Y, 1000L);
                     break;

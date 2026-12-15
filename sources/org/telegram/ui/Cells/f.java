@@ -11,15 +11,15 @@ import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class f extends eg9 implements ov7 {
+public abstract class f extends gg9 implements qv7 {
     public static final byte[] r3 = new byte[1024];
     public boolean g3;
     public final ys h3;
     public final HashMap i3;
     public final HashMap j3;
-    public dyb k3;
+    public fyb k3;
     public final e l3;
     public final ArrayList m3;
     public final ArrayList n3;
@@ -37,9 +37,9 @@ public abstract class f extends eg9 implements ov7 {
         this.o3 = i;
         this.q3 = eVar;
         if (i == 2) {
-            gzb.h(eyb.b5, null, this);
+            izb.h(gyb.b5, null, this);
         } else {
-            gzb.h(eyb.X5, null, this);
+            izb.h(gyb.X5, null, this);
         }
         setItemAnimator(null);
         setLayoutAnimation(null);
@@ -52,12 +52,12 @@ public abstract class f extends eg9 implements ov7 {
         e eVar2 = new e(this, context);
         this.l3 = eVar2;
         setAdapter(eVar2);
-        setOnItemClickListener(new sf9() { // from class: org.telegram.ui.Cells.a
-            @Override // sf9
+        setOnItemClickListener(new uf9() { // from class: org.telegram.ui.Cells.a
+            @Override // uf9
             public final void c(int i2, View view) {
-                dyb dybVar = ((ThemesHorizontalListCell$InnerThemeView) view).b;
+                fyb fybVar = ((ThemesHorizontalListCell$InnerThemeView) view).b;
                 f fVar = f.this;
-                fVar.I1(dybVar, view);
+                fVar.I1(fybVar, view);
                 int left = view.getLeft();
                 int right = view.getRight();
                 if (left < 0) {
@@ -67,8 +67,8 @@ public abstract class f extends eg9 implements ov7 {
                 }
             }
         });
-        setOnItemLongClickListener(new uf9() { // from class: org.telegram.ui.Cells.b
-            @Override // uf9
+        setOnItemLongClickListener(new wf9() { // from class: org.telegram.ui.Cells.b
+            @Override // wf9
             public final boolean c(int i2, View view) {
                 f.this.J1(((ThemesHorizontalListCell$InnerThemeView) view).b);
                 return true;
@@ -76,13 +76,13 @@ public abstract class f extends eg9 implements ov7 {
         });
     }
 
-    public final void G1(dyb dybVar) {
+    public final void G1(fyb fybVar) {
         int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = getChildAt(i);
             if (childAt instanceof ThemesHorizontalListCell$InnerThemeView) {
                 ThemesHorizontalListCell$InnerThemeView themesHorizontalListCell$InnerThemeView = (ThemesHorizontalListCell$InnerThemeView) childAt;
-                if (themesHorizontalListCell$InnerThemeView.b == dybVar && themesHorizontalListCell$InnerThemeView.c()) {
+                if (themesHorizontalListCell$InnerThemeView.b == fybVar && themesHorizontalListCell$InnerThemeView.c()) {
                     themesHorizontalListCell$InnerThemeView.b.V = true;
                     themesHorizontalListCell$InnerThemeView.a();
                 }
@@ -96,7 +96,7 @@ public abstract class f extends eg9 implements ov7 {
             i = view.getMeasuredWidth();
         }
         if (i != 0) {
-            dyb A0 = this.o3 == 1 ? eyb.J : eyb.A0();
+            fyb A0 = this.o3 == 1 ? gyb.J : gyb.A0();
             this.k3 = A0;
             ArrayList arrayList = this.n3;
             int indexOf = arrayList.indexOf(A0);
@@ -106,37 +106,37 @@ public abstract class f extends eg9 implements ov7 {
         }
     }
 
-    public final void I1(dyb dybVar, View view) {
-        TLRPC.TL_theme tL_theme = dybVar.G;
+    public final void I1(fyb fybVar, View view) {
+        TLRPC.TL_theme tL_theme = fybVar.G;
         if (tL_theme != null) {
-            if (!dybVar.V) {
+            if (!fybVar.V) {
                 return;
             }
             if (tL_theme.document == null) {
                 org.telegram.ui.ActionBar.e eVar = this.q3;
                 if (eVar != null) {
-                    eVar.presentFragment(new h1c(dybVar, null, true));
+                    eVar.presentFragment(new j1c(fybVar, null, true));
                     return;
                 }
                 return;
             }
         }
         SharedPreferences.Editor edit = org.telegram.messenger.a.b.getSharedPreferences("themeconfig", 0).edit();
-        edit.putString((this.o3 == 1 || dybVar.o()) ? "lastDarkTheme" : "lastDayTheme", dybVar.k());
+        edit.putString((this.o3 == 1 || fybVar.o()) ? "lastDarkTheme" : "lastDayTheme", fybVar.k());
         edit.commit();
         if (this.o3 == 1) {
-            if (dybVar == eyb.J) {
+            if (fybVar == gyb.J) {
                 return;
             }
-            boolean z = eyb.I == eyb.J;
-            eyb.J = dybVar;
+            boolean z = gyb.I == gyb.J;
+            gyb.J = fybVar;
             if (z) {
-                eyb.l(true);
+                gyb.l(true);
             }
-        } else if (dybVar == eyb.A0()) {
+        } else if (fybVar == gyb.A0()) {
             return;
         } else {
-            eyb.J1(dybVar, false, -1, view);
+            gyb.J1(fybVar, false, -1, view);
         }
         K1();
         int childCount = getChildCount();
@@ -144,21 +144,21 @@ public abstract class f extends eg9 implements ov7 {
             View childAt = getChildAt(i);
             if (childAt instanceof ThemesHorizontalListCell$InnerThemeView) {
                 ThemesHorizontalListCell$InnerThemeView themesHorizontalListCell$InnerThemeView = (ThemesHorizontalListCell$InnerThemeView) childAt;
-                themesHorizontalListCell$InnerThemeView.a.a(themesHorizontalListCell$InnerThemeView.b == (themesHorizontalListCell$InnerThemeView.b0.o3 == 1 ? eyb.J : eyb.A0()), true);
+                themesHorizontalListCell$InnerThemeView.a.a(themesHorizontalListCell$InnerThemeView.b == (themesHorizontalListCell$InnerThemeView.b0.o3 == 1 ? gyb.J : gyb.A0()), true);
             }
         }
-        f24.q(dybVar, dybVar.Z);
+        f24.q(fybVar, fybVar.Z);
         if (this.o3 != 1) {
-            eyb.L1(this.q3);
+            gyb.L1(this.q3);
         }
     }
 
     public abstract void K1();
 
-    @Override // ov7
+    @Override // qv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != sv7.a2) {
-            if (i == sv7.b2) {
+        if (i != uv7.a2) {
+            if (i == uv7.b2) {
                 this.i3.remove((String) objArr[0]);
                 return;
             }
@@ -166,32 +166,32 @@ public abstract class f extends eg9 implements ov7 {
         }
         String str = (String) objArr[0];
         File file = (File) objArr[1];
-        dyb dybVar = (dyb) this.i3.get(str);
-        if (dybVar != null) {
+        fyb fybVar = (fyb) this.i3.get(str);
+        if (fybVar != null) {
             this.i3.remove(str);
-            if (this.j3.remove(dybVar) != null) {
-                Utilities.e.b(new hub(this, dybVar, file, (byte) 4));
+            if (this.j3.remove(fybVar) != null) {
+                Utilities.e.b(new jub(this, fybVar, file, (byte) 4));
             } else {
-                G1(dybVar);
+                G1(fybVar);
             }
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         for (int i = 0; i < 4; i++) {
-            sv7.f(i).b(this, sv7.a2);
-            sv7.f(i).b(this, sv7.b2);
+            uv7.f(i).b(this, uv7.a2);
+            uv7.f(i).b(this, uv7.b2);
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         for (int i = 0; i < 4; i++) {
-            sv7.f(i).n(this, sv7.a2);
-            sv7.f(i).n(this, sv7.b2);
+            uv7.f(i).n(this, uv7.a2);
+            uv7.f(i).n(this, uv7.b2);
         }
     }
 
@@ -199,11 +199,11 @@ public abstract class f extends eg9 implements ov7 {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.g3) {
-            canvas.drawLine(ii6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ii6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, eyb.h0);
+            canvas.drawLine(ki6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, gyb.h0);
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         if (getParent() != null && getParent().getParent() != null) {
             getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
@@ -221,6 +221,6 @@ public abstract class f extends eg9 implements ov7 {
         this.g3 = z;
     }
 
-    public void J1(dyb dybVar) {
+    public void J1(fyb fybVar) {
     }
 }

@@ -2,16 +2,16 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class pg2 implements q0c {
+public final class pg2 implements s0c {
     public final /* synthetic */ vg2 a;
 
     public pg2(vg2 vg2Var) {
         this.a = vg2Var;
     }
 
-    @Override // q0c
+    @Override // s0c
     public final void N(boolean z) {
         vg2 vg2Var = this.a;
         gw1 gw1Var = vg2Var.q1;
@@ -32,12 +32,12 @@ public final class pg2 implements q0c {
         }
     }
 
-    @Override // q0c
+    @Override // s0c
     public final boolean a() {
         return this.a.C1;
     }
 
-    @Override // q0c
+    @Override // s0c
     public final boolean p() {
         return true;
     }

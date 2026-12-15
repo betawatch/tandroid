@@ -1,20 +1,35 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import j$.util.DesugarCollections;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class c96 {
-    public static final /* synthetic */ c96[] a = {new c96("SYNCHRONIZED", 0), new c96("PUBLICATION", 1), new c96("NONE", 2)};
+public final class c96 implements d69 {
+    public volatile Set a;
+    public volatile Set b;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    c96 EF5;
-
-    public static c96 valueOf(String str) {
-        return (c96) Enum.valueOf(c96.class, str);
+    public final synchronized void a() {
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            this.b.add(((d69) it.next()).get());
+        }
+        this.a = null;
     }
 
-    public static c96[] values() {
-        return (c96[]) a.clone();
+    @Override // d69
+    public final Object get() {
+        if (this.b == null) {
+            synchronized (this) {
+                if (this.b == null) {
+                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
+                    a();
+                }
+            }
+        }
+        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

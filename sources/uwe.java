@@ -1,73 +1,14 @@
 // default package
 
-import android.app.KeyguardManager;
-import android.graphics.Typeface;
-import android.security.keystore.KeyPermanentlyInvalidatedException;
-import java.security.KeyPairGenerator;
-import java.security.KeyStore;
-import java.security.KeyStoreException;
-import javax.crypto.Cipher;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class uwe {
-    public static KeyStore a;
-    public static KeyPairGenerator b;
-    public static Boolean c;
+public final class uwe {
+    public static final zid a;
 
-    public static boolean a() {
-        Boolean bool = c;
-        if (bool != null) {
-            return bool.booleanValue();
-        }
-        try {
-            Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding").init(2, a.getKey("tmessages_passcode", null));
-            c = Boolean.FALSE;
-            return false;
-        } catch (KeyPermanentlyInvalidatedException unused) {
-            c = Boolean.TRUE;
-            return true;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            c = Boolean.FALSE;
-            return false;
-        }
-    }
-
-    public static void b(boolean z) {
-        if (d()) {
-            return;
-        }
-        Typeface typeface = bm.a;
-        if (((KeyguardManager) a.b.getSystemService("keyguard")).isKeyguardSecure() && em4.b(a.b) && em4.a(a.b)) {
-            Utilities.e.b(new gp3((byte) 1, z));
-        }
-    }
-
-    public static KeyStore c() {
-        KeyStore keyStore = a;
-        if (keyStore != null) {
-            return keyStore;
-        }
-        try {
-            KeyStore keyStore2 = KeyStore.getInstance("AndroidKeyStore");
-            a = keyStore2;
-            keyStore2.load(null);
-            return a;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return null;
-        }
-    }
-
-    public static boolean d() {
-        try {
-            return c().containsAlias("tmessages_passcode");
-        } catch (KeyStoreException e) {
-            cg4.g(e, true);
-            return false;
-        }
+    static {
+        int i = iyd.r;
+        Object[] objArr = r1e.F;
+        new v2e("FIDO");
+        a = new zid(Boolean.FALSE, (byte) 3);
     }
 }

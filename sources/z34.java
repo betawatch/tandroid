@@ -12,9 +12,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class z34 extends dg9 {
+public final class z34 extends fg9 {
     public int E;
     public int F;
     public final /* synthetic */ p54 G;
@@ -34,9 +34,9 @@ public final class z34 extends dg9 {
         this.G = p54Var;
     }
 
-    @Override // dg9
-    public final boolean D(fh9 fh9Var) {
-        int i = fh9Var.f;
+    @Override // fg9
+    public final boolean D(hh9 hh9Var) {
+        int i = hh9Var.f;
         return i == 0 || i == 4 || i == 3 || i == 6;
     }
 
@@ -55,7 +55,7 @@ public final class z34 extends dg9 {
         boolean z = i2 + 1 == arrayList.size();
         int intValue = ((Integer) this.y.get(i2)).intValue();
         p54Var.p1.add(Long.valueOf(d44Var.b.id));
-        boolean z2 = glc.h(p54Var.d1).p() || p54Var.V0;
+        boolean z2 = ilc.h(p54Var.d1).p() || p54Var.V0;
         int i3 = p54Var.R.J * 3;
         int size = ((d44Var.f && !d44Var.g && (d44Var.e || z2)) || d44Var.h) ? d44Var.c.size() : Math.min(i3, d44Var.c.size());
         Integer num = null;
@@ -89,7 +89,7 @@ public final class z34 extends dg9 {
             return;
         }
         ArrayList arrayList2 = new ArrayList(this.n);
-        qy6 d0 = qy6.d0(p54Var.d1);
+        sy6 d0 = sy6.d0(p54Var.d1);
         ArrayList arrayList3 = d0.t0[1];
         arrayList.clear();
         int size = arrayList3.size();
@@ -105,7 +105,7 @@ public final class z34 extends dg9 {
         if (n54Var != null) {
             n54Var.f();
         }
-        r68.a(new z62(this, arrayList2, (byte) 2), false).c(this);
+        t68.a(new z62(this, arrayList2, (byte) 2), false).c(this);
     }
 
     public final void G(boolean z) {
@@ -120,12 +120,12 @@ public final class z34 extends dg9 {
         ArrayList arrayList4 = p54Var.r1;
         arrayList4.clear();
         if (p54Var.d2) {
-            qy6 d0 = qy6.d0(i);
+            sy6 d0 = sy6.d0(i);
             if (z || (arrayList = this.h) == null) {
                 arrayList = new ArrayList(d0.t0(5));
                 this.h = arrayList;
             }
-            boolean z3 = glc.h(i).p() || p54Var.V0;
+            boolean z3 = ilc.h(i).p() || p54Var.V0;
             TLRPC.ChatFull chatFull = p54Var.K1;
             if (chatFull != null && (stickerSet = chatFull.emojiset) != null && (a0 = d0.a0(stickerSet)) != null) {
                 d44 d44Var = new d44();
@@ -155,7 +155,7 @@ public final class z34 extends dg9 {
                 int i3 = 0;
                 while (i3 < arrayList.size()) {
                     TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) arrayList.get(i3);
-                    if (tL_messages_stickerSet2 != null && !bb7.W3(tL_messages_stickerSet2)) {
+                    if (tL_messages_stickerSet2 != null && !db7.W3(tL_messages_stickerSet2)) {
                         d44 d44Var2 = new d44();
                         d44Var2.b = tL_messages_stickerSet2.set;
                         d44Var2.c = new ArrayList(tL_messages_stickerSet2.documents);
@@ -187,7 +187,7 @@ public final class z34 extends dg9 {
                     ArrayList arrayList6 = new ArrayList();
                     if (tL_messages_stickerSet3 != null && tL_messages_stickerSet3.documents != null) {
                         for (int i5 = 0; i5 < tL_messages_stickerSet3.documents.size(); i5++) {
-                            boolean o3 = bb7.o3(tL_messages_stickerSet3.documents.get(i5));
+                            boolean o3 = db7.o3(tL_messages_stickerSet3.documents.get(i5));
                             ArrayList<TLRPC.Document> arrayList7 = tL_messages_stickerSet3.documents;
                             if (o3) {
                                 arrayList5.add(arrayList7.get(i5));
@@ -227,11 +227,11 @@ public final class z34 extends dg9 {
                 if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
                     d44Var6.c = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
                 } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered) {
-                    TLRPC.TL_messages_stickerSet m0 = d0.m0(qy6.b0(stickerSet4), Integer.valueOf(stickerSetCovered.set.hash), true, false, null);
+                    TLRPC.TL_messages_stickerSet m0 = d0.m0(sy6.b0(stickerSet4), Integer.valueOf(stickerSetCovered.set.hash), true, false, null);
                     if (m0 != null) {
                         d44Var6.c = m0.documents;
                     } else {
-                        d44Var6.d = qy6.b0(stickerSetCovered.set);
+                        d44Var6.d = sy6.b0(stickerSetCovered.set);
                     }
                 } else {
                     d44Var6.c = stickerSetCovered.covers;
@@ -244,7 +244,7 @@ public final class z34 extends dg9 {
                             z2 = false;
                             break;
                         } else {
-                            if (!bb7.o3((TLRPC.Document) d44Var6.c.get(i7))) {
+                            if (!db7.o3((TLRPC.Document) d44Var6.c.get(i7))) {
                                 z2 = true;
                                 break;
                             }
@@ -304,17 +304,17 @@ public final class z34 extends dg9 {
         throw new UnsupportedOperationException("Method not decompiled: z34.H():void");
     }
 
-    @Override // jg9
+    @Override // lg9
     public final int b() {
         return this.E;
     }
 
-    @Override // jg9
+    @Override // lg9
     public final long c(int i) {
         return i;
     }
 
-    @Override // jg9
+    @Override // lg9
     public final int d(int i) {
         if (i == this.d) {
             return 4;
@@ -337,13 +337,13 @@ public final class z34 extends dg9 {
         return this.x.indexOfKey(i) >= 0 ? 6 : 0;
     }
 
-    @Override // jg9
+    @Override // lg9
     public final void f() {
         F(false);
     }
 
-    @Override // jg9
-    public final void t(fh9 fh9Var, int i) {
+    @Override // lg9
+    public final void t(hh9 hh9Var, int i) {
         String str;
         String str2;
         Long l;
@@ -355,33 +355,33 @@ public final class z34 extends dg9 {
         q34 q34Var = p54Var.R;
         int i4 = p54Var.d1;
         ArrayList arrayList = p54Var.r1;
-        int i5 = fh9Var.f;
-        View view = fh9Var.a;
+        int i5 = hh9Var.f;
+        View view = hh9Var.a;
         boolean z = true;
         d44 d44Var = null;
         if (i5 != 0) {
             SparseIntArray sparseIntArray = this.r;
             if (i5 == 1) {
-                sdb sdbVar = (sdb) view;
-                sdbVar.getClass();
+                udb udbVar = (udb) view;
+                udbVar.getClass();
                 int i6 = sparseIntArray.get(i3);
                 if (i3 == this.c) {
-                    sdbVar.b(ii6.M0(2131750794, null), R.drawable.msg_close, ii6.M0(2131754895, null), 0, 0);
+                    udbVar.b(ki6.M0(2131750794, null), R.drawable.msg_close, ki6.M0(2131754895, null), 0, 0);
                     return;
                 }
                 if (i3 == this.f) {
-                    sdbVar.a(0, ii6.M0(2131746003, null));
+                    udbVar.a(0, ki6.M0(2131746003, null));
                     return;
                 } else {
                     if (i6 < strArr.length) {
-                        sdbVar.a(0, strArr[i6]);
+                        udbVar.a(0, strArr[i6]);
                         return;
                     }
                     try {
-                        sdbVar.a(0, ((d44) arrayList.get(i6 - strArr.length)).b.title);
+                        udbVar.a(0, ((d44) arrayList.get(i6 - strArr.length)).b.title);
                         return;
                     } catch (Exception unused) {
-                        sdbVar.a(0, "");
+                        udbVar.a(0, "");
                         return;
                     }
                 }
@@ -409,23 +409,23 @@ public final class z34 extends dg9 {
             d44 d44Var2 = (d44) arrayList.get(length);
             int i9 = length - 1;
             d44 d44Var3 = i9 >= 0 ? (d44) arrayList.get(i9) : null;
-            if (d44Var2 == null || !d44Var2.g || (d44Var3 != null && !d44Var3.e && d44Var3.f && !glc.h(i4).p())) {
+            if (d44Var2 == null || !d44Var2.g || (d44Var3 != null && !d44Var3.e && d44Var3.f && !ilc.h(i4).p())) {
                 z = false;
             }
             if (d44Var2 != null && d44Var2.d != null) {
-                qy6.d0(i4).n0(d44Var2.d, false);
+                sy6.d0(i4).n0(d44Var2.d, false);
                 d44Var2.d = null;
             }
-            jt8 jt8Var = h44Var.r;
+            lt8 lt8Var = h44Var.r;
             if (d44Var2 != null) {
                 h44Var.x = d44Var2;
                 h44Var.y = z;
                 h44Var.d.l(d44Var2.b.title, false);
                 h44Var.e.setVisibility(d44Var2.i ? 0 : 8);
                 if (!d44Var2.f || d44Var2.b.official) {
-                    jt8Var.b(ii6.M0(2131743434, null), new g44(h44Var, b), false);
+                    lt8Var.b(ki6.M0(2131743434, null), new g44(h44Var, b), false);
                 } else {
-                    jt8Var.b(ii6.M0(2131745721, null), new g44(h44Var, b2), false);
+                    lt8Var.b(ki6.M0(2131745721, null), new g44(h44Var, b2), false);
                 }
                 h44Var.a(false);
                 return;
@@ -486,7 +486,7 @@ public final class z34 extends dg9 {
             }
             str2 = str;
             if (str2 == null) {
-                boolean p = glc.h(i4).p();
+                boolean p = ilc.h(i4).p();
                 int i12 = q34Var.J * 3;
                 int i13 = 0;
                 while (true) {
@@ -531,16 +531,16 @@ public final class z34 extends dg9 {
         y44Var.setContentDescription(str);
     }
 
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    @Override // lg9
+    public final hh9 x(ViewGroup viewGroup, int i) {
         View view;
         p54 p54Var = this.G;
         if (i == 0) {
             view = new y44(p54Var.getContext());
         } else if (i == 1) {
-            sdb sdbVar = new sdb(p54Var.getContext(), true, false, p54Var.a2, p54Var.j2);
-            sdbVar.setOnIconClickListener(new vh3(this, (byte) 8));
-            view = sdbVar;
+            udb udbVar = new udb(p54Var.getContext(), true, false, p54Var.a2, p54Var.j2);
+            udbVar.setOnIconClickListener(new vh3(this, (byte) 8));
+            view = udbVar;
         } else if (i == 3) {
             view = new e44(p54Var, p54Var.getContext());
         } else if (i == 4) {
@@ -557,27 +557,27 @@ public final class z34 extends dg9 {
             view = new h44(p54Var, p54Var.getContext());
         } else if (i != 6) {
             View view2 = new View(p54Var.getContext());
-            view2.setLayoutParams(new rg9(-1, p54Var.c1));
+            view2.setLayoutParams(new tg9(-1, p54Var.c1));
             view = view2;
         } else {
             Context context2 = p54Var.getContext();
-            ayb aybVar = p54Var.a2;
+            cyb cybVar = p54Var.a2;
             f44 f44Var = new f44(context2);
             TextView textView = new TextView(context2);
             f44Var.a = textView;
             textView.setTextSize(1, 13.0f);
-            gzb.X(textView, eyb.X5, aybVar);
+            izb.X(textView, gyb.X5, cybVar);
             int M = bm.M(11.0f);
-            int i2 = eyb.Ff;
-            ShapeDrawable Y = eyb.Y(M, hp2.o(eyb.u0(i2, aybVar), 99));
-            czb g = gzb.g(i2, 99);
+            int i2 = gyb.Ff;
+            ShapeDrawable Y = gyb.Y(M, hp2.o(gyb.u0(i2, cybVar), 99));
+            ezb g = izb.g(i2, 99);
             textView.setBackground(Y);
-            gzb.j(textView, Y, g, null, aybVar);
+            izb.j(textView, Y, g, null, cybVar);
             textView.setTypeface(bm.o());
             textView.setPadding(bm.M(6.0f), bm.M(1.66f), bm.M(6.0f), bm.M(2.0f));
-            f44Var.addView(textView, j3f.e(-2, -2, 17));
+            f44Var.addView(textView, l3f.e(-2, -2, 17));
             view = f44Var;
         }
-        return new of9(view);
+        return new qf9(view);
     }
 }

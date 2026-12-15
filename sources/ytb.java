@@ -1,68 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class ytb {
-    public static final ytb d;
-    public static final ytb e;
-    public static final ytb f;
-    public static final ytb g;
-    public static final ytb h;
-    public static final ytb i;
-    public final float[] a = {0.0f, 0.5f, 1.0f};
-    public final float[] b = {0.0f, 0.5f, 1.0f};
-    public final float[] c = {0.24f, 0.52f, 0.24f};
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        ytb ytbVar = new ytb();
-        d = ytbVar;
-        float[] fArr = ytbVar.b;
-        fArr[0] = 0.55f;
-        fArr[1] = 0.74f;
-        float[] fArr2 = ytbVar.a;
-        fArr2[0] = 0.35f;
-        fArr2[1] = 1.0f;
-        ytb ytbVar2 = new ytb();
-        e = ytbVar2;
-        float[] fArr3 = ytbVar2.b;
-        fArr3[0] = 0.3f;
-        fArr3[1] = 0.5f;
-        fArr3[2] = 0.7f;
-        float[] fArr4 = ytbVar2.a;
-        fArr4[0] = 0.35f;
-        fArr4[1] = 1.0f;
-        ytb ytbVar3 = new ytb();
-        f = ytbVar3;
-        float[] fArr5 = ytbVar3.b;
-        fArr5[1] = 0.26f;
-        fArr5[2] = 0.45f;
-        float[] fArr6 = ytbVar3.a;
-        fArr6[0] = 0.35f;
-        fArr6[1] = 1.0f;
-        ytb ytbVar4 = new ytb();
-        g = ytbVar4;
-        float[] fArr7 = ytbVar4.b;
-        fArr7[0] = 0.55f;
-        fArr7[1] = 0.74f;
-        float[] fArr8 = ytbVar4.a;
-        fArr8[1] = 0.3f;
-        fArr8[2] = 0.4f;
-        ytb ytbVar5 = new ytb();
-        h = ytbVar5;
-        float[] fArr9 = ytbVar5.b;
-        fArr9[0] = 0.3f;
-        fArr9[1] = 0.5f;
-        fArr9[2] = 0.7f;
-        float[] fArr10 = ytbVar5.a;
-        fArr10[1] = 0.3f;
-        fArr10[2] = 0.4f;
-        ytb ytbVar6 = new ytb();
-        i = ytbVar6;
-        float[] fArr11 = ytbVar6.b;
-        fArr11[1] = 0.26f;
-        fArr11[2] = 0.45f;
-        float[] fArr12 = ytbVar6.a;
-        fArr12[1] = 0.3f;
-        fArr12[2] = 0.4f;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class ytb extends pwa {
+    public final lp3 U;
+    public final /* synthetic */ wtb V;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ytb(Context context, wtb wtbVar) {
+        super(context, null);
+        this.V = wtbVar;
+        this.U = new lp3((byte) 8);
+    }
+
+    @Override // pwa
+    public final boolean H() {
+        return false;
+    }
+
+    @Override // pwa
+    public final boolean I() {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.V) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), uv7.d4, 31);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.save();
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, bm.M(45.0f), getHeight());
+        this.U.q(canvas, rectF, 0, 1.0f);
+        canvas.restore();
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(bm.q.x, TLObject.FLAG_30);
+        wtb wtbVar = this.V;
+        wtbVar.measure(makeMeasureSpec, i2);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), wtbVar.getMeasuredHeight() + bm.M(24.0f));
     }
 }

@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class au3 {
     public final int a;
@@ -23,8 +23,8 @@ public final class au3 {
         }
         this.f = true;
         wt3 wt3Var = new wt3(this, (byte) 0);
-        am7 a0 = am7.a0(i);
-        a0.a.b(new qg7((Object) a0, true, (Object) wt3Var, (byte) 17));
+        cm7 a0 = cm7.a0(i);
+        a0.a.b(new sg7((Object) a0, true, (Object) wt3Var, (byte) 17));
     }
 
     public final void a(zt3 zt3Var) {
@@ -32,7 +32,7 @@ public final class au3 {
         StringBuilder sb;
         long j;
         int i = this.a;
-        am7 a0 = am7.a0(i);
+        cm7 a0 = cm7.a0(i);
         StringBuilder sb2 = new StringBuilder("StoryDraft append ");
         sb2.append(zt3Var.a);
         sb2.append(" (edit=");
@@ -62,12 +62,12 @@ public final class au3 {
         sb2.append(")");
         cg4.b(sb2.toString());
         a0.a.b(new yt3(a0, zt3Var, (byte) 1));
-        sv7.f(i).k(sv7.D5, new Object[0]);
+        uv7.f(i).k(uv7.D5, new Object[0]);
     }
 
-    public final void b(gib gibVar) {
+    public final void b(iib iibVar) {
         ArrayList arrayList = new ArrayList(1);
-        arrayList.add(gibVar);
+        arrayList.add(iibVar);
         c(arrayList);
     }
 
@@ -84,27 +84,27 @@ public final class au3 {
                 if (i >= arrayList.size()) {
                     break;
                 }
-                gib gibVar = (gib) arrayList.get(i);
-                if (gibVar != null) {
+                iib iibVar = (iib) arrayList.get(i);
+                if (iibVar != null) {
                     StringBuilder sb2 = new StringBuilder("StoryDraft delete ");
-                    sb2.append(gibVar.b);
+                    sb2.append(iibVar.b);
                     sb2.append(" (edit=");
-                    sb2.append(gibVar.g);
-                    if (gibVar.g) {
+                    sb2.append(iibVar.g);
+                    if (iibVar.g) {
                         StringBuilder sb3 = new StringBuilder(", storyId=");
-                        sb3.append(gibVar.f);
+                        sb3.append(iibVar.f);
                         sb3.append(", ");
-                        if (gibVar.H != 0) {
+                        if (iibVar.H != 0) {
                             sb = new StringBuilder("documentId=");
-                            j = gibVar.H;
+                            j = iibVar.H;
                         } else {
                             sb = new StringBuilder("photoId=");
-                            j = gibVar.I;
+                            j = iibVar.I;
                         }
                         sb.append(j);
                         sb3.append(sb.toString());
                         sb3.append(", expireDate=");
-                        sb3.append(gibVar.J);
+                        sb3.append(iibVar.J);
                         str = sb3.toString();
                     } else {
                         str = "";
@@ -114,8 +114,8 @@ public final class au3 {
                     sb2.append(System.currentTimeMillis());
                     sb2.append(")");
                     cg4.b(sb2.toString());
-                    arrayList2.add(Long.valueOf(gibVar.b));
-                    gibVar.i(true);
+                    arrayList2.add(Long.valueOf(iibVar.b));
+                    iibVar.i(true);
                 }
                 i++;
             }
@@ -124,56 +124,56 @@ public final class au3 {
             }
             this.b.removeAll(arrayList);
             int i2 = this.a;
-            am7 a0 = am7.a0(i2);
+            cm7 a0 = cm7.a0(i2);
             a0.a.b(new z51(a0, arrayList2, b));
-            sv7.f(i2).k(sv7.D5, new Object[0]);
+            uv7.f(i2).k(uv7.D5, new Object[0]);
         }
     }
 
-    public final void d(gib gibVar) {
-        if (gibVar == null) {
+    public final void d(iib iibVar) {
+        if (iibVar == null) {
             return;
         }
-        e(gibVar);
+        e(iibVar);
         ArrayList arrayList = this.b;
-        arrayList.remove(gibVar);
+        arrayList.remove(iibVar);
         byte b = 0;
-        if (!gibVar.w) {
-            arrayList.add(0, gibVar);
+        if (!iibVar.w) {
+            arrayList.add(0, iibVar);
         }
-        zt3 zt3Var = new zt3(gibVar);
+        zt3 zt3Var = new zt3(iibVar);
         int i = this.a;
-        am7 a0 = am7.a0(i);
+        cm7 a0 = cm7.a0(i);
         a0.a.b(new yt3(a0, zt3Var, b));
-        sv7.f(i).k(sv7.D5, new Object[0]);
+        uv7.f(i).k(uv7.D5, new Object[0]);
     }
 
-    public final void e(gib gibVar) {
-        if (gibVar == null) {
+    public final void e(iib iibVar) {
+        if (iibVar == null) {
             return;
         }
-        if (gibVar.b == 0) {
-            gibVar.b = Utilities.b.nextLong();
+        if (iibVar.b == 0) {
+            iibVar.b = Utilities.b.nextLong();
         }
-        gibVar.d = System.currentTimeMillis();
-        gibVar.c = true;
-        boolean z = gibVar.M;
-        File file = gibVar.L;
+        iibVar.d = System.currentTimeMillis();
+        iibVar.c = true;
+        boolean z = iibVar.M;
+        File file = iibVar.L;
         if (z) {
-            gibVar.L = f(file);
+            iibVar.L = f(file);
         } else if (file != null) {
-            File w = gib.w(this.a, gibVar.K ? "mp4" : "jpg");
+            File w = iib.w(this.a, iibVar.K ? "mp4" : "jpg");
             try {
-                bm.E(gibVar.L, w);
-                gibVar.L = f(w);
-                gibVar.M = true;
+                bm.E(iibVar.L, w);
+                iibVar.L = f(w);
+                iibVar.M = true;
             } catch (IOException e) {
                 cg4.g(e, true);
             }
         }
-        gibVar.Z0 = f(gibVar.Z0);
-        gibVar.P0 = f(gibVar.P0);
-        gibVar.O0 = f(gibVar.O0);
+        iibVar.Z0 = f(iibVar.Z0);
+        iibVar.P0 = f(iibVar.P0);
+        iibVar.O0 = f(iibVar.O0);
     }
 
     public final File f(File file) {

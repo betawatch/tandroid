@@ -11,9 +11,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class w44 extends FrameLayout implements xxb {
+public final class w44 extends FrameLayout implements zxb {
     public final ImageView a;
     public final TextView b;
     public final RadialProgressView c;
@@ -24,25 +24,25 @@ public final class w44 extends FrameLayout implements xxb {
     public w44(p54 p54Var, Context context) {
         super(context);
         this.e = p54Var;
-        fzb fzbVar = gzb.a;
+        hzb hzbVar = izb.a;
         ImageView imageView = new ImageView(getContext());
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(R.drawable.gif_empty);
-        int i = eyb.xf;
-        ayb aybVar = p54Var.a2;
-        gzb.s(imageView, i, aybVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, j3f.d(-2, -2.0f, 17, 0.0f, 8.0f, 0.0f, 0.0f));
+        int i = gyb.xf;
+        cyb cybVar = p54Var.a2;
+        izb.s(imageView, i, cybVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, l3f.d(-2, -2.0f, 17, 0.0f, 8.0f, 0.0f, 0.0f));
         TextView textView = new TextView(getContext());
         this.b = textView;
         jo4.u(16.0f, 2131747853, 1, textView, null);
-        gzb.X(textView, i, aybVar);
-        addView(textView, j3f.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 0.0f));
-        RadialProgressView radialProgressView = new RadialProgressView(context, aybVar);
+        izb.X(textView, i, cybVar);
+        addView(textView, l3f.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 0.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, cybVar);
         this.c = radialProgressView;
         radialProgressView.setVisibility(8);
-        radialProgressView.setProgressColor(p54Var.y(eyb.b6));
-        addView(radialProgressView, j3f.e(-2, -2, 17));
+        radialProgressView.setProgressColor(p54Var.y(gyb.b6));
+        addView(radialProgressView, l3f.e(-2, -2, 17));
     }
 
     public final void a(boolean z) {
@@ -56,20 +56,20 @@ public final class w44 extends FrameLayout implements xxb {
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(!this.d ? (int) (dt8.E(8.0f, r0 - r4.c1, 3) * 1.7f) : this.e.i0.getMeasuredHeight() - bm.M(80.0f), TLObject.FLAG_30));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(!this.d ? (int) (ft8.E(8.0f, r0 - r4.c1, 3) * 1.7f) : this.e.i0.getMeasuredHeight() - bm.M(80.0f), TLObject.FLAG_30));
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         try {
-            this.c.setProgressColor(this.e.y(eyb.b6));
+            this.c.setProgressColor(this.e.y(gyb.b6));
             invalidate();
         } catch (Exception e) {
             cg4.g(e, true);
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

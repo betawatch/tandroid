@@ -2,18 +2,18 @@
 
 import android.animation.ObjectAnimator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class e31 implements h31 {
     public long a;
 
-    public e31(bb7 bb7Var) {
-        this.a = bb7.B0(bb7Var.k);
-        bb7Var.f1();
+    public e31(db7 db7Var) {
+        this.a = db7.B0(db7Var.k);
+        db7Var.f1();
     }
 
-    public final boolean a(qp6 qp6Var) {
-        return qp6Var.b == this.a && mp5.c(qp6Var);
+    public final boolean a(sp6 sp6Var) {
+        return sp6Var.b == this.a && op5.c(sp6Var);
     }
 
     @Override // h31

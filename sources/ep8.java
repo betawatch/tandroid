@@ -1,28 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.media.metrics.LogSessionId;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ep8 {
-    public static final String a;
-    public static final String b;
+    public LogSessionId a;
 
-    static {
-        String str = pmc.a;
-        a = "0";
-        b = "1";
+    public ep8() {
+        LogSessionId logSessionId;
+        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
+        this.a = logSessionId;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof ep8) {
-            throw null;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        throw null;
+    public final void a(LogSessionId logSessionId) {
+        LogSessionId logSessionId2;
+        LogSessionId logSessionId3 = this.a;
+        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
+        o7f.p(logSessionId3.equals(logSessionId2));
+        this.a = logSessionId;
     }
 }

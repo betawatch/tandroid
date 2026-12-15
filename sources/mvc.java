@@ -1,36 +1,67 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.WindowManager;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class mvc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pvc b;
+public final class mvc extends FrameLayout {
+    public String a;
+    public final ImageView b;
+    public final TextView c;
+    public boolean d;
+    public final wtc e;
+    public final RectF f;
 
-    public /* synthetic */ mvc(pvc pvcVar, byte b) {
-        this.a = b;
-        this.b = pvcVar;
+    public mvc(Context context, wtc wtcVar, int i) {
+        super(context);
+        this.f = new RectF();
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        this.e = wtcVar;
+        wtcVar.a(this);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, l3f.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 14.0f);
+        addView(textView, l3f.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        pvc pvcVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams = pvcVar.d;
-                layoutParams.x = (int) floatValue;
-                bm.Q3(pvcVar.c, pvcVar.a, layoutParams);
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams2 = pvcVar.d;
-                layoutParams2.y = (int) floatValue2;
-                bm.Q3(pvcVar.c, pvcVar.a, layoutParams2);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.f;
+        rectF.set(0.0f, 0.0f, width, height);
+        float x = ((View) getParent()).getX() + getX();
+        float y = ((View) getParent()).getY() + getY();
+        wtc wtcVar = this.e;
+        wtcVar.d(x, y);
+        Paint paint = wtcVar.l;
+        int alpha = (this.d ? paint : wtcVar.b()).getAlpha();
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
+        (this.d ? paint : wtcVar.b()).setAlpha(uv7.d4);
+        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), this.d ? paint : wtcVar.b());
+        if (!this.d) {
+            paint = wtcVar.b();
         }
+        paint.setAlpha(alpha);
+        if (wtcVar.e) {
+            int alpha2 = ((Paint) wtcVar.d.a).getAlpha();
+            ((Paint) wtcVar.d.a).setAlpha(uv7.d4);
+            canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), (Paint) wtcVar.d.a);
+            ((Paint) wtcVar.d.a).setAlpha(alpha2);
+        }
+        canvas.restore();
+        super.dispatchDraw(canvas);
     }
 }

@@ -1,14 +1,26 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.content.Context;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class yqa extends ViewOutlineProvider {
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), bm.M(24.0f) + view.getHeight(), bm.M(24.0f));
+public final class yqa extends nsa {
+    public final /* synthetic */ tsa h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yqa(tsa tsaVar, Context context) {
+        super(tsaVar, context);
+        this.h = tsaVar;
+    }
+
+    @Override // lg9
+    public final void f() {
+        super.f();
+        tsa tsaVar = this.h;
+        nra R = tsaVar.R(0);
+        if (R == null || R.n.getVisibility() != 0) {
+            return;
+        }
+        tsaVar.L.f();
     }
 }

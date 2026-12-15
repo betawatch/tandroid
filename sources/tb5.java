@@ -1,25 +1,24 @@
 // default package
 
-import android.os.SystemClock;
+import android.content.Context;
+import android.view.View;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class tb5 {
-    public final hr7 a;
-    public final rb5 b;
-    public final long c = SystemClock.uptimeMillis();
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public Runnable g;
-    public f33 h;
+public final class tb5 extends ScrollView {
+    public final /* synthetic */ short a;
 
-    public tb5(hr7 hr7Var, rb5 rb5Var) {
-        this.a = hr7Var;
-        this.b = rb5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public tb5(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
-    public final boolean a() {
-        return SystemClock.uptimeMillis() - this.c < 700;
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), bm.M(this.a)), TLObject.FLAG_31));
     }
 }

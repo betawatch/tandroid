@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class qp4 implements qv3 {
     public final /* synthetic */ ArrayList a;
@@ -14,14 +14,14 @@ public final class qp4 implements qv3 {
     }
 
     @Override // qv3
-    public final void a(nza nzaVar, boolean z, float f, float f2) {
-        ArrayList arrayList = nzaVar.k;
+    public final void a(pza pzaVar, boolean z, float f, float f2) {
+        ArrayList arrayList = pzaVar.k;
         int indexOf = arrayList.indexOf(this);
         if (indexOf >= 0) {
             arrayList.set(indexOf, null);
         }
         ArrayList arrayList2 = this.a;
-        arrayList2.add(nzaVar);
+        arrayList2.add(pzaVar);
         if (arrayList2.size() == 2) {
             this.b.b();
         }

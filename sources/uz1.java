@@ -4,7 +4,7 @@ import android.view.View;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class uz1 implements bk, vd {
     public final /* synthetic */ String a;
@@ -15,19 +15,19 @@ public final /* synthetic */ class uz1 implements bk, vd {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ uz1(xz1 xz1Var, View view, Object obj, String str, Object obj2, uu6 uu6Var, boolean z) {
+    public /* synthetic */ uz1(xz1 xz1Var, View view, Object obj, String str, Object obj2, wu6 wu6Var, boolean z) {
         this.c = xz1Var;
         this.d = view;
         this.e = obj;
         this.a = str;
         this.f = obj2;
-        this.h = uu6Var;
+        this.h = wu6Var;
         this.b = z;
     }
 
     @Override // bk
     public final void H(int i, int i2, boolean z) {
-        ((xz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (uu6) this.h, this.b);
+        ((xz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (wu6) this.h, this.b);
     }
 
     @Override // vd

@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class c82 implements q44 {
     public final /* synthetic */ v82 a;
@@ -63,8 +63,8 @@ public final class c82 implements q44 {
     @Override // q44
     public final boolean l() {
         EditTextBoldCursor editField;
-        uq8 uq8Var = this.a.s1;
-        if (uq8Var == null || (editField = uq8Var.getEditField()) == null) {
+        wq8 wq8Var = this.a.s1;
+        if (wq8Var == null || (editField = wq8Var.getEditField()) == null) {
             return false;
         }
         editField.dispatchKeyEvent(new KeyEvent(0, 67));
@@ -74,8 +74,8 @@ public final class c82 implements q44 {
     @Override // q44
     public final void m(String str) {
         EditTextBoldCursor editField;
-        uq8 uq8Var = this.a.s1;
-        if (uq8Var == null || (editField = uq8Var.getEditField()) == null) {
+        wq8 wq8Var = this.a.s1;
+        if (wq8Var == null || (editField = wq8Var.getEditField()) == null) {
             return;
         }
         int selectionEnd = editField.getSelectionEnd();
@@ -96,12 +96,12 @@ public final class c82 implements q44 {
     public final void n() {
         v82 v82Var = this.a;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, v82Var.c, v82Var.getContext());
-        String M0 = ii6.M0(2131752027, null);
+        String M0 = ki6.M0(2131752027, null);
         de deVar = alertDialog$Builder.a;
         deVar.S = M0;
-        deVar.U = ii6.M0(2131752028, null);
-        alertDialog$Builder.j(ii6.M0(2131752058, null), new ff1(this, (byte) 18));
-        alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+        deVar.U = ki6.M0(2131752028, null);
+        alertDialog$Builder.j(ki6.M0(2131752058, null), new ff1(this, (byte) 18));
+        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
         alertDialog$Builder.o();
     }
 
@@ -113,8 +113,8 @@ public final class c82 implements q44 {
     @Override // q44
     public final void w(long j, TLRPC.Document document, String str, boolean z) {
         EditTextBoldCursor editField;
-        uq8 uq8Var = this.a.s1;
-        if (uq8Var == null || (editField = uq8Var.getEditField()) == null) {
+        wq8 wq8Var = this.a.s1;
+        if (wq8Var == null || (editField = wq8Var.getEditField()) == null) {
             return;
         }
         int selectionEnd = editField.getSelectionEnd();
@@ -140,7 +140,7 @@ public final class c82 implements q44 {
     }
 
     @Override // q44
-    public final void g(mgc mgcVar) {
+    public final void g(ogc ogcVar) {
     }
 
     @Override // q44
@@ -188,6 +188,6 @@ public final class c82 implements q44 {
     }
 
     @Override // q44
-    public final void x(View view, TLRPC.Document document, String str, Object obj, xa7 xa7Var, boolean z, int i) {
+    public final void x(View view, TLRPC.Document document, String str, Object obj, za7 za7Var, boolean z, int i) {
     }
 }

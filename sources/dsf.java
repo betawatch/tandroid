@@ -1,17 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class dsf {
-    public final Integer a;
-    public final Integer b;
-    public final Integer c;
-    public final Integer d;
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
 
-    public /* synthetic */ dsf(aia aiaVar) {
-        this.a = (Integer) aiaVar.b;
-        this.b = (Integer) aiaVar.c;
-        this.c = (Integer) aiaVar.d;
-        this.d = (Integer) aiaVar.e;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class dsf extends AbstractOwnableSynchronizer implements Runnable {
+    public final sgc a;
+
+    public /* synthetic */ dsf(sgc sgcVar) {
+        this.a = sgcVar;
+    }
+
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
     }
 }

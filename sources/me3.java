@@ -2,19 +2,19 @@
 
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class me3 extends n84 implements Executor {
     public static final me3 c = new me3();
     public static final g03 d;
 
     static {
-        ckc ckcVar = ckc.c;
-        int i = hrb.a;
+        ekc ekcVar = ekc.c;
+        int i = jrb.a;
         if (64 >= i) {
             i = 64;
         }
-        d = ckcVar.e(bbf.b(i, 12, "kotlinx.coroutines.io.parallelism"));
+        d = ekcVar.e(dbf.b(i, 12, "kotlinx.coroutines.io.parallelism"));
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable

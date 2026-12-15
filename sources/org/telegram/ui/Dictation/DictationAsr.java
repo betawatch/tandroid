@@ -24,7 +24,7 @@ import org.json.JSONObject;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract class DictationAsr {
     public static boolean c;
@@ -62,7 +62,7 @@ public abstract class DictationAsr {
         if (d2.length == 0) {
             return str;
         }
-        String string = mj7.e1().getString("asr_variant_" + str, null);
+        String string = oj7.e1().getString("asr_variant_" + str, null);
         int length = d2.length;
         for (int i2 = 0; i2 < length; i2++) {
             String str3 = d2[i2];
@@ -79,8 +79,8 @@ public abstract class DictationAsr {
     */
     public static boolean B(int i2) {
         boolean z;
-        if (glc.q(i2)) {
-            mj7 s1 = mj7.s1(i2);
+        if (ilc.q(i2)) {
+            oj7 s1 = oj7.s1(i2);
             String str = s1.n4.o0.f;
             if (str != null) {
                 int hashCode = str.hashCode();
@@ -124,7 +124,7 @@ public abstract class DictationAsr {
     }
 
     public static boolean C() {
-        return mj7.e1().getBoolean("asr_auto", true);
+        return oj7.e1().getBoolean("asr_auto", true);
     }
 
     public static void C0(jp3 jp3Var, boolean z, kp3 kp3Var) {
@@ -158,11 +158,11 @@ public abstract class DictationAsr {
     }
 
     public static boolean F() {
-        return hoa.o() == 2;
+        return joa.o() == 2;
     }
 
     public static boolean G(String str) {
-        String string = mj7.e1().getString("asr_langs", null);
+        String string = oj7.e1().getString("asr_langs", null);
         if (string != null) {
             return jo4.x(",", string, ",").contains("," + str + ",");
         }
@@ -177,7 +177,7 @@ public abstract class DictationAsr {
                 jp3 jp3Var = a0[i2];
                 if (!jp3Var.c(str) || !D(jp3Var)) {
                     i2++;
-                } else if (mj7.e1().getBoolean("tinyasr_user_lang_".concat(str), false)) {
+                } else if (oj7.e1().getBoolean("tinyasr_user_lang_".concat(str), false)) {
                     return true;
                 }
             }
@@ -203,8 +203,8 @@ public abstract class DictationAsr {
     }
 
     public static boolean J(int i2) {
-        if (glc.h(i2).p()) {
-            return mj7.e1().getBoolean("asr_local_premium", false);
+        if (ilc.h(i2).p()) {
+            return oj7.e1().getBoolean("asr_local_premium", false);
         }
         return true;
     }
@@ -215,7 +215,7 @@ public abstract class DictationAsr {
 
     public static boolean L(jp3 jp3Var) {
         if (jp3Var != null) {
-            if (mj7.e1().getBoolean("tinyasr_manual_" + jp3Var.a, false)) {
+            if (oj7.e1().getBoolean("tinyasr_manual_" + jp3Var.a, false)) {
                 return true;
             }
         }
@@ -244,16 +244,16 @@ public abstract class DictationAsr {
     }
 
     public static boolean N() {
-        return mj7.e1().getBoolean("asr_paragraphs", true);
+        return oj7.e1().getBoolean("asr_paragraphs", true);
     }
 
     public static boolean O() {
         boolean z = o21.a;
-        return mj7.e1().getBoolean("asr_show_detected", false);
+        return oj7.e1().getBoolean("asr_show_detected", false);
     }
 
     public static boolean P() {
-        return B(glc.t0) && oq3.h();
+        return B(ilc.t0) && oq3.h();
     }
 
     public static boolean Q() {
@@ -263,7 +263,7 @@ public abstract class DictationAsr {
         return false;
     }
 
-    public static void R(String str, boolean[] zArr, adc adcVar, lp3 lp3Var) {
+    public static void R(String str, boolean[] zArr, cdc cdcVar, lp3 lp3Var) {
         float[] fArr;
         long elapsedRealtime = SystemClock.elapsedRealtime();
         byte b2 = 0;
@@ -276,8 +276,8 @@ public abstract class DictationAsr {
                     cg4.b("Dictation: tinyasr: nativeDecode failed err=" + iArr[0] + " errno=" + iArr[1] + " read=" + iArr[2] + " len=" + file.length());
                 }
             } else {
-                long[] jArr = vhb.K;
-                fArr = vhb.c(new rq4(file.getAbsolutePath(), file, (byte) 27), 0L, 0L, new long[1], null, null);
+                long[] jArr = xhb.K;
+                fArr = xhb.c(new rq4(file.getAbsolutePath(), file, (byte) 27), 0L, 0L, new long[1], null, null);
                 if (fArr == null) {
                     cg4.b("Dictation: tinyasr: decodeAudio returned null (not ogg, exists=" + file.exists() + " canRead=" + file.canRead() + " len=" + file.length() + ")");
                 }
@@ -288,11 +288,11 @@ public abstract class DictationAsr {
         }
         if (fArr == null) {
             cg4.b("Dictation: tinyasr: can't decode " + str);
-            bm.f3(new bp3(zArr, adcVar, b2));
+            bm.f3(new bp3(zArr, cdcVar, b2));
             return;
         }
         cg4.b("Dictation: tinyasr: " + (fArr.length / 16) + " ms of audio decoded in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
-        bm.f3(new cp3(zArr, !zArr[0] ? s(lp3Var, fArr, null) : lp3Var, adcVar, fArr));
+        bm.f3(new cp3(zArr, !zArr[0] ? s(lp3Var, fArr, null) : lp3Var, cdcVar, fArr));
     }
 
     public static String[] S() {
@@ -333,7 +333,7 @@ public abstract class DictationAsr {
                 cg4.d("Dictation: tinyasr: " + jp3Var.a + " rejected (" + file.length() + " + " + file2.length() + " bytes)");
                 file.delete();
                 oq3.g(file);
-                SharedPreferences.Editor edit = mj7.e1().edit();
+                SharedPreferences.Editor edit = oj7.e1().edit();
                 StringBuilder sb = new StringBuilder("tinyasr_checked_");
                 sb.append(jp3Var.a);
                 edit.remove(sb.toString()).apply();
@@ -373,7 +373,7 @@ public abstract class DictationAsr {
         if (str == null) {
             return;
         }
-        mj7.e1().edit().putBoolean("tinyasr_user_lang_".concat(str), true).apply();
+        oj7.e1().edit().putBoolean("tinyasr_user_lang_".concat(str), true).apply();
     }
 
     public static void W(String str) {
@@ -461,7 +461,7 @@ public abstract class DictationAsr {
         for (int i2 = 0; i2 < size; i2++) {
             iArr[i2] = ((Integer) arrayList.get(i2)).intValue();
         }
-        bm.f3(new jh7((Object) zArr, (Object) ip3Var, (Object) str, (Object) iArr, z, (byte) 9));
+        bm.f3(new lh7((Object) zArr, (Object) ip3Var, (Object) str, (Object) iArr, z, (byte) 9));
     }
 
     public static int f0(jp3 jp3Var, String str) {
@@ -1119,18 +1119,18 @@ public abstract class DictationAsr {
         File file2 = new File(context.getApplicationContext().getFilesDir(), "tinylid.bin");
         file2.delete();
         oq3.g(file2);
-        mj7.e1().edit().remove("tinylid_etag").remove("tinylid_checked").remove("tinylid_lang").apply();
+        oj7.e1().edit().remove("tinylid_etag").remove("tinylid_checked").remove("tinylid_lang").apply();
         DictationLid.e = false;
         DictationLid.a.execute(new fp3((byte) 1));
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        for (String str : mj7.e1().getAll().keySet()) {
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        for (String str : oj7.e1().getAll().keySet()) {
             if (str.startsWith("tinyasr_etag_") || str.startsWith("tinyasr_checked_") || str.startsWith("tinyasr_manual_") || str.startsWith("tinyasr_user_lang_")) {
                 edit.remove(str);
             }
         }
         edit.apply();
-        SharedPreferences.Editor edit2 = mj7.e1().edit();
-        for (String str2 : mj7.e1().getAll().keySet()) {
+        SharedPreferences.Editor edit2 = oj7.e1().edit();
+        for (String str2 : oj7.e1().getAll().keySet()) {
             if (str2.startsWith("speech_doc_")) {
                 edit2.remove(str2);
             }
@@ -1142,7 +1142,7 @@ public abstract class DictationAsr {
     }
 
     public static void r0(String str) {
-        mj7.e1().edit().putBoolean("asr_auto", false).putString("asr_langs", str).apply();
+        oj7.e1().edit().putBoolean("asr_auto", false).putString("asr_langs", str).apply();
     }
 
     /* JADX WARN: Removed duplicated region for block: B:27:0x00bc  */
@@ -1247,7 +1247,7 @@ public abstract class DictationAsr {
     }
 
     public static void s0(boolean z) {
-        mj7.e1().edit().putBoolean("asr_auto", z).apply();
+        oj7.e1().edit().putBoolean("asr_auto", z).apply();
     }
 
     public static lp3 t(float[] fArr, String[] strArr, boolean[] zArr) {
@@ -1318,7 +1318,7 @@ public abstract class DictationAsr {
                 sb.append(str2);
             }
         }
-        SharedPreferences.Editor putString = mj7.e1().edit().putString("asr_langs", sb.toString());
+        SharedPreferences.Editor putString = oj7.e1().edit().putString("asr_langs", sb.toString());
         if (sb.length() == 0) {
             putString.putBoolean("asr_auto", true);
         }
@@ -1330,7 +1330,7 @@ public abstract class DictationAsr {
     }
 
     public static void u0(String str, String str2) {
-        mj7.e1().edit().putString("asr_variant_" + str, str2).apply();
+        oj7.e1().edit().putString("asr_variant_" + str, str2).apply();
     }
 
     public static void v(jp3 jp3Var, String str) {
@@ -1343,7 +1343,7 @@ public abstract class DictationAsr {
                 }
                 return;
             }
-            mj7.e1().edit().putBoolean("tinyasr_manual_" + jp3Var.a, true).apply();
+            oj7.e1().edit().putBoolean("tinyasr_manual_" + jp3Var.a, true).apply();
             if (str != null) {
                 synchronized (jp3Var.p) {
                     jp3Var.p.add(str);

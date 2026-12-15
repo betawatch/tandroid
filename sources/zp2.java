@@ -1,32 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class zp2 implements ul7 {
+public final /* synthetic */ class zp2 implements wl7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ de b;
     public final /* synthetic */ long c;
     public final /* synthetic */ boolean d;
-    public final /* synthetic */ ov7 e;
+    public final /* synthetic */ qv7 e;
 
-    public /* synthetic */ zp2(ov7 ov7Var, de deVar, long j, boolean z, byte b) {
+    public /* synthetic */ zp2(qv7 qv7Var, de deVar, long j, boolean z, byte b) {
         this.a = b;
-        this.e = ov7Var;
+        this.e = qv7Var;
         this.b = deVar;
         this.c = j;
         this.d = z;
     }
 
-    @Override // ul7
+    @Override // wl7
     public final void run(long j) {
         byte b = this.a;
         boolean z = this.d;
         long j2 = this.c;
         de deVar = this.b;
-        ov7 ov7Var = this.e;
+        qv7 qv7Var = this.e;
         switch (b) {
             case 0:
-                bq2 bq2Var = (bq2) ov7Var;
+                bq2 bq2Var = (bq2) qv7Var;
                 deVar.dismiss();
                 if (j != 0) {
                     bq2Var.b = -j;
@@ -36,10 +36,10 @@ public final /* synthetic */ class zp2 implements ul7 {
                 }
                 break;
             default:
-                ir2 ir2Var = (ir2) ov7Var;
+                ir2 ir2Var = (ir2) qv7Var;
                 deVar.dismiss();
                 if (j != 0) {
-                    ir2Var.A0(mj7.s1(ir2Var.a).M0(Long.valueOf(j)), j2, z);
+                    ir2Var.A0(oj7.s1(ir2Var.a).M0(Long.valueOf(j)), j2, z);
                     break;
                 }
                 break;

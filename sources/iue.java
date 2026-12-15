@@ -1,33 +1,113 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class iue {
-    public static final void a(jc1 jc1Var, qz2 qz2Var, boolean z) {
-        Object r = jc1Var.r();
-        Throwable f = jc1Var.f(r);
-        Object bn9Var = f != null ? new bn9(f) : jc1Var.g(r);
-        if (!z) {
-            qz2Var.resumeWith(bn9Var);
+public abstract class iue extends AbstractList implements e5f {
+    public boolean a = true;
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean add(Object obj) {
+        h();
+        return super.add(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean addAll(Collection collection) {
+        h();
+        return super.addAll(collection);
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public void clear() {
+        h();
+        super.clear();
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void h() {
+        if (this.a) {
             return;
         }
-        qz2Var.getClass();
-        yr3 yr3Var = (yr3) qz2Var;
-        rz2 rz2Var = yr3Var.e;
-        Object obj = yr3Var.h;
-        d03 context = rz2Var.getContext();
-        Object c = gtd.c(context, obj);
-        fjc c2 = c != gtd.a ? fpe.c(rz2Var, context, c) : null;
-        try {
-            rz2Var.resumeWith(bn9Var);
-            if (c2 == null || c2.S()) {
-                gtd.a(context, c);
-            }
-        } catch (Throwable th) {
-            if (c2 == null || c2.S()) {
-                gtd.a(context, c);
-            }
-            throw th;
+        bbd.b();
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
         }
+        return i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public abstract Object remove(int i);
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean remove(Object obj) {
+        h();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean removeAll(Collection collection) {
+        h();
+        return super.removeAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean retainAll(Collection collection) {
+        h();
+        return super.retainAll(collection);
+    }
+
+    @Override // e5f
+    public final boolean zza() {
+        return this.a;
+    }
+
+    @Override // e5f
+    public final void zzb() {
+        this.a = false;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public boolean addAll(int i, Collection collection) {
+        h();
+        return super.addAll(i, collection);
     }
 }

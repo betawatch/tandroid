@@ -1,14 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class fzd {
-    public static final fzd b = new fzd(new ezd("Failure occurred while trying to finish a future.", (byte) 0));
-    public static final fzd c = new fzd(new ezd("Failure.exception is unexpectedly null.", (byte) 1));
-    public final Throwable a;
+public final class fzd implements Runnable {
+    public final o4e a;
+    public final u2e b;
 
-    public fzd(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public fzd(o4e o4eVar, u2e u2eVar) {
+        this.a = o4eVar;
+        this.b = u2eVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a.a == this) {
+            u2e u2eVar = this.b;
+            if (wzd.h.f(this.a, this, o4e.h(u2eVar))) {
+                o4e.j(this.a);
+            }
+        }
     }
 }

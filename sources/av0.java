@@ -4,16 +4,16 @@ import android.text.TextUtils;
 import android.view.View;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class av0 implements View.OnFocusChangeListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y28 b;
+    public final /* synthetic */ b38 b;
     public final /* synthetic */ EditTextBoldCursor c;
 
-    public /* synthetic */ av0(y28 y28Var, EditTextBoldCursor editTextBoldCursor, byte b) {
+    public /* synthetic */ av0(b38 b38Var, EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = y28Var;
+        this.b = b38Var;
         this.c = editTextBoldCursor;
     }
 
@@ -21,16 +21,16 @@ public final /* synthetic */ class av0 implements View.OnFocusChangeListener {
     public final void onFocusChange(View view, boolean z) {
         byte b = this.a;
         EditTextBoldCursor editTextBoldCursor = this.c;
-        y28 y28Var = this.b;
+        b38 b38Var = this.b;
         switch (b) {
             case 0:
-                y28Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                b38Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 break;
             case 1:
-                y28Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                b38Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 break;
             default:
-                y28Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                b38Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 break;
         }
     }

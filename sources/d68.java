@@ -1,32 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class d68 extends nx3 {
-    public final /* synthetic */ byte i2;
+public final class d68 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e68 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ d68(Context context, byte b) {
-        super(context);
-        this.i2 = b;
+    public /* synthetic */ d68(e68 e68Var, byte b) {
+        this.a = b;
+        this.b = e68Var;
     }
 
-    @Override // cx3, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.i2;
-        return false;
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i2) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        e68 e68Var = this.b;
+        switch (b) {
             case 0:
-                return false;
+                e68Var.K = null;
+                e68Var.f.f(new j28(this, (byte) 2));
+                break;
             default:
-                return super.onTouchEvent(motionEvent);
+                e68Var.f.f(new j28(this, (byte) 3));
+                break;
         }
     }
 }

@@ -1,33 +1,36 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ve5 implements ov7 {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ k5 c;
+public final class ve5 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xf5 b;
 
-    public ve5(long j, LaunchActivity launchActivity, k5 k5Var) {
-        this.a = j;
-        this.b = launchActivity;
-        this.c = k5Var;
+    public /* synthetic */ ve5(xf5 xf5Var, byte b) {
+        this.a = b;
+        this.b = xf5Var;
     }
 
-    @Override // ov7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ze2 ze2Var;
-        TLRPC.GroupCall groupCall;
-        if (VoIPService.getSharedInstance() != null) {
-            sv7.e().n(this, sv7.w2);
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance == null || (ze2Var = sharedInstance.groupCall) == null || (groupCall = ze2Var.b) == null || groupCall.id != this.a || this.b.isFinishing()) {
-                return;
-            }
-            vf5.N0(this.b, this.c, null, null, false, null);
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        xf5 xf5Var = this.b;
+        switch (b) {
+            case 0:
+                xf5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
+                xf5Var.P3.h(null);
+                bm.Y3(xf5Var.a4);
+                xf5Var.b.requestLayout();
+                break;
+            default:
+                xf5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
+                xf5Var.P3.h(null);
+                bm.Y3(xf5Var.a4);
+                xf5Var.b.requestLayout();
+                break;
         }
+        return false;
     }
 }

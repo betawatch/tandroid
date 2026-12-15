@@ -1,40 +1,67 @@
 // default package
 
-import android.graphics.Rect;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class f87 extends pg9 {
-    public final /* synthetic */ g87 a;
+public final class f87 extends ul8 {
+    public final /* synthetic */ j87 a;
 
-    public f87(g87 g87Var) {
-        this.a = g87Var;
+    public f87(j87 j87Var) {
+        this.a = j87Var;
     }
 
-    @Override // pg9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ch9 ch9Var) {
-        int T;
-        rect.left = 0;
-        rect.right = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        qg9 layoutManager = recyclerView.getLayoutManager();
-        h87 h87Var = this.a.k3;
-        if (layoutManager != h87Var.d || (T = RecyclerView.T(view)) == 0 || h87Var.f.N()) {
-            return;
-        }
-        if (h87Var.f.I() == null && h87Var.f.V == null) {
-            rect.top = bm.M(2.0f);
-        } else {
-            T--;
-            a87 a87Var = h87Var.d;
-            a87Var.z1();
-            if (T > a87Var.U) {
-                rect.top = bm.M(2.0f);
+    @Override // ul8, am8
+    public final void L(int i, bpc bpcVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            j87 j87Var = this.a;
+            if (i < j87Var.R.size()) {
+                j87Var.y.f((TLRPC.BotInlineResult) j87Var.R.get(i), z, i2);
             }
         }
-        rect.right = h87Var.d.C1(T) ? 0 : bm.M(2.0f);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0065 A[LOOP:0: B:6:0x001d->B:13:0x0065, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x003c A[SYNTHETIC] */
+    @Override // ul8, am8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver imageReceiver;
+        if (i >= 0) {
+            j87 j87Var = this.a;
+            if (i < j87Var.R.size()) {
+                int childCount = j87Var.getListView().getChildCount();
+                Object obj = j87Var.R.get(i);
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = j87Var.getListView().getChildAt(i2);
+                    if (childAt instanceof mz2) {
+                        mz2 mz2Var = (mz2) childAt;
+                        if (mz2Var.getResult() == obj) {
+                            imageReceiver = mz2Var.getPhotoImage();
+                            if (imageReceiver == null) {
+                                int[] iArr = new int[2];
+                                childAt.getLocationInWindow(iArr);
+                                bm8 bm8Var = new bm8();
+                                bm8Var.b = iArr[0];
+                                bm8Var.c = iArr[1];
+                                bm8Var.d = j87Var.getListView();
+                                bm8Var.a = imageReceiver;
+                                bm8Var.e = imageReceiver.p();
+                                bm8Var.h = imageReceiver.z();
+                                return bm8Var;
+                            }
+                        }
+                    }
+                    imageReceiver = null;
+                    if (imageReceiver == null) {
+                    }
+                }
+            }
+        }
+        return null;
     }
 }

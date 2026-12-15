@@ -1,21 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class qv8 {
-    public final yt4 a;
-    public final long b;
+import android.util.SparseArray;
+import java.util.HashMap;
 
-    public qv8(sv8 sv8Var, yt4 yt4Var) {
-        long length;
-        this.a = yt4Var;
-        long length2 = ((sv8Var.b.length() + sv8Var.a.length()) << 1) + 128;
-        z86 z86Var = (z86) yt4Var.b;
-        if (z86Var == null) {
-            length = 1024;
-        } else {
-            length = (((int[]) z86Var.c) == null ? 0L : ((int[]) z86Var.c).length << 2) + (((int[]) z86Var.b).length << 2) + 64;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class qv8 {
+    public static final SparseArray a = new SparseArray();
+    public static final HashMap b;
+
+    static {
+        HashMap hashMap = new HashMap();
+        b = hashMap;
+        hashMap.put(pv8.a, 0);
+        hashMap.put(pv8.b, 1);
+        hashMap.put(pv8.c, 2);
+        for (pv8 pv8Var : hashMap.keySet()) {
+            a.append(((Integer) b.get(pv8Var)).intValue(), pv8Var);
         }
-        this.b = length2 + length;
+    }
+
+    public static int a(pv8 pv8Var) {
+        Integer num = (Integer) b.get(pv8Var);
+        if (num != null) {
+            return num.intValue();
+        }
+        lm4.i(pv8Var, "PriorityMapping is missing known Priority value ");
+        return 0;
+    }
+
+    public static pv8 b(int i) {
+        pv8 pv8Var = (pv8) a.get(i);
+        if (pv8Var != null) {
+            return pv8Var;
+        }
+        ji6.j(ss9.j(i, "Unknown Priority for value "));
+        return null;
     }
 }

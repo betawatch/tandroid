@@ -1,15 +1,62 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class jlb extends l63 {
-    public final /* synthetic */ xlb G;
+public final class jlb extends View {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ Canvas b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ Paint f;
+    public final /* synthetic */ Bitmap h;
+    public final /* synthetic */ Paint n;
+    public final /* synthetic */ float r;
+    public final /* synthetic */ float s;
+    public final /* synthetic */ zlb w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jlb(xlb xlbVar, Context context, mlb mlbVar) {
-        super(context, mlbVar);
-        this.G = xlbVar;
+    public jlb(zlb zlbVar, Context context, boolean z, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5) {
+        super(context);
+        this.w = zlbVar;
+        this.a = z;
+        this.b = canvas;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = paint;
+        this.h = bitmap;
+        this.n = paint2;
+        this.r = f4;
+        this.s = f5;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        zlb zlbVar = this.w;
+        float f = zlbVar.F2;
+        Paint paint = this.n;
+        float f2 = this.e;
+        float f3 = this.d;
+        float f4 = this.c;
+        if (this.a) {
+            if (f > 0.0f) {
+                this.b.drawCircle(f4, f3, f2 * f, this.f);
+            }
+            canvas.drawBitmap(this.h, 0.0f, 0.0f, paint);
+        } else {
+            canvas.drawCircle(f4, f3, (1.0f - f) * f2, paint);
+        }
+        canvas.save();
+        canvas.translate(this.r, this.s);
+        zlbVar.j1.draw(canvas);
+        canvas.restore();
     }
 }

@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class gs1 extends cd2 {
     public Runnable W;
     public final /* synthetic */ gw1 X;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gs1(gw1 gw1Var, gw1 gw1Var2, es1 es1Var, ayb aybVar) {
-        super(gw1Var2, es1Var, aybVar);
+    public gs1(gw1 gw1Var, gw1 gw1Var2, es1 es1Var, cyb cybVar) {
+        super(gw1Var2, es1Var, cybVar);
         this.X = gw1Var;
     }
 
@@ -53,7 +53,7 @@ public final class gs1 extends cd2 {
         ly1Var.run();
     }
 
-    @Override // cd2, ve3, og9
+    @Override // cd2, ve3, qg9
     public final void g() {
         super.g();
         Runnable runnable = this.W;

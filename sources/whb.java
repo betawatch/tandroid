@@ -1,44 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.media.MediaDataSource;
+import android.net.Uri;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class whb extends hic {
-    public static final /* synthetic */ int c = 0;
-    public it2 b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class whb extends MediaDataSource {
+    public final Uri a;
+    public final long b;
+    public volatile ih4 c;
+    public long d = -1;
+    public volatile boolean e;
 
-    static {
-        hic.h(new whb());
+    public whb(long j, Uri uri) {
+        this.a = uri;
+        this.b = j;
     }
 
-    @Override // hic
-    public final void a(eg9 eg9Var, View view, iic iicVar) {
-        ((usa) view).l(iicVar != null && iicVar.h, false);
-    }
-
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        usa usaVar = (usa) view;
-        usaVar.k(iicVar.w, (bb7) iicVar.H, false);
-        usaVar.i(iicVar.e, false);
-        usaVar.l(iicVar.h, false);
-    }
-
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        if (this.b == null) {
-            this.b = new it2(context, aybVar);
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        this.e = true;
+        ih4 ih4Var = this.c;
+        if (ih4Var != null) {
+            try {
+                ih4Var.close();
+            } catch (Throwable unused) {
+            }
         }
-        usa usaVar = new usa(context, this.b, i);
-        usaVar.x0 = true;
-        usaVar.e0 = true;
-        return usaVar;
     }
 
-    @Override // hic
-    public final boolean e(iic iicVar, iic iicVar2) {
-        return iicVar.r == iicVar2.r && iicVar.e == iicVar2.e && iicVar.C == iicVar2.C;
+    @Override // android.media.MediaDataSource
+    public final long getSize() {
+        return this.b;
+    }
+
+    @Override // android.media.MediaDataSource
+    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
+        if (this.e) {
+            throw new IOException("closed");
+        }
+        if (j >= this.b) {
+            return -1;
+        }
+        if (i2 == 0) {
+            return 0;
+        }
+        if (this.c == null || j != this.d) {
+            ih4 ih4Var = this.c;
+            this.c = null;
+            if (ih4Var != null) {
+                ih4Var.close();
+            }
+            ih4 ih4Var2 = new ih4();
+            ih4Var2.open(new ia3(j, this.a));
+            this.c = ih4Var2;
+            this.d = j;
+        }
+        int read = this.c.read(bArr, i, i2);
+        if (this.e) {
+            throw new IOException("closed");
+        }
+        if (read <= 0) {
+            return read == 0 ? 0 : -1;
+        }
+        this.d += read;
+        return read;
     }
 }

@@ -13,7 +13,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.time.FastDateFormat;
 import org.telegram.messenger.video.MediaCodecVideoConvertor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class cg4 {
     public static boolean j = false;
@@ -101,7 +101,7 @@ public final class cg4 {
                 j = true;
                 File file = new File(a.h(), "malformed_database/");
                 file.mkdirs();
-                am7 a0 = am7.a0(glc.t0);
+                cm7 a0 = cm7.a0(ilc.t0);
                 ArrayList arrayList = new ArrayList();
                 arrayList.add(a0.c);
                 arrayList.add(a0.d);

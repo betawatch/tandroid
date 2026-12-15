@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class i94 implements se6 {
+public final /* synthetic */ class i94 implements ue6 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ r94 b;
 
@@ -11,17 +11,17 @@ public final /* synthetic */ class i94 implements se6 {
         this.b = r94Var;
     }
 
-    @Override // se6
+    @Override // ue6
     public final void invoke(Object obj) {
         byte b = this.a;
         r94 r94Var = this.b;
-        wo8 wo8Var = (wo8) obj;
+        yo8 yo8Var = (yo8) obj;
         switch (b) {
             case 2:
-                wo8Var.K(r94Var.P);
+                yo8Var.K(r94Var.P);
                 break;
             default:
-                wo8Var.C(r94Var.R);
+                yo8Var.C(r94Var.R);
                 break;
         }
     }

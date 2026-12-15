@@ -3,14 +3,14 @@
 import android.app.Activity;
 import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class zt1 extends vwb {
+public final class zt1 extends xwb {
     public final /* synthetic */ gw1 L;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zt1(gw1 gw1Var, ayb aybVar, Activity activity) {
-        super(activity, aybVar);
+    public zt1(gw1 gw1Var, cyb cybVar, Activity activity) {
+        super(activity, cybVar);
         this.L = gw1Var;
     }
 
@@ -20,13 +20,13 @@ public final class zt1 extends vwb {
         setTranslationY((gw1Var.a0.getTop() - gw1Var.m1.getMeasuredHeight()) - ((1.0f - getPrepareProgress()) * (r2 + i)));
     }
 
-    @Override // vwb, android.view.View
+    @Override // xwb, android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         d();
     }
 
-    @Override // vwb, android.view.View
+    @Override // xwb, android.view.View
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         d();

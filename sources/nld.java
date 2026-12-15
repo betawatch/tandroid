@@ -1,30 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class nld extends bvf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class nld extends dxf {
+    public final transient zld h;
+    public final transient pld n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nld(int i, Object[] objArr) {
+    public nld(zld zldVar, pld pldVar) {
         super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+        this.h = zldVar;
+        this.n = pldVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ljf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override // vod
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return this.r ? 1 : 0;
+        this.h.getClass();
+        return 1;
     }
 }

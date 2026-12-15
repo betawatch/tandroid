@@ -1,42 +1,37 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class zsc extends pb6 {
-    public final /* synthetic */ wh2 r;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zsc(wh2 wh2Var, Context context) {
-        super(context);
-        this.r = wh2Var;
+public abstract class zsc {
+    public void b(View view, int i, int i2) {
+        zb7 zb7Var = (zb7) view;
+        zb7Var.i();
+        zb7Var.l(false);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((bm.M(21.0f) + r6.getRight()) > ((etc) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // pb6, bh9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, ah9 ah9Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - bm.M(21.0f) < 0)) {
-            j += bm.M(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
-                }
-            }
-            j -= bm.M(60.0f);
-        }
-        int k = k(p(), view);
-        int max = Math.max(sv7.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            ah9Var.b(-j, -k, max, this.j);
-        }
+    public boolean c(int i) {
+        return false;
+    }
+
+    public abstract View d(int i);
+
+    public abstract int e();
+
+    public CharSequence g(int i) {
+        return "";
+    }
+
+    public int h(int i) {
+        return 0;
+    }
+
+    public void a(ArrayList arrayList) {
+    }
+
+    public int f(int i) {
+        return i;
     }
 }

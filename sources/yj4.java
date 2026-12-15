@@ -7,7 +7,7 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class yj4 extends ve3 {
     public final /* synthetic */ gk4 F;
@@ -17,9 +17,9 @@ public final class yj4 extends ve3 {
     }
 
     @Override // ve3
-    public final void C(fh9 fh9Var, ue3 ue3Var) {
-        super.C(fh9Var, ue3Var);
-        View view = fh9Var.a;
+    public final void C(hh9 hh9Var, ue3 ue3Var) {
+        super.C(hh9Var, ue3Var);
+        View view = hh9Var.a;
         if (view instanceof ek4) {
             ek4 ek4Var = (ek4) view;
             if (ek4Var.x) {
@@ -39,17 +39,17 @@ public final class yj4 extends ve3 {
         }
     }
 
-    @Override // ve3, og9
-    public final void f(fh9 fh9Var) {
-        super.f(fh9Var);
-        View view = fh9Var.a;
+    @Override // ve3, qg9
+    public final void f(hh9 hh9Var) {
+        super.f(hh9Var);
+        View view = hh9Var.a;
         view.setTranslationX(0.0f);
         if (view instanceof ek4) {
             ((ek4) view).a();
         }
     }
 
-    @Override // ve3, og9
+    @Override // ve3, qg9
     public final void m() {
         boolean isEmpty = this.p.isEmpty();
         boolean isEmpty2 = this.r.isEmpty();
@@ -74,11 +74,11 @@ public final class yj4 extends ve3 {
     /* JADX WARN: Type inference failed for: r4v3 */
     /* JADX WARN: Type inference failed for: r4v35 */
     /* JADX WARN: Type inference failed for: r4v4, types: [boolean, int] */
-    @Override // ve3, uva
+    @Override // ve3, wva
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean r(fh9 fh9Var, p99 p99Var, int i, int i2, int i3, int i4) {
+    public final boolean r(hh9 hh9Var, r99 r99Var, int i, int i2, int i3, int i4) {
         int i5;
         int i6;
         int i7;
@@ -99,13 +99,13 @@ public final class yj4 extends ve3 {
         boolean z8;
         int i11;
         int i12;
-        View view = fh9Var.a;
+        View view = hh9Var.a;
         if (!(view instanceof ek4)) {
-            return super.r(fh9Var, p99Var, i, i2, i3, i4);
+            return super.r(hh9Var, r99Var, i, i2, i3, i4);
         }
         int translationX = i + ((int) view.getTranslationX());
         int translationY = i2 + ((int) view.getTranslationY());
-        R(fh9Var);
+        R(hh9Var);
         int i13 = i3 - translationX;
         int i14 = i4 - translationY;
         if (i13 != 0) {
@@ -161,7 +161,7 @@ public final class yj4 extends ve3 {
                     i6 = translationY;
                     i7 = i13;
                     z8 = false;
-                    int ceil = (int) Math.ceil(eyb.I0.measureText(valueOf));
+                    int ceil = (int) Math.ceil(gyb.I0.measureText(valueOf));
                     Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
                     z7 = true;
                     ek4Var.M = new StaticLayout(spannableStringBuilder, textPaint2, ceil, alignment, 1.0f, 0.0f, false);
@@ -173,10 +173,10 @@ public final class yj4 extends ve3 {
                     i7 = i13;
                     z7 = true;
                     z8 = false;
-                    int ceil2 = (int) Math.ceil(eyb.I0.measureText(valueOf));
+                    int ceil2 = (int) Math.ceil(gyb.I0.measureText(valueOf));
                     Layout.Alignment alignment2 = Layout.Alignment.ALIGN_CENTER;
                     ek4Var.M = new StaticLayout(valueOf, textPaint2, ceil2, alignment2, 1.0f, 0.0f, false);
-                    ek4Var.L = new StaticLayout(valueOf2, textPaint2, (int) Math.ceil(eyb.I0.measureText(valueOf2)), alignment2, 1.0f, 0.0f, false);
+                    ek4Var.L = new StaticLayout(valueOf2, textPaint2, (int) Math.ceil(gyb.I0.measureText(valueOf2)), alignment2, 1.0f, 0.0f, false);
                 }
             }
             z = z7;
@@ -316,18 +316,18 @@ public final class yj4 extends ve3 {
             gk4Var2.invalidate();
         }
         if (i7 == 0 && i14 == 0 && !z5) {
-            v(fh9Var);
+            v(hh9Var);
             return z3;
         }
         boolean z10 = i8;
-        this.r.add(new ue3(fh9Var, i5, i6, i3, i4));
+        this.r.add(new ue3(hh9Var, i5, i6, i3, i4));
         return z10;
     }
 
-    @Override // uva
-    public final void x(fh9 fh9Var) {
-        fh9Var.a.setTranslationX(0.0f);
-        View view = fh9Var.a;
+    @Override // wva
+    public final void x(hh9 hh9Var) {
+        hh9Var.a.setTranslationX(0.0f);
+        View view = hh9Var.a;
         if (view instanceof ek4) {
             ((ek4) view).a();
         }

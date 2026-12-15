@@ -1,14 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class va6 extends wa6 {
-    public final int g;
-    public final boolean h;
+import android.view.View;
+import java.util.ArrayList;
 
-    public va6(int i, boolean z) {
-        super(-1, -1, -1, null, null);
-        this.g = i;
-        this.h = z;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class va6 implements View.OnClickListener {
+    public final /* synthetic */ wa6 a;
+
+    public va6(wa6 wa6Var) {
+        this.a = wa6Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        nb nbVar = (nb) view.getParent();
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(nbVar.getCurrentChannel());
+        eb6 eb6Var = this.a.c;
+        int i = eb6.N2;
+        eb6Var.j1(arrayList);
     }
 }

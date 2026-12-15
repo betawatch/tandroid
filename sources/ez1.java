@@ -7,7 +7,7 @@ import android.text.style.ImageSpan;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ez1 implements TextWatcher {
     public boolean a;
@@ -84,7 +84,7 @@ public final class ez1 implements TextWatcher {
                 chatActivityEnterView.c0.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
                 NumberTextView numberTextView2 = chatActivityEnterView.c0;
                 if (i3 >= 0) {
-                    numberTextView2.setTextColor(chatActivityEnterView.I0(eyb.s6));
+                    numberTextView2.setTextColor(chatActivityEnterView.I0(gyb.s6));
                     z = true;
                     if (chatActivityEnterView.f4 != z) {
                         chatActivityEnterView.f4 = z;
@@ -103,7 +103,7 @@ public final class ez1 implements TextWatcher {
                     chatActivityEnterView.N(true);
                     chatActivityEnterView.j2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
                 }
-                numberTextView2.setTextColor(chatActivityEnterView.I0(eyb.j7));
+                numberTextView2.setTextColor(chatActivityEnterView.I0(gyb.j7));
                 z = false;
                 if (chatActivityEnterView.f4 != z && (jy1Var = chatActivityEnterView.u2) != null) {
                     chatActivityEnterView.f4 = z;
@@ -114,7 +114,7 @@ public final class ez1 implements TextWatcher {
                     yy1Var.c();
                 }
                 chatActivityEnterView.J();
-                if (chatActivityEnterView.P2 && !chatActivityEnterView.p0 && !mj7.s1(chatActivityEnterView.R).N3() && !glc.h(chatActivityEnterView.R).p() && chatActivityEnterView.e0 > mj7.s1(chatActivityEnterView.R).n4.p1.f() && chatActivityEnterView.e0 < mj7.s1(chatActivityEnterView.R).n4.q1.f()) {
+                if (chatActivityEnterView.P2 && !chatActivityEnterView.p0 && !oj7.s1(chatActivityEnterView.R).N3() && !ilc.h(chatActivityEnterView.R).p() && chatActivityEnterView.e0 > oj7.s1(chatActivityEnterView.R).n4.p1.f() && chatActivityEnterView.e0 < oj7.s1(chatActivityEnterView.R).n4.q1.f()) {
                     chatActivityEnterView.p0 = true;
                     if (this.e) {
                         chatActivityEnterView.e2();
@@ -167,7 +167,7 @@ public final class ez1 implements TextWatcher {
         }
         ChatActivityEnterView chatActivityEnterView = this.f;
         tz1 tz1Var = chatActivityEnterView.V0;
-        boolean z = (tz1Var == null ? mj7.d1().getInt("selected_page", 0) : tz1Var.getCurrentPage()) != 0 && (chatActivityEnterView.y3 || chatActivityEnterView.z3);
+        boolean z = (tz1Var == null ? oj7.d1().getInt("selected_page", 0) : tz1Var.getCurrentPage()) != 0 && (chatActivityEnterView.y3 || chatActivityEnterView.z3);
         boolean isEmpty = TextUtils.isEmpty(charSequence);
         if (i2 != 0 ? isEmpty : !isEmpty) {
             if (z) {

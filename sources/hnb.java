@@ -1,13 +1,25 @@
 // default package
 
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class hnb {
-    public static final /* synthetic */ int a = 0;
+public final class hnb implements w36 {
+    public static final hnb a = new hnb();
+    public static final ov8 b = new ov8("kotlin.String", nv8.f);
 
-    static {
-        Pattern.compile("\\$\\{(.*?)\\}");
+    @Override // w36
+    public final void b(k40 k40Var, Object obj) {
+        String str = (String) obj;
+        str.getClass();
+        k40Var.k(str);
+    }
+
+    @Override // w36
+    public final Object c(cwf cwfVar) {
+        return cwfVar.m();
+    }
+
+    @Override // w36
+    public final rha d() {
+        return b;
     }
 }

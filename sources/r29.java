@@ -1,59 +1,39 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r29 implements View.OnClickListener {
+public final /* synthetic */ class r29 implements cnc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ FrameLayout d;
+    public final /* synthetic */ m39 b;
 
-    public /* synthetic */ r29(FrameLayout frameLayout, boolean z, int i, byte b) {
+    public /* synthetic */ r29(m39 m39Var, byte b) {
         this.a = b;
-        this.d = frameLayout;
-        this.b = z;
-        this.c = i;
+        this.b = m39Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // cnc
+    public final void a(Object obj) {
         byte b = this.a;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.d;
+        m39 m39Var = this.b;
         switch (b) {
             case 0:
-                mpa mpaVar = (mpa) frameLayout;
-                if (mpaVar.e.h() && mpaVar.h.getCurrentPosition() != 0) {
-                    mpaVar.a();
-                    break;
-                } else {
-                    int i = this.c;
-                    if (!z) {
-                        u25.a1(false, zk0.a(i).b());
-                        break;
-                    } else {
-                        q35 q35Var = new q35(mpaVar.getContext(), i, mpaVar.c, null, null);
-                        q35Var.V0(zk0.a(i).c(mpaVar.c));
-                        q35Var.show();
-                        break;
-                    }
+                m39Var.f(true);
+                gtc gtcVar = m39Var.n;
+                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
+                gtcVar.f(i, m39Var.e.f(i) + 1);
+                e eVar = m39Var.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).v3(true);
                 }
+                m39Var.r();
                 break;
             default:
-                rsa rsaVar = (rsa) frameLayout;
-                e eVar = rsaVar.y1;
-                if (!z) {
-                    eVar.getMessagesController().a4.edit().putBoolean("story_keep", true).apply();
-                    xlb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
-                    break;
-                } else {
-                    rsaVar.Y0(this.c, rsaVar.m1, eVar);
-                    break;
-                }
+                m39Var.e.b(new r29(m39Var, (byte) 0), (String) obj);
+                break;
         }
     }
 }

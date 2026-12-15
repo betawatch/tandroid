@@ -1,20 +1,19 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class yzd {
-    public static final yzd a;
-    public static final /* synthetic */ yzd[] b;
+public final class yzd implements iz7 {
+    public static final yzd a = new yzd();
 
     static {
-        yzd yzdVar = new yzd("DEFAULT", 0);
-        a = yzdVar;
-        b = new yzd[]{yzdVar, new yzd("SIGNED", 1), new yzd("FIXED", 2)};
+        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)), 4)));
     }
 
-    public static yzd[] values() {
-        return (yzd[]) b.clone();
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

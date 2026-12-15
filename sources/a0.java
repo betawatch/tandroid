@@ -8,7 +8,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class a0 implements TextWatcher {
     public final /* synthetic */ ImageView a;
@@ -56,12 +56,12 @@ public final class a0 implements TextWatcher {
             if (i5 >= arrayList.size() || (i2 = i + i5) >= linearLayout.getChildCount()) {
                 break;
             }
-            bfc bfcVar = (bfc) arrayList.get(i5);
-            String str2 = bfcVar.d;
+            dfc dfcVar = (dfc) arrayList.get(i5);
+            String str2 = dfcVar.d;
             if (str2 == null) {
-                str2 = (bfcVar.b + " " + bfcVar.c).toLowerCase();
+                str2 = (dfcVar.b + " " + dfcVar.c).toLowerCase();
             }
-            boolean z = isEmpty || str2.contains(lowerCase) || ((str = bfcVar.a) != null && str.toLowerCase().startsWith(lowerCase));
+            boolean z = isEmpty || str2.contains(lowerCase) || ((str = dfcVar.a) != null && str.toLowerCase().startsWith(lowerCase));
             linearLayout.getChildAt(i2).setVisibility(z ? 0 : 8);
             if (z) {
                 i6++;

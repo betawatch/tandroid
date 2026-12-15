@@ -1,260 +1,419 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.media.projection.MediaProjectionManager;
-import android.text.Editable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.view.ViewConfiguration;
+import android.view.ViewParent;
+import android.view.animation.DecelerateInterpolator;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jc5 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vf5 b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final class jc5 implements wg9 {
+    public final x20 a;
+    public final ic5 b;
+    public final float c;
+    public float h;
+    public float i;
+    public int l;
+    public int m;
+    public byte e = 0;
+    public int f = -1;
+    public int g = -1;
+    public final long[] j = new long[6];
+    public final float[] k = new float[6];
+    public final float d = bm.M(48.0f);
 
-    public /* synthetic */ jc5(vf5 vf5Var, byte b) {
-        this.a = b;
-        this.b = vf5Var;
+    public jc5(x20 x20Var, ic5 ic5Var) {
+        this.a = x20Var;
+        this.b = ic5Var;
+        this.c = ViewConfiguration.get(x20Var.getContext()).getScaledTouchSlop();
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        int i = 2;
-        byte b2 = 1;
-        vf5 vf5Var = this.b;
-        switch (b) {
-            case 0:
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    if (sharedInstance.getVideoState(true) == 2) {
-                        sharedInstance.stopScreenCapture();
-                        break;
-                    } else {
-                        LaunchActivity launchActivity = vf5Var.X1;
-                        if (launchActivity != null) {
-                            vf5Var.X1.startActivityForResult(((MediaProjectionManager) launchActivity.getSystemService("media_projection")).createScreenCaptureIntent(), 520);
-                            break;
+    /* JADX WARN: Code restructure failed: missing block: B:102:0x00db, code lost:
+    
+        r6 = r6;
+        r17 = r5;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:99:0x00ff, code lost:
+    
+        if (r9 < r4.g) goto L57;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x0107 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:69:0x018d  */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x01b9  */
+    /* JADX WARN: Removed duplicated region for block: B:80:0x01da  */
+    /* JADX WARN: Removed duplicated region for block: B:89:0x01cc  */
+    /* JADX WARN: Removed duplicated region for block: B:93:0x0121 A[SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r5v34, types: [boolean] */
+    @Override // wg9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        byte b;
+        x20 x20Var;
+        float f;
+        float f2;
+        boolean z;
+        int topScrollOffset;
+        lg9 adapter;
+        nf9 fastScroll;
+        boolean z2;
+        int childCount;
+        int i;
+        int topScrollOffset2;
+        int top;
+        int i2;
+        ic5 ic5Var = this.b;
+        ekd ekdVar = ic5Var.b;
+        kc5 kc5Var = ic5Var.c;
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 1) {
+            if (actionMasked == 2) {
+                byte b2 = this.e;
+                if (b2 == 1 || b2 == 2) {
+                    int findPointerIndex = motionEvent.findPointerIndex(this.f);
+                    int findPointerIndex2 = motionEvent.findPointerIndex(this.g);
+                    if (findPointerIndex < 0 || findPointerIndex2 < 0) {
+                        e();
+                        return;
+                    }
+                    float hypot = (float) Math.hypot(motionEvent.getX(findPointerIndex) - motionEvent.getX(findPointerIndex2), motionEvent.getY(findPointerIndex) - motionEvent.getY(findPointerIndex2));
+                    float x = (motionEvent.getX(findPointerIndex2) + motionEvent.getX(findPointerIndex)) / 2.0f;
+                    float y = (motionEvent.getY(findPointerIndex2) + motionEvent.getY(findPointerIndex)) / 2.0f;
+                    byte b3 = this.e;
+                    float f3 = this.d;
+                    if (b3 != 1) {
+                        float max = Math.max(hypot, f3) / this.i;
+                        d((float) Math.log(max));
+                        if (ic5Var.e == 1) {
+                            kc5Var.n = x;
+                            kc5Var.o = y;
+                            ic5Var.k(true, ic5Var.i * max);
+                            return;
                         }
+                        return;
                     }
-                }
-                break;
-            case 1:
-                vf5Var.X2.p();
-                vf5Var.X1.t0(new mya());
-                vf5Var.dismiss();
-                break;
-            case 2:
-                ze2 ze2Var = vf5Var.P2;
-                if (ze2Var != null && ze2Var.w) {
-                    vf5Var.w1(vf5Var.D1.getTitleTextView());
-                    break;
-                }
-                break;
-            case 3:
-                be5 be5Var = vf5Var.w1;
-                if (be5Var.o()) {
-                    be5Var.k();
-                    break;
-                } else {
-                    be5Var.l();
-                    break;
-                }
-            case 4:
-                Editable text = vf5Var.w1.getText();
-                TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-                tL_textWithEntities.text = text.toString();
-                tL_textWithEntities.entities = qy6.d0(vf5Var.a).Y(new CharSequence[]{text}, true, true);
-                vf5Var.o1(tL_textWithEntities);
-                break;
-            case 5:
-                int A0 = vf5Var.A0();
-                if (A0 > 0 && A0 != Integer.MAX_VALUE) {
-                    vf5Var.F1.B0(0, A0, null);
-                }
-                be5 be5Var2 = vf5Var.w1;
-                fx3 fx3Var = be5Var2.a;
-                fx3Var.requestFocus();
-                lx3 lx3Var = be5Var2.Q;
-                if (lx3Var != null) {
-                    ((b32) ((ckd) lx3Var).a).w(fx3Var);
-                    break;
-                } else {
-                    bm.H3(fx3Var);
-                    break;
-                }
-                break;
-            case 6:
-                ze2 ze2Var2 = vf5Var.P2;
-                if (ze2Var2 != null && !ze2Var2.k()) {
-                    if (VoIPService.getSharedInstance() != null) {
-                        VoIPService.getSharedInstance().toggleSpeakerphoneOrShowRouteSheet(vf5Var.getContext(), false);
-                        break;
-                    }
-                } else {
-                    vf5Var.V0(false);
-                    break;
-                }
-                break;
-            case 7:
-                ze2 ze2Var3 = vf5Var.P2;
-                if (ze2Var3 != null && ze2Var3.w) {
-                    vf5Var.w1(vf5Var.D1.getTitleTextView());
-                    break;
-                }
-                break;
-            case 8:
-                ze2 ze2Var4 = vf5Var.P2;
-                if (ze2Var4 != null && ze2Var4.w) {
-                    vf5Var.w1(vf5Var.D1.getTitleTextView());
-                    break;
-                }
-                break;
-            case 9:
-                ArrayList arrayList = vf5Var.N3;
-                eb9 eb9Var = vf5Var.s4;
-                rd5 rd5Var = vf5Var.P3;
-                ex3 ex3Var = rd5Var.i0;
-                if (rd5Var.h0) {
-                    bm.r(ex3Var);
-                }
-                bm.g3(ex3Var, 3000L);
-                rd5Var.h0 = true;
-                VoIPService sharedInstance2 = VoIPService.getSharedInstance();
-                if (sharedInstance2 != null && sharedInstance2.getVideoState(false) == 2) {
-                    sharedInstance2.switchCamera();
-                    if (vf5Var.t4 == 18) {
-                        vf5Var.t4 = (byte) 39;
-                        eb9Var.L(39);
-                        eb9Var.start();
-                    } else {
-                        eb9Var.J(0, false, false);
-                        vf5Var.t4 = (byte) 18;
-                        eb9Var.L(18);
-                        eb9Var.start();
-                    }
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        wg5 wg5Var = (wg5) arrayList.get(i2);
-                        af2 af2Var = wg5Var.x;
-                        if (af2Var.a.self && !af2Var.b) {
-                            sg5 sg5Var = wg5Var.a;
-                            if (wg5Var.H0 == null) {
-                                wg5Var.I0 = false;
-                                ImageView imageView = wg5Var.x0;
-                                if (imageView == null) {
-                                    wg5Var.x0 = new ImageView(wg5Var.getContext());
-                                } else {
-                                    imageView.animate().cancel();
-                                }
-                                if (sg5Var.d.c.P) {
-                                    Bitmap bitmap = sg5Var.e.getBitmap(100, 100);
-                                    if (bitmap != null) {
-                                        Utilities.blurBitmap(bitmap, 3);
-                                        wg5Var.x0.setBackground(new BitmapDrawable(bitmap));
+                    if (Math.abs(hypot - this.h) > Math.max(this.c, this.h * 0.04f)) {
+                        x20 x20Var2 = ic5Var.a;
+                        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) ekdVar.a;
+                        if (ic5Var.e == 0 && ekdVar.G2()) {
+                            x20Var2.H0();
+                            ekdVar.H2(kc5Var);
+                            if (kc5Var.h <= 0) {
+                                b = 3;
+                                this.e = b;
+                                return;
+                            }
+                            int i3 = chatAttachAlertPhotoLayout.X0;
+                            x20 x20Var3 = chatAttachAlertPhotoLayout.Q;
+                            ic5Var.g = i3;
+                            ic5Var.f = i3;
+                            if (i3 >= 2 && i3 <= 6) {
+                                int childCount2 = x20Var2.getChildCount();
+                                int i4 = 0;
+                                while (true) {
+                                    if (i4 >= childCount2) {
+                                        x20Var = x20Var2;
+                                        f = 0.0f;
+                                        f2 = Float.NaN;
+                                        break;
                                     }
-                                    wg5Var.x0.setAlpha(0.0f);
-                                } else {
-                                    wg5Var.x0.setAlpha(1.0f);
+                                    f = 0.0f;
+                                    View childAt = x20Var2.getChildAt(i4);
+                                    boolean z3 = ChatAttachAlertPhotoLayout.W1;
+                                    int c1 = chatAttachAlertPhotoLayout.c1(childAt);
+                                    if (c1 == Integer.MIN_VALUE) {
+                                        x20Var = x20Var2;
+                                    } else {
+                                        if (c1 == -1) {
+                                            top = childAt.getTop();
+                                            break;
+                                        }
+                                        if (c1 == -2) {
+                                            top = childAt.getTop() + kc5Var.i;
+                                            break;
+                                        }
+                                        if (c1 >= 0) {
+                                            if (c1 < kc5Var.h) {
+                                                i2 = (kc5Var.g ? 1 : 0) + c1;
+                                                x20Var = x20Var2;
+                                                if (i2 >= 0) {
+                                                    float top2 = childAt.getTop();
+                                                    int i5 = ic5Var.f;
+                                                    f2 = top2 - (kc5Var.l(i5, c1) < 0 ? 0.0f : kc5Var.j(i5) * (r7 / i5));
+                                                }
+                                            }
+                                            x20Var = x20Var2;
+                                            i2 = -1;
+                                            if (i2 >= 0) {
+                                            }
+                                        } else {
+                                            if (c1 <= -3) {
+                                                i2 = (-3) - c1;
+                                                x20Var = x20Var2;
+                                            }
+                                            x20Var = x20Var2;
+                                            i2 = -1;
+                                            if (i2 >= 0) {
+                                            }
+                                        }
+                                    }
+                                    i4++;
+                                    x20Var2 = x20Var;
                                 }
-                                if (wg5Var.x0.getParent() == null) {
-                                    sg5Var.addView(wg5Var.x0);
+                                if (!Float.isNaN(f2)) {
+                                    hh9 M = x20Var3.M(0);
+                                    if (M != null) {
+                                        int top3 = M.a.getTop();
+                                        topScrollOffset2 = chatAttachAlertPhotoLayout.getTopScrollOffset();
+                                        if (top3 > topScrollOffset2) {
+                                            z = true;
+                                            topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
+                                            float max2 = Math.max(topScrollOffset + chatAttachAlertPhotoLayout.a1.c.i, f2);
+                                            float height = x20Var.getHeight();
+                                            kc5Var.k = z;
+                                            kc5Var.l = max2;
+                                            kc5Var.m = height;
+                                            kc5Var.n = x;
+                                            kc5Var.o = y;
+                                            kc5Var.p = ic5Var.f;
+                                            kc5Var.q = f2;
+                                            kc5Var.r = -1;
+                                            kc5Var.m(kc5Var.a[r1]);
+                                            ic5Var.i = kc5Var.w;
+                                            ic5Var.h = false;
+                                            ic5Var.e = (byte) 1;
+                                            ic5Var.i();
+                                            adapter = x20Var.getAdapter();
+                                            ic5Var.n = adapter;
+                                            if (adapter != null) {
+                                                adapter.B(ic5Var.v);
+                                            }
+                                            ic5Var.h();
+                                            chatAttachAlertPhotoLayout.Q.O0(true);
+                                            b32 b32Var = chatAttachAlertPhotoLayout.d;
+                                            chatAttachAlertPhotoLayout.Z0 = (!b32Var.m() || b32Var.o()) ? 4 : 3;
+                                            fastScroll = x20Var3.getFastScroll();
+                                            if (fastScroll.getAlpha() <= f) {
+                                                chatAttachAlertPhotoLayout.g0(f);
+                                                chatAttachAlertPhotoLayout.M1.addListener(new v5(ekdVar, fastScroll, (byte) 16));
+                                                z2 = false;
+                                            } else {
+                                                z2 = false;
+                                                fastScroll.setIsVisible(false);
+                                            }
+                                            chatAttachAlertPhotoLayout.h0();
+                                            childCount = x20Var3.getChildCount();
+                                            i = z2;
+                                            while (i < childCount) {
+                                                View childAt2 = x20Var3.getChildAt(i);
+                                                if (childAt2 instanceof wg8) {
+                                                    childAt2.setClipToOutline(z2);
+                                                }
+                                                i++;
+                                                z2 = false;
+                                            }
+                                            x20Var3.invalidate();
+                                            chatAttachAlertPhotoLayout.o();
+                                            x20Var.invalidate();
+                                            this.e = (byte) 2;
+                                            this.i = Math.max(hypot, f3);
+                                            this.l = 0;
+                                            this.m = 0;
+                                            d(0.0f);
+                                            return;
+                                        }
+                                    }
+                                    z = false;
+                                    topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
+                                    float max22 = Math.max(topScrollOffset + chatAttachAlertPhotoLayout.a1.c.i, f2);
+                                    float height2 = x20Var.getHeight();
+                                    kc5Var.k = z;
+                                    kc5Var.l = max22;
+                                    kc5Var.m = height2;
+                                    kc5Var.n = x;
+                                    kc5Var.o = y;
+                                    kc5Var.p = ic5Var.f;
+                                    kc5Var.q = f2;
+                                    kc5Var.r = -1;
+                                    kc5Var.m(kc5Var.a[r1]);
+                                    ic5Var.i = kc5Var.w;
+                                    ic5Var.h = false;
+                                    ic5Var.e = (byte) 1;
+                                    ic5Var.i();
+                                    adapter = x20Var.getAdapter();
+                                    ic5Var.n = adapter;
+                                    if (adapter != null) {
+                                    }
+                                    ic5Var.h();
+                                    chatAttachAlertPhotoLayout.Q.O0(true);
+                                    b32 b32Var2 = chatAttachAlertPhotoLayout.d;
+                                    chatAttachAlertPhotoLayout.Z0 = (!b32Var2.m() || b32Var2.o()) ? 4 : 3;
+                                    fastScroll = x20Var3.getFastScroll();
+                                    if (fastScroll.getAlpha() <= f) {
+                                    }
+                                    chatAttachAlertPhotoLayout.h0();
+                                    childCount = x20Var3.getChildCount();
+                                    i = z2;
+                                    while (i < childCount) {
+                                    }
+                                    x20Var3.invalidate();
+                                    chatAttachAlertPhotoLayout.o();
+                                    x20Var.invalidate();
+                                    this.e = (byte) 2;
+                                    this.i = Math.max(hypot, f3);
+                                    this.l = 0;
+                                    this.m = 0;
+                                    d(0.0f);
+                                    return;
                                 }
-                                ((FrameLayout.LayoutParams) wg5Var.x0.getLayoutParams()).gravity = 17;
-                                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                                wg5Var.H0 = ofFloat;
-                                ofFloat.addUpdateListener(new qg5(wg5Var, (byte) 1));
-                                wg5Var.H0.addListener(new ug5(wg5Var, (byte) 2));
-                                wg5Var.H0.setDuration(400L);
-                                wg5Var.H0.setInterpolator(f73.f);
-                                wg5Var.H0.start();
                             }
                         }
+                        b = 3;
+                        this.e = b;
+                        return;
                     }
-                    break;
+                    return;
                 }
-                break;
-            case 10:
-                if (vf5Var.T0() != 1) {
-                    i = 1;
-                } else {
-                    VoIPService sharedInstance3 = VoIPService.getSharedInstance();
-                    if (sharedInstance3 == null || !sharedInstance3.isBluetoothHeadsetConnected()) {
-                        i = 0;
+                return;
+            }
+            if (actionMasked != 3) {
+                if (actionMasked == 6) {
+                    int pointerId = motionEvent.getPointerId(motionEvent.getActionIndex());
+                    if (pointerId == this.f || pointerId == this.g) {
+                        e();
+                        return;
                     }
+                    return;
                 }
-                vf5Var.j5 = Integer.valueOf(i);
-                vf5Var.G1(true, true);
-                vf5Var.j5 = null;
-                bm.f3(new ox1(vf5Var, i, b2));
-                break;
-            case 11:
-                t7 t7Var = vf5Var.X2;
-                c8 c8Var = vf5Var.l3;
-                c8 c8Var2 = vf5Var.m3;
-                c8 c8Var3 = vf5Var.c3;
-                ze2 ze2Var5 = vf5Var.P2;
-                if (ze2Var5 != null && !vf5Var.P3.b) {
-                    if (ze2Var5.b.join_muted) {
-                        int i3 = eyb.Qg;
-                        c8Var.d(eyb.v0(null, i3, false), eyb.v0(null, i3, false));
-                        c8Var.setChecked(false);
-                        int i4 = eyb.fh;
-                        c8Var2.d(eyb.v0(null, i4, false), eyb.v0(null, i4, false));
-                        c8Var2.setChecked(true);
-                    } else {
-                        int i5 = eyb.fh;
-                        c8Var.d(eyb.v0(null, i5, false), eyb.v0(null, i5, false));
-                        c8Var.setChecked(true);
-                        int i6 = eyb.Qg;
-                        c8Var2.d(eyb.v0(null, i6, false), eyb.v0(null, i6, false));
-                        c8Var2.setChecked(false);
-                    }
-                    vf5Var.a2 = false;
-                    t7Var.u(1);
-                    t7Var.u(2);
-                    if (VoIPService.getSharedInstance() != null && (VoIPService.getSharedInstance().hasEarpiece() || VoIPService.getSharedInstance().isBluetoothHeadsetConnected())) {
-                        int currentAudioRoute = VoIPService.getSharedInstance().getCurrentAudioRoute();
-                        if (currentAudioRoute == 2) {
-                            c8Var3.setIcon(R.drawable.msg_voice_bluetooth);
-                            c8Var3.setSubtext(VoIPService.getSharedInstance().currentBluetoothDeviceName != null ? VoIPService.getSharedInstance().currentBluetoothDeviceName : ii6.M0(2131743057, null));
-                        } else {
-                            int i7 = R.drawable.msg_voice_phone;
-                            if (currentAudioRoute == 0) {
-                                if (VoIPService.getSharedInstance().isHeadsetPlugged()) {
-                                    i7 = R.drawable.msg_voice_headphones;
-                                }
-                                c8Var3.setIcon(i7);
-                                c8Var3.setSubtext(ii6.M0(VoIPService.getSharedInstance().isHeadsetPlugged() ? 2131743055 : 2131743054, null));
-                            } else if (currentAudioRoute == 1) {
-                                if (VoipAudioManager.get().isSpeakerphoneOn()) {
-                                    c8Var3.setIcon(R.drawable.msg_voice_speaker);
-                                    c8Var3.setSubtext(ii6.M0(2131743053, null));
-                                } else {
-                                    c8Var3.setIcon(R.drawable.msg_voice_phone);
-                                    c8Var3.setSubtext(ii6.M0(2131743054, null));
-                                }
-                            }
-                        }
-                    }
-                    vf5Var.z1();
-                    t7Var.U(null, null);
-                    break;
-                }
-                break;
-            default:
-                dh5.g0 = false;
-                vf5Var.dismiss();
-                break;
+                return;
+            }
         }
+        e();
+        if (ic5Var.e == 0) {
+            ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = (ChatAttachAlertPhotoLayout) ekdVar.a;
+            boolean z4 = ChatAttachAlertPhotoLayout.W1;
+            chatAttachAlertPhotoLayout2.U0();
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x007e, code lost:
+    
+        if (r8 != 3) goto L27;
+     */
+    @Override // wg9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
+        ic5 ic5Var = this.b;
+        ekd ekdVar = ic5Var.b;
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.e = (byte) 0;
+            byte b = ic5Var.e;
+            if (b == 2 || b == 1) {
+                ic5Var.e();
+            }
+            this.e = (byte) 3;
+            return true;
+        }
+        if (actionMasked == 1 || actionMasked == 3) {
+            this.e = (byte) 0;
+            return false;
+        }
+        if (actionMasked == 5 && this.e == 0 && motionEvent.getPointerCount() == 2) {
+            motionEvent.getX(0);
+            motionEvent.getX(1);
+            motionEvent.getY(0);
+            motionEvent.getY(1);
+            if (ic5Var.e == 0 && ekdVar.G2()) {
+                this.f = motionEvent.getPointerId(0);
+                this.g = motionEvent.getPointerId(1);
+                this.h = (float) Math.hypot(motionEvent.getX(0) - motionEvent.getX(1), motionEvent.getY(0) - motionEvent.getY(1));
+                this.e = (byte) 1;
+                ViewParent parent = this.a.getParent();
+                if (parent != null) {
+                    parent.requestDisallowInterceptTouchEvent(true);
+                }
+                ((ChatAttachAlertPhotoLayout) ekdVar.a).Q.O0(true);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void d(float f) {
+        this.j[this.m] = System.nanoTime();
+        int i = this.m;
+        this.k[i] = f;
+        this.m = (i + 1) % 6;
+        this.l = Math.min(6, this.l + 1);
+    }
+
+    public final void e() {
+        byte b = this.e;
+        if (b == 1) {
+            this.e = (byte) 3;
+            return;
+        }
+        if (b == 2) {
+            this.e = (byte) 3;
+            this.g = -1;
+            this.f = -1;
+            float f = 0.0f;
+            if (this.l >= 2) {
+                int i = (this.m + 5) % 6;
+                long[] jArr = this.j;
+                long j = jArr[i];
+                int i2 = i;
+                int i3 = 1;
+                while (i3 < this.l) {
+                    int i4 = ((i - i3) + 6) % 6;
+                    if (j - jArr[i4] > 100000000) {
+                        break;
+                    }
+                    i3++;
+                    i2 = i4;
+                }
+                long j2 = j - jArr[i2];
+                if (j2 >= 8000000 && System.nanoTime() - j <= 100000000) {
+                    float[] fArr = this.k;
+                    f = (fArr[i] - fArr[i2]) / (j2 / 1.0E9f);
+                }
+            }
+            ic5 ic5Var = this.b;
+            kc5 kc5Var = ic5Var.c;
+            if (ic5Var.e != 1) {
+                return;
+            }
+            int h = kc5Var.h((float) (Math.exp(Math.max(-0.4f, Math.min(0.4f, f * 0.12f))) * kc5Var.w));
+            ic5Var.e = (byte) 2;
+            ic5Var.j = h;
+            float f2 = kc5Var.w;
+            float f3 = kc5Var.a[h];
+            float log = (float) Math.log(f2);
+            float log2 = (float) Math.log(f3);
+            float abs = Math.abs(log2 - log);
+            if (abs < 0.002f) {
+                ic5Var.d();
+                return;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            ic5Var.k = ofFloat;
+            ofFloat.setDuration((long) Math.min(280.0f, (abs * 300.0f) + 160.0f));
+            ic5Var.k.setInterpolator(new DecelerateInterpolator(1.5f));
+            ic5Var.k.addUpdateListener(new nz1(ic5Var, log, log2, (byte) 5));
+            ic5Var.k.addListener(new sx4(ic5Var, (byte) 4));
+            ic5Var.k.start();
+        }
+    }
+
+    @Override // wg9
+    public final void c(boolean z) {
     }
 }

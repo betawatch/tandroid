@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class s33 {
     public String a;
@@ -9,7 +9,7 @@ public final class s33 {
     public s33(String str, String str2, byte b) {
         switch (b) {
             case 1:
-                l7f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+                n7f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
                 this.a = str;
                 this.b = (str2 == null || str2.length() <= 0) ? null : str2;
                 return;
@@ -23,24 +23,24 @@ public final class s33 {
                 if (str.length() > 0) {
                     return;
                 }
-                hi6.j("userId should not be empty");
+                ji6.j("userId should not be empty");
                 throw null;
         }
     }
 
-    public final o99 a() {
+    public final q99 a() {
         if ("first_party".equals(this.b)) {
-            hi6.j("Serialized doc id must be provided for first party products.");
+            ji6.j("Serialized doc id must be provided for first party products.");
             return null;
         }
         if (this.a == null) {
-            hi6.j("Product id must be provided.");
+            ji6.j("Product id must be provided.");
             return null;
         }
         if (this.b != null) {
-            return new o99(this);
+            return new q99(this);
         }
-        hi6.j("Product type must be provided.");
+        ji6.j("Product type must be provided.");
         return null;
     }
 }

@@ -1,37 +1,11 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public interface ir9 {
-    void E(jr9 jr9Var, View view);
+public final class ir9 implements bs9 {
+    public final /* synthetic */ mr9 a;
 
-    void F();
-
-    t06 G(View view);
-
-    void H();
-
-    void K(hr9 hr9Var, View view);
-
-    boolean a(float f);
-
-    void b(gv9 gv9Var, String str);
-
-    void i(int i);
-
-    void n();
-
-    void o();
-
-    void onContentChanged();
-
-    void r(zo9 zo9Var, boolean z);
-
-    void u();
-
-    void x(wl0 wl0Var);
-
-    void y(int i);
+    public ir9(mr9 mr9Var) {
+        this.a = mr9Var;
+    }
 }

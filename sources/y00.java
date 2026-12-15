@@ -4,7 +4,7 @@ import android.media.AudioAttributes;
 import android.os.Build;
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class y00 {
     public static final y00 i = new y00(0, 0, 1, 1, false, 0, true);
@@ -25,7 +25,7 @@ public final class y00 {
     public AudioAttributes h;
 
     static {
-        String str = pmc.a;
+        String str = smc.a;
         j = "0";
         k = "1";
         l = "2";

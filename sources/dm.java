@@ -5,7 +5,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class dm extends FrameLayout {
     public boolean a;
@@ -25,7 +25,7 @@ public final class dm extends FrameLayout {
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         jo joVar = this.d;
         jo joVar2 = this.c;
-        int E = dt8.E(42.0f, a.getCurrentActionBarHeight(), 2) + (this.a ? bm.m : 0);
+        int E = ft8.E(42.0f, a.getCurrentActionBarHeight(), 2) + (this.a ? bm.m : 0);
         int i5 = this.b;
         if (joVar.getVisibility() != 8) {
             joVar2.layout(i5, (bm.M(1.0f) + E) - joVar2.getPaddingTop(), joVar2.getMeasuredWidth() + i5, joVar2.getPaddingBottom() + ((bm.M(1.3f) + (joVar2.getTextHeight() + E)) - joVar2.getPaddingTop()));

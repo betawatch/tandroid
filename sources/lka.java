@@ -1,57 +1,80 @@
 // default package
 
-import java.util.Comparator;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.Iterator;
-import java.util.SortedSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class lka extends kka implements SortedSet {
-    @Override // java.util.SortedSet
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+public final class lka extends AbstractSet {
+    public final /* synthetic */ nv5 a;
+    public final /* synthetic */ nv5 b;
+
+    public lka(nv5 nv5Var, nv5 nv5Var2) {
+        this.a = nv5Var;
+        this.b = nv5Var2;
     }
 
-    @Override // java.util.SortedSet
-    public final Object first() {
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj) && this.b.contains(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        return this.a.containsAll(collection) && this.b.containsAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return Collections.disjoint(this.b, this.a);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        return new c16(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
         Iterator it = this.a.iterator();
-        it.getClass();
-        ks8 ks8Var = this.b;
-        ks8Var.getClass();
+        int i = 0;
         while (it.hasNext()) {
-            Object next = it.next();
-            if (ks8Var.apply(next)) {
-                return next;
+            if (this.b.contains(it.next())) {
+                i++;
             }
         }
-        h95.p();
-        return null;
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet headSet(Object obj) {
-        return new lka(((SortedSet) this.a).headSet(obj), this.b);
-    }
-
-    @Override // java.util.SortedSet
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
-            }
-            sortedSet = sortedSet.headSet(last);
-        }
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new lka(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet tailSet(Object obj) {
-        return new lka(((SortedSet) this.a).tailSet(obj), this.b);
+        return i;
     }
 }

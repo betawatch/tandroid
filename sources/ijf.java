@@ -1,30 +1,29 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ijf {
-    public final fjf a;
-    public final Integer b;
+public final class ijf implements sjf {
+    public final ArrayList a;
 
-    public /* synthetic */ ijf(sgc sgcVar) {
-        this.a = (fjf) sgcVar.b;
-        this.b = (Integer) sgcVar.c;
+    public ijf(Context context, bjf bjfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        bjfVar.getClass();
+        arrayList.add(new kkf(context, bjfVar));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // sjf
+    public final void a(oy oyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((sjf) obj).a(oyVar);
         }
-        if (!(obj instanceof ijf)) {
-            return false;
-        }
-        ijf ijfVar = (ijf) obj;
-        return j6f.a(this.a, ijfVar.a) && j6f.a(this.b, ijfVar.b) && j6f.a(null, null) && j6f.a(null, null);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

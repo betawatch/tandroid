@@ -1,104 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class upb extends ActionMode {
-    public final Context a;
-    public final i9 b;
+public final class upb implements tpb, Serializable {
+    public final transient Object a = new Object();
+    public final tpb b;
+    public volatile transient boolean c;
+    public transient Object d;
 
-    public upb(Context context, i9 i9Var) {
-        this.a = context;
-        this.b = i9Var;
+    public upb(tpb tpbVar) {
+        this.b = tpbVar;
     }
 
-    @Override // android.view.ActionMode
-    public final void finish() {
-        this.b.b();
+    @Override // tpb
+    public final Object get() {
+        if (!this.c) {
+            synchronized (this.a) {
+                if (!this.c) {
+                    Object obj = this.b.get();
+                    this.d = obj;
+                    this.c = true;
+                    return obj;
+                }
+            }
+        }
+        return this.d;
     }
 
-    @Override // android.view.ActionMode
-    public final View getCustomView() {
-        return this.b.c();
-    }
-
-    @Override // android.view.ActionMode
-    public final Menu getMenu() {
-        return new j97(this.a, this.b.d());
-    }
-
-    @Override // android.view.ActionMode
-    public final MenuInflater getMenuInflater() {
-        return this.b.e();
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getSubtitle() {
-        return this.b.f();
-    }
-
-    @Override // android.view.ActionMode
-    public final Object getTag() {
-        return this.b.b;
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getTitle() {
-        return this.b.g();
-    }
-
-    @Override // android.view.ActionMode
-    public final boolean getTitleOptionalHint() {
-        return this.b.a;
-    }
-
-    @Override // android.view.ActionMode
-    public final void invalidate() {
-        this.b.h();
-    }
-
-    @Override // android.view.ActionMode
-    public final boolean isTitleOptional() {
-        return this.b.i();
-    }
-
-    @Override // android.view.ActionMode
-    public final void setCustomView(View view) {
-        this.b.l(view);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(CharSequence charSequence) {
-        this.b.n(charSequence);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTag(Object obj) {
-        this.b.b = obj;
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(CharSequence charSequence) {
-        this.b.p(charSequence);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitleOptionalHint(boolean z) {
-        this.b.q(z);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(int i) {
-        this.b.m(i);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(int i) {
-        this.b.o(i);
+    public final String toString() {
+        Object obj;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (this.c) {
+            obj = "<supplier that returned " + this.d + ">";
+        } else {
+            obj = this.b;
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

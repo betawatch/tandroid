@@ -4,7 +4,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class zi4 extends oa {
     public final /* synthetic */ aj4 d;
@@ -13,66 +13,66 @@ public final class zi4 extends oa {
         this.d = aj4Var;
     }
 
-    @Override // dg9
-    public final boolean D(fh9 fh9Var) {
-        int i = fh9Var.f;
+    @Override // fg9
+    public final boolean D(hh9 hh9Var) {
+        int i = hh9Var.f;
         return i == 8 || i == 7;
     }
 
-    public final jg9 F() {
+    public final lg9 F() {
         return this.d.j1.getAdapter();
     }
 
-    @Override // jg9
+    @Override // lg9
     public final int b() {
         return this.d.V1.size();
     }
 
-    @Override // jg9
+    @Override // lg9
     public final int d(int i) {
         return ((ej4) this.d.V1.get(i)).a;
     }
 
-    @Override // jg9
+    @Override // lg9
     public final void f() {
         F().f();
     }
 
-    @Override // jg9
+    @Override // lg9
     public final void g(int i) {
         F().g(i + 1);
     }
 
-    @Override // jg9
+    @Override // lg9
     public final void j(int i, int i2) {
         F().j(i + 1, i2);
     }
 
-    @Override // jg9
+    @Override // lg9
     public final void m(int i, int i2) {
         F().m(i + 1, i2);
     }
 
-    @Override // jg9
+    @Override // lg9
     public final void n(int i, int i2, Object obj) {
         F().n(i + 1, i2, obj);
     }
 
-    @Override // jg9
+    @Override // lg9
     public final void p(int i, int i2) {
         F().p(i + 1, i2);
     }
 
-    @Override // jg9
+    @Override // lg9
     public final void q(int i, int i2) {
         F().q(i + 1, i2);
     }
 
-    @Override // jg9
-    public final void t(fh9 fh9Var, int i) {
+    @Override // lg9
+    public final void t(hh9 hh9Var, int i) {
         int i2;
-        int i3 = fh9Var.f;
-        View view = fh9Var.a;
+        int i3 = hh9Var.f;
+        View view = hh9Var.a;
         ArrayList arrayList = this.d.V1;
         ej4 ej4Var = (ej4) arrayList.get(i);
         int i4 = i + 1;
@@ -82,14 +82,14 @@ public final class zi4 extends oa {
             return;
         }
         if (i3 == 6 || i3 == 3) {
-            ovb ovbVar = (ovb) view;
+            qvb qvbVar = (qvb) view;
             if (i3 == 6) {
-                ovbVar.setFixedSize(0);
-                ovbVar.setText(ej4Var.d);
+                qvbVar.setFixedSize(0);
+                qvbVar.setText(ej4Var.d);
                 return;
             } else {
-                ovbVar.setFixedSize(12);
-                ovbVar.setText("");
+                qvbVar.setFixedSize(12);
+                qvbVar.setText("");
                 return;
             }
         }
@@ -97,30 +97,30 @@ public final class zi4 extends oa {
             return;
         }
         wi4 wi4Var = (wi4) view;
-        wi4Var.a.setText(ii6.M0(2131751673, null));
+        wi4Var.a.setText(ki6.M0(2131751673, null));
         if (wi4Var.c != z) {
             wi4Var.c = z;
             wi4Var.setWillNotDraw(!z);
         }
     }
 
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        View ovbVar;
+    @Override // lg9
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        View qvbVar;
         aj4 aj4Var = this.d;
         if (i == 8) {
-            ovbVar = new wi4(aj4Var.getContext());
-            gzb.h(eyb.b5, null, ovbVar);
+            qvbVar = new wi4(aj4Var.getContext());
+            izb.h(gyb.b5, null, qvbVar);
         } else if (i == 7) {
             yi4 yi4Var = new yi4(this, aj4Var.getContext(), aj4Var.a, aj4Var.P1.a);
-            gzb.h(eyb.b5, null, yi4Var);
-            ovbVar = yi4Var;
+            izb.h(gyb.b5, null, yi4Var);
+            qvbVar = yi4Var;
         } else if (i == 6 || i == 3) {
-            ovbVar = new ovb(aj4Var.getContext());
-            gzb.h(eyb.U6, null, ovbVar);
+            qvbVar = new qvb(aj4Var.getContext());
+            izb.h(gyb.U6, null, qvbVar);
         } else {
-            ovbVar = new kd(aj4Var, aj4Var.getContext());
+            qvbVar = new kd(aj4Var, aj4Var.getContext());
         }
-        return new of9(ovbVar);
+        return new qf9(qvbVar);
     }
 }

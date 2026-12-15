@@ -1,108 +1,56 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
 import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public abstract class ol5 extends tjc {
-    public final int Q;
-    public final ArrayList R;
-    public boolean S;
-    public qfb T;
-    public boolean U;
-    public boolean V;
-    public int W;
-    public int X;
-    public boolean Y;
-    public int Z;
-    public String a0;
-    public String b0;
-    public int c0;
-    public wc5 d0;
-    public final boolean[] e0;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class ol5 {
+    public final int c;
+    public o2c e;
+    public boolean f;
+    public int g;
+    public int h;
+    public TLRPC.Peer i;
+    public String k;
+    public int l;
+    public int m;
+    public boolean n;
+    public final ArrayList a = new ArrayList();
+    public final HashMap b = new HashMap();
+    public int d = -1;
+    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
 
-    public ol5(eg9 eg9Var, Activity activity, int i) {
-        super(eg9Var, activity, i, 0, false, null, null);
-        this.R = new ArrayList();
-        this.W = 0;
-        this.X = -1;
-        this.e0 = new boolean[1];
-        this.w = new hy4((Object) this, (byte) 12);
-        this.Q = i;
+    public ol5(int i) {
+        this.c = i;
     }
 
-    public static String Y(String str, boolean[] zArr) {
-        if (zArr != null) {
-            zArr[0] = false;
+    public final void a() {
+        if (this.d >= 0) {
+            ConnectionsManager.getInstance(this.c).cancelRequest(this.d, true);
+            this.d = -1;
         }
-        if (str == null || str.isEmpty()) {
-            return null;
+        o2c o2cVar = this.e;
+        if (o2cVar != null) {
+            o2cVar.run();
+            this.e = null;
         }
-        String trim = str.trim();
-        if (trim.length() <= 1) {
-            return null;
-        }
-        if ((trim.charAt(0) != '#' && trim.charAt(0) != '$') || trim.indexOf(64) >= 0) {
-            return null;
-        }
-        if (zArr != null) {
-            zArr[0] = trim.charAt(0) == '$';
-        }
-        return trim.substring(1);
+        this.a.clear();
+        this.b.clear();
+        this.g = 0;
+        this.h = 0;
+        this.i = null;
+        this.j = 2147483637;
+        this.k = null;
+        this.l = 0;
+        this.m = 0;
+        this.n = false;
     }
 
-    public final void W() {
-        qfb qfbVar = this.T;
-        if (qfbVar != null && qfbVar.I != 0) {
-            ConnectionsManager.getInstance(qfbVar.c).cancelRequest(qfbVar.I, true);
-            qfbVar.I = 0;
-        }
-        this.S = false;
-        if (this.X >= 0) {
-            ConnectionsManager.getInstance(this.Q).cancelRequest(this.X, true);
-            this.X = -1;
-        }
-        bm.r(this.d0);
-        this.W++;
-        this.V = false;
-    }
-
-    public final void X() {
-        eg9 eg9Var;
-        if (TextUtils.isEmpty(this.a0) || this.Y || this.V || (eg9Var = this.d) == null) {
-            return;
-        }
-        for (int i = 0; i < eg9Var.getChildCount(); i++) {
-            if (eg9Var.getChildAt(i) instanceof ro4) {
-                Z(this.a0);
-                return;
-            }
-        }
-    }
-
-    public final void Z(String str) {
-        this.a0 = str;
-        String Y = Y(str, this.e0);
-        if (!TextUtils.equals(this.b0, Y)) {
-            this.R.clear();
-            this.Y = false;
-            this.Z = 0;
-            W();
-        } else if (this.V) {
-            return;
-        }
-        int i = this.W + 1;
-        this.W = i;
-        if (Y == null) {
-            return;
-        }
-        this.V = true;
-        O(true);
-        wc5 wc5Var = new wc5(this, i, Y, (byte) 2);
-        this.d0 = wc5Var;
-        bm.g3(wc5Var, 300L);
+    public final int b() {
+        int i = this.l >= this.a.size() - 1 ? 0 : 1;
+        return this.l > 0 ? i | 2 : i;
     }
 }

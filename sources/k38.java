@@ -1,38 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
+import android.database.DataSetObservable;
+import android.database.DataSetObserver;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class k38 extends TextView {
-    public final /* synthetic */ l38 a;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class k38 {
+    public final DataSetObservable a = new DataSetObservable();
+    public DataSetObserver b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k38(l38 l38Var, Context context, int i) {
-        super(context);
-        this.a = l38Var;
+    public void a(rsc rscVar, Object obj) {
+        rscVar.removeView(((jw) obj).b);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        l38 l38Var = this.a;
-        if (l38Var.e.getAdapter() instanceof j44) {
-            ((j44) l38Var.e.getAdapter()).getClass();
+    public abstract int b();
+
+    public int c(Object obj) {
+        return -1;
+    }
+
+    public CharSequence d(int i) {
+        return null;
+    }
+
+    public abstract Object e(rsc rscVar, int i);
+
+    public boolean f(View view, Object obj) {
+        return ((jw) obj).b == view;
+    }
+
+    public void g() {
+        synchronized (this) {
+            DataSetObserver dataSetObserver = this.b;
+            if (dataSetObserver != null) {
+                dataSetObserver.onChanged();
+            }
+        }
+        this.a.notifyChanged();
+    }
+
+    public final void i(DataSetObserver dataSetObserver) {
+        synchronized (this) {
+            this.b = dataSetObserver;
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void setSelected(boolean z) {
-        super.setSelected(z);
-        Drawable background = getBackground();
-        l38 l38Var = this.a;
-        if (background != null) {
-            eyb.F1(background, l38Var.b(z ? 0.1f : 0.05f), true);
-        }
-        setTextColor(l38Var.b(z ? 0.8f : 0.6f));
+    public void h(int i) {
     }
 }

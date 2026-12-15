@@ -10,9 +10,9 @@ import java.util.HashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class y14 extends a4a {
+public abstract class y14 extends c4a {
     public static final int[] e0 = {R.drawable.msg_emoji_smiles, R.drawable.msg_emoji_cat, R.drawable.msg_emoji_food, R.drawable.msg_emoji_activities, R.drawable.msg_emoji_travel, R.drawable.msg_emoji_objects, R.drawable.msg_emoji_other, R.drawable.msg_emoji_flags};
     public static final int[] f0 = {R.raw.msg_emoji_smiles, R.raw.msg_emoji_cat, R.raw.msg_emoji_food, R.raw.msg_emoji_activities, R.raw.msg_emoji_travel, R.raw.msg_emoji_objects, R.raw.msg_emoji_other, R.raw.msg_emoji_flags};
     public final v14 E;
@@ -41,14 +41,14 @@ public abstract class y14 extends a4a {
     public final boolean h;
     public boolean n;
     public gn r;
-    public final ayb s;
+    public final cyb s;
     public final boolean w;
     public final v14 x;
     public final v14 y;
 
-    public y14(Context context, ayb aybVar, boolean z, boolean z2, boolean z3, boolean z4, int i, Runnable runnable, int i2, boolean z5) {
+    public y14(Context context, cyb cybVar, boolean z, boolean z2, boolean z3, boolean z4, int i, Runnable runnable, int i2, boolean z5) {
         super(context);
-        this.h = !glc.h(glc.t0).p();
+        this.h = !ilc.h(ilc.t0).p();
         this.n = true;
         this.H = new HashMap();
         this.K = 0.0f;
@@ -65,7 +65,7 @@ public abstract class y14 extends a4a {
         this.c0 = true;
         this.d0 = 11.0f;
         this.w = z4;
-        this.s = aybVar;
+        this.s = cybVar;
         this.R = runnable;
         this.T = i;
         this.Q = i2;
@@ -82,7 +82,7 @@ public abstract class y14 extends a4a {
             v14 v14Var = new v14(this, context, R.drawable.msg_emoji_stickers, false);
             this.x = v14Var;
             linearLayout.addView(v14Var);
-            v14Var.setContentDescription(ii6.M0(2131754751, null));
+            v14Var.setContentDescription(ki6.M0(2131754751, null));
         }
         int i3 = i == 6 ? R.drawable.emoji_love : i == 3 ? R.drawable.msg_emoji_smiles : R.drawable.msg_emoji_recent;
         if (z) {
@@ -90,7 +90,7 @@ public abstract class y14 extends a4a {
             v14 v14Var2 = new v14(this, context, i3, false);
             this.y = v14Var2;
             linearLayout2.addView(v14Var2);
-            v14Var2.setContentDescription(ii6.M0(2131746003, null));
+            v14Var2.setContentDescription(ki6.M0(2131746003, null));
             v14Var2.a = -934918565L;
         }
         if (z2) {
@@ -98,7 +98,7 @@ public abstract class y14 extends a4a {
             v14 v14Var3 = new v14(this, context, R.drawable.msg_emoji_gem, false);
             this.E = v14Var3;
             linearLayout3.addView(v14Var3);
-            v14Var3.setContentDescription(ii6.M0(2131751134, null));
+            v14Var3.setContentDescription(ki6.M0(2131751134, null));
             v14Var3.setAlpha(0.0f);
             v14Var3.a = 98352451L;
         }
@@ -126,7 +126,7 @@ public abstract class y14 extends a4a {
             v14 v14Var5 = new v14(this, context, R.drawable.smiles_tab_settings, true);
             this.F = v14Var5;
             linearLayout5.addView(v14Var5);
-            v14Var5.setContentDescription(ii6.M0(2131745129, null));
+            v14Var5.setContentDescription(ki6.M0(2131745129, null));
             v14Var5.a = 1434631203L;
             v14Var5.setAlpha(0.0f);
         }
@@ -136,21 +136,21 @@ public abstract class y14 extends a4a {
     public static String f(int i) {
         switch (i) {
             case 0:
-                return ii6.M0(2131751154, null);
+                return ki6.M0(2131751154, null);
             case 1:
-                return ii6.M0(2131751153, null);
+                return ki6.M0(2131751153, null);
             case 2:
-                return ii6.M0(2131751152, null);
+                return ki6.M0(2131751152, null);
             case 3:
-                return ii6.M0(2131751151, null);
+                return ki6.M0(2131751151, null);
             case 4:
-                return ii6.M0(2131751150, null);
+                return ki6.M0(2131751150, null);
             case 5:
-                return ii6.M0(2131751149, null);
+                return ki6.M0(2131751149, null);
             case 6:
-                return ii6.M0(2131751148, null);
+                return ki6.M0(2131751148, null);
             case 7:
-                return ii6.M0(2131751147, null);
+                return ki6.M0(2131751147, null);
             default:
                 return null;
         }
@@ -165,7 +165,7 @@ public abstract class y14 extends a4a {
     }
 
     public ColorFilter getEmojiColorFilter() {
-        return eyb.l0(this.s);
+        return gyb.l0(this.s);
     }
 
     public abstract boolean h(int i);
@@ -277,12 +277,12 @@ public abstract class y14 extends a4a {
 
     public final int k() {
         boolean z = this.P;
-        ayb aybVar = this.s;
+        cyb cybVar = this.s;
         if (z) {
-            return hp2.o(eyb.u0(eyb.Fl, aybVar), 12);
+            return hp2.o(gyb.u0(gyb.Fl, cybVar), 12);
         }
         int i = this.T;
-        return (i == 5 || i == 7) ? eyb.p1(0.09f, this.Q) : eyb.p1(0.18f, eyb.u0(eyb.yf, aybVar));
+        return (i == 5 || i == 7) ? gyb.p1(0.09f, this.Q) : gyb.p1(0.18f, gyb.u0(gyb.yf, cybVar));
     }
 
     public final void l(boolean z) {
@@ -296,7 +296,7 @@ public abstract class y14 extends a4a {
                     v14Var.setAlpha(z ? 1.0f : 0.0f);
                 } else {
                     v14Var.setVisibility(0);
-                    v14Var.animate().alpha(z ? 1.0f : 0.0f).setDuration(200L).setInterpolator(f73.h).withEndAction(new elc((byte) 16, this, z)).start();
+                    v14Var.animate().alpha(z ? 1.0f : 0.0f).setDuration(200L).setInterpolator(f73.h).withEndAction(new glc((byte) 16, this, z)).start();
                 }
                 this.b.requestLayout();
                 this.a0 = false;
@@ -411,7 +411,7 @@ public abstract class y14 extends a4a {
         boolean z2;
         TLRPC.Document document;
         if (this.w) {
-            if (!this.c0 || qy6.d0(glc.t0).X[5]) {
+            if (!this.c0 || sy6.d0(ilc.t0).X[5]) {
                 this.c0 = false;
                 if (arrayList == null) {
                     return;
@@ -426,7 +426,7 @@ public abstract class y14 extends a4a {
                 }
                 arrayList.size();
                 e();
-                boolean z3 = glc.h(glc.t0).p() || d();
+                boolean z3 = ilc.h(ilc.t0).p() || d();
                 ArrayList arrayList2 = new ArrayList();
                 int i6 = 0;
                 while (i6 < Math.max(arrayList.size(), i5)) {
@@ -554,7 +554,7 @@ public abstract class y14 extends a4a {
                 if (v14Var6 != null) {
                     v14Var6.bringToFront();
                     if (v14Var6.getAlpha() < 1.0f) {
-                        v14Var6.animate().alpha(1.0f).setDuration(bp5.d() ? 0L : 200L).setInterpolator(f73.f).start();
+                        v14Var6.animate().alpha(1.0f).setDuration(dp5.d() ? 0L : 200L).setInterpolator(f73.f).start();
                     }
                 }
                 for (int i9 = 0; i9 < arrayList2.size(); i9++) {

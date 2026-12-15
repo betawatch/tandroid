@@ -1,72 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.view.Surface;
+import android.view.Choreographer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class kpc {
-    public final Context a;
-    public boolean b;
-    public hpc c;
-    public boolean d;
-    public Surface e;
-    public float f;
-    public float g;
-    public float h = 1.0f;
-    public int i = 0;
-    public long j;
-    public long k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public long p;
-    public long q;
-
-    public kpc(Context context) {
-        this.a = context;
-    }
-
+public final class kpc extends jpc implements Choreographer.FrameCallback {
+    @Override // jpc
     public final void a() {
-        Surface surface;
-        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || this.g == 0.0f || !surface.isValid()) {
-            return;
+        long j;
+        this.b.registerDisplayListener(this, smc.q(null));
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallback(this);
+        if (this.b.getDisplay(0) != null) {
+            j = (long) (1.0E9d / r0.getRefreshRate());
+        } else {
+            nqd.f("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+            j = -9223372036854775807L;
         }
-        this.g = 0.0f;
-        xta.x(this.e, 0.0f);
+        this.d = j;
     }
 
+    @Override // jpc
     public final void b() {
-        this.o = -1L;
-        this.l = -1L;
-        this.n = -9223372036854775807L;
-        this.j = 0L;
-        this.k = 0L;
+        this.b.unregisterDisplayListener(this);
+        this.a.removeFrameCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
     }
 
-    public final void c(boolean z) {
-        Surface surface;
-        float f;
-        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || !surface.isValid()) {
-            return;
-        }
-        if (this.d) {
-            float f2 = this.f;
-            if (f2 != -1.0f) {
-                f = f2 * this.h;
-                if (z && this.g == f) {
-                    return;
-                }
-                this.g = f;
-                xta.x(this.e, f);
+    @Override // android.view.Choreographer.FrameCallback
+    public final void doFrame(long j) {
+        this.c = j;
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallbackDelayed(this, 500L);
+    }
+
+    @Override // android.hardware.display.DisplayManager.DisplayListener
+    public final void onDisplayChanged(int i) {
+        long j;
+        if (i == 0) {
+            this.a.removeFrameCallback(this);
+            this.a.postFrameCallback(this);
+            if (this.b.getDisplay(0) != null) {
+                j = (long) (1.0E9d / r5.getRefreshRate());
+            } else {
+                nqd.f("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+                j = -9223372036854775807L;
             }
+            this.d = j;
         }
-        f = 0.0f;
-        if (z) {
-        }
-        this.g = f;
-        xta.x(this.e, f);
     }
 }

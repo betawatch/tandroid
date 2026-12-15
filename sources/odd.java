@@ -1,37 +1,115 @@
 // default package
 
-import android.view.WindowInsets;
+import android.os.Build;
+import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class odd {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 == 1) {
-                    statusBars = WindowInsets.Type.statusBars();
-                } else if (i3 == 2) {
-                    statusBars = WindowInsets.Type.navigationBars();
-                } else if (i3 == 4) {
-                    statusBars = WindowInsets.Type.captionBar();
-                } else if (i3 == 8) {
-                    statusBars = WindowInsets.Type.ime();
-                } else if (i3 == 16) {
-                    statusBars = WindowInsets.Type.systemGestures();
-                } else if (i3 == 32) {
-                    statusBars = WindowInsets.Type.mandatorySystemGestures();
-                } else if (i3 == 64) {
-                    statusBars = WindowInsets.Type.tappableElement();
-                } else if (i3 == 128) {
-                    statusBars = WindowInsets.Type.displayCutout();
-                } else if (i3 == 512) {
-                    statusBars = WindowInsets.Type.systemOverlays();
-                }
-                i2 |= statusBars;
-            }
+public class odd {
+    public static final rdd b;
+    public final rdd a;
+
+    static {
+        int i = Build.VERSION.SDK_INT;
+        b = (i >= 34 ? new gdd() : i >= 30 ? new fdd() : i >= 29 ? new edd() : new ddd()).b().a.a().a.b().a.c();
+    }
+
+    public odd(rdd rddVar) {
+        this.a = rddVar;
+    }
+
+    public rdd a() {
+        return this.a;
+    }
+
+    public rdd b() {
+        return this.a;
+    }
+
+    public rdd c() {
+        return this.a;
+    }
+
+    public cs3 e() {
+        return null;
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return i2;
+        if (!(obj instanceof odd)) {
+            return false;
+        }
+        odd oddVar = (odd) obj;
+        return o() == oddVar.o() && n() == oddVar.n() && Objects.equals(k(), oddVar.k()) && Objects.equals(i(), oddVar.i()) && Objects.equals(e(), oddVar.e());
+    }
+
+    public xw5 f(int i) {
+        return xw5.e;
+    }
+
+    public xw5 g(int i) {
+        if ((i & 8) == 0) {
+            return xw5.e;
+        }
+        ji6.j("Unable to query the maximum insets for IME");
+        return null;
+    }
+
+    public xw5 h() {
+        return k();
+    }
+
+    public int hashCode() {
+        return Objects.hash(Boolean.valueOf(o()), Boolean.valueOf(n()), k(), i(), e());
+    }
+
+    public xw5 i() {
+        return xw5.e;
+    }
+
+    public xw5 j() {
+        return k();
+    }
+
+    public xw5 k() {
+        return xw5.e;
+    }
+
+    public xw5 l() {
+        return k();
+    }
+
+    public rdd m(int i, int i2, int i3, int i4) {
+        return b;
+    }
+
+    public boolean n() {
+        return false;
+    }
+
+    public boolean o() {
+        return false;
+    }
+
+    public boolean p(int i) {
+        return true;
+    }
+
+    public void d(View view) {
+    }
+
+    public void q(xw5[] xw5VarArr) {
+    }
+
+    public void r(rdd rddVar) {
+    }
+
+    public void s(xw5 xw5Var) {
+    }
+
+    public void t(int i) {
     }
 }

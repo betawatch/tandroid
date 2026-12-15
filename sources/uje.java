@@ -1,14 +1,26 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class uje extends zje implements Serializable {
-    public final byte[] b;
+public enum uje {
+    b(Void.class),
+    c(Integer.class),
+    d(Long.class),
+    e(Float.class),
+    f(Double.class),
+    h(Boolean.class),
+    n(String.class),
+    r(uae.class),
+    s(Integer.class),
+    w(Object.class);
 
-    public uje(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
+    public final Class a;
+
+    static {
+        uae uaeVar = uae.c;
+    }
+
+    uje(Class cls) {
+        this.a = cls;
     }
 }

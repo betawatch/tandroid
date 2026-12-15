@@ -1,6 +1,6 @@
 package com.google.android.recaptcha;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class RecaptchaAction {
     public static final Companion Companion = new Companion(null);
@@ -35,7 +35,7 @@ public final class RecaptchaAction {
         if (this == obj) {
             return true;
         }
-        return (obj instanceof RecaptchaAction) && ey5.a(this.action, ((RecaptchaAction) obj).action);
+        return (obj instanceof RecaptchaAction) && gy5.a(this.action, ((RecaptchaAction) obj).action);
     }
 
     public final String getAction() {
@@ -50,7 +50,7 @@ public final class RecaptchaAction {
         return o40.l(new StringBuilder("RecaptchaAction(action="), this.action, ")");
     }
 
-    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
     public static final class Companion {
         private Companion() {
         }

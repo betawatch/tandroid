@@ -1,26 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class f85 implements smc {
+public final /* synthetic */ class f85 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ smc b;
+    public final /* synthetic */ vmc b;
+    public final /* synthetic */ Exception c;
 
-    public /* synthetic */ f85(smc smcVar, byte b) {
+    public /* synthetic */ f85(vmc vmcVar, Exception exc, byte b) {
         this.a = b;
-        this.b = smcVar;
+        this.b = vmcVar;
+        this.c = exc;
     }
 
-    @Override // smc
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        smc smcVar = this.b;
+        Exception exc = this.c;
+        vmc vmcVar = this.b;
         switch (b) {
             case 0:
-                smcVar.a((z85) obj, (String) obj2);
+                vmcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
+                break;
+            case 1:
+                vmcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
+                break;
+            case 2:
+                vmcVar.a(null, exc.getMessage());
                 break;
             default:
-                smcVar.a((Long) obj, (Boolean) obj2);
+                vmcVar.a(null, exc.getMessage());
                 break;
         }
     }

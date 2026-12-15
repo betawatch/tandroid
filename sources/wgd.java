@@ -1,42 +1,34 @@
 // default package
 
-import android.os.Looper;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.locks.ReentrantLock;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class wgd implements ph0 {
-    public final WeakReference a;
-    public final ap b;
-    public final boolean c;
+public final class wgd extends khd {
+    public final /* synthetic */ byte b = 1;
+    public final /* synthetic */ Object c;
 
-    public wgd(bhd bhdVar, ap apVar, boolean z) {
-        this.a = new WeakReference(bhdVar);
-        this.b = apVar;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wgd(xgd xgdVar, xgd xgdVar2) {
+        super(xgdVar2);
+        this.c = xgdVar;
     }
 
-    @Override // ph0
-    public final void a(mv2 mv2Var) {
-        bhd bhdVar = (bhd) this.a.get();
-        if (bhdVar == null) {
-            return;
+    @Override // khd
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((xgd) obj).J0(1);
+                break;
+            default:
+                ((ph0) obj).a(new mv2(16, null, null));
+                break;
         }
-        ReentrantLock reentrantLock = bhdVar.b;
-        l7f.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", Looper.myLooper() == bhdVar.a.o.h);
-        reentrantLock.lock();
-        try {
-            if (bhdVar.i(0)) {
-                if (!mv2Var.c()) {
-                    bhdVar.d(mv2Var, this.b, this.c);
-                }
-                if (bhdVar.j()) {
-                    bhdVar.b();
-                }
-            }
-        } finally {
-            reentrantLock.unlock();
-        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wgd(ahd ahdVar, jhd jhdVar, ph0 ph0Var) {
+        super(jhdVar);
+        this.c = ph0Var;
     }
 }

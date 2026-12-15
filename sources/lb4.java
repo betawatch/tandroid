@@ -5,22 +5,22 @@ import android.view.View;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class lb4 implements TextView.OnEditorActionListener {
     public final /* synthetic */ kb4 a;
     public final /* synthetic */ int b;
-    public final /* synthetic */ bb7 c;
+    public final /* synthetic */ db7 c;
     public final /* synthetic */ boolean d;
     public final /* synthetic */ de[] e;
     public final /* synthetic */ View f;
     public final /* synthetic */ ob4 g;
 
-    public lb4(ob4 ob4Var, kb4 kb4Var, int i, bb7 bb7Var, boolean z, de[] deVarArr, View view) {
+    public lb4(ob4 ob4Var, kb4 kb4Var, int i, db7 db7Var, boolean z, de[] deVarArr, View view) {
         this.g = ob4Var;
         this.a = kb4Var;
         this.b = i;
-        this.c = bb7Var;
+        this.c = db7Var;
         this.d = z;
         this.e = deVarArr;
         this.f = view;
@@ -39,7 +39,7 @@ public final class lb4 implements TextView.OnEditorActionListener {
         TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
         CharSequence[] charSequenceArr = {kb4Var.getText()};
         ob4 ob4Var = this.g;
-        tL_textWithEntities.entities = qy6.d0(ob4Var.a).Y(charSequenceArr, true, true);
+        tL_textWithEntities.entities = sy6.d0(ob4Var.a).Y(charSequenceArr, true, true);
         CharSequence charSequence = charSequenceArr[0];
         tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
         ob4Var.a(this.c, tL_textWithEntities, this.d);

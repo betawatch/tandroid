@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class st2 extends bi0 {
     public final HashMap i = new HashMap();
@@ -46,19 +46,19 @@ public abstract class st2 extends bi0 {
         hashMap.clear();
     }
 
-    public abstract a67 u(Integer num, a67 a67Var);
+    public abstract c67 u(Integer num, c67 c67Var);
 
-    public abstract void x(Integer num, bi0 bi0Var, j2c j2cVar);
+    public abstract void x(Integer num, bi0 bi0Var, l2c l2cVar);
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v2, types: [b67, pt2] */
+    /* JADX WARN: Type inference failed for: r1v2, types: [d67, pt2] */
     public final void y(final Integer num, bi0 bi0Var) {
         HashMap hashMap = this.i;
-        m7f.f(!hashMap.containsKey(num));
-        ?? r1 = new b67() { // from class: pt2
-            @Override // b67
-            public final void a(bi0 bi0Var2, j2c j2cVar) {
-                st2.this.x(num, bi0Var2, j2cVar);
+        o7f.f(!hashMap.containsKey(num));
+        ?? r1 = new d67() { // from class: pt2
+            @Override // d67
+            public final void a(bi0 bi0Var2, l2c l2cVar) {
+                st2.this.x(num, bi0Var2, l2cVar);
             }
         };
         qt2 qt2Var = new qt2(this, num);
@@ -67,10 +67,10 @@ public abstract class st2 extends bi0 {
         handler.getClass();
         bi0Var.getClass();
         CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) bi0Var.c.d;
-        d67 d67Var = new d67();
-        d67Var.a = handler;
-        d67Var.b = qt2Var;
-        copyOnWriteArrayList.add(d67Var);
+        f67 f67Var = new f67();
+        f67Var.a = handler;
+        f67Var.b = qt2Var;
+        copyOnWriteArrayList.add(f67Var);
         Handler handler2 = this.j;
         handler2.getClass();
         CopyOnWriteArrayList copyOnWriteArrayList2 = bi0Var.d.c;
@@ -78,11 +78,11 @@ public abstract class st2 extends bi0 {
         lu3Var.a = handler2;
         lu3Var.b = qt2Var;
         copyOnWriteArrayList2.add(lu3Var);
-        dp8 dp8Var = this.g;
-        dp8Var.getClass();
+        fp8 fp8Var = this.g;
+        fp8Var.getClass();
         gd3 gd3Var = this.h;
         gd3Var.getClass();
-        bi0Var.l(r1, dp8Var, gd3Var);
+        bi0Var.l(r1, fp8Var, gd3Var);
         if (this.b.isEmpty()) {
             bi0Var.d(r1);
         }

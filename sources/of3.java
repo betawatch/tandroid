@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class of3 {
     public final ViewGroup a;
@@ -59,31 +59,31 @@ public final class of3 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                gya gyaVar = (gya) obj;
+                iya iyaVar = (iya) obj;
                 if (!this.b.isEmpty()) {
                     throw null;
                 }
-                gyaVar.getClass();
+                iyaVar.getClass();
             }
             int size2 = arrayList.size();
             int i2 = 0;
             while (i2 < size2) {
                 Object obj2 = arrayList.get(i2);
                 i2++;
-                gya gyaVar2 = (gya) obj2;
+                iya iyaVar2 = (iya) obj2;
                 if (this.d) {
                     if (iu4.K(2)) {
-                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + gyaVar2);
+                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + iyaVar2);
                     }
-                    gyaVar2.b();
+                    iyaVar2.b();
                     throw null;
                 }
                 if (iu4.K(2)) {
-                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + gyaVar2);
+                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + iyaVar2);
                 }
-                gyaVar2.a(this.a);
+                iyaVar2.a(this.a);
                 this.d = false;
-                this.c.add(gyaVar2);
+                this.c.add(iyaVar2);
             }
             if (this.b.isEmpty()) {
                 return;
@@ -120,23 +120,23 @@ public final class of3 {
             while (i2 < size) {
                 Object obj = arrayList.get(i2);
                 i2++;
-                ((gya) obj).getClass();
+                ((iya) obj).getClass();
             }
             int size2 = arrayList.size();
             int i3 = 0;
             while (i3 < size2) {
                 Object obj2 = arrayList.get(i3);
                 i3++;
-                gya gyaVar = (gya) obj2;
+                iya iyaVar = (iya) obj2;
                 if (iu4.K(2)) {
                     if (isAttachedToWindow) {
                         str2 = "";
                     } else {
                         str2 = "Container " + this.a + " is not attached to window. ";
                     }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + gyaVar);
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + iyaVar);
                 }
-                gyaVar.a(this.a);
+                iyaVar.a(this.a);
             }
             ArrayList arrayList2 = new ArrayList(this.b);
             int size3 = arrayList2.size();
@@ -144,22 +144,22 @@ public final class of3 {
             while (i4 < size3) {
                 Object obj3 = arrayList2.get(i4);
                 i4++;
-                ((gya) obj3).getClass();
+                ((iya) obj3).getClass();
             }
             int size4 = arrayList2.size();
             while (i < size4) {
                 Object obj4 = arrayList2.get(i);
                 i++;
-                gya gyaVar2 = (gya) obj4;
+                iya iyaVar2 = (iya) obj4;
                 if (iu4.K(2)) {
                     if (isAttachedToWindow) {
                         str = "";
                     } else {
                         str = "Container " + this.a + " is not attached to window. ";
                     }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + gyaVar2);
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + iyaVar2);
                 }
-                gyaVar2.a(this.a);
+                iyaVar2.a(this.a);
             }
         }
     }
@@ -174,20 +174,20 @@ public final class of3 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((gya) obj).getClass();
+            ((iya) obj).getClass();
             ko2.d(null, arrayList2);
         }
         List k = eo2.k(eo2.m(arrayList2));
         int size2 = k.size();
         for (int i2 = 0; i2 < size2; i2++) {
-            fya fyaVar = (fya) k.get(i2);
-            fyaVar.getClass();
+            hya hyaVar = (hya) k.get(i2);
+            hyaVar.getClass();
             ViewGroup viewGroup = this.a;
             viewGroup.getClass();
-            if (!fyaVar.a) {
-                fyaVar.c(viewGroup);
+            if (!hyaVar.a) {
+                hyaVar.c(viewGroup);
             }
-            fyaVar.a = true;
+            hyaVar.a = true;
         }
     }
 
@@ -198,7 +198,7 @@ public final class of3 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((gya) obj).getClass();
+            ((iya) obj).getClass();
         }
     }
 }

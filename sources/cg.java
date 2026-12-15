@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.TextView;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cg implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final /* synthetic */ class cg implements TextView.OnEditorActionListener
 
     @Override // android.widget.TextView.OnEditorActionListener
     public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        fh9 V;
+        hh9 V;
         int b;
         int b2;
         byte b3 = this.a;
@@ -38,33 +38,33 @@ public final /* synthetic */ class cg implements TextView.OnEditorActionListener
                 break;
             case 1:
                 vk1 vk1Var = (vk1) obj2;
-                tbb tbbVar = (tbb) obj;
+                vbb vbbVar = (vbb) obj;
                 if (i == 5) {
                     TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
                     bk1 bk1Var = new bk1(vk1Var, twoStepVerificationActivity, b4);
                     twoStepVerificationActivity.Z = (byte) 1;
                     twoStepVerificationActivity.b0 = bk1Var;
                     vk1Var.G0.setLoading(true);
-                    twoStepVerificationActivity.y0(new ck1(vk1Var, tbbVar, twoStepVerificationActivity, b4));
+                    twoStepVerificationActivity.y0(new ck1(vk1Var, vbbVar, twoStepVerificationActivity, b4));
                     break;
                 }
                 break;
             case 2:
                 s82 s82Var = (s82) obj;
                 v82 v82Var = (v82) ((t82) obj2).e;
-                uyb uybVar = v82Var.L;
+                wyb wybVar = v82Var.L;
                 if (i == 5) {
-                    View H = uybVar.H(s82Var);
-                    V = H != null ? uybVar.V(H) : null;
+                    View H = wybVar.H(s82Var);
+                    V = H != null ? wybVar.V(H) : null;
                     if (V != null && (b = V.b()) != -1) {
                         int i2 = b - v82Var.F0;
                         int i3 = v82Var.b0;
                         if (i2 != i3 - 1) {
-                            fh9 M = uybVar.M(b + 1);
+                            hh9 M = wybVar.M(b + 1);
                             if (M != null) {
                                 View view = M.a;
-                                if (view instanceof uq8) {
-                                    ((uq8) view).getTextView().requestFocus();
+                                if (view instanceof wq8) {
+                                    ((wq8) view).getTextView().requestFocus();
                                 }
                             }
                         } else if (i3 < v82Var.V) {
@@ -77,27 +77,27 @@ public final /* synthetic */ class cg implements TextView.OnEditorActionListener
                 }
                 break;
             default:
-                oq8 oq8Var = (oq8) obj;
-                rq8 rq8Var = ((pq8) obj2).d;
+                qq8 qq8Var = (qq8) obj;
+                tq8 tq8Var = ((rq8) obj2).d;
                 if (i == 5) {
-                    uyb uybVar2 = rq8Var.c;
-                    View H2 = uybVar2.H(oq8Var);
-                    V = H2 != null ? uybVar2.V(H2) : null;
+                    wyb wybVar2 = tq8Var.c;
+                    View H2 = wybVar2.H(qq8Var);
+                    V = H2 != null ? wybVar2.V(H2) : null;
                     if (V != null && (b2 = V.b()) != -1) {
-                        int i4 = b2 - rq8Var.o0;
-                        int i5 = rq8Var.E;
+                        int i4 = b2 - tq8Var.o0;
+                        int i5 = tq8Var.E;
                         if (i4 != i5 - 1) {
-                            fh9 M2 = rq8Var.c.M(b2 + 1);
+                            hh9 M2 = tq8Var.c.M(b2 + 1);
                             if (M2 != null) {
                                 View view2 = M2.a;
-                                if (view2 instanceof uq8) {
-                                    ((uq8) view2).getTextView().requestFocus();
+                                if (view2 instanceof wq8) {
+                                    ((wq8) view2).getTextView().requestFocus();
                                 }
                             }
-                        } else if (i5 < rq8Var.n) {
-                            rq8Var.i0();
+                        } else if (i5 < tq8Var.n) {
+                            tq8Var.i0();
                         } else {
-                            bm.w1(oq8Var.getTextView());
+                            bm.w1(qq8Var.getTextView());
                         }
                     }
                     break;

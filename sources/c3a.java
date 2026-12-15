@@ -1,30 +1,24 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class c3a {
-    public static final c3a a;
-    public static final c3a b;
-    public static final c3a c;
-    public static final /* synthetic */ c3a[] d;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.e;
 
-    static {
-        c3a c3aVar = new c3a("NETWORK_UNMETERED", 0);
-        a = c3aVar;
-        c3a c3aVar2 = new c3a("DEVICE_IDLE", 1);
-        b = c3aVar2;
-        c3a c3aVar3 = new c3a("DEVICE_CHARGING", 2);
-        c = c3aVar3;
-        d = new c3a[]{c3aVar, c3aVar2, c3aVar3};
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public abstract class c3a {
+    public final String a;
+
+    public c3a(String str) {
+        this.a = str;
     }
 
-    public static c3a valueOf(String str) {
-        return (c3a) Enum.valueOf(c3a.class, str);
+    public String a() {
+        return ki6.M0(2131743101, null);
     }
 
-    public static c3a[] values() {
-        return (c3a[]) d.clone();
-    }
+    public abstract String b();
+
+    public abstract void c(e eVar);
+
+    public abstract void d(ImageReceiver imageReceiver);
 }

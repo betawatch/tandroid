@@ -1,28 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class cv5 {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 
-    public cv5(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public class cv5 extends sh0 implements Serializable {
+    public final transient qi9 e;
+    public final transient int f;
+
+    public cv5(qi9 qi9Var, int i) {
+        this.e = qi9Var;
+        this.f = i;
     }
 
-    public final IllegalArgumentException a() {
-        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
-        Object obj = this.a;
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.b);
-        sb.append(" and ");
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.c);
-        return new IllegalArgumentException(sb.toString());
+    @Override // r3
+    public final boolean c(Object obj) {
+        return obj != null && super.c(obj);
+    }
+
+    @Override // r3
+    public final Collection e() {
+        return new hv5(this);
+    }
+
+    @Override // r3
+    public final Collection g() {
+        return (vu5) super.g();
+    }
+
+    @Override // r3
+    public final Iterator h() {
+        return new gv5(this);
+    }
+
+    @Override // r3
+    public final Collection i(Object obj) {
+        bv5 bv5Var = (bv5) this.e.get(obj);
+        if (bv5Var != null) {
+            return bv5Var;
+        }
+        zu5 zu5Var = bv5.b;
+        return li9.e;
+    }
+
+    @Override // r3
+    public final Set j() {
+        qi9 qi9Var = this.e;
+        nv5 nv5Var = qi9Var.b;
+        if (nv5Var != null) {
+            return nv5Var;
+        }
+        oi9 d = qi9Var.d();
+        qi9Var.b = d;
+        return d;
+    }
+
+    @Override // r3
+    public final boolean k(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // r3
+    public final int l() {
+        return this.f;
+    }
+
+    @Override // r3
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public fv5 a() {
+        return this.e;
     }
 }

@@ -1,44 +1,61 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class ig9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ RecyclerView b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public abstract class ig9 extends gg9 {
+    public boolean g3;
 
-    public /* synthetic */ ig9(RecyclerView recyclerView, byte b) {
-        this.a = b;
-        this.b = recyclerView;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // gg9
+    public final void P0(Canvas canvas, RectF rectF, long j) {
+        super.P0(canvas, rectF, j);
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof hg9) {
+                float x = childAt.getX();
+                float y = childAt.getY();
+                if (rectF.intersects(x, y, childAt.getWidth() + x, childAt.getHeight() + y)) {
+                    canvas.save();
+                    canvas.translate(x, y);
+                    xcb xcbVar = (xcb) ((hg9) childAt);
+                    if (xcbVar.M) {
+                        xcbVar.b(canvas, this);
+                    }
+                    canvas.restore();
+                }
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        RecyclerView recyclerView = this.b;
-        switch (b) {
-            case 0:
-                if (recyclerView.J && !recyclerView.isLayoutRequested()) {
-                    if (!recyclerView.H) {
-                        recyclerView.requestLayout();
-                        break;
-                    } else if (!recyclerView.M) {
-                        recyclerView.r();
-                        break;
-                    } else {
-                        recyclerView.L = true;
-                        break;
-                    }
+    @Override // gg9, android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        this.g3 = false;
+        for (int i = 0; i < getChildCount(); i++) {
+            if (getChildAt(i) instanceof hg9) {
+                hg9 hg9Var = (hg9) getChildAt(i);
+                canvas.save();
+                canvas.translate(hg9Var.getX(), hg9Var.getY());
+                xcb xcbVar = (xcb) hg9Var;
+                if (xcbVar.M) {
+                    xcbVar.b(canvas, this);
                 }
-                break;
-            default:
-                og9 og9Var = recyclerView.d0;
-                if (og9Var != null) {
-                    og9Var.m();
-                }
-                recyclerView.B0 = false;
-                break;
+                canvas.restore();
+            }
         }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        if (this.g3) {
+            return;
+        }
+        super.invalidate();
+        this.g3 = true;
     }
 }

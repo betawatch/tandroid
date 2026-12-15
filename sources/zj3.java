@@ -2,9 +2,9 @@
 
 import android.app.Activity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zj3 implements zmc {
+public final /* synthetic */ class zj3 implements cnc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Activity b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class zj3 implements zmc {
         this.b = activity;
     }
 
-    @Override // zmc
+    @Override // cnc
     public final void a(Object obj) {
         byte b = this.a;
         Activity activity = this.b;
@@ -21,8 +21,8 @@ public final /* synthetic */ class zj3 implements zmc {
         switch (b) {
             case 0:
                 if (bool.booleanValue()) {
-                    if (!z6f.a()) {
-                        z6f.f();
+                    if (!b7f.a()) {
+                        b7f.f();
                         break;
                     } else {
                         activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
@@ -32,8 +32,8 @@ public final /* synthetic */ class zj3 implements zmc {
                 break;
             default:
                 if (bool.booleanValue()) {
-                    if (!z6f.a()) {
-                        z6f.f();
+                    if (!b7f.a()) {
+                        b7f.f();
                         break;
                     } else {
                         activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);

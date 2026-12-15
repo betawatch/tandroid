@@ -3,20 +3,20 @@ package com.google.android.recaptcha.internal;
 import com.google.android.play.core.integrity.StandardIntegrityException;
 import com.google.android.play.core.integrity.StandardIntegrityManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-final class zzbd extends dqb implements hw4 {
+final class zzbd extends fqb implements jw4 {
     long zza;
     boolean zzb;
     int zzc;
     final /* synthetic */ zzbo zzd;
-    final /* synthetic */ ph9 zze;
+    final /* synthetic */ rh9 zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzbd(zzbo zzboVar, ph9 ph9Var, qz2 qz2Var) {
+    public zzbd(zzbo zzboVar, rh9 rh9Var, qz2 qz2Var) {
         super(2, qz2Var);
         this.zzd = zzboVar;
-        this.zze = ph9Var;
+        this.zze = rh9Var;
     }
 
     @Override // yg0
@@ -24,9 +24,9 @@ final class zzbd extends dqb implements hw4 {
         return new zzbd(this.zzd, this.zze, qz2Var);
     }
 
-    @Override // hw4
+    @Override // jw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbd) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
+        return ((zzbd) create((l03) obj, (qz2) obj2)).invokeSuspend(qjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:12:0x0079, code lost:
@@ -35,7 +35,7 @@ final class zzbd extends dqb implements hw4 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:31:0x0074, code lost:
     
-        if (kte.a(r4, r7) != r3) goto L6;
+        if (mte.a(r4, r7) != r3) goto L6;
      */
     /* JADX WARN: Code restructure failed: missing block: B:9:0x002c, code lost:
     
@@ -57,7 +57,7 @@ final class zzbd extends dqb implements hw4 {
         int i = this.zzc;
         m03 m03Var = m03.a;
         if (i == 0) {
-            c9f.b(obj);
+            e9f.b(obj);
             j = 1000;
             z = true;
             if (!z) {
@@ -65,11 +65,11 @@ final class zzbd extends dqb implements hw4 {
         } else if (i != 1) {
             z2 = this.zzb;
             j = this.zza;
-            c9f.b(obj);
+            e9f.b(obj);
             z = z2;
             j <<= 1;
             if (!z) {
-                return ojc.a;
+                return qjc.a;
             }
             zzbo zzboVar = this.zzd;
             this.zza = j;
@@ -78,7 +78,7 @@ final class zzbd extends dqb implements hw4 {
         } else {
             j = this.zza;
             try {
-                c9f.b(obj);
+                e9f.b(obj);
             } catch (Exception e) {
                 this.zze.a = e;
                 z2 = (e instanceof StandardIntegrityException) && ((errorCode = ((StandardIntegrityException) e).getErrorCode()) == -100 || errorCode == -18 || errorCode == -12 || errorCode == -8 || errorCode == -3);

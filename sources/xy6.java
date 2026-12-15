@@ -1,30 +1,22 @@
 // default package
 
 import android.net.Uri;
+import java.io.IOException;
+import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class xy6 {
-    public static final String b;
-    public final Uri a;
+public final class xy6 extends IOException {
+    public final ia3 a;
+    public final Uri b;
+    public final Map c;
+    public final long d;
 
-    static {
-        String str = pmc.a;
-        b = "0";
-    }
-
-    public xy6(yl4 yl4Var) {
-        this.a = (Uri) yl4Var.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            return (obj instanceof xy6) && this.a.equals(((xy6) obj).a);
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
+    public xy6(ia3 ia3Var, Uri uri, Map map, long j, Exception exc) {
+        super(exc);
+        this.a = ia3Var;
+        this.b = uri;
+        this.c = map;
+        this.d = j;
     }
 }

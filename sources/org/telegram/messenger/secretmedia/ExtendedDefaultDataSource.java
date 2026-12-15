@@ -11,7 +11,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ExtendedDefaultDataSource implements ca3 {
     private static final String SCHEME_ASSET = "asset";
@@ -31,7 +31,7 @@ public final class ExtendedDefaultDataSource implements ca3 {
     private ca3 rawResourceDataSource;
     private ca3 rtmpDataSource;
     private ih4 streamLoadOperation;
-    private final List<ddc> transferListeners;
+    private final List<fdc> transferListeners;
 
     public ExtendedDefaultDataSource(Context context, ca3 ca3Var, LongSparseArray<Uri> longSparseArray) {
         this.context = context.getApplicationContext();
@@ -94,9 +94,9 @@ public final class ExtendedDefaultDataSource implements ca3 {
 
     private ca3 getRawResourceDataSource() {
         if (this.rawResourceDataSource == null) {
-            ac9 ac9Var = new ac9(this.context);
-            this.rawResourceDataSource = ac9Var;
-            addListenersToDataSource(ac9Var);
+            cc9 cc9Var = new cc9(this.context);
+            this.rawResourceDataSource = cc9Var;
+            addListenersToDataSource(cc9Var);
         }
         return this.rawResourceDataSource;
     }
@@ -113,7 +113,7 @@ public final class ExtendedDefaultDataSource implements ca3 {
         } catch (ClassNotFoundException unused) {
             Log.w(TAG, "Attempting to play RTMP stream without depending on the RTMP extension");
         } catch (Exception e) {
-            pfc.h("Error instantiating RTMP extension", e);
+            rfc.h("Error instantiating RTMP extension", e);
             return null;
         }
         ca3 ca3Var3 = this.rtmpDataSource;
@@ -134,22 +134,22 @@ public final class ExtendedDefaultDataSource implements ca3 {
         return this.streamLoadOperation;
     }
 
-    private void maybeAddListenerToDataSource(ca3 ca3Var, ddc ddcVar) {
+    private void maybeAddListenerToDataSource(ca3 ca3Var, fdc fdcVar) {
         if (ca3Var != null) {
-            ca3Var.addTransferListener(ddcVar);
+            ca3Var.addTransferListener(fdcVar);
         }
     }
 
     @Override // ca3
-    public void addTransferListener(ddc ddcVar) {
-        this.baseDataSource.addTransferListener(ddcVar);
-        this.transferListeners.add(ddcVar);
-        maybeAddListenerToDataSource(this.fileDataSource, ddcVar);
-        maybeAddListenerToDataSource(this.assetDataSource, ddcVar);
-        maybeAddListenerToDataSource(this.contentDataSource, ddcVar);
-        maybeAddListenerToDataSource(this.rtmpDataSource, ddcVar);
-        maybeAddListenerToDataSource(this.dataSchemeDataSource, ddcVar);
-        maybeAddListenerToDataSource(this.rawResourceDataSource, ddcVar);
+    public void addTransferListener(fdc fdcVar) {
+        this.baseDataSource.addTransferListener(fdcVar);
+        this.transferListeners.add(fdcVar);
+        maybeAddListenerToDataSource(this.fileDataSource, fdcVar);
+        maybeAddListenerToDataSource(this.assetDataSource, fdcVar);
+        maybeAddListenerToDataSource(this.contentDataSource, fdcVar);
+        maybeAddListenerToDataSource(this.rtmpDataSource, fdcVar);
+        maybeAddListenerToDataSource(this.dataSchemeDataSource, fdcVar);
+        maybeAddListenerToDataSource(this.rawResourceDataSource, fdcVar);
     }
 
     @Override // ca3
@@ -182,7 +182,7 @@ public final class ExtendedDefaultDataSource implements ca3 {
     @Override // ca3
     public long open(ia3 ia3Var) {
         ca3 fileDataSource;
-        m7f.p(this.dataSource == null);
+        o7f.p(this.dataSource == null);
         Uri uri = ia3Var.a;
         if ("mtproto".equals(uri.getScheme())) {
             uri = this.mtprotoUris.get(Long.parseLong(ia3Var.a.toString().substring(8)));
@@ -191,7 +191,7 @@ public final class ExtendedDefaultDataSource implements ca3 {
             ia3Var = a.a();
         }
         String scheme = uri.getScheme();
-        String str = pmc.a;
+        String str = smc.a;
         String scheme2 = uri.getScheme();
         if (TextUtils.isEmpty(scheme2) || Objects.equals(scheme2, "file")) {
             String path = uri.getPath();
@@ -246,11 +246,11 @@ public final class ExtendedDefaultDataSource implements ca3 {
     }
 
     @Deprecated
-    public ExtendedDefaultDataSource(Context context, ddc ddcVar, ca3 ca3Var, LongSparseArray<Uri> longSparseArray) {
+    public ExtendedDefaultDataSource(Context context, fdc fdcVar, ca3 ca3Var, LongSparseArray<Uri> longSparseArray) {
         this(context, ca3Var, longSparseArray);
-        if (ddcVar != null) {
-            this.transferListeners.add(ddcVar);
-            ca3Var.addTransferListener(ddcVar);
+        if (fdcVar != null) {
+            this.transferListeners.add(fdcVar);
+            ca3Var.addTransferListener(fdcVar);
         }
     }
 }

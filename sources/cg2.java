@@ -3,9 +3,9 @@
 import android.graphics.Canvas;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class cg2 extends kd9 {
+public final class cg2 extends md9 {
     public float n1;
     public long o1;
 
@@ -33,7 +33,7 @@ public final class cg2 extends kd9 {
         if (isEnabled()) {
             float f2 = this.n1;
             if (f2 != 1.0f) {
-                this.n1 = e37.w(min, 150.0f, f2, 1.0f);
+                this.n1 = g37.w(min, 150.0f, f2, 1.0f);
                 invalidate();
             }
         }

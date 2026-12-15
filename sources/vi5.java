@@ -1,22 +1,40 @@
 // default package
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class vi5 implements Comparator {
-    public static String a(TLObject tLObject) {
-        if (!(tLObject instanceof TLRPC.User)) {
-            return tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
-        }
-        TLRPC.User user = (TLRPC.User) tLObject;
-        return by2.m(0, user.first_name, user.last_name);
+public final class vi5 extends tu4 {
+    public final /* synthetic */ ej5 r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vi5(ej5 ej5Var, Context context, int i) {
+        super(context, i);
+        this.r = ej5Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return a((TLObject) obj).compareTo(a((TLObject) obj2));
+    @Override // tu4
+    public final void a(lj5 lj5Var) {
+        super.a(lj5Var);
+        this.r.w0();
+    }
+
+    @Override // tu4
+    public final void b() {
+        super.b();
+        this.r.w0();
+    }
+
+    @Override // tu4
+    public final void c(lj5 lj5Var) {
+        ej5 ej5Var = this.r;
+        if (lj5Var == ej5Var.Y) {
+            ej5Var.Y = null;
+        }
+        if (lj5Var == ej5Var.Z) {
+            ej5Var.Z = null;
+        }
+        super.c(lj5Var);
+        ej5Var.w0();
     }
 }

@@ -4,9 +4,9 @@ import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n52 implements smc {
+public final /* synthetic */ class n52 implements vmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ u52 b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class n52 implements smc {
         this.b = u52Var;
     }
 
-    @Override // smc
+    @Override // vmc
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         u52 u52Var = this.b;

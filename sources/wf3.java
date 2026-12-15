@@ -2,9 +2,9 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wf3 implements ks8 {
+public final /* synthetic */ class wf3 implements ms8 {
     public final /* synthetic */ hg3 a;
     public final /* synthetic */ cg3 b;
 
@@ -17,13 +17,13 @@ public final /* synthetic */ class wf3 implements ks8 {
     
         if (r7.b != false) goto L37;
      */
-    @Override // ks8
+    @Override // ms8
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean apply(Object obj) {
         Boolean bool;
-        dya dyaVar;
+        fya fyaVar;
         is4 is4Var = (is4) obj;
         hg3 hg3Var = this.a;
         hg3Var.getClass();
@@ -38,14 +38,14 @@ public final /* synthetic */ class wf3 implements ks8 {
                         case "audio/ac4":
                         case "audio/eac3":
                             if (Build.VERSION.SDK_INT >= 32) {
-                                dya dyaVar2 = hg3Var.i;
-                                if (dyaVar2 != null) {
+                                fya fyaVar2 = hg3Var.i;
+                                if (fyaVar2 != null) {
                                     break;
                                 }
                             }
                             break;
                         default:
-                            if (Build.VERSION.SDK_INT >= 32 || (dyaVar = hg3Var.i) == null || !dyaVar.b || !dyaVar.c() || !hg3Var.i.d() || !hg3Var.i.a(hg3Var.j, is4Var)) {
+                            if (Build.VERSION.SDK_INT >= 32 || (fyaVar = hg3Var.i) == null || !fyaVar.b || !fyaVar.c() || !hg3Var.i.d() || !hg3Var.i.a(hg3Var.j, is4Var)) {
                                 return false;
                             }
                             break;

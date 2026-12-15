@@ -1,50 +1,44 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.text.Editable;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class llc extends hic {
-    public static final /* synthetic */ int b = 0;
+public final class llc extends ax3 {
+    public final /* synthetic */ byte F;
+    public final /* synthetic */ UserInfoActivity G;
 
-    static {
-        hic.h(new llc());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public llc(UserInfoActivity userInfoActivity, Context context, String str, int i, cyb cybVar) {
+        super(context, str, true, false, i, cybVar);
+        this.F = (byte) 2;
+        this.G = userInfoActivity;
     }
 
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        mlc mlcVar = (mlc) view;
-        int i = iicVar.k;
-        CharSequence charSequence = iicVar.m;
-        CharSequence charSequence2 = iicVar.n;
-        boolean z2 = iicVar.r;
-        boolean z3 = iicVar.s;
-        int i2 = iicVar.A;
-        TextView textView = mlcVar.e;
-        mlcVar.h = z2;
-        mlcVar.n = z3;
-        mlcVar.b.setImageResource(i);
-        ImageView imageView = mlcVar.f;
-        if (i2 != 0) {
-            imageView.setVisibility(0);
-            imageView.setImageResource(i2);
-        } else {
-            imageView.setVisibility(8);
+    @Override // ax3
+    public final void b(Editable editable) {
+        byte b = this.F;
+        UserInfoActivity userInfoActivity = this.G;
+        switch (b) {
+            case 0:
+                userInfoActivity.g0(true);
+                break;
+            case 1:
+                userInfoActivity.g0(true);
+                break;
+            default:
+                userInfoActivity.g0(true);
+                userInfoActivity.k0();
+                break;
         }
-        mlcVar.d.setText(charSequence);
-        textView.setText(charSequence2);
-        textView.setVisibility(TextUtils.isEmpty(charSequence2) ? 8 : 0);
-        int M = bm.M(TextUtils.isEmpty(charSequence2) ? 15.0f : 10.0f);
-        mlcVar.c.setPadding(0, M, 0, M);
-        mlcVar.updateColors();
     }
 
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new mlc(context, aybVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ llc(UserInfoActivity userInfoActivity, Context context, String str, cyb cybVar, byte b) {
+        super(context, str, false, false, -1, cybVar);
+        this.F = b;
+        this.G = userInfoActivity;
     }
 }

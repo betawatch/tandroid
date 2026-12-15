@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class e82 extends sl8 {
+public final class e82 extends ul8 {
     public boolean a;
     public final /* synthetic */ int b;
     public final /* synthetic */ v82 c;
@@ -12,24 +12,24 @@ public final class e82 extends sl8 {
         this.b = i;
     }
 
-    @Override // sl8, yl8
+    @Override // ul8, am8
     public final void C() {
         if (this.a) {
             this.c.s0(this.b);
         }
     }
 
-    @Override // sl8, yl8
+    @Override // ul8, am8
     public final void I() {
         this.c.w0(this.b, null);
     }
 
-    @Override // sl8, yl8
+    @Override // ul8, am8
     public final void W() {
         this.a = true;
     }
 
-    @Override // sl8, yl8
+    @Override // ul8, am8
     public final boolean y() {
         return false;
     }

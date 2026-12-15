@@ -1,24 +1,22 @@
 // default package
 
 import android.content.Context;
-import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class xqa extends pw1 {
-    public final /* synthetic */ rsa f;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final class xqa extends wna {
+    public final /* synthetic */ e Q2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xqa(rsa rsaVar, Context context, gr5 gr5Var, Bundle bundle) {
-        super(context, gr5Var, bundle);
-        this.f = rsaVar;
+    public xqa(Context context, String str, String str2, cyb cybVar, e eVar) {
+        super(context, null, str, false, str2, false, cybVar);
+        this.Q2 = eVar;
     }
 
-    @Override // pw1
-    public final void b(boolean z) {
-        t7 t7Var = this.f.q0;
-        if (t7Var != null) {
-            t7Var.setShowSearchProgress(z);
-        }
+    @Override // wna
+    public final void G0(wo6 wo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        bm.g3(new ly8(this.Q2, wo6Var, i, (byte) 12), 100L);
     }
 }

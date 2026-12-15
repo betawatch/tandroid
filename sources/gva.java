@@ -1,48 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gva implements od6, o7 {
-    public final /* synthetic */ iva a;
+public final class gva {
+    public static final gva a;
+    public static final gva b;
+    public static final /* synthetic */ gva[] c;
 
-    public /* synthetic */ gva(iva ivaVar) {
-        this.a = ivaVar;
+    static {
+        gva gvaVar = new gva("GLASS", 0);
+        a = gvaVar;
+        gva gvaVar2 = new gva("ACCENT", 1);
+        b = gvaVar2;
+        c = new gva[]{gvaVar, gvaVar2};
     }
 
-    @Override // od6
-    public final void C() {
-        iva ivaVar = this.a;
-        ivaVar.d();
-        ivaVar.a.invalidate();
+    public static gva valueOf(String str) {
+        return (gva) Enum.valueOf(gva.class, str);
     }
 
-    @Override // od6
-    public final boolean j() {
-        return false;
-    }
-
-    @Override // o7
-    public final void l(int i) {
-        d6 d6Var = this.a.a.k0;
-        if (d6Var != null) {
-            d6Var.b(i);
-        }
-    }
-
-    @Override // od6
-    public final boolean p(float f) {
-        return false;
-    }
-
-    @Override // od6
-    public final void e() {
-    }
-
-    @Override // od6
-    public final void i(boolean z) {
-    }
-
-    @Override // od6
-    public final void r() {
+    public static gva[] values() {
+        return (gva[]) c.clone();
     }
 }

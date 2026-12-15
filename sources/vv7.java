@@ -1,35 +1,63 @@
 // default package
 
-import android.app.Notification;
-import android.media.session.MediaSession;
-import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class vv7 {
-    public static Notification.MediaStyle a() {
-        return new Notification.MediaStyle();
+public final class vv7 {
+    public final IconCompat a;
+    public final CharSequence b;
+    public final PendingIntent c;
+    public boolean d;
+    public final Bundle e;
+    public ArrayList f;
+    public byte g;
+    public boolean h;
+
+    public vv7(int i, PendingIntent pendingIntent, String str) {
+        IconCompat e = i == 0 ? null : IconCompat.e(null, "", i);
+        Bundle bundle = new Bundle();
+        this.d = true;
+        this.h = true;
+        this.a = e;
+        this.b = hw7.c(str);
+        this.c = pendingIntent;
+        this.e = bundle;
+        this.f = null;
+        this.d = true;
+        this.g = (byte) 0;
+        this.h = true;
     }
 
-    public static Notification.MediaStyle b(Notification.MediaStyle mediaStyle, int[] iArr, MediaSessionCompat$Token mediaSessionCompat$Token) {
-        if (iArr != null) {
-            e(mediaStyle, iArr);
+    public final void a(vi9 vi9Var) {
+        ArrayList arrayList = this.f;
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            this.f = arrayList;
         }
-        if (mediaSessionCompat$Token != null) {
-            c(mediaStyle, (MediaSession.Token) mediaSessionCompat$Token.b);
+        arrayList.add(vi9Var);
+    }
+
+    public final wv7 b() {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = this.f;
+        if (arrayList3 != null) {
+            int size = arrayList3.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList3.get(i);
+                i++;
+                vi9 vi9Var = (vi9) obj;
+                vi9Var.getClass();
+                arrayList2.add(vi9Var);
+            }
         }
-        return mediaStyle;
-    }
-
-    public static void c(Notification.MediaStyle mediaStyle, MediaSession.Token token) {
-        mediaStyle.setMediaSession(token);
-    }
-
-    public static void d(Notification.Builder builder, Notification.MediaStyle mediaStyle) {
-        builder.setStyle(mediaStyle);
-    }
-
-    public static void e(Notification.MediaStyle mediaStyle, int... iArr) {
-        mediaStyle.setShowActionsInCompactView(iArr);
+        if (!arrayList.isEmpty()) {
+        }
+        return new wv7(this.a, this.b, this.c, this.e, arrayList2.isEmpty() ? null : (vi9[]) arrayList2.toArray(new vi9[arrayList2.size()]), this.d, this.g, this.h);
     }
 }

@@ -1,46 +1,43 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class cxa {
-    public final long a;
-    public final long b;
-    public final int c;
+public final /* synthetic */ class cxa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.Document b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ db7 d;
+    public final /* synthetic */ yd2 e;
+    public final /* synthetic */ TLRPC.TL_messages_stickerSet f;
 
-    public cxa(long j, int i, long j2) {
-        m7f.f(j < j2);
-        this.a = j;
-        this.b = j2;
+    public /* synthetic */ cxa(TLRPC.Document document, int i, db7 db7Var, yd2 yd2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
+        this.a = b;
+        this.b = document;
         this.c = i;
+        this.d = db7Var;
+        this.e = yd2Var;
+        this.f = tL_messages_stickerSet;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
+        yd2 yd2Var = this.e;
+        db7 db7Var = this.d;
+        int i = this.c;
+        TLRPC.Document document = this.b;
+        switch (b) {
+            case 0:
+                lt3.q(i).a(xf4.s(null, document), db7Var, yd2Var);
+                xf4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
+                break;
+            default:
+                lt3.q(i).a(xf4.s(null, document), db7Var, yd2Var);
+                xf4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
+                break;
         }
-        if (obj != null && cxa.class == obj.getClass()) {
-            cxa cxaVar = (cxa) obj;
-            if (this.a == cxaVar.a && this.b == cxaVar.b && this.c == cxaVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        String str = pmc.a;
-        Locale locale = Locale.US;
-        StringBuilder o = dt8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
     }
 }

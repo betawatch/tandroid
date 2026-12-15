@@ -12,36 +12,36 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class du3 extends FrameLayout {
-    public gr5 a;
+    public ir5 a;
     public ActionBarLayout b;
     public boolean c;
     public final Paint d;
-    public pdd e;
-    public vw5 f;
-    public vw5 h;
+    public rdd e;
+    public xw5 f;
+    public xw5 h;
 
     public du3(Activity activity) {
         super(activity);
         this.d = new Paint(1);
-        vw5 vw5Var = vw5.e;
-        this.f = vw5Var;
-        this.h = vw5Var;
+        xw5 xw5Var = xw5.e;
+        this.f = xw5Var;
+        this.h = xw5Var;
         ow2 ow2Var = new ow2(this, (byte) 28);
-        WeakHashMap weakHashMap = trc.a;
-        lrc.i(this, ow2Var);
+        WeakHashMap weakHashMap = vrc.a;
+        nrc.i(this, ow2Var);
         setSystemUiVisibility(1280);
     }
 
     @Override // android.view.ViewGroup
     public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         super.addView(view, i, layoutParams);
-        pdd pddVar = this.e;
-        if (pddVar != null) {
+        rdd rddVar = this.e;
+        if (rddVar != null) {
             if ((view instanceof ActionBarLayout) || view.getTag() == null) {
-                trc.b(view, pddVar);
+                vrc.b(view, rddVar);
             }
         }
     }
@@ -94,9 +94,9 @@ public final class du3 extends FrameLayout {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         setMeasuredDimension(size, size2);
-        vw5 vw5Var = this.f;
-        int i3 = (size - vw5Var.a) - vw5Var.c;
-        int i4 = (size2 - vw5Var.b) - vw5Var.d;
+        xw5 xw5Var = this.f;
+        int i3 = (size - xw5Var.a) - xw5Var.c;
+        int i4 = (size2 - xw5Var.b) - xw5Var.d;
         Point point = bm.q;
         point.x = i3;
         point.y = i4;
@@ -145,7 +145,7 @@ public final class du3 extends FrameLayout {
         }
     }
 
-    public void setParentActionBarLayout(gr5 gr5Var) {
-        this.a = gr5Var;
+    public void setParentActionBarLayout(ir5 ir5Var) {
+        this.a = ir5Var;
     }
 }

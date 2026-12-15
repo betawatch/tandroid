@@ -9,7 +9,7 @@ import org.telegram.ui.Components.CheckBox;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sj3 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -67,7 +67,7 @@ public final /* synthetic */ class sj3 implements View.OnClickListener {
                     om3Var5.O2 = false;
                     ArrayList arrayList3 = new ArrayList();
                     while (i < arrayList2.size()) {
-                        arrayList3.add(zl7.a(((Long) arrayList2.get(i)).longValue(), 0L));
+                        arrayList3.add(bm7.a(((Long) arrayList2.get(i)).longValue(), 0L));
                         i++;
                     }
                     om3Var5.E2.r(om3Var5, arrayList3, om3Var5.D1.getFieldText(), false, om3Var5.L2, om3Var5.M2, om3Var5.N2, null);
@@ -87,7 +87,7 @@ public final /* synthetic */ class sj3 implements View.OnClickListener {
                 break;
             case 8:
                 om3 om3Var7 = this.b;
-                om3Var7.showDialog(new st8((e) om3Var7, 2, true));
+                om3Var7.showDialog(new ut8((e) om3Var7, 2, true));
                 break;
             case 9:
                 om3 om3Var8 = this.b;
@@ -100,15 +100,15 @@ public final /* synthetic */ class sj3 implements View.OnClickListener {
             case 11:
                 om3 om3Var9 = this.b;
                 if (om3Var9.z3() && (arrayList = om3Var9.F2) != null && !arrayList.isEmpty() && om3Var9.getParentActivity() != null) {
-                    uu6 uu6Var = (uu6) om3Var9.F2.get(0);
+                    wu6 wu6Var = (wu6) om3Var9.F2.get(0);
                     wk3 wk3Var = om3Var9.D1;
-                    CharSequence fieldText = wk3Var != null ? wk3Var.getFieldText() : uu6Var.a;
+                    CharSequence fieldText = wk3Var != null ? wk3Var.getFieldText() : wu6Var.a;
                     ArrayList arrayList4 = om3Var9.F2;
                     int size = arrayList4.size();
                     while (i < size) {
                         Object obj = arrayList4.get(i);
                         i++;
-                        ((uu6) obj).a = fieldText;
+                        ((wu6) obj).a = fieldText;
                     }
                     PhotoViewer.r0().T1(null, om3Var9, om3Var9.getResourceProvider());
                     PhotoViewer.r0().w7 = true;
@@ -141,7 +141,7 @@ public final /* synthetic */ class sj3 implements View.OnClickListener {
                 break;
             case 15:
                 om3 om3Var10 = this.b;
-                om3Var10.showDialog((vy0) dk.l(om3Var10.getParentActivity(), ii6.M0(2131751197, null), ii6.M0(2131751202, null), null, new oj3(om3Var10, (byte) 1), new nj3(om3Var10, (byte) 6), false, false, om3Var10.getResourceProvider()).a);
+                om3Var10.showDialog((vy0) dk.l(om3Var10.getParentActivity(), ki6.M0(2131751197, null), ki6.M0(2131751202, null), null, new oj3(om3Var10, (byte) 1), new nj3(om3Var10, (byte) 6), false, false, om3Var10.getResourceProvider()).a);
                 break;
             case 16:
                 this.b.s4();

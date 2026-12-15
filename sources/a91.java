@@ -6,7 +6,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class a91 extends FrameLayout {
     public final yi2 a;
@@ -25,7 +25,7 @@ public final class a91 extends FrameLayout {
         yi2 yi2Var = new yi2(21, null, context);
         this.a = yi2Var;
         yi2Var.setDrawBackgroundAsArc(14);
-        yi2Var.b(eyb.c7, eyb.a7, eyb.e7);
+        yi2Var.b(gyb.c7, gyb.a7, gyb.e7);
         View view = new View(getContext());
         view.setOnClickListener(new x81(this, (byte) 0));
         FrameLayout frameLayout = new FrameLayout(context);
@@ -34,28 +34,28 @@ public final class a91 extends FrameLayout {
         this.c = textView;
         textView.setTextSize(1, 16.0f);
         textView.setGravity(5);
-        gzb.X(textView, eyb.h6, null);
-        if (ii6.a0) {
-            addView(yi2Var, j3f.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-            addView(view, j3f.d(40, 40.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
-            addView(frameLayout, j3f.d(-1, -2.0f, 0, 90.0f, 0.0f, 40.0f, 0.0f));
-            addView(textView, j3f.d(69, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+        izb.X(textView, gyb.h6, null);
+        if (ki6.a0) {
+            addView(yi2Var, l3f.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+            addView(view, l3f.d(40, 40.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
+            addView(frameLayout, l3f.d(-1, -2.0f, 0, 90.0f, 0.0f, 40.0f, 0.0f));
+            addView(textView, l3f.d(69, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
             return;
         }
-        addView(yi2Var, j3f.d(24, 24.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
-        addView(view, j3f.d(40, 40.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(frameLayout, j3f.d(-1, -2.0f, 0, 48.0f, 0.0f, 90.0f, 0.0f));
-        addView(textView, j3f.d(69, -2.0f, 21, 0.0f, 0.0f, 21.0f, 0.0f));
+        addView(yi2Var, l3f.d(24, 24.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        addView(view, l3f.d(40, 40.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(frameLayout, l3f.d(-1, -2.0f, 0, 48.0f, 0.0f, 90.0f, 0.0f));
+        addView(textView, l3f.d(69, -2.0f, 21, 0.0f, 0.0f, 21.0f, 0.0f));
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         if (this.d) {
-            if (ii6.a0) {
-                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - bm.M(48.0f), getMeasuredHeight() - 1, eyb.h0);
+            if (ki6.a0) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - bm.M(48.0f), getMeasuredHeight() - 1, gyb.h0);
             } else {
-                canvas.drawLine(getMeasuredWidth() - bm.M(90.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, eyb.h0);
+                canvas.drawLine(getMeasuredWidth() - bm.M(90.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, gyb.h0);
             }
         }
     }

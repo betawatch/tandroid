@@ -4,7 +4,7 @@ import android.os.Handler;
 import android.os.Message;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class qr3 implements Handler.Callback {
     public final /* synthetic */ byte a;
@@ -24,21 +24,21 @@ public final /* synthetic */ class qr3 implements Handler.Callback {
                 ((ur3) obj).handleMessage(message);
                 return true;
             case 1:
-                ve6 ve6Var = (ve6) obj;
-                te6 te6Var = ve6Var.c;
-                te6Var.getClass();
-                Iterator it = ve6Var.d.iterator();
+                xe6 xe6Var = (xe6) obj;
+                ve6 ve6Var = xe6Var.c;
+                ve6Var.getClass();
+                Iterator it = xe6Var.d.iterator();
                 while (it.hasNext()) {
-                    ue6 ue6Var = (ue6) it.next();
-                    if (!ue6Var.d && ue6Var.c) {
-                        io4 f = ue6Var.b.f();
-                        ue6Var.b = new w41();
-                        ue6Var.c = false;
-                        te6Var.e(ue6Var.a, f);
+                    we6 we6Var = (we6) it.next();
+                    if (!we6Var.d && we6Var.c) {
+                        io4 f = we6Var.b.f();
+                        we6Var.b = new w41();
+                        we6Var.c = false;
+                        ve6Var.e(we6Var.a, f);
                     }
-                    crb crbVar = ve6Var.b;
-                    crbVar.getClass();
-                    if (crbVar.a.hasMessages(1)) {
+                    erb erbVar = xe6Var.b;
+                    erbVar.getClass();
+                    if (erbVar.a.hasMessages(1)) {
                         return true;
                     }
                 }
@@ -47,16 +47,16 @@ public final /* synthetic */ class qr3 implements Handler.Callback {
                 za0 za0Var = (za0) obj;
                 int i = message.what;
                 if (i == 1) {
-                    ((znb) za0Var.g).a();
+                    ((bob) za0Var.g).a();
                 } else if (i == 2) {
-                    ((aob) za0Var.h).a();
+                    ((cob) za0Var.h).a();
                 } else if (i == 3) {
-                    ((bob) za0Var.i).a();
+                    ((dob) za0Var.i).a();
                 } else {
                     if (i != 4) {
                         return false;
                     }
-                    ((cob) za0Var.j).a();
+                    ((eob) za0Var.j).a();
                 }
                 return true;
         }

@@ -6,18 +6,18 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ho1 implements qq8, im3 {
+public final /* synthetic */ class ho1 implements sq8, im3 {
     public final /* synthetic */ boolean a;
     public final /* synthetic */ int b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ ho1(gw1 gw1Var, boolean z, bb7 bb7Var, int i) {
+    public /* synthetic */ ho1(gw1 gw1Var, boolean z, db7 db7Var, int i) {
         this.c = gw1Var;
         this.a = z;
-        this.d = bb7Var;
+        this.d = db7Var;
         this.b = i;
     }
 
@@ -26,25 +26,25 @@ public final /* synthetic */ class ho1 implements qq8, im3 {
         return false;
     }
 
-    @Override // qq8
+    @Override // sq8
     public final void a(TLRPC.MessageMedia messageMedia) {
         int i;
         gw1 gw1Var = (gw1) this.c;
-        bb7 bb7Var = (bb7) this.d;
+        db7 db7Var = (db7) this.d;
         if (!this.a) {
             if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
-                TLRPC.MessageMedia messageMedia2 = bb7Var.k.media;
+                TLRPC.MessageMedia messageMedia2 = db7Var.k.media;
                 if (messageMedia2 instanceof TLRPC.TL_messageMediaToDo) {
                     ((TLRPC.TL_messageMediaToDo) messageMedia).completions = ((TLRPC.TL_messageMediaToDo) messageMedia2).completions;
                 }
             }
-            bb7Var.k.media = messageMedia;
-            gw1Var.getSendMessagesHelper().s(bb7Var, null, null, null, null, null, null, null, false, false, null);
+            db7Var.k.media = messageMedia;
+            gw1Var.getSendMessagesHelper().s(db7Var, null, null, null, null, null, null, null, false, false, null);
             return;
         }
         TLRPC.TL_messages_appendTodoList tL_messages_appendTodoList = new TLRPC.TL_messages_appendTodoList();
-        tL_messages_appendTodoList.peer = gw1Var.getMessagesController().j1(bb7.B0(bb7Var.k));
-        tL_messages_appendTodoList.msg_id = bb7Var.f1();
+        tL_messages_appendTodoList.peer = gw1Var.getMessagesController().j1(db7.B0(db7Var.k));
+        tL_messages_appendTodoList.msg_id = db7Var.f1();
         if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
             TLRPC.TL_messageMediaToDo tL_messageMediaToDo = (TLRPC.TL_messageMediaToDo) messageMedia;
             int i2 = 0;
@@ -66,21 +66,21 @@ public final /* synthetic */ class ho1 implements qq8, im3 {
                 i3 = Math.max(i3, todoItem.id);
                 i++;
             }
-            TLRPC.MessageMedia messageMedia3 = bb7Var.k.media;
+            TLRPC.MessageMedia messageMedia3 = db7Var.k.media;
             if (messageMedia3 instanceof TLRPC.TL_messageMediaToDo) {
                 tL_messageMediaToDo.completions = ((TLRPC.TL_messageMediaToDo) messageMedia3).completions;
             }
         }
-        bb7Var.k.media = messageMedia;
+        db7Var.k.media = messageMedia;
         gw1Var.getConnectionsManager().sendRequest(tL_messages_appendTodoList, null);
     }
 
     @Override // im3
-    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, bac bacVar) {
+    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, dac dacVar) {
         LaunchActivity launchActivity = (LaunchActivity) this.c;
         String str = (String) this.d;
         String str2 = LaunchActivity.D1;
-        long j = ((zl7) arrayList.get(0)).a;
+        long j = ((bm7) arrayList.get(0)).a;
         Bundle bundle = new Bundle();
         bundle.putBoolean("scrollToTopOnResume", true);
         bundle.putBoolean("hasUrl", this.a);
@@ -92,12 +92,12 @@ public final /* synthetic */ class ho1 implements qq8, im3 {
             bundle.putLong("chat_id", -j);
         }
         int i3 = this.b;
-        if (!mj7.s1(i3).C(bundle, om3Var, null, null)) {
+        if (!oj7.s1(i3).C(bundle, om3Var, null, null)) {
             return true;
         }
-        sv7.f(i3).k(sv7.s, new Object[0]);
-        qy6.d0(i3).U1(j, 0L, str, null, null, null, null, 0L, false, false, null);
-        gr5 N = launchActivity.N();
+        uv7.f(i3).k(uv7.s, new Object[0]);
+        sy6.d0(i3).U1(j, 0L, str, null, null, null, null, 0L, false, false, null);
+        ir5 N = launchActivity.N();
         ((ActionBarLayout) N).T(new gw1(bundle), true, false);
         return true;
     }

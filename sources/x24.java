@@ -5,9 +5,9 @@ import android.graphics.Canvas;
 import android.view.MotionEvent;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class x24 extends gg9 {
+public final class x24 extends ig9 {
     public boolean h3;
     public final /* synthetic */ p54 i3;
 
@@ -17,13 +17,13 @@ public final class x24 extends gg9 {
         this.i3 = p54Var;
     }
 
-    @Override // gg9, eg9, android.view.ViewGroup, android.view.View
+    @Override // ig9, gg9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         this.i3.n2.g();
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         p54 p54Var = this.i3;
         if (p54Var.f) {
@@ -35,7 +35,7 @@ public final class x24 extends gg9 {
         return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, x24Var, p54Var.h2, this.o2);
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         p54 p54Var = this.i3;
         if (p54Var.J0 && p54Var.z0.b() > 0) {
@@ -69,7 +69,7 @@ public final class x24 extends gg9 {
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public final void requestLayout() {
         if (this.h3) {
             return;

@@ -2,23 +2,23 @@
 
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class v52 {
     public static final pn i = new pn("headerAlpha", (byte) 9);
     public final a a;
-    public final cva b;
-    public final zv9 c;
+    public final eva b;
+    public final bw9 c;
     public float d;
     public float e;
     public boolean f;
     public boolean g = true;
     public boolean h = true;
 
-    public v52(a aVar, cva cvaVar, zv9 zv9Var) {
+    public v52(a aVar, eva evaVar, bw9 bw9Var) {
         this.a = aVar;
-        this.b = cvaVar;
-        this.c = zv9Var;
+        this.b = evaVar;
+        this.c = bw9Var;
         a();
     }
 
@@ -29,9 +29,9 @@ public final class v52 {
         a aVar = this.a;
         aVar.setAlpha(f);
         aVar.setVisibility(f > 0.0f ? 0 : 4);
-        cva cvaVar = this.b;
-        cvaVar.setAlpha(max);
-        cvaVar.setVisibility(max > 0.0f ? 0 : 4);
+        eva evaVar = this.b;
+        evaVar.setAlpha(max);
+        evaVar.setVisibility(max > 0.0f ? 0 : 4);
     }
 
     public final void b(float f) {

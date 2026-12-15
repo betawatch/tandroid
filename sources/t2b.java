@@ -1,37 +1,114 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class t2b extends AnimatorListenerAdapter {
+public final /* synthetic */ class t2b implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ic8 b;
-    public final /* synthetic */ t4b c;
+    public final /* synthetic */ v4b b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public t2b(t4b t4bVar, int i, ic8 ic8Var) {
-        this.c = t4bVar;
-        this.a = i;
-        this.b = ic8Var;
+    public /* synthetic */ t2b(v4b v4bVar, byte b) {
+        this.a = b;
+        this.b = v4bVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        t4b t4bVar = this.c;
-        t4bVar.L1();
-        b3b b3bVar = t4bVar.X1;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        b3bVar.setVisibility(b == 0 ? 0 : 8);
-        t4bVar.m2.setVisibility(b == 1 ? 0 : 8);
-        t4bVar.v2.setVisibility(b == 2 ? 0 : 8);
-        t4bVar.x2.setVisibility(b == 3 ? 0 : 8);
-        t4bVar.y2();
-        t4bVar.X2 = null;
-        ic8 ic8Var = this.b;
-        if (ic8Var != null) {
-            ic8Var.run();
+        final v4b v4bVar = this.b;
+        switch (b) {
+            case 0:
+                v4bVar.getClass();
+                final byte b2 = 1;
+                bm.f3(new Runnable() { // from class: p1b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        v4b v4bVar2 = v4bVar;
+                        switch (b3) {
+                            case 0:
+                                d1b d1bVar = v4bVar2.s3;
+                                v4bVar2.p3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    e41 Z = v4bVar2.j().Z(tL_error2);
+                                    Z.u = true;
+                                    Z.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                                    oj7.s1(v4bVar2.a).k4(paymentForm.users, false);
+                                    v4bVar2.q3 = paymentForm;
+                                    bm.r(d1bVar);
+                                    bm.f3(d1bVar);
+                                    break;
+                                }
+                            default:
+                                v4bVar2.p3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    e41 Z2 = v4bVar2.j().Z(tL_error2);
+                                    Z2.u = true;
+                                    Z2.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
+                                    oj7.s1(v4bVar2.a).k4(paymentForm2.users, false);
+                                    v4bVar2.q3 = paymentForm2;
+                                    v4bVar2.b2();
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 0;
+                bm.f3(new Runnable() { // from class: p1b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        v4b v4bVar2 = v4bVar;
+                        switch (b32) {
+                            case 0:
+                                d1b d1bVar = v4bVar2.s3;
+                                v4bVar2.p3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    e41 Z = v4bVar2.j().Z(tL_error2);
+                                    Z.u = true;
+                                    Z.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                                    oj7.s1(v4bVar2.a).k4(paymentForm.users, false);
+                                    v4bVar2.q3 = paymentForm;
+                                    bm.r(d1bVar);
+                                    bm.f3(d1bVar);
+                                    break;
+                                }
+                            default:
+                                v4bVar2.p3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    e41 Z2 = v4bVar2.j().Z(tL_error2);
+                                    Z2.u = true;
+                                    Z2.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
+                                    oj7.s1(v4bVar2.a).k4(paymentForm2.users, false);
+                                    v4bVar2.q3 = paymentForm2;
+                                    v4bVar2.b2();
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
         }
     }
 }

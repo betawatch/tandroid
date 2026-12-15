@@ -1,33 +1,70 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
+import j$.util.Objects;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class s49 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ TL_wallet.card c;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class s49 {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
 
-    public /* synthetic */ s49(e eVar, TL_wallet.card cardVar, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = cardVar;
+    public s49(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TL_wallet.card cardVar = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(new v4d(eVar.getCurrentAccount(), cardVar.address));
-                break;
-            default:
-                eVar.presentFragment(new v4d(eVar.getCurrentAccount(), cardVar.address));
-                break;
+    public static s49 a(File file) {
+        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
+        try {
+            s49 s49Var = new s49(dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong(), dataInputStream.readLong());
+            dataInputStream.close();
+            return s49Var;
+        } finally {
         }
+    }
+
+    public final void b(File file) {
+        file.delete();
+        DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
+        try {
+            dataOutputStream.writeInt(this.a);
+            dataOutputStream.writeInt(this.b);
+            dataOutputStream.writeLong(this.c);
+            dataOutputStream.writeLong(this.d);
+            dataOutputStream.close();
+        } catch (Throwable th) {
+            try {
+                dataOutputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && (obj instanceof s49)) {
+            s49 s49Var = (s49) obj;
+            if (this.b == s49Var.b && this.c == s49Var.c && this.a == s49Var.a && this.d == s49Var.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Long.valueOf(this.c), Integer.valueOf(this.a), Long.valueOf(this.d));
     }
 }

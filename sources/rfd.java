@@ -1,37 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class rfd {
-    public final byte a;
-    public final long b;
+public final class rfd extends c4 {
+    public static final Parcelable.Creator<rfd> CREATOR = new t37((byte) 21);
+    public final String a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public rfd(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public rfd(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof rfd)) {
-            return false;
-        }
-        rfd rfdVar = (rfd) obj;
-        return this.a == rfdVar.a && this.b == rfdVar.b;
-    }
-
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return e37.p(sb, this.b, "}");
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = q9f.r(parcel, 20293);
+        q9f.l(parcel, 1, this.a);
+        q9f.s(parcel, r);
     }
 }

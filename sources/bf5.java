@@ -1,105 +1,41 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class bf5 implements jd9 {
-    private final Path a = new Path();
-    public final Paint b;
-    public final /* synthetic */ vf5 c;
+public final class bf5 extends o8 {
+    public final /* synthetic */ xf5 p;
 
-    public bf5(vf5 vf5Var) {
-        this.c = vf5Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-14603467);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bf5(xf5 xf5Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = xf5Var;
     }
 
-    @Override // jd9
-    public final void m(View view, yd9 yd9Var, boolean z, boolean z2) {
-        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-        String str = yd9Var.f;
-        if (str == null) {
-            str = "👍";
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        tL_textWithEntities.text = str;
-        long j = yd9Var.g;
-        if (j != 0) {
-            tL_messageEntityCustomEmoji.document_id = j;
-            tL_messageEntityCustomEmoji.offset = 0;
-            tL_messageEntityCustomEmoji.length = str.length();
-            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
-        }
-        vf5 vf5Var = this.c;
-        vf5Var.o1(tL_textWithEntities);
-        be5 be5Var = vf5Var.w1;
-        if (be5Var.o()) {
-            be5Var.k();
-        } else {
-            be5Var.l();
-        }
-        z73 reactionsWindow = vf5Var.z1.getReactionsWindow();
-        if (reactionsWindow == null || reactionsWindow.r) {
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        xf5 xf5Var = this.p;
+        if (xf5Var.Q4 != this) {
             return;
         }
-        vf5Var.z1.getReactionsWindow().e();
-        vf5Var.z1.k();
-    }
-
-    @Override // jd9
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // jd9
-    public final boolean o() {
-        return false;
-    }
-
-    @Override // jd9
-    public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        Paint paint = this.b;
-        if (f > 0.0f) {
-            canvas.drawRoundRect(rectF, f, f, paint);
-        } else {
-            canvas.drawRect(rectF, paint);
+        xf5Var.Q4 = null;
+        AnimatorSet animatorSet = xf5Var.P4;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            xf5Var.P4 = null;
         }
-        if (Build.VERSION.SDK_INT < 29 || !canvas.isHardwareAccelerated()) {
-            return;
-        }
-        vf5 vf5Var = this.c;
-        if (vf5Var.C4 != null) {
-            canvas.save();
-            if (f > 0.0f) {
-                this.a.rewind();
-                this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
-                this.a.close();
-                canvas.clipPath(this.a);
-            } else {
-                canvas.clipRect(rectF);
-            }
-            canvas.translate(-vf5Var.z1.getX(), -vf5Var.z1.getY());
-            float f4 = vf5Var.D4;
-            canvas.scale(f4, f4);
-            canvas.drawRenderNode(vf5Var.C4);
-            canvas.restore();
-        }
-    }
-
-    @Override // jd9
-    public final boolean y() {
-        return true;
-    }
-
-    @Override // jd9
-    public final void u() {
+        xf5Var.N1.X = true;
+        xf5Var.P4 = new AnimatorSet();
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(ObjectAnimator.ofInt(xf5Var.H4, to.b, 0));
+        xf5Var.P4.playTogether(arrayList);
+        xf5Var.P4.setDuration(220L);
+        xf5Var.P4.addListener(new sx4(this, (byte) 5));
+        xf5Var.P4.start();
     }
 }

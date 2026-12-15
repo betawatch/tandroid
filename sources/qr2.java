@@ -10,11 +10,11 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class qr2 implements nq2 {
     public final Context a;
-    public final ayb b;
+    public final cyb b;
     public final m41 c;
     public final int d;
     public final long e;
@@ -29,17 +29,17 @@ public final class qr2 implements nq2 {
     public int p;
     public de q;
     public int r;
-    public final uo6 g = new uo6();
+    public final wo6 g = new wo6();
     public final ArrayList j = new ArrayList();
 
-    public qr2(Context context, ayb aybVar, m41 m41Var, int i, long j) {
+    public qr2(Context context, cyb cybVar, m41 m41Var, int i, long j) {
         this.a = context;
-        this.b = aybVar;
+        this.b = cybVar;
         this.c = m41Var;
         this.d = i;
         this.e = j;
-        this.f = mj7.s1(i).M0(Long.valueOf(j));
-        this.o = mj7.s1(i).a4.getLong(e37.n(j, "community_requests_last_view_time_"), 0L);
+        this.f = oj7.s1(i).M0(Long.valueOf(j));
+        this.o = oj7.s1(i).a4.getLong(g37.n(j, "community_requests_last_view_time_"), 0L);
     }
 
     public final void a() {
@@ -57,8 +57,8 @@ public final class qr2 implements nq2 {
         }
     }
 
-    public final void b(yjc yjcVar) {
-        if (this.m || this.n || yjcVar.g3.M0() + 10 <= yjcVar.h3.E.size()) {
+    public final void b(akc akcVar) {
+        if (this.m || this.n || akcVar.g3.M0() + 10 <= akcVar.h3.E.size()) {
             return;
         }
         d();
@@ -76,11 +76,11 @@ public final class qr2 implements nq2 {
                 TL_communities.CommunityPeerRequest communityPeerRequest = (TL_communities.CommunityPeerRequest) arrayList2.get(i);
                 long n = si3.n(communityPeerRequest.peer);
                 if (!this.g.d(n)) {
-                    TLRPC.User X1 = mj7.s1(this.d).X1(Long.valueOf(communityPeerRequest.requested_by));
+                    TLRPC.User X1 = oj7.s1(this.d).X1(Long.valueOf(communityPeerRequest.requested_by));
                     boolean z = !communityPeerRequest.visible;
                     boolean z2 = i < size + (-1);
                     int i2 = pq2.b;
-                    iic M = iic.M(pq2.class);
+                    kic M = kic.M(pq2.class);
                     M.H = new oq2(n, X1, z);
                     M.I = this;
                     M.j = !z2;
@@ -92,7 +92,7 @@ public final class qr2 implements nq2 {
         if (this.n) {
             return;
         }
-        arrayList.add(iic.p(29));
+        arrayList.add(kic.p(29));
     }
 
     public final void d() {
@@ -100,21 +100,21 @@ public final class qr2 implements nq2 {
             return;
         }
         this.m = true;
-        mj7 s1 = mj7.s1(this.d);
+        oj7 s1 = oj7.s1(this.d);
         String str = this.k;
         nr2 nr2Var = new nr2(this, (byte) 1);
         TL_communities.TL_communities_getPeerLinkRequests tL_communities_getPeerLinkRequests = new TL_communities.TL_communities_getPeerLinkRequests();
         tL_communities_getPeerLinkRequests.community = s1.h1(this.e);
         tL_communities_getPeerLinkRequests.offset = str;
         tL_communities_getPeerLinkRequests.limit = 100;
-        s1.getConnectionsManager().sendRequestTyped(tL_communities_getPeerLinkRequests, new tc((byte) 0), new ch7(s1, nr2Var, (byte) 0));
+        s1.getConnectionsManager().sendRequestTyped(tL_communities_getPeerLinkRequests, new tc((byte) 0), new eh7(s1, nr2Var, (byte) 0));
     }
 
     public final void e() {
         int i = this.d;
         long currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
         this.o = currentTime;
-        mj7.s1(i).a4.edit().putLong("community_requests_last_view_time_" + this.e, currentTime).apply();
+        oj7.s1(i).a4.edit().putLong("community_requests_last_view_time_" + this.e, currentTime).apply();
         a();
     }
 
@@ -123,12 +123,12 @@ public final class qr2 implements nq2 {
         if (this.q == null && this.r == 0) {
             byte b = 0;
             if (z2) {
-                de M = dk.M(this.a, this.b, ii6.M0(z ? 2131751942 : 2131751894, null), bm.V2(ii6.G(this.l, z ? "CommunityAddAllChatsMessage" : "CommunityDeclineAllMessage", new Object[0])), ii6.M0(z ? 2131754479 : 2131751563, null), new elc((byte) 13, this, z));
+                de M = dk.M(this.a, this.b, ki6.M0(z ? 2131751942 : 2131751894, null), bm.V2(ki6.G(this.l, z ? "CommunityAddAllChatsMessage" : "CommunityDeclineAllMessage", new Object[0])), ki6.M0(z ? 2131754479 : 2131751563, null), new glc((byte) 13, this, z));
                 M.show();
                 if (z || (textView = (TextView) M.d(-1)) == null) {
                     return;
                 }
-                gzb.X(textView, eyb.k7, null);
+                izb.X(textView, gyb.k7, null);
                 return;
             }
             or2 or2Var = this.i;
@@ -140,13 +140,13 @@ public final class qr2 implements nq2 {
             this.q = deVar;
             deVar.setOnCancelListener(new lt0(this, (byte) 8));
             this.q.r(500L);
-            mj7 s1 = mj7.s1(this.d);
+            oj7 s1 = oj7.s1(this.d);
             nr2 nr2Var = new nr2(this, b);
             TL_communities.TL_communities_toggleAllPeerLinkRequestApproval tL_communities_toggleAllPeerLinkRequestApproval = new TL_communities.TL_communities_toggleAllPeerLinkRequestApproval();
             long j = this.e;
             tL_communities_toggleAllPeerLinkRequestApproval.community = s1.h1(j);
             tL_communities_toggleAllPeerLinkRequestApproval.reject = !z;
-            this.r = s1.getConnectionsManager().sendRequestTyped(tL_communities_toggleAllPeerLinkRequestApproval, new tc((byte) 0), new zz4((Object) s1, j, (Object) nr2Var, (byte) 2));
+            this.r = s1.getConnectionsManager().sendRequestTyped(tL_communities_toggleAllPeerLinkRequestApproval, new tc((byte) 0), new b05((Object) s1, j, (Object) nr2Var, (byte) 2));
         }
     }
 
@@ -161,20 +161,20 @@ public final class qr2 implements nq2 {
         }
         int i2 = z ? 2131751839 : 2131751838;
         int i3 = this.d;
-        SpannableStringBuilder V2 = bm.V2(ii6.a0(null, null, i2, si3.r(i3, j)));
+        SpannableStringBuilder V2 = bm.V2(ki6.a0(null, null, i2, si3.r(i3, j)));
         or2 or2Var = this.i;
         if (or2Var != null) {
             or2Var.run();
         }
         this.i = new or2((Object) this, j, z, (byte) 0);
-        ayb aybVar = this.b;
+        cyb cybVar = this.b;
         Context context = this.a;
-        d41 d41Var = new d41(aybVar, context, false);
-        TLObject b2 = mj7.s1(i3).b2(j);
+        d41 d41Var = new d41(cybVar, context, false);
+        TLObject b2 = oj7.s1(i3).b2(j);
         sd0 sd0Var = d41Var.a;
         if (b2 != null) {
             sd0Var.setCount(1);
-            sd0Var.b(0, glc.t0, b2);
+            sd0Var.b(0, ilc.t0, b2);
             i = 1;
         } else {
             i = 0;
@@ -183,24 +183,24 @@ public final class qr2 implements nq2 {
         sd0Var.setScaleX(1.333f);
         sd0Var.setScaleY(1.333f);
         sd0Var.a(false);
-        gd6 gd6Var = d41Var.b;
-        gd6Var.setSingleLine(false);
-        gd6Var.setMaxLines(2);
-        gd6Var.setTextSize(1, 14.0f);
-        gd6Var.setText(V2);
-        if (gd6Var.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+        id6 id6Var = d41Var.b;
+        id6Var.setSingleLine(false);
+        id6Var.setMaxLines(2);
+        id6Var.setTextSize(1, 14.0f);
+        id6Var.setText(V2);
+        if (id6Var.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
             int M = bm.M(74 - ((3 - i) * 12));
-            if (ii6.a0) {
-                ((ViewGroup.MarginLayoutParams) gd6Var.getLayoutParams()).rightMargin = M;
+            if (ki6.a0) {
+                ((ViewGroup.MarginLayoutParams) id6Var.getLayoutParams()).rightMargin = M;
             } else {
-                ((ViewGroup.MarginLayoutParams) gd6Var.getLayoutParams()).leftMargin = M;
+                ((ViewGroup.MarginLayoutParams) id6Var.getLayoutParams()).leftMargin = M;
             }
         }
-        if (ii6.a0) {
+        if (ki6.a0) {
             sd0Var.setTranslationX(bm.M(32 - ((i - 1) * 12)));
         }
-        c41 c41Var = new c41(aybVar, context, true, true);
-        c41Var.e(ii6.M0(2131743443, null));
+        c41 c41Var = new c41(cybVar, context, true, true);
+        c41Var.e(ki6.M0(2131743443, null));
         c41Var.b = new hu(this, j, (byte) 11);
         c41Var.c = this.i;
         d41Var.setButton(c41Var);

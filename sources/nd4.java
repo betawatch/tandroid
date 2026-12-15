@@ -6,15 +6,15 @@ import android.view.View;
 import android.widget.ImageView;
 import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nd4 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
-    public /* synthetic */ nd4(t06 t06Var, RectF rectF) {
+    public /* synthetic */ nd4(v06 v06Var, RectF rectF) {
         this.a = (byte) 25;
-        this.b = t06Var;
+        this.b = v06Var;
     }
 
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
@@ -92,119 +92,119 @@ public final /* synthetic */ class nd4 implements ValueAnimator.AnimatorUpdateLi
                 ((up4) obj).o.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 10:
-                ((jy4) obj).h1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((ly4) obj).h1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 11:
-                r05 r05Var = (r05) obj;
-                r05Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                r05Var.invalidate();
+                t05 t05Var = (t05) obj;
+                t05Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                t05Var.invalidate();
                 break;
             case 12:
-                g15 g15Var = (g15) obj;
-                g15Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g15Var.invalidateSelf();
+                i15 i15Var = (i15) obj;
+                i15Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                i15Var.invalidateSelf();
                 break;
             case 13:
-                t15 t15Var = (t15) obj;
-                t15Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t15Var.invalidate();
-                ll4 ll4Var = t15Var.x;
+                v15 v15Var = (v15) obj;
+                v15Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v15Var.invalidate();
+                ll4 ll4Var = v15Var.x;
                 if (ll4Var != null) {
                     ll4Var.run();
                     break;
                 }
                 break;
             case 14:
-                vf5 vf5Var = (vf5) obj;
-                vf5Var.K2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vf5Var.E1(true);
-                vf5Var.k1.invalidate();
-                vf5Var.F1.invalidate();
+                xf5 xf5Var = (xf5) obj;
+                xf5Var.K2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xf5Var.E1(true);
+                xf5Var.k1.invalidate();
+                xf5Var.F1.invalidate();
                 break;
             case 15:
-                if5 if5Var = (if5) obj;
-                if5Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if5Var.a.invalidate();
+                kf5 kf5Var = (kf5) obj;
+                kf5Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kf5Var.a.invalidate();
                 break;
             case 16:
-                lf5 lf5Var = (lf5) obj;
-                lf5Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vf5 vf5Var2 = lf5Var.L;
-                vf5Var2.F1.invalidate();
-                vf5Var2.P3.invalidate();
-                vf5Var2.b.invalidate();
-                vf5Var2.A1();
+                nf5 nf5Var = (nf5) obj;
+                nf5Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xf5 xf5Var2 = nf5Var.L;
+                xf5Var2.F1.invalidate();
+                xf5Var2.P3.invalidate();
+                xf5Var2.b.invalidate();
+                xf5Var2.A1();
                 break;
             case 17:
-                dh5 dh5Var = (dh5) obj;
-                bh5 bh5Var = dh5Var.a;
-                if (!dh5Var.H) {
+                fh5 fh5Var = (fh5) obj;
+                dh5 dh5Var = fh5Var.a;
+                if (!fh5Var.H) {
                     float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                    dh5Var.d0 = floatValue4;
-                    dh5Var.W.setPinnedProgress(floatValue4);
-                    bh5Var.setScaleX(1.0f - (dh5Var.d0 * 0.6f));
-                    bh5Var.setScaleY(1.0f - (dh5Var.d0 * 0.6f));
-                    if (dh5Var.Y) {
-                        dh5Var.j();
+                    fh5Var.d0 = floatValue4;
+                    fh5Var.W.setPinnedProgress(floatValue4);
+                    dh5Var.setScaleX(1.0f - (fh5Var.d0 * 0.6f));
+                    dh5Var.setScaleY(1.0f - (fh5Var.d0 * 0.6f));
+                    if (fh5Var.Y) {
+                        fh5Var.j();
                         break;
                     }
                 }
                 break;
             case 18:
-                kh5 kh5Var = (kh5) obj;
-                kh5Var.r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kh5Var.d();
+                mh5 mh5Var = (mh5) obj;
+                mh5Var.r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mh5Var.d();
                 break;
             case 19:
-                kj5 kj5Var = (kj5) obj;
-                mf0 mf0Var = kj5Var.a;
+                mj5 mj5Var = (mj5) obj;
+                mf0 mf0Var = mj5Var.a;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f4 = kj5Var.I ? 1.0f - (0.18f * floatValue5) : 0.82f + (0.18f * floatValue5);
+                float f4 = mj5Var.I ? 1.0f - (0.18f * floatValue5) : 0.82f + (0.18f * floatValue5);
                 mf0Var.setScaleX(f4);
                 mf0Var.setScaleY(f4);
-                if (!kj5Var.I) {
+                if (!mj5Var.I) {
                     floatValue5 = 1.0f - floatValue5;
                 }
-                kj5Var.J = floatValue5;
-                kj5Var.invalidate();
+                mj5Var.J = floatValue5;
+                mj5Var.invalidate();
                 break;
             case 20:
-                vm5 vm5Var = (vm5) obj;
-                vm5Var.A0 = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                vm5Var.invalidate();
+                xm5 xm5Var = (xm5) obj;
+                xm5Var.A0 = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                xm5Var.invalidate();
                 break;
             case 21:
-                ku5 ku5Var = (ku5) obj;
-                ku5Var.getClass();
-                ku5Var.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mu5 mu5Var = (mu5) obj;
+                mu5Var.getClass();
+                mu5Var.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 break;
             case 22:
-                xz5 xz5Var = (xz5) obj;
-                xz5Var.X1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xz5Var.b.invalidate();
+                zz5 zz5Var = (zz5) obj;
+                zz5Var.X1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zz5Var.b.invalidate();
                 break;
             case 23:
-                xz5 xz5Var2 = ((wz5) obj).e;
-                xz5Var2.a2 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                xz5Var2.b.invalidate();
+                zz5 zz5Var2 = ((yz5) obj).e;
+                zz5Var2.a2 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zz5Var2.b.invalidate();
                 break;
             case 24:
-                ((p06) obj).setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((r06) obj).setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 25:
-                t06 t06Var = (t06) obj;
+                v06 v06Var = (v06) obj;
                 float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p06 p06Var = t06Var.E;
-                if (p06Var != null) {
-                    p06Var.setProgress(floatValue6);
+                r06 r06Var = v06Var.E;
+                if (r06Var != null) {
+                    r06Var.setProgress(floatValue6);
                 }
-                t06Var.y(floatValue6);
+                v06Var.y(floatValue6);
                 break;
             case 26:
-                a36 a36Var = (a36) obj;
+                c36 c36Var = (c36) obj;
                 float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a36Var.s = floatValue7;
-                a36Var.d(floatValue7);
+                c36Var.s = floatValue7;
+                c36Var.d(floatValue7);
                 break;
             case 27:
                 LimitPreviewView limitPreviewView = (LimitPreviewView) obj;
@@ -213,16 +213,16 @@ public final /* synthetic */ class nd4 implements ValueAnimator.AnimatorUpdateLi
                 limitPreviewView.c0 = floatValue8 < 0.5f ? (floatValue8 / 0.5f) * (-7.0f) : (1.0f - ((floatValue8 - 0.5f) / 0.5f)) * (-7.0f);
                 break;
             case 28:
-                mf6 mf6Var = (mf6) obj;
-                mf6Var.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mf6Var.invalidateSelf();
+                of6 of6Var = (of6) obj;
+                of6Var.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                of6Var.invalidateSelf();
                 break;
             default:
-                td8 td8Var = (td8) obj;
+                vd8 vd8Var = (vd8) obj;
                 float floatValue9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                td8Var.c.setAlpha(floatValue9);
-                td8Var.a.setAlpha(bm.U1(0.0f, 0.5f, floatValue9));
-                td8Var.invalidate();
+                vd8Var.c.setAlpha(floatValue9);
+                vd8Var.a.setAlpha(bm.U1(0.0f, 0.5f, floatValue9));
+                vd8Var.invalidate();
                 break;
         }
     }

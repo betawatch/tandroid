@@ -4,7 +4,7 @@ import android.content.Context;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class yi4 extends hj4 {
     public final /* synthetic */ zi4 F;
@@ -25,9 +25,9 @@ public final class yi4 extends hj4 {
 
     @Override // hj4
     public final void c() {
-        t06 I = t06.I(this.F.d.c, null, this);
+        v06 I = v06.I(this.F.d.c, null, this);
         final byte b = 0;
-        I.b(R.drawable.msg_copy, ii6.M0(2131751721, null), new Runnable(this) { // from class: xi4
+        I.b(R.drawable.msg_copy, ki6.M0(2131751721, null), new Runnable(this) { // from class: xi4
             public final /* synthetic */ yi4 b;
 
             {
@@ -56,7 +56,7 @@ public final class yi4 extends hj4 {
             }
         }, false);
         final byte b2 = 1;
-        I.b(R.drawable.msg_qrcode, ii6.M0(2131750423, null), new Runnable(this) { // from class: xi4
+        I.b(R.drawable.msg_qrcode, ki6.M0(2131750423, null), new Runnable(this) { // from class: xi4
             public final /* synthetic */ yi4 b;
 
             {
@@ -85,7 +85,7 @@ public final class yi4 extends hj4 {
             }
         }, false);
         final byte b3 = 2;
-        I.b(R.drawable.msg_delete, ii6.M0(2131751493, null), new Runnable(this) { // from class: xi4
+        I.b(R.drawable.msg_delete, ki6.M0(2131751493, null), new Runnable(this) { // from class: xi4
             public final /* synthetic */ yi4 b;
 
             {
@@ -113,7 +113,7 @@ public final class yi4 extends hj4 {
                 }
             }
         }, true);
-        if (ii6.a0) {
+        if (ki6.a0) {
             I.i = (byte) 3;
         }
         I.c0();

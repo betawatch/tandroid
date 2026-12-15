@@ -3,7 +3,7 @@
 import java.util.List;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ef3 implements cb4 {
     public final /* synthetic */ byte a;
@@ -11,7 +11,7 @@ public final class ef3 implements cb4 {
 
     public ef3() {
         this.a = (byte) 1;
-        this.b = new mo7(uob.B, 16);
+        this.b = new oo7(wob.B, 16);
     }
 
     @Override // cb4
@@ -20,7 +20,7 @@ public final class ef3 implements cb4 {
             case 0:
                 return this;
             default:
-                return (mo7) this.b;
+                return (oo7) this.b;
         }
     }
 
@@ -30,7 +30,7 @@ public final class ef3 implements cb4 {
             case 0:
                 return ((yd3) db4Var).k(ConnectionsManager.DEFAULT_DATACENTER_ID) != -1 ? 0 : -1;
             default:
-                return ((mo7) this.b).b(db4Var, e31Var);
+                return ((oo7) this.b).b(db4Var, e31Var);
         }
     }
 
@@ -40,7 +40,7 @@ public final class ef3 implements cb4 {
             case 0:
                 return true;
             default:
-                return ((mo7) this.b).c(db4Var);
+                return ((oo7) this.b).c(db4Var);
         }
     }
 
@@ -50,7 +50,7 @@ public final class ef3 implements cb4 {
             case 0:
                 break;
             default:
-                ((mo7) this.b).d(j, j2);
+                ((oo7) this.b).d(j, j2);
                 break;
         }
     }
@@ -59,10 +59,10 @@ public final class ef3 implements cb4 {
     public final List e() {
         switch (this.a) {
             case 0:
-                xu5 xu5Var = zu5.b;
-                return ji9.e;
+                zu5 zu5Var = bv5.b;
+                return li9.e;
             default:
-                return ((mo7) this.b).m;
+                return ((oo7) this.b).m;
         }
     }
 
@@ -72,17 +72,17 @@ public final class ef3 implements cb4 {
         Object obj = this.b;
         switch (b) {
             case 0:
-                fcc m0 = eb4Var.m0(0, 3);
+                hcc m0 = eb4Var.m0(0, 3);
                 eb4Var.w0(new zd0(-9223372036854775807L));
                 eb4Var.C();
                 is4 is4Var = (is4) obj;
                 hs4 a = is4Var.a();
-                a.s = um7.n("text/x-unknown");
+                a.s = wm7.n("text/x-unknown");
                 a.k = is4Var.t;
-                l4c.v(a, m0);
+                n4c.v(a, m0);
                 break;
             default:
-                ((mo7) obj).f(new lx8((Object) eb4Var, (byte) 12));
+                ((oo7) obj).f(new nx8((Object) eb4Var, (byte) 12));
                 break;
         }
     }

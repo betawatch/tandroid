@@ -7,9 +7,9 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.WeakHashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ka4 extends yi9 {
+public final class ka4 extends aj9 {
     public final /* synthetic */ la4 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -18,12 +18,12 @@ public final class ka4 extends yi9 {
         this.e = la4Var;
     }
 
-    @Override // yi9
+    @Override // aj9
     public final v4 H(int i) {
         return new v4(AccessibilityNodeInfo.obtain(this.e.j(i).a));
     }
 
-    @Override // yi9
+    @Override // aj9
     public final v4 N(int i) {
         la4 la4Var = this.e;
         int i2 = i == 2 ? la4Var.k : la4Var.l;
@@ -33,14 +33,14 @@ public final class ka4 extends yi9 {
         return H(i2);
     }
 
-    @Override // yi9
+    @Override // aj9
     public final boolean Q(int i, int i2, Bundle bundle) {
         int i3;
         int i4;
         la4 la4Var = this.e;
         View view = la4Var.i;
         if (i == -1) {
-            WeakHashMap weakHashMap = trc.a;
+            WeakHashMap weakHashMap = vrc.a;
             return view.performAccessibilityAction(i2, bundle);
         }
         if (i2 != 1) {

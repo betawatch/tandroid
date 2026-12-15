@@ -1,22 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class i0c extends y0c {
-    public final /* synthetic */ gw1 m2;
-    public final /* synthetic */ boolean n2;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i0c(Object obj, gw1 gw1Var, boolean z) {
-        super(obj, null, true);
-        this.m2 = gw1Var;
-        this.n2 = z;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class i0c extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ a1c e;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public i0c(a1c a1cVar, boolean z, int i, int i2, boolean z2) {
+        this.e = a1cVar;
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = z2;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        ew1 ew1Var = this.m2.Ga;
-        ew1Var.r(ew1Var.f, ew1Var.g, false, Boolean.valueOf(this.n2), false);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        a1c a1cVar = this.e;
+        a1cVar.t1 = null;
+        FrameLayout[] frameLayoutArr = a1cVar.N0;
+        int i = this.c;
+        boolean z = this.b;
+        if (!this.a) {
+            frameLayoutArr[i].setVisibility(4);
+        } else if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
+            frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
+            frameLayoutArr[z ? 1 : 0].setVisibility(4);
+        }
+        byte b = a1cVar.b;
+        if (b == 1 || b == 2) {
+            a1cVar.L0[this.d ? (char) 0 : (char) 2].setVisibility(4);
+        } else if (i == 1) {
+            frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
+        }
     }
 }

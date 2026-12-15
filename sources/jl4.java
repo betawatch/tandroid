@@ -8,12 +8,12 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class jl4 extends FrameLayout implements xxb {
+public final class jl4 extends FrameLayout implements zxb {
     public TextView a;
     public TextView b;
-    public a59 c;
+    public c59 c;
     public boolean d;
     public TLRPC.TL_dialogFilterSuggested e;
 
@@ -24,7 +24,7 @@ public final class jl4 extends FrameLayout implements xxb {
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         if (this.d) {
-            canvas.drawLine(0.0f, getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, eyb.h0);
+            canvas.drawLine(0.0f, getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, gyb.h0);
         }
     }
 
@@ -41,26 +41,26 @@ public final class jl4 extends FrameLayout implements xxb {
         setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(64.0f));
         measureChildWithMargins(this.c, i, 0, i2, 0);
         TextView textView = this.a;
-        a59 a59Var = this.c;
-        measureChildWithMargins(textView, i, a59Var.getMeasuredWidth(), i2, 0);
-        measureChildWithMargins(this.b, i, a59Var.getMeasuredWidth(), i2, 0);
+        c59 c59Var = this.c;
+        measureChildWithMargins(textView, i, c59Var.getMeasuredWidth(), i2, 0);
+        measureChildWithMargins(this.b, i, c59Var.getMeasuredWidth(), i2, 0);
     }
 
     public void setAddOnClickListener(View.OnClickListener onClickListener) {
         this.c.setOnClickListener(onClickListener);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         try {
-            this.c.setProgressColor(eyb.v0(null, eyb.wi, false));
+            this.c.setProgressColor(gyb.v0(null, gyb.wi, false));
             invalidate();
         } catch (Exception e) {
             cg4.g(e, true);
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

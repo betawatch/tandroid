@@ -1,19 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class aef implements gz7 {
-    public static final aef a = new aef();
+import android.view.View;
 
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public abstract class aef {
+    public static void a(View view, float f, float f2, float f3, float f4) {
+        view.setPadding(bm.M(f), bm.M(f2), bm.M(f3), bm.M(f4));
     }
 }

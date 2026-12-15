@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class yr3 extends as3 implements n03, qz2 {
     public static final /* synthetic */ long n = cy.a.objectFieldOffset(yr3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
@@ -14,8 +14,8 @@ public final class yr3 extends as3 implements n03, qz2 {
         super(-1);
         this.d = g03Var;
         this.e = rz2Var;
-        this.f = xhc.a;
-        this.h = gtd.b(rz2Var.getContext());
+        this.f = zhc.a;
+        this.h = itd.b(rz2Var.getContext());
     }
 
     @Override // n03
@@ -31,13 +31,13 @@ public final class yr3 extends as3 implements n03, qz2 {
     @Override // as3
     public final Object i() {
         Object obj = this.f;
-        this.f = xhc.a;
+        this.f = zhc.a;
         return obj;
     }
 
     @Override // qz2
     public final void resumeWith(Object obj) {
-        Throwable a = dn9.a(obj);
+        Throwable a = fn9.a(obj);
         Object js2Var = a == null ? obj : new js2(a, false);
         rz2 rz2Var = this.e;
         d03 context = rz2Var.getContext();
@@ -48,7 +48,7 @@ public final class yr3 extends as3 implements n03, qz2 {
             g03Var.c(rz2Var.getContext(), this);
             return;
         }
-        y74 a2 = m1c.a();
+        y74 a2 = o1c.a();
         if (a2.c >= 4294967296L) {
             this.f = js2Var;
             this.c = 0;
@@ -63,13 +63,13 @@ public final class yr3 extends as3 implements n03, qz2 {
         a2.g(true);
         try {
             d03 context2 = rz2Var.getContext();
-            Object c = gtd.c(context2, this.h);
+            Object c = itd.c(context2, this.h);
             try {
                 rz2Var.resumeWith(obj);
                 while (a2.i()) {
                 }
             } finally {
-                gtd.a(context2, c);
+                itd.a(context2, c);
             }
         } finally {
             try {

@@ -1,113 +1,169 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.ContextThemeWrapper;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.z;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class jk8 extends bh9 {
-    public final float k;
-    public final LinearInterpolator i = new LinearInterpolator();
-    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
-    public int l = 0;
-    public int m = 0;
+public final class jk8 extends hd1 {
+    private final Path t1;
+    public final /* synthetic */ PhotoViewer u1;
 
-    public jk8(Context context) {
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jk8(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, z zVar, pwa pwaVar, FrameLayout frameLayout, cyb cybVar, cn0 cn0Var, ri8 ri8Var) {
+        super(contextThemeWrapper, zVar, pwaVar, frameLayout, cybVar, cn0Var, ri8Var);
+        this.u1 = photoViewer;
+        this.t1 = new Path();
     }
 
-    @Override // bh9
-    public final PointF a(int i) {
-        qg9 qg9Var = this.c;
-        if (qg9Var instanceof ob6) {
-            return ((ob6) qg9Var).D0(i);
+    @Override // hd1
+    public final void A() {
+        Drawable[] drawableArr = PhotoViewer.f9;
+        this.u1.v2();
+    }
+
+    @Override // hd1
+    public final void B() {
+        z();
+        ik8 ik8Var = this.u1.V1;
+        if (ik8Var != null) {
+            ik8Var.z();
         }
-        return null;
     }
 
-    @Override // bh9
-    public final void d(int i, int i2, ah9 ah9Var) {
-        if (this.b.y.r() == 0) {
-            h();
+    @Override // hd1
+    public final boolean G() {
+        am8 am8Var = this.u1.d;
+        return am8Var != null && am8Var.l();
+    }
+
+    @Override // dd1
+    public final boolean e() {
+        PhotoViewer photoViewer = this.u1;
+        e41 e41Var = photoViewer.t7;
+        if (e41Var == null || e41.x != e41Var) {
+            return photoViewer.c2(photoViewer.f0);
+        }
+        return false;
+    }
+
+    @Override // dd1
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // dd1
+    public final void h(gn0 gn0Var, Canvas canvas, RectF rectF, float f, boolean z, float f2, float f3, boolean z2) {
+        canvas.save();
+        this.t1.rewind();
+        this.t1.addRoundRect(rectF, f, f, Path.Direction.CW);
+        canvas.clipPath(this.t1);
+        PhotoViewer photoViewer = this.u1;
+        if (z2) {
+            canvas.translate(((-getX()) - photoViewer.Z1.getX()) + f2, ((-getY()) - photoViewer.Z1.getY()) + f3);
+        } else {
+            canvas.translate(f2, f3);
+        }
+        int p1 = gyb.p1(1.0f, z ? -8882056 : -14277082);
+        boolean z3 = false;
+        int p12 = gyb.p1(1.0f, z2 ? z ? 0 : 855638016 : 1140850688);
+        boolean z4 = !z;
+        if (!z && z2) {
+            z3 = true;
+        }
+        photoViewer.Q(canvas, gn0Var, p1, p12, false, z4, z3);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        byte b;
+        if (joa.Y && ((b = this.u1.m4) == 1 || b == 2 || b == 3)) {
             return;
         }
-        int i3 = this.l;
-        int i4 = i3 - i;
-        if (i3 * i4 <= 0) {
-            i4 = 0;
-        }
-        this.l = i4;
-        int i5 = this.m;
-        int i6 = i5 - i2;
-        int i7 = i5 * i6 > 0 ? i6 : 0;
-        this.m = i7;
-        if (i4 == 0 && i7 == 0) {
-            PointF a = a(this.a);
-            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
-                ah9Var.d = this.a;
-                h();
-            } else {
-                bh9.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                ah9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
-            }
-        }
+        super.invalidate();
     }
 
-    @Override // bh9
-    public final void f() {
-        this.m = 0;
-        this.l = 0;
+    @Override // dd1
+    public final boolean l(float f, float f2) {
+        return (this.p0 || this.u1.t4 == 0) ? false : true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0038, code lost:
-    
-        if (r4 >= 0) goto L13;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x005d  */
-    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
-    @Override // bh9
+    @Override // dd1
+    public final void w() {
+        this.N.setReversed(true);
+        this.N.getAdapter().c = false;
+        this.N.getAdapter().d = false;
+        this.N.getAdapter().e = false;
+        PhotoViewer photoViewer = this.u1;
+        gw1 gw1Var = photoViewer.k4;
+        zc1 zc1Var = this.N;
+        if (gw1Var != null) {
+            zc1Var.getAdapter().n0 = false;
+            this.N.getAdapter().V(photoViewer.k4.s8);
+            this.N.getAdapter().f0 = photoViewer.k4.e != null;
+        } else {
+            zc1Var.getAdapter().n0 = true;
+            this.N.getAdapter().V(null);
+            this.N.getAdapter().f0 = false;
+        }
+        this.N.getAdapter().g0 = false;
+        this.N.setLayoutParams(l3f.e(-1, -1, 51));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0037  */
+    /* JADX WARN: Removed duplicated region for block: B:21:? A[RETURN, SYNTHETIC] */
+    @Override // hd1, dd1
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void g(View view, ah9 ah9Var) {
-        int i;
-        int ceil;
-        qg9 qg9Var = this.c;
-        if (qg9Var != null && qg9Var.d()) {
-            rg9 rg9Var = (rg9) view.getLayoutParams();
-            int w = qg9.w(view) - ((ViewGroup.MarginLayoutParams) rg9Var).leftMargin;
-            int x = qg9.x(view) + ((ViewGroup.MarginLayoutParams) rg9Var).rightMargin;
-            int C = qg9Var.C();
-            int D = qg9Var.m - qg9Var.D();
-            if (w <= C || x >= D) {
-                int i2 = x - w;
-                int i3 = (D - C) - i2;
-                int i4 = i2 + i3;
-                i = i3 - w;
-                if (i <= 0) {
-                    i = i4 - x;
-                }
-                ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
-                if (Math.max(sv7.J2, ceil) <= 0) {
-                    ah9Var.b(-i, 0, Math.max(400, ceil), this.j);
+    public final void x(int i) {
+        float f;
+        boolean z;
+        PhotoViewer photoViewer = this.u1;
+        super.x(i - photoViewer.t2.bottom);
+        ViewPropertyAnimator animate = photoViewer.G.animate();
+        if (photoViewer.K) {
+            hd1 d0 = photoViewer.d0();
+            jk8 jk8Var = photoViewer.W1;
+            if (d0 != jk8Var || !jk8Var.M.c()) {
+                f = 1.0f;
+                animate.alpha(f).start();
+                if (photoViewer.Q0.getVisibility() != 0) {
+                    if (photoViewer.K) {
+                        hd1 d02 = photoViewer.d0();
+                        jk8 jk8Var2 = photoViewer.W1;
+                        if (d02 != jk8Var2 || !jk8Var2.M.c()) {
+                            z = true;
+                            photoViewer.z2(z);
+                            return;
+                        }
+                    }
+                    z = false;
+                    photoViewer.z2(z);
                     return;
                 }
                 return;
             }
         }
-        i = 0;
-        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
-        if (Math.max(sv7.J2, ceil) <= 0) {
+        f = 0.0f;
+        animate.alpha(f).start();
+        if (photoViewer.Q0.getVisibility() != 0) {
         }
     }
 
-    @Override // bh9
-    public final void e() {
+    @Override // dd1
+    public final void y() {
+        zc1 zc1Var = this.N;
+        if (zc1Var != null) {
+            zc1Var.setTranslationY(getEditTextHeight());
+        }
     }
 }

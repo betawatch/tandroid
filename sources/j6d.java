@@ -1,48 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class j6d implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ l6d b;
-    public final /* synthetic */ k6d c;
-    public final /* synthetic */ z5d d;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.List;
 
-    public /* synthetic */ j6d(l6d l6dVar, z5d z5dVar, k6d k6dVar) {
-        this.b = l6dVar;
-        this.d = z5dVar;
-        this.c = k6dVar;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class j6d extends BitmapDrawable {
+    public final List a;
+
+    public j6d(Bitmap bitmap, List list) {
+        super(bitmap);
+        this.a = list;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        z5d z5dVar = this.d;
-        k6d k6dVar = this.c;
-        l6d l6dVar = this.b;
-        switch (b) {
-            case 0:
-                if (z5dVar == null) {
-                    if (k6dVar.e == null) {
-                        l6dVar.e(k6dVar);
-                        break;
-                    } else {
-                        l6dVar.c(k6dVar);
-                        break;
-                    }
-                } else {
-                    l6dVar.a(k6dVar, z5dVar);
-                    break;
-                }
-            default:
-                l6dVar.a(k6dVar, z5dVar);
-                break;
+    public static BitmapDrawable a(Bitmap bitmap, List list) {
+        if (bitmap == null) {
+            return null;
         }
-    }
-
-    public /* synthetic */ j6d(l6d l6dVar, k6d k6dVar, z5d z5dVar) {
-        this.b = l6dVar;
-        this.c = k6dVar;
-        this.d = z5dVar;
+        return (list == null || list.isEmpty()) ? new BitmapDrawable(bitmap) : new j6d(bitmap, list);
     }
 }

@@ -1,60 +1,25 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public interface u87 {
-    boolean a();
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class u87 implements MenuItem.OnActionExpandListener {
+    public final MenuItem.OnActionExpandListener a;
+    public final /* synthetic */ v87 b;
 
-    void b(lva lvaVar, t7 t7Var);
+    public u87(v87 v87Var, MenuItem.OnActionExpandListener onActionExpandListener) {
+        this.b = v87Var;
+        this.a = onActionExpandListener;
+    }
 
-    boolean c(t7 t7Var, RectF rectF);
+    @Override // android.view.MenuItem.OnActionExpandListener
+    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
+        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
+    }
 
-    boolean e();
-
-    boolean f(t7 t7Var);
-
-    boolean g();
-
-    int getButtonsGlassBackgroundColor();
-
-    jm0 getButtonsGlassColorProvider();
-
-    int getMenuAnchorTint();
-
-    int getMenuDimAlpha();
-
-    int getMenuExtraBelow();
-
-    jm0 getMenuGlassColorProvider();
-
-    View getMenuHostView();
-
-    int getMenuMaxHeight();
-
-    ayb getMenuResourcesProvider();
-
-    int getMenuRise();
-
-    int getMenuShiftX();
-
-    int getMenuShiftY();
-
-    View getMenuView();
-
-    lva getOpenMenuOverlay();
-
-    boolean h();
-
-    boolean i();
-
-    boolean j(t7 t7Var);
-
-    rm0 k(lva lvaVar);
-
-    boolean l();
-
-    void setMenuGlassFrostedProgress(float f);
+    @Override // android.view.MenuItem.OnActionExpandListener
+    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
+        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
+    }
 }

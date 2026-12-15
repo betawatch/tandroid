@@ -1,48 +1,19 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class hcc {
-    public static final String c;
-    public static final String d;
-    public final bcc a;
-    public final zu5 b;
+public interface hcc {
+    void a(long j, int i, int i2, int i3, gcc gccVar);
 
-    static {
-        String str = pmc.a;
-        c = "0";
-        d = "1";
-    }
+    void b(v68 v68Var, int i, int i2);
 
-    public hcc(bcc bccVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= bccVar.a)) {
-            throw new IndexOutOfBoundsException();
-        }
-        this.a = bccVar;
-        this.b = zu5.q(list);
-    }
+    int c(u93 u93Var, int i, boolean z);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && hcc.class == obj.getClass()) {
-            hcc hccVar = (hcc) obj;
-            if (this.a.equals(hccVar.a) && this.b.equals(hccVar.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
+    void d(long j);
 
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
+    void e(int i, v68 v68Var);
 
-    public hcc(bcc bccVar, int i) {
-        this(bccVar, zu5.u(Integer.valueOf(i)));
-    }
+    int f(u93 u93Var, int i, boolean z);
+
+    void g(is4 is4Var);
 }

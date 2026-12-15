@@ -1,37 +1,39 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class zpa implements gj5 {
-    public final /* synthetic */ rsa a;
+public final class zpa extends rg9 {
+    public final /* synthetic */ tpa a;
 
-    public zpa(rsa rsaVar) {
-        this.a = rsaVar;
+    public zpa(tpa tpaVar) {
+        this.a = tpaVar;
     }
 
-    @Override // gj5
-    public final void a(hj5 hj5Var, long j) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("chat_id", j);
-        bundle.putBoolean("just_created_chat", true);
-        hj5Var.presentFragment(new gw1(bundle), true);
-        era eraVar = this.a.S;
-        e eVar = eraVar.r.y1;
-        if (eraVar.n != 0) {
-            eVar.getConnectionsManager().cancelRequest(eraVar.n, true);
-            eraVar.n = 0;
+    @Override // rg9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, eh9 eh9Var) {
+        if (!(view instanceof wsa)) {
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
+            return;
         }
-        eraVar.d.clear();
-        eraVar.e = false;
-        eraVar.h = false;
-        eraVar.E(0L);
-        TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(eraVar.F()));
-        if (X1 != null) {
-            eVar.getMessagesController().f3(X1, eVar.getClassGuid(), true, null);
-        }
+        wsa wsaVar = (wsa) view;
+        tpa tpaVar = this.a;
+        tpaVar.n.getClass();
+        int T = RecyclerView.T(wsaVar);
+        int i = tpaVar.r.J;
+        wsaVar.b0 = T < i;
+        int i2 = T % i;
+        wsaVar.W = i2 == 0;
+        wsaVar.a0 = i2 == i - 1;
+        rect.left = 0;
+        rect.top = 0;
+        rect.bottom = 0;
+        rect.right = 0;
     }
 }

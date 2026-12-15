@@ -1,21 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class kn9 extends w16 {
-    public final jc1 e;
+public class kn9 implements Parcelable {
+    public static final Parcelable.Creator<kn9> CREATOR = new t37(18);
+    public or5 a;
 
-    public kn9(jc1 jc1Var) {
-        this.e = jc1Var;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // w16
-    public final boolean k() {
-        return false;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        synchronized (this) {
+            or5 or5Var = this.a;
+            if (or5Var == null) {
+                or5Var = new jn9(this);
+                this.a = or5Var;
+            }
+            parcel.writeStrongBinder(or5Var.asBinder());
+        }
     }
 
-    @Override // w16
-    public final void l(Throwable th) {
-        this.e.resumeWith(ojc.a);
+    public void a(int i, Bundle bundle) {
     }
 }

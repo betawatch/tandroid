@@ -1,27 +1,30 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class xga extends vg9 {
-    public final /* synthetic */ qy1 a;
+public final class xga extends LinearLayout {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
 
-    public xga(qy1 qy1Var) {
-        this.a = qy1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xga(Context context, int i, int i2) {
+        super(context);
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // vg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        qy1 qy1Var = this.a;
-        View view = qy1Var.v;
-        boolean z = qy1Var.x.H0() != 0;
-        Boolean bool = qy1Var.y;
-        if (bool == null || z != bool.booleanValue()) {
-            view.animate().cancel();
-            view.animate().alpha(z ? 1.0f : 0.0f).setDuration(150L).start();
-            qy1Var.y = Boolean.valueOf(z);
-        }
+    @Override // android.view.View
+    public final int getSuggestedMinimumWidth() {
+        return bm.M(260.0f);
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), this.a), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), this.b), View.MeasureSpec.getMode(i2)));
     }
 }

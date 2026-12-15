@@ -1,38 +1,101 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class y16 extends w16 {
-    public final g26 e;
-    public final z16 f;
-    public final ij2 h;
-    public final Object n;
+import sun.misc.Unsafe;
 
-    public y16(g26 g26Var, z16 z16Var, ij2 ij2Var, Object obj) {
-        this.e = g26Var;
-        this.f = z16Var;
-        this.h = ij2Var;
-        this.n = obj;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class y16 extends rk6 implements es3, tv5 {
+    public i26 d;
+
+    @Override // tv5
+    public final av7 b() {
+        return null;
     }
 
-    @Override // w16
-    public final boolean k() {
+    @Override // es3
+    public final void dispose() {
+        y16 y16Var;
+        Unsafe unsafe;
+        long j;
+        i26 j2 = j();
+        while (true) {
+            Object v = j2.v();
+            if (v instanceof y16) {
+                if (v != this) {
+                    return;
+                }
+                do {
+                    unsafe = cy.a;
+                    j = i26.b;
+                    if (unsafe.compareAndSwapObject(j2, j, v, iqd.g)) {
+                        return;
+                    }
+                } while (unsafe.getObjectVolatile(j2, j) == v);
+            } else {
+                if (!(v instanceof tv5) || ((tv5) v).b() == null) {
+                    return;
+                }
+                while (true) {
+                    Object f = this.f();
+                    if (f instanceof hj9) {
+                        return;
+                    }
+                    if (f == this) {
+                        return;
+                    }
+                    f.getClass();
+                    rk6 rk6Var = (rk6) f;
+                    Unsafe unsafe2 = cy.a;
+                    long j3 = rk6.c;
+                    hj9 hj9Var = (hj9) unsafe2.getObjectVolatile(rk6Var, j3);
+                    if (hj9Var == null) {
+                        hj9Var = new hj9(rk6Var);
+                        unsafe2.putObjectVolatile(rk6Var, j3, hj9Var);
+                    }
+                    hj9 hj9Var2 = hj9Var;
+                    while (true) {
+                        Unsafe unsafe3 = cy.a;
+                        long j4 = rk6.a;
+                        y16Var = this;
+                        if (unsafe3.compareAndSwapObject(y16Var, j4, f, hj9Var2)) {
+                            rk6Var.d();
+                            return;
+                        } else if (unsafe3.getObjectVolatile(y16Var, j4) != f) {
+                            break;
+                        } else {
+                            this = y16Var;
+                        }
+                    }
+                    this = y16Var;
+                }
+            }
+        }
+    }
+
+    @Override // tv5
+    public final boolean isActive() {
+        return true;
+    }
+
+    public final i26 j() {
+        i26 i26Var = this.d;
+        if (i26Var != null) {
+            return i26Var;
+        }
+        gy5.e("job");
+        throw null;
+    }
+
+    public boolean k() {
         return false;
     }
 
-    @Override // w16
-    public final void l(Throwable th) {
-        ij2 ij2Var = this.h;
-        ij2 E = g26.E(ij2Var);
-        g26 g26Var = this.e;
-        z16 z16Var = this.f;
-        Object obj = this.n;
-        if (E == null || !g26Var.O(z16Var, E, obj)) {
-            z16Var.a.c(new xd6(2), 2);
-            ij2 E2 = g26.E(ij2Var);
-            if (E2 == null || !g26Var.O(z16Var, E2, obj)) {
-                g26Var.f(g26Var.p(z16Var, obj));
-            }
-        }
+    public void l(Throwable th) {
+        throw null;
+    }
+
+    @Override // rk6
+    public final String toString() {
+        return getClass().getSimpleName() + '@' + gc3.a(this) + "[job@" + gc3.a(j()) + ']';
     }
 }

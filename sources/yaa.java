@@ -1,22 +1,16 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class yaa extends vg9 {
-    public final /* synthetic */ bba a;
+public final class yaa extends ve3 {
+    public final /* synthetic */ dba F;
 
-    public yaa(bba bbaVar) {
-        this.a = bbaVar;
+    public yaa(dba dbaVar) {
+        this.F = dbaVar;
     }
 
-    @Override // vg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        bba bbaVar = this.a;
-        if (bbaVar.j1.J1) {
-            bm.w1(bbaVar.T1);
-        }
-        bbaVar.V0();
+    @Override // ve3
+    public final void P(hh9 hh9Var) {
+        this.F.V0();
     }
 }

@@ -1,59 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class uo1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ t06 b;
+    public final /* synthetic */ v06 b;
 
-    public /* synthetic */ uo1(t06 t06Var, byte b) {
+    public /* synthetic */ uo1(v06 v06Var, byte b) {
         this.a = b;
-        this.b = t06Var;
+        this.b = v06Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        t06 t06Var = this.b;
+        v06 v06Var = this.b;
         switch (b) {
             case 0:
-                t06Var.s();
+                v06Var.s();
                 break;
             case 1:
-                t06Var.s();
+                v06Var.s();
                 break;
             case 2:
-                t06Var.s();
+                v06Var.s();
                 break;
             case 3:
-                m06 m06Var = t06Var.m;
-                if (m06Var != null) {
-                    bm.w1(m06Var.getContentView());
+                o06 o06Var = v06Var.m;
+                if (o06Var != null) {
+                    bm.w1(o06Var.getContentView());
                     break;
                 }
                 break;
             case 4:
-                m06 m06Var2 = t06Var.m;
-                if (m06Var2 != null) {
-                    bm.w1(m06Var2.getContentView());
+                o06 o06Var2 = v06Var.m;
+                if (o06Var2 != null) {
+                    bm.w1(o06Var2.getContentView());
                     break;
                 }
                 break;
             case 5:
-                m06 m06Var3 = t06Var.m;
-                if (m06Var3 != null) {
-                    bm.w1(m06Var3.getContentView());
+                o06 o06Var3 = v06Var.m;
+                if (o06Var3 != null) {
+                    bm.w1(o06Var3.getContentView());
                     break;
                 }
                 break;
             case 6:
-                t06Var.s();
+                v06Var.s();
                 break;
             case 7:
-                t06Var.s();
+                v06Var.s();
                 break;
             default:
-                t06Var.v();
+                v06Var.v();
                 break;
         }
     }

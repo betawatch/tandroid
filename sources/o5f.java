@@ -1,17 +1,19 @@
 // default package
 
-import java.math.RoundingMode;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class o5f {
-    public static int a(long j, long j2) {
-        if (j > 0 && j2 > 0) {
-            long b0 = pmc.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
-            if (b0 > 0 && b0 <= 2147483647L) {
-                return (int) b0;
-            }
+public final class o5f implements iz7 {
+    public static final o5f a = new o5f();
+
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 4)), 5)), 6)));
+    }
+
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return -2147483647;
+        throw null;
     }
 }

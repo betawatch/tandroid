@@ -1,139 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qx6 implements Runnable {
+public final /* synthetic */ class qx6 implements cnc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qy6 b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ sy6 b;
+    public final /* synthetic */ TLRPC.StickerSet c;
 
-    public /* synthetic */ qx6(qy6 qy6Var, boolean z, byte b) {
+    public /* synthetic */ qx6(sy6 sy6Var, TLRPC.StickerSet stickerSet, byte b) {
         this.a = b;
-        this.b = qy6Var;
-        this.c = z;
+        this.b = sy6Var;
+        this.c = stickerSet;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00b9  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        Throwable th;
-        int i;
-        ArrayList arrayList;
-        long j;
-        int i2;
-        boolean z;
-        int i3;
-        switch (this.a) {
+    @Override // cnc
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.StickerSet stickerSet = this.c;
+        sy6 sy6Var = this.b;
+        switch (b) {
             case 0:
-                qy6 qy6Var = this.b;
-                boolean[] zArr = qy6Var.x0;
-                boolean z2 = this.c;
-                zArr[z2 ? 1 : 0] = false;
-                qy6Var.y0[z2 ? 1 : 0] = true;
-                return;
+                sy6Var.h1(stickerSet.id, false);
+                break;
             default:
-                qy6 qy6Var2 = this.b;
-                boolean z3 = this.c;
-                ArrayList arrayList2 = new ArrayList();
-                SQLiteCursor sQLiteCursor = null;
-                r5 = null;
-                r5 = null;
-                ArrayList arrayList3 = null;
-                long j2 = 0;
-                try {
-                    SQLiteDatabase sQLiteDatabase = qy6Var2.getMessagesStorage().b;
-                    StringBuilder sb = new StringBuilder("SELECT data, unread, date, hash, premium FROM stickers_featured WHERE emoji = ");
-                    sb.append(z3 ? 1 : 0);
-                    sb.append(" AND id = ");
-                    sb.append(z3 ? 2 : 1);
-                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
-                    try {
-                        if (queryFinalized.next()) {
-                            NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                            if (byteBufferValue != null) {
-                                arrayList = new ArrayList();
-                                try {
-                                    int readInt32 = byteBufferValue.readInt32(false);
-                                    for (int i4 = 0; i4 < readInt32; i4++) {
-                                        arrayList.add(TLRPC.StickerSetCovered.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false));
-                                    }
-                                    byteBufferValue.reuse();
-                                    arrayList3 = arrayList;
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    i = 0;
-                                    sQLiteCursor = queryFinalized;
-                                    try {
-                                        cg4.g(th, true);
-                                        if (sQLiteCursor != null) {
-                                            sQLiteCursor.dispose();
-                                        }
-                                        i2 = i;
-                                        arrayList3 = arrayList;
-                                        j = j2;
-                                        z = 0;
-                                        qy6Var2.v1(z3, arrayList3, arrayList2, z, true, i2, j);
-                                        return;
-                                    } finally {
-                                    }
-                                }
-                            }
-                            NativeByteBuffer byteBufferValue2 = queryFinalized.byteBufferValue(1);
-                            if (byteBufferValue2 != null) {
-                                int readInt322 = byteBufferValue2.readInt32(false);
-                                for (int i5 = 0; i5 < readInt322; i5++) {
-                                    arrayList2.add(Long.valueOf(byteBufferValue2.readInt64(false)));
-                                }
-                                byteBufferValue2.reuse();
-                            }
-                            int intValue = queryFinalized.intValue(2);
-                            try {
-                                j2 = queryFinalized.longValue(3);
-                                r1 = intValue;
-                                i3 = queryFinalized.intValue(4) == 1 ? 1 : 0;
-                            } catch (Throwable th3) {
-                                i = intValue;
-                                th = th3;
-                                arrayList = arrayList3;
-                                sQLiteCursor = queryFinalized;
-                                cg4.g(th, true);
-                                if (sQLiteCursor != null) {
-                                }
-                                i2 = i;
-                                arrayList3 = arrayList;
-                                j = j2;
-                                z = 0;
-                                qy6Var2.v1(z3, arrayList3, arrayList2, z, true, i2, j);
-                                return;
-                            }
-                        } else {
-                            i3 = 0;
-                        }
-                        queryFinalized.dispose();
-                        i2 = r1;
-                        j = j2;
-                        z = i3;
-                    } catch (Throwable th4) {
-                        th = th4;
-                        i = 0;
-                    }
-                } catch (Throwable th5) {
-                    th = th5;
-                    i = 0;
-                    arrayList = null;
-                }
-                qy6Var2.v1(z3, arrayList3, arrayList2, z, true, i2, j);
-                return;
+                sy6Var.i1(stickerSet.id, false);
+                break;
         }
     }
 }

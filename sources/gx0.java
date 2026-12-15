@@ -2,9 +2,9 @@
 
 import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gx0 implements mwa {
+public final /* synthetic */ class gx0 implements owa {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,10 +13,10 @@ public final /* synthetic */ class gx0 implements mwa {
         this.b = obj;
     }
 
-    @Override // mwa
+    @Override // owa
     public final void M(int i, boolean z) {
-        bo6 bo6Var;
-        b78 b78Var;
+        do6 do6Var;
+        d78 d78Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -28,31 +28,31 @@ public final /* synthetic */ class gx0 implements mwa {
                 }
                 break;
             case 1:
-                lo6 lo6Var = (lo6) obj;
-                if (i > bm.M(20.0f) && lo6Var.t1()) {
-                    bm.w1(lo6Var.fragmentView);
+                no6 no6Var = (no6) obj;
+                if (i > bm.M(20.0f) && no6Var.t1()) {
+                    bm.w1(no6Var.fragmentView);
                 }
-                if (i <= bm.M(20.0f) && (bo6Var = lo6Var.U) != null) {
-                    bo6Var.run();
-                    lo6Var.U = null;
+                if (i <= bm.M(20.0f) && (do6Var = no6Var.U) != null) {
+                    do6Var.run();
+                    no6Var.U = null;
                     break;
                 }
                 break;
             case 2:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= bm.M(20.0f) && (b78Var = passcodeActivity.U) != null) {
-                    b78Var.run();
+                if (i >= bm.M(20.0f) && (d78Var = passcodeActivity.U) != null) {
+                    d78Var.run();
                     passcodeActivity.U = null;
                     break;
                 }
                 break;
             default:
-                r5d r5dVar = (r5d) obj;
+                t5d t5dVar = (t5d) obj;
                 if (i <= bm.M(20.0f)) {
                     i = 0;
                 }
-                r5dVar.n = i;
-                r5dVar.onInsets(r5dVar.r, r5dVar.s, r5dVar.w, r5dVar.x);
+                t5dVar.n = i;
+                t5dVar.onInsets(t5dVar.r, t5dVar.s, t5dVar.w, t5dVar.x);
                 break;
         }
     }

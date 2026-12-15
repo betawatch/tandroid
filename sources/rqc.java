@@ -1,56 +1,15 @@
 // default package
 
-import android.view.Surface;
-import java.util.List;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public interface rqc {
-    boolean a();
+    public static final wuf C = new wuf(28);
 
-    Surface b();
+    void b(uqc uqcVar);
 
-    void c(float f);
+    void onFirstFrameRendered();
 
-    void d(Surface surface, jwa jwaVar);
-
-    void e();
-
-    void f();
-
-    void g(is4 is4Var, long j, int i, List list);
-
-    void h(long j);
-
-    void i();
-
-    void j(int i);
-
-    void k();
-
-    boolean l(long j, rt6 rt6Var);
-
-    boolean m(is4 is4Var);
-
-    void n(boolean z);
-
-    void o(List list);
-
-    void p(long j, long j2);
-
-    void q(boolean z);
-
-    boolean r(boolean z);
-
-    void release();
-
-    void s(dpc dpcVar);
+    void q();
 
     void t();
-
-    void u(pd3 pd3Var);
-
-    boolean v();
-
-    void w();
 }

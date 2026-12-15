@@ -1,28 +1,66 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.LanguageSelectActivity;
+import java.util.Comparator;
+import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class a66 extends ve3 {
-    public final /* synthetic */ LanguageSelectActivity F;
+public final /* synthetic */ class a66 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hi6 b;
 
-    public a66(LanguageSelectActivity languageSelectActivity) {
-        this.F = languageSelectActivity;
+    public /* synthetic */ a66(hi6 hi6Var, byte b) {
+        this.a = b;
+        this.b = hi6Var;
     }
 
-    @Override // ve3
-    public final void P(fh9 fh9Var) {
-        View view;
-        LanguageSelectActivity languageSelectActivity = this.F;
-        languageSelectActivity.b.invalidate();
-        eg9 eg9Var = languageSelectActivity.b;
-        int i = eg9Var.D1;
-        if (i == -1 || (view = eg9Var.E1) == null) {
-            return;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        hi6 hi6Var = this.b;
+        hi6 hi6Var2 = (hi6) obj;
+        hi6 hi6Var3 = (hi6) obj2;
+        switch (b) {
+            case 0:
+                if (hi6Var2 != hi6Var) {
+                    if (hi6Var3 != hi6Var) {
+                        int i = hi6Var2.k;
+                        int i2 = hi6Var3.k;
+                        if (i == i2) {
+                            break;
+                        } else if (i <= i2) {
+                            if (i >= i2) {
+                            }
+                        }
+                    }
+                    break;
+                }
+                break;
+            default:
+                if (hi6Var2 != hi6Var) {
+                    if (hi6Var3 != hi6Var) {
+                        List list = lfc.O;
+                        int indexOf = list.indexOf(hi6Var2.f);
+                        int indexOf2 = list.indexOf(hi6Var3.f);
+                        if (indexOf >= 0) {
+                            if (indexOf2 >= 0) {
+                                break;
+                            }
+                        } else if (indexOf2 < 0) {
+                            int i3 = hi6Var2.k;
+                            int i4 = hi6Var3.k;
+                            if (i3 == i4) {
+                                break;
+                            } else if (i3 <= i4) {
+                                if (i3 >= i4) {
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+                break;
         }
-        eg9Var.s1(i, view);
-        eg9Var.invalidate();
+        return -1;
     }
 }

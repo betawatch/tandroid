@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class d2 implements b03 {
     public final c03 a;
@@ -10,13 +10,13 @@ public abstract class d2 implements b03 {
     }
 
     @Override // d03
-    public final Object fold(Object obj, hw4 hw4Var) {
-        return hw4Var.invoke(obj, this);
+    public final Object fold(Object obj, jw4 jw4Var) {
+        return jw4Var.invoke(obj, this);
     }
 
     @Override // d03
     public b03 get(c03 c03Var) {
-        return zoe.a(this, c03Var);
+        return bpe.a(this, c03Var);
     }
 
     @Override // b03
@@ -26,11 +26,11 @@ public abstract class d2 implements b03 {
 
     @Override // d03
     public d03 minusKey(c03 c03Var) {
-        return zoe.b(this, c03Var);
+        return bpe.b(this, c03Var);
     }
 
     @Override // d03
     public final d03 plus(d03 d03Var) {
-        return zoe.c(this, d03Var);
+        return bpe.c(this, d03Var);
     }
 }

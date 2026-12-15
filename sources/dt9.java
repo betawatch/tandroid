@@ -2,200 +2,235 @@
 
 import android.graphics.Canvas;
 import android.graphics.Rect;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextUtils;
 import android.view.MotionEvent;
-import java.util.ArrayList;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class dt9 extends zs9 {
-    public final cu9 Z;
-    public final cu9 a0;
-    public final boolean b0;
-    public final rwb[] c0;
+public final class dt9 extends bt9 {
+    public final ct9[] Z;
+    public final int a0;
+    public int b0;
+    public ct9 c0;
+    public ct9 d0;
+    public final nl2 e0;
 
-    public dt9(du9 du9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
-        super(du9Var, rect, i);
-        cu9 cu9Var = !TextUtils.isEmpty(spannableStringBuilder) ? new cu9(du9Var, spannableStringBuilder, this.c) : null;
-        this.Z = cu9Var;
-        cu9 cu9Var2 = TextUtils.isEmpty(spannableStringBuilder2) ? null : new cu9(du9Var, spannableStringBuilder2, this.c);
-        this.a0 = cu9Var2;
-        this.b0 = du9Var.H();
-        ArrayList arrayList = new ArrayList(2);
-        if (cu9Var != null) {
-            arrayList.add(cu9Var);
+    public dt9(gu9 gu9Var, Rect rect, int i, TL_iv.pageBlockButtonRow pageblockbuttonrow) {
+        super(gu9Var, rect, i);
+        this.b0 = -1;
+        this.e0 = new nl2(new c09(this, (byte) 8));
+        this.Z = new ct9[pageblockbuttonrow.buttons.size()];
+        int size = pageblockbuttonrow.buttons.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            ct9[] ct9VarArr = this.Z;
+            TL_keyboard.PageButton pageButton = pageblockbuttonrow.buttons.get(i2);
+            ct9VarArr[i2] = new ct9(gu9Var, i, gu9Var.l(pageButton.text, gu9.Q(16, 13)), pageButton, pageButton.type, pageButton.style, lrb.c(pageButton, TL_keyboard.TL_inlineButtonTypeDisabled.class), false, false, false, false, null, new j49(this, (byte) 27));
         }
-        if (cu9Var2 != null) {
-            arrayList.add(cu9Var2);
-        }
-        this.c0 = (rwb[]) arrayList.toArray(new rwb[0]);
-    }
-
-    @Override // zs9
-    public final int J() {
-        Rect rect = this.b;
-        int i = rect.top;
-        cu9 cu9Var = this.Z;
-        int k0 = k0() + (cu9Var != null ? cu9Var.b.getHeight() : 0) + i;
-        cu9 cu9Var2 = this.a0;
-        return k0 + (cu9Var2 != null ? cu9Var2.b.getHeight() : 0) + rect.bottom;
-    }
-
-    @Override // zs9
-    public final int K() {
-        int i;
-        int i2;
-        Rect rect = this.b;
-        cu9 cu9Var = this.a0;
-        if (cu9Var != null) {
-            i = cu9Var.q() + rect.left;
-            i2 = rect.right;
+        if (pageblockbuttonrow.align_left) {
+            this.a0 = 1;
+        } else if (pageblockbuttonrow.align_center) {
+            this.a0 = 3;
+        } else if (pageblockbuttonrow.align_right) {
+            this.a0 = 2;
         } else {
-            i = rect.left;
-            cu9 cu9Var2 = this.Z;
-            if (cu9Var2 != null) {
-                return cu9Var2.q() + i + rect.right;
-            }
-            i2 = rect.right;
+            this.a0 = 4;
         }
-        return i + i2;
+        l0(k0());
     }
 
-    @Override // zs9
-    public final int L() {
-        cu9 cu9Var = this.Z;
-        int max = cu9Var != null ? Math.max(0, cu9Var.r()) : 0;
-        cu9 cu9Var2 = this.a0;
-        if (cu9Var2 != null) {
-            max = Math.max(max, cu9Var2.r());
-        }
+    @Override // bt9
+    public final int J() {
+        ct9[] ct9VarArr = this.Z;
+        int M = ct9VarArr.length == 0 ? bm.M(this.a.M + 18) : ct9VarArr[0].d();
         Rect rect = this.b;
-        return rect.left + max + rect.right;
+        return bm.M(4.333f) + rect.top + M + rect.bottom;
     }
 
-    @Override // zs9
-    public final rwb[] M() {
-        return this.c0;
+    @Override // bt9
+    public final int L() {
+        Rect rect = this.b;
+        return k0() + rect.left + rect.right;
     }
 
-    @Override // zs9
+    @Override // bt9
+    public final boolean R() {
+        return this.d0 != null;
+    }
+
+    @Override // bt9
     public final void U() {
-        cu9 cu9Var = this.Z;
-        if (cu9Var != null) {
-            cu9Var.k(this.Y);
-        }
-        cu9 cu9Var2 = this.a0;
-        if (cu9Var2 != null) {
-            cu9Var2.k(this.Y);
+        for (ct9 ct9Var : this.Z) {
+            ct9Var.a(this.Y);
         }
     }
 
-    @Override // zs9
+    @Override // bt9
     public final void W() {
-        cu9 cu9Var = this.Z;
-        if (cu9Var != null) {
-            cu9Var.h(this.Y);
-        }
-        cu9 cu9Var2 = this.a0;
-        if (cu9Var2 != null) {
-            cu9Var2.h(this.Y);
+        for (ct9 ct9Var : this.Z) {
+            ct9Var.a.h(this.Y);
         }
     }
 
-    @Override // zs9
-    public final void X(Canvas canvas) {
-        cu9 cu9Var = this.Z;
-        if (cu9Var != null) {
-            cu9Var.d(canvas, cu9Var.T);
-        }
-        cu9 cu9Var2 = this.a0;
-        if (cu9Var2 != null) {
-            canvas.save();
-            canvas.translate(j0(), k0() + (cu9Var != null ? cu9Var.b.getHeight() : 0));
-            cu9Var2.d(canvas, cu9Var2.T);
-            canvas.restore();
-        }
-    }
-
-    @Override // zs9
+    @Override // bt9
     public final boolean Z(MotionEvent motionEvent) {
-        cu9 cu9Var = this.Z;
-        int height = cu9Var != null ? cu9Var.b.getHeight() : 0;
-        int k0 = k0();
-        float y = motionEvent.getY();
-        int i = this.b.top;
-        float f = y - i;
-        if (cu9Var != null && f >= 0.0f && f < height) {
-            motionEvent.offsetLocation(0.0f, -i);
-            boolean t = cu9Var.t(motionEvent);
-            motionEvent.offsetLocation(0.0f, r5.top);
-            return t;
-        }
-        cu9 cu9Var2 = this.a0;
-        if (cu9Var2 == null || f < height + k0) {
+        View view = this.Y;
+        if (view == null) {
             return false;
         }
-        int j0 = j0();
-        motionEvent.offsetLocation(-j0, -r6);
-        boolean t2 = cu9Var2.t(motionEvent);
-        motionEvent.offsetLocation(j0, i + height + k0);
-        return t2;
+        return this.e0.a(view, motionEvent);
     }
 
-    @Override // zs9
-    public final void a0(int i, int i2, int i3) {
-        this.V = i;
-        this.W = i2;
-        this.X = i3;
-        cu9 cu9Var = this.Z;
-        if (cu9Var != null) {
-            cu9Var.c = i - cu9Var.f;
-            cu9Var.d = i2;
-            cu9Var.e = i3;
+    public final ct9 j0(float f, float f2) {
+        n0();
+        ct9[] ct9VarArr = this.Z;
+        int M = ct9VarArr.length == 0 ? bm.M(this.a.M + 18) : ct9VarArr[0].d();
+        float J = (J() - M) / 2.0f;
+        if (f2 < J || f2 > J + M) {
+            return null;
         }
-        cu9 cu9Var2 = this.a0;
-        if (cu9Var2 != null) {
-            cu9Var2.c = (j0() + i) - cu9Var2.f;
-            cu9Var2.d = k0() + (cu9Var != null ? cu9Var.b.getHeight() : 0) + i2;
-            cu9Var2.e = i3;
+        for (ct9 ct9Var : ct9VarArr) {
+            if (f >= ct9Var.d && f <= r1 + ct9Var.e) {
+                return ct9Var;
+            }
         }
-    }
-
-    public final int j0() {
-        cu9 cu9Var = this.a0;
-        if (cu9Var == null || !this.b0) {
-            return 0;
-        }
-        int i = this.a.C;
-        Rect rect = this.b;
-        return Math.max(0, ((i - rect.left) - rect.right) - cu9Var.r());
+        return null;
     }
 
     public final int k0() {
-        if (this.Z == null || this.a0 == null) {
+        ct9[] ct9VarArr = this.Z;
+        int length = ct9VarArr.length;
+        if (length == 0) {
             return 0;
         }
-        return bm.M(4.0f);
+        int M = (length - 1) * bm.M(7.0f);
+        for (ct9 ct9Var : ct9VarArr) {
+            M += ct9Var.i();
+        }
+        return Math.min(this.c, M);
     }
 
-    @Override // zs9
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        StaticLayout staticLayout;
-        zs9.n(spannableStringBuilder, this.Z, null);
-        cu9 cu9Var = this.a0;
-        if (cu9Var == null || (staticLayout = cu9Var.b) == null || TextUtils.isEmpty(staticLayout.getText())) {
-            return;
+    public final void l0(int i) {
+        boolean z;
+        int i2;
+        int i3;
+        int i4;
+        this.b0 = i;
+        ct9[] ct9VarArr = this.Z;
+        int length = ct9VarArr.length;
+        if (length != 0) {
+            int M = bm.M(7.0f);
+            int i5 = (length - 1) * M;
+            int max = Math.max(0, i - i5);
+            int i6 = 0;
+            for (ct9 ct9Var : ct9VarArr) {
+                int i7 = ct9Var.i();
+                ct9Var.e = i7;
+                i6 += i7;
+            }
+            int i8 = this.a0;
+            if (i6 > max) {
+                int i9 = 0;
+                for (ct9 ct9Var2 : ct9VarArr) {
+                    i9 += ct9Var2.e - ct9Var2.f();
+                }
+                if (i9 <= 0) {
+                    for (ct9 ct9Var3 : ct9VarArr) {
+                        ct9Var3.e = ct9Var3.f();
+                    }
+                } else {
+                    int min = Math.min(i6 - max, i9);
+                    int i10 = 0;
+                    int i11 = 0;
+                    while (i10 < ct9VarArr.length) {
+                        ct9 ct9Var4 = ct9VarArr[i10];
+                        int f = ct9Var4.e - ct9Var4.f();
+                        if (i10 == ct9VarArr.length - 1) {
+                            i4 = min - i11;
+                            i3 = i10;
+                        } else {
+                            i3 = i10;
+                            i4 = (int) ((min * f) / i9);
+                        }
+                        int min2 = Math.min(i4, f);
+                        ct9Var4.e -= min2;
+                        i11 += min2;
+                        i10 = i3 + 1;
+                    }
+                }
+            } else if (i8 == 4) {
+                boolean[] zArr = new boolean[ct9VarArr.length];
+                int length2 = ct9VarArr.length;
+                for (boolean z2 = true; z2 && length2 > 0; z2 = z) {
+                    int i12 = max / length2;
+                    z = false;
+                    for (int i13 = 0; i13 < ct9VarArr.length; i13++) {
+                        if (!zArr[i13] && (i2 = ct9VarArr[i13].e) > i12) {
+                            zArr[i13] = true;
+                            max -= i2;
+                            length2--;
+                            z = true;
+                        }
+                    }
+                }
+                if (length2 > 0) {
+                    int i14 = max / length2;
+                    int i15 = max - (length2 * i14);
+                    for (int i16 = 0; i16 < ct9VarArr.length; i16++) {
+                        if (!zArr[i16]) {
+                            int i17 = i15 - 1;
+                            ct9VarArr[i16].e = (i15 > 0 ? 1 : 0) + i14;
+                            i15 = i17;
+                        }
+                    }
+                }
+            }
+            for (ct9 ct9Var5 : ct9VarArr) {
+                i5 += ct9Var5.e;
+            }
+            int F = ft8.F(i8);
+            int i18 = F != 1 ? F != 2 ? 0 : (i - i5) / 2 : i - i5;
+            for (ct9 ct9Var6 : ct9VarArr) {
+                ct9Var6.d = i18;
+                i18 += ct9Var6.e + M;
+            }
         }
-        if (spannableStringBuilder.length() > 0 && spannableStringBuilder.charAt(spannableStringBuilder.length() - 1) != '\n') {
-            spannableStringBuilder.append('\n');
-        }
-        spannableStringBuilder.append(staticLayout.getText());
     }
 
-    @Override // zs9
-    public final boolean w() {
-        return false;
+    public final void m0(ct9 ct9Var) {
+        ct9 ct9Var2 = this.c0;
+        if (ct9Var2 != ct9Var) {
+            if (ct9Var2 != null) {
+                ct9Var2.n(false);
+            }
+            this.c0 = ct9Var;
+            if (ct9Var != null) {
+                ct9Var.n(true);
+            }
+        }
+    }
+
+    public final void n0() {
+        gu9 gu9Var = this.a;
+        int i = gu9Var.C;
+        int i2 = gu9Var.S;
+        int i3 = ((i + i2) + gu9Var.T) - (i2 << 1);
+        Rect rect = this.b;
+        int max = Math.max(0, (i3 - rect.left) - rect.right);
+        if (this.b0 != max) {
+            l0(max);
+        }
+    }
+
+    @Override // bt9
+    public final void r(Canvas canvas) {
+        n0();
+        for (ct9 ct9Var : this.Z) {
+            canvas.save();
+            canvas.translate(ct9Var.d, Math.round((J() - ct9Var.d()) / 2.0f));
+            ct9Var.b(canvas);
+            canvas.restore();
+        }
     }
 }

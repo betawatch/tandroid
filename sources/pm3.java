@@ -9,9 +9,9 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class pm3 extends View implements xxb {
+public final class pm3 extends View implements zxb {
     public final on0 a;
     public final Paint b;
     public final RectF c;
@@ -62,13 +62,13 @@ public final class pm3 extends View implements xxb {
         this.d.set(bm.M(12.0f), ((currentActionBarHeight / 2) + paddingTop) - bm.M(15.0f), bm.M(30.0f) + bm.M(12.0f), bm.M(30.0f) + r6);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
-        this.b.setColor(eyb.v0(null, eyb.Ql, false));
+        this.b.setColor(gyb.v0(null, gyb.Ql, false));
         invalidate();
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

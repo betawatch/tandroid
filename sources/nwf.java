@@ -1,57 +1,21 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class nwf extends lsf {
-    public final transient and h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public interface nwf {
+    void a(Object obj);
 
-    public nwf(and andVar, Object[] objArr) {
-        super((byte) 2);
-        this.h = andVar;
-        this.n = objArr;
-        this.r = true;
-    }
+    boolean b(puf pufVar, puf pufVar2);
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
+    void c(Object obj, Object obj2);
 
-    @Override // tod
-    public final int h(Object[] objArr) {
-        xmf xmfVar = this.f;
-        if (xmfVar == null) {
-            xmfVar = new bwf(this);
-            this.f = xmfVar;
-        }
-        return xmfVar.h(objArr);
-    }
+    int d(puf pufVar);
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        xmf xmfVar = this.f;
-        if (xmfVar == null) {
-            xmfVar = new bwf(this);
-            this.f = xmfVar;
-        }
-        return xmfVar.listIterator(0);
-    }
+    int e(puf pufVar);
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
-    }
+    boolean f(Object obj);
+
+    void g(Object obj, vle vleVar);
+
+    puf zzc();
 }

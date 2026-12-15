@@ -1,69 +1,59 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class k2a {
-    public long a;
-    public boolean b;
-    public int c;
-    public bb7 d;
-    public int e;
-    public long f;
-    public long g;
-    public long h;
-    public boolean i;
-    public int j;
-    public int k;
+public final class k2a extends j2a {
+    public byte d;
 
-    public static k2a a(int i, TLRPC.Message message) {
+    public static k2a d(String str, SharedPreferences sharedPreferences) {
         k2a k2aVar = new k2a();
-        k2aVar.a = bb7.R1(glc.h(i).e(), message);
-        k2aVar.b = false;
-        k2aVar.c = message.id;
-        k2aVar.d = new bb7(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
+        k2aVar.a = sharedPreferences.getBoolean(str.concat("_save_gallery_photo"), false);
+        k2aVar.b = sharedPreferences.getBoolean(str.concat("_save_gallery_video"), false);
+        k2aVar.c = sharedPreferences.getLong(str.concat("_save_gallery_limitVideo"), 104857600L);
         return k2aVar;
     }
 
-    public static k2a b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
-        TLRPC.Message message;
-        k2a k2aVar = new k2a();
-        k2aVar.a = si3.n(saveddialog.peer);
-        k2aVar.b = saveddialog.pinned;
-        k2aVar.c = saveddialog.top_message;
-        k2aVar.f = saveddialog.unread_count;
-        k2aVar.g = saveddialog.read_inbox_max_id;
-        k2aVar.h = saveddialog.read_outbox_max_id;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= arrayList.size()) {
-                message = null;
-                break;
-            }
-            message = (TLRPC.Message) arrayList.get(i2);
-            if (k2aVar.c == message.id) {
-                break;
-            }
-            i2++;
-        }
-        TLRPC.Message message2 = message;
-        if (message2 != null) {
-            k2aVar.d = new bb7(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        }
-        return k2aVar;
+    @Override // j2a
+    public final void b() {
+        super.b();
+        t9f.f(this.d);
     }
 
-    public final int c() {
-        TLRPC.Message message;
-        bb7 bb7Var = this.d;
-        return (bb7Var == null || (message = bb7Var.k) == null) ? this.j : (message.flags & 32768) != 0 ? message.edit_date : message.date;
+    public final CharSequence c(int i) {
+        StringBuilder sb = new StringBuilder();
+        if (a()) {
+            if (this.a) {
+                sb.append(ki6.M0(2131745560, null));
+            }
+            if (this.b) {
+                if (sb.length() != 0) {
+                    sb.append(", ");
+                }
+                sb.append(ki6.M0(2131745553, null));
+                long j = this.c;
+                if (j > 0 && j < 4194304000L) {
+                    sb.append(" (");
+                    sb.append(bm.j0(this.c, true, false));
+                    sb.append(")");
+                }
+            }
+        } else {
+            sb.append(ki6.M0(2131745561, null));
+        }
+        LongSparseArray l = ilc.h(i).l(this.d);
+        if (l.size() != 0) {
+            if (sb.length() != 0) {
+                sb.append(", ");
+            }
+            sb.append(ki6.G(l.size(), "Exception", Integer.valueOf(l.size())));
+        }
+        return sb;
     }
 
-    public final boolean d() {
-        TLRPC.Message message;
-        bb7 bb7Var = this.d;
-        return (bb7Var == null || (message = bb7Var.k) == null || !(message.action instanceof TLRPC.TL_messageActionHistoryClear)) ? false : true;
+    public final void e(String str, SharedPreferences sharedPreferences) {
+        sharedPreferences.edit().putBoolean(str.concat("_save_gallery_photo"), this.a).putBoolean(str.concat("_save_gallery_video"), this.b).putLong(str.concat("_save_gallery_limitVideo"), this.c).apply();
     }
 }

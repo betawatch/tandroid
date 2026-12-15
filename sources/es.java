@@ -3,7 +3,7 @@
 import java.util.function.IntSupplier;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class es implements IntSupplier {
     public final /* synthetic */ byte a;
@@ -32,7 +32,7 @@ public final /* synthetic */ class es implements IntSupplier {
             case 5:
                 return ConnectionsManager.getInstance(((gs) obj).b).isTestBackend() ? 10 : 30;
             default:
-                return hp2.f(((d0a) obj).U, -1290001879, 1375731712);
+                return hp2.f(((f0a) obj).U, -1290001879, 1375731712);
         }
     }
 }

@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class c4f implements gz7 {
-    public static final c4f a = new c4f();
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
 
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)), 5)), 6)));
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class c4f {
+    public static ArrayList a(Object... objArr) {
+        int length = objArr.length;
+        w7e.b(length, "arraySize");
+        ArrayList arrayList = new ArrayList(j1f.d(length + 5 + (length / 10)));
+        Collections.addAll(arrayList, objArr);
+        return arrayList;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static AbstractList b(List list, fw4 fw4Var) {
+        return list instanceof RandomAccess ? new ze6(list, fw4Var) : new af6(list, fw4Var);
     }
 }

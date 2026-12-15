@@ -1,102 +1,384 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
+import android.os.Build;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class fr7 extends FrameLayout {
-    public final gn a;
-    public final Paint b;
-    private final Path c;
-    public float d;
-    public final /* synthetic */ hr7 e;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class fr7 {
+    public static volatile boolean a = false;
+    public static final StringBuilder b = new StringBuilder();
+    public static final int[] c = {2002, 2000, 1920, 1601, 1600, 1001, 1000, 960, 800, 800, 480, 400, 400, 2048};
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fr7(hr7 hr7Var, Context context) {
-        super(context);
-        this.e = hr7Var;
-        this.a = new gn(250L, this, f73.h);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        setWillNotDraw(false);
-        paint.setColor(eyb.u0(eyb.b5, hr7Var.H0));
+    public static String a() {
+        String str = "mips";
+        String str2 = "armeabi";
+        try {
+            String str3 = Build.CPU_ABI;
+            if (str3.equalsIgnoreCase("x86_64")) {
+                str = "x86_64";
+            } else if (str3.equalsIgnoreCase("arm64-v8a")) {
+                str = "arm64-v8a";
+            } else if (str3.equalsIgnoreCase("armeabi-v7a")) {
+                str = "armeabi-v7a";
+            } else {
+                if (!str3.equalsIgnoreCase("armeabi")) {
+                    if (str3.equalsIgnoreCase("x86")) {
+                        str = "x86";
+                    } else if (!str3.equalsIgnoreCase("mips")) {
+                        if (o21.a) {
+                            cg4.d("Unsupported arch: ".concat(str3));
+                        }
+                    }
+                }
+                str = "armeabi";
+            }
+            str2 = str;
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
+        String property = System.getProperty("os.arch");
+        return (property == null || !property.contains("686")) ? str2 : "x86";
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        hr7 hr7Var = this.e;
-        Integer num = hr7Var.l1;
-        int intValue = num != null ? num.intValue() : eyb.u0(eyb.b5, hr7Var.H0);
-        Paint paint = this.b;
-        paint.setColor(intValue);
-        View[] viewPages = hr7Var.h1.getViewPages();
-        this.d = 0.0f;
-        for (View view : viewPages) {
-            if (view != null) {
-                float i = Utilities.i(1.0f - Math.abs(view.getTranslationX() / Math.max(1, view.getMeasuredWidth())), 1.0f, 0.0f);
-                float f2 = this.d;
-                if (view instanceof gr7) {
-                    gr7 gr7Var = (gr7) view;
-                    f = Math.max(0.0f, gr7Var.getHeight() - gr7Var.a.getMeasuredHeight());
-                } else {
-                    f = 0.0f;
+    public static void b(int i, v68 v68Var) {
+        v68Var.K(7);
+        byte[] bArr = v68Var.a;
+        bArr[0] = -84;
+        bArr[1] = 64;
+        bArr[2] = -1;
+        bArr[3] = -1;
+        bArr[4] = (byte) ((i >> 16) & uv7.d4);
+        bArr[5] = (byte) ((i >> 8) & uv7.d4);
+        bArr[6] = (byte) (i & uv7.d4);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:31:0x007d A[Catch: all -> 0x0098, TryCatch #1 {all -> 0x0098, blocks: (B:11:0x0010, B:13:0x001b, B:27:0x0023, B:36:0x0054, B:38:0x0058, B:39:0x005d, B:29:0x0079, B:31:0x007d, B:32:0x0090, B:43:0x0069), top: B:10:0x0010, outer: #2, inners: #0, #3 }] */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x0097 A[RETURN] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static synchronized void c(Context context) {
+        StringBuilder sb = b;
+        synchronized (fr7.class) {
+            if (a) {
+                return;
+            }
+            try {
+                try {
+                    System.loadLibrary("tmessages.49");
+                    a = true;
+                    if (o21.a) {
+                        cg4.b("loaded normal lib");
+                    }
+                } catch (Error e) {
+                    cg4.g(e, true);
+                    StringBuilder sb2 = b;
+                    sb2.append("128: ");
+                    sb2.append(e);
+                    sb2.append("\n");
+                    String a2 = a();
+                    File file = new File(context.getFilesDir(), "lib");
+                    file.mkdirs();
+                    File file2 = new File(file, "libtmessages.49loc.so");
+                    if (file2.exists()) {
+                        try {
+                            if (o21.a) {
+                                cg4.b("Load local lib");
+                            }
+                            System.load(file2.getAbsolutePath());
+                            a = true;
+                            return;
+                        } catch (Error e2) {
+                            StringBuilder sb3 = b;
+                            sb3.append(e2);
+                            sb3.append("\n");
+                            cg4.g(e2, true);
+                            file2.delete();
+                            if (o21.a) {
+                                cg4.d("Library not found, arch = ".concat(a2));
+                                sb.append("Library not found, arch = ".concat(a2));
+                                sb.append("\n");
+                            }
+                            if (d(context, file, file2, a2)) {
+                                return;
+                            }
+                            System.loadLibrary("tmessages.49");
+                            a = true;
+                        }
+                    }
+                    if (o21.a) {
+                    }
+                    if (d(context, file, file2, a2)) {
+                    }
+                    try {
+                        System.loadLibrary("tmessages.49");
+                        a = true;
+                    } catch (Error e3) {
+                        cg4.g(e3, true);
+                        StringBuilder sb4 = b;
+                        sb4.append("184: ");
+                        sb4.append(e3);
+                        sb4.append("\n");
+                    }
                 }
-                this.d = (f * i) + f2;
-                view.getVisibility();
+            } catch (Throwable th) {
+                th.printStackTrace();
+                StringBuilder sb5 = b;
+                sb5.append("176: ");
+                sb5.append(th);
+                sb5.append("\n");
+                System.loadLibrary("tmessages.49");
+                a = true;
             }
         }
-        float e = this.a.e(false, this.d <= ((float) bm.m) ? 1.0f : 0.0f);
-        float max = Math.max(bm.m, this.d) - (bm.m * e);
-        this.d = max;
-        RectF rectF = bm.P;
-        rectF.set(hr7Var.s0, max, getWidth() - hr7Var.s0, bm.M(8.0f) + getHeight());
-        float X1 = bm.X1(e, bm.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, X1, X1, paint);
-        if (hr7Var.E != null) {
-            hr7Var.E.setTranslationY(Math.max((hr7Var.b.getY() + this.d) + hr7Var.r0, hr7Var.E.getHeight() + (bm.M(56.0f) + bm.m)) - hr7Var.E.getBottom());
-        }
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, X1, X1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.d) {
-            return super.dispatchTouchEvent(motionEvent);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x00d3 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:66:? A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:67:0x00c9 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r3v2 */
+    /* JADX WARN: Type inference failed for: r3v4, types: [java.util.zip.ZipFile] */
+    /* JADX WARN: Type inference failed for: r3v7, types: [int] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean d(Context context, File file, File file2, String str) {
+        ?? r3;
+        ZipFile zipFile;
+        try {
+            for (File file3 : file.listFiles()) {
+                file3.delete();
+            }
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
-        this.e.dismiss();
-        return true;
+        InputStream inputStream = null;
+        try {
+            try {
+                zipFile = new ZipFile(context.getApplicationInfo().sourceDir);
+                try {
+                    ZipEntry entry = zipFile.getEntry("lib/" + str + "/libtmessages.49.so");
+                    if (entry == null) {
+                        throw new Exception("Unable to find file in apk:lib/" + str + "/tmessages.49");
+                    }
+                    InputStream inputStream2 = zipFile.getInputStream(entry);
+                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                    byte[] bArr = new byte[TLObject.FLAG_12];
+                    while (true) {
+                        int read = inputStream2.read(bArr);
+                        if (read <= 0) {
+                            break;
+                        }
+                        Thread.yield();
+                        fileOutputStream.write(bArr, 0, read);
+                    }
+                    fileOutputStream.close();
+                    file2.setReadable(true, false);
+                    file2.setExecutable(true, false);
+                    file2.setWritable(true);
+                    try {
+                        System.load(file2.getAbsolutePath());
+                        a = true;
+                    } catch (Error e2) {
+                        cg4.g(e2, true);
+                    }
+                    try {
+                        inputStream2.close();
+                    } catch (Exception e3) {
+                        cg4.g(e3, true);
+                    }
+                    try {
+                        zipFile.close();
+                    } catch (Exception e4) {
+                        cg4.g(e4, true);
+                    }
+                    return true;
+                } catch (Exception e5) {
+                    e = e5;
+                    cg4.g(e, true);
+                    if (0 != 0) {
+                        try {
+                            inputStream.close();
+                        } catch (Exception e6) {
+                            cg4.g(e6, true);
+                        }
+                    }
+                    if (zipFile != null) {
+                        try {
+                            zipFile.close();
+                        } catch (Exception e7) {
+                            cg4.g(e7, true);
+                        }
+                    }
+                    return false;
+                }
+            } catch (Throwable th) {
+                th = th;
+                if (0 != 0) {
+                    try {
+                        inputStream.close();
+                    } catch (Exception e8) {
+                        cg4.g(e8, true);
+                    }
+                }
+                if (r3 != 0) {
+                    throw th;
+                }
+                try {
+                    r3.close();
+                    throw th;
+                } catch (Exception e9) {
+                    cg4.g(e9, true);
+                    throw th;
+                }
+            }
+        } catch (Exception e10) {
+            e = e10;
+            zipFile = null;
+        } catch (Throwable th2) {
+            th = th2;
+            r3 = 0;
+            if (0 != 0) {
+            }
+            if (r3 != 0) {
+            }
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        hr7 hr7Var = this.e;
-        FrameLayout frameLayout = hr7Var.k1;
-        if (frameLayout != null) {
-            frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), 0);
-            i3 = hr7Var.k1.getMeasuredHeight();
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x0080, code lost:
+    
+        if (r9 == 11) goto L46;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x0085, code lost:
+    
+        if (r9 != 11) goto L45;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:0x008a, code lost:
+    
+        if (r9 != 8) goto L45;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static j4 e(nf1 nf1Var) {
+        int i;
+        int i2;
+        int f = nf1Var.f(16);
+        int f2 = nf1Var.f(16);
+        if (f2 == 65535) {
+            f2 = nf1Var.f(24);
+            i = 7;
         } else {
-            i3 = 0;
+            i = 4;
         }
-        hr7Var.h1.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - i3), TLObject.FLAG_30));
-        setMeasuredDimension(size, size2);
+        int i3 = f2 + i;
+        if (f == 44097) {
+            i3 += 2;
+        }
+        if (nf1Var.f(2) == 3) {
+            do {
+                nf1Var.f(2);
+            } while (nf1Var.e());
+        }
+        int f3 = nf1Var.f(10);
+        if (nf1Var.e() && nf1Var.f(3) > 0) {
+            nf1Var.n(2);
+        }
+        int i4 = nf1Var.e() ? 48000 : 44100;
+        int f4 = nf1Var.f(4);
+        int[] iArr = c;
+        if (i4 == 44100 && f4 == 13) {
+            i2 = iArr[f4];
+        } else if (i4 != 48000 || f4 >= 14) {
+            i2 = 0;
+        } else {
+            int i5 = iArr[f4];
+            int i6 = f3 % 5;
+            if (i6 != 1) {
+                if (i6 == 2) {
+                    if (f4 != 8) {
+                    }
+                    i2 = i5 + 1;
+                } else if (i6 != 3) {
+                    if (i6 == 4) {
+                        if (f4 != 3) {
+                            if (f4 != 8) {
+                            }
+                        }
+                        i2 = i5 + 1;
+                    }
+                    i2 = i5;
+                }
+            }
+            if (f4 != 3) {
+            }
+            i2 = i5 + 1;
+        }
+        return new j4(i4, i3, i2);
+    }
+
+    public static void f(nf1 nf1Var, i4 i4Var) {
+        int f = nf1Var.f(5);
+        nf1Var.n(2);
+        if (nf1Var.e()) {
+            nf1Var.n(5);
+        }
+        if (f >= 7 && f <= 10) {
+            nf1Var.m();
+        }
+        if (nf1Var.e()) {
+            int f2 = nf1Var.f(3);
+            if (i4Var.b == -1 && f >= 0 && f <= 15 && (f2 == 0 || f2 == 1)) {
+                i4Var.b = f;
+            }
+            if (nf1Var.e()) {
+                h(nf1Var);
+            }
+        }
+    }
+
+    public static void g(nf1 nf1Var, i4 i4Var) {
+        nf1Var.n(2);
+        boolean e = nf1Var.e();
+        int f = nf1Var.f(8);
+        for (int i = 0; i < f; i++) {
+            nf1Var.n(2);
+            if (nf1Var.e()) {
+                nf1Var.n(5);
+            }
+            if (e) {
+                nf1Var.n(24);
+            } else {
+                if (nf1Var.e()) {
+                    if (!nf1Var.e()) {
+                        nf1Var.n(4);
+                    }
+                    i4Var.c = nf1Var.f(6) + 1;
+                }
+                nf1Var.n(4);
+            }
+        }
+        if (nf1Var.e()) {
+            nf1Var.n(3);
+            if (nf1Var.e()) {
+                h(nf1Var);
+            }
+        }
+    }
+
+    public static void h(nf1 nf1Var) {
+        int f = nf1Var.f(6);
+        if (f < 2 || f > 42) {
+            throw y68.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
+        }
+        nf1Var.n(f << 3);
     }
 }

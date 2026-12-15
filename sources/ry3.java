@@ -15,7 +15,7 @@ import java.util.Map;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class ry3 {
     public static final HashMap a = new HashMap();
@@ -507,7 +507,7 @@ public abstract class ry3 {
     public static CharSequence n(CharSequence charSequence, Paint.FontMetricsInt fontMetricsInt, boolean z, int[] iArr, int i2, float f2, int i3) {
         int i4;
         int i5;
-        if (hoa.Q0 || charSequence == null || charSequence.length() == 0) {
+        if (joa.Q0 || charSequence == null || charSequence.length() == 0) {
             return charSequence;
         }
         Spannable newSpannable = (z || !(charSequence instanceof Spannable)) ? Spannable.Factory.getInstance().newSpannable(charSequence) : (Spannable) charSequence;
@@ -517,7 +517,7 @@ public abstract class ry3 {
         }
         bn[] bnVarArr = (bn[]) newSpannable.getSpans(0, newSpannable.length(), bn.class);
         ip2[] ip2VarArr = (ip2[]) newSpannable.getSpans(0, newSpannable.length(), ip2.class);
-        int i6 = (hoa.o() >= 2 ? 100 : 50) - i3;
+        int i6 = (joa.o() >= 2 ? 100 : 50) - i3;
         for (int i7 = 0; i7 < j2.size(); i7++) {
             try {
                 py3 py3Var = (py3) j2.get(i7);
@@ -566,20 +566,20 @@ public abstract class ry3 {
     public static CharSequence p(CharSequence charSequence, Paint.FontMetricsInt fontMetricsInt, int i2, Runnable runnable) {
         TLRPC.Document document;
         int i3;
-        if (hoa.Q0 || charSequence == null || charSequence.length() == 0) {
+        if (joa.Q0 || charSequence == null || charSequence.length() == 0) {
             return charSequence;
         }
-        int i4 = glc.t0;
+        int i4 = ilc.t0;
         TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
         tL_inputStickerSetShortName.short_name = "RestrictedEmoji";
-        TLRPC.TL_messages_stickerSet m0 = qy6.d0(i4).m0(tL_inputStickerSetShortName, 0, false, true, runnable == null ? null : new bi3(runnable, (byte) 6));
+        TLRPC.TL_messages_stickerSet m0 = sy6.d0(i4).m0(tL_inputStickerSetShortName, 0, false, true, runnable == null ? null : new bi3(runnable, (byte) 6));
         Spannable newSpannable = charSequence instanceof Spannable ? (Spannable) charSequence : Spannable.Factory.getInstance().newSpannable(charSequence.toString());
         ArrayList j2 = j(newSpannable, null);
         if (j2.isEmpty()) {
             return charSequence;
         }
         bn[] bnVarArr = (bn[]) newSpannable.getSpans(0, newSpannable.length(), bn.class);
-        int i5 = hoa.o() >= 2 ? 100 : 50;
+        int i5 = joa.o() >= 2 ? 100 : 50;
         for (int i6 = 0; i6 < j2.size(); i6++) {
             try {
                 py3 py3Var = (py3) j2.get(i6);
@@ -596,7 +596,7 @@ public abstract class ry3 {
                         TLRPC.Document document2 = arrayList.get(i7);
                         i7++;
                         document = document2;
-                        if (bb7.V(document, null, null).contains(py3Var.c)) {
+                        if (db7.V(document, null, null).contains(py3Var.c)) {
                             break;
                         }
                     }
@@ -621,7 +621,7 @@ public abstract class ry3 {
     }
 
     public static void r() {
-        SharedPreferences d1 = mj7.d1();
+        SharedPreferences d1 = oj7.d1();
         StringBuilder sb = new StringBuilder();
         for (Map.Entry entry : j.entrySet()) {
             if (sb.length() != 0) {
@@ -635,7 +635,7 @@ public abstract class ry3 {
     }
 
     public static void s() {
-        SharedPreferences d1 = mj7.d1();
+        SharedPreferences d1 = oj7.d1();
         StringBuilder sb = new StringBuilder();
         for (Map.Entry entry : h.entrySet()) {
             if (sb.length() != 0) {

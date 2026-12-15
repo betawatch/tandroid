@@ -1,35 +1,10 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s9a implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v9a b;
-
-    public /* synthetic */ s9a(v9a v9aVar, byte b) {
-        this.a = b;
-        this.b = v9aVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        v9a v9aVar = this.b;
-        switch (b) {
-            case 0:
-                v9aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v9aVar.W.i0.invalidate();
-                break;
-            case 1:
-                v9aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v9aVar.W.i0.invalidate();
-                break;
-            default:
-                v9aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v9aVar.W.i0.invalidate();
-                break;
-        }
-    }
+public final class s9a extends FrameLayout {
+    public TextView a;
 }

@@ -1,88 +1,134 @@
 // default package
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import org.telegram.messenger.video.VideoFramesRewinder;
-import org.telegram.messenger.video.VideoPlayerRewinder;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class qk8 extends VideoPlayerRewinder {
-    public final /* synthetic */ PhotoViewer a;
+public final class qk8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PhotoViewer b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qk8(PhotoViewer photoViewer, VideoFramesRewinder videoFramesRewinder) {
-        super(videoFramesRewinder);
-        this.a = photoViewer;
+    public /* synthetic */ qk8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerRewinder
-    public final void onRewindCanceled() {
-        up4 up4Var;
-        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-        Drawable[] drawableArr = PhotoViewer.f9;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.h1(obtain);
-        photoViewer.A1.d(false);
-        hn8 hn8Var = photoViewer.W8;
-        if (hn8Var == null || (up4Var = hn8Var.e) == null) {
-            return;
-        }
-        up4Var.I.d(false);
-    }
-
-    @Override // org.telegram.messenger.video.VideoPlayerRewinder
-    public final void onRewindStart(boolean z) {
-        up4 up4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A1.c(false);
-        boolean z2 = !z;
-        photoViewer.A1.b(z2);
-        photoViewer.A1.d(true);
-        photoViewer.f0.invalidate();
-        hn8 hn8Var = photoViewer.W8;
-        if (hn8Var == null || (up4Var = hn8Var.e) == null) {
-            return;
-        }
-        cpc cpcVar = up4Var.I;
-        cpcVar.c(false);
-        cpcVar.b(z2);
-        cpcVar.d(true);
-        ls1 ls1Var = up4Var.q;
-        if (ls1Var != null) {
-            ls1Var.invalidate();
-        }
-        np4 np4Var = up4Var.o;
-        if (np4Var != null) {
-            np4Var.invalidate();
-        }
-    }
-
-    @Override // org.telegram.messenger.video.VideoPlayerRewinder
-    public final void updateRewindProgressUi(long j, float f, boolean z) {
-        up4 up4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A1.e(Math.abs(j));
-        if (z) {
-            photoViewer.q3.h(false, f);
-            photoViewer.r3.invalidate();
-        }
-        hn8 hn8Var = photoViewer.W8;
-        if (hn8Var == null || (up4Var = hn8Var.e) == null) {
-            return;
-        }
-        up4Var.I.e(0L);
-        if (z) {
-            up4Var.L = f;
-            ls1 ls1Var = up4Var.q;
-            if (ls1Var != null) {
-                ls1Var.invalidate();
-            }
-            np4 np4Var = up4Var.o;
-            if (np4Var != null) {
-                np4Var.invalidate();
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        b32 b32Var;
+        byte b = this.a;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                photoViewer.o6 = null;
+                dh8 dh8Var = photoViewer.D1;
+                if (dh8Var != null) {
+                    boolean j = dh8Var.b.j();
+                    ImageView imageView = photoViewer.b1;
+                    if (j) {
+                        izb.s(imageView, gyb.ig, photoViewer.w2, PorterDuff.Mode.MULTIPLY);
+                    } else {
+                        imageView.setColorFilter((ColorFilter) null);
+                    }
+                    photoViewer.f6 = 0.0f;
+                    photoViewer.f0.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                photoViewer.t3 = null;
+                break;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.f9;
+                photoViewer.q2();
+                break;
+            case 3:
+                photoViewer.M1.i0(false);
+                bl8 bl8Var = photoViewer.M1;
+                bl8Var.V0.setTypeface(tf8.e(bl8Var.q1).j);
+                bl8Var.A0.setVisibility(0);
+                bl8Var.x0.setVisibility(0);
+                bl8Var.y0.setVisibility(0);
+                h68 h68Var = photoViewer.x4;
+                h68Var.f = true;
+                int childCount = h68Var.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    h68Var.getChildAt(i).setVisibility(4);
+                }
+                photoViewer.o6 = null;
+                photoViewer.t4 = (byte) 3;
+                photoViewer.d0().M.b(photoViewer.t4 != 0);
+                g46 g46Var = photoViewer.L1;
+                if (g46Var != null) {
+                    g46Var.b(photoViewer.t4 != 3);
+                }
+                photoViewer.n6 = -1;
+                float z1 = photoViewer.z1(false);
+                photoViewer.Z5 = z1;
+                photoViewer.d6 = z1;
+                photoViewer.b6 = 0.0f;
+                photoViewer.c6 = 0.0f;
+                photoViewer.I2(z1);
+                photoViewer.u2 = true;
+                photoViewer.f0.invalidate();
+                am8 am8Var = photoViewer.d;
+                if (am8Var == null || !am8Var.P()) {
+                    photoViewer.W0();
+                    break;
+                }
+                break;
+            case 4:
+                AnimatorSet animatorSet = photoViewer.C1;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    photoViewer.p1.setVisibility(8);
+                    photoViewer.C1 = null;
+                    break;
+                }
+                break;
+            case 5:
+                bm.f3(new il8(this, (byte) 1));
+                break;
+            case 6:
+                photoViewer.l6 = 1.0f;
+                Runnable runnable = photoViewer.o4;
+                if (runnable != null) {
+                    gw1 gw1Var = photoViewer.k4;
+                    if (gw1Var == null && (b32Var = photoViewer.b2) != null) {
+                        e eVar = b32Var.k1;
+                        if (eVar instanceof gw1) {
+                            gw1Var = (gw1) eVar;
+                        }
+                    }
+                    if (gw1Var != null) {
+                        hl8 hl8Var = new hl8(this, runnable, (byte) 2);
+                        gw1Var.y6(hl8Var);
+                        bm.g3(hl8Var, 1000L);
+                        break;
+                    } else {
+                        runnable.run();
+                        photoViewer.o4 = null;
+                        break;
+                    }
+                }
+                break;
+            case 7:
+                photoViewer.o6 = null;
+                photoViewer.f0.invalidate();
+                break;
+            case 8:
+                photoViewer.y3[0].setTag(null);
+                break;
+            default:
+                photoViewer.y3[0].setTag(null);
+                break;
         }
     }
 }

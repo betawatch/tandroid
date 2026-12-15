@@ -15,16 +15,16 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class d93 extends bi0 {
     public final HashMap A;
-    public zu5 B;
-    public qi6 C;
+    public bv5 B;
+    public si6 C;
     public final Uri D;
     public ca3 E;
-    public w37 F;
-    public ddc G;
+    public y37 F;
+    public fdc G;
     public IOException H;
     public Handler I;
     public u83 J;
@@ -35,61 +35,61 @@ public final class d93 extends bi0 {
     public int O;
     public long P;
     public int Q;
-    public lz6 R;
-    public fz6 S;
+    public nz6 R;
+    public hz6 S;
     public final boolean i;
     public final aa3 j;
     public final vj2 k;
-    public final in7 l;
+    public final kn7 l;
     public final pu3 m;
-    public final aif n;
-    public final aia o;
+    public final cif n;
+    public final cia o;
     public final short p;
     public final int q;
     public final kq r;
-    public final x68 s;
+    public final z68 s;
     public final pv2 t;
     public final Object u;
     public final SparseArray v;
     public final z83 w;
     public final z83 x;
-    public final zv9 y;
-    public final kh6 z;
+    public final bw9 y;
+    public final mh6 z;
 
     static {
-        mz6.a("media3.exoplayer.dash");
+        oz6.a("media3.exoplayer.dash");
     }
 
     /* JADX WARN: Type inference failed for: r2v10, types: [z83] */
     /* JADX WARN: Type inference failed for: r2v9, types: [z83] */
     /* JADX WARN: Type inference failed for: r3v1, types: [int, short] */
-    public d93(lz6 lz6Var, aa3 aa3Var, x68 x68Var, vj2 vj2Var, in7 in7Var, pu3 pu3Var, aif aifVar, long j, long j2) {
-        this.R = lz6Var;
-        this.S = lz6Var.c;
-        Uri uri = lz6Var.b.a;
+    public d93(nz6 nz6Var, aa3 aa3Var, z68 z68Var, vj2 vj2Var, kn7 kn7Var, pu3 pu3Var, cif cifVar, long j, long j2) {
+        this.R = nz6Var;
+        this.S = nz6Var.c;
+        Uri uri = nz6Var.b.a;
         this.D = uri;
         this.J = null;
         this.j = aa3Var;
-        this.s = x68Var;
+        this.s = z68Var;
         this.k = vj2Var;
         this.m = pu3Var;
-        this.n = aifVar;
+        this.n = cifVar;
         this.p = (int) j;
         this.q = (int) j2;
-        this.l = in7Var;
-        this.o = new aia((byte) 3);
+        this.l = kn7Var;
+        this.o = new cia((byte) 3);
         final byte b = 0;
         this.i = false;
         this.r = b(null);
         this.u = new Object();
-        this.B = zu5.u(new qi6(uri));
+        this.B = bv5.u(new si6(uri));
         this.A = new HashMap();
         this.v = new SparseArray();
-        this.y = new zv9(this, (byte) 28);
+        this.y = new bw9(this, (byte) 28);
         this.P = -9223372036854775807L;
         this.N = -9223372036854775807L;
         this.t = new pv2(this);
-        this.z = new yi9(this);
+        this.z = new aj9(this);
         this.w = new Runnable(this) { // from class: z83
             public final /* synthetic */ d93 b;
 
@@ -143,8 +143,8 @@ public final class d93 extends bi0 {
         };
     }
 
-    public static boolean v(mf8 mf8Var) {
-        List list = mf8Var.c;
+    public static boolean v(of8 of8Var) {
+        List list = of8Var.c;
         for (int i = 0; i < list.size(); i++) {
             int i2 = ((ia) list.get(i)).b;
             if (i2 == 1 || i2 == 2) {
@@ -154,15 +154,15 @@ public final class d93 extends bi0 {
         return false;
     }
 
-    public final void A(j5 j5Var, x68 x68Var) {
+    public final void A(j5 j5Var, z68 z68Var) {
         ca3 ca3Var = this.E;
         Uri parse = Uri.parse(j5Var.c);
         Map map = Collections.EMPTY_MAP;
-        m7f.l(parse, "The uri must be set.");
-        this.F.s0(new y68(ca3Var, new ia3(parse, 1, null, map, 0L, -1L, null, 1), 5, x68Var), new a93(this), 1);
+        o7f.l(parse, "The uri must be set.");
+        this.F.s0(new a78(ca3Var, new ia3(parse, 1, null, map, 0L, -1L, null, 1), 5, z68Var), new a93(this), 1);
     }
 
-    public final qi6 B() {
+    public final si6 B() {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         HashMap hashMap = this.A;
         Iterator it = hashMap.entrySet().iterator();
@@ -171,41 +171,41 @@ public final class d93 extends bi0 {
                 it.remove();
             }
         }
-        qi6 qi6Var = this.C;
-        if (qi6Var != null && !hashMap.containsKey(qi6Var.b)) {
+        si6 si6Var = this.C;
+        if (si6Var != null && !hashMap.containsKey(si6Var.b)) {
             for (int i = 0; i < this.B.size(); i++) {
-                qi6 qi6Var2 = (qi6) this.B.get(i);
-                if (qi6Var2.b.equals(this.C.b)) {
-                    this.C = qi6Var2;
-                    return qi6Var2;
+                si6 si6Var2 = (si6) this.B.get(i);
+                if (si6Var2.b.equals(this.C.b)) {
+                    this.C = si6Var2;
+                    return si6Var2;
                 }
             }
         }
-        qi6 qi6Var3 = (qi6) this.B.get(0);
-        qi6Var3.getClass();
+        si6 si6Var3 = (si6) this.B.get(0);
+        si6Var3.getClass();
         long j = Long.MAX_VALUE;
         for (int i2 = 0; i2 < this.B.size(); i2++) {
-            qi6 qi6Var4 = (qi6) this.B.get(i2);
-            Long l = (Long) hashMap.get(qi6Var4.b);
+            si6 si6Var4 = (si6) this.B.get(i2);
+            Long l = (Long) hashMap.get(si6Var4.b);
             if (l == null) {
-                this.C = qi6Var4;
-                return qi6Var4;
+                this.C = si6Var4;
+                return si6Var4;
             }
             if (l.longValue() < j) {
                 j = l.longValue();
-                qi6Var3 = qi6Var4;
+                si6Var3 = si6Var4;
             }
         }
-        this.C = qi6Var3;
-        return qi6Var3;
+        this.C = si6Var3;
+        return si6Var3;
     }
 
-    public final synchronized void C(fz6 fz6Var) {
-        this.S = fz6Var;
+    public final synchronized void C(hz6 hz6Var) {
+        this.S = hz6Var;
     }
 
     public final void D() {
-        qi6 B;
+        si6 B;
         this.I.removeCallbacks(this.w);
         if (this.F.T()) {
             return;
@@ -220,39 +220,39 @@ public final class d93 extends bi0 {
         Uri uri = B.a;
         this.K = false;
         Map map = Collections.EMPTY_MAP;
-        m7f.l(uri, "The uri must be set.");
-        y68 y68Var = new y68(this.E, new ia3(uri, 1, null, map, 0L, -1L, null, 1), 4, this.s);
+        o7f.l(uri, "The uri must be set.");
+        a78 a78Var = new a78(this.E, new ia3(uri, 1, null, map, 0L, -1L, null, 1), 4, this.s);
         pv2 pv2Var = this.t;
         this.n.getClass();
-        this.F.s0(y68Var, pv2Var, 3);
+        this.F.s0(a78Var, pv2Var, 3);
     }
 
     @Override // bi0
-    public final boolean a(lz6 lz6Var) {
-        gz6 gz6Var = i().b;
-        gz6Var.getClass();
-        gz6 gz6Var2 = lz6Var.b;
-        return gz6Var2 != null && gz6Var2.a.equals(gz6Var.a) && gz6Var2.e.equals(gz6Var.e) && Objects.equals(gz6Var2.c, gz6Var.c);
+    public final boolean a(nz6 nz6Var) {
+        iz6 iz6Var = i().b;
+        iz6Var.getClass();
+        iz6 iz6Var2 = nz6Var.b;
+        return iz6Var2 != null && iz6Var2.a.equals(iz6Var.a) && iz6Var2.e.equals(iz6Var.e) && Objects.equals(iz6Var2.c, iz6Var.c);
     }
 
     @Override // bi0
-    public final d07 c(a67 a67Var, w37 w37Var, long j) {
-        int intValue = ((Integer) a67Var.a).intValue() - this.Q;
-        kq b = b(a67Var);
-        mu3 mu3Var = new mu3(this.d.c, 0, a67Var);
+    public final f07 c(c67 c67Var, y37 y37Var, long j) {
+        int intValue = ((Integer) c67Var.a).intValue() - this.Q;
+        kq b = b(c67Var);
+        mu3 mu3Var = new mu3(this.d.c, 0, c67Var);
         int i = this.Q + intValue;
         u83 u83Var = this.J;
-        ddc ddcVar = this.G;
+        fdc fdcVar = this.G;
         long j2 = this.N;
-        dp8 dp8Var = this.g;
-        dp8Var.getClass();
-        y83 y83Var = new y83(i, u83Var, this.o, intValue, this.k, ddcVar, this.m, mu3Var, this.n, b, j2, this.z, w37Var, this.l, this.y, dp8Var);
+        fp8 fp8Var = this.g;
+        fp8Var.getClass();
+        y83 y83Var = new y83(i, u83Var, this.o, intValue, this.k, fdcVar, this.m, mu3Var, this.n, b, j2, this.z, y37Var, this.l, this.y, fp8Var);
         this.v.put(i, y83Var);
         return y83Var;
     }
 
     @Override // bi0
-    public final synchronized lz6 i() {
+    public final synchronized nz6 i() {
         return this.R;
     }
 
@@ -262,30 +262,30 @@ public final class d93 extends bi0 {
     }
 
     @Override // bi0
-    public final void m(ddc ddcVar) {
-        this.G = ddcVar;
+    public final void m(fdc fdcVar) {
+        this.G = fdcVar;
         Looper myLooper = Looper.myLooper();
-        dp8 dp8Var = this.g;
-        dp8Var.getClass();
+        fp8 fp8Var = this.g;
+        fp8Var.getClass();
         pu3 pu3Var = this.m;
-        pu3Var.n(myLooper, dp8Var);
+        pu3Var.n(myLooper, fp8Var);
         pu3Var.a();
         if (this.i) {
             z(false);
             return;
         }
         this.E = this.j.createDataSource();
-        this.F = new w37("DashMediaSource");
-        this.I = pmc.q(null);
+        this.F = new y37("DashMediaSource");
+        this.I = smc.q(null);
         D();
     }
 
     @Override // bi0
-    public final void o(d07 d07Var) {
-        y83 y83Var = (y83) d07Var;
-        bp8 bp8Var = y83Var.y;
-        bp8Var.r = true;
-        bp8Var.d.removeCallbacksAndMessages(null);
+    public final void o(f07 f07Var) {
+        y83 y83Var = (y83) f07Var;
+        dp8 dp8Var = y83Var.y;
+        dp8Var.r = true;
+        dp8Var.d.removeCallbacksAndMessages(null);
         for (gk2 gk2Var : y83Var.I) {
             gk2Var.F(y83Var);
         }
@@ -297,16 +297,16 @@ public final class d93 extends bi0 {
     public final void q() {
         this.K = false;
         this.E = null;
-        w37 w37Var = this.F;
-        if (w37Var != null) {
-            w37Var.d0(null);
+        y37 y37Var = this.F;
+        if (y37Var != null) {
+            y37Var.d0(null);
             this.F = null;
         }
         C(i().c);
         this.L = 0L;
         this.M = 0L;
         synchronized (this.u) {
-            this.B = zu5.u(new qi6(this.D));
+            this.B = bv5.u(new si6(this.D));
             this.A.clear();
             this.C = null;
         }
@@ -320,54 +320,54 @@ public final class d93 extends bi0 {
         this.O = 0;
         this.P = -9223372036854775807L;
         this.v.clear();
-        aia aiaVar = this.o;
-        ((HashMap) aiaVar.b).clear();
-        ((HashMap) aiaVar.c).clear();
-        ((HashMap) aiaVar.d).clear();
+        cia ciaVar = this.o;
+        ((HashMap) ciaVar.b).clear();
+        ((HashMap) ciaVar.c).clear();
+        ((HashMap) ciaVar.d).clear();
         this.m.release();
     }
 
     @Override // bi0
-    public final synchronized void t(lz6 lz6Var) {
-        this.R = lz6Var;
-        this.S = lz6Var.c;
+    public final synchronized void t(nz6 nz6Var) {
+        this.R = nz6Var;
+        this.S = nz6Var.c;
     }
 
-    public final synchronized fz6 u() {
+    public final synchronized hz6 u() {
         return this.S;
     }
 
     public final void w() {
         boolean z;
-        w37 w37Var = this.F;
+        y37 y37Var = this.F;
         a93 a93Var = new a93(this);
-        synchronized (zsd.b) {
-            z = zsd.c;
+        synchronized (btd.b) {
+            z = btd.c;
         }
         if (z) {
             a93Var.a();
             return;
         }
-        if (w37Var == null) {
-            w37Var = new w37("SntpClient");
+        if (y37Var == null) {
+            y37Var = new y37("SntpClient");
         }
-        w37Var.s0(new am5((byte) 26), new s89(a93Var, (byte) 12), 1);
+        y37Var.s0(new cm5((byte) 26), new u89(a93Var, (byte) 12), 1);
     }
 
-    public final void x(y68 y68Var, long j, long j2) {
-        bh6 bh6Var = new bh6(y68Var.a, y68Var.b, j);
-        ybb ybbVar = y68Var.d;
-        bh6Var.d = ybbVar.c;
-        bh6Var.e = ybbVar.d;
-        bh6Var.f = j2;
-        bh6Var.g = ybbVar.b;
-        ch6 ch6Var = new ch6(bh6Var);
+    public final void x(a78 a78Var, long j, long j2) {
+        dh6 dh6Var = new dh6(a78Var.a, a78Var.b, j);
+        acb acbVar = a78Var.d;
+        dh6Var.d = acbVar.c;
+        dh6Var.e = acbVar.d;
+        dh6Var.f = j2;
+        dh6Var.g = acbVar.b;
+        eh6 eh6Var = new eh6(dh6Var);
         this.n.getClass();
-        this.r.o(ch6Var, y68Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
+        this.r.o(eh6Var, a78Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
     }
 
     public final void y(IOException iOException) {
-        lqd.d("DashMediaSource", "Failed to resolve time offset.", iOException);
+        nqd.d("DashMediaSource", "Failed to resolve time offset.", iOException);
         this.N = System.currentTimeMillis() - SystemClock.elapsedRealtime();
         z(true);
     }
@@ -389,7 +389,7 @@ public final class d93 extends bi0 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void z(boolean z) {
-        mf8 mf8Var;
+        of8 of8Var;
         long j;
         long j2;
         d93 d93Var;
@@ -400,11 +400,11 @@ public final class d93 extends bi0 {
         boolean z3;
         long j5;
         long j6;
-        mf8 mf8Var2;
+        of8 of8Var2;
         long j7;
         int i;
         long j8;
-        fz6 fz6Var;
+        hz6 hz6Var;
         float f;
         long j9;
         float f2;
@@ -427,13 +427,13 @@ public final class d93 extends bi0 {
                 int i4 = keyAt - this.Q;
                 y83Var.L = u83Var2;
                 y83Var.M = i4;
-                bp8 bp8Var = y83Var.y;
-                bp8Var.n = z5;
-                bp8Var.f = u83Var2;
-                Iterator it = bp8Var.e.entrySet().iterator();
+                dp8 dp8Var = y83Var.y;
+                dp8Var.n = z5;
+                dp8Var.f = u83Var2;
+                Iterator it = dp8Var.e.entrySet().iterator();
                 while (it.hasNext()) {
                     int i5 = i3;
-                    if (((Long) ((Map.Entry) it.next()).getKey()).longValue() < bp8Var.f.h) {
+                    if (((Long) ((Map.Entry) it.next()).getKey()).longValue() < dp8Var.f.h) {
                         it.remove();
                     }
                     i3 = i5;
@@ -457,7 +457,7 @@ public final class d93 extends bi0 {
                             while (i7 < id3VarArr.length) {
                                 try {
                                     id3[] id3VarArr2 = id3VarArr;
-                                    id3VarArr2[i7] = id3VarArr2[i7].a(d, (wk9) a.get(kd3Var.i.j(i7)));
+                                    id3VarArr2[i7] = id3VarArr2[i7].a(d, (yk9) a.get(kd3Var.i.j(i7)));
                                     i7++;
                                     id3VarArr = id3VarArr2;
                                 } catch (ti0 e) {
@@ -505,19 +505,19 @@ public final class d93 extends bi0 {
             z5 = false;
         }
         int i8 = 1;
-        mf8 b = this.J.b(0);
+        of8 b = this.J.b(0);
         int size = this.J.l.size() - 1;
-        mf8 b2 = this.J.b(size);
+        of8 b2 = this.J.b(size);
         long d2 = this.J.d(size);
-        long T = pmc.T(pmc.E(this.N));
+        long T = smc.T(smc.E(this.N));
         long d3 = this.J.d(0);
         long j12 = b.b;
         List list = b.c;
-        long T2 = pmc.T(j12);
+        long T2 = smc.T(j12);
         boolean v = v(b);
         int i9 = 0;
         while (true) {
-            mf8Var = b;
+            of8Var = b;
             if (i9 >= list.size()) {
                 j = 0;
                 break;
@@ -528,7 +528,7 @@ public final class d93 extends bi0 {
             int i10 = iaVar.b;
             boolean z6 = (i10 == i8 || i10 == 2) ? false : true;
             if ((!v || !z6) && !list2.isEmpty()) {
-                e93 b3 = ((wk9) list2.get(0)).b();
+                e93 b3 = ((yk9) list2.get(0)).b();
                 if (b3 == null || b3.g2(d3, T) == 0) {
                     break;
                 } else {
@@ -537,11 +537,11 @@ public final class d93 extends bi0 {
             }
             i9++;
             i8 = 1;
-            b = mf8Var;
+            b = of8Var;
         }
         long j13 = b2.b;
         List list3 = b2.c;
-        long T3 = pmc.T(j13);
+        long T3 = smc.T(j13);
         boolean v2 = v(b2);
         long j14 = Long.MAX_VALUE;
         int i11 = 0;
@@ -560,7 +560,7 @@ public final class d93 extends bi0 {
             if ((v2 && z7) || list4.isEmpty()) {
                 j10 = T2;
             } else {
-                e93 b4 = ((wk9) list4.get(0)).b();
+                e93 b4 = ((yk9) list4.get(0)).b();
                 if (b4 == null) {
                     j3 = j15 + d2;
                     d93Var = this;
@@ -585,7 +585,7 @@ public final class d93 extends bi0 {
         }
         if (d93Var.J.d) {
             for (int i13 = 0; i13 < list3.size(); i13++) {
-                e93 b5 = ((wk9) ((ia) list3.get(i13)).c.get(0)).b();
+                e93 b5 = ((yk9) ((ia) list3.get(i13)).c.get(0)).b();
                 if (b5 != null && !b5.i1()) {
                 }
             }
@@ -593,29 +593,29 @@ public final class d93 extends bi0 {
             if (z2) {
                 long j16 = d93Var.J.f;
                 if (j16 != -9223372036854775807L) {
-                    j4 = Math.max(j2, j3 - pmc.T(j16));
+                    j4 = Math.max(j2, j3 - smc.T(j16));
                     long j17 = j3 - j4;
                     u83Var = d93Var.J;
                     if (u83Var.d) {
-                        m7f.p(u83Var.a != -9223372036854775807L);
-                        long T4 = (T - pmc.T(d93Var.J.a)) - j4;
-                        fz6 fz6Var2 = d93Var.i().c;
-                        long i0 = pmc.i0(T4);
+                        o7f.p(u83Var.a != -9223372036854775807L);
+                        long T4 = (T - smc.T(d93Var.J.a)) - j4;
+                        hz6 hz6Var2 = d93Var.i().c;
+                        long i0 = smc.i0(T4);
                         j5 = -9223372036854775807L;
-                        long j18 = fz6Var2.c;
+                        long j18 = hz6Var2.c;
                         if (j18 != -9223372036854775807L) {
                             j8 = Math.min(i0, j18);
                         } else {
-                            ez6 ez6Var = d93Var.J.j;
-                            if (ez6Var != null) {
-                                long j19 = ez6Var.c;
+                            gz6 gz6Var = d93Var.J.j;
+                            if (gz6Var != null) {
+                                long j19 = gz6Var.c;
                                 if (j19 != -9223372036854775807L) {
                                     j8 = Math.min(i0, j19);
                                 }
                             }
                             j8 = i0;
                         }
-                        long i02 = pmc.i0(T4 - j17);
+                        long i02 = smc.i0(T4 - j17);
                         if (i02 < j && j8 > j) {
                             i02 = j;
                         }
@@ -625,29 +625,29 @@ public final class d93 extends bi0 {
                             i02 = Math.min(i02 + j20, i0);
                         }
                         long j21 = i02;
-                        long j22 = fz6Var2.b;
+                        long j22 = hz6Var2.b;
                         if (j22 != -9223372036854775807L) {
-                            j21 = pmc.j(j22, j21, i0);
+                            j21 = smc.j(j22, j21, i0);
                         } else {
-                            ez6 ez6Var2 = d93Var.J.j;
-                            if (ez6Var2 != null) {
-                                long j23 = ez6Var2.b;
+                            gz6 gz6Var2 = d93Var.J.j;
+                            if (gz6Var2 != null) {
+                                long j23 = gz6Var2.b;
                                 if (j23 != -9223372036854775807L) {
-                                    j21 = pmc.j(j23, j21, i0);
+                                    j21 = smc.j(j23, j21, i0);
                                 }
                             }
                         }
                         long j24 = j21;
                         long j25 = j24 > j8 ? j24 : j8;
                         synchronized (this) {
-                            fz6Var = d93Var.S;
+                            hz6Var = d93Var.S;
                         }
-                        long j26 = fz6Var.a;
+                        long j26 = hz6Var.a;
                         if (j26 == -9223372036854775807L) {
                             u83 u83Var3 = d93Var.J;
-                            ez6 ez6Var3 = u83Var3.j;
-                            if (ez6Var3 != null) {
-                                long j27 = ez6Var3.a;
+                            gz6 gz6Var3 = u83Var3.j;
+                            if (gz6Var3 != null) {
+                                long j27 = gz6Var3.a;
                                 if (j27 != -9223372036854775807L) {
                                     j26 = j27;
                                 }
@@ -661,40 +661,40 @@ public final class d93 extends bi0 {
                             j26 = j24;
                         }
                         if (j26 > j25) {
-                            j26 = pmc.j(pmc.i0(T4 - Math.min(j11, j17 / 2)), j24, j25);
+                            j26 = smc.j(smc.i0(T4 - Math.min(j11, j17 / 2)), j24, j25);
                         }
                         long j28 = j25;
-                        float f3 = fz6Var2.d;
+                        float f3 = hz6Var2.d;
                         if (f3 == -3.4028235E38f) {
-                            ez6 ez6Var4 = d93Var.J.j;
-                            f3 = ez6Var4 != null ? ez6Var4.d : -3.4028235E38f;
+                            gz6 gz6Var4 = d93Var.J.j;
+                            f3 = gz6Var4 != null ? gz6Var4.d : -3.4028235E38f;
                         }
-                        float f4 = fz6Var2.e;
+                        float f4 = hz6Var2.e;
                         if (f4 == -3.4028235E38f) {
-                            ez6 ez6Var5 = d93Var.J.j;
-                            f4 = ez6Var5 != null ? ez6Var5.e : -3.4028235E38f;
+                            gz6 gz6Var5 = d93Var.J.j;
+                            f4 = gz6Var5 != null ? gz6Var5.e : -3.4028235E38f;
                         }
                         if (f3 == -3.4028235E38f && f4 == -3.4028235E38f) {
                             f = f4;
-                            ez6 ez6Var6 = d93Var.J.j;
+                            gz6 gz6Var6 = d93Var.J.j;
                             j9 = T4;
                             z3 = z8;
-                            if (ez6Var6 == null || ez6Var6.a == -9223372036854775807L) {
+                            if (gz6Var6 == null || gz6Var6.a == -9223372036854775807L) {
                                 f3 = 1.0f;
                                 f2 = 1.0f;
-                                ez6 ez6Var7 = new ez6();
-                                ez6Var7.a = j26;
-                                ez6Var7.b = j24;
-                                ez6Var7.c = j28;
-                                ez6Var7.d = f3;
-                                ez6Var7.e = f2;
-                                d93Var.C(new fz6(ez6Var7));
-                                long i03 = pmc.i0(j4) + d93Var.J.a;
-                                long T5 = j9 - pmc.T(d93Var.u().a);
+                                gz6 gz6Var7 = new gz6();
+                                gz6Var7.a = j26;
+                                gz6Var7.b = j24;
+                                gz6Var7.c = j28;
+                                gz6Var7.d = f3;
+                                gz6Var7.e = f2;
+                                d93Var.C(new hz6(gz6Var7));
+                                long i03 = smc.i0(j4) + d93Var.J.a;
+                                long T5 = j9 - smc.T(d93Var.u().a);
                                 long min = Math.min(j11, j17 / 2);
                                 j7 = T5 >= min ? min : T5;
                                 j6 = i03;
-                                mf8Var2 = mf8Var;
+                                of8Var2 = of8Var;
                             }
                         } else {
                             f = f4;
@@ -702,28 +702,28 @@ public final class d93 extends bi0 {
                             z3 = z8;
                         }
                         f2 = f;
-                        ez6 ez6Var72 = new ez6();
-                        ez6Var72.a = j26;
-                        ez6Var72.b = j24;
-                        ez6Var72.c = j28;
-                        ez6Var72.d = f3;
-                        ez6Var72.e = f2;
-                        d93Var.C(new fz6(ez6Var72));
-                        long i032 = pmc.i0(j4) + d93Var.J.a;
-                        long T52 = j9 - pmc.T(d93Var.u().a);
+                        gz6 gz6Var72 = new gz6();
+                        gz6Var72.a = j26;
+                        gz6Var72.b = j24;
+                        gz6Var72.c = j28;
+                        gz6Var72.d = f3;
+                        gz6Var72.e = f2;
+                        d93Var.C(new hz6(gz6Var72));
+                        long i032 = smc.i0(j4) + d93Var.J.a;
+                        long T52 = j9 - smc.T(d93Var.u().a);
                         long min2 = Math.min(j11, j17 / 2);
                         if (T52 >= min2) {
                         }
                         j6 = i032;
-                        mf8Var2 = mf8Var;
+                        of8Var2 = of8Var;
                     } else {
                         z3 = z2;
                         j5 = -9223372036854775807L;
                         j6 = -9223372036854775807L;
-                        mf8Var2 = mf8Var;
+                        of8Var2 = of8Var;
                         j7 = j;
                     }
-                    long T6 = j4 - pmc.T(mf8Var2.b);
+                    long T6 = j4 - smc.T(of8Var2.b);
                     u83 u83Var4 = d93Var.J;
                     d93Var.n(new b93(u83Var4.a, j6, d93Var.N, d93Var.Q, T6, j17, j7, u83Var4, d93Var.i(), d93Var.J.d ? d93Var.u() : null));
                     if (d93Var.i) {
@@ -733,16 +733,16 @@ public final class d93 extends bi0 {
                     if (z3) {
                         Handler handler = d93Var.I;
                         u83 u83Var5 = d93Var.J;
-                        long E = pmc.E(d93Var.N);
+                        long E = smc.E(d93Var.N);
                         int size2 = u83Var5.l.size() - 1;
-                        mf8 b6 = u83Var5.b(size2);
+                        of8 b6 = u83Var5.b(size2);
                         long j29 = b6.b;
                         List list5 = b6.c;
-                        long T7 = pmc.T(j29);
+                        long T7 = smc.T(j29);
                         long d4 = u83Var5.d(size2);
-                        long T8 = pmc.T(E);
-                        long T9 = pmc.T(u83Var5.a);
-                        long T10 = pmc.T(u83Var5.e);
+                        long T8 = smc.T(E);
+                        long T9 = smc.T(u83Var5.a);
+                        long T10 = smc.T(u83Var5.e);
                         if (T10 == j5 || T10 >= 5000000) {
                             T10 = 5000000;
                         }
@@ -753,7 +753,7 @@ public final class d93 extends bi0 {
                                 i = i14;
                             } else {
                                 i = i14;
-                                e93 b7 = ((wk9) list6.get(0)).b();
+                                e93 b7 = ((yk9) list6.get(0)).b();
                                 if (b7 != null) {
                                     long T11 = (b7.T(d4, T8) + (T9 + T7)) - T8;
                                     if (T11 > j && (T11 < T10 - 100000 || (T11 > T10 && T11 < T10 + 100000))) {
@@ -763,7 +763,7 @@ public final class d93 extends bi0 {
                             }
                             i14 = i + 1;
                         }
-                        handler.postDelayed(z83Var, e4f.b(T10, 1000L, RoundingMode.CEILING));
+                        handler.postDelayed(z83Var, g4f.b(T10, 1000L, RoundingMode.CEILING));
                     }
                     if (d93Var.K) {
                         d93Var.D();
@@ -792,7 +792,7 @@ public final class d93 extends bi0 {
             u83Var = d93Var.J;
             if (u83Var.d) {
             }
-            long T62 = j4 - pmc.T(mf8Var2.b);
+            long T62 = j4 - smc.T(of8Var2.b);
             u83 u83Var42 = d93Var.J;
             d93Var.n(new b93(u83Var42.a, j6, d93Var.N, d93Var.Q, T62, j172, j7, u83Var42, d93Var.i(), d93Var.J.d ? d93Var.u() : null));
             if (d93Var.i) {
@@ -806,7 +806,7 @@ public final class d93 extends bi0 {
         u83Var = d93Var.J;
         if (u83Var.d) {
         }
-        long T622 = j4 - pmc.T(mf8Var2.b);
+        long T622 = j4 - smc.T(of8Var2.b);
         u83 u83Var422 = d93Var.J;
         d93Var.n(new b93(u83Var422.a, j6, d93Var.N, d93Var.Q, T622, j1722, j7, u83Var422, d93Var.i(), d93Var.J.d ? d93Var.u() : null));
         if (d93Var.i) {

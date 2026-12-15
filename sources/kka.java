@@ -1,211 +1,89 @@
 // default package
 
-import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.RandomAccess;
-import java.util.Set;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public class kka extends AbstractCollection implements Set {
-    public final Set a;
-    public final ks8 b;
+public final class kka {
+    public final jla a;
+    public final jla b;
 
-    public kka(Set set, ks8 ks8Var) {
-        this.a = set;
-        this.b = ks8Var;
+    public kka(jla jlaVar, jla jlaVar2) {
+        jlaVar.getClass();
+        jlaVar2.getClass();
+        this.a = jlaVar;
+        this.b = jlaVar2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean add(Object obj) {
-        m7f.f(this.b.apply(obj));
-        return this.a.add(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean addAll(Collection collection) {
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            m7f.f(this.b.apply(it.next()));
-        }
-        return this.a.addAll(collection);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        Set set = this.a;
-        boolean z = set instanceof RandomAccess;
-        ks8 ks8Var = this.b;
-        if (!z || !(set instanceof List)) {
-            Iterator it = set.iterator();
-            ks8Var.getClass();
-            while (it.hasNext()) {
-                if (ks8Var.apply(it.next())) {
-                    it.remove();
-                }
+    public final double a() {
+        Double d = this.a.d();
+        if (d != null) {
+            double doubleValue = d.doubleValue();
+            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
+                return doubleValue;
             }
-            return;
         }
-        List list = (List) set;
-        ks8Var.getClass();
-        int i = 0;
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            Object obj = list.get(i2);
-            if (!ks8Var.apply(obj)) {
-                if (i2 > i) {
-                    try {
-                        list.set(i, obj);
-                    } catch (IllegalArgumentException unused) {
-                        n1f.c(list, ks8Var, i, i2);
-                        return;
-                    } catch (UnsupportedOperationException unused2) {
-                        n1f.c(list, ks8Var, i, i2);
-                        return;
+        Double d2 = this.b.d();
+        if (d2 != null) {
+            double doubleValue2 = d2.doubleValue();
+            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
+                return doubleValue2;
+            }
+        }
+        return 1.0d;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x004a, code lost:
+    
+        if (r5.b.a(r0) != r4) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x004c, code lost:
+    
+        return r4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0040, code lost:
+    
+        if (r5.a.a(r0) != r4) goto L18;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0035  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object b(rz2 rz2Var) {
+        jka jkaVar;
+        int i;
+        if (rz2Var instanceof jka) {
+            jkaVar = (jka) rz2Var;
+            int i2 = jkaVar.c;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                jkaVar.c = i2 - TLObject.FLAG_31;
+                Object obj = jkaVar.a;
+                i = jkaVar.c;
+                m03 m03Var = m03.a;
+                if (i != 0) {
+                    e9f.b(obj);
+                    jkaVar.c = 1;
+                } else {
+                    if (i != 1) {
+                        if (i == 2) {
+                            e9f.b(obj);
+                            return qjc.a;
+                        }
+                        vrb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
                     }
+                    e9f.b(obj);
                 }
-                i++;
+                jkaVar.c = 2;
             }
         }
-        list.subList(i, list.size()).clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        boolean z;
-        Set set = this.a;
-        set.getClass();
-        try {
-            z = set.contains(obj);
-        } catch (ClassCastException | NullPointerException unused) {
-            z = false;
+        jkaVar = new jka(this, rz2Var);
+        Object obj2 = jkaVar.a;
+        i = jkaVar.c;
+        m03 m03Var2 = m03.a;
+        if (i != 0) {
         }
-        if (z) {
-            return this.b.apply(obj);
-        }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            if (!contains(it.next())) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        return baf.a(this, obj);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return baf.c(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        Iterator it = this.a.iterator();
-        ks8 ks8Var = this.b;
-        m7f.l(ks8Var, "predicate");
-        int i = 0;
-        while (true) {
-            if (!it.hasNext()) {
-                i = -1;
-                break;
-            }
-            if (ks8Var.apply(it.next())) {
-                break;
-            }
-            i++;
-        }
-        return !(i != -1);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        ks8 ks8Var = this.b;
-        ks8Var.getClass();
-        return new a16(it, ks8Var);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        return contains(obj) && this.a.remove(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean removeAll(Collection collection) {
-        Iterator it = this.a.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (this.b.apply(next) && collection.contains(next)) {
-                it.remove();
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean retainAll(Collection collection) {
-        Iterator it = this.a.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (this.b.apply(next) && !collection.contains(next)) {
-                it.remove();
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        Iterator it = this.a.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            if (this.b.apply(it.next())) {
-                i++;
-            }
-        }
-        return i;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final Object[] toArray() {
-        Iterator it = iterator();
-        ArrayList arrayList = new ArrayList();
-        while (true) {
-            a16 a16Var = (a16) it;
-            if (!a16Var.hasNext()) {
-                return arrayList.toArray();
-            }
-            arrayList.add(a16Var.next());
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final Object[] toArray(Object[] objArr) {
-        Iterator it = iterator();
-        ArrayList arrayList = new ArrayList();
-        while (true) {
-            a16 a16Var = (a16) it;
-            if (a16Var.hasNext()) {
-                arrayList.add(a16Var.next());
-            } else {
-                return arrayList.toArray(objArr);
-            }
-        }
+        jkaVar.c = 2;
     }
 }

@@ -1,32 +1,97 @@
 // default package
 
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import java.io.OutputStream;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class j96 extends FrameLayout {
-    public TextView a;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class j96 extends OutputStream {
+    public final /* synthetic */ byte a;
+    public long b;
 
-    public void setCellHeight(int i) {
-        setLayoutParams(new ViewGroup.LayoutParams(bm.M(54.0f), i));
+    @Override // java.io.OutputStream
+    public final void write(byte[] bArr, int i, int i2) {
+        int i3;
+        int length;
+        int i4;
+        int length2;
+        int i5;
+        int length3;
+        int i6;
+        int length4;
+        int i7;
+        switch (this.a) {
+            case 0:
+                if (i < 0 || i > bArr.length || i2 < 0 || (i3 = i + i2) > bArr.length || i3 < 0) {
+                    throw new IndexOutOfBoundsException();
+                }
+                this.b += i2;
+                return;
+            case 1:
+                if (i < 0 || i > (length = bArr.length) || i2 < 0 || (i4 = i + i2) > length || i4 < 0) {
+                    throw new IndexOutOfBoundsException();
+                }
+                this.b += i2;
+                return;
+            case 2:
+                if (i < 0 || i > (length2 = bArr.length) || i2 < 0 || (i5 = i + i2) > length2 || i5 < 0) {
+                    throw new IndexOutOfBoundsException();
+                }
+                this.b += i2;
+                return;
+            case 3:
+                if (i < 0 || i > (length3 = bArr.length) || i2 < 0 || (i6 = i + i2) > length3 || i6 < 0) {
+                    throw new IndexOutOfBoundsException();
+                }
+                this.b += i2;
+                return;
+            default:
+                if (i < 0 || i > (length4 = bArr.length) || i2 < 0 || (i7 = i + i2) > length4 || i7 < 0) {
+                    throw new IndexOutOfBoundsException();
+                }
+                this.b += i2;
+                return;
+        }
     }
 
-    public void setLetter(String str) {
-        this.a.setText(str.toUpperCase());
+    @Override // java.io.OutputStream
+    public final void write(byte[] bArr) {
+        switch (this.a) {
+            case 0:
+                this.b += bArr.length;
+                break;
+            case 1:
+                this.b += bArr.length;
+                break;
+            case 2:
+                this.b += bArr.length;
+                break;
+            case 3:
+                this.b += bArr.length;
+                break;
+            default:
+                this.b += bArr.length;
+                break;
+        }
     }
 
-    public void setLetterProgress(float f) {
-        TextView textView = this.a;
-        textView.setAlpha(f);
-        float f2 = (0.4f * f) + 0.6f;
-        textView.setScaleX(f2);
-        textView.setScaleY(f2);
-        textView.setTranslationX((1.0f - f) * (-bm.M(10.0f)));
-    }
-
-    public void setLetterTextSize(float f) {
-        this.a.setTextSize(1, f);
+    @Override // java.io.OutputStream
+    public final void write(int i) {
+        switch (this.a) {
+            case 0:
+                this.b++;
+                break;
+            case 1:
+                this.b++;
+                break;
+            case 2:
+                this.b++;
+                break;
+            case 3:
+                this.b++;
+                break;
+            default:
+                this.b++;
+                break;
+        }
     }
 }

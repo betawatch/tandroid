@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hw3 {
     public final /* synthetic */ byte a;
@@ -29,20 +29,20 @@ public final /* synthetic */ class hw3 {
                 }
                 break;
             case 1:
-                m45 m45Var = (m45) obj;
-                m45Var.h++;
-                m45Var.j += z ? 1 : -1;
+                o45 o45Var = (o45) obj;
+                o45Var.h++;
+                o45Var.j += z ? 1 : -1;
                 break;
             case 2:
                 ((Runnable) obj).run();
                 break;
             default:
-                k1d k1dVar = (k1d) obj;
-                bua buaVar = k1dVar.w;
-                if ((i == 1 || i == 3) && (zaVar = k1dVar.a) != null) {
-                    k1dVar.s = z;
-                    zaVar.removeCallbacks(buaVar);
-                    buaVar.run();
+                m1d m1dVar = (m1d) obj;
+                dua duaVar = m1dVar.w;
+                if ((i == 1 || i == 3) && (zaVar = m1dVar.a) != null) {
+                    m1dVar.s = z;
+                    zaVar.removeCallbacks(duaVar);
+                    duaVar.run();
                     break;
                 }
                 break;

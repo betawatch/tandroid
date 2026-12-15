@@ -4,20 +4,20 @@ import android.app.Activity;
 import android.content.Context;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class za extends yjc {
+public final class za extends akc {
     public final /* synthetic */ byte o3;
     public final /* synthetic */ Object p3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public za(Context context, int i, gr8 gr8Var, z29 z29Var, z29 z29Var2, ayb aybVar, mpa mpaVar) {
-        super(context, i, 0, false, gr8Var, z29Var, z29Var2, aybVar, 3, 1);
+    public za(Context context, int i, ir8 ir8Var, b39 b39Var, b39 b39Var2, cyb cybVar, opa opaVar) {
+        super(context, i, 0, false, ir8Var, b39Var, b39Var2, cybVar, 3, 1);
         this.o3 = (byte) 3;
-        this.p3 = mpaVar;
+        this.p3 = opaVar;
     }
 
-    @Override // eg9
+    @Override // gg9
     public final boolean K0(float f) {
         switch (this.o3) {
             case 1:
@@ -28,7 +28,7 @@ public final class za extends yjc {
         }
     }
 
-    @Override // yjc
+    @Override // akc
     public final void M1() {
         switch (this.o3) {
             case 1:
@@ -38,16 +38,16 @@ public final class za extends yjc {
         }
     }
 
-    @Override // yjc
+    @Override // akc
     public final void R1() {
         switch (this.o3) {
             case 2:
-                bm.e0(((tkb) this.p3).b, new mb7(this, (byte) 4));
+                bm.e0(((vkb) this.p3).b, new ob7(this, (byte) 4));
                 break;
         }
     }
 
-    @Override // eg9
+    @Override // gg9
     public final Integer c1(int i) {
         switch (this.o3) {
             case 2:
@@ -60,7 +60,7 @@ public final class za extends yjc {
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         byte b = this.o3;
         Object obj = this.p3;
@@ -76,15 +76,15 @@ public final class za extends yjc {
                 break;
             case 3:
                 super.onLayout(z, i, i2, i3, i4);
-                ((mpa) obj).s();
+                ((opa) obj).s();
                 break;
             case 4:
                 super.onLayout(z, i, i2, i3, i4);
-                ((im9) obj).z0();
+                ((km9) obj).z0();
                 break;
             case 5:
                 super.onLayout(z, i, i2, i3, i4);
-                ((vjc) obj).c = -1;
+                ((xjc) obj).c = -1;
                 break;
         }
     }
@@ -103,29 +103,29 @@ public final class za extends yjc {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public za(tkb tkbVar, Activity activity, int i, up7 up7Var, us6 us6Var, s83 s83Var) {
-        super(activity, i, 0, false, up7Var, us6Var, null, s83Var, -1, 0);
+    public za(vkb vkbVar, Activity activity, int i, wp7 wp7Var, ws6 ws6Var, s83 s83Var) {
+        super(activity, i, 0, false, wp7Var, ws6Var, null, s83Var, -1, 0);
         this.o3 = (byte) 2;
-        this.p3 = tkbVar;
+        this.p3 = vkbVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public za(ib ibVar, Activity activity, int i, c cVar, xa xaVar, er5 er5Var) {
-        super(activity, i, 0, false, cVar, xaVar, null, er5Var);
+    public za(ib ibVar, Activity activity, int i, c cVar, xa xaVar, gr5 gr5Var) {
+        super(activity, i, 0, false, cVar, xaVar, null, gr5Var);
         this.o3 = (byte) 0;
         this.p3 = ibVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public za(l32 l32Var, Context context, int i, c cVar, f32 f32Var, f32 f32Var2, ayb aybVar) {
-        super(context, i, 0, false, cVar, f32Var, f32Var2, aybVar);
+    public za(l32 l32Var, Context context, int i, c cVar, f32 f32Var, f32 f32Var2, cyb cybVar) {
+        super(context, i, 0, false, cVar, f32Var, f32Var2, cybVar);
         this.o3 = (byte) 1;
         this.p3 = l32Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ za(e eVar, e eVar2, smc smcVar, xmc xmcVar, ymc ymcVar, byte b) {
-        super(eVar2, smcVar, xmcVar, ymcVar);
+    public /* synthetic */ za(e eVar, e eVar2, vmc vmcVar, anc ancVar, bnc bncVar, byte b) {
+        super(eVar2, vmcVar, ancVar, bncVar);
         this.o3 = b;
         this.p3 = eVar;
     }

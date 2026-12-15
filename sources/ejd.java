@@ -1,267 +1,424 @@
 // default package
 
-import android.app.PendingIntent;
-import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.os.Looper;
+import android.os.Parcel;
+import android.os.RemoteException;
 import android.util.Log;
 import com.google.android.gms.common.api.Status;
-import j$.util.DesugarCollections;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.ArrayList;
-import java.util.Collections;
+import com.google.android.gms.identitycredentials.GetCredentialRequest;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.Iterator;
-import java.util.Map;
-import java.util.Set;
-import java.util.WeakHashMap;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.locks.ReentrantLock;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ejd implements rhd {
-    public final Context a;
-    public final ehd b;
-    public final Looper c;
-    public final jhd d;
-    public final jhd e;
-    public final Map f;
-    public final z55 j;
-    public Bundle k;
-    public final ReentrantLock o;
-    public final Set i = Collections.newSetFromMap(new WeakHashMap());
-    public mv2 l = null;
-    public mv2 m = null;
-    public boolean n = false;
-    public byte p = 0;
+public final class ejd implements shd, ui9, dpd, se6, OnCompleteListener, kja {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ejd(Context context, ehd ehdVar, ReentrantLock reentrantLock, Looper looper, f65 f65Var, pt ptVar, pt ptVar2, hh4 hh4Var, by5 by5Var, z55 z55Var, ArrayList arrayList, ArrayList arrayList2, pt ptVar3, pt ptVar4) {
-        this.a = context;
-        this.b = ehdVar;
-        this.o = reentrantLock;
-        this.c = looper;
-        this.j = z55Var;
-        this.d = new jhd(context, ehdVar, reentrantLock, looper, f65Var, ptVar2, null, ptVar4, null, arrayList2, new cjd((Object) this, (byte) 0));
-        this.e = new jhd(context, ehdVar, reentrantLock, looper, f65Var, ptVar, hh4Var, ptVar3, by5Var, arrayList, new xid(this, (byte) 1));
-        pt ptVar5 = new pt(0);
-        Iterator it = ((nt) ptVar2.keySet()).iterator();
-        while (it.hasNext()) {
-            ptVar5.put((yo) it.next(), this.d);
-        }
-        Iterator it2 = ((nt) ptVar.keySet()).iterator();
-        while (it2.hasNext()) {
-            ptVar5.put((yo) it2.next(), this.e);
-        }
-        this.f = DesugarCollections.unmodifiableMap(ptVar5);
+    public /* synthetic */ ejd(qe4 qe4Var, String[] strArr) {
+        this.a = (byte) 7;
+        this.b = strArr;
     }
 
-    @Override // rhd
-    public final void a() {
-        this.p = (byte) 2;
-        this.n = false;
-        this.m = null;
-        this.l = null;
-        this.d.a();
-        this.e.a();
-    }
-
-    @Override // rhd
-    public final boolean b(pjd pjdVar) {
-        ReentrantLock reentrantLock;
-        this.o.lock();
-        try {
-            reentrantLock = this.o;
-            reentrantLock.lock();
-            try {
-                boolean z = true;
-                boolean z2 = this.p == 2;
-                reentrantLock.unlock();
-                if (z2 || f()) {
-                    jhd jhdVar = this.e;
-                    if (!(jhdVar.m instanceof vgd)) {
-                        this.i.add(pjdVar);
-                        if (this.p == 0) {
-                            this.p = (byte) 1;
-                        }
-                        this.m = null;
-                        jhdVar.a();
-                        return z;
-                    }
-                }
-                z = false;
-                return z;
-            } finally {
-                reentrantLock.unlock();
-            }
-        } finally {
-            reentrantLock = this.o;
-        }
-    }
-
-    @Override // rhd
-    public final void c() {
-        this.m = null;
-        this.l = null;
-        this.p = (byte) 0;
-        this.d.c();
-        this.e.c();
-        h();
-    }
-
-    @Override // rhd
-    public final void d(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        printWriter.append((CharSequence) str).append("authClient").println(":");
-        this.e.d(str.concat("  "), fileDescriptor, printWriter, strArr);
-        printWriter.append((CharSequence) str).append("anonClient").println(":");
-        this.d.d(str.concat("  "), fileDescriptor, printWriter, strArr);
-    }
-
-    @Override // rhd
-    public final void e() {
-        ReentrantLock reentrantLock = this.o;
-        reentrantLock.lock();
-        try {
-            reentrantLock.lock();
-            boolean z = this.p == 2;
-            reentrantLock.unlock();
-            this.e.c();
-            this.m = new mv2(4, null, null);
-            if (z) {
-                new bi9(this.c, (byte) 1).post(new bua((Object) this, (byte) 25));
-            } else {
-                h();
-            }
-        } catch (Throwable th) {
-            throw th;
-        } finally {
-            reentrantLock.unlock();
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x001f, code lost:
-    
-        if (r3.p == 1) goto L11;
-     */
-    @Override // rhd
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00ad  */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x00c1  */
+    @Override // kja
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean f() {
-        this.o.lock();
-        try {
-            boolean z = false;
-            if (this.d.m instanceof vgd) {
-                if (!(this.e.m instanceof vgd) && !i()) {
-                }
-                z = true;
-            }
-            return z;
-        } finally {
-            this.o.unlock();
-        }
-    }
-
-    @Override // rhd
-    public final th0 g(th0 th0Var) {
-        jhd jhdVar = (jhd) this.f.get(th0Var.o);
-        l7f.i(jhdVar, "GoogleApiClient is not configured to use the API required for this call.");
-        if (jhdVar != this.e) {
-            jhd jhdVar2 = this.d;
-            jhdVar2.getClass();
-            th0Var.l();
-            return jhdVar2.m.g(th0Var);
-        }
-        if (i()) {
-            z55 z55Var = this.j;
-            th0Var.o(new Status(4, null, z55Var == null ? null : PendingIntent.getActivity(this.a, System.identityHashCode(this.b), z55Var.m(), tid.a | TLObject.FLAG_27), null));
-            return th0Var;
-        }
-        jhd jhdVar3 = this.e;
-        jhdVar3.getClass();
-        th0Var.l();
-        return jhdVar3.m.g(th0Var);
-    }
-
-    public final void h() {
-        Set set = this.i;
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            ((pjd) it.next()).i.release();
-        }
-        set.clear();
-    }
-
-    public final boolean i() {
-        mv2 mv2Var = this.m;
-        return mv2Var != null && mv2Var.b == 4;
-    }
-
-    public final void j() {
-        mv2 mv2Var;
-        mv2 mv2Var2;
-        mv2 mv2Var3 = this.l;
-        jhd jhdVar = this.d;
-        if (mv2Var3 == null || !mv2Var3.c()) {
-            mv2 mv2Var4 = this.l;
-            jhd jhdVar2 = this.e;
-            if (mv2Var4 != null && (mv2Var2 = this.m) != null && mv2Var2.c()) {
-                jhdVar2.c();
-                mv2 mv2Var5 = this.l;
-                l7f.h(mv2Var5);
-                k(mv2Var5);
-                return;
-            }
-            mv2 mv2Var6 = this.l;
-            if (mv2Var6 == null || (mv2Var = this.m) == null) {
-                return;
-            }
-            if (jhdVar2.n < jhdVar.n) {
-                mv2Var6 = mv2Var;
-            }
-            k(mv2Var6);
-            return;
-        }
-        mv2 mv2Var7 = this.m;
-        if ((mv2Var7 == null || !mv2Var7.c()) && !i()) {
-            mv2 mv2Var8 = this.m;
-            if (mv2Var8 != null) {
-                if (this.p == 1) {
-                    h();
-                    return;
-                } else {
-                    k(mv2Var8);
-                    jhdVar.c();
-                    return;
-                }
-            }
-            return;
-        }
-        byte b = this.p;
-        if (b != 1) {
-            if (b != 2) {
-                Log.wtf("CompositeGAC", "Attempted to call success callbacks in CONNECTION_MODE_NONE. Callbacks should be disabled via GmsClientSupervisor", new AssertionError());
-                this.p = (byte) 0;
+    public final void C(dia diaVar, String str) {
+        hcf hcfVar;
+        el6 el6Var = y7f.j;
+        boolean z = false;
+        el6Var.b("onSessionResuming with sessionId = %s", str);
+        y7f y7fVar = (y7f) this.b;
+        y7fVar.h = (af1) diaVar;
+        SharedPreferences sharedPreferences = y7fVar.f;
+        boolean g = y7fVar.g(str);
+        mmd mmdVar = y7fVar.b;
+        if (g) {
+            el6Var.b("Use the existing ApplicationAnalyticsSession if it is available and valid.", new Object[0]);
+            n7f.h(y7fVar.g);
+        } else {
+            if (sharedPreferences == null) {
+                el6 el6Var2 = hcf.k;
             } else {
-                ehd ehdVar = this.b;
-                l7f.h(ehdVar);
-                ehdVar.d(this.k);
+                hcfVar = new hcf(mmdVar);
+                hcfVar.i = sharedPreferences.getBoolean("is_output_switcher_enabled", false);
+                if (sharedPreferences.contains("application_id")) {
+                    hcfVar.b = sharedPreferences.getString("application_id", "");
+                    if (sharedPreferences.contains("receiver_metrics_id")) {
+                        hcfVar.c = sharedPreferences.getString("receiver_metrics_id", "");
+                        if (sharedPreferences.contains("analytics_session_id")) {
+                            hcfVar.d = sharedPreferences.getLong("analytics_session_id", 0L);
+                            if (sharedPreferences.contains("event_sequence_number")) {
+                                hcfVar.e = sharedPreferences.getInt("event_sequence_number", 0);
+                                if (sharedPreferences.contains("receiver_session_id")) {
+                                    hcfVar.f = sharedPreferences.getString("receiver_session_id", "");
+                                    hcfVar.g = sharedPreferences.getInt("device_capabilities", 0);
+                                    hcfVar.h = sharedPreferences.getString("device_model_name", "");
+                                    hcfVar.j = sharedPreferences.getInt("analytics_session_start_type", 0);
+                                    y7fVar.g = hcfVar;
+                                    if (y7fVar.g(str)) {
+                                        el6Var.b("The restored ApplicationAnalyticsSession is not valid, create a new one.", new Object[0]);
+                                        hcf hcfVar2 = new hcf(mmdVar);
+                                        hcf.l++;
+                                        y7fVar.g = hcfVar2;
+                                        af1 af1Var = y7fVar.h;
+                                        if (af1Var != null && af1Var.g.f) {
+                                            z = true;
+                                        }
+                                        hcfVar2.i = z;
+                                        el6 el6Var3 = we1.l;
+                                        n7f.e("Must be called from the main thread.");
+                                        we1 we1Var = we1.n;
+                                        n7f.h(we1Var);
+                                        n7f.e("Must be called from the main thread.");
+                                        hcfVar2.b = we1Var.e.a;
+                                        hcf hcfVar3 = y7fVar.g;
+                                        n7f.h(hcfVar3);
+                                        hcfVar3.f = str;
+                                    } else {
+                                        el6Var.b("Use the restored ApplicationAnalyticsSession if it is valid.", new Object[0]);
+                                        n7f.h(y7fVar.g);
+                                        hcf.l = y7fVar.g.d + 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            hcfVar = null;
+            y7fVar.g = hcfVar;
+            if (y7fVar.g(str)) {
             }
         }
-        h();
-        this.p = (byte) 0;
+        n7f.h(y7fVar.g);
+        rjf b = y7fVar.c.b(y7fVar.g);
+        fjf m = gjf.m(b.d());
+        m.c();
+        gjf.r((gjf) m.b, 10);
+        b.e((gjf) m.a());
+        fjf m2 = gjf.m(b.d());
+        m2.c();
+        gjf.p((gjf) m2.b, true);
+        b.c();
+        tjf.p((tjf) b.b, (gjf) m2.a());
+        y7fVar.a.a((tjf) b.a(), uv7.C3);
     }
 
-    public final void k(mv2 mv2Var) {
-        byte b = this.p;
-        if (b != 1) {
-            if (b != 2) {
-                Log.wtf("CompositeGAC", "Attempted to call failure callbacks in CONNECTION_MODE_NONE. Callbacks should be disabled via GmsClientSupervisor", new Exception());
-                this.p = (byte) 0;
-            }
-            this.b.a(mv2Var);
+    @Override // kja
+    public final void D(dia diaVar, String str) {
+        y7f.j.b("onSessionStarted with sessionId = %s", str);
+        y7f y7fVar = (y7f) this.b;
+        y7fVar.h = (af1) diaVar;
+        y7fVar.c();
+        hcf hcfVar = y7fVar.g;
+        hcfVar.f = str;
+        y7fVar.a.a((tjf) y7fVar.c.b(hcfVar).a(), uv7.y3);
+        y7f.b(y7fVar);
+        y7fVar.e();
+    }
+
+    @Override // shd
+    public final void a(mv2 mv2Var) {
+        gjd gjdVar = (gjd) this.b;
+        ReentrantLock reentrantLock = gjdVar.o;
+        reentrantLock.lock();
+        try {
+            gjdVar.l = mv2Var;
+            gjdVar.j();
+        } finally {
+            reentrantLock.unlock();
         }
-        h();
-        this.p = (byte) 0;
+    }
+
+    @Override // ui9
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        Object obj3 = this.b;
+        byte b2 = 0;
+        byte b3 = 1;
+        switch (b) {
+            case 2:
+                oa8 oa8Var = (oa8) obj3;
+                rld rldVar = (rld) obj;
+                Bundle B = rldVar.B();
+                B.putBoolean("com.google.android.gms.wallet.EXTRA_USING_AUTO_RESOLVABLE_RESULT", true);
+                ild ildVar = new ild((TaskCompletionSource) obj2, b2);
+                try {
+                    qsf qsfVar = (qsf) rldVar.k();
+                    Parcel obtain = Parcel.obtain();
+                    obtain.writeInterfaceToken("com.google.android.gms.wallet.internal.IOwService");
+                    int i = vwd.a;
+                    obtain.writeInt(1);
+                    oa8Var.writeToParcel(obtain, 0);
+                    obtain.writeInt(1);
+                    B.writeToParcel(obtain, 0);
+                    obtain.writeStrongBinder(ildVar);
+                    try {
+                        qsfVar.a.transact(19, obtain, null, 1);
+                        obtain.recycle();
+                        return;
+                    } catch (Throwable th) {
+                        obtain.recycle();
+                        throw th;
+                    }
+                } catch (RemoteException e) {
+                    Log.e("WalletClientImpl", "RemoteException getting payment data", e);
+                    Bundle bundle = Bundle.EMPTY;
+                    ildVar.R(Status.h, null);
+                    return;
+                }
+            case 3:
+            case 5:
+            case 6:
+            default:
+                ey5 ey5Var = new ey5((TaskCompletionSource) obj2, (byte) 1);
+                yp5 yp5Var = (yp5) ((os5) obj).k();
+                ip ipVar = new ip(new ns2(-1, -1, 0, true), false);
+                ipVar.c = false;
+                Parcel obtain2 = Parcel.obtain();
+                obtain2.writeInterfaceToken("com.google.android.gms.identitycredentials.internal.IIdentityCredentialService");
+                int i2 = lwd.a;
+                obtain2.writeStrongBinder(ey5Var);
+                lwd.b(obtain2, (GetCredentialRequest) obj3);
+                lwd.b(obtain2, ipVar);
+                ((wp5) yp5Var).a(obtain2, 1);
+                return;
+            case 4:
+                tif tifVar = (tif) ((m3e) obj).k();
+                d0e d0eVar = new d0e((TaskCompletionSource) obj2, (byte) 1);
+                Parcel R = tifVar.R();
+                int i3 = mwd.a;
+                R.writeInt(1);
+                ((jk6) obj3).writeToParcel(R, 0);
+                mwd.c(R, d0eVar);
+                R.writeString(null);
+                tifVar.V(R, 63);
+                return;
+            case 7:
+                w7f w7fVar = new w7f((TaskCompletionSource) obj2, (byte) 0);
+                knd kndVar = (knd) ((ykf) obj).k();
+                Parcel R2 = kndVar.R();
+                ewd.d(R2, w7fVar);
+                R2.writeStringArray((String[]) obj3);
+                kndVar.W(R2, 5);
+                return;
+            case 8:
+                m2f m2fVar = new m2f((TaskCompletionSource) obj2, b3);
+                kee keeVar = (kee) ((tff) obj).k();
+                Parcel obtain3 = Parcel.obtain();
+                obtain3.writeInterfaceToken("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
+                int i4 = twd.a;
+                obtain3.writeStrongBinder(m2fVar);
+                obtain3.writeInt(1);
+                ((bw5) obj3).writeToParcel(obtain3, 0);
+                keeVar.a(obtain3, 1);
+                return;
+        }
+    }
+
+    @Override // se6
+    public final void b(Object obj) {
+        re6 re6Var;
+        oy oyVar = ((a2e) this.b).b;
+        synchronized (oyVar) {
+            oyVar.b = false;
+            re6Var = ((te6) oyVar.c).b;
+        }
+        if (re6Var != null) {
+            ((qe4) oyVar.d).c(re6Var, 2441);
+        }
+    }
+
+    @Override // shd
+    public final void c(int i) {
+        mv2 mv2Var;
+        gjd gjdVar = (gjd) this.b;
+        ReentrantLock reentrantLock = gjdVar.o;
+        reentrantLock.lock();
+        try {
+            if (gjdVar.n || (mv2Var = gjdVar.m) == null || !mv2Var.c()) {
+                gjdVar.n = false;
+                gjdVar.b.c(i);
+                gjdVar.m = null;
+                gjdVar.l = null;
+            } else {
+                gjdVar.n = true;
+                gjdVar.e.onConnectionSuspended(i);
+            }
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+
+    @Override // shd
+    public final void d(Bundle bundle) {
+        gjd gjdVar = (gjd) this.b;
+        ReentrantLock reentrantLock = gjdVar.o;
+        reentrantLock.lock();
+        try {
+            Bundle bundle2 = gjdVar.k;
+            if (bundle2 == null) {
+                gjdVar.k = bundle;
+            } else if (bundle != null) {
+                bundle2.putAll(bundle);
+            }
+            gjdVar.l = mv2.f;
+            gjdVar.j();
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+
+    @Override // kja
+    public final /* bridge */ /* synthetic */ void f(dia diaVar, int i) {
+        y7f y7fVar = (y7f) this.b;
+        y7fVar.h = (af1) diaVar;
+        y7f.a(y7fVar, i);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0039 A[LOOP:0: B:8:0x0033->B:10:0x0039, LOOP_END] */
+    @Override // dpd
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(String str, long j, int i, ood oodVar, long j2, long j3) {
+        int i2;
+        Iterator it;
+        ktd ktdVar = (ktd) this.b;
+        try {
+            i2 = i;
+            try {
+                ktdVar.a(new tsd(new Status(i2, null, null, null), (byte) 2));
+            } catch (IllegalStateException e) {
+                e = e;
+                el6 el6Var = xi9.k;
+                Log.e(el6Var.a, el6Var.d("Result already set when calling onRequestCompleted", new Object[0]), e);
+                it = ktdVar.q.i.iterator();
+                while (it.hasNext()) {
+                }
+            }
+        } catch (IllegalStateException e2) {
+            e = e2;
+            i2 = i;
+        }
+        it = ktdVar.q.i.iterator();
+        while (it.hasNext()) {
+            ((wi9) it.next()).h(str, j, i2, j2, j3);
+            i2 = i;
+        }
+    }
+
+    @Override // dpd
+    public final void i(String str, long j, long j2, long j3) {
+        ktd ktdVar = (ktd) this.b;
+        try {
+            ktdVar.a(new tsd(new Status(2103, null, null, null), (byte) 1));
+        } catch (IllegalStateException e) {
+            el6 el6Var = xi9.k;
+            Log.e(el6Var.a, el6Var.d("Result already set when calling onRequestReplaced", new Object[0]), e);
+        }
+        Iterator it = ktdVar.q.i.iterator();
+        while (it.hasNext()) {
+            ((wi9) it.next()).h(str, j, 2103, j2, j3);
+        }
+    }
+
+    @Override // kja
+    public final void j(dia diaVar) {
+        el6 el6Var = y7f.j;
+        el6Var.b("onSessionStarting", new Object[0]);
+        y7f y7fVar = (y7f) this.b;
+        y7fVar.h = (af1) diaVar;
+        if (y7fVar.g != null) {
+            Log.w(el6Var.a, el6Var.d("Start a session while there's already an active session. Create a new one.", new Object[0]));
+        }
+        y7fVar.d();
+        yff yffVar = y7fVar.c;
+        hcf hcfVar = y7fVar.g;
+        rjf b = yffVar.b(hcfVar);
+        if (hcfVar.j == 1) {
+            fjf m = gjf.m(b.d());
+            m.c();
+            gjf.r((gjf) m.b, 17);
+            b.e((gjf) m.a());
+        }
+        y7fVar.a.a((tjf) b.a(), uv7.x3);
+    }
+
+    @Override // kja
+    public final void l(dia diaVar, int i) {
+        y7f.j.b("onSessionSuspended with reason = %d", Integer.valueOf(i));
+        y7f y7fVar = (y7f) this.b;
+        y7fVar.h = (af1) diaVar;
+        y7fVar.c();
+        n7f.h(y7fVar.g);
+        y7fVar.a.a(y7fVar.c.a(y7fVar.g, i), uv7.B3);
+        y7f.b(y7fVar);
+        y7fVar.e.removeCallbacks(y7fVar.d);
+    }
+
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 6:
+                ((CountDownLatch) obj).countDown();
+                break;
+            default:
+                af1.h((af1) ((old) obj).c, "joinApplication", task);
+                break;
+        }
+    }
+
+    @Override // kja
+    public final /* synthetic */ void r(dia diaVar) {
+        ((y7f) this.b).h = (af1) diaVar;
+    }
+
+    @Override // kja
+    public final void u(dia diaVar, boolean z) {
+        y7f.j.b("onSessionResumed with wasSuspended = %b", Boolean.valueOf(z));
+        y7f y7fVar = (y7f) this.b;
+        y7fVar.h = (af1) diaVar;
+        y7fVar.c();
+        n7f.h(y7fVar.g);
+        rjf b = y7fVar.c.b(y7fVar.g);
+        fjf m = gjf.m(b.d());
+        m.c();
+        gjf.p((gjf) m.b, z);
+        b.c();
+        tjf.p((tjf) b.b, (gjf) m.a());
+        y7fVar.a.a((tjf) b.a(), uv7.D3);
+        y7f.b(y7fVar);
+        y7fVar.e();
+    }
+
+    @Override // kja
+    public final /* bridge */ /* synthetic */ void w(dia diaVar, int i) {
+        y7f y7fVar = (y7f) this.b;
+        y7fVar.h = (af1) diaVar;
+        y7f.a(y7fVar, i);
+    }
+
+    @Override // kja
+    public final /* bridge */ /* synthetic */ void y(dia diaVar, int i) {
+        y7f y7fVar = (y7f) this.b;
+        y7fVar.h = (af1) diaVar;
+        y7f.a(y7fVar, i);
+    }
+
+    public /* synthetic */ ejd(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

@@ -10,7 +10,7 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class or4 extends Drawable {
     public final Drawable a;
@@ -39,8 +39,8 @@ public final class or4 extends Drawable {
         Paint paint2 = new Paint(1);
         this.e = paint2;
         paint2.setStyle(Paint.Style.FILL);
-        int[] iArr = eyb.l8;
-        paint2.setColor(eyb.v0(null, iArr[i2 % iArr.length], false));
+        int[] iArr = gyb.l8;
+        paint2.setColor(gyb.v0(null, iArr[i2 % iArr.length], false));
         paint2.setPathEffect(new CornerPathEffect(bm.M(1.0f)));
     }
 
@@ -61,7 +61,7 @@ public final class or4 extends Drawable {
             drawable.draw(canvas);
             return;
         }
-        canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, sv7.d4);
+        canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, uv7.d4);
         drawable.setBounds(getBounds());
         drawable.draw(canvas);
         boolean z = this.c;

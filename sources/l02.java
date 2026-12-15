@@ -11,7 +11,7 @@ import android.text.TextPaint;
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class l02 extends View {
     public StaticLayout E;
@@ -82,7 +82,7 @@ public final class l02 extends View {
             this.G.setTypeface(bm.o());
             this.G.setFontFeatureSettings("tnum");
             TextPaint textPaint3 = this.G;
-            int i = eyb.A6;
+            int i = gyb.A6;
             int i2 = ChatActivityEnterView.U7;
             textPaint3.setColor(chatActivityEnterView.I0(i));
         }
@@ -101,7 +101,7 @@ public final class l02 extends View {
         }
         if (this.a && currentTimeMillis > this.f + 5000) {
             this.f = currentTimeMillis;
-            mj7 s1 = mj7.s1(chatActivityEnterView.R);
+            oj7 s1 = oj7.s1(chatActivityEnterView.R);
             long j5 = chatActivityEnterView.F3;
             threadMessageId = chatActivityEnterView.getThreadMessageId();
             s1.Q4(chatActivityEnterView.d1 ? 7 : 1, 0, j5, threadMessageId, null);
@@ -220,7 +220,7 @@ public final class l02 extends View {
             this.x.clearSpans();
             StaticLayout staticLayout = new StaticLayout(this.x, this.G, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             canvas.save();
-            qs9.m(staticLayout.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
+            ss9.m(staticLayout.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
             staticLayout.draw(canvas);
             canvas.restore();
             this.I = staticLayout.getLineWidth(0) + 0.0f;
@@ -242,9 +242,9 @@ public final class l02 extends View {
                 canvas.restore();
             }
             canvas.save();
-            this.G.setAlpha(sv7.d4);
+            this.G.setAlpha(uv7.d4);
             StaticLayout staticLayout3 = new StaticLayout(this.x, this.G, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            qs9.m(staticLayout3.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
+            ss9.m(staticLayout3.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
             staticLayout3.draw(canvas);
             canvas.restore();
             this.I = staticLayout3.getLineWidth(0) + 0.0f;

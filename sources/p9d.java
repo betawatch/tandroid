@@ -1,18 +1,61 @@
 // default package
 
-import org.telegram.tgnet.RequestTimeDelegate;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class p9d {
-    public final ff1 a;
-    public final p69 b;
-    public final RequestTimeDelegate c;
-    public int d;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class p9d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s9d b;
+    public final /* synthetic */ r9d c;
 
-    public p9d(ff1 ff1Var, p69 p69Var, RequestTimeDelegate requestTimeDelegate) {
-        this.a = ff1Var;
-        this.b = p69Var;
-        this.c = requestTimeDelegate;
+    public /* synthetic */ p9d(s9d s9dVar, r9d r9dVar, byte b) {
+        this.a = b;
+        this.b = s9dVar;
+        this.c = r9dVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        r9d r9dVar = this.c;
+        s9d s9dVar = this.b;
+        switch (b) {
+            case 0:
+                if (((r9d) s9dVar.b) == r9dVar) {
+                    s9dVar.c = null;
+                    s9dVar.f(r9dVar);
+                    break;
+                }
+                break;
+            case 1:
+                if (((r9d) s9dVar.b) == r9dVar) {
+                    p9d p9dVar = (p9d) s9dVar.c;
+                    if (p9dVar != null) {
+                        bm.r(p9dVar);
+                        s9dVar.c = null;
+                    }
+                    int i = r9dVar.d;
+                    if (i != 0) {
+                        p9d p9dVar2 = new p9d(s9dVar, r9dVar, (byte) 2);
+                        s9dVar.d = p9dVar2;
+                        bm.g3(p9dVar2, 20000L);
+                        ff1 ff1Var = r9dVar.a;
+                        ((ConnectionsManager) ff1Var.b).checkWebProxyInternal(r9dVar.b, i, new q9d(s9dVar, r9dVar));
+                        break;
+                    } else {
+                        s9dVar.f(r9dVar);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (((r9d) s9dVar.b) == r9dVar) {
+                    s9dVar.d = null;
+                    s9dVar.f(r9dVar);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -7,7 +7,7 @@ import java.util.Iterator;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -73,7 +73,7 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
             case 5:
                 Float f = (Float) valueAnimator.getAnimatedValue();
                 f.getClass();
-                ((zmc) obj).a(f);
+                ((cnc) obj).a(f);
                 break;
             case 6:
                 io ioVar = (io) obj;

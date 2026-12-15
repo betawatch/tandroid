@@ -23,9 +23,9 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.webrtc.DataChannel;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class l92 implements ho9, ul7, vd, lhc, n8, rv8, et2, OnFailureListener, m9a, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable, tf9, te6, se6, fb4, uf9 {
+public final /* synthetic */ class l92 implements jo9, wl7, vd, nhc, n8, tv8, et2, OnFailureListener, o9a, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable, vf9, ve6, ue6, fb4, wf9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -48,7 +48,7 @@ public final /* synthetic */ class l92 implements ho9, ul7, vd, lhc, n8, rv8, et
         }
     }
 
-    @Override // rv8
+    @Override // tv8
     public final void a(yt4 yt4Var) {
         byte b = this.a;
         Object obj = this.c;
@@ -73,7 +73,7 @@ public final /* synthetic */ class l92 implements ho9, ul7, vd, lhc, n8, rv8, et
         }
     }
 
-    @Override // uf9
+    @Override // wf9
     public final boolean c(int i, View view) {
         bn bnVar;
         m14 m14Var = (m14) this.b;
@@ -84,13 +84,13 @@ public final /* synthetic */ class l92 implements ho9, ul7, vd, lhc, n8, rv8, et
         c8 c8Var = new c8(m14Var.getContext(), true, true);
         c8Var.setItemHeight(48);
         c8Var.setPadding(bm.M(26.0f), 0, bm.M(26.0f), 0);
-        c8Var.setText(ii6.M0(2131751726, null));
+        c8Var.setText(ki6.M0(2131751726, null));
         c8Var.getTextView().setTextSize(1, 14.4f);
         c8Var.getTextView().setTypeface(bm.o());
         c8Var.setOnClickListener(new eh3(m14Var, bnVar, (byte) 9));
         LinearLayout linearLayout = new LinearLayout(context);
         Drawable mutate = m14Var.getContext().getDrawable(R.drawable.popup_fixed_alert).mutate();
-        gzb.x(linearLayout, mutate, eyb.A8, m14Var.H0, PorterDuff.Mode.MULTIPLY);
+        izb.x(linearLayout, mutate, gyb.A8, m14Var.H0, PorterDuff.Mode.MULTIPLY);
         linearLayout.setBackground(mutate);
         linearLayout.addView(c8Var);
         o8 o8Var = new o8(linearLayout, -2, -2);
@@ -118,30 +118,30 @@ public final /* synthetic */ class l92 implements ho9, ul7, vd, lhc, n8, rv8, et
         return lambda$send$7;
     }
 
-    @Override // ho9
-    public final t06 d(zo9 zo9Var) {
-        v37 v37Var = (v37) this.b;
-        ayb aybVar = (ayb) this.c;
-        q92 q92Var = (q92) v37Var.c;
-        t06 t06Var = new t06(q92Var, aybVar, zo9Var, false, false, true);
-        q92Var.T = t06Var;
-        return t06Var;
+    @Override // jo9
+    public final v06 d(bp9 bp9Var) {
+        x37 x37Var = (x37) this.b;
+        cyb cybVar = (cyb) this.c;
+        q92 q92Var = (q92) x37Var.c;
+        v06 v06Var = new v06(q92Var, cybVar, bp9Var, false, false, true);
+        q92Var.T = v06Var;
+        return v06Var;
     }
 
-    @Override // te6
+    @Override // ve6
     public final void e(Object obj, io4 io4Var) {
         pk pkVar = (pk) obj;
-        pkVar.k((r94) this.c, new v37(io4Var, ((zc3) this.b).e));
+        pkVar.k((r94) this.c, new x37(io4Var, ((zc3) this.b).e));
     }
 
     @Override // fb4
     public final cb4[] f(Uri uri, Map map) {
         ff3 ff3Var = (ff3) this.b;
         is4 is4Var = (is4) this.c;
-        return new cb4[]{ff3Var.c.g(is4Var) ? new rob(ff3Var.c.p(is4Var), null) : new ef3(is4Var)};
+        return new cb4[]{ff3Var.c.g(is4Var) ? new tob(ff3Var.c.p(is4Var), null) : new ef3(is4Var)};
     }
 
-    @Override // tf9
+    @Override // vf9
     public final void g(float f, float f2, int i, View view) {
         byte b = this.a;
         Object obj = this.c;
@@ -156,18 +156,18 @@ public final /* synthetic */ class l92 implements ho9, ul7, vd, lhc, n8, rv8, et
         }
     }
 
-    @Override // lhc
+    @Override // nhc
     public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
         ((xf2) this.b).g0(tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.c);
     }
 
-    @Override // se6
+    @Override // ue6
     public final void invoke(Object obj) {
         byte b = this.a;
         ok okVar = (ok) this.b;
         switch (b) {
             case 20:
-                ((pk) obj).w(okVar, (pz6) this.c);
+                ((pk) obj).w(okVar, (rz6) this.c);
                 break;
             default:
                 ((pk) obj).onRenderedFirstFrame(okVar);
@@ -175,7 +175,7 @@ public final /* synthetic */ class l92 implements ho9, ul7, vd, lhc, n8, rv8, et
         }
     }
 
-    @Override // tf9
+    @Override // vf9
     public final void l(View view, float f, float f2) {
         byte b = this.a;
     }
@@ -190,7 +190,7 @@ public final /* synthetic */ class l92 implements ho9, ul7, vd, lhc, n8, rv8, et
             case 2:
                 ub2 ub2Var = (ub2) obj2;
                 TLRPC.TL_channels_updateUsername tL_channels_updateUsername = new TLRPC.TL_channels_updateUsername();
-                tL_channels_updateUsername.channel = mj7.i1((TLRPC.Chat) obj);
+                tL_channels_updateUsername.channel = oj7.i1((TLRPC.Chat) obj);
                 tL_channels_updateUsername.username = "";
                 ub2Var.getConnectionsManager().sendRequest(tL_channels_updateUsername, new gb2(ub2Var, b2), 64);
                 break;
@@ -220,7 +220,7 @@ public final /* synthetic */ class l92 implements ho9, ul7, vd, lhc, n8, rv8, et
                 ((xi3) obj2).p0((TLRPC.User) obj);
                 break;
             case 24:
-                qy6 mediaDataController = ((om3) obj2).getMediaDataController();
+                sy6 mediaDataController = ((om3) obj2).getMediaDataController();
                 long j = ((TLRPC.User) obj).id;
                 for (int i2 = 0; i2 < mediaDataController.m1.size(); i2++) {
                     if (((TLRPC.TL_topPeer) mediaDataController.m1.get(i2)).peer.user_id == j) {
@@ -229,21 +229,21 @@ public final /* synthetic */ class l92 implements ho9, ul7, vd, lhc, n8, rv8, et
                         tL_contacts_resetTopPeerRating.category = new TLRPC.TL_topPeerCategoryBotsApp();
                         tL_contacts_resetTopPeerRating.peer = mediaDataController.getMessagesController().j1(j);
                         mediaDataController.getConnectionsManager().sendRequest(tL_contacts_resetTopPeerRating, new eh2(b2));
-                        mediaDataController.getMessagesStorage().a.b(new lx6(mediaDataController, j, 2));
+                        mediaDataController.getMessagesStorage().a.b(new nx6(mediaDataController, j, 2));
                         mediaDataController.getNotificationCenter().k(87, new Object[0]);
                         break;
                     }
                 }
                 break;
             case 27:
-                ri7 ri7Var = (ri7) obj;
+                ti7 ti7Var = (ti7) obj;
                 TLRPC.TL_messages_updateDialogFilter tL_messages_updateDialogFilter = new TLRPC.TL_messages_updateDialogFilter();
-                tL_messages_updateDialogFilter.id = ri7Var.a;
+                tL_messages_updateDialogFilter.id = ti7Var.a;
                 om3 om3Var = ((fm3) obj2).b;
                 om3Var.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, null);
-                om3Var.getMessagesController().t4(ri7Var);
-                am7 messagesStorage = om3Var.getMessagesStorage();
-                messagesStorage.a.b(new bf7(messagesStorage, ri7Var, (byte) 27));
+                om3Var.getMessagesController().t4(ti7Var);
+                cm7 messagesStorage = om3Var.getMessagesStorage();
+                messagesStorage.a.b(new df7(messagesStorage, ti7Var, (byte) 27));
                 break;
             default:
                 ((xw3) obj2).a(((gu0) obj).getText().toString().trim());
@@ -253,7 +253,7 @@ public final /* synthetic */ class l92 implements ho9, ul7, vd, lhc, n8, rv8, et
 
     @Override // com.google.android.gms.tasks.OnFailureListener
     public final void onFailure(Exception exc) {
-        pz4 mz4Var;
+        rz4 oz4Var;
         byte b = this.a;
         byte b2 = 0;
         Object obj = this.c;
@@ -268,25 +268,25 @@ public final /* synthetic */ class l92 implements ho9, ul7, vd, lhc, n8, rv8, et
                 int hashCode = str.hashCode();
                 if (hashCode == -1567968963) {
                     if (str.equals("GET_CANCELED_TAG")) {
-                        mz4Var = new mz4(str2);
+                        oz4Var = new oz4(str2);
                     }
-                    mz4Var = new oz4(str2, (byte) 2);
+                    oz4Var = new qz4(str2, (byte) 2);
                 } else if (hashCode != -154594663) {
                     if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
-                        mz4Var = new wu7(str2);
+                        oz4Var = new yu7(str2);
                     }
-                    mz4Var = new oz4(str2, (byte) 2);
+                    oz4Var = new qz4(str2, (byte) 2);
                 } else {
                     if (str.equals("GET_INTERRUPTED")) {
-                        mz4Var = new qz4(str2);
+                        oz4Var = new sz4(str2);
                     }
-                    mz4Var = new oz4(str2, (byte) 2);
+                    oz4Var = new qz4(str2, (byte) 2);
                 }
                 CredentialProviderPlayServicesImpl.Companion.getClass();
                 if (y53.a(cancellationSignal)) {
                     return;
                 }
-                i53Var.f().execute(new h53(i53Var, mz4Var, b2));
+                i53Var.f().execute(new h53(i53Var, oz4Var, b2));
                 return;
             default:
                 p53 p53Var = (p53) obj2;
@@ -304,13 +304,13 @@ public final /* synthetic */ class l92 implements ho9, ul7, vd, lhc, n8, rv8, et
                     executor.execute(new o53(p53Var, m33Var, b2));
                     return;
                 } else {
-                    ey5.e("executor");
+                    gy5.e("executor");
                     throw null;
                 }
         }
     }
 
-    @Override // ul7
+    @Override // wl7
     public final void run(long j) {
         byte b = this.a;
         Object obj = this.c;
@@ -360,17 +360,17 @@ public final /* synthetic */ class l92 implements ho9, ul7, vd, lhc, n8, rv8, et
                 break;
             case 3:
                 pc2 pc2Var2 = (pc2) obj2;
-                hj5 hj5Var = (hj5) obj;
+                jj5 jj5Var = (jj5) obj;
                 if (j != 0) {
                     pc2Var2.getMessagesController().q5(j, false);
-                    pc2Var2.e0(pc2Var2.getMessagesController().M0(Long.valueOf(j)), hj5Var);
+                    pc2Var2.e0(pc2Var2.getMessagesController().M0(Long.valueOf(j)), jj5Var);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // tf9
+    @Override // vf9
     public final boolean z(View view) {
         byte b = this.a;
         return false;

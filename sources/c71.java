@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class c71 {
     public static final String c;
@@ -17,10 +17,10 @@ public final class c71 {
     public final String b;
 
     static {
-        String a = paf.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
+        String a = raf.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
         c = a;
-        String a2 = paf.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
-        String a3 = paf.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
+        String a2 = raf.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
+        String a3 = raf.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
         d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new o64("proto"), new o64("json"))));
         e = new c71(a, null);
         f = new c71(a2, a3);
@@ -34,17 +34,17 @@ public final class c71 {
     public static c71 a(byte[] bArr) {
         String str = new String(bArr, Charset.forName("UTF-8"));
         if (!str.startsWith("1$")) {
-            hi6.j("Version marker missing from extras");
+            ji6.j("Version marker missing from extras");
             return null;
         }
         String[] split = str.substring(2).split("\\Q\\\\E", 2);
         if (split.length != 2) {
-            hi6.j("Extra is not a valid encoded LegacyFlgDestination");
+            ji6.j("Extra is not a valid encoded LegacyFlgDestination");
             return null;
         }
         String str2 = split[0];
         if (str2.isEmpty()) {
-            hi6.j("Missing endpoint in CCTDestination extras");
+            ji6.j("Missing endpoint in CCTDestination extras");
             return null;
         }
         String str3 = split[1];

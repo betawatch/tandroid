@@ -1,115 +1,56 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
+import android.animation.AnimatorSet;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class fh8 extends View {
-    public Paint a;
-    public Paint b;
-    public int c;
-    public int d;
-    public float e;
-    public boolean f;
-    public int h;
-    public byte n;
-    public eh8 r;
+public final class fh8 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public hh8 c;
+    public AnimatorSet d;
+    public jd7 e;
 
-    public final void a(int i, boolean z) {
-        eh8 eh8Var;
-        int i2 = this.h;
-        if (i < i2) {
-            i = i2;
+    public final void a(String str, int i, float f) {
+        TextView textView = this.a;
+        TextView textView2 = this.b;
+        AnimatorSet animatorSet = this.d;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.d = null;
+        }
+        bm.r(this.e);
+        textView2.setTag(null);
+        textView.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
+        if (f > 0.0f) {
+            textView2.setText("+" + ((int) f));
         } else {
-            byte b = this.n;
-            if (i > b) {
-                i = b;
-            }
+            textView2.setText(String.valueOf((int) f));
         }
-        this.e = (i - i2) / (this.n - i2);
-        invalidate();
-        if (!z || (eh8Var = this.r) == null) {
-            return;
-        }
-        eh8Var.i(((Integer) getTag()).intValue(), getProgress());
+        textView2.setAlpha(0.0f);
+        textView.setAlpha(1.0f);
+        hh8 hh8Var = this.c;
+        hh8Var.h = i;
+        hh8Var.n = (byte) 100;
+        hh8Var.a((int) f, false);
     }
 
-    public int getProgress() {
-        return (int) ((this.e * (this.n - r0)) + this.h);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), TLObject.FLAG_30));
+    }
+
+    public void setSeekBarDelegate(gh8 gh8Var) {
+        this.c.setDelegate(new se8((Object) this, (Object) gh8Var, (byte) 2));
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Paint paint = this.b;
-        int measuredHeight = getMeasuredHeight();
-        int i = this.c;
-        int i2 = (measuredHeight - i) / 2;
-        int measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
-        float f2 = i / 2;
-        canvas.drawRect(f2, (getMeasuredHeight() / 2) - bm.M(1.0f), getMeasuredWidth() - r9, bm.M(1.0f) + (getMeasuredHeight() / 2), this.a);
-        if (this.h == 0) {
-            canvas.drawRect(f2, (getMeasuredHeight() / 2) - bm.M(1.0f), measuredWidth, bm.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            f = f2;
-        } else {
-            f = f2;
-            if (this.e > 0.5f) {
-                canvas.drawRect((getMeasuredWidth() / 2) - bm.M(1.0f), (getMeasuredHeight() - i) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i) / 2, paint);
-                paint = paint;
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - bm.M(1.0f), measuredWidth, bm.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            } else {
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i) / 2, bm.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i) / 2, paint);
-                paint = paint;
-                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - bm.M(1.0f), getMeasuredWidth() / 2, bm.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            }
-        }
-        canvas.drawCircle(measuredWidth + r9, r9 + i2, f, paint);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i = this.c;
-        if (motionEvent != null) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
-            if (motionEvent.getAction() == 0) {
-                float measuredHeight = (getMeasuredHeight() - i) / 2;
-                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
-                    this.f = true;
-                    this.d = (int) (x - measuredWidth);
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                    invalidate();
-                    return true;
-                }
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                if (this.f) {
-                    this.f = false;
-                    invalidate();
-                    return true;
-                }
-            } else if (motionEvent.getAction() == 2 && this.f) {
-                float f = (int) (x - this.d);
-                this.e = (f >= 0.0f ? f > ((float) (getMeasuredWidth() - i)) ? getMeasuredWidth() - i : f : 0.0f) / (getMeasuredWidth() - i);
-                eh8 eh8Var = this.r;
-                if (eh8Var != null) {
-                    eh8Var.i(((Integer) getTag()).intValue(), getProgress());
-                }
-                invalidate();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public void setDelegate(eh8 eh8Var) {
-        this.r = eh8Var;
-    }
-
-    public void setProgress(int i) {
-        a(i, true);
+    public void setTag(Object obj) {
+        super.setTag(obj);
+        this.c.setTag(obj);
     }
 }

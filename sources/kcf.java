@@ -1,36 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class kcf {
-    public final ite a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+    public final f7f a;
+    public final edf b;
+    public final n6f c;
 
-    public kcf(ite iteVar, String str, Object[] objArr) {
-        this.a = iteVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i2);
-                return;
-            } else {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            }
-        }
+    public /* synthetic */ kcf(dyd dydVar) {
+        this.a = (f7f) dydVar.b;
+        this.b = (edf) dydVar.c;
+        this.c = (n6f) dydVar.d;
     }
 }

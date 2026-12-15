@@ -1,123 +1,36 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class mcf extends gue implements RandomAccess {
-    public static final mcf d;
-    public Object[] b;
-    public int c;
+public final class mcf {
+    public final kte a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-    static {
-        mcf mcfVar = new mcf(0, new Object[0]);
-        d = mcfVar;
-        mcfVar.a = false;
-    }
-
-    public mcf(int i, Object[] objArr) {
-        this.b = objArr;
-        this.c = i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        h();
-        if (i < 0 || i > (i2 = this.c)) {
-            wu3.g(j(i));
+    public mcf(kte kteVar, String str, Object[] objArr) {
+        this.a = kteVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
             return;
         }
-        Object[] objArr = this.b;
-        if (i2 < objArr.length) {
-            System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
-        } else {
-            Object[] objArr2 = new Object[e37.y(i2, 3, 2, 1)];
-            System.arraycopy(objArr, 0, objArr2, 0, i);
-            System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
-            this.b = objArr2;
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 < 55296) {
+                this.d = i | (charAt2 << i2);
+                return;
+            } else {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            }
         }
-        this.b[i] = obj;
-        this.c++;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        i(i);
-        return this.b[i];
-    }
-
-    public final void i(int i) {
-        if (i < 0 || i >= this.c) {
-            wu3.g(j(i));
-        }
-    }
-
-    public final String j(int i) {
-        int i2 = this.c;
-        StringBuilder sb = new StringBuilder(35);
-        sb.append("Index:");
-        sb.append(i);
-        sb.append(", Size:");
-        sb.append(i2);
-        return sb.toString();
-    }
-
-    @Override // gue, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // c5f
-    public final /* synthetic */ c5f zza(int i) {
-        if (i >= this.c) {
-            return new mcf(this.c, Arrays.copyOf(this.b, i));
-        }
-        jd8.h();
-        return null;
-    }
-
-    @Override // gue, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        h();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
     }
 }

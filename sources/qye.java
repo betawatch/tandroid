@@ -1,19 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.view.View;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class qye implements gz7 {
-    public static final qye a = new qye();
+public abstract class qye {
+    public abstract View b(int i);
 
-    static {
-        l4c.y(l4c.q(e0e.class, new wyd(1)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    public abstract boolean c();
 }

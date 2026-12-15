@@ -1,70 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.graphics.RectF;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class onc implements d8a {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final int f;
+public final class onc {
+    public final RectF e = new RectF();
+    public final nnc a = new nnc(0.0f);
+    public final nnc b = new nnc(0.0f);
+    public final nnc c = new nnc(0.0f);
+    public final nnc d = new nnc(0.0f);
 
-    public onc(long[] jArr, long[] jArr2, long j, long j2, long j3) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
-        this.f = o5f.a(j3 - j2, j);
+    public final boolean a(float f) {
+        return this.d.a(f) || (this.c.a(f) || (this.b.a(f) || this.a.a(f)));
     }
 
-    @Override // d8a
-    public final long a() {
-        return this.e;
+    public final boolean b(float f, float f2, float f3, float f4) {
+        return this.a.b(f) || this.b.b(f2) || this.c.b(f3) || this.d.b(f4);
     }
 
-    @Override // d8a
-    public final long b() {
-        return this.d;
+    public final void c(boolean z) {
+        this.a.c(z);
+        this.b.c(z);
+        this.c.c(z);
+        this.d.c(z);
     }
 
-    @Override // d8a
-    public final long c(long j) {
-        return this.a[pmc.f(this.b, j, true)];
+    public final void d(float f, float f2, float f3, float f4) {
+        this.a.d(f);
+        this.b.d(f2);
+        this.c.d(f3);
+        this.d.d(f4);
     }
 
-    @Override // y7a
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // y7a
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // y7a
-    public final x7a f(long j) {
-        long[] jArr = this.a;
-        int f = pmc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long[] jArr2 = this.b;
-        a8a a8aVar = new a8a(j2, jArr2[f]);
-        if (j2 >= j || f == jArr.length - 1) {
-            return new x7a(a8aVar, a8aVar);
-        }
-        int i = f + 1;
-        return new x7a(a8aVar, new a8a(jArr[i], jArr2[i]));
-    }
-
-    @Override // d8a
-    public final int g() {
-        return this.f;
-    }
-
-    @Override // y7a
-    public final long h() {
-        return this.c;
+    public final void e(float f, float f2, float f3, float f4) {
+        this.a.c = f;
+        this.b.c = f2;
+        this.c.c = f3;
+        this.d.c = f4;
     }
 }

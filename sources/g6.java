@@ -6,17 +6,17 @@ import android.text.TextUtils;
 import android.widget.FrameLayout;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class g6 extends FrameLayout implements wj9 {
-    public final ayb a;
+public abstract class g6 extends FrameLayout implements yj9 {
+    public final cyb a;
     public final wl4 b;
-    public final xj9 c;
+    public final zj9 c;
 
-    public g6(Context context, ayb aybVar, wl4 wl4Var) {
+    public g6(Context context, cyb cybVar, wl4 wl4Var) {
         super(context);
-        this.c = new xj9(this, f73.h, 350L);
-        this.a = aybVar;
+        this.c = new zj9(this, f73.h, 350L);
+        this.a = cybVar;
         this.b = wl4Var;
     }
 
@@ -24,9 +24,9 @@ public abstract class g6 extends FrameLayout implements wj9 {
         boolean z2;
         CharSequence charSequence2;
         boolean isEmpty = TextUtils.isEmpty(charSequence);
-        xj9 xj9Var = this.c;
+        zj9 zj9Var = this.c;
         if (isEmpty) {
-            xj9Var.a.m(null, true);
+            zj9Var.a.m(null, true);
             return;
         }
         int indexOf = TextUtils.indexOf(charSequence, "...");
@@ -41,44 +41,44 @@ public abstract class g6 extends FrameLayout implements wj9 {
             charSequence2 = charSequence;
         }
         f6 f6Var = new f6(this, getContext());
-        int i = eyb.Pl;
-        ayb aybVar = this.a;
-        gzb.X(f6Var, i, aybVar);
-        gzb.G(f6Var, i, aybVar);
+        int i = gyb.Pl;
+        cyb cybVar = this.a;
+        izb.X(f6Var, i, cybVar);
+        izb.G(f6Var, i, cybVar);
         f6Var.setTextSize(1, 14.0f);
         f6Var.setAlpha(0.0f);
         f6Var.setText(charSequence2);
         if (z2) {
             wl4Var.c(f6Var);
         }
-        addView(f6Var, j3f.c(-2.0f, -2));
-        xj9Var.h(f6Var, true);
+        addView(f6Var, l3f.c(-2.0f, -2));
+        zj9Var.h(f6Var, true);
     }
 
     public final void b() {
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
-            pd6 pd6Var = (pd6) it.next();
-            f6 f6Var = (f6) pd6Var.a;
-            int i = eyb.Pl;
-            ayb aybVar = this.a;
-            f6Var.setTextColor(eyb.u0(i, aybVar));
-            ((f6) pd6Var.a).setLinkTextColor(eyb.u0(i, aybVar));
+            rd6 rd6Var = (rd6) it.next();
+            f6 f6Var = (f6) rd6Var.a;
+            int i = gyb.Pl;
+            cyb cybVar = this.a;
+            f6Var.setTextColor(gyb.u0(i, cybVar));
+            ((f6) rd6Var.a).setLinkTextColor(gyb.u0(i, cybVar));
         }
     }
 
-    public void d(xj9 xj9Var) {
+    public void d(zj9 zj9Var) {
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
-            pd6 pd6Var = (pd6) it.next();
-            float c = pd6Var.c();
-            Object obj = pd6Var.a;
+            rd6 rd6Var = (rd6) it.next();
+            float c = rd6Var.c();
+            Object obj = rd6Var.a;
             float U1 = bm.U1(0.85f, 1.0f, c);
             f6 f6Var = (f6) obj;
             f6Var.setAlpha(c);
             f6Var.setScaleX(U1);
             f6Var.setScaleY(U1);
-            f6Var.setTranslationY(bm.X1(c, bm.M(!pd6Var.h ? 9.0f : -9.0f), 0));
+            f6Var.setTranslationY(bm.X1(c, bm.M(!rd6Var.h ? 9.0f : -9.0f), 0));
         }
     }
 
@@ -86,7 +86,7 @@ public abstract class g6 extends FrameLayout implements wj9 {
         return this.c.a.d.c.a;
     }
 
-    @Override // wj9
+    @Override // yj9
     public final void e() {
     }
 }

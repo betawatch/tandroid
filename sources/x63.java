@@ -11,7 +11,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class x63 extends Drawable {
     public final Drawable a;
@@ -77,7 +77,7 @@ public final class x63 extends Drawable {
                     this.g = 1.0f;
                 }
                 int i2 = this.f;
-                v0 = i2 >= 0 ? -1 : eyb.v0(null, i2, false);
+                v0 = i2 >= 0 ? -1 : gyb.v0(null, i2, false);
                 i = this.e;
                 Drawable drawable = this.a;
                 Paint paint = this.c;
@@ -93,7 +93,7 @@ public final class x63 extends Drawable {
                 Rect bounds = drawable.getBounds();
                 RectF rectF = this.b;
                 rectF.set(bounds);
-                canvas.saveLayerAlpha(rectF, sv7.d4, 31);
+                canvas.saveLayerAlpha(rectF, uv7.d4, 31);
                 drawable.draw(canvas);
                 float O = bm.O(4.5f) + rectF.left + this.i + this.j;
                 float O2 = ((bm.O(4.5f) + rectF.top) - bm.M(1.0f)) + this.j;

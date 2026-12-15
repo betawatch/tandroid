@@ -1,57 +1,26 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class q85 implements Runnable, ov7 {
-    public boolean a;
-    public final /* synthetic */ sv7 b;
-    public final /* synthetic */ oo6 c;
-    public final /* synthetic */ c d;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final class q85 extends PasscodeActivity {
+    public final /* synthetic */ boolean[] X;
+    public final /* synthetic */ cnc Y;
 
-    public q85(sv7 sv7Var, oo6 oo6Var, c cVar) {
-        this.b = sv7Var;
-        this.c = oo6Var;
-        this.d = cVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q85(boolean[] zArr, cnc cncVar) {
+        super(3);
+        this.X = zArr;
+        this.Y = cncVar;
     }
 
-    public final void a() {
-        if (this.a) {
+    @Override // org.telegram.ui.PasscodeActivity, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (this.X[0]) {
             return;
         }
-        c cVar = this.d;
-        if (cVar.e != null) {
-            ArrayList arrayList = cVar.K;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (((y85) obj).d) {
-                    return;
-                }
-            }
-            run();
-        }
-    }
-
-    @Override // ov7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.e4) {
-            a();
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        bm.r(this);
-        this.b.n(this, sv7.e4);
-        this.c.run();
+        this.Y.a("PASSCODE_FAILED");
     }
 }

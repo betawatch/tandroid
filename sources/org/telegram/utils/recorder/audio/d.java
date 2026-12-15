@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class d {
     public long A;
@@ -89,7 +89,7 @@ public final class d {
         }
         AudioRecorderNative audioRecorderNative = this.t;
         if (audioRecorderNative == null || audioRecorderNative.g(i, byteBuffer) == 0) {
-            trb.b("Native Opus encoding failed");
+            vrb.b("Native Opus encoding failed");
         }
     }
 
@@ -118,10 +118,10 @@ public final class d {
                 throw new IllegalStateException("AudioRecord read failed: " + read);
             }
             byteBuffer.limit(read);
-            hyc hycVar = def.a;
-            if (hycVar != null && read > 0) {
+            jyc jycVar = fef.a;
+            if (jycVar != null && read > 0) {
                 try {
-                    hycVar.p(read, byteBuffer);
+                    jycVar.p(read, byteBuffer);
                 } catch (Throwable th) {
                     cg4.g(th, true);
                 }
@@ -152,9 +152,9 @@ public final class d {
                                 long k = q40Var.k();
                                 double d = sqrt;
                                 if (d >= 0.0d) {
-                                    MediaController mediaController = ((du6) q40Var.f.b).a;
+                                    MediaController mediaController = ((fu6) q40Var.f.b).a;
                                     mediaController.i1 = k;
-                                    sv7.f(mediaController.g1).k(sv7.m2, Integer.valueOf(mediaController.f1), Double.valueOf(d / 2.0d));
+                                    uv7.f(mediaController.g1).k(uv7.m2, Integer.valueOf(mediaController.f1), Double.valueOf(d / 2.0d));
                                 }
                             }
                         }

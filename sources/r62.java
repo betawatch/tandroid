@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r62 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -19,8 +19,8 @@ public final /* synthetic */ class r62 implements Runnable {
     public final /* synthetic */ Object h;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ r62(ct5 ct5Var, File file, String str, int i, Object obj, int i2) {
-        this.d = ct5Var;
+    public /* synthetic */ r62(et5 et5Var, File file, String str, int i, Object obj, int i2) {
+        this.d = et5Var;
         this.e = file;
         this.f = str;
         this.b = i;
@@ -79,21 +79,21 @@ public final /* synthetic */ class r62 implements Runnable {
                 }
                 break;
             default:
-                ct5 ct5Var = (ct5) obj4;
+                et5 et5Var = (et5) obj4;
                 File file = (File) obj3;
                 String str = (String) obj2;
-                ct5Var.getClass();
+                et5Var.getClass();
                 int i = this.b;
                 if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = xf4.F(obj)) != null)) {
-                    bb7 bb7Var = obj instanceof bb7 ? (bb7) obj : null;
+                    db7 db7Var = obj instanceof db7 ? (db7) obj : null;
                     long j = F.a;
-                    if (r9f.d(j >= 0 ? 1 : bf2.V(mj7.s1(i).M0(Long.valueOf(-j))) ? 4 : 2, F, bb7Var, i)) {
+                    if (t9f.d(j >= 0 ? 1 : bf2.V(oj7.s1(i).M0(Long.valueOf(-j))) ? 4 : 2, F, db7Var, i)) {
                         bm.e(file.toString());
                     }
                 }
-                sv7.f(i).k(sv7.a2, str, file);
-                st5 st5Var = ct5Var.b;
-                st5Var.s.b(new sx2(st5Var, str, this.c, file, (byte) 1));
+                uv7.f(i).k(uv7.a2, str, file);
+                ut5 ut5Var = et5Var.b;
+                ut5Var.s.b(new sx2(ut5Var, str, this.c, file, (byte) 1));
                 break;
         }
     }

@@ -1,113 +1,128 @@
 // default package
 
-import java.util.List;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.RtcCertificatePem;
-import org.webrtc.SessionDescription;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zc8 implements NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class zc8 extends FrameLayout {
+    public int E;
+    public int F;
+    public ic8 G;
+    public rm0 H;
+    public rm0 I;
+    public boolean J;
+    private Path K;
+    public int L;
+    public final cv a;
+    public final qb6 b;
+    public final js c;
+    public int d;
+    public final gn e;
+    public final ArrayList f;
+    public lc8 h;
+    public final RectF n;
+    public final RectF r;
+    public final RectF s;
+    public final Paint w;
+    public final Paint x;
+    public int y;
 
-    public /* synthetic */ zc8(PeerConnection peerConnection, byte b) {
-        this.a = b;
-        this.b = peerConnection;
+    public zc8(Context context, cyb cybVar) {
+        super(context);
+        this.f = new ArrayList();
+        this.n = new RectF();
+        this.r = new RectF();
+        this.s = new RectF();
+        this.w = new Paint(1);
+        this.x = new Paint(1);
+        this.K = new Path();
+        this.L = TLObject.FLAG_31;
+        cv cvVar = new cv(this, context, cybVar, (byte) 29);
+        this.a = cvVar;
+        cvVar.setClipToPadding(false);
+        cvVar.setClipChildren(false);
+        cvVar.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
+        cvVar.setOverScrollMode(2);
+        cvVar.setHorizontalScrollBarEnabled(false);
+        cvVar.setItemAnimator(null);
+        qb6 qb6Var = new qb6(0, false);
+        this.b = qb6Var;
+        cvVar.setLayoutManager(qb6Var);
+        js jsVar = new js(this, (byte) 6);
+        this.c = jsVar;
+        cvVar.setAdapter(jsVar);
+        cvVar.setOnItemClickListener(new al4(this, (byte) 18));
+        addView(cvVar, l3f.e(-1, -1, uv7.D1));
+        setHorizontalScrollBarEnabled(false);
+        setClipToPadding(false);
+        setClipChildren(false);
+        this.e = new gn(cvVar, 0L, 320L, f73.h);
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        PeerConnection.PeerConnectionState lambda$connectionState$43;
-        PeerConnection.IceConnectionState lambda$iceConnectionState$42;
-        SessionDescription lambda$getRemoteDescription$1;
-        Long lambda$getNativePeerConnection$49;
-        List lambda$getSenders$21;
-        PeerConnection.SignalingState lambda$signalingState$41;
-        List lambda$getTransceivers$23;
-        PeerConnection.IceGatheringState lambda$iceGatheringState$44;
-        List lambda$getReceivers$22;
-        SessionDescription lambda$getLocalDescription$0;
-        RtcCertificatePem lambda$getCertificate$2;
-        byte b = this.a;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                lambda$connectionState$43 = peerConnection.lambda$connectionState$43();
-                return lambda$connectionState$43;
-            case 1:
-            case 2:
-            case 6:
-            case 7:
-            default:
-                lambda$getCertificate$2 = peerConnection.lambda$getCertificate$2();
-                return lambda$getCertificate$2;
-            case 3:
-                lambda$iceConnectionState$42 = peerConnection.lambda$iceConnectionState$42();
-                return lambda$iceConnectionState$42;
-            case 4:
-                lambda$getRemoteDescription$1 = peerConnection.lambda$getRemoteDescription$1();
-                return lambda$getRemoteDescription$1;
-            case 5:
-                lambda$getNativePeerConnection$49 = peerConnection.lambda$getNativePeerConnection$49();
-                return lambda$getNativePeerConnection$49;
-            case 8:
-                lambda$getSenders$21 = peerConnection.lambda$getSenders$21();
-                return lambda$getSenders$21;
-            case 9:
-                lambda$signalingState$41 = peerConnection.lambda$signalingState$41();
-                return lambda$signalingState$41;
-            case 10:
-                lambda$getTransceivers$23 = peerConnection.lambda$getTransceivers$23();
-                return lambda$getTransceivers$23;
-            case 11:
-                lambda$iceGatheringState$44 = peerConnection.lambda$iceGatheringState$44();
-                return lambda$iceGatheringState$44;
-            case 12:
-                lambda$getReceivers$22 = peerConnection.lambda$getReceivers$22();
-                return lambda$getReceivers$22;
-            case 13:
-                lambda$getLocalDescription$0 = peerConnection.lambda$getLocalDescription$0();
-                return lambda$getLocalDescription$0;
+    public final void a(int i, boolean z) {
+        int i2 = this.d;
+        this.d = i;
+        if (!z) {
+            this.e.e(true, i);
+        }
+        b(i2);
+        if (i != i2) {
+            b(i);
+        }
+        ArrayList arrayList = this.f;
+        boolean isEmpty = arrayList.isEmpty();
+        cv cvVar = this.a;
+        if (!isEmpty) {
+            int j = Utilities.j(i, arrayList.size() - 1, 0);
+            if (z) {
+                cvVar.D0(j);
+            } else {
+                cvVar.A0(j);
+            }
+        }
+        cvVar.invalidate();
+    }
+
+    public final void b(int i) {
+        View m = this.b.m(i);
+        if (m instanceof TextView) {
+            ((TextView) m).setTextColor(i == this.d ? this.F : this.E);
+            m.invalidate();
         }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 1:
-                peerConnection.lambda$stopRtcEventLog$40();
-                break;
-            case 6:
-                peerConnection.lambda$close$45();
-                break;
-            default:
-                peerConnection.lambda$restartIce$9();
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        bu3.g(this.H, 0, 0, getWidth(), getHeight());
+        bu3.g(this.I, 0, 0, getWidth(), getHeight());
+        (this.J ? this.I : this.H).draw(canvas);
+        canvas.save();
+        canvas.clipPath(this.K);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        byte b = this.a;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 14:
-                peerConnection.lambda$dispose$46(j);
-                break;
-            default:
-                peerConnection.lambda$removeStream$18(j);
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$removeTrack$26;
-        lambda$removeTrack$26 = this.b.lambda$removeTrack$26(j);
-        return lambda$removeTrack$26;
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int M = bm.M(3.0f);
+        this.K.rewind();
+        float f = M;
+        this.K.addRoundRect(f, f, i - M, i2 - M, bm.M(18.0f) - M, bm.M(18.0f) - M, Path.Direction.CW);
     }
 }

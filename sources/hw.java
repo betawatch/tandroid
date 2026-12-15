@@ -11,28 +11,28 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class hw extends View implements xxb {
+public final class hw extends View implements zxb {
     public final /* synthetic */ byte a = 0;
     public Object b;
     public Drawable c;
 
-    public hw(Activity activity, hp5 hp5Var) {
+    public hw(Activity activity, jp5 jp5Var) {
         super(activity);
-        this.b = hp5Var;
-        lp2 lp2Var = new lp2(new ColorDrawable(eyb.v0(null, eyb.zl, false)), eyb.V0(activity, R.drawable.greydivider_bottom, -16777216));
+        this.b = jp5Var;
+        lp2 lp2Var = new lp2(new ColorDrawable(gyb.v0(null, gyb.zl, false)), gyb.V0(activity, R.drawable.greydivider_bottom, -16777216));
         this.c = lp2Var;
         lp2Var.x = true;
         setBackgroundDrawable(lp2Var);
         setImportantForAccessibility(2);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
         switch (this.a) {
             case 0:
-                hashSet.add(Integer.valueOf(eyb.zl));
+                hashSet.add(Integer.valueOf(gyb.zl));
                 break;
         }
     }
@@ -44,8 +44,8 @@ public final class hw extends View implements xxb {
                 float measuredWidth = getMeasuredWidth() / 2.0f;
                 float measuredHeight = getMeasuredHeight() / 2.0f;
                 canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, (Paint) this.b);
-                wt8.d().f(-bm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - bm.M(2.0f), wt8.d().e());
+                yt8.d().f(-bm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - bm.M(2.0f), yt8.d().e());
                 float M = bm.M(18.0f) / 2.0f;
                 Drawable drawable = this.c;
                 drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
@@ -63,10 +63,10 @@ public final class hw extends View implements xxb {
             case 0:
                 setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(12.0f));
                 lp2 lp2Var = (lp2) this.c;
-                hp5 hp5Var = (hp5) this.b;
-                int i3 = eyb.zl;
-                ((o) hp5Var).getClass();
-                eyb.z1(lp2Var, eyb.t0(i3), false);
+                jp5 jp5Var = (jp5) this.b;
+                int i3 = gyb.zl;
+                ((o) jp5Var).getClass();
+                gyb.z1(lp2Var, gyb.t0(i3), false);
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -74,14 +74,14 @@ public final class hw extends View implements xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         switch (this.a) {
             case 0:
                 try {
                     lp2 lp2Var = (lp2) this.c;
-                    if (lp2Var != null && ((hp5) this.b) != null) {
-                        eyb.z1(lp2Var, eyb.v0(null, eyb.zl, false), false);
+                    if (lp2Var != null && ((jp5) this.b) != null) {
+                        gyb.z1(lp2Var, gyb.v0(null, gyb.zl, false), false);
                         invalidate();
                         break;
                     }
@@ -91,7 +91,7 @@ public final class hw extends View implements xxb {
                 }
                 break;
             default:
-                ((Paint) this.b).setColor(eyb.v0(null, eyb.b5, false));
+                ((Paint) this.b).setColor(gyb.v0(null, gyb.b5, false));
                 invalidate();
                 break;
         }

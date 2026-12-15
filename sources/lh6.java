@@ -1,64 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class lh6 extends dq7 {
-    public final pjd l;
-    public y96 m;
-    public w41 n;
-
-    public lh6(pjd pjdVar) {
-        this.l = pjdVar;
-        if (pjdVar.a == null) {
-            pjdVar.a = this;
+public final class lh6 extends IOException {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public lh6(Throwable th) {
+        super(r0.toString(), th);
+        String str;
+        StringBuilder sb = new StringBuilder("Unexpected ");
+        sb.append(th.getClass().getSimpleName());
+        if (th.getMessage() != null) {
+            str = ": " + th.getMessage();
         } else {
-            trb.b("There is already a listener registered");
-            throw null;
+            str = "";
         }
-    }
-
-    @Override // dq7
-    public final void e() {
-        pjd pjdVar = this.l;
-        pjdVar.b = true;
-        pjdVar.d = false;
-        pjdVar.c = false;
-        pjdVar.i.drainPermits();
-        pjdVar.c();
-    }
-
-    @Override // dq7
-    public final void f() {
-        this.l.b = false;
-    }
-
-    @Override // dq7
-    public final void h(jz7 jz7Var) {
-        super.h(jz7Var);
-        this.m = null;
-        this.n = null;
-    }
-
-    public final void j() {
-        y96 y96Var = this.m;
-        w41 w41Var = this.n;
-        if (y96Var == null || w41Var == null) {
-            return;
-        }
-        super.h(w41Var);
-        d(y96Var, w41Var);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        sb.append("LoaderInfo{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" #0 : ");
-        Class<?> cls = this.l.getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append("}}");
-        return sb.toString();
+        sb.append(str);
     }
 }

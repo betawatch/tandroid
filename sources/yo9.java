@@ -1,29 +1,45 @@
 // default package
 
-import android.text.Editable;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public interface yo9 {
-    void F1(zo9 zo9Var);
+public final class yo9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bp9 b;
 
-    void I(zo9 zo9Var, int i, int i2);
+    public /* synthetic */ yo9(bp9 bp9Var, byte b) {
+        this.a = b;
+        this.b = bp9Var;
+    }
 
-    boolean O1(boolean z);
-
-    boolean U(zo9 zo9Var);
-
-    void U0(CharSequence charSequence);
-
-    void d(zo9 zo9Var);
-
-    boolean l();
-
-    void l1(Editable editable);
-
-    boolean s0(zo9 zo9Var);
-
-    void v0();
-
-    void z(int i, int i2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bp9 bp9Var = this.b;
+        switch (b) {
+            case 0:
+                if (bp9Var.A2 >= 0) {
+                    long uptimeMillis = (bp9Var.z2 + 500) - SystemClock.uptimeMillis();
+                    if (uptimeMillis > 0 && bp9Var.isFocused()) {
+                        bp9Var.postDelayed(this, uptimeMillis);
+                        break;
+                    } else {
+                        int i = bp9Var.A2;
+                        bp9Var.A2 = -1;
+                        bp9Var.setInputType(i);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (!gyb.f1()) {
+                    bp9Var.K();
+                    break;
+                } else {
+                    bp9Var.postDelayed(this, 100L);
+                    break;
+                }
+        }
+    }
 }

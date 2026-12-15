@@ -2,7 +2,7 @@
 
 import java.util.concurrent.locks.LockSupport;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class zl0 extends c2 {
     public final Thread e;
@@ -14,11 +14,11 @@ public final class zl0 extends c2 {
         this.f = y74Var;
     }
 
-    @Override // g26
+    @Override // i26
     public final void f(Object obj) {
         Thread currentThread = Thread.currentThread();
         Thread thread = this.e;
-        if (ey5.a(currentThread, thread)) {
+        if (gy5.a(currentThread, thread)) {
             return;
         }
         LockSupport.unpark(thread);

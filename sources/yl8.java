@@ -1,121 +1,173 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public interface yl8 {
-    void A(int i);
+public final class yl8 extends View {
+    public final Paint a;
+    public final io b;
+    public final TextPaint c;
+    public StaticLayout d;
+    public float e;
+    public float f;
+    public final io h;
+    public String n;
+    public boolean r;
+    public final gn s;
+    public boolean w;
+    public int x;
 
-    CharSequence B(int i);
+    public yl8(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.r = false;
+        f73 f73Var = f73.h;
+        this.s = new gn(this, 0L, 350L, f73Var);
+        paint.setColor(2130706432);
+        io ioVar = new io(false, true, true);
+        this.b = ioVar;
+        ioVar.n(0.3f, 320L, f73Var);
+        ioVar.u(-1);
+        ioVar.w(bm.M(14.0f));
+        ioVar.x(bm.o());
+        ioVar.setCallback(this);
+        ioVar.t("0", true, true);
+        Point point = bm.q;
+        ioVar.N = point.x;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(bm.M(14.0f));
+        textPaint.setTypeface(bm.o());
+        c();
+        io ioVar2 = new io(false, true, true);
+        this.h = ioVar2;
+        ioVar2.n(0.3f, 320L, f73Var);
+        ioVar2.u(-1);
+        ioVar2.w(bm.M(14.0f));
+        ioVar2.x(bm.o());
+        ioVar2.setCallback(this);
+        ioVar2.t("0", true, true);
+        ioVar2.N = point.x;
+    }
 
-    void C();
+    public final void a(int i, int i2) {
+        b(i, i2, true);
+    }
 
-    int D(int i, zoc zocVar);
+    public final void b(int i, int i2, boolean z) {
+        boolean z2 = false;
+        int max = Math.max(0, i);
+        int max2 = Math.max(max, i2);
+        if (ki6.D0().B != null && !TextUtils.equals(this.n, ki6.D0().B.c)) {
+            c();
+        }
+        this.b.t(String.format("%d", Integer.valueOf(ki6.a0 ? max2 : max)), (!z || this.w || ki6.a0) ? false : true, true);
+        if (!ki6.a0) {
+            max = max2;
+        }
+        String format = String.format("%d", Integer.valueOf(max));
+        if (z && !this.w && !ki6.a0) {
+            z2 = true;
+        }
+        this.h.t(format, z2, true);
+        this.w = !z;
+    }
 
-    void E(boolean z);
+    public final void c() {
+        this.n = ki6.D0().B.c;
+        StaticLayout staticLayout = new StaticLayout(ki6.M0(2131747471, null).replace("%1$d", "").replace("%2$d", ""), this.c, bm.M(200.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        this.d = staticLayout;
+        if (staticLayout.getLineCount() >= 1) {
+            this.e = this.d.getLineWidth(0);
+            this.f = this.d.getLineDescent(0);
+        } else {
+            this.e = 0.0f;
+            this.f = 0.0f;
+        }
+    }
 
-    void F();
+    public final void d(boolean z, boolean z2) {
+        if (this.r != z) {
+            this.r = z;
+            if (!z) {
+                this.w = true;
+            }
+            if (!z2) {
+                this.s.e(true, z ? 1.0f : 0.0f);
+            }
+            invalidate();
+        }
+    }
 
-    int G();
+    @Override // android.view.View
+    public final boolean isShown() {
+        return this.r;
+    }
 
-    boolean H();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float e = this.s.e(false, this.r ? 1.0f : 0.0f);
+        if (e <= 0.0f) {
+            return;
+        }
+        io ioVar = this.b;
+        float c = ioVar.c() + this.e;
+        io ioVar2 = this.h;
+        float c2 = ioVar2.c() + c + bm.M(18.0f);
+        float f = ((1.0f - e) * (-bm.M(8.0f))) + this.x;
+        RectF rectF = bm.P;
+        rectF.set((getWidth() - c2) / 2.0f, bm.O(10.0f) + f, (getWidth() + c2) / 2.0f, bm.O(33.0f) + f);
+        Paint paint = this.a;
+        int alpha = paint.getAlpha();
+        paint.setAlpha((int) (alpha * e));
+        canvas.drawRoundRect(rectF, bm.O(12.0f), bm.O(12.0f), paint);
+        paint.setAlpha(alpha);
+        canvas.save();
+        canvas.translate(((getWidth() - c2) / 2.0f) + bm.M(9.0f), f + bm.M(9.5f));
+        ioVar.setBounds(0, 0, (int) ioVar.c(), bm.M(23.0f));
+        int i = (int) (e * 255.0f);
+        ioVar.C = i;
+        ioVar.draw(canvas);
+        canvas.translate(ioVar.c(), 0.0f);
+        canvas.save();
+        canvas.translate((-(this.d.getWidth() - this.e)) / 2.0f, ((this.f / 2.0f) + (bm.M(23.0f) - this.d.getHeight())) / 2.0f);
+        this.c.setAlpha(i);
+        this.d.draw(canvas);
+        canvas.restore();
+        canvas.translate(this.e, 0.0f);
+        ioVar2.setBounds(0, 0, (int) ioVar2.c(), bm.M(23.0f));
+        ioVar2.C = i;
+        ioVar2.draw(canvas);
+        canvas.restore();
+    }
 
-    void I();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        this.x = a.getCurrentActionBarHeight() + bm.m;
+        this.b.N = size;
+        this.h.N = size;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(43.0f) + this.x, TLObject.FLAG_30));
+    }
 
-    boolean J();
-
-    boolean K();
-
-    void L(int i, zoc zocVar, boolean z, int i2, int i3, boolean z2);
-
-    zl8 M(bb7 bb7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
-
-    boolean N();
-
-    boolean O();
-
-    boolean P();
-
-    boolean Q();
-
-    int R(Object obj);
-
-    int S(int i);
-
-    boolean T();
-
-    boolean U();
-
-    bb7 V();
-
-    void W();
-
-    void X(int i);
-
-    void Y(gw1 gw1Var);
-
-    void Z(int i);
-
-    long a();
-
-    boolean a0();
-
-    boolean b();
-
-    void b0(int i);
-
-    void c(zoc zocVar);
-
-    String c0();
-
-    ArrayList d();
-
-    CharSequence d0(int i);
-
-    void e();
-
-    void f(CharSequence charSequence);
-
-    void g(String str, String str2, boolean z);
-
-    boolean h();
-
-    boolean i();
-
-    void j();
-
-    wt5 k(int i);
-
-    boolean l();
-
-    void m();
-
-    void n();
-
-    boolean o();
-
-    boolean p();
-
-    boolean q();
-
-    void r();
-
-    boolean s();
-
-    boolean t();
-
-    HashMap u();
-
-    boolean v();
-
-    boolean w(int i);
-
-    int x();
-
-    boolean y();
-
-    boolean z();
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.b == drawable || this.h == drawable || super.verifyDrawable(drawable);
+    }
 }

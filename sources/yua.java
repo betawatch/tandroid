@@ -1,229 +1,232 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.os.Build;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class yua extends View implements qb4 {
-    public final /* synthetic */ byte a = 1;
-    public Object b;
-    public Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final /* synthetic */ Object h;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yua(Context context, ayb aybVar) {
-        super(context);
-        this.h = aybVar;
-        this.b = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{-1135603, -404714}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.c = new Matrix();
-        this.d = new Paint(1);
-        this.e = new Paint(1);
-        this.f = new vub(ii6.M0(2131744596, null), 14.16f, bm.o());
-    }
-
-    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3, float f4) {
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int intrinsicHeight = drawable.getIntrinsicHeight();
-        if (intrinsicWidth <= 0 || intrinsicHeight <= 0) {
-            intrinsicWidth = bm.M(24.0f);
-            intrinsicHeight = intrinsicWidth;
-        }
-        drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
-        drawable.setAlpha((int) (255.0f * f3));
-        canvas.save();
-        canvas.rotate(f4, f, f2);
-        float U1 = bm.U1(0.6f, 1.0f, f3);
-        canvas.scale(U1, U1, f, f2);
-        qs9.m(intrinsicHeight, 2.0f, f2, f - (intrinsicWidth / 2.0f), canvas);
-        drawable.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // qb4
-    public final void E(float f, int i) {
-        if (i == 1 && f == 1.0f) {
-            this.c = null;
-        }
-    }
-
-    public final void b(boolean z, boolean z2) {
-        on0 on0Var = (on0) this.e;
-        Drawable drawable = (Drawable) this.b;
-        if (drawable == null) {
-            if (z) {
-                on0Var.a(true, false);
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class yua {
+    public static String a(TelephonyManager telephonyManager, int i) {
+        try {
+            if (Build.VERSION.SDK_INT >= 24) {
+                String simOperatorName = telephonyManager.createForSubscriptionId(i).getSimOperatorName();
+                if (TextUtils.isEmpty(simOperatorName)) {
+                    return null;
+                }
+                return simOperatorName;
             }
-        } else if (drawable instanceof pe0) {
-            ((pe0) drawable).c(z2, z ? 1.0f : 0.0f);
-        } else {
-            on0Var.a(z, z2);
+            String simOperatorName2 = telephonyManager.getSimOperatorName();
+            if (TextUtils.isEmpty(simOperatorName2)) {
+                return null;
+            }
+            return simOperatorName2;
+        } catch (Throwable unused) {
+            return null;
         }
     }
 
-    public final void c(Drawable drawable) {
-        rb4 rb4Var = (rb4) this.f;
-        rb4Var.b();
-        rb4Var.c(1.0f);
-        this.c = null;
-        Drawable drawable2 = (Drawable) this.b;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
+    public static TL_account.inputSimBindDiagnosticSubscription b(TelephonyManager telephonyManager, int i, int i2, int i3) {
+        TL_account.inputSimBindDiagnosticSubscription inputsimbinddiagnosticsubscription = new TL_account.inputSimBindDiagnosticSubscription();
+        inputsimbinddiagnosticsubscription.subscription_id = i;
+        if (i2 >= 0 && i2 <= 7) {
+            inputsimbinddiagnosticsubscription.slot_index = i2;
+            inputsimbinddiagnosticsubscription.flags |= 1;
         }
-        this.b = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-            if (!((cva) this.h).O) {
-                ((on0) this.e).a(false, false);
+        if (i3 >= 0) {
+            inputsimbinddiagnosticsubscription.sim_state = i3;
+            inputsimbinddiagnosticsubscription.flags |= 2;
+        }
+        if (Build.VERSION.SDK_INT >= 24) {
+            try {
+                String simOperator = telephonyManager.createForSubscriptionId(i).getSimOperator();
+                if (simOperator != null && simOperator.matches("[0-9]{5,6}")) {
+                    inputsimbinddiagnosticsubscription.home_mcc_mnc = simOperator;
+                }
+            } catch (Throwable unused) {
             }
         }
-        d();
-        invalidate();
+        return inputsimbinddiagnosticsubscription;
     }
 
-    public final void d() {
-        cva cvaVar = (cva) this.h;
-        setBackground(eyb.c0(cvaVar.t0, 1, -1));
-        Drawable drawable = (Drawable) this.b;
-        if (drawable instanceof pe0) {
-            ((pe0) drawable).a(cvaVar.r0);
-            ((pe0) ((Drawable) this.b)).b(cvaVar.s0);
-        } else if (drawable instanceof n87) {
-            ((n87) drawable).j = cvaVar.r0;
-        } else if (drawable != null) {
-            drawable.setColorFilter(new PorterDuffColorFilter(cvaVar.r0, PorterDuff.Mode.SRC_IN));
-        }
-        ((Drawable) this.d).setColorFilter(new PorterDuffColorFilter(cvaVar.s0, PorterDuff.Mode.SRC_IN));
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                Matrix matrix = (Matrix) this.c;
-                matrix.reset();
-                matrix.postTranslate(bm.M(14.0f), 0.0f);
-                matrix.postScale((getWidth() - bm.M(28.0f)) / 255.0f, 1.0f);
-                LinearGradient linearGradient = (LinearGradient) this.b;
-                linearGradient.setLocalMatrix(matrix);
-                Paint paint = (Paint) this.d;
-                paint.setShader(linearGradient);
-                Object obj = this.f;
-                vub vubVar = (vub) obj;
-                float M = vubVar.c + bm.M(30.0f);
-                Paint paint2 = (Paint) this.e;
-                paint2.setColor(eyb.u0(eyb.X6, (ayb) this.h));
-                canvas.drawRect(bm.M(24.0f), (getHeight() / 2.0f) - 1.0f, ((getWidth() - M) / 2.0f) - bm.M(8.0f), getHeight() / 2.0f, paint2);
-                canvas.drawRect(bm.M(8.0f) + ((getWidth() + M) / 2.0f), (getHeight() / 2.0f) - 1.0f, getWidth() - bm.M(24.0f), getHeight() / 2.0f, paint2);
-                RectF rectF = bm.P;
-                rectF.set((getWidth() - M) / 2.0f, 0.0f, (getWidth() + M) / 2.0f, getHeight());
-                canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, paint);
-                ((vub) obj).c((getWidth() - vubVar.c) / 2.0f, getHeight() / 2.0f, 1.0f, -1, canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        switch (this.a) {
-            case 0:
-                float width = getWidth() / 2.0f;
-                float height = getHeight() / 2.0f;
-                float f = ((on0) this.e).e;
-                float f2 = ((rb4) this.f).f;
-                Drawable drawable = (Drawable) this.c;
-                if (drawable == null || f2 >= 0.5f) {
-                    Drawable drawable2 = (Drawable) this.b;
-                    if (drawable2 == null || f >= 1.0f) {
-                        canvas2 = canvas;
-                    } else {
-                        float f3 = (f2 - 0.5f) * 2.0f;
-                        canvas2 = canvas;
-                        a(canvas2, drawable2, width, height, Math.min(1.0f, f3 + (drawable == null ? 1.0f : 0.0f)) * (1.0f - f), (-90.0f) * f);
+    public static void c(Context context, TelephonyManager telephonyManager, ArrayList arrayList, ArrayList arrayList2) {
+        String a;
+        if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+            try {
+                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                List<SubscriptionInfo> activeSubscriptionInfoList = subscriptionManager != null ? subscriptionManager.getActiveSubscriptionInfoList() : null;
+                if (activeSubscriptionInfoList != null) {
+                    for (SubscriptionInfo subscriptionInfo : activeSubscriptionInfoList) {
+                        int subscriptionId = subscriptionInfo.getSubscriptionId();
+                        if (!arrayList.contains(Integer.valueOf(subscriptionId))) {
+                            arrayList.add(Integer.valueOf(subscriptionId));
+                            CharSequence carrierName = subscriptionInfo.getCarrierName();
+                            if (carrierName != null) {
+                                a = carrierName.toString();
+                                if (TextUtils.isEmpty(a)) {
+                                    a = null;
+                                }
+                            } else {
+                                a = a(telephonyManager, subscriptionId);
+                            }
+                            arrayList2.add(a);
+                        }
                     }
-                } else {
-                    float z = l4c.z(f2, 2.0f, 1.0f, 1.0f - f);
-                    canvas2 = canvas;
-                    a(canvas2, drawable, width, height, z, 0.0f);
                 }
-                if (f > 0.0f) {
-                    a(canvas2, (Drawable) this.d, width, height, f, (1.0f - f) * 90.0f);
-                    break;
+            } catch (Throwable th) {
+                cg4.g(th, true);
+            }
+        }
+    }
+
+    /*  JADX ERROR: JadxRuntimeException in pass: IfRegionVisitor
+        jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r3v6 java.lang.String, still in use, count: 2, list:
+          (r3v6 java.lang.String) from 0x010b: INVOKE (r3v6 java.lang.String) STATIC call: android.text.TextUtils.isEmpty(java.lang.CharSequence):boolean A[Catch: all -> 0x0118, MD:(java.lang.CharSequence):boolean (c), WRAPPED] (LINE:268)
+          (r3v6 java.lang.String) from 0x0112: PHI (r3v5 java.lang.String) = (r3v4 java.lang.String), (r3v6 java.lang.String), (r3v7 java.lang.String) binds: [B:71:0x0111, B:70:0x010f, B:66:0x0104] A[DONT_GENERATE, DONT_INLINE]
+        	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
+        	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
+        	at jadx.core.dex.visitors.regions.TernaryMod.makeTernaryInsn(TernaryMod.java:125)
+        	at jadx.core.dex.visitors.regions.TernaryMod.processRegion(TernaryMod.java:62)
+        	at jadx.core.dex.visitors.regions.TernaryMod.enterRegion(TernaryMod.java:45)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:67)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at java.base/java.util.Collections$UnmodifiableCollection.forEach(Collections.java:1118)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at java.base/java.util.Collections$UnmodifiableCollection.forEach(Collections.java:1118)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at java.base/java.util.Collections$UnmodifiableCollection.forEach(Collections.java:1118)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at java.base/java.util.Collections$UnmodifiableCollection.forEach(Collections.java:1118)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.lambda$traverseInternal$0(DepthRegionTraversal.java:68)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:68)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverse(DepthRegionTraversal.java:19)
+        	at jadx.core.dex.visitors.regions.TernaryMod.process(TernaryMod.java:35)
+        	at jadx.core.dex.visitors.regions.IfRegionVisitor.process(IfRegionVisitor.java:34)
+        	at jadx.core.dex.visitors.regions.IfRegionVisitor.visit(IfRegionVisitor.java:30)
+        */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x00e9 A[Catch: all -> 0x0118, LOOP:1: B:61:0x00e7->B:62:0x00e9, LOOP_END, TryCatch #1 {all -> 0x0118, blocks: (B:11:0x001c, B:13:0x0026, B:15:0x0030, B:17:0x0036, B:18:0x003f, B:19:0x004c, B:21:0x0052, B:23:0x0058, B:25:0x0067, B:27:0x0091, B:30:0x006d, B:32:0x0073, B:34:0x0079, B:36:0x0083, B:43:0x005f, B:47:0x0096, B:49:0x009c, B:51:0x00a1, B:53:0x00a7, B:55:0x00ad, B:57:0x00b3, B:60:0x00da, B:62:0x00e9, B:66:0x0104, B:67:0x0112, B:69:0x0107, B:72:0x00c5, B:76:0x00cb, B:81:0x003b), top: B:10:0x001c }] */
+    /* JADX WARN: Removed duplicated region for block: B:65:0x0102  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static l68 d(android.content.Context r13) {
+        /*
+            Method dump skipped, instructions count: 294
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: yua.d(android.content.Context):l68");
+    }
+
+    public static ArrayList e(Context context, int[] iArr) {
+        boolean z;
+        int simState;
+        iArr[0] = 0;
+        ArrayList arrayList = new ArrayList();
+        try {
+            z = context.getPackageManager().hasSystemFeature("android.hardware.telephony");
+        } catch (Exception unused) {
+            z = false;
+        }
+        if (z) {
+            try {
+                TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
+                if (telephonyManager != null) {
+                    int activeModemCount = Build.VERSION.SDK_INT >= 30 ? telephonyManager.getActiveModemCount() : telephonyManager.getPhoneCount();
+                    int i = 0;
+                    boolean z2 = false;
+                    while (true) {
+                        if (i >= Math.max(1, activeModemCount)) {
+                            break;
+                        }
+                        int i2 = Build.VERSION.SDK_INT;
+                        if (i2 >= 26) {
+                            simState = telephonyManager.getSimState(i);
+                        } else {
+                            if (i == 0) {
+                                simState = telephonyManager.getSimState();
+                            }
+                            z2 = true;
+                            i++;
+                        }
+                        if (simState == 5) {
+                            iArr[0] = iArr[0] + 1;
+                            int f = i2 >= 29 ? f(context, i) : -1;
+                            if (f >= 0) {
+                                arrayList.add(b(telephonyManager, f, i, simState));
+                            }
+                            z2 = true;
+                        }
+                        i++;
+                    }
+                    if (z2 && context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+                        SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                        List<SubscriptionInfo> activeSubscriptionInfoList = subscriptionManager != null ? subscriptionManager.getActiveSubscriptionInfoList() : null;
+                        if (activeSubscriptionInfoList != null) {
+                            arrayList.clear();
+                            for (SubscriptionInfo subscriptionInfo : activeSubscriptionInfoList) {
+                                int simSlotIndex = subscriptionInfo.getSimSlotIndex();
+                                arrayList.add(b(telephonyManager, subscriptionInfo.getSubscriptionId(), simSlotIndex, (Build.VERSION.SDK_INT < 26 || simSlotIndex < 0) ? -1 : telephonyManager.getSimState(simSlotIndex)));
+                            }
+                            iArr[0] = Math.max(iArr[0], arrayList.size());
+                            z2 = false;
+                        }
+                    }
+                    while (arrayList.size() > 8) {
+                        arrayList.remove(arrayList.size() - 1);
+                    }
+                    iArr[0] = Math.min(iArr[0], 8);
+                    if (z2) {
+                    }
                 }
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+                return null;
+            } catch (Throwable th) {
+                cg4.g(th, true);
+                return null;
+            }
         }
+        return arrayList;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 0:
-                super.setAlpha(f);
-                ((cva) this.h).invalidate();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
+    public static int f(Context context, int i) {
+        int[] subscriptionIds;
+        if (Build.VERSION.SDK_INT >= 34) {
+            int subscriptionId = SubscriptionManager.getSubscriptionId(i);
+            if (SubscriptionManager.isValidSubscriptionId(subscriptionId)) {
+                return subscriptionId;
+            }
+            return -1;
         }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        switch (this.a) {
-            case 0:
-                super.setTranslationX(f);
-                ((cva) this.h).invalidate();
-                break;
-            default:
-                super.setTranslationX(f);
-                break;
+        SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+        if (subscriptionManager != null && (subscriptionIds = subscriptionManager.getSubscriptionIds(i)) != null && subscriptionIds.length > 0) {
+            return subscriptionIds[0];
         }
-    }
-
-    @Override // qb4
-    public final void u(int i, float f, float f2, rb4 rb4Var) {
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 0:
-                return drawable == ((Drawable) this.b) || drawable == ((Drawable) this.c) || super.verifyDrawable(drawable);
-            default:
-                return super.verifyDrawable(drawable);
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yua(cva cvaVar, Context context) {
-        super(context);
-        this.h = cvaVar;
-        f73 f73Var = f73.h;
-        this.e = new on0(0, this, f73Var, 380L, false);
-        this.f = new rb4(1, this, f73Var, 380L, 1.0f);
-        this.d = context.getDrawable(R.drawable.ic_ab_close).mutate();
-        d();
+        return -1;
     }
 }

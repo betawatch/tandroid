@@ -1,25 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class fnb implements u36 {
-    public static final fnb a = new fnb();
-    public static final mv8 b = new mv8("kotlin.String", lv8.f);
+public final class fnb {
+    public static final fnb e;
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
 
-    @Override // u36
-    public final void b(k40 k40Var, Object obj) {
-        String str = (String) obj;
-        str.getClass();
-        k40Var.k(str);
+    static {
+        fnb fnbVar = new fnb();
+        fnbVar.a = true;
+        fnbVar.b = true;
+        fnbVar.c = false;
+        fnbVar.d = false;
+        e = fnbVar;
+        fnbVar.a = true;
+        fnbVar.b = true;
+        fnbVar.c = false;
+        fnbVar.d = false;
     }
 
-    @Override // u36
-    public final Object c(awf awfVar) {
-        return awfVar.m();
-    }
-
-    @Override // u36
-    public final pha d() {
-        return b;
+    public static String a(String str, Class cls, boolean z) {
+        if (cls == null) {
+            return "ANONYMOUS";
+        }
+        if (cls.isArray()) {
+            Class<?> componentType = cls.getComponentType();
+            StringBuffer stringBuffer = new StringBuffer();
+            stringBuffer.append(a(componentType.getName(), componentType, z));
+            stringBuffer.append("[]");
+            return stringBuffer.toString();
+        }
+        if (!z) {
+            return str.replace('$', '.');
+        }
+        int lastIndexOf = str.lastIndexOf(46);
+        if (lastIndexOf != -1) {
+            str = str.substring(lastIndexOf + 1);
+        }
+        return str.replace('$', '.');
     }
 }

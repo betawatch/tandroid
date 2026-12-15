@@ -1,18 +1,19 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class ete implements iz7 {
+    public static final ete a = new ete();
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public abstract class ete {
-    public static int a(int i) {
-        if (i >= 100 || i < 0) {
-            return i;
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)));
+    }
+
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (aff.G == null) {
-            aff.G = new aff((byte) 15);
-        }
-        return Integer.parseInt(String.format(Locale.US, "%s%02d", zu2.l(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+        throw null;
     }
 }

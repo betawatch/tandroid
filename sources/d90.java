@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class d90 implements gz7 {
+public final class d90 implements iz7 {
     public static final d90 a = new d90();
     public static final se4 b = se4.c("eventType");
     public static final se4 c = se4.c("sessionData");
@@ -10,11 +10,11 @@ public final class d90 implements gz7 {
 
     @Override // m64
     public final void a(Object obj, Object obj2) {
-        aja ajaVar = (aja) obj;
-        hz7 hz7Var = (hz7) obj2;
-        ajaVar.getClass();
-        hz7Var.a(b, i84.b);
-        hz7Var.a(c, ajaVar.a);
-        hz7Var.a(d, ajaVar.b);
+        cja cjaVar = (cja) obj;
+        jz7 jz7Var = (jz7) obj2;
+        cjaVar.getClass();
+        jz7Var.a(b, i84.b);
+        jz7Var.a(c, cjaVar.a);
+        jz7Var.a(d, cjaVar.b);
     }
 }

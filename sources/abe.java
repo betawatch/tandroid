@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class abe implements gz7 {
-    public static final abe a = new abe();
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)));
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class abe extends c4 {
+    public static final Parcelable.Creator<abe> CREATOR = new m5e((byte) 23);
+    public final int a;
+    public final ArrayList b;
+
+    public abe(int i, ArrayList arrayList) {
+        this.a = i;
+        this.b = arrayList;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q9f.p(parcel, 3, this.b);
+        q9f.s(parcel, r);
     }
 }

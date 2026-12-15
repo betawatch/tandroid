@@ -2,14 +2,14 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class wc1 extends km0 {
     public final /* synthetic */ byte s;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wc1(int i, ayb aybVar) {
-        super(i, aybVar);
+    public /* synthetic */ wc1(int i, cyb cybVar) {
+        super(i, cybVar);
         this.s = (byte) 2;
     }
 
@@ -61,8 +61,8 @@ public final class wc1 extends km0 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wc1(ayb aybVar, int i, float f, byte b) {
-        super(aybVar, i, f);
+    public /* synthetic */ wc1(cyb cybVar, int i, float f, byte b) {
+        super(cybVar, i, f);
         this.s = b;
     }
 }

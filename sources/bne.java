@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class bne implements gz7 {
-    public static final bne a = new bne();
+public enum bne {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4);
 
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)));
-    }
+    public final byte a;
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    /* JADX WARN: Multi-variable type inference failed */
+    bne(int i) {
+        this.a = i;
     }
 }

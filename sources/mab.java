@@ -1,31 +1,41 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mab implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tbb b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class mab extends dk2 {
+    public static final /* synthetic */ yl4 h;
+    public static final /* synthetic */ yl4 n;
+    public long[] f;
 
-    public /* synthetic */ mab(tbb tbbVar, byte b) {
-        this.a = b;
-        this.b = tbbVar;
+    static {
+        sb4 sb4Var = new sb4(mab.class, "StaticChunkOffsetBox.java");
+        h = sb4Var.e(sb4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
+        n = sb4Var.e(sb4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        tbb tbbVar = this.b;
-        switch (b) {
-            case 0:
-                tbbVar.j0(tLObject);
-                break;
-            default:
-                tbbVar.k0(tLObject);
-                break;
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = r6e.a(k1f.g(byteBuffer));
+        this.f = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.f[i] = k1f.g(byteBuffer);
         }
+    }
+
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.f.length);
+        for (long j : this.f) {
+            byteBuffer.putInt((int) j);
+        }
+    }
+
+    @Override // z1
+    public final long getContentSize() {
+        return (this.f.length << 2) + 8;
     }
 }

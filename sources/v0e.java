@@ -1,10 +1,67 @@
 // default package
 
-import java.util.Collection;
-import java.util.Set;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public interface v0e extends Collection {
-    Set zza();
+public abstract class v0e {
+    public boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
+        synchronized (u2Var) {
+            if (u2Var.b != l2Var) {
+                return false;
+            }
+            u2Var.b = l2Var2;
+            return true;
+        }
+    }
+
+    public boolean b(u2 u2Var, Object obj, Object obj2) {
+        synchronized (u2Var) {
+            if (u2Var.a != obj) {
+                return false;
+            }
+            u2Var.a = obj2;
+            return true;
+        }
+    }
+
+    public boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
+        synchronized (u2Var) {
+            if (u2Var.c != t2Var) {
+                return false;
+            }
+            u2Var.c = t2Var2;
+            return true;
+        }
+    }
+
+    public l2 d(u2 u2Var) {
+        l2 l2Var;
+        l2 l2Var2 = l2.d;
+        synchronized (u2Var) {
+            l2Var = u2Var.b;
+            if (l2Var != l2Var2) {
+                u2Var.b = l2Var2;
+            }
+        }
+        return l2Var;
+    }
+
+    public t2 e(u2 u2Var) {
+        t2 t2Var;
+        t2 t2Var2 = t2.c;
+        synchronized (u2Var) {
+            t2Var = u2Var.c;
+            if (t2Var != t2Var2) {
+                u2Var.c = t2Var2;
+            }
+        }
+        return t2Var;
+    }
+
+    public void f(t2 t2Var, t2 t2Var2) {
+        t2Var.b = t2Var2;
+    }
+
+    public void g(t2 t2Var, Thread thread) {
+        t2Var.a = thread;
+    }
 }

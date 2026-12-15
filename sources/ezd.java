@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ezd extends Throwable {
-    public final /* synthetic */ byte a;
+public final class ezd {
+    public static final ezd c;
+    public static final ezd d;
+    public final boolean a;
+    public final RuntimeException b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ezd(String str, byte b) {
-        super(str);
-        this.a = b;
+    static {
+        if (wzd.f) {
+            d = null;
+            c = null;
+        } else {
+            d = new ezd(false, null);
+            c = new ezd(true, null);
+        }
     }
 
-    @Override // java.lang.Throwable
-    public final Throwable fillInStackTrace() {
-        byte b = this.a;
-        return this;
+    public ezd(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

@@ -5,7 +5,7 @@ import android.graphics.RectF;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class m extends la4 {
     public final int[] o;
@@ -65,7 +65,7 @@ public final class m extends la4 {
         ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
         if (i == 1) {
             v4Var.h(chatActivityEnterView.H4);
-            v4Var.o(ii6.M0(2131745274, "Send"));
+            v4Var.o(ki6.M0(2131745274, "Send"));
             return;
         }
         if (i == 2) {
@@ -73,7 +73,7 @@ public final class m extends la4 {
             RectF rectF = chatActivityEnterView.G4;
             rect2.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
             v4Var.h(chatActivityEnterView.I4);
-            v4Var.o(ii6.M0(2131744401, null));
+            v4Var.o(ki6.M0(2131744401, null));
             return;
         }
         if (i != 3 || chatActivityEnterView.C2 == null) {
@@ -91,6 +91,6 @@ public final class m extends la4 {
             rect3.offset(-iArr[0], -iArr[1]);
             v4Var.h(rect3);
         }
-        v4Var.o(ii6.M0(2131752564, "Cancel"));
+        v4Var.o(ki6.M0(2131752564, "Cancel"));
     }
 }

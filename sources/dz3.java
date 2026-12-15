@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class dz3 extends qb6 {
+public final class dz3 extends sb6 {
     public final /* synthetic */ byte q;
     public final /* synthetic */ Object r;
 
@@ -15,7 +15,7 @@ public final class dz3 extends qb6 {
         this.r = obj;
     }
 
-    @Override // qb6, bh9
+    @Override // sb6, dh9
     public final void e() {
         byte b = this.q;
         Object obj = this.r;
@@ -27,12 +27,12 @@ public final class dz3 extends qb6 {
                 ((p54) obj).g0 = true;
                 break;
             case 4:
-                ((naa) obj).y1 = true;
+                ((paa) obj).y1 = true;
                 break;
         }
     }
 
-    @Override // qb6
+    @Override // sb6
     public final void i() {
         byte b = this.q;
         Object obj = this.r;
@@ -47,13 +47,13 @@ public final class dz3 extends qb6 {
                 ((q34) obj).Q.g0 = false;
                 break;
             case 3:
-                ((a9a) obj).R.y1 = false;
+                ((c9a) obj).R.y1 = false;
                 break;
             case 4:
-                ((naa) obj).y1 = false;
+                ((paa) obj).y1 = false;
                 break;
             default:
-                ((a9a) obj).R.y1 = false;
+                ((c9a) obj).R.y1 = false;
                 break;
         }
     }

@@ -17,9 +17,9 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public class UserInfoActivity extends vjc implements ov7 {
+public class UserInfoActivity extends xjc implements qv7 {
     public String F;
     public String G;
     public String H;
@@ -34,22 +34,22 @@ public class UserInfoActivity extends vjc implements ov7 {
     public int bioRow;
     public int birthdayRow;
     public int channelRow;
-    public jlc e;
-    public jlc f;
+    public llc e;
+    public llc f;
     public int firstNameRow;
-    public jlc h;
+    public llc h;
     public int lastNameRow;
     public int logoutRow;
     public int numberRow;
     public CharSequence r;
     public SpannableStringBuilder s;
     public int usernameRow;
-    public fva x;
+    public hva x;
     public za y;
     public int n = TLObject.FLAG_31;
     public ArrayList w = new ArrayList();
     public final ArrayList E = new ArrayList();
-    public final klc O = new klc(this.currentAccount);
+    public final mlc O = new mlc(this.currentAccount);
     public boolean Q = false;
     public int R = -4;
 
@@ -61,21 +61,21 @@ public class UserInfoActivity extends vjc implements ov7 {
             Calendar calendar = Calendar.getInstance();
             calendar.set(2, tL_birthday.month - 1);
             calendar.set(5, tL_birthday.day);
-            return ii6.D0().p0().format(calendar.getTimeInMillis());
+            return ki6.D0().p0().format(calendar.getTimeInMillis());
         }
         Calendar calendar2 = Calendar.getInstance();
         calendar2.set(1, tL_birthday.year);
         calendar2.set(2, tL_birthday.month - 1);
         calendar2.set(5, tL_birthday.day);
-        return ii6.D0().n0().format(calendar2.getTimeInMillis());
+        return ki6.D0().n0().format(calendar2.getTimeInMillis());
     }
 
     public static boolean f0(TL_account.TL_birthday tL_birthday, TL_account.TL_birthday tL_birthday2) {
         return (tL_birthday == null) != (tL_birthday2 != null) && (tL_birthday == null || (tL_birthday.day == tL_birthday2.day && tL_birthday.month == tL_birthday2.month && tL_birthday.year == tL_birthday2.year));
     }
 
-    @Override // vjc
-    public final void a0(ArrayList arrayList, tjc tjcVar) {
+    @Override // xjc
+    public final void a0(ArrayList arrayList, vjc vjcVar) {
         ArrayList arrayList2;
         ArrayList v;
         this.addAccountRow = -1;
@@ -83,42 +83,42 @@ public class UserInfoActivity extends vjc implements ov7 {
         ArrayList arrayList3 = this.E;
         arrayList3.clear();
         for (int i = 0; i < 4; i++) {
-            if (glc.h(i).o() && this.currentAccount != i) {
+            if (ilc.h(i).o() && this.currentAccount != i) {
                 arrayList3.add(Integer.valueOf(i));
             }
         }
-        Collections.sort(arrayList3, new ona((byte) 16));
-        arrayList.add(iic.v(ii6.M0(2131751183, null)));
+        Collections.sort(arrayList3, new qna((byte) 16));
+        arrayList.add(kic.v(ki6.M0(2131751183, null)));
         this.firstNameRow = arrayList.size();
-        arrayList.add(iic.k(this.e));
+        arrayList.add(kic.k(this.e));
         this.lastNameRow = arrayList.size();
-        arrayList.add(iic.k(this.f));
-        arrayList.add(iic.D(-1, null));
+        arrayList.add(kic.k(this.f));
+        arrayList.add(kic.D(-1, null));
         this.bioRow = arrayList.size();
-        arrayList.add(iic.k(this.h));
-        arrayList.add(iic.E(this.r));
+        arrayList.add(kic.k(this.h));
+        arrayList.add(kic.E(this.r));
         TLRPC.User f = getUserConfig().f();
-        arrayList.add(iic.v(ii6.M0(2131751292, null)));
+        arrayList.add(kic.v(ki6.M0(2131751292, null)));
         if (f != null) {
             this.numberRow = arrayList.size();
-            arrayList.add(wka.i(7, -11154873, -14175180, R.drawable.settings_calls, l4c.k(new StringBuilder("+"), f.phone, wf8.g()), ii6.M0(2131743816, null), null));
+            arrayList.add(yka.i(7, -11154873, -14175180, R.drawable.settings_calls, n4c.k(new StringBuilder("+"), f.phone, yf8.g()), ki6.M0(2131743816, null), null));
         }
         this.usernameRow = arrayList.size();
-        if (tlc.p(f) != null) {
-            arrayList.add(wka.i(8, -1007845, -1996271, R.drawable.filled_chatlist_mention, "@" + tlc.p(f), ii6.M0(2131743232, null), null));
+        if (wlc.p(f) != null) {
+            arrayList.add(yka.i(8, -1007845, -1996271, R.drawable.filled_chatlist_mention, "@" + wlc.p(f), ki6.M0(2131743232, null), null));
         } else {
-            arrayList.add(wka.i(8, -1007845, -1996271, R.drawable.filled_chatlist_mention, ii6.M0(2131754356, null), null, null));
+            arrayList.add(yka.i(8, -1007845, -1996271, R.drawable.filled_chatlist_mention, ki6.M0(2131754356, null), null, null));
         }
         this.birthdayRow = arrayList.size();
         TL_account.TL_birthday tL_birthday = this.K;
         if (tL_birthday != null) {
-            arrayList.add(wka.i(9, -14899731, -15431455, R.drawable.filled_birthday, e0(tL_birthday), ii6.M0(2131751762, null), null));
+            arrayList.add(yka.i(9, -14899731, -15431455, R.drawable.filled_birthday, e0(tL_birthday), ki6.M0(2131751762, null), null));
         } else {
-            arrayList.add(wka.i(9, -14899731, -15431455, R.drawable.filled_birthday, ii6.M0(2131754457, null), null, null));
+            arrayList.add(yka.i(9, -14899731, -15431455, R.drawable.filled_birthday, ki6.M0(2131754457, null), null, null));
         }
         byte b = 2;
         if (!getContactsController().t(11) && (v = getContactsController().v(11)) != null && this.s == null) {
-            String M0 = ii6.M0(2131751200, null);
+            String M0 = ki6.M0(2131751200, null);
             if (!v.isEmpty()) {
                 int i2 = 0;
                 while (true) {
@@ -126,34 +126,34 @@ public class UserInfoActivity extends vjc implements ov7 {
                         break;
                     }
                     if (v.get(i2) instanceof TLRPC.TL_privacyValueAllowContacts) {
-                        M0 = ii6.M0(2131751200, null);
+                        M0 = ki6.M0(2131751200, null);
                         break;
                     }
                     if ((v.get(i2) instanceof TLRPC.TL_privacyValueAllowAll) || (v.get(i2) instanceof TLRPC.TL_privacyValueDisallowAll)) {
-                        M0 = ii6.M0(2131751201, null);
+                        M0 = ki6.M0(2131751201, null);
                     }
                     i2++;
                 }
             }
-            this.s = bm.G2(bm.Q2(M0, -1, 0, new hlc(this, b), null), true);
+            this.s = bm.G2(bm.Q2(M0, -1, 0, new jlc(this, b), null), true);
         }
-        arrayList.add(iic.E(this.s));
+        arrayList.add(kic.E(this.s));
         this.channelRow = arrayList.size();
         if (this.L == null) {
-            arrayList.add(wka.i(3, -1007845, -1996271, R.drawable.msg_filled_menu_channels, ii6.M0(2131751190, null), null, ii6.M0(2131751195, null)));
+            arrayList.add(yka.i(3, -1007845, -1996271, R.drawable.msg_filled_menu_channels, ki6.M0(2131751190, null), null, ki6.M0(2131751195, null)));
         } else {
-            arrayList.add(wka.i(3, -1007845, -1996271, R.drawable.msg_filled_menu_channels, ii6.M0(2131751190, null), this.L.title, null));
+            arrayList.add(yka.i(3, -1007845, -1996271, R.drawable.msg_filled_menu_channels, ki6.M0(2131751190, null), this.L.title, null));
         }
         if (this.M) {
-            arrayList.add(wka.i(4, -881871, -1940716, R.drawable.filled_premium_hours, ii6.M0(2131751186, null), null, null));
+            arrayList.add(yka.i(4, -881871, -1940716, R.drawable.filled_premium_hours, ki6.M0(2131751186, null), null, null));
         }
         if (this.N) {
-            arrayList.add(wka.i(5, -765355, -2148011, R.drawable.filled_location, ii6.M0(2131751184, null), null, null));
+            arrayList.add(yka.i(5, -765355, -2148011, R.drawable.filled_location, ki6.M0(2131751184, null), null, null));
         }
         ArrayList arrayList4 = this.w;
         if (arrayList4 == null || arrayList4.isEmpty()) {
             arrayList2 = arrayList3;
-            arrayList.add(wka.i(6, -3903756, -6335009, R.drawable.premium_ai_editor, yub.b(ii6.M0(2131751189, null)), null, null));
+            arrayList.add(yka.i(6, -3903756, -6335009, R.drawable.premium_ai_editor, avb.b(ki6.M0(2131751189, null)), null, null));
         } else {
             StringBuilder sb = new StringBuilder();
             ArrayList arrayList5 = this.w;
@@ -163,25 +163,25 @@ public class UserInfoActivity extends vjc implements ov7 {
                 Object obj = arrayList5.get(i3);
                 i3++;
                 ArrayList arrayList6 = arrayList3;
-                TLRPC.User X1 = mj7.s1(this.currentAccount).X1(Long.valueOf(((TL_account.TL_connectedBot) obj).bot_id));
+                TLRPC.User X1 = oj7.s1(this.currentAccount).X1(Long.valueOf(((TL_account.TL_connectedBot) obj).bot_id));
                 if (X1 != null) {
                     if (sb.length() > 0) {
                         sb.append(", ");
                     }
-                    sb.append(tlc.r(X1));
+                    sb.append(wlc.r(X1));
                 }
                 arrayList3 = arrayList6;
             }
             arrayList2 = arrayList3;
-            arrayList.add(wka.i(6, -3903756, -6335009, R.drawable.premium_ai_editor, ii6.M0(2131751189, null), sb, null));
+            arrayList.add(yka.i(6, -3903756, -6335009, R.drawable.premium_ai_editor, ki6.M0(2131751189, null), sb, null));
         }
-        arrayList.add(iic.D(-3, ii6.M0(2131751188, null)));
-        boolean z = glc.c() < 4;
+        arrayList.add(kic.D(-3, ki6.M0(2131751188, null)));
+        boolean z = ilc.c() < 4;
         if (z) {
             this.addAccountRow = arrayList.size();
-            String M02 = ii6.M0(2131754477, null);
-            int i4 = llc.b;
-            iic M = iic.M(llc.class);
+            String M02 = ki6.M0(2131754477, null);
+            int i4 = nlc.b;
+            kic M = kic.M(nlc.class);
             M.d = 10;
             M.k = R.drawable.outline_add_account;
             M.m = M02;
@@ -192,28 +192,28 @@ public class UserInfoActivity extends vjc implements ov7 {
         }
         if (!arrayList2.isEmpty()) {
             if (!z) {
-                arrayList.add(iic.v(ii6.M0(2131745126, null)));
+                arrayList.add(kic.v(ki6.M0(2131745126, null)));
             }
             for (int i5 = 0; i5 < arrayList2.size(); i5++) {
                 int intValue = ((Integer) arrayList2.get(i5)).intValue();
-                int i6 = uka.b;
-                iic M2 = iic.M(uka.class);
+                int i6 = wka.b;
+                kic M2 = kic.M(wka.class);
                 M2.d = i5;
                 M2.A = intValue;
                 arrayList.add(M2);
             }
-            if (glc.n()) {
-                arrayList.add(iic.E(null));
+            if (ilc.n()) {
+                arrayList.add(kic.E(null));
             } else {
                 byte b2 = 3;
-                int max = Math.max(0, (glc.n() ? 5 : 3) - glc.c());
-                arrayList.add(iic.E(TextUtils.concat(max > 0 ? ii6.H(',', "AddAccountInfo1", max).concat(" ") : "", bm.Q2(ii6.H(',', "AddAccountInfo2", glc.n() ? 5 : 3), -1, 0, new hlc(this, b2), null))));
+                int max = Math.max(0, (ilc.n() ? 5 : 3) - ilc.c());
+                arrayList.add(kic.E(TextUtils.concat(max > 0 ? ki6.H(',', "AddAccountInfo1", max).concat(" ") : "", bm.Q2(ki6.H(',', "AddAccountInfo2", ilc.n() ? 5 : 3), -1, 0, new jlc(this, b2), null))));
             }
         }
         this.logoutRow = arrayList.size();
-        String M03 = ii6.M0(2131748461, null);
-        int i7 = llc.b;
-        iic M3 = iic.M(llc.class);
+        String M03 = ki6.M0(2131748461, null);
+        int i7 = nlc.b;
+        kic M3 = kic.M(nlc.class);
         M3.d = 11;
         M3.k = R.drawable.msg_leave;
         M3.m = M03;
@@ -221,45 +221,45 @@ public class UserInfoActivity extends vjc implements ov7 {
         M3.A = 0;
         M3.s = true;
         arrayList.add(M3);
-        arrayList.add(iic.D(-4, null));
+        arrayList.add(kic.D(-4, null));
     }
 
-    @Override // vjc
+    @Override // xjc
     public final CharSequence b0() {
-        return ii6.M0(2131751293, null);
+        return ki6.M0(2131751293, null);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // vjc
-    public final void c0(iic iicVar, View view) {
+    @Override // xjc
+    public final void c0(kic kicVar, View view) {
         int i = 0;
         Object[] objArr = 0;
         Integer num = null;
-        if (iicVar.d == 10) {
+        if (kicVar.d == 10) {
             for (int i2 = 3; i2 >= 0; i2--) {
-                if (!glc.h(i2).o()) {
+                if (!ilc.h(i2).o()) {
                     i++;
                     if (num == null) {
                         num = Integer.valueOf(i2);
                     }
                 }
             }
-            if (!glc.n()) {
+            if (!ilc.n()) {
                 i--;
             }
             if (i > 0 && num != null) {
-                presentFragment(new lo6(num.intValue()));
+                presentFragment(new no6(num.intValue()));
                 return;
             } else {
-                if (glc.n()) {
+                if (ilc.n()) {
                     return;
                 }
-                showDialog(new cb6(7, this.currentAccount, null, getParentActivity(), this));
+                showDialog(new eb6(7, this.currentAccount, null, getParentActivity(), this));
                 return;
             }
         }
-        if (iicVar.J(uka.class)) {
-            int i3 = iicVar.A;
+        if (kicVar.J(wka.class)) {
+            int i3 = kicVar.A;
             LaunchActivity launchActivity = LaunchActivity.I1;
             if (launchActivity != null) {
                 launchActivity.N0(i3);
@@ -267,14 +267,14 @@ public class UserInfoActivity extends vjc implements ov7 {
             }
             return;
         }
-        int i4 = iicVar.d;
+        int i4 = kicVar.d;
         byte b = 1;
         if (i4 == 1 || i4 == 9) {
             Activity parentActivity = getParentActivity();
-            String M0 = ii6.M0(2131751197, null);
-            String M02 = ii6.M0(2131751202, null);
+            String M0 = ki6.M0(2131751197, null);
+            String M02 = ki6.M0(2131751202, null);
             TL_account.TL_birthday tL_birthday = this.K;
-            showDialog((vy0) dk.l(parentActivity, M0, M02, tL_birthday, new ilc(this, objArr == true ? 1 : 0), null, false, tL_birthday != null, getResourceProvider()).a);
+            showDialog((vy0) dk.l(parentActivity, M0, M02, tL_birthday, new klc(this, objArr == true ? 1 : 0), null, false, tL_birthday != null, getResourceProvider()).a);
             return;
         }
         if (i4 == 2) {
@@ -288,15 +288,15 @@ public class UserInfoActivity extends vjc implements ov7 {
         }
         if (i4 == 3) {
             TLRPC.Chat chat = this.L;
-            presentFragment(new mj2(this.O, chat == null ? 0L : chat.id, new ilc(this, b)));
+            presentFragment(new mj2(this.O, chat == null ? 0L : chat.id, new klc(this, b)));
             return;
         }
         if (i4 == 5) {
-            presentFragment(new nj6());
+            presentFragment(new pj6());
             return;
         }
         if (i4 == 4) {
-            presentFragment(new j28());
+            presentFragment(new m28());
             return;
         }
         if (i4 == 6) {
@@ -308,57 +308,57 @@ public class UserInfoActivity extends vjc implements ov7 {
         } else if (i4 == 8) {
             presentFragment(new ig1(null));
         } else if (i4 == 11) {
-            presentFragment(new po6(null));
+            presentFragment(new ro6(null));
         }
     }
 
-    @Override // vjc, org.telegram.ui.ActionBar.e
+    @Override // xjc, org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
         setHasOwnBackground(true);
-        jlc jlcVar = new jlc(this, context, ii6.M0(2131751187, null), this.resourceProvider, (byte) 0);
-        this.e = jlcVar;
-        jlcVar.setDivider(true);
-        jlc jlcVar2 = this.e;
-        jlcVar2.getClass();
-        jlcVar2.d(new e92(jlcVar2, (byte) 1));
-        jlc jlcVar3 = new jlc(this, context, ii6.M0(2131751185, null), this.resourceProvider, (byte) 1);
-        this.f = jlcVar3;
-        jlcVar3.d(new e92(jlcVar3, (byte) 1));
-        String M0 = ii6.M0(2131751213, null);
-        mj7 messagesController = getMessagesController();
+        llc llcVar = new llc(this, context, ki6.M0(2131751187, null), this.resourceProvider, (byte) 0);
+        this.e = llcVar;
+        llcVar.setDivider(true);
+        llc llcVar2 = this.e;
+        llcVar2.getClass();
+        llcVar2.d(new e92(llcVar2, (byte) 1));
+        llc llcVar3 = new llc(this, context, ki6.M0(2131751185, null), this.resourceProvider, (byte) 1);
+        this.f = llcVar3;
+        llcVar3.d(new e92(llcVar3, (byte) 1));
+        String M0 = ki6.M0(2131751213, null);
+        oj7 messagesController = getMessagesController();
         boolean p = messagesController.getUserConfig().p();
         gs gsVar = messagesController.n4;
-        jlc jlcVar4 = new jlc(this, context, M0, (p ? gsVar.u1 : gsVar.t1).f(), this.resourceProvider);
-        this.h = jlcVar4;
-        jlcVar4.setShowLimitWhenEmpty(true);
+        llc llcVar4 = new llc(this, context, M0, (p ? gsVar.u1 : gsVar.t1).f(), this.resourceProvider);
+        this.h = llcVar4;
+        llcVar4.setShowLimitWhenEmpty(true);
         k0();
-        this.r = bm.Q2(ii6.M0(2131751212, null), -1, 0, new hlc(this, (byte) 0), null);
+        this.r = bm.Q2(ki6.M0(2131751212, null), -1, 0, new jlc(this, (byte) 0), null);
         super.createView(context);
         za zaVar = this.a;
         this.y = zaVar;
         zaVar.y1();
         this.y.setSectionsDrawBackground(true);
         this.y.setClipToPadding(false);
-        gr5 gr5Var = this.parentLayout;
-        if (gr5Var != null && ((ActionBarLayout) gr5Var).U0) {
+        ir5 ir5Var = this.parentLayout;
+        if (ir5Var != null && ((ActionBarLayout) ir5Var).U0) {
             this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_close);
         }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new pw8(this, (byte) 25));
-        this.x = this.simpleActionBar.C(1, ii6.M0(2131745586, null), null, null);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new rw8(this, (byte) 25));
+        this.x = this.simpleActionBar.C(1, ki6.M0(2131745586, null), null, null);
         g0(false);
         j0();
         return this.fragmentView;
     }
 
-    @Override // vjc
-    public final boolean d0(iic iicVar, View view) {
+    @Override // xjc
+    public final boolean d0(kic kicVar, View view) {
         return false;
     }
 
-    @Override // ov7
+    @Override // qv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         ArrayList<TL_account.TL_connectedBot> arrayList;
-        if (i == sv7.G0) {
+        if (i == uv7.G0) {
             j0();
             return;
         }
@@ -370,7 +370,7 @@ public class UserInfoActivity extends vjc implements ov7 {
             }
             return;
         }
-        if (i == sv7.m0) {
+        if (i == uv7.m0) {
             k0();
             za zaVar2 = this.y;
             if (zaVar2 != null) {
@@ -379,7 +379,7 @@ public class UserInfoActivity extends vjc implements ov7 {
             }
             return;
         }
-        if (i == sv7.d4) {
+        if (i == uv7.d4) {
             TL_account.connectedBots connectedbots = h51.a(this.currentAccount).c;
             if (connectedbots == null || (arrayList = connectedbots.connected_bots) == null) {
                 arrayList = new ArrayList<>();
@@ -423,7 +423,7 @@ public class UserInfoActivity extends vjc implements ov7 {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final eg9 getListViewForSimpleGlass() {
+    public final gg9 getListViewForSimpleGlass() {
         return this.y;
     }
 
@@ -432,7 +432,7 @@ public class UserInfoActivity extends vjc implements ov7 {
         if (tL_error == null) {
             if (tLObject2 instanceof TLRPC.TL_boolFalse) {
                 this.x.b(false);
-                l4c.x(null, 2131743437, m41.b0(this), null);
+                n4c.x(null, 2131743437, m41.b0(this), null);
                 return;
             }
             this.Q = true;
@@ -450,11 +450,11 @@ public class UserInfoActivity extends vjc implements ov7 {
             m41.e0(tL_error);
         } else if (getParentActivity() != null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, getParentActivity());
-            String M0 = ii6.M0(2131746496, null);
+            String M0 = ki6.M0(2131746496, null);
             de deVar = alertDialog$Builder.a;
             deVar.S = M0;
-            deVar.U = ii6.M0(2131746497, null);
-            alertDialog$Builder.j(ii6.M0(2131747473, null), null);
+            deVar.U = ki6.M0(2131746497, null);
+            alertDialog$Builder.j(ki6.M0(2131747473, null), null);
             showDialog(deVar);
         }
         if (z) {
@@ -475,10 +475,10 @@ public class UserInfoActivity extends vjc implements ov7 {
         }
         if (z && TextUtils.isEmpty(this.e.getText())) {
             gy0.E.a();
-            jlc jlcVar = this.e;
+            llc llcVar = this.e;
             int i = -this.R;
             this.R = i;
-            bm.D3(i, jlcVar, null);
+            bm.D3(i, llcVar, null);
             return;
         }
         this.x.b(true);
@@ -523,13 +523,13 @@ public class UserInfoActivity extends vjc implements ov7 {
             }
             arrayList.add(updatebirthday);
             getMessagesController().j2();
-            sv7.f(this.currentAccount).k(sv7.l5, new Object[0]);
+            uv7.f(this.currentAccount).k(uv7.l5, new Object[0]);
         }
         long j = this.J;
         TLRPC.Chat chat = this.L;
         if (j != (chat != null ? chat.id : 0L)) {
             TL_account.updatePersonalChannel updatepersonalchannel = new TL_account.updatePersonalChannel();
-            updatepersonalchannel.channel = mj7.i1(this.L);
+            updatepersonalchannel.channel = oj7.i1(this.L);
             TLRPC.Chat chat2 = this.L;
             int i4 = Y1.flags;
             if (chat2 != null) {
@@ -563,9 +563,9 @@ public class UserInfoActivity extends vjc implements ov7 {
         UserInfoActivity userInfoActivity2 = this;
         userInfoActivity2.getMessagesStorage().p2(Y1, false);
         userInfoActivity2.getUserConfig().u(true);
-        sv7.f(userInfoActivity2.currentAccount).k(sv7.l0, new Object[0]);
-        sv7 f2 = sv7.f(userInfoActivity2.currentAccount);
-        int i6 = mj7.w5;
+        uv7.f(userInfoActivity2.currentAccount).k(uv7.l0, new Object[0]);
+        uv7 f2 = uv7.f(userInfoActivity2.currentAccount);
+        int i6 = oj7.w5;
         f2.k(2, 1);
     }
 
@@ -575,7 +575,7 @@ public class UserInfoActivity extends vjc implements ov7 {
     }
 
     public final void j0() {
-        tjc tjcVar;
+        vjc vjcVar;
         if (this.P) {
             return;
         }
@@ -591,18 +591,18 @@ public class UserInfoActivity extends vjc implements ov7 {
         if (user == null) {
             return;
         }
-        jlc jlcVar = this.e;
+        llc llcVar = this.e;
         String str = user.first_name;
         this.F = str;
-        jlcVar.setText(str);
-        jlc jlcVar2 = this.f;
+        llcVar.setText(str);
+        llc llcVar2 = this.f;
         String str2 = user.last_name;
         this.G = str2;
-        jlcVar2.setText(str2);
-        jlc jlcVar3 = this.h;
+        llcVar2.setText(str2);
+        llc llcVar3 = this.h;
         String str3 = Y1.about;
         this.H = str3;
-        jlcVar3.setText(str3);
+        llcVar3.setText(str3);
         TL_account.TL_birthday tL_birthday = Y1.birthday;
         this.I = tL_birthday;
         this.K = tL_birthday;
@@ -617,8 +617,8 @@ public class UserInfoActivity extends vjc implements ov7 {
         this.N = Y1.business_location != null;
         g0(true);
         za zaVar = this.y;
-        if (zaVar != null && (tjcVar = zaVar.h3) != null) {
-            tjcVar.O(true);
+        if (zaVar != null && (vjcVar = zaVar.h3) != null) {
+            vjcVar.O(true);
         }
         this.P = true;
     }
@@ -634,16 +634,16 @@ public class UserInfoActivity extends vjc implements ov7 {
         int hash;
         za zaVar;
         int i = this.n;
-        jlc jlcVar = this.h;
+        llc llcVar = this.h;
         byte b = 0;
-        if (jlcVar == null || TextUtils.isEmpty(jlcVar.getText())) {
-            this.r = ii6.M0(2131751212, null);
+        if (llcVar == null || TextUtils.isEmpty(llcVar.getText())) {
+            this.r = ki6.M0(2131751212, null);
             hash = Objects.hash(0);
             this.n = hash;
         } else {
             ArrayList v = getContactsController().v(9);
             if (v == null) {
-                this.r = ii6.M0(2131748497, null);
+                this.r = ki6.M0(2131748497, null);
                 hash = Objects.hash(1);
                 this.n = hash;
             } else {
@@ -698,29 +698,29 @@ public class UserInfoActivity extends vjc implements ov7 {
                 int i7 = (c == 0 || (c == 65535 && i2 > 0)) ? 0 : (c == 2 || (c == 65535 && i2 > 0 && i3 > 0)) ? 2 : (c == 1 || (c == 65535 && i3 > 0)) ? 1 : -1;
                 if (i7 == 0) {
                     if (i2 <= 0) {
-                        this.r = bm.G2(bm.Q2(ii6.M0(2131751209, null), -1, 0, new hlc(this, b), null), true);
+                        this.r = bm.G2(bm.Q2(ki6.M0(2131751209, null), -1, 0, new jlc(this, b), null), true);
                     } else {
-                        this.r = bm.G2(bm.Q2(ii6.a0(null, null, 2131751208, Integer.valueOf(i2)), -1, 0, new hlc(this, b), null), true);
+                        this.r = bm.G2(bm.Q2(ki6.a0(null, null, 2131751208, Integer.valueOf(i2)), -1, 0, new jlc(this, b), null), true);
                     }
                 } else if (i7 == 2) {
                     if (i2 > 0 || i3 > 0) {
-                        String j = i3 > 0 ? qs9.j(i3, "+") : "";
+                        String j = i3 > 0 ? ss9.j(i3, "+") : "";
                         if (i2 > 0) {
                             if (j.length() > 0) {
                                 j = j.concat(", ");
                             }
                             j = j + "-" + i2;
                         }
-                        this.r = bm.G2(bm.Q2(ii6.a0(null, null, 2131751210, j), -1, 0, new hlc(this, b), null), true);
+                        this.r = bm.G2(bm.Q2(ki6.a0(null, null, 2131751210, j), -1, 0, new jlc(this, b), null), true);
                     } else {
-                        this.r = bm.G2(bm.Q2(ii6.M0(2131751211, null), -1, 0, new hlc(this, b), null), true);
+                        this.r = bm.G2(bm.Q2(ki6.M0(2131751211, null), -1, 0, new jlc(this, b), null), true);
                     }
                 } else if (i7 != 0) {
-                    this.r = bm.Q2(ii6.M0(2131751205, null), -1, 0, new hlc(this, b), null);
+                    this.r = bm.Q2(ki6.M0(2131751205, null), -1, 0, new jlc(this, b), null);
                 } else if (i3 <= 0) {
-                    this.r = bm.G2(bm.Q2(ii6.M0(2131751207, null), -1, 0, new hlc(this, b), null), true);
+                    this.r = bm.G2(bm.Q2(ki6.M0(2131751207, null), -1, 0, new jlc(this, b), null), true);
                 } else {
-                    this.r = bm.G2(bm.Q2(ii6.a0(null, null, 2131751206, Integer.valueOf(i3)), -1, 0, new hlc(this, b), null), true);
+                    this.r = bm.G2(bm.Q2(ki6.a0(null, null, 2131751206, Integer.valueOf(i3)), -1, 0, new jlc(this, b), null), true);
                 }
                 hash = Objects.hash(Integer.valueOf(i7 + 10), Integer.valueOf(i3), Integer.valueOf(i2));
                 this.n = hash;
@@ -734,10 +734,10 @@ public class UserInfoActivity extends vjc implements ov7 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, sv7.G0);
-        getNotificationCenter().b(this, sv7.m0);
+        getNotificationCenter().b(this, uv7.G0);
+        getNotificationCenter().b(this, uv7.m0);
         getNotificationCenter().b(this, 2);
-        getNotificationCenter().b(this, sv7.d4);
+        getNotificationCenter().b(this, uv7.d4);
         getContactsController().D(false);
         h51.a(this.currentAccount).c(null);
         return super.onFragmentCreate();
@@ -745,10 +745,10 @@ public class UserInfoActivity extends vjc implements ov7 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, sv7.G0);
-        getNotificationCenter().n(this, sv7.m0);
+        getNotificationCenter().n(this, uv7.G0);
+        getNotificationCenter().n(this, uv7.m0);
         getNotificationCenter().n(this, 2);
-        getNotificationCenter().n(this, sv7.d4);
+        getNotificationCenter().n(this, uv7.d4);
         super.onFragmentDestroy();
         if (this.Q) {
             return;
@@ -759,14 +759,14 @@ public class UserInfoActivity extends vjc implements ov7 {
     @Override // org.telegram.ui.ActionBar.e
     public final void onResume() {
         super.onResume();
-        klc klcVar = this.O;
-        klcVar.b = false;
-        klcVar.e.add(new hlc(this, (byte) 1));
-        if (!klcVar.b && !klcVar.c) {
-            klcVar.c = true;
+        mlc mlcVar = this.O;
+        mlcVar.b = false;
+        mlcVar.e.add(new jlc(this, (byte) 1));
+        if (!mlcVar.b && !mlcVar.c) {
+            mlcVar.c = true;
             TLRPC.TL_channels_getAdminedPublicChannels tL_channels_getAdminedPublicChannels = new TLRPC.TL_channels_getAdminedPublicChannels();
             tL_channels_getAdminedPublicChannels.for_personal = true;
-            ConnectionsManager.getInstance(klcVar.a).sendRequest(tL_channels_getAdminedPublicChannels, new vv9(klcVar, (byte) 22));
+            ConnectionsManager.getInstance(mlcVar.a).sendRequest(tL_channels_getAdminedPublicChannels, new xv9(mlcVar, (byte) 22));
         }
         this.s = null;
         za zaVar = this.y;

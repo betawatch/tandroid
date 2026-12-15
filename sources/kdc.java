@@ -1,40 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class kdc extends eg9 {
-    public final /* synthetic */ zdc g3;
+public final /* synthetic */ class kdc implements u56, t56 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ vmc c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kdc(zdc zdcVar, Context context) {
-        super(context, null);
-        this.g3 = zdcVar;
+    public /* synthetic */ kdc(vmc vmcVar, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = vmcVar;
     }
 
-    @Override // eg9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            zdc zdcVar = this.g3;
-            if (y < zdcVar.B0(true) - getTop()) {
-                zdcVar.dismiss();
-                return true;
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    @Override // u56
+    public final void a(String str) {
+        bec.y0(this.a, str, this.b, this.c);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
-        return true;
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
-    public final void requestChildFocus(View view, View view2) {
+    @Override // t56
+    public final void k(Exception exc) {
+        bec.y0(this.a, "en", this.b, this.c);
     }
 }

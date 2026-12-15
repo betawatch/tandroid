@@ -5,29 +5,29 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class hs3 extends View {
     public boolean a;
     public final Paint b;
-    public final l09 c;
+    public final n09 c;
 
-    public hs3(Context context, l09 l09Var) {
+    public hs3(Context context, n09 n09Var) {
         super(context);
         this.b = new Paint();
-        this.c = l09Var;
+        this.c = n09Var;
         setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         boolean z = this.a;
-        l09 l09Var = this.c;
+        n09 n09Var = this.c;
         Paint paint = this.b;
         if (z) {
-            paint.setColor(hp2.f(0.2f, -16777216, eyb.u0(eyb.dh, l09Var)));
+            paint.setColor(hp2.f(0.2f, -16777216, gyb.u0(gyb.dh, n09Var)));
         } else {
-            paint.setColor(eyb.u0(eyb.X6, l09Var));
+            paint.setColor(gyb.u0(gyb.X6, n09Var));
         }
         canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
     }

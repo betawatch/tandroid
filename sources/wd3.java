@@ -5,7 +5,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.LockSupport;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class wd3 extends d84 implements Runnable {
     private static volatile Thread _thread;
@@ -27,13 +27,13 @@ public final class wd3 extends d84 implements Runnable {
     }
 
     @Override // d84, rg3
-    public final es3 a(long j, x2c x2cVar, d03 d03Var) {
+    public final es3 a(long j, z2c z2cVar, d03 d03Var) {
         long j2 = j > 0 ? j >= 9223372036854L ? Long.MAX_VALUE : 1000000 * j : 0L;
         if (j2 >= 4611686018427387903L) {
-            return zu7.a;
+            return bv7.a;
         }
         long nanoTime = System.nanoTime();
-        a84 a84Var = new a84(j2 + nanoTime, x2cVar);
+        a84 a84Var = new a84(j2 + nanoTime, z2cVar);
         p(nanoTime, a84Var);
         return a84Var;
     }
@@ -85,7 +85,7 @@ public final class wd3 extends d84 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         boolean n;
-        m1c.a.set(this);
+        o1c.a.set(this);
         try {
             synchronized (this) {
                 int i = debugStatus;

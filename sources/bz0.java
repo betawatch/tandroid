@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class bz0 extends Dialog {
     public final mz0 a;
@@ -30,11 +30,11 @@ public final class bz0 extends Dialog {
         nz0 d = mz0Var.d();
         zy0 zy0Var = new zy0(this, getContext());
         this.c = zy0Var;
-        paint.setColor(eyb.v0(null, eyb.U6, false));
+        paint.setColor(gyb.v0(null, gyb.U6, false));
         az0 az0Var = new az0(d);
         this.b = az0Var;
         setContentView(az0Var, new ViewGroup.LayoutParams(-1, -1));
-        az0Var.addView(zy0Var, j3f.e(-1, -2, 80));
+        az0Var.addView(zy0Var, l3f.e(-1, -2, 80));
         az0Var.setClipToPadding(false);
     }
 
@@ -47,7 +47,7 @@ public final class bz0 extends Dialog {
                     az0 az0Var = bz0Var.b;
                     View view = (View) az0Var.a;
                     bm.E2(view);
-                    az0Var.addView(view, j3f.e(-1, -1, sv7.D1));
+                    az0Var.addView(view, l3f.e(-1, -1, uv7.D1));
                 }
             }
         }

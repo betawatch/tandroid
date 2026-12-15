@@ -1,31 +1,46 @@
 // default package
 
-import android.view.TextureView;
+import android.widget.LinearLayout;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class me5 implements vm8 {
-    public final /* synthetic */ vf5 a;
+public final class me5 extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ ry7 b;
+    public final /* synthetic */ ie5 c;
+    public final /* synthetic */ je5 d;
 
-    public me5(vf5 vf5Var) {
-        this.a = vf5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public me5(LaunchActivity launchActivity, ry7 ry7Var, ie5 ie5Var, je5 je5Var) {
+        super(launchActivity);
+        this.b = ry7Var;
+        this.c = ie5Var;
+        this.d = je5Var;
+        this.a = false;
     }
 
-    @Override // vm8
-    public final void h(bb7 bb7Var) {
-        vf5 vf5Var = this.a;
-        vf5Var.F1.O0(true);
-        vf5Var.R3.f.r0(bm.M(13.0f), bm.M(13.0f), 0, 0);
-        vf5Var.b.invalidate();
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        this.a = true;
+        ry7 ry7Var = this.b;
+        ry7Var.setItemCount(5);
+        ie5 ie5Var = this.c;
+        ie5Var.setItemCount(5);
+        je5 je5Var = this.d;
+        je5Var.setItemCount(5);
+        ry7Var.getLayoutParams().height = bm.M(54.0f) * 5;
+        ie5Var.getLayoutParams().height = bm.M(54.0f) * 5;
+        je5Var.getLayoutParams().height = bm.M(54.0f) * 5;
+        this.a = false;
+        super.onMeasure(i, i2);
     }
 
-    @Override // vm8
-    public final TextureView m0() {
-        return null;
-    }
-
-    @Override // vm8
-    public final void w0(bb7 bb7Var) {
-        this.a.b.invalidate();
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
+            return;
+        }
+        super.requestLayout();
     }
 }

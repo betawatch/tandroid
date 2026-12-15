@@ -1,29 +1,61 @@
 // default package
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class mod implements et2, vv3 {
-    @Override // et2
-    public final Object H(mo2 mo2Var) {
-        return new p84(mo2Var.e(cn7.class));
+public final class mod extends c4 {
+    public static final Parcelable.Creator<mod> CREATOR = new qkd(26);
+    public final String a;
+    public final ArrayList b;
+
+    public mod(String str, ArrayList arrayList) {
+        this.a = str;
+        this.b = arrayList;
+        n7f.h(str);
+        n7f.h(arrayList);
     }
 
-    @Override // vv3
-    public final ae0 a(Context context, String str, uv3 uv3Var) {
-        ae0 ae0Var = new ae0();
-        int a = uv3Var.a(context, str, true);
-        ae0Var.b = a;
-        if (a != 0) {
-            ae0Var.c = 1;
-            return ae0Var;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int b = uv3Var.b(context, str);
-        ae0Var.a = b;
-        if (b != 0) {
-            ae0Var.c = -1;
+        if (obj == null || mod.class != obj.getClass()) {
+            return false;
         }
-        return ae0Var;
+        mod modVar = (mod) obj;
+        String str = modVar.a;
+        String str2 = this.a;
+        if (str2 != null) {
+            if (!str2.equals(str)) {
+                return false;
+            }
+        } else if (str != null) {
+            return false;
+        }
+        ArrayList arrayList = modVar.b;
+        ArrayList arrayList2 = this.b;
+        return arrayList2 != null ? arrayList2.equals(arrayList) : arrayList == null;
+    }
+
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = ((str != null ? str.hashCode() : 0) + 31) * 31;
+        ArrayList arrayList = this.b;
+        return hashCode + (arrayList != null ? arrayList.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return o40.k("CapabilityInfo{", this.a, ", ", String.valueOf(this.b), "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.l(parcel, 2, this.a);
+        q9f.p(parcel, 3, this.b);
+        q9f.s(parcel, r);
     }
 }

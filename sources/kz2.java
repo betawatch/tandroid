@@ -5,7 +5,7 @@ import java.io.File;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class kz2 implements Runnable {
     public final /* synthetic */ boolean a;
@@ -43,7 +43,7 @@ public final class kz2 implements Runnable {
                     StringBuilder sb = new StringBuilder();
                     sb.append(Utilities.a(mz2Var.K.content.url));
                     sb.append(".");
-                    sb.append(st5.x(mz2Var.K.content.url, mz2Var.Q == 5 ? "mp3" : "ogg"));
+                    sb.append(ut5.x(mz2Var.K.content.url, mz2Var.Q == 5 ? "mp3" : "ogg"));
                     str2 = sb.toString();
                     file = new File(xf4.A(4), str2);
                 }
@@ -74,7 +74,7 @@ public final class kz2 implements Runnable {
                             sb2.append(Utilities.a(mz2Var.K.content.url));
                             sb2.append(".");
                             TLRPC.WebDocument webDocument = mz2Var.K.content;
-                            sb2.append(st5.x(webDocument.url, xf4.I(webDocument.mime_type)));
+                            sb2.append(ut5.x(webDocument.url, xf4.I(webDocument.mime_type)));
                             s = sb2.toString();
                             K = new File(xf4.A(4), s);
                             if (mz2Var.Q == 2) {
@@ -89,7 +89,7 @@ public final class kz2 implements Runnable {
                                 sb3.append(Utilities.a(mz2Var.K.thumb.url));
                                 sb3.append(".");
                                 TLRPC.WebDocument webDocument3 = mz2Var.K.thumb;
-                                sb3.append(st5.x(webDocument3.url, xf4.I(webDocument3.mime_type)));
+                                sb3.append(ut5.x(webDocument3.url, xf4.I(webDocument3.mime_type)));
                                 s = sb3.toString();
                                 K = new File(xf4.A(4), s);
                             }
@@ -98,7 +98,7 @@ public final class kz2 implements Runnable {
                         }
                     }
                     document = mz2Var.M;
-                    if (document == null && mz2Var.Q == 2 && bb7.K0(document) != null) {
+                    if (document == null && mz2Var.Q == 2 && db7.K0(document) != null) {
                         file2 = K;
                         str = str2;
                     } else {

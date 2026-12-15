@@ -1,126 +1,191 @@
 // default package
 
-import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CaptureRequest;
-import android.hardware.camera2.CaptureResult;
-import android.hardware.camera2.TotalCaptureResult;
-import android.os.SystemClock;
+import android.hardware.camera2.CameraDevice;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class jw9 extends CameraCaptureSession.CaptureCallback {
-    public final /* synthetic */ nw9 a;
+public final class jw9 extends CameraDevice.StateCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pw9 b;
 
-    public jw9(nw9 nw9Var) {
-        this.a = nw9Var;
+    public /* synthetic */ jw9(pw9 pw9Var, byte b) {
+        this.a = b;
+        this.b = pw9Var;
     }
 
-    @Override // android.hardware.camera2.CameraCaptureSession.CaptureCallback
-    public final void onCaptureCompleted(CameraCaptureSession cameraCaptureSession, CaptureRequest captureRequest, TotalCaptureResult totalCaptureResult) {
-        int i;
-        nw9 nw9Var = this.a;
-        rw9 rw9Var = nw9Var.j;
-        if (cameraCaptureSession == nw9Var.z) {
-            if (nw9Var.P) {
-                Object tag = captureRequest.getTag();
-                if ((tag instanceof Integer) && ((Integer) tag).intValue() == nw9Var.T) {
-                    nw9Var.Q++;
-                    Integer num = (Integer) totalCaptureResult.get(CaptureResult.FLASH_MODE);
-                    Integer num2 = (Integer) totalCaptureResult.get(CaptureResult.FLASH_STATE);
-                    boolean z = !nw9Var.O ? !(num == null || num.intValue() == 0) : !(num != null && num.intValue() == 2);
-                    boolean z2 = !nw9Var.O || num2 == null || num2.intValue() == 3 || num2.intValue() == 4;
-                    if (z && z2) {
-                        rw9Var.b("torch result confirmed: enabled=" + nw9Var.O + ", resultMode=" + num + ", flashState=" + num2 + ", frames=" + nw9Var.Q + ", retries=" + nw9Var.R);
-                        nw9Var.P = false;
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onClosed(CameraDevice cameraDevice) {
+        byte b = this.a;
+        pw9 pw9Var = this.b;
+        switch (b) {
+            case 0:
+                pw9Var.G(cameraDevice);
+                break;
+            default:
+                pw9Var.G(cameraDevice);
+                break;
+        }
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onDisconnected(CameraDevice cameraDevice) {
+        switch (this.a) {
+            case 0:
+                this.b.j.b("camera disconnected: id=" + cameraDevice.getId() + ", closing=" + this.b.u0.contains(cameraDevice));
+                if (!this.b.u0.contains(cameraDevice)) {
+                    pw9 pw9Var = this.b;
+                    if (cameraDevice != pw9Var.q0) {
+                        boolean z = (!pw9Var.U || this.b.Y || this.b.V) ? false : true;
+                        pw9 pw9Var2 = this.b;
+                        if (pw9Var2.y == cameraDevice) {
+                            pw9Var2.l();
+                            pw9Var2 = this.b;
+                            pw9Var2.y = null;
+                        }
+                        pw9Var2.m(cameraDevice, 1);
+                        if (z) {
+                            this.b.M(new IllegalStateException("Camera device disconnected"));
+                            break;
+                        }
                     } else {
-                        int i2 = nw9Var.Q;
-                        if (i2 == 3 && (i = nw9Var.R) == 0) {
-                            nw9Var.R = i + 1;
-                            nw9Var.Q = 0;
-                            rw9Var.b("torch result not applied; rebuilding request: enabled=" + nw9Var.O + ", resultMode=" + num + ", flashState=" + num2);
-                            nw9Var.a();
-                        } else if (i2 >= 6) {
-                            rw9Var.b("torch result failed: enabled=" + nw9Var.O + ", resultMode=" + num + ", flashState=" + num2 + ", retries=" + nw9Var.R);
-                            nw9Var.P = false;
+                        pw9Var.C(cameraDevice, "disconnected", null);
+                        break;
+                    }
+                } else {
+                    cameraDevice.close();
+                    break;
+                }
+                break;
+            default:
+                pw9 pw9Var3 = this.b;
+                tw9 tw9Var = pw9Var3.j;
+                StringBuilder sb = new StringBuilder("warm camera disconnected: id=");
+                sb.append(cameraDevice.getId());
+                sb.append(", closing=");
+                ArrayList arrayList = pw9Var3.u0;
+                sb.append(arrayList.contains(cameraDevice));
+                tw9Var.b(sb.toString());
+                if (!arrayList.contains(cameraDevice)) {
+                    pw9Var3.C(cameraDevice, "disconnected", null);
+                    break;
+                } else {
+                    cameraDevice.close();
+                    break;
+                }
+        }
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onError(CameraDevice cameraDevice, int i) {
+        byte b = this.a;
+        pw9 pw9Var = this.b;
+        switch (b) {
+            case 0:
+                tw9 tw9Var = pw9Var.j;
+                StringBuilder sb = new StringBuilder("camera error: id=");
+                sb.append(cameraDevice.getId());
+                sb.append(", error=");
+                sb.append(pw9.e(i));
+                sb.append(" (");
+                sb.append(i);
+                sb.append("), closing=");
+                ArrayList arrayList = pw9Var.u0;
+                sb.append(arrayList.contains(cameraDevice));
+                tw9Var.b(sb.toString());
+                if (!arrayList.contains(cameraDevice)) {
+                    if (cameraDevice != pw9Var.q0) {
+                        if (pw9Var.y == cameraDevice) {
+                            pw9Var.l();
+                            pw9Var.y = null;
+                        }
+                        pw9Var.m(cameraDevice, 1);
+                        pw9Var.M(new IllegalStateException("Camera device error: " + pw9.e(i) + " (" + i + ")"));
+                        break;
+                    } else {
+                        pw9Var.C(cameraDevice, "error=" + pw9.e(i) + " (" + i + ")", null);
+                        break;
+                    }
+                } else {
+                    cameraDevice.close();
+                    break;
+                }
+            default:
+                tw9 tw9Var2 = pw9Var.j;
+                StringBuilder sb2 = new StringBuilder("warm camera error: id=");
+                sb2.append(cameraDevice.getId());
+                sb2.append(", error=");
+                sb2.append(pw9.e(i));
+                sb2.append(" (");
+                sb2.append(i);
+                sb2.append("), closing=");
+                ArrayList arrayList2 = pw9Var.u0;
+                sb2.append(arrayList2.contains(cameraDevice));
+                tw9Var2.b(sb2.toString());
+                if (!arrayList2.contains(cameraDevice)) {
+                    pw9Var.C(cameraDevice, "error=" + pw9.e(i) + " (" + i + ")", new IllegalStateException("Warm camera device error: " + pw9.e(i) + " (" + i + ")"));
+                    break;
+                } else {
+                    cameraDevice.close();
+                    break;
+                }
+        }
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onOpened(CameraDevice cameraDevice) {
+        String str;
+        switch (this.a) {
+            case 0:
+                tw9 tw9Var = this.b.j;
+                StringBuilder sb = new StringBuilder("camera opened: id=");
+                sb.append(cameraDevice.getId());
+                sb.append(", elapsedMs=");
+                sb.append(pw9.y(this.b.F0));
+                if (this.b.W) {
+                    str = ", switchElapsedMs=" + pw9.y(this.b.H0);
+                } else {
+                    str = "";
+                }
+                sb.append(str);
+                tw9Var.b(sb.toString());
+                if (this.b.U) {
+                    pw9 pw9Var = this.b;
+                    if (!pw9Var.V) {
+                        pw9Var.y = cameraDevice;
+                        if (!pw9Var.m0) {
+                            pw9Var.r();
+                            break;
+                        } else if (pw9Var.x0 == null && pw9Var.q0 != null) {
+                            pw9Var.s();
+                            break;
+                        } else {
+                            pw9Var.j.b("active camera opened; waiting for dual peer before sessions");
+                            break;
                         }
                     }
                 }
-            }
-            Long l = (Long) totalCaptureResult.get(CaptureResult.SENSOR_TIMESTAMP);
-            if (l == null || l.longValue() <= nw9Var.Y0) {
-                return;
-            }
-            long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-            if (nw9Var.X0 == 0) {
-                nw9Var.X0 = l.longValue();
-                nw9Var.Z0 = 1L;
-            } else {
-                long longValue = l.longValue() - nw9Var.Y0;
-                nw9Var.b1++;
-                nw9Var.c1 += longValue;
-                double d = longValue;
-                nw9Var.d1 = (d * d) + nw9Var.d1;
-                long j = nw9Var.e1;
-                if (j == 0 || longValue < j) {
-                    nw9Var.e1 = longValue;
+                pw9 pw9Var2 = this.b;
+                pw9Var2.m(cameraDevice, pw9Var2.V ? 2 : 1);
+                break;
+            default:
+                if (this.b.U && !this.b.Y) {
+                    pw9 pw9Var3 = this.b;
+                    if (pw9Var3.m0 && pw9Var3.r0 != null && cameraDevice.getId().equals(this.b.r0.a)) {
+                        pw9 pw9Var4 = this.b;
+                        pw9Var4.q0 = cameraDevice;
+                        pw9Var4.j.b("warm camera opened: id=" + cameraDevice.getId() + ", facing=" + this.b.r0.b + ", elapsedMs=" + pw9.y(this.b.A0));
+                        pw9 pw9Var5 = this.b;
+                        if (pw9Var5.y != null && pw9Var5.z == null && !pw9Var5.V) {
+                            pw9Var5.j.b("both camera devices opened; configuring dual sessions");
+                            this.b.s();
+                            break;
+                        }
+                    }
                 }
-                nw9Var.f1 = Math.max(nw9Var.f1, longValue);
-                if (longValue > 50000000) {
-                    nw9Var.g1++;
-                }
-                if (longValue > 100000000) {
-                    nw9Var.h1++;
-                }
-                nw9Var.Z0++;
-            }
-            long j2 = nw9Var.a1;
-            if (j2 != 0) {
-                long j3 = elapsedRealtimeNanos - j2;
-                nw9Var.i1++;
-                nw9Var.j1 += j3;
-                nw9Var.k1 = Math.max(nw9Var.k1, j3);
-            }
-            nw9Var.a1 = elapsedRealtimeNanos;
-            nw9Var.Y0 = l.longValue();
-            long longValue2 = l.longValue() - nw9Var.X0;
-            if (longValue2 >= 3000000000L) {
-                float f = ((nw9Var.Z0 - 1) * 1.0E9f) / longValue2;
-                by9 by9Var = nw9Var.I;
-                byte b = by9Var == null ? (byte) 0 : by9Var.a;
-                StringBuilder sb = new StringBuilder("camera capture rate: measuredFps=");
-                sb.append(f);
-                sb.append(", requestedFps=");
-                sb.append((int) nw9Var.h.a);
-                sb.append(", activeFps=");
-                sb.append(b == 0 ? "unknown" : Integer.valueOf(b));
-                sb.append(", targetMet=");
-                sb.append(b == 0 || f >= ((float) b) * 0.85f);
-                sb.append(", fpsRange=");
-                sb.append(nw9Var.J);
-                sb.append(", sensorIntervalMs={avg=");
-                sb.append(nw9.d(nw9Var.c1, nw9Var.b1));
-                sb.append(", min=");
-                sb.append(nw9Var.e1 / 1000000.0f);
-                sb.append(", max=");
-                sb.append(nw9Var.f1 / 1000000.0f);
-                sb.append(", jitter=");
-                sb.append(nw9.V(nw9Var.d1, nw9Var.c1, nw9Var.b1));
-                sb.append("}, sensorGaps={over50ms=");
-                sb.append(nw9Var.g1);
-                sb.append(", over100ms=");
-                sb.append(nw9Var.h1);
-                sb.append("}, callbackIntervalMs={avg=");
-                sb.append(nw9.d(nw9Var.j1, nw9Var.i1));
-                sb.append(", max=");
-                sb.append(nw9Var.k1 / 1000000.0f);
-                sb.append("}");
-                rw9Var.b(sb.toString());
-                nw9Var.O();
-                nw9Var.X0 = l.longValue();
-                nw9Var.Y0 = l.longValue();
-                nw9Var.Z0 = 1L;
-                nw9Var.a1 = elapsedRealtimeNanos;
-            }
+                this.b.j.b("stale warm camera open ignored: id=" + cameraDevice.getId());
+                this.b.m(cameraDevice, 1);
+                break;
         }
     }
 }

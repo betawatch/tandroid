@@ -1,15 +1,47 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class zf6 extends CharacterStyle {
-    public final float a = 0.75f;
+public final class zf6 extends LinearLayout {
+    public x9b a;
+    Path b;
+    public final /* synthetic */ dg6 c;
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (this.a * textPaint.getAlpha()));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zf6(dg6 dg6Var, Context context) {
+        super(context);
+        this.c = dg6Var;
+        this.b = new Path();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.c.a) {
+            this.b.rewind();
+            RectF rectF = bm.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            this.b.addRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.b);
+            x9b x9bVar = this.a;
+            if (x9bVar == null) {
+                x9bVar = new x9b(1, uv7.Y3);
+                this.a = x9bVar;
+            }
+            x9bVar.f(0, 0, getWidth(), getHeight());
+            x9b x9bVar2 = this.a;
+            x9bVar2.h = 30.0f;
+            x9bVar2.d();
+            this.a.b(canvas, -1, 0.85f);
+            invalidate();
+            canvas.restore();
+        }
+        super.dispatchDraw(canvas);
     }
 }

@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class hie implements gz7 {
-    public static final hie a = new hie();
+import com.google.android.gms.common.api.Status;
 
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)));
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class hie implements gn9 {
+    public final Status a;
+    public final int b;
+
+    public hie(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // gn9
+    public final Status a() {
+        return this.a;
     }
 }

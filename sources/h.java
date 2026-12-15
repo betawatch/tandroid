@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h implements zmc {
+public final /* synthetic */ class h implements cnc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ b1 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class h implements zmc {
         this.b = b1Var;
     }
 
-    @Override // zmc
+    @Override // cnc
     public final void a(Object obj) {
         byte b = this.a;
         int i = 0;
@@ -24,9 +24,9 @@ public final /* synthetic */ class h implements zmc {
             case 0:
                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
                 a1 a1Var = b1Var.q2;
-                vm5 vm5Var = b1Var.u2;
-                if (vm5Var != null) {
-                    vm5Var.f(true);
+                xm5 xm5Var = b1Var.u2;
+                if (xm5Var != null) {
+                    xm5Var.f(true);
                 }
                 if (!(aiComposeTone instanceof u0)) {
                     if (aiComposeTone != null) {
@@ -66,9 +66,9 @@ public final /* synthetic */ class h implements zmc {
                             i++;
                         }
                         int i3 = i2 + 1;
-                        boolean p = glc.h(b1Var.a).p();
+                        boolean p = ilc.h(b1Var.a).p();
                         int i4 = b1Var.a;
-                        if (i3 <= (p ? mj7.s1(i4).n4.g0.f() : mj7.s1(i4).n4.f0.f())) {
+                        if (i3 <= (p ? oj7.s1(i4).n4.g0.f() : oj7.s1(i4).n4.f0.f())) {
                             s0 s0Var = new s0(b1Var.getContext(), b1Var.H0);
                             s0Var.b2 = new h(b1Var, b2);
                             s0Var.show();
@@ -89,7 +89,7 @@ public final /* synthetic */ class h implements zmc {
                 TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) obj;
                 b1Var.n2.b.add(0, aiComposeTone2);
                 b1Var.q1();
-                new m41(b1Var.z2, b1Var.H0).p(aiComposeTone2.emoji_id, ii6.a0(null, null, 2131754953, aiComposeTone2.title), ii6.M0(2131754954, null)).j();
+                new m41(b1Var.z2, b1Var.H0).p(aiComposeTone2.emoji_id, ki6.a0(null, null, 2131754953, aiComposeTone2.title), ki6.M0(2131754954, null)).j();
                 break;
             case 2:
                 TL_aicompose.AiComposeTone aiComposeTone3 = (TL_aicompose.AiComposeTone) obj;
@@ -114,9 +114,9 @@ public final /* synthetic */ class h implements zmc {
                 int intValue = ((Integer) obj).intValue();
                 a1 a1Var2 = b1Var.p2;
                 if (a1Var2.getSelectedTab() != intValue) {
-                    vm5 vm5Var2 = b1Var.u2;
-                    if (vm5Var2 != null) {
-                        vm5Var2.f(true);
+                    xm5 xm5Var2 = b1Var.u2;
+                    if (xm5Var2 != null) {
+                        xm5Var2.f(true);
                     }
                     a1Var2.c(intValue, true);
                     b1Var.g1();

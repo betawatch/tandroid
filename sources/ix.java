@@ -11,9 +11,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ix implements vl8 {
+public final class ix implements xl8 {
     public final TLRPC.WebPage a;
     public final List b;
     public final /* synthetic */ o c;
@@ -24,12 +24,12 @@ public final class ix implements vl8 {
         this.b = list;
     }
 
-    @Override // vl8
+    @Override // xl8
     public final boolean a(int i) {
         return i < this.b.size() && i >= 0 && zx.g(this.a, get(i));
     }
 
-    @Override // vl8
+    @Override // xl8
     public final File b(int i) {
         TLRPC.Document a;
         TLRPC.PhotoSize x;
@@ -49,7 +49,7 @@ public final class ix implements vl8 {
         return null;
     }
 
-    @Override // vl8
+    @Override // xl8
     public final String c(int i) {
         TLObject d = d(i);
         if (d instanceof TLRPC.Photo) {
@@ -58,7 +58,7 @@ public final class ix implements vl8 {
         return xf4.s(null, d);
     }
 
-    @Override // vl8
+    @Override // xl8
     public final TLObject d(int i) {
         if (i < this.b.size() && i >= 0) {
             TL_iv.PageBlock pageBlock = get(i);
@@ -74,7 +74,7 @@ public final class ix implements vl8 {
         return null;
     }
 
-    @Override // vl8
+    @Override // xl8
     public final boolean e(int i) {
         if (i < this.b.size() && i >= 0 && !zx.g(this.a, get(i))) {
             ay ayVar = this.c.v0[0].c;
@@ -87,7 +87,7 @@ public final class ix implements vl8 {
         return false;
     }
 
-    @Override // vl8
+    @Override // xl8
     public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
         TLRPC.PhotoSize x;
         if (!(tLObject instanceof TLRPC.Photo)) {
@@ -114,22 +114,22 @@ public final class ix implements vl8 {
         return x2;
     }
 
-    @Override // vl8
+    @Override // xl8
     public final Object g() {
         return this.a;
     }
 
-    @Override // vl8
+    @Override // xl8
     public final TL_iv.PageBlock get(int i) {
         return (TL_iv.PageBlock) this.b.get(i);
     }
 
-    @Override // vl8
+    @Override // xl8
     public final List getAll() {
         return this.b;
     }
 
-    @Override // vl8
+    @Override // xl8
     public final void h(TL_iv.PageBlock pageBlock) {
         o oVar = this.c;
         int childCount = oVar.v0[0].b.getChildCount();
@@ -149,7 +149,7 @@ public final class ix implements vl8 {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:20:0x0088 A[RETURN] */
     /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
-    @Override // vl8
+    @Override // xl8
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -173,11 +173,11 @@ public final class ix implements vl8 {
                     return z;
                 }
                 Spannable spannable = (Spannable) z;
-                vvb[] vvbVarArr = (vvb[]) spannable.getSpans(0, z.length(), vvb.class);
+                xvb[] xvbVarArr = (xvb[]) spannable.getSpans(0, z.length(), xvb.class);
                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(z.toString());
-                if (vvbVarArr != null && vvbVarArr.length > 0) {
-                    for (int i2 = 0; i2 < vvbVarArr.length; i2++) {
-                        spannableStringBuilder2.setSpan(new hx(this, vvbVarArr[i2].b, (byte) 1), spannable.getSpanStart(vvbVarArr[i2]), spannable.getSpanEnd(vvbVarArr[i2]), 33);
+                if (xvbVarArr != null && xvbVarArr.length > 0) {
+                    for (int i2 = 0; i2 < xvbVarArr.length; i2++) {
+                        spannableStringBuilder2.setSpan(new hx(this, xvbVarArr[i2].b, (byte) 1), spannable.getSpanStart(xvbVarArr[i2]), spannable.getSpanEnd(xvbVarArr[i2]), 33);
                     }
                 }
                 return spannableStringBuilder2;
@@ -188,7 +188,7 @@ public final class ix implements vl8 {
         }
     }
 
-    @Override // vl8
+    @Override // xl8
     public final int j() {
         return this.b.size();
     }

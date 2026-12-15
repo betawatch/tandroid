@@ -19,7 +19,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ek4 extends View {
     public float E;
@@ -177,7 +177,7 @@ public final class ek4 extends View {
         Paint paint;
         float f5;
         TextPaint textPaint2;
-        ayb aybVar;
+        cyb cybVar;
         float f6;
         Paint paint2;
         float f7;
@@ -199,7 +199,7 @@ public final class ek4 extends View {
         Paint paint3 = gk4Var.e;
         TextPaint textPaint5 = gk4Var.c;
         TextPaint textPaint6 = gk4Var.b;
-        ayb aybVar2 = gk4Var.a;
+        cyb cybVar2 = gk4Var.a;
         if (gk4Var.w != 0.0f) {
             canvas2.save();
             float f11 = gk4Var.w;
@@ -227,8 +227,8 @@ public final class ek4 extends View {
             int i18 = gk4Var.f0;
             int i19 = gk4Var.b0;
             int i20 = gk4Var.g0;
-            i5 = eyb.N9;
-            i6 = eyb.O9;
+            i5 = gyb.N9;
+            i6 = gyb.O9;
             i3 = i20;
             i4 = i19;
             z = z2;
@@ -237,23 +237,23 @@ public final class ek4 extends View {
             i2 = gk4Var.b0;
             i3 = gk4Var.g0;
             i4 = gk4Var.a0;
-            i5 = eyb.O9;
-            i6 = eyb.N9;
+            i5 = gyb.O9;
+            i6 = gyb.N9;
             z = z2;
             i7 = i3;
         }
         if (i7 >= 0) {
-            int u0 = eyb.u0(i2, aybVar2);
-            int u02 = eyb.u0(i7, aybVar2);
+            int u0 = gyb.u0(i2, cybVar2);
+            int u02 = gyb.u0(i7, cybVar2);
             if ((gk4Var.Q || gk4Var.S != -1) && ((i8 = this.b.a) == i16 || i8 == i)) {
-                textPaint6.setColor(hp2.f(gk4Var.R, hp2.f(gk4Var.y0, eyb.u0(i4, aybVar2), eyb.u0(i3, aybVar2)), hp2.f(gk4Var.y0, u0, u02)));
+                textPaint6.setColor(hp2.f(gk4Var.R, hp2.f(gk4Var.y0, gyb.u0(i4, cybVar2), gyb.u0(i3, cybVar2)), hp2.f(gk4Var.y0, u0, u02)));
             } else {
                 textPaint6.setColor(hp2.f(gk4Var.y0, u0, u02));
             }
         } else if ((gk4Var.Q || i15 != -1) && (i17 == i16 || i17 == i)) {
-            textPaint6.setColor(hp2.f(gk4Var.R, eyb.u0(i4, aybVar2), eyb.u0(i2, aybVar2)));
+            textPaint6.setColor(hp2.f(gk4Var.R, gyb.u0(i4, cybVar2), gyb.u0(i2, cybVar2)));
         } else {
-            textPaint6.setColor(eyb.u0(i2, aybVar2));
+            textPaint6.setColor(gyb.u0(i2, cybVar2));
         }
         gk4Var.f = new PorterDuffColorFilter(textPaint6.getColor(), PorterDuff.Mode.SRC_IN);
         int i21 = this.K;
@@ -318,7 +318,7 @@ public final class ek4 extends View {
                 canvas2.translate(f4 + this.w + f15, ((getMeasuredHeight() - this.c) / 2.0f) + 1.0f);
                 this.U.draw(canvas2);
                 f9 = 6.0f;
-                aybVar = aybVar2;
+                cybVar = cybVar2;
                 textPaint3 = textPaint6;
                 textPaint = textPaint4;
                 f10 = 1.0f;
@@ -329,7 +329,7 @@ public final class ek4 extends View {
                 f9 = 6.0f;
                 textPaint = textPaint4;
                 f10 = 1.0f;
-                aybVar = aybVar2;
+                cybVar = cybVar2;
             }
             if (this.Q != null) {
                 canvas2.save();
@@ -395,7 +395,7 @@ public final class ek4 extends View {
             paint = paint3;
             f5 = 1.0f;
             textPaint2 = textPaint6;
-            aybVar = aybVar2;
+            cybVar = cybVar2;
             if (this.s != null) {
                 canvas2.save();
                 canvas2.translate(f4 + this.w, ((getMeasuredHeight() - this.c) / 2.0f) + 1.0f);
@@ -408,12 +408,12 @@ public final class ek4 extends View {
         String str2 = str;
         if (z3 || str2 != null || (!z && (gk4Var.n || gk4Var.x != f))) {
             if (gk4Var.h0 < 0) {
-                textPaint5.setColor(eyb.u0(gk4Var.d0, aybVar));
+                textPaint5.setColor(gyb.u0(gk4Var.d0, cybVar));
             } else {
-                textPaint5.setColor(hp2.f(gk4Var.y0, eyb.u0(gk4Var.d0, aybVar), eyb.u0(gk4Var.h0, aybVar)));
+                textPaint5.setColor(hp2.f(gk4Var.y0, gyb.u0(gk4Var.d0, cybVar), gyb.u0(gk4Var.h0, cybVar)));
             }
-            if (eyb.d1(i5) && eyb.d1(i6)) {
-                int u03 = eyb.u0(i5, aybVar);
+            if (gyb.d1(i5) && gyb.d1(i6)) {
+                int u03 = gyb.u0(i5, cybVar);
                 if (gk4Var.Q || gk4Var.S != -1) {
                     int i24 = this.b.a;
                     if (i24 == i10) {
@@ -423,7 +423,7 @@ public final class ek4 extends View {
                         i14 = i6;
                         paint2 = paint;
                     }
-                    paint2.setColor(hp2.f(gk4Var.R, eyb.u0(i14, aybVar), u03));
+                    paint2.setColor(hp2.f(gk4Var.R, gyb.u0(i14, cybVar), u03));
                 }
                 paint2 = paint;
                 paint2.setColor(u03);
@@ -446,9 +446,9 @@ public final class ek4 extends View {
                 M2 = bm.M(5.0f);
             }
             float f25 = f7 + M2;
-            int E = dt8.E(17.333f, getMeasuredHeight(), 2);
+            int E = ft8.E(17.333f, getMeasuredHeight(), 2);
             if (z || ((!gk4Var.n && gk4Var.x == f) || str2 != null)) {
-                paint2.setAlpha(sv7.d4);
+                paint2.setAlpha(uv7.d4);
             } else {
                 paint2.setAlpha((int) (gk4Var.x * 255.0f));
             }
@@ -516,7 +516,7 @@ public final class ek4 extends View {
                                 this.N.draw(canvas2);
                                 canvas2.restore();
                             }
-                            textPaint5.setAlpha(sv7.d4);
+                            textPaint5.setAlpha(uv7.d4);
                         }
                         f31 += (M3 - (lineBottom - lineTop)) / 2.0f;
                         float M52 = f31 - bm.M(0.5f);
@@ -528,7 +528,7 @@ public final class ek4 extends View {
                         }
                         if (this.N != null) {
                         }
-                        textPaint5.setAlpha(sv7.d4);
+                        textPaint5.setAlpha(uv7.d4);
                     } else if (str2 != null) {
                         if (!z) {
                             textPaint5.setAlpha((int) ((f5 - gk4Var.x) * 255.0f));
@@ -611,10 +611,10 @@ public final class ek4 extends View {
                 this.l0 = f36;
             }
             this.l0 = Utilities.i(f36, f5, f);
-            int u04 = eyb.u0(gk4Var.b0, aybVar);
+            int u04 = gyb.u0(gk4Var.b0, cybVar);
             int i25 = gk4Var.g0;
             if (i25 >= 0) {
-                u04 = hp2.f(gk4Var.y0, u04, eyb.u0(i25, aybVar));
+                u04 = hp2.f(gk4Var.y0, u04, gyb.u0(i25, cybVar));
             }
             if (gk4Var.w0 != u04) {
                 gk4Var.w0 = u04;
@@ -643,7 +643,7 @@ public final class ek4 extends View {
         ck4 ck4Var = this.b;
         accessibilityNodeInfo.setSelected((ck4Var == null || (i = this.n0.M) == -1 || ck4Var.a != i) ? false : true);
         accessibilityNodeInfo.addAction(16);
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, ii6.M0(2131754811, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, ki6.M0(2131754811, null)));
         if (this.b != null) {
             StringBuilder sb = new StringBuilder();
             sb.append(this.b.b);
@@ -651,7 +651,7 @@ public final class ek4 extends View {
             int i2 = ck4Var2 != null ? ck4Var2.d : 0;
             if (i2 > 0) {
                 sb.append("\n");
-                sb.append(ii6.G(i2, "AccDescrUnreadCount", new Object[0]));
+                sb.append(ki6.G(i2, "AccDescrUnreadCount", new Object[0]));
             }
             accessibilityNodeInfo.setContentDescription(sb);
         }

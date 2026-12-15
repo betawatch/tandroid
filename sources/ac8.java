@@ -1,43 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ac8 extends cc8 {
-    public int H;
-    public final /* synthetic */ yc8 I;
+public final /* synthetic */ class ac8 implements vmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ qv7 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ac8(yc8 yc8Var, Context context, ayb aybVar) {
-        super(context, aybVar);
-        this.I = yc8Var;
-        this.H = 0;
+    public /* synthetic */ ac8(qv7 qv7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
+        this.a = b;
+        this.d = qv7Var;
+        this.e = obj;
+        this.b = tL_starGiftUnique;
+        this.c = j;
+        this.f = obj2;
     }
 
-    @Override // cc8
-    public final void a() {
-        yc8 yc8Var = this.I;
-        if (yc8Var.getParentActivity() != null) {
-            bm.n3(yc8Var.getParentActivity(), yc8Var.isLightStatusBar());
+    @Override // vmc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        qv7 qv7Var = this.d;
+        switch (b) {
+            case 0:
+                ((ad8) qv7Var).I0((boolean[]) obj4, this.b, this.c, (xb8) obj3, (x3b) obj, (u11) obj2);
+                break;
+            default:
+                v4b v4bVar = (v4b) qv7Var;
+                d25 d25Var = (d25) obj3;
+                ((u11) obj4).b();
+                if (((Boolean) obj).booleanValue()) {
+                    f3b f3bVar = v4bVar.L2;
+                    if (f3bVar != null) {
+                        f3bVar.a(this.b, this.c, d25Var != null);
+                    }
+                    if (d25Var != null) {
+                        bm.f3(new w15(d25Var, (byte) 3));
+                        v4bVar.M0 = true;
+                    }
+                    v4bVar.dismiss();
+                    break;
+                }
+                break;
         }
-        int actionBarButtonColor = getActionBarButtonColor();
-        if (this.H != actionBarButtonColor) {
-            ImageView imageView = yc8Var.K;
-            if (imageView != null) {
-                this.H = actionBarButtonColor;
-                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
-            }
-            ImageView imageView2 = yc8Var.L;
-            if (imageView2 != null) {
-                this.H = actionBarButtonColor;
-                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
-            }
-        }
-        yc8Var.L0();
-        yc8Var.E0();
     }
 }

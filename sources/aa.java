@@ -2,13 +2,13 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class aa {
-    public final q96 a;
+    public final s96 a;
     public final ArrayList b = new ArrayList();
 
-    public aa(q96 q96Var) {
-        this.a = q96Var;
+    public aa(s96 s96Var) {
+        this.a = s96Var;
     }
 }

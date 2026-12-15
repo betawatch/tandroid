@@ -23,7 +23,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class xc0 extends e {
     public static final int[][] f0 = {new int[]{-11302949, -11562789, -10430789, -11480359}, new int[]{-11229725, -12014137, -10234219, -10819908}, new int[]{-12927610, -11158198, -3355566, -5191850}, new int[]{-8164117, -5281560, -2200166, -2525971}, new int[]{-1287263, -1350281, -1337532, -885148}, new int[]{-1419145, -1936819, -742839, -1014448}, new int[]{-1017772, -1212871, -998847, -1003446}};
@@ -42,16 +42,16 @@ public final class xc0 extends e {
     public int P;
     public boolean Q;
     public kc0 R;
-    public final hu5 S;
+    public final ju5 S;
     public boolean T;
     public TextView U;
     public TextView V;
-    public final ju5 W;
+    public final lu5 W;
     public int X;
     public final Paint Y;
-    public w19 Z;
+    public y19 Z;
     public oc0 a;
-    public fva a0;
+    public hva a0;
     public qc0 b;
     public xm0 b0;
     public int c;
@@ -63,78 +63,78 @@ public final class xc0 extends e {
     public boolean f;
     public boolean h;
     public boolean n;
-    public syb r;
+    public uyb r;
     public CharSequence s;
     public SpannableStringBuilder w;
     public boolean x;
     public o61 y;
 
-    public xc0(ju5 ju5Var, hu5 hu5Var) {
+    public xc0(lu5 lu5Var, ju5 ju5Var) {
         super(null);
         this.O = new Paint();
         this.Q = true;
         this.Y = new Paint();
         this.c0 = -1.0f;
         this.d0 = new pv2(this);
-        this.W = ju5Var;
-        this.S = hu5Var;
+        this.W = lu5Var;
+        this.S = ju5Var;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
         this.hasOwnBackground = true;
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ii6.M0(2131746922, null));
+        this.simpleActionBar.setTitle(ki6.M0(2131746922, null));
         this.simpleActionBar.setTitlesAlpha(0.0f);
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 6));
-        cva cvaVar = this.simpleActionBar;
+        eva evaVar = this.simpleActionBar;
         byte b = 2;
-        hu5 hu5Var = this.S;
-        fva C = cvaVar.C(1, (hu5Var == null || hu5Var.c != 2) ? ii6.M0(2131745153, null) : ii6.M0(2131743964, null), null, null);
+        ju5 ju5Var = this.S;
+        hva C = evaVar.C(1, (ju5Var == null || ju5Var.c != 2) ? ki6.M0(2131745153, null) : ki6.M0(2131743964, null), null, null);
         this.a0 = C;
         byte b2 = 0;
         C.a(true, false);
         this.a0.c(false, false);
-        this.r = new syb(b, getParentActivity(), this);
+        this.r = new uyb(b, getParentActivity(), this);
         nc0 nc0Var = new nc0(this, context);
-        gzb.h(eyb.U6, null, nc0Var);
+        izb.h(gyb.U6, null, nc0Var);
         this.r.setClipChildren(false);
         this.r.setClipToPadding(false);
         this.r.setPadding(0, bm.m, 0, 0);
         this.r.setOrientation(1);
-        syb sybVar = this.r;
+        uyb uybVar = this.r;
         oc0 oc0Var = new oc0(this, getParentActivity(), nc0Var);
         this.a = oc0Var;
-        sybVar.addView(oc0Var);
+        uybVar.addView(oc0Var);
         TextView textView = new TextView(getParentActivity());
         this.V = textView;
-        textView.setText(ii6.M0(2131752098, null));
+        textView.setText(ki6.M0(2131752098, null));
         TextView textView2 = this.V;
-        int i = eyb.s6;
-        gzb.X(textView2, i, null);
+        int i = gyb.s6;
+        izb.X(textView2, i, null);
         this.V.setTextSize(1, 14.0f);
         this.V.setGravity(17);
-        this.r.addView(this.V, j3f.t(-1, -2, 0, 21, 10, 21, 10));
+        this.r.addView(this.V, l3f.t(-1, -2, 0, 21, 10, 21, 10));
         pc0 pc0Var = new pc0(this, getParentActivity());
         tc0 tc0Var = new tc0(this, getParentActivity());
         this.J = tc0Var;
         pc0Var.addView(tc0Var);
-        this.r.addView(pc0Var, j3f.t(-1, 48, 0, 12, 0, 12, 0));
+        this.r.addView(pc0Var, l3f.t(-1, 48, 0, 12, 0, 12, 0));
         TextView textView3 = new TextView(getParentActivity());
         this.U = textView3;
-        textView3.setText(ii6.M0(2131752090, null));
-        gzb.X(this.U, i, null);
+        textView3.setText(ki6.M0(2131752090, null));
+        izb.X(this.U, i, null);
         this.U.setTextSize(1, 14.0f);
         this.U.setGravity(17);
-        this.r.addView(this.U, j3f.t(-1, -2, 0, 21, 18, 21, 10));
-        qc0 qc0Var = new qc0(this, this, getParentActivity(), getThemedColor(eyb.A6));
+        this.r.addView(this.U, l3f.t(-1, -2, 0, 21, 18, 21, 10));
+        qc0 qc0Var = new qc0(this, this, getParentActivity(), getThemedColor(gyb.A6));
         this.b = qc0Var;
         qc0Var.S = true;
         qc0Var.setAnimationsEnabled(this.fragmentBeginToShow);
         this.b.setClipChildren(false);
-        this.r.addView(this.b, j3f.t(-1, -1, 0, 12, 0, 12, 12));
+        this.r.addView(this.b, l3f.t(-1, -1, 0, 12, 0, 12, 12));
         this.r.setClipChildren(false);
-        nc0Var.addView(this.r, j3f.d(-1, -1.0f, 0, 0.0f, 0.0f, 0.0f, 64.0f));
+        nc0Var.addView(this.r, l3f.d(-1, -1.0f, 0, 0.0f, 0.0f, 0.0f, 64.0f));
         View view = new View(getParentActivity());
         this.e = view;
         view.setVisibility(8);
@@ -144,15 +144,15 @@ public final class xc0 extends e {
         this.y.d.r(false, false);
         byte b3 = this.W.W;
         if (b3 == 1) {
-            this.s = ii6.M0(2131745173, null);
+            this.s = ki6.M0(2131745173, null);
         } else if (b3 == 3) {
-            this.s = ii6.M0(2131745170, null);
+            this.s = ki6.M0(2131745170, null);
         } else if (b3 == 2) {
-            this.s = ii6.M0(2131745159, null);
-        } else if (hu5Var == null || hu5Var.c != 2) {
-            this.s = ii6.M0(2131745157, null);
+            this.s = ki6.M0(2131745159, null);
+        } else if (ju5Var == null || ju5Var.c != 2) {
+            this.s = ki6.M0(2131745157, null);
         } else {
-            this.s = ii6.M0(2131743964, null);
+            this.s = ki6.M0(2131743964, null);
         }
         this.s = new SpannableStringBuilder(this.s);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.s);
@@ -163,27 +163,27 @@ public final class xc0 extends e {
         this.y.i(this.s, false, true);
         this.y.setOnClickListener(new k1(this, (byte) 15));
         this.E = new FrameLayout(context);
-        nc0Var.addView(this.y, j3f.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f));
-        nc0Var.addView(this.E, j3f.d(-1, 80.0f, 80, 8.0f, 16.0f, 8.0f, 64.0f));
+        nc0Var.addView(this.y, l3f.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f));
+        nc0Var.addView(this.E, l3f.d(-1, 80.0f, 80, 8.0f, 16.0f, 8.0f, 64.0f));
         oh0 baseSimpleGlass = getBaseSimpleGlass();
-        w19 w19Var = new w19(this.glassEngine, baseSimpleGlass);
-        this.Z = w19Var;
-        w19Var.c(1.0f);
+        y19 y19Var = new y19(this.glassEngine, baseSimpleGlass);
+        this.Z = y19Var;
+        y19Var.c(1.0f);
         this.simpleActionBar.setButtonsGlass(this.Z.d);
         this.simpleActionBar.setMenuGlassStroke(false);
         baseSimpleGlass.k(nc0Var, this.simpleActionBar, this.resourceProvider);
-        cva cvaVar2 = this.simpleActionBar;
-        w19 w19Var2 = this.Z;
-        tm0 tm0Var = w19Var2.e;
-        k55 k55Var = w19Var2.f;
-        cvaVar2.B0 = tm0Var;
-        cvaVar2.C0 = k55Var;
-        cvaVar2.setBackground(null);
-        this.b0 = s4e.l(this.resourceProvider);
+        eva evaVar2 = this.simpleActionBar;
+        y19 y19Var2 = this.Z;
+        tm0 tm0Var = y19Var2.e;
+        m55 m55Var = y19Var2.f;
+        evaVar2.B0 = tm0Var;
+        evaVar2.C0 = m55Var;
+        evaVar2.setBackground(null);
+        this.b0 = u4e.l(this.resourceProvider);
         this.simpleActionBar.setButtonsGlassColorProvider(this.d0);
         baseSimpleGlass.p = new jc0(this, b2);
         v0();
-        nc0Var.addView(this.e, j3f.c(-1.0f, -1));
+        nc0Var.addView(this.e, l3f.c(-1.0f, -1));
         nc1 nc1Var = new nc1(nc0Var);
         this.K = nc1Var;
         nc1Var.h = new hc0(this, b2);
@@ -202,7 +202,7 @@ public final class xc0 extends e {
      */
     /* JADX WARN: Code restructure failed: missing block: B:27:0x004c, code lost:
     
-        if (bm.B(eyb.v0(null, eyb.U6, false)) <= 0.721f) goto L24;
+        if (bm.B(gyb.v0(null, gyb.U6, false)) <= 0.721f) goto L24;
      */
     @Override // org.telegram.ui.ActionBar.e
     /*
@@ -254,7 +254,7 @@ public final class xc0 extends e {
     }
 
     public final boolean m0() {
-        if (glc.h(this.currentAccount).p()) {
+        if (ilc.h(this.currentAccount).p()) {
             return false;
         }
         oc0 oc0Var = this.a;
@@ -265,13 +265,13 @@ public final class xc0 extends e {
     public final void n0() {
         int i;
         File file;
-        uu6 uu6Var;
+        wu6 wu6Var;
         if (this.a.getImageReceiver() == null || !this.a.getImageReceiver().C()) {
             return;
         }
         byte b = 1;
         if (m0()) {
-            new m41(this.E, this.resourceProvider).Q(R.raw.star_premium_2, 36, bm.Q2(ii6.M0(2131746709, null), -1, 2, new hc0(this, b), null)).j();
+            new m41(this.E, this.resourceProvider).Q(R.raw.star_premium_2, 36, bm.Q2(ki6.M0(2131746709, null), -1, 2, new hc0(this, b), null)).j();
             return;
         }
         q11 q11Var = this.I;
@@ -288,21 +288,21 @@ public final class xc0 extends e {
             hashMap.clear();
             Bitmap createBitmap = Bitmap.createBitmap(800, 800, Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(createBitmap);
-            k75 k75Var = new k75();
+            m75 m75Var = new m75();
             if (sc0Var != null) {
                 i = 0;
-                k75Var.d(sc0Var.c, sc0Var.d, sc0Var.e, sc0Var.f);
+                m75Var.d(sc0Var.c, sc0Var.d, sc0Var.e, sc0Var.f);
             } else {
                 i = 0;
                 int[] iArr = f0[0];
-                k75Var.d(iArr[0], iArr[1], iArr[2], iArr[3]);
+                m75Var.d(iArr[0], iArr[1], iArr[2], iArr[3]);
             }
-            k75Var.b(0.0f, 0.0f, 800.0f, 800.0f);
-            canvas.drawRect(0.0f, 0.0f, 800.0f, 800.0f, k75Var.c);
+            m75Var.b(0.0f, 0.0f, 800.0f, 800.0f);
+            canvas.drawRect(0.0f, 0.0f, 800.0f, 800.0f, m75Var.c);
             File A = xf4.A(4);
             StringBuilder sb = new StringBuilder();
             byte b2 = 4;
-            sb.append(hoa.p());
+            sb.append(joa.p());
             sb.append("avatar_background.png");
             File file2 = new File(A, sb.toString());
             try {
@@ -339,7 +339,7 @@ public final class xc0 extends e {
                 imageReceiver.q0(72);
                 imageReceiver.h(canvas, null);
             }
-            File file3 = new File(xf4.A(4), hoa.p() + "avatar_background.png");
+            File file3 = new File(xf4.A(4), joa.p() + "avatar_background.png");
             try {
                 file3.createNewFile();
                 ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
@@ -353,10 +353,10 @@ public final class xc0 extends e {
                 e2.printStackTrace();
             }
             if (oc0Var.getImageReceiver().m() == null && oc0Var.getImageReceiver().y() == null) {
-                uu6Var = new uu6(0, file3.getPath(), 0, false, 0, 0);
+                wu6Var = new wu6(0, file3.getPath(), 0, false, 0, 0);
             } else {
-                uu6Var = new uu6(0, file.getPath(), 0, false, 0, 0);
-                uu6Var.c = file3.getPath();
+                wu6Var = new wu6(0, file.getPath(), 0, false, 0, 0);
+                wu6Var.c = file3.getPath();
                 if (oc0Var.a != 0) {
                     TLRPC.TL_videoSizeEmojiMarkup tL_videoSizeEmojiMarkup = new TLRPC.TL_videoSizeEmojiMarkup();
                     tL_videoSizeEmojiMarkup.emoji_id = oc0Var.a;
@@ -373,12 +373,12 @@ public final class xc0 extends e {
                     if (i4 != 0) {
                         tL_videoSizeEmojiMarkup.background_colors.add(Integer.valueOf(i4));
                     }
-                    uu6Var.S = tL_videoSizeEmojiMarkup;
+                    wu6Var.S = tL_videoSizeEmojiMarkup;
                 } else if (oc0Var.b != null) {
                     TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup = new TLRPC.TL_videoSizeStickerMarkup();
                     TLRPC.Document document2 = oc0Var.b;
                     tL_videoSizeStickerMarkup.sticker_id = document2.id;
-                    tL_videoSizeStickerMarkup.stickerset = bb7.j1(document2);
+                    tL_videoSizeStickerMarkup.stickerset = db7.j1(document2);
                     tL_videoSizeStickerMarkup.background_colors.add(Integer.valueOf(oc0Var.h.c));
                     int i5 = oc0Var.h.d;
                     if (i5 != 0) {
@@ -392,62 +392,62 @@ public final class xc0 extends e {
                     if (i7 != 0) {
                         tL_videoSizeStickerMarkup.background_colors.add(Integer.valueOf(i7));
                     }
-                    uu6Var.S = tL_videoSizeStickerMarkup;
+                    wu6Var.S = tL_videoSizeStickerMarkup;
                 }
+                bpc bpcVar = new bpc();
+                wu6Var.s = bpcVar;
+                bpcVar.o = file.getPath();
+                bpc bpcVar2 = wu6Var.s;
+                bpcVar2.k = 800;
+                bpcVar2.l = 800;
+                bpcVar2.h = 800;
+                bpcVar2.i = 800;
+                bpcVar2.I = true;
+                bpcVar2.m = -1;
+                bpcVar2.t = true;
+                bpcVar2.a = 0L;
+                bpcVar2.d = 0.0f;
+                bpcVar2.b = oc0Var.getDuration();
+                bpc bpcVar3 = wu6Var.s;
+                bpcVar3.n = 30;
+                bpcVar3.c = 0L;
+                long j2 = bpcVar3.b;
+                bpcVar3.q = (int) ((j2 / 1000.0f) * 115200.0f);
+                bpcVar3.r = j2;
                 zoc zocVar = new zoc();
-                uu6Var.s = zocVar;
-                zocVar.o = file.getPath();
-                zoc zocVar2 = uu6Var.s;
-                zocVar2.k = 800;
-                zocVar2.l = 800;
-                zocVar2.h = 800;
-                zocVar2.i = 800;
-                zocVar2.I = true;
-                zocVar2.m = -1;
-                zocVar2.t = true;
-                zocVar2.a = 0L;
-                zocVar2.d = 0.0f;
-                zocVar2.b = oc0Var.getDuration();
-                zoc zocVar3 = uu6Var.s;
-                zocVar3.n = 30;
-                zocVar3.c = 0L;
-                long j2 = zocVar3.b;
-                zocVar3.q = (int) ((j2 / 1000.0f) * 115200.0f);
-                zocVar3.r = j2;
-                xoc xocVar = new xoc();
-                xocVar.a = (byte) 0;
+                zocVar.a = (byte) 0;
                 if (document == null) {
-                    document = qm.e(glc.t0, j);
+                    document = qm.e(ilc.t0, j);
                 }
                 if (document != null) {
-                    xocVar.q = 560;
-                    xocVar.r = 560;
-                    xocVar.f = 0.7f;
-                    xocVar.g = 0.7f;
-                    xocVar.c = 0.15f;
-                    xocVar.d = 0.15f;
-                    xocVar.B = document;
-                    xocVar.C = null;
-                    xf4.H(glc.t0);
-                    xocVar.j = xf4.L(document, null, true, true).getAbsolutePath();
-                    xocVar.s = 0.13f;
-                    if (bb7.M2(document, true) || bb7.Q4(document)) {
-                        boolean M2 = bb7.M2(document, true);
-                        byte b3 = xocVar.b;
+                    zocVar.q = 560;
+                    zocVar.r = 560;
+                    zocVar.f = 0.7f;
+                    zocVar.g = 0.7f;
+                    zocVar.c = 0.15f;
+                    zocVar.d = 0.15f;
+                    zocVar.B = document;
+                    zocVar.C = null;
+                    xf4.H(ilc.t0);
+                    zocVar.j = xf4.L(document, null, true, true).getAbsolutePath();
+                    zocVar.s = 0.13f;
+                    if (db7.M2(document, true) || db7.Q4(document)) {
+                        boolean M2 = db7.M2(document, true);
+                        byte b3 = zocVar.b;
                         if (M2) {
                             b2 = 1;
                         }
-                        xocVar.b = (byte) (b3 | b2);
+                        zocVar.b = (byte) (b3 | b2);
                     }
-                    if (bb7.D4(document)) {
-                        xocVar.l = -1;
-                        xocVar.b = (byte) (xocVar.b | 8);
+                    if (db7.D4(document)) {
+                        zocVar.l = -1;
+                        zocVar.b = (byte) (zocVar.b | 8);
                     }
-                    uu6Var.s.G = new ArrayList();
-                    uu6Var.s.G.add(xocVar);
+                    wu6Var.s.G = new ArrayList();
+                    wu6Var.s.G.add(zocVar);
                 }
             }
-            hashMap.put(-1, uu6Var);
+            hashMap.put(-1, wu6Var);
             ChatAttachAlertPhotoLayout.Z1.add(-1);
             b32Var.d3.C1(7, true, false, 0, 0, 0L, b32Var.w0(), false, 0L);
             if (!xc0Var.Q) {
@@ -473,7 +473,7 @@ public final class xc0 extends e {
         this.H = ValueAnimator.ofFloat(this.F, z ? 1.0f : 0.0f);
         if (z2) {
             this.a.x = this.F;
-            sv7.e().k(sv7.w4, new Object[0]);
+            uv7.e().k(uv7.w4, new Object[0]);
         }
         this.H.addUpdateListener(new k30(b2, this, z2));
         this.H.addListener(new y5(this, z, z2, b));
@@ -497,12 +497,12 @@ public final class xc0 extends e {
         byte b = 0;
         if (z) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ii6.M0(2131746920, null);
+            String M0 = ki6.M0(2131746920, null);
             de deVar = alertDialog$Builder.a;
             deVar.U = M0;
-            deVar.S = ii6.M0(2131751364, null);
-            alertDialog$Builder.j(ii6.M0(2131747222, null), new ic0(this, b));
-            alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+            deVar.S = ki6.M0(2131751364, null);
+            alertDialog$Builder.j(ki6.M0(2131747222, null), new ic0(this, b));
+            alertDialog$Builder.g(ki6.M0(2131752564, null), null);
             showDialog(deVar);
             deVar.i();
         }
@@ -518,9 +518,9 @@ public final class xc0 extends e {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final pdd onInsetsInternal(View view, pdd pddVar) {
-        this.X = pddVar.a.f(8).d;
-        return super.onInsetsInternal(view, pddVar);
+    public final rdd onInsetsInternal(View view, rdd rddVar) {
+        this.X = rddVar.a.f(8).d;
+        return super.onInsetsInternal(view, rddVar);
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -536,7 +536,7 @@ public final class xc0 extends e {
         vc0 vc0Var = oc0Var.c;
         if (j == 0) {
             vc0Var.setAnimatedEmojiDrawable(null);
-            this.a.c.getImageReceiver().Z(tt5.b(document), "100_100", null, null, ls3.f(document, eyb.g6, 0.2f, null), 0L, "tgs", document, 0);
+            this.a.c.getImageReceiver().Z(vt5.b(document), "100_100", null, null, ls3.f(document, gyb.g6, 0.2f, null), 0L, "tgs", document, 0);
         } else {
             vc0Var.setAnimatedEmojiDrawable(new qm(14, this.currentAccount, j));
             this.a.c.getImageReceiver().f();
@@ -605,10 +605,10 @@ public final class xc0 extends e {
 
     public final void t0(TLRPC.VideoSize videoSize) {
         sc0 sc0Var = new sc0();
-        sc0Var.c = hp2.o(videoSize.background_colors.get(0).intValue(), sv7.d4);
-        sc0Var.d = videoSize.background_colors.size() > 1 ? hp2.o(videoSize.background_colors.get(1).intValue(), sv7.d4) : 0;
-        sc0Var.e = videoSize.background_colors.size() > 2 ? hp2.o(videoSize.background_colors.get(2).intValue(), sv7.d4) : 0;
-        sc0Var.f = videoSize.background_colors.size() > 3 ? hp2.o(videoSize.background_colors.get(3).intValue(), sv7.d4) : 0;
+        sc0Var.c = hp2.o(videoSize.background_colors.get(0).intValue(), uv7.d4);
+        sc0Var.d = videoSize.background_colors.size() > 1 ? hp2.o(videoSize.background_colors.get(1).intValue(), uv7.d4) : 0;
+        sc0Var.e = videoSize.background_colors.size() > 2 ? hp2.o(videoSize.background_colors.get(2).intValue(), uv7.d4) : 0;
+        sc0Var.f = videoSize.background_colors.size() > 3 ? hp2.o(videoSize.background_colors.get(3).intValue(), uv7.d4) : 0;
         this.a.b(sc0Var, false);
         u0();
         TLRPC.Document document = null;
@@ -616,7 +616,7 @@ public final class xc0 extends e {
             p0(false, ((TLRPC.TL_videoSizeEmojiMarkup) videoSize).emoji_id, null);
         } else {
             TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup = new TLRPC.TL_videoSizeStickerMarkup();
-            TLRPC.TL_messages_stickerSet n0 = qy6.d0(this.currentAccount).n0(tL_videoSizeStickerMarkup.stickerset, false);
+            TLRPC.TL_messages_stickerSet n0 = sy6.d0(this.currentAccount).n0(tL_videoSizeStickerMarkup.stickerset, false);
             if (n0 != null) {
                 for (int i = 0; i < n0.documents.size(); i++) {
                     if (n0.documents.get(i).id == tL_videoSizeStickerMarkup.sticker_id) {
@@ -646,19 +646,19 @@ public final class xc0 extends e {
 
     public final void v0() {
         oc0 oc0Var;
-        w19 w19Var = this.Z;
-        if (w19Var == null || (oc0Var = this.a) == null) {
+        y19 y19Var = this.Z;
+        if (y19Var == null || (oc0Var = this.a) == null) {
             return;
         }
         float f = this.T ? 0.0f : oc0Var.s.c * (1.0f - this.N);
         float f2 = 1.0f - f;
         if (this.c0 != f2) {
             this.c0 = f2;
-            if (w19Var.n != f2) {
-                w19Var.n = f2;
-                w19Var.b();
+            if (y19Var.n != f2) {
+                y19Var.n = f2;
+                y19Var.b();
             }
-            this.simpleActionBar.c0(hp2.f(f, getThemedColor(eyb.A6), -1), false);
+            this.simpleActionBar.c0(hp2.f(f, getThemedColor(gyb.A6), -1), false);
             this.simpleActionBar.g0();
         }
         this.a0.c(f > 0.5f, true);

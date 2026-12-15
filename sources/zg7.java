@@ -1,29 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class zg7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fw2 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ oj7 b;
+    public final /* synthetic */ TLRPC.Updates c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ zg7(fw2 fw2Var, int i, byte b) {
+    public /* synthetic */ zg7(oj7 oj7Var, TLRPC.Updates updates, boolean z, byte b) {
         this.a = b;
-        this.b = fw2Var;
-        this.c = i;
+        this.b = oj7Var;
+        this.c = updates;
+        this.d = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        fw2 fw2Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                fw2Var.accept(Integer.valueOf(i));
+                Utilities.d.b(new zg7(this.b, this.c, this.d, (byte) 1));
                 break;
             default:
-                fw2Var.accept(Integer.valueOf(i));
+                this.b.Z3(this.c, this.d);
                 break;
         }
     }

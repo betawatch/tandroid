@@ -1,82 +1,276 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class q4b extends cs2 {
-    public final o61 c;
-    public final Paint d;
-    private final Path e;
-    public final long f;
-    public float h;
+public final class q4b extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Object c;
 
-    public q4b(o61 o61Var, int i) {
-        super(o61Var);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Path path = new Path();
-        this.e = path;
-        this.f = System.currentTimeMillis();
-        this.h = 1.0f;
-        this.c = o61Var;
-        ((Paint) this.b).setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setColor(i);
-        path.rewind();
-        path.moveTo(-bm.O(2.91f), bm.O(1.08f));
-        path.lineTo(0.0f, -bm.O(1.08f));
-        path.lineTo(bm.O(2.91f), bm.O(1.08f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q4b(Context context) {
+        super(context);
+        this.a = (byte) 0;
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        addView(imageView, l3f.d(24, 24.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTypeface(bm.o());
+        textView.setTextSize(1, 12.0f);
+        textView.setTextColor(-1);
+        textView.setGravity(17);
+        addView(textView, l3f.d(-1, -2.0f, 49, 4.0f, 35.0f, 4.0f, 0.0f));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = (Paint) this.b;
-        paint.setAlpha((int) (this.h * 255.0f));
-        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-        float currentTimeMillis = ((System.currentTimeMillis() - this.f) % 400) / 400.0f;
-        Paint paint2 = this.d;
-        int alpha = paint2.getAlpha();
-        paint2.setAlpha((int) (alpha * this.h));
-        paint2.setStrokeWidth(bm.O(1.33f));
-        canvas.save();
-        qs9.m(ds1.h(1.166f, 2.0f, bm.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
-        int i = 0;
-        while (i < 4) {
-            float f = i == 0 ? 1.0f - currentTimeMillis : i == 3 ? currentTimeMillis : 1.0f;
-            paint2.setAlpha((int) (f * 255.0f * this.h));
-            canvas.save();
-            float U1 = bm.U1(0.5f, 1.0f, f);
-            canvas.scale(U1, U1);
-            canvas.drawPath(this.e, paint2);
-            canvas.restore();
-            canvas.translate(0.0f, bm.O(3.3260002f) * f);
-            i++;
+    public final void a(int i, CharSequence charSequence, boolean z) {
+        ImageView imageView = (ImageView) this.b;
+        if (z) {
+            bm.O3(imageView, i);
+        } else {
+            imageView.setImageResource(i);
         }
-        canvas.restore();
-        paint2.setAlpha(alpha);
-        o61 o61Var = this.c;
-        if (o61Var != null) {
-            o61Var.invalidate();
+        ((TextView) this.c).setText(charSequence);
+        requestLayout();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 4:
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 4:
+                m1d m1dVar = (m1d) this.c;
+                if (view != m1dVar.A0 || !m1dVar.G) {
+                    return super.drawChild(canvas, view, j);
+                }
+                int save = canvas.save();
+                canvas.concat(m1dVar.J);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restoreToCount(save);
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.a) {
+            case 2:
+                super.invalidate();
+                m7 m7Var = ((a1c) this.c).v0;
+                if (m7Var != null) {
+                    m7Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.invalidate();
+                break;
+        }
     }
 
-    @Override // cs2, android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h = i / 255.0f;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 4:
+                super.onAttachedToWindow();
+                getViewTreeObserver().addOnPreDrawListener((nd) this.b);
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 4:
+                getViewTreeObserver().removeOnPreDrawListener((nd) this.b);
+                super.onDetachedFromWindow();
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 1:
+                int intrinsicHeight = gyb.c3.getIntrinsicHeight();
+                gyb.c3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
+                gyb.c3.draw(canvas);
+                Paint paint = (Paint) obj;
+                paint.setColor(((a1c) obj2).getThemedColor(gyb.De));
+                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
+                break;
+            case 2:
+                int[] iArr = (int[]) obj;
+                a1c a1cVar = (a1c) obj2;
+                if (!bm.D) {
+                    getLocationInWindow(iArr);
+                    if (a1cVar.u0.getTranslationY() != iArr[1]) {
+                        a1cVar.u0.setTranslationY(-r0);
+                        a1cVar.v0.invalidate();
+                    }
+                    if (SystemClock.elapsedRealtime() < a1cVar.R) {
+                        invalidate();
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                canvas.save();
+                qvc qvcVar = ((rvc) obj2).b;
+                canvas.scale(qvcVar.getScaleX(), qvcVar.getScaleY(), qvcVar.getPivotX() + qvcVar.getLeft(), qvcVar.getPivotY() + qvcVar.getTop());
+                Drawable drawable = (Drawable) obj;
+                drawable.setBounds(qvcVar.getLeft() - bm.M(2.0f), qvcVar.getTop() - bm.M(2.0f), bm.M(2.0f) + qvcVar.getRight(), bm.M(2.0f) + qvcVar.getBottom());
+                drawable.draw(canvas);
+                canvas.restore();
+                super.onDraw(canvas);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        int i3;
+        int i4;
+        float f;
+        StaticLayout staticLayout;
+        float f2;
+        switch (this.a) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i) - bm.M(8.0f);
+                TextView textView = (TextView) this.c;
+                CharSequence text = textView.getText();
+                if (size > 0 && !TextUtils.isEmpty(text)) {
+                    FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+                    TextPaint textPaint = new TextPaint(textView.getPaint());
+                    textPaint.setTextSize(bm.M(12.0f));
+                    float measureText = textPaint.measureText(text, 0, text.length());
+                    float f3 = size;
+                    if (measureText > f3) {
+                        textPaint.setTextSize(bm.M(11.0f));
+                        String[] split = text.toString().split("\\s+");
+                        int length = split.length;
+                        int i5 = 0;
+                        while (true) {
+                            if (i5 >= length) {
+                                f2 = 12.0f;
+                                z = true;
+                                i3 = 2;
+                                staticLayout = new StaticLayout(text, textPaint, size, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+                            } else if (textPaint.measureText(split[i5]) > f3) {
+                                staticLayout = null;
+                                z = true;
+                                f2 = 12.0f;
+                                i3 = 2;
+                            } else {
+                                i5++;
+                            }
+                        }
+                        if (staticLayout == null || staticLayout.getLineCount() > i3) {
+                            f = Math.max(8.0f, (f3 * f2) / measureText);
+                            i4 = z ? 1 : 0;
+                        } else {
+                            i4 = i3;
+                            f = 11.0f;
+                        }
+                    } else {
+                        z = true;
+                        i3 = 2;
+                        i4 = 1;
+                        f = 12.0f;
+                    }
+                    textView.setTextSize(z ? 1 : 0, f);
+                    textView.setMaxLines(i4);
+                    textView.setSingleLine(i4 == z ? z ? 1 : 0 : false);
+                    textView.setLineSpacing(0.0f, i4 == i3 ? 0.85f : 1.0f);
+                    if (i4 == i3) {
+                        z = false;
+                    }
+                    textView.setIncludeFontPadding(z);
+                    layoutParams.topMargin = bm.M(i4 == i3 ? 29.0f : 35.0f);
+                    ((FrameLayout.LayoutParams) ((ImageView) this.b).getLayoutParams()).topMargin = bm.M(i4 == i3 ? 4.0f : 8.0f);
+                }
+                super.onMeasure(i, i2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q4b(m1d m1dVar, Context context) {
+        super(context);
+        this.a = (byte) 4;
+        this.c = m1dVar;
+        this.b = new nd(this, (byte) 10);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q4b(a1c a1cVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.c = a1cVar;
+                super(context);
+                this.b = new int[2];
+                break;
+            default:
+                this.c = a1cVar;
+                this.b = new Paint();
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q4b(rvc rvcVar, Context context, Drawable drawable) {
+        super(context);
+        this.a = (byte) 3;
+        this.c = rvcVar;
+        this.b = drawable;
     }
 }

@@ -18,7 +18,7 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class FilesMigrationService extends Service {
     public static boolean c = false;
@@ -36,7 +36,7 @@ public class FilesMigrationService extends Service {
         }
         if (Build.VERSION.SDK_INT >= 30) {
             File externalStorageDirectory = Environment.getExternalStorageDirectory();
-            if (!TextUtils.isEmpty(hoa.d0)) {
+            if (!TextUtils.isEmpty(joa.d0)) {
                 ArrayList f1 = bm.f1();
                 int size = f1.size();
                 int i = 0;
@@ -45,7 +45,7 @@ public class FilesMigrationService extends Service {
                         break;
                     }
                     File file = (File) f1.get(i);
-                    if (file.getAbsolutePath().startsWith(hoa.d0)) {
+                    if (file.getAbsolutePath().startsWith(joa.d0)) {
                         externalStorageDirectory = file;
                         break;
                     }
@@ -63,31 +63,31 @@ public class FilesMigrationService extends Service {
         kc0Var.setCanceledOnTouchOutside(false);
         Activity parentActivity = om3Var.getParentActivity();
         LinearLayout k = zu2.k(parentActivity, 1);
-        ycb ycbVar = new ycb(parentActivity, kc0Var.a);
-        ycbVar.setStickerNum(7);
-        ycbVar.getImageReceiver().M(1);
-        k.addView(ycbVar, j3f.t(sv7.Z1, sv7.Z1, 1, 0, 16, 0, 0));
+        adb adbVar = new adb(parentActivity, kc0Var.a);
+        adbVar.setStickerNum(7);
+        adbVar.getImageReceiver().M(1);
+        k.addView(adbVar, l3f.t(uv7.Z1, uv7.Z1, 1, 0, 16, 0, 0));
         TextView textView = new TextView(parentActivity);
         textView.setGravity(8388611);
-        int i2 = eyb.d5;
+        int i2 = gyb.d5;
         zu2.s(textView, i2, null, 1, 20.0f);
-        textView.setText(ii6.M0(2131748142, null));
-        k.addView(textView, j3f.d(-1, -2.0f, 0, 21.0f, 30.0f, 21.0f, 0.0f));
+        textView.setText(ki6.M0(2131748142, null));
+        k.addView(textView, l3f.d(-1, -2.0f, 0, 21.0f, 30.0f, 21.0f, 0.0f));
         TextView textView2 = new TextView(parentActivity);
         textView2.setGravity(8388611);
         textView2.setTextSize(1, 15.0f);
-        gzb.X(textView2, i2, null);
-        textView2.setText(bm.V2(ii6.M0(2131748143, null)));
-        k.addView(textView2, j3f.d(-1, -2.0f, 0, 21.0f, 15.0f, 21.0f, 16.0f));
+        izb.X(textView2, i2, null);
+        textView2.setText(bm.V2(ki6.M0(2131748143, null)));
+        k.addView(textView2, l3f.d(-1, -2.0f, 0, 21.0f, 15.0f, 21.0f, 16.0f));
         TextView textView3 = new TextView(parentActivity);
         textView3.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
         textView3.setGravity(17);
         textView3.setTextSize(1, 14.0f);
         textView3.setTypeface(bm.o());
-        textView3.setText(ii6.M0(2131748144, null));
-        gzb.X(textView3, eyb.Bi, null);
-        textView3.setBackground(wxb.f(eyb.xi, 6.0f));
-        k.addView(textView3, j3f.d(-1, 48.0f, 0, 16.0f, 15.0f, 16.0f, 16.0f));
+        textView3.setText(ki6.M0(2131748144, null));
+        izb.X(textView3, gyb.Bi, null);
+        textView3.setBackground(yxb.f(gyb.xi, 6.0f));
+        k.addView(textView3, l3f.d(-1, 48.0f, 0, 16.0f, 15.0f, 16.0f, 16.0f));
         textView3.setOnClickListener(new vh3(kc0Var, (byte) 11));
         ScrollView scrollView = new ScrollView(parentActivity);
         scrollView.addView(k);
@@ -140,13 +140,13 @@ public class FilesMigrationService extends Service {
 
     @Override // android.app.Service
     public final int onStartCommand(Intent intent, int i, int i2) {
-        qx7.c();
+        sx7.c();
         zu2.o();
-        Notification build = al.b(this, qx7.k0).setContentTitle(ii6.M0(2131748141, null)).setAutoCancel(false).setSmallIcon(R.drawable.notification).build();
+        Notification build = al.b(this, sx7.k0).setContentTitle(ki6.M0(2131748141, null)).setAutoCancel(false).setSmallIcon(R.drawable.notification).build();
         d = true;
         new rh4(this).start();
         try {
-            startForeground(sv7.X4, build);
+            startForeground(uv7.X4, build);
         } catch (Throwable th) {
             cg4.g(th, true);
         }

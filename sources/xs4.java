@@ -5,35 +5,35 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.ShapeDrawable;
 import android.os.Build;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class xs4 extends o61 implements qb4 {
     public final on0 m0;
-    public final ayb n0;
+    public final cyb n0;
     public boolean o0;
 
-    public xs4(Context context, ayb aybVar) {
-        super(aybVar, context, true);
+    public xs4(Context context, cyb cybVar) {
+        super(cybVar, context, true);
         this.m0 = new on0(0, this, f73.h, 320L, true);
-        this.n0 = aybVar;
+        this.n0 = cybVar;
         f();
-        setOutlineProvider(jsc.b);
+        setOutlineProvider(lsc.b);
     }
 
     public final int m(int i) {
-        ayb aybVar = this.n0;
-        return aybVar != null ? aybVar.i(i) : eyb.v0(null, i, false);
+        cyb cybVar = this.n0;
+        return cybVar != null ? cybVar.i(i) : gyb.v0(null, i, false);
     }
 
     @Override // qb4
     public final void u(int i, float f, float f2, rb4 rb4Var) {
         this.o0 = true;
-        ayb aybVar = this.n0;
-        boolean a = aybVar != null ? aybVar.a() : eyb.I.o();
+        cyb cybVar = this.n0;
+        boolean a = cybVar != null ? cybVar.a() : gyb.I.o();
         float f3 = this.m0.e;
         setElevation((1.0f - f3) * bm.M(1.0f));
-        setColor(hp2.f(f3, m(eyb.X5), m(eyb.xi)));
-        setTextColor(hp2.f(f3, m(eyb.k7), m(eyb.Bi)));
+        setColor(hp2.f(f3, m(gyb.X5), m(gyb.xi)));
+        setTextColor(hp2.f(f3, m(gyb.k7), m(gyb.Bi)));
         if (Build.VERSION.SDK_INT >= 28) {
             if (a) {
                 setOutlineAmbientShadowColor(553648127);
@@ -45,7 +45,7 @@ public final class xs4 extends o61 implements qb4 {
         }
     }
 
-    @Override // o61, xxb
+    @Override // o61, zxb
     public final void updateColors() {
         super.updateColors();
         on0 on0Var = this.m0;
@@ -54,13 +54,13 @@ public final class xs4 extends o61 implements qb4 {
         }
         try {
             float f = on0Var.e;
-            int f2 = hp2.f(f, m(eyb.X5), m(eyb.xi));
+            int f2 = hp2.f(f, m(gyb.X5), m(gyb.xi));
             Drawable background = getBackground();
             if ((background instanceof ShapeDrawable) && ((ShapeDrawable) background).getPaint().getColor() != f2) {
                 ((ShapeDrawable) background).getPaint().setColor(f2);
                 background.invalidateSelf();
             }
-            setTextColor(hp2.f(f, m(eyb.k7), m(eyb.Bi)));
+            setTextColor(hp2.f(f, m(gyb.k7), m(gyb.Bi)));
         } catch (Exception e) {
             cg4.g(e, true);
         }

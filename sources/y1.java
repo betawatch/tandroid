@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class y1 {
     public boolean b(rl0 rl0Var) {
@@ -8,7 +8,7 @@ public abstract class y1 {
     }
 
     public boolean c() {
-        return this instanceof gsb;
+        return this instanceof jsb;
     }
 
     public abstract rl0 e();
@@ -40,6 +40,6 @@ public abstract class y1 {
     public void a(CharSequence charSequence) {
     }
 
-    public void g(dw5 dw5Var) {
+    public void g(fw5 fw5Var) {
     }
 }

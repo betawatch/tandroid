@@ -1,57 +1,97 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class dhc extends kt2 {
-    public final /* synthetic */ byte d;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class dhc {
+    public String a;
+    public int b;
+    public boolean c;
+    public int d;
+    public boolean e;
+    public float k;
+    public String l;
+    public Layout.Alignment o;
+    public Layout.Alignment p;
+    public nvb r;
+    public String t;
+    public String u;
+    public String v;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public int j = -1;
+    public int m = -1;
+    public int n = -1;
+    public int q = -1;
+    public float s = Float.MAX_VALUE;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dhc(byte b) {
-        super((byte) 2);
-        this.d = b;
-    }
-
-    @Override // s6d
-    public final void H(Canvas canvas, g6d g6dVar) {
-        byte b = this.d;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Bitmap a = g6dVar.a();
-                Paint paint = (Paint) this.a;
-                paint.setAlpha(g6dVar.a);
-                canvas.save();
-                canvas.concat(g6dVar.c);
-                canvas.drawBitmap(a, 0.0f, 0.0f, paint);
-                canvas.restore();
-                b(canvas, g6dVar.c(), g6dVar);
-                break;
-            case 1:
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(g6dVar.b());
-                paint2.setAlpha(g6dVar.a);
-                canvas.drawRect(g6dVar.b, paint2);
-                b(canvas, g6dVar.c(), g6dVar);
-                break;
-            default:
-                Paint paint3 = (Paint) obj;
-                paint3.setColor(g6dVar.j);
-                paint3.setAlpha(g6dVar.a);
-                canvas.drawRect(g6dVar.b, paint3);
-                Paint paint4 = (Paint) this.c;
-                paint4.setShader(null);
-                paint4.setColor(g6dVar.e());
-                Bitmap bitmap = g6dVar.k;
-                paint4.setAlpha(g6dVar.a);
-                canvas.save();
-                canvas.concat(g6dVar.d);
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint4);
-                canvas.restore();
-                break;
+    public final void a(dhc dhcVar) {
+        int i;
+        Layout.Alignment alignment;
+        Layout.Alignment alignment2;
+        String str;
+        if (dhcVar != null) {
+            if (!this.c && dhcVar.c) {
+                this.b = dhcVar.b;
+                this.c = true;
+            }
+            if (this.h == -1) {
+                this.h = dhcVar.h;
+            }
+            if (this.i == -1) {
+                this.i = dhcVar.i;
+            }
+            if (this.a == null && (str = dhcVar.a) != null) {
+                this.a = str;
+            }
+            if (this.f == -1) {
+                this.f = dhcVar.f;
+            }
+            if (this.g == -1) {
+                this.g = dhcVar.g;
+            }
+            if (this.n == -1) {
+                this.n = dhcVar.n;
+            }
+            if (this.o == null && (alignment2 = dhcVar.o) != null) {
+                this.o = alignment2;
+            }
+            if (this.p == null && (alignment = dhcVar.p) != null) {
+                this.p = alignment;
+            }
+            if (this.q == -1) {
+                this.q = dhcVar.q;
+            }
+            if (this.j == -1) {
+                this.j = dhcVar.j;
+                this.k = dhcVar.k;
+            }
+            if (this.r == null) {
+                this.r = dhcVar.r;
+            }
+            if (this.s == Float.MAX_VALUE) {
+                this.s = dhcVar.s;
+            }
+            if (this.t == null) {
+                this.t = dhcVar.t;
+            }
+            if (this.u == null) {
+                this.u = dhcVar.u;
+            }
+            if (this.v == null) {
+                this.v = dhcVar.v;
+            }
+            if (!this.e && dhcVar.e) {
+                this.d = dhcVar.d;
+                this.e = true;
+            }
+            if (this.m != -1 || (i = dhcVar.m) == -1) {
+                return;
+            }
+            this.m = i;
         }
     }
 }

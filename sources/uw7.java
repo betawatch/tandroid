@@ -1,16 +1,11 @@
 // default package
 
-import android.content.ComponentName;
-import android.os.IBinder;
+import android.app.Notification;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class uw7 {
-    public final ComponentName a;
-    public final IBinder b;
-
-    public uw7(ComponentName componentName, IBinder iBinder) {
-        this.a = componentName;
-        this.b = iBinder;
+public abstract class uw7 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
+        return builder.setAuthenticationRequired(z);
     }
 }

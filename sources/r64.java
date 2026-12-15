@@ -12,10 +12,10 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class r64 extends View {
-    public xv9 a;
+    public zv9 a;
     public final Paint b;
     public final Paint c;
     public final Paint d;
@@ -37,7 +37,7 @@ public final class r64 extends View {
         this.e = new RectF();
         this.n = -761748;
         this.r = bm.M(26.0f);
-        this.s = sv7.d4;
+        this.s = uv7.d4;
         this.w = 0;
         Drawable mutate = getContext().getDrawable(R.drawable.calls_decline).mutate();
         this.f = mutate;
@@ -54,7 +54,7 @@ public final class r64 extends View {
         paint2.setColor(-16777216);
         setLayerType(2, null);
         setClickable(true);
-        this.h = ii6.M0(2131752000, null);
+        this.h = ki6.M0(2131752000, null);
     }
 
     @Override // android.view.View
@@ -68,18 +68,18 @@ public final class r64 extends View {
     @Override // android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        xv9 xv9Var = this.a;
-        if (xv9Var != null) {
-            xv9Var.setState(getDrawableState());
+        zv9 zv9Var = this.a;
+        if (zv9Var != null) {
+            zv9Var.setState(getDrawableState());
         }
     }
 
     @Override // android.view.View
     public final void jumpDrawablesToCurrentState() {
         super.jumpDrawablesToCurrentState();
-        xv9 xv9Var = this.a;
-        if (xv9Var != null) {
-            xv9Var.jumpToCurrentState();
+        zv9 zv9Var = this.a;
+        if (zv9Var != null) {
+            zv9Var.jumpToCurrentState();
         }
     }
 
@@ -103,14 +103,14 @@ public final class r64 extends View {
         int i2 = this.w;
         Paint paint2 = this.c;
         paint2.setAlpha(i2);
-        int i3 = (this.w / sv7.d4) * 38;
+        int i3 = (this.w / uv7.d4) * 38;
         Paint paint3 = this.d;
         paint3.setAlpha(i3);
         String str = this.h;
         canvas.drawText(str, width, bm.M(6.0f) + height, paint2);
         canvas.drawText(str, width, height + bm.M(6.0f), paint3);
         if (this.a == null) {
-            xv9 V = eyb.V(eyb.v0(null, eyb.c6, false), 8, 8);
+            zv9 V = gyb.V(gyb.v0(null, gyb.c6, false), 8, 8);
             this.a = V;
             V.setCallback(this);
         }

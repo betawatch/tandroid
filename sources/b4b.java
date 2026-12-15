@@ -1,33 +1,15 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class b4b extends z3b {
-    public final Paint c;
-    public final Matrix d;
-    public final RadialGradient e;
-    public final int f;
-    public final int g;
-    public final int h;
+public abstract class b4b {
+    public String a;
+    public int b;
 
-    public b4b(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        this.a = stargiftattributebackdrop.name;
-        this.b = stargiftattributebackdrop.getRarityPermille();
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new Matrix();
-        RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, bm.M(200.0f), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.e = radialGradient;
-        paint.setShader(radialGradient);
-        this.g = stargiftattributebackdrop.text_color | (-16777216);
-        int i = stargiftattributebackdrop.pattern_color;
-        this.h = i | (-16777216);
-        this.f = hp2.f(0.25f, stargiftattributebackdrop.edge_color | (-16777216), i | (-16777216));
+    public boolean b() {
+        return true;
+    }
+
+    public void a() {
     }
 }

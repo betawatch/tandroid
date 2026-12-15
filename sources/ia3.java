@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ia3 {
     public static final /* synthetic */ int i = 0;
@@ -20,14 +20,14 @@ public final class ia3 {
     public final byte h;
 
     static {
-        mz6.a("media3.datasource");
+        oz6.a("media3.datasource");
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public ia3(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
-        m7f.f(j >= 0);
-        m7f.f(j >= 0);
-        m7f.f(j2 > 0 || j2 == -1);
+        o7f.f(j >= 0);
+        o7f.f(j >= 0);
+        o7f.f(j2 > 0 || j2 == -1);
         uri.getClass();
         this.a = uri;
         this.b = i2;
@@ -71,7 +71,7 @@ public final class ia3 {
             str = "POST";
         } else {
             if (b != 3) {
-                trb.a();
+                vrb.a();
                 return null;
             }
             str = "HEAD";
@@ -86,7 +86,7 @@ public final class ia3 {
         sb.append(", ");
         sb.append(this.g);
         sb.append(", ");
-        return qs9.k(sb, this.h, "]");
+        return ss9.k(sb, this.h, "]");
     }
 
     public ia3(long j, Uri uri) {

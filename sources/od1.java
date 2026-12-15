@@ -15,7 +15,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class od1 extends View {
     public Layout.Alignment E;
@@ -34,8 +34,8 @@ public final class od1 extends View {
     public nd1 R;
     public String S;
     public String T;
-    public zmc U;
-    public zmc V;
+    public cnc U;
+    public cnc V;
     public final nd1[] a;
     public final Paint b;
     public final TextPaint c;
@@ -78,12 +78,12 @@ public final class od1 extends View {
         if (TextUtils.isEmpty(str) || f5 <= 0.0f || f4 <= 0.0f) {
             return;
         }
-        int p1 = eyb.p1(f5, this.F);
+        int p1 = gyb.p1(f5, this.F);
         TextPaint textPaint = this.c;
         textPaint.setColor(p1);
         float f6 = this.G;
         if (f6 > 0.0f) {
-            textPaint.setShadowLayer(f6, this.H, this.I, eyb.p1(f5 * f5, this.J));
+            textPaint.setShadowLayer(f6, this.H, this.I, gyb.p1(f5 * f5, this.J));
         } else {
             textPaint.clearShadowLayer();
         }
@@ -124,12 +124,12 @@ public final class od1 extends View {
         for (nd1 nd1Var : this.a) {
             nd1Var.i = null;
             gn gnVar = nd1Var.e;
-            vub vubVar = nd1Var.h;
-            gnVar.e(true, vubVar == null ? 0.0f : vubVar.j() + bm.M(31.0f) + bm.M(31.0f));
+            xub xubVar = nd1Var.h;
+            gnVar.e(true, xubVar == null ? 0.0f : xubVar.j() + bm.M(31.0f) + bm.M(31.0f));
         }
-        zmc zmcVar = this.V;
-        if (zmcVar != null) {
-            zmcVar.a(Float.valueOf(1.0f));
+        cnc cncVar = this.V;
+        if (cncVar != null) {
+            cncVar.a(Float.valueOf(1.0f));
         }
         invalidate();
     }
@@ -202,9 +202,9 @@ public final class od1 extends View {
                 z = false;
             } else {
                 float interpolation = f73.h.getInterpolation(elapsedRealtime);
-                zmc zmcVar = this.V;
-                if (zmcVar != null) {
-                    zmcVar.a(Float.valueOf(interpolation));
+                cnc cncVar = this.V;
+                if (cncVar != null) {
+                    cncVar.a(Float.valueOf(interpolation));
                 }
                 invalidate();
                 z = z4;
@@ -225,8 +225,8 @@ public final class od1 extends View {
             RectF rectF = nd1Var2.f;
             float f7 = f6;
             float d = gnVar.d(nd1Var2.h != null ? z3 : false);
-            vub vubVar = nd1Var2.h;
-            float j = vubVar == null ? 0.0f : vubVar.j() + bm.M(31.0f) + bm.M(31.0f);
+            xub xubVar = nd1Var2.h;
+            float j = xubVar == null ? 0.0f : xubVar.j() + bm.M(31.0f) + bm.M(31.0f);
             if (z) {
                 float f8 = nd1Var2.k ? nd1Var2.j : j;
                 if (nd1Var2.h == null) {
@@ -268,7 +268,7 @@ public final class od1 extends View {
                 float U1 = bm.U1(0.8f, 1.0f, d) * nd1Var2.c.a(0.04f);
                 canvas2.save();
                 canvas2.scale(U1, U1, i2, a);
-                int p1 = eyb.p1(d, -1946157056);
+                int p1 = gyb.p1(d, -1946157056);
                 Paint paint = this.b;
                 paint.setColor(p1);
                 canvas2.drawRoundRect(rectF, f11, f11, paint);
@@ -286,21 +286,21 @@ public final class od1 extends View {
                 }
                 canvas2.save();
                 canvas2.clipRect(rectF.left + bm.M(24.0f), rectF.top, rectF.right - bm.M(24.0f), rectF.bottom);
-                vub vubVar2 = nd1Var2.i;
-                if (vubVar2 == null) {
+                xub xubVar2 = nd1Var2.i;
+                if (xubVar2 == null) {
                     nd1Var = nd1Var2;
                     f5 = 0.0f;
                 } else if (f10 > 0.0f) {
                     nd1Var = nd1Var2;
                     f5 = 0.0f;
-                    vubVar2.c(i2 - (vubVar2.j() / 2.0f), a, d * 0.85f * f10, -1, canvas);
+                    xubVar2.c(i2 - (xubVar2.j() / 2.0f), a, d * 0.85f * f10, -1, canvas);
                 } else {
                     nd1Var = nd1Var2;
                     f5 = 0.0f;
                 }
-                vub vubVar3 = nd1Var.h;
-                if (vubVar3 != null && f4 > f5) {
-                    vubVar3.c(i2 - (vubVar3.j() / 2.0f), a, d * 0.85f * f4, -1, canvas);
+                xub xubVar3 = nd1Var.h;
+                if (xubVar3 != null && f4 > f5) {
+                    xubVar3.c(i2 - (xubVar3.j() / 2.0f), a, d * 0.85f * f4, -1, canvas);
                 }
                 canvas.restore();
                 canvas.restore();
@@ -336,7 +336,7 @@ public final class od1 extends View {
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        zmc zmcVar;
+        cnc cncVar;
         if (motionEvent.getAction() == 0) {
             this.d = null;
             for (nd1 nd1Var : this.a) {
@@ -357,8 +357,8 @@ public final class od1 extends View {
                 nd1 nd1Var2 = this.d;
                 this.d = null;
                 nd1Var2.c.c(false);
-                if (motionEvent.getAction() == 1 && (zmcVar = this.U) != null) {
-                    zmcVar.a(Integer.valueOf(nd1Var2.a));
+                if (motionEvent.getAction() == 1 && (cncVar = this.U) != null) {
+                    cncVar.a(Integer.valueOf(nd1Var2.a));
                 }
             }
             return true;
@@ -366,11 +366,11 @@ public final class od1 extends View {
         return false;
     }
 
-    public void setOnClick(zmc zmcVar) {
-        this.U = zmcVar;
+    public void setOnClick(cnc cncVar) {
+        this.U = cncVar;
     }
 
-    public void setOnSwitchProgress(zmc zmcVar) {
-        this.V = zmcVar;
+    public void setOnSwitchProgress(cnc cncVar) {
+        this.V = cncVar;
     }
 }

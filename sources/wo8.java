@@ -1,69 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.os.Bundle;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public interface wo8 {
-    void A(int i, xo8 xo8Var, xo8 xo8Var2);
+public final class wo8 {
+    public static final wo8 b = new vo8().b();
+    public static final String c;
+    public final io4 a;
 
-    void B(tz6 tz6Var);
+    static {
+        String str = smc.a;
+        c = "0";
+    }
 
-    void C(tz6 tz6Var);
+    public wo8(io4 io4Var) {
+        this.a = io4Var;
+    }
 
-    void D(j2c j2cVar, int i);
+    public final boolean a(int i) {
+        return this.a.a.get(i);
+    }
 
-    void E(d94 d94Var);
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        ArrayList<Integer> arrayList = new ArrayList<>();
+        int i = 0;
+        while (true) {
+            io4 io4Var = this.a;
+            if (i >= io4Var.a.size()) {
+                bundle.putIntegerArrayList(c, arrayList);
+                return bundle;
+            }
+            arrayList.add(Integer.valueOf(io4Var.a(i)));
+            i++;
+        }
+    }
 
-    void F(d94 d94Var);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof wo8) {
+            return this.a.equals(((wo8) obj).a);
+        }
+        return false;
+    }
 
-    void G(ji9 ji9Var);
-
-    void H(int i, boolean z);
-
-    void J(jo8 jo8Var);
-
-    void K(uo8 uo8Var);
-
-    void L(lm7 lm7Var);
-
-    void M(int i, int i2);
-
-    void P(boolean z);
-
-    void b(sqc sqcVar);
-
-    void c(int i);
-
-    void d(vo8 vo8Var);
-
-    void e(int i);
-
-    void f(boolean z);
-
-    void g(int i);
-
-    void h(int i);
-
-    void j(boolean z);
-
-    void l(y00 y00Var);
-
-    void m(kcc kccVar);
-
-    void o(boolean z);
-
-    void onRenderedFirstFrame();
-
-    void p(int i, boolean z);
-
-    void q(float f);
-
-    void r(int i, lz6 lz6Var);
-
-    void t(int i);
-
-    void v(boolean z);
-
-    void x(i73 i73Var);
-
-    void z(ncc nccVar);
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
 }

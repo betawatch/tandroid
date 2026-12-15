@@ -16,9 +16,9 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PasskeysActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yo1 implements smc {
+public final /* synthetic */ class yo1 implements vmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ Object c;
@@ -31,7 +31,7 @@ public final /* synthetic */ class yo1 implements smc {
         this.d = obj2;
     }
 
-    @Override // smc
+    @Override // vmc
     public final void a(Object obj, Object obj2) {
         e S;
         byte b = this.a;
@@ -44,21 +44,21 @@ public final /* synthetic */ class yo1 implements smc {
             case 0:
                 gw1 gw1Var = (gw1) obj4;
                 gw1Var.getClass();
-                bm.f3(new be7((Object) gw1Var, this.b, obj, obj2, obj3, (byte) 8));
+                bm.f3(new de7((Object) gw1Var, this.b, obj, obj2, obj3, (byte) 8));
                 break;
             case 1:
                 LaunchActivity launchActivity = (LaunchActivity) obj4;
-                a86 a86Var = (a86) obj3;
+                d86 d86Var = (d86) obj3;
                 TLRPC.ChatInviteJoinResult chatInviteJoinResult = (TLRPC.ChatInviteJoinResult) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 String str = LaunchActivity.D1;
                 if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultOk) {
                     updates = ((TLRPC.TL_chatInviteJoinResultOk) chatInviteJoinResult).updates;
-                    mj7.s1(launchActivity.P).Z3(updates, false);
+                    oj7.s1(launchActivity.P).Z3(updates, false);
                 } else if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultWebView) {
-                    bm.f3(new sj5(launchActivity, (TLRPC.TL_chatInviteJoinResultWebView) chatInviteJoinResult, (byte) 22));
+                    bm.f3(new uj5(launchActivity, (TLRPC.TL_chatInviteJoinResultWebView) chatInviteJoinResult, (byte) 22));
                 }
-                bm.f3(new be7((Object) launchActivity, (Object) a86Var, (Object) tL_error, (Object) updates, this.b, (byte) 19));
+                bm.f3(new de7((Object) launchActivity, (Object) d86Var, (Object) tL_error, (Object) updates, this.b, (byte) 19));
                 break;
             case 2:
                 PasskeysActivity passkeysActivity = (PasskeysActivity) obj4;
@@ -78,19 +78,19 @@ public final /* synthetic */ class yo1 implements smc {
                 }
                 break;
             case 3:
-                smc smcVar = (smc) obj4;
+                vmc vmcVar = (vmc) obj4;
                 Context context = (Context) obj3;
                 w33 w33Var = (w33) obj;
                 Throwable th = (Throwable) obj2;
                 if ((th instanceof m33) || (th instanceof q33)) {
-                    bm.f3(new c85(smcVar, b2));
+                    bm.f3(new e85(vmcVar, b2));
                     break;
                 } else if (th instanceof r33) {
-                    bm.f3(new c85(smcVar, (byte) 2));
+                    bm.f3(new e85(vmcVar, (byte) 2));
                     break;
                 } else if (th != null) {
                     cg4.g(th, true);
-                    bm.f3(new h28(smcVar, th, (byte) 7));
+                    bm.f3(new k28(vmcVar, th, (byte) 7));
                     break;
                 } else {
                     TL_account.registerPasskey registerpasskey = new TL_account.registerPasskey();
@@ -116,70 +116,70 @@ public final /* synthetic */ class yo1 implements smc {
                         sb.append(sb2.toString());
                         cg4.b(sb.toString());
                         registerpasskey.credential.response = inputpasskeyresponseregister;
-                        bm.f3(new oa6((Object) context, this.b, (Object) registerpasskey, (Object) smcVar, (byte) 20));
+                        bm.f3(new qa6((Object) context, this.b, (Object) registerpasskey, (Object) vmcVar, (byte) 20));
                         break;
                     } catch (Exception e) {
                         cg4.g(e, true);
-                        bm.f3(new d85(smcVar, e, (byte) 3));
+                        bm.f3(new f85(vmcVar, e, (byte) 3));
                         return;
                     }
                 }
                 break;
             case 4:
-                zmc zmcVar = (zmc) obj3;
+                cnc cncVar = (cnc) obj3;
                 TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                HashSet hashSet = ((jfc) obj4).H;
+                HashSet hashSet = ((lfc) obj4).H;
                 if (tL_textWithEntities != null) {
                     hashSet.remove(Integer.valueOf(i));
-                    zmcVar.a(tL_textWithEntities);
+                    cncVar.a(tL_textWithEntities);
                     break;
                 } else if (tL_error3 != null) {
                     if ("SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(tL_error3.text) && (S = LaunchActivity.S()) != null) {
-                        e41 K = m41.b0(S).K(R.raw.star_premium_2, ii6.M0(2131743887, null), ii6.M0(2131743886, null), new i19(S, (byte) 9));
+                        e41 K = m41.b0(S).K(R.raw.star_premium_2, ki6.M0(2131743887, null), ki6.M0(2131743886, null), new k19(S, (byte) 9));
                         K.j = 5000;
                         K.k(true);
                     }
                     hashSet.remove(Integer.valueOf(i));
-                    zmcVar.a(null);
+                    cncVar.a(null);
                     break;
                 }
                 break;
             default:
-                p3d p3dVar = (p3d) obj4;
+                r3d r3dVar = (r3d) obj4;
                 TL_wallet.card cardVar = (TL_wallet.card) obj3;
                 TL_wallet.card cardVar2 = (TL_wallet.card) obj;
                 TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                p3dVar.g1 = 0;
+                r3dVar.g1 = 0;
                 if (cardVar2 != null) {
-                    p3d.g0(i, cardVar2);
-                    if (!p3dVar.b1) {
-                        if (p3dVar.e1) {
-                            p3dVar.c1 = cardVar2;
-                            p3dVar.d1 = p3d.U(cardVar2);
-                            p3dVar.R();
+                    r3d.g0(i, cardVar2);
+                    if (!r3dVar.b1) {
+                        if (r3dVar.e1) {
+                            r3dVar.c1 = cardVar2;
+                            r3dVar.d1 = r3d.U(cardVar2);
+                            r3dVar.R();
                             break;
                         } else {
-                            p3dVar.d(cardVar2);
+                            r3dVar.d(cardVar2);
                             break;
                         }
                     }
                 } else {
                     if (cardVar != null) {
-                        p3d.g0(i, cardVar);
+                        r3d.g0(i, cardVar);
                     }
-                    if (!p3dVar.b1) {
+                    if (!r3dVar.b1) {
                         if (tL_error4 != null) {
-                            m41.b0(p3dVar.a).g0(tL_error4, false);
+                            m41.b0(r3dVar.a).g0(tL_error4, false);
                             if ("WALLET_NFT_NOT_OWNED".equals(tL_error4.text)) {
-                                p3dVar.E1 = true;
+                                r3dVar.E1 = true;
                                 c.D(i).B().d();
                             }
                         }
-                        p3dVar.e1 = false;
-                        TL_wallet.card cardVar3 = p3dVar.c1;
+                        r3dVar.e1 = false;
+                        TL_wallet.card cardVar3 = r3dVar.c1;
                         if (cardVar3 != null) {
-                            p3dVar.d(cardVar3);
+                            r3dVar.d(cardVar3);
                             break;
                         }
                     }

@@ -1,23 +1,54 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class dz8 extends una {
-    public final /* synthetic */ ez8 Q2;
+public final class dz8 extends qb6 {
+    public final /* synthetic */ ProfileActivity I;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dz8(ez8 ez8Var, Activity activity, String str) {
-        super(activity, null, str, false, null, false, null);
-        this.Q2 = ez8Var;
+    public dz8(ProfileActivity profileActivity) {
+        this.I = profileActivity;
     }
 
-    @Override // una
-    public final void G0(uo6 uo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            bm.g3(new fl8(this, uo6Var, i), 250L);
+    @Override // qb6, sg9
+    public final int n0(int i, yj2 yj2Var, eh9 eh9Var) {
+        ProfileActivity profileActivity = this.I;
+        View m = profileActivity.c.m(0);
+        if (m != null && !profileActivity.G0) {
+            int top = m.getTop() - profileActivity.o2();
+            if (profileActivity.p2) {
+                if (i >= top) {
+                    profileActivity.p2 = false;
+                    i = top;
+                } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
+                    i /= 2;
+                }
+            } else if (top > i) {
+                if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().E() && !bm.D1() && ((!profileActivity.o2 && !bm.R1()) || profileActivity.J0)) {
+                    profileActivity.p2 = profileActivity.K2 == null;
+                }
+                i = top;
+            }
         }
+        if (!profileActivity.O1 || profileActivity.a.Q0) {
+            return super.n0(i, yj2Var, eh9Var);
+        }
+        return 0;
+    }
+
+    @Override // qb6, sg9
+    public final boolean x0() {
+        return this.I.r0 != null;
+    }
+
+    @Override // qb6
+    public final void y0(eh9 eh9Var, int[] iArr) {
+        super.y0(eh9Var, iArr);
+        int i = iArr[0];
+        RectF rectF = ProfileActivity.s7;
+        iArr[0] = Math.max(i, this.I.m2());
     }
 }

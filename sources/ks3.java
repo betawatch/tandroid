@@ -3,23 +3,23 @@
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ks3 extends TLRPC.TL_document {
     public final TLRPC.ThemeSettings a;
     public final TLRPC.Document b;
-    public final dyb c;
-    public final cyb d;
+    public final fyb c;
+    public final eyb d;
 
     public ks3(TLRPC.ThemeSettings themeSettings) {
         this.a = themeSettings;
-        dyb O0 = eyb.O0(eyb.o0(themeSettings));
+        fyb O0 = gyb.O0(gyb.o0(themeSettings));
         this.c = O0;
         O0.getClass();
-        cyb cybVar = new cyb();
-        dyb.g(cybVar, themeSettings);
-        cybVar.b = O0;
-        this.d = cybVar;
+        eyb eybVar = new eyb();
+        fyb.g(eybVar, themeSettings);
+        eybVar.b = O0;
+        this.d = eybVar;
         TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
         if (!(wallPaper instanceof TLRPC.TL_wallPaper)) {
             this.id = -2147483648L;

@@ -4,17 +4,17 @@ import android.database.ContentObserver;
 import android.database.Cursor;
 import android.os.Handler;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class o73 extends ContentObserver {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o73(lpb lpbVar) {
+    public o73(npb npbVar) {
         super(new Handler());
         this.a = (byte) 0;
-        this.b = lpbVar;
+        this.b = npbVar;
     }
 
     @Override // android.database.ContentObserver
@@ -32,21 +32,21 @@ public final class o73 extends ContentObserver {
         Cursor cursor;
         switch (this.a) {
             case 0:
-                lpb lpbVar = (lpb) this.b;
-                if (!lpbVar.b || (cursor = lpbVar.c) == null || cursor.isClosed()) {
+                npb npbVar = (npb) this.b;
+                if (!npbVar.b || (cursor = npbVar.c) == null || cursor.isClosed()) {
                     return;
                 }
-                lpbVar.a = lpbVar.c.requery();
+                npbVar.a = npbVar.c.requery();
                 return;
             case 1:
-                bm.f3(new ll4(this, (byte) 14));
+                bm.f3(new ll4(this, (byte) 15));
                 return;
             default:
-                kld kldVar = (kld) this.b;
-                synchronized (kldVar.d) {
-                    kldVar.e = null;
+                mld mldVar = (mld) this.b;
+                synchronized (mldVar.d) {
+                    mldVar.e = null;
                 }
-                ((kld) this.b).b();
+                ((mld) this.b).b();
                 return;
         }
     }

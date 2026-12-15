@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class z5e implements gz7 {
-    public static final z5e a = new z5e();
+public abstract class z5e {
+    public static final t5e a;
+    public static final t5e b;
 
     static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        t5e t5eVar = null;
+        try {
+            t5eVar = (t5e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw null;
+        a = t5eVar;
+        b = new t5e();
     }
 }

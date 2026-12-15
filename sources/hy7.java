@@ -1,39 +1,93 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Parcelable;
+import android.util.SparseArray;
 import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class hy7 extends FrameLayout {
-    public TextView a;
-    public RadioButton b;
-    public yi2 c;
-    public boolean d;
-    public gy7 e;
+public final class hy7 extends d6 {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ ky7 b;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(bm.M(ii6.a0 ? 0.0f : 60.0f), getHeight() - 1, getMeasuredWidth() - bm.M(ii6.a0 ? 60.0f : 0.0f), getHeight() - 1, eyb.h0);
+    public hy7(ky7 ky7Var, Context context) {
+        this.b = ky7Var;
+        this.a = context;
+    }
+
+    @Override // d6
+    public final void b(int i) {
+        int i2;
+        int i3;
+        eva evaVar;
+        ky7 ky7Var = this.b;
+        cyb cybVar = ky7Var.f;
+        SparseArray sparseArray = ky7Var.J;
+        if (i == -1) {
+            evaVar = ((e) ky7Var).simpleActionBar;
+            if (evaVar.M()) {
+                ky7Var.e0();
+                return;
+            } else {
+                ky7Var.finishFragment();
+                return;
+            }
         }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
+        if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar, ky7Var.getParentActivity());
+            String G = ki6.G(sparseArray.size(), "DeleteTones", new Object[0]);
+            de deVar = alertDialog$Builder.a;
+            deVar.S = G;
+            deVar.U = bm.V2(ki6.G(sparseArray.size(), "DeleteTonesMessage", new Object[0]));
+            alertDialog$Builder.g(ki6.M0(2131752564, null), new ss7((byte) 7));
+            alertDialog$Builder.j(ki6.M0(2131751557, null), new ws6(this, (byte) 22));
+            TextView textView = (TextView) alertDialog$Builder.o().d(-1);
+            if (textView != null) {
+                izb.X(textView, gyb.k7, cybVar);
+                return;
+            }
+            return;
+        }
+        if (i == 2) {
+            int size = sparseArray.size();
+            Context context = this.a;
+            if (size == 1) {
+                Intent intent = new Intent(context, (Class<?>) LaunchActivity.class);
+                intent.setAction("android.intent.action.SEND");
+                iy7 iy7Var = (iy7) sparseArray.valueAt(0);
+                i3 = ((e) ky7Var).currentAccount;
+                Uri a = iy7Var.a(i3);
+                if (a != null) {
+                    intent.putExtra("android.intent.extra.STREAM", a);
+                    context.startActivity(intent);
+                }
+            } else {
+                Intent intent2 = new Intent(context, (Class<?>) LaunchActivity.class);
+                intent2.setAction("android.intent.action.SEND_MULTIPLE");
+                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+                for (int i4 = 0; i4 < sparseArray.size(); i4++) {
+                    iy7 iy7Var2 = (iy7) sparseArray.valueAt(i4);
+                    i2 = ((e) ky7Var).currentAccount;
+                    Uri a2 = iy7Var2.a(i2);
+                    if (a2 != null) {
+                        arrayList.add(a2);
+                    }
+                }
+                if (!arrayList.isEmpty()) {
+                    intent2.putParcelableArrayListExtra("android.intent.extra.STREAM", arrayList);
+                    context.startActivity(intent2);
+                }
+            }
+            ky7Var.e0();
+            ky7Var.j0();
+            ky7Var.e.f();
+        }
     }
 }

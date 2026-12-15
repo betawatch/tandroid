@@ -1,251 +1,437 @@
 // default package
 
-import android.content.Context;
+import android.content.ComponentName;
+import android.content.IntentFilter;
+import android.content.IntentSender;
+import android.net.Uri;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-import android.util.Log;
-import java.lang.ref.WeakReference;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class p27 {
-    public static w55 c;
-    public final Context a;
-    public final ArrayList b = new ArrayList();
+    public final o27 a;
+    public final String b;
+    public final String c;
+    public String d;
+    public String e;
+    public Uri f;
+    public boolean g;
+    public final boolean h;
+    public int i;
+    public boolean j;
+    public int l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
+    public Bundle s;
+    public IntentSender t;
+    public l17 u;
+    public pt w;
+    public final ArrayList k = new ArrayList();
+    public int r = -1;
+    public ArrayList v = new ArrayList();
 
-    static {
-        Log.isLoggable("AxMediaRouter", 3);
+    public p27(o27 o27Var, String str, String str2, boolean z) {
+        this.a = o27Var;
+        this.b = str;
+        this.c = str2;
+        this.h = z;
     }
 
-    public p27(Context context) {
-        this.a = context;
-    }
-
-    public static void b() {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            return;
-        }
-        trb.b("The media router service must only be accessed on the application's main thread.");
-    }
-
-    public static w55 c() {
-        w55 w55Var = c;
-        if (w55Var != null) {
-            return w55Var;
-        }
-        trb.b("getGlobalRouter cannot be called when sGlobal is null");
-        return null;
-    }
-
-    public static p27 d(Context context) {
-        if (context == null) {
-            hi6.j("context must not be null");
-            return null;
-        }
-        b();
-        w55 w55Var = c;
-        if (w55Var == null) {
-            w55Var = new w55(context.getApplicationContext());
-            c = w55Var;
-        }
-        ArrayList arrayList = w55Var.i;
-        int size = arrayList.size();
-        while (true) {
-            size--;
-            if (size < 0) {
-                p27 p27Var = new p27(context);
-                arrayList.add(new WeakReference(p27Var));
-                return p27Var;
-            }
-            p27 p27Var2 = (p27) ((WeakReference) arrayList.get(size)).get();
-            if (p27Var2 == null) {
-                arrayList.remove(size);
-            } else if (p27Var2.a == context) {
-                return p27Var2;
-            }
-        }
-    }
-
-    public static MediaSessionCompat$Token e() {
-        w55 w55Var = c;
-        if (w55Var == null) {
-            return null;
-        }
-        lp3 lp3Var = w55Var.C;
-        if (lp3Var != null) {
-            w37 w37Var = (w37) lp3Var.b;
-            if (w37Var != null) {
-                return ((j37) w37Var.b).c;
-            }
-            return null;
-        }
-        w37 w37Var2 = w55Var.D;
-        if (w37Var2 != null) {
-            return ((j37) w37Var2.b).c;
+    public static g27 a() {
+        r27.b();
+        h27 h27Var = r27.c().e;
+        if (h27Var instanceof g27) {
+            return (g27) h27Var;
         }
         return null;
     }
 
-    public static n27 f() {
-        b();
-        return c().e();
+    public final pd3 b(p27 p27Var) {
+        if (p27Var == null) {
+            bbd.f("route must not be null");
+            return null;
+        }
+        String str = p27Var.c;
+        pt ptVar = this.w;
+        if (ptVar == null || !ptVar.containsKey(str)) {
+            return null;
+        }
+        return new pd3((f27) this.w.get(str), (byte) 23);
     }
 
-    public static boolean g() {
-        Bundle bundle;
-        if (c == null) {
+    public final i27 c() {
+        r27.b();
+        return this.a.a;
+    }
+
+    public final boolean d() {
+        r27.b();
+        p27 p27Var = r27.c().v;
+        if (p27Var == null) {
+            vrb.b("There is no default route.  The media router has not yet been fully initialized.");
             return false;
         }
-        r27 r27Var = c().u;
-        return r27Var == null || (bundle = r27Var.e) == null || bundle.getBoolean("androidx.mediarouter.media.MediaRouterParams.ENABLE_GROUP_VOLUME_UX", true);
+        if (p27Var == this || this.n == 3) {
+            return true;
+        }
+        return TextUtils.equals(((ComponentName) ((yl4) c().d).b).getPackageName(), "android") && m("android.media.intent.category.LIVE_AUDIO") && !m("android.media.intent.category.LIVE_VIDEO");
     }
 
-    public static void i(r27 r27Var) {
-        b();
-        w55 c2 = c();
-        r27 r27Var2 = c2.u;
-        t55 t55Var = c2.a;
-        c2.u = r27Var;
-        boolean f = c2.f();
-        q07 q07Var = c2.r;
-        if (f) {
-            if (q07Var == null) {
-                q07 q07Var2 = new q07(c2.h, new pd3(c2, (byte) 11));
-                c2.r = q07Var2;
-                c2.a(q07Var2, true);
-                c2.k();
-                sh3 sh3Var = c2.c;
-                ((Handler) sh3Var.d).post((hd7) sh3Var.h);
-            }
-            if ((r27Var2 != null && r27Var2.d) != r27Var.d) {
-                q07 q07Var3 = c2.r;
-                q07Var3.h = c2.A;
-                if (!q07Var3.b) {
-                    q07Var3.b = true;
-                    ((d1) q07Var3.e).sendEmptyMessage(2);
+    public final boolean e() {
+        return DesugarCollections.unmodifiableList(this.v).size() >= 1;
+    }
+
+    public final boolean f() {
+        return this.u != null && this.g;
+    }
+
+    public final boolean g() {
+        r27.b();
+        return r27.c().e() == this;
+    }
+
+    public final boolean h(j27 j27Var) {
+        if (j27Var == null) {
+            ji6.j("selector must not be null");
+            return false;
+        }
+        r27.b();
+        j27Var.a();
+        if (!j27Var.b.isEmpty()) {
+            ArrayList arrayList = this.k;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                IntentFilter intentFilter = (IntentFilter) obj;
+                if (intentFilter != null) {
+                    Iterator it = j27Var.b.iterator();
+                    while (it.hasNext()) {
+                        if (intentFilter.hasCategory((String) it.next())) {
+                            return true;
+                        }
+                    }
                 }
             }
-        } else if (q07Var != null) {
-            m27 d = c2.d(q07Var);
-            if (d != null) {
-                b();
-                q07Var.f = null;
-                q07Var.h(null);
-                c2.m(d, null);
-                t55Var.b(514, d);
-                c2.l.remove(d);
-            }
-            c2.r = null;
-            sh3 sh3Var2 = c2.c;
-            ((Handler) sh3Var2.d).post((hd7) sh3Var2.h);
         }
-        t55Var.b(769, r27Var);
+        return false;
     }
 
-    public static void j(int i) {
-        if (i < 0 || i > 3) {
-            hi6.j("Unsupported reason to unselect route");
-            return;
-        }
-        b();
-        w55 c2 = c();
-        n27 c3 = c2.c();
-        if (c2.e() != c3) {
-            c2.i(c3, i);
-        }
-    }
-
-    public final void a(h27 h27Var, i27 i27Var, int i) {
-        j27 j27Var;
-        if (h27Var == null) {
-            hi6.j("selector must not be null");
-            return;
-        }
-        if (i27Var == null) {
-            hi6.j("callback must not be null");
-            return;
-        }
-        b();
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        boolean z = false;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= size) {
-                i2 = -1;
-                break;
-            } else if (((j27) arrayList.get(i2)).b == i27Var) {
-                break;
-            } else {
-                i2++;
+    /* JADX WARN: Code restructure failed: missing block: B:68:0x00f8, code lost:
+    
+        if (r5.hasNext() == false) goto L60;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int i(l17 l17Var) {
+        int i;
+        int i2;
+        p27 p27Var;
+        int countActions;
+        int i3 = 0;
+        if (this.u != l17Var) {
+            this.u = l17Var;
+            if (l17Var != null) {
+                Bundle bundle = l17Var.a;
+                if (Objects.equals(this.d, bundle.getString("name"))) {
+                    i = 0;
+                } else {
+                    this.d = bundle.getString("name");
+                    i = 1;
+                }
+                if (!Objects.equals(this.e, bundle.getString("status"))) {
+                    this.e = bundle.getString("status");
+                    i = 1;
+                }
+                Uri uri = this.f;
+                String string = bundle.getString("iconUri");
+                if (!Objects.equals(uri, string == null ? null : Uri.parse(string))) {
+                    String string2 = bundle.getString("iconUri");
+                    this.f = string2 == null ? null : Uri.parse(string2);
+                    i = 1;
+                }
+                if (this.g != bundle.getBoolean("enabled", true)) {
+                    this.g = bundle.getBoolean("enabled", true);
+                    i = 1;
+                }
+                if (this.i != bundle.getInt("connectionState", 0)) {
+                    this.i = bundle.getInt("connectionState", 0);
+                    i = 1;
+                }
+                ArrayList b = l17Var.b();
+                ArrayList arrayList = this.k;
+                if (arrayList != b) {
+                    ListIterator listIterator = arrayList.listIterator();
+                    ListIterator listIterator2 = b.listIterator();
+                    loop0: while (listIterator.hasNext() && listIterator2.hasNext()) {
+                        IntentFilter intentFilter = (IntentFilter) listIterator.next();
+                        IntentFilter intentFilter2 = (IntentFilter) listIterator2.next();
+                        if (intentFilter != intentFilter2) {
+                            if (intentFilter == null || intentFilter2 == null || (countActions = intentFilter.countActions()) != intentFilter2.countActions()) {
+                                break;
+                            }
+                            int i4 = 0;
+                            while (true) {
+                                if (i4 < countActions) {
+                                    if (!intentFilter.getAction(i4).equals(intentFilter2.getAction(i4))) {
+                                        break loop0;
+                                    }
+                                    i4++;
+                                } else {
+                                    int countCategories = intentFilter.countCategories();
+                                    if (countCategories != intentFilter2.countCategories()) {
+                                        break;
+                                    }
+                                    for (int i5 = 0; i5 < countCategories; i5++) {
+                                        if (!intentFilter.getCategory(i5).equals(intentFilter2.getCategory(i5))) {
+                                            break loop0;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (!listIterator.hasNext()) {
+                    }
+                    arrayList.clear();
+                    arrayList.addAll(l17Var.b());
+                    i = 1;
+                }
+                if (this.l != bundle.getInt("playbackType", 1)) {
+                    this.l = bundle.getInt("playbackType", 1);
+                    i = 1;
+                }
+                if (this.m != bundle.getInt("playbackStream", -1)) {
+                    this.m = bundle.getInt("playbackStream", -1);
+                    i = 1;
+                }
+                if (this.n != bundle.getInt("deviceType")) {
+                    this.n = bundle.getInt("deviceType");
+                    i = 1;
+                }
+                int i6 = 3;
+                if (this.o != bundle.getInt("volumeHandling", 0)) {
+                    this.o = bundle.getInt("volumeHandling", 0);
+                    i = 3;
+                }
+                if (this.p != bundle.getInt("volume")) {
+                    this.p = bundle.getInt("volume");
+                    i = 3;
+                }
+                if (this.q != bundle.getInt("volumeMax")) {
+                    this.q = bundle.getInt("volumeMax");
+                } else {
+                    i6 = i;
+                }
+                if (this.r != bundle.getInt("presentationDisplayId", -1)) {
+                    this.r = bundle.getInt("presentationDisplayId", -1);
+                    i6 |= 5;
+                }
+                if (!Objects.equals(this.s, bundle.getBundle("extras"))) {
+                    this.s = bundle.getBundle("extras");
+                    i6 |= 1;
+                }
+                if (!Objects.equals(this.t, (IntentSender) bundle.getParcelable("settingsIntent"))) {
+                    this.t = (IntentSender) bundle.getParcelable("settingsIntent");
+                    i6 |= 1;
+                }
+                if (this.j != bundle.getBoolean("canDisconnect", false)) {
+                    this.j = bundle.getBoolean("canDisconnect", false);
+                    i6 |= 5;
+                }
+                ArrayList c = l17Var.c();
+                ArrayList arrayList2 = new ArrayList();
+                boolean z = c.size() != this.v.size();
+                if (!c.isEmpty()) {
+                    y55 c2 = r27.c();
+                    int size = c.size();
+                    int i7 = 0;
+                    while (i7 < size) {
+                        Object obj = c.get(i7);
+                        i7++;
+                        c2.getClass();
+                        String str = (String) c2.k.get(new j68(((ComponentName) this.a.d.b).flattenToShortString(), (String) obj));
+                        ArrayList arrayList3 = c2.j;
+                        int size2 = arrayList3.size();
+                        int i8 = i3;
+                        while (true) {
+                            if (i8 >= size2) {
+                                i2 = i3;
+                                p27Var = null;
+                                break;
+                            }
+                            Object obj2 = arrayList3.get(i8);
+                            i8++;
+                            p27Var = (p27) obj2;
+                            i2 = i3;
+                            if (p27Var.c.equals(str)) {
+                                break;
+                            }
+                            i3 = i2;
+                        }
+                        if (p27Var != null) {
+                            arrayList2.add(p27Var);
+                            if (!z && !this.v.contains(p27Var)) {
+                                z = true;
+                            }
+                        }
+                        i3 = i2;
+                    }
+                }
+                if (!z) {
+                    return i6;
+                }
+                this.v = arrayList2;
+                return i6 | 1;
             }
         }
-        if (i2 < 0) {
-            j27Var = new j27(this, i27Var);
-            arrayList.add(j27Var);
+        return 0;
+    }
+
+    public final void j(int i) {
+        h27 h27Var;
+        h27 h27Var2;
+        r27.b();
+        y55 c = r27.c();
+        int min = Math.min(this.q, Math.max(0, i));
+        HashMap hashMap = c.b;
+        if (this == c.d && (h27Var2 = c.e) != null) {
+            h27Var2.f(min);
         } else {
-            j27Var = (j27) arrayList.get(i2);
-        }
-        boolean z2 = true;
-        if (i != j27Var.d) {
-            j27Var.d = i;
-            z = true;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if ((i & 1) != 0) {
-            z = true;
-        }
-        j27Var.e = elapsedRealtime;
-        h27 h27Var2 = j27Var.c;
-        h27Var2.a();
-        h27Var.a();
-        if (h27Var2.b.containsAll(h27Var.b)) {
-            z2 = z;
-        } else {
-            h27 h27Var3 = j27Var.c;
-            ak2 ak2Var = new ak2();
-            if (h27Var3 == null) {
-                hi6.j("selector must not be null");
+            if (hashMap.isEmpty() || (h27Var = (h27) hashMap.get(this.c)) == null) {
                 return;
             }
-            h27Var3.a();
-            if (!h27Var3.b.isEmpty()) {
-                ak2Var.a = new ArrayList(h27Var3.b);
-            }
-            ak2Var.a(h27Var.c());
-            j27Var.c = ak2Var.b();
-        }
-        if (z2) {
-            c().k();
+            h27Var.f(min);
         }
     }
 
-    public final void h(i27 i27Var) {
-        if (i27Var == null) {
-            hi6.j("callback must not be null");
-            return;
-        }
-        b();
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (true) {
-            if (i >= size) {
-                i = -1;
-                break;
-            } else if (((j27) arrayList.get(i)).b == i27Var) {
-                break;
+    public final void k(int i) {
+        h27 h27Var;
+        h27 h27Var2;
+        r27.b();
+        if (i != 0) {
+            y55 c = r27.c();
+            HashMap hashMap = c.b;
+            if (this == c.d && (h27Var2 = c.e) != null) {
+                h27Var2.i(i);
             } else {
-                i++;
+                if (hashMap.isEmpty() || (h27Var = (h27) hashMap.get(this.c)) == null) {
+                    return;
+                }
+                h27Var.i(i);
             }
         }
-        if (i >= 0) {
-            arrayList.remove(i);
-            c().k();
+    }
+
+    public final void l() {
+        r27.b();
+        r27.c().i(this, 3);
+    }
+
+    public final boolean m(String str) {
+        r27.b();
+        ArrayList arrayList = this.k;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((IntentFilter) obj).hasCategory(str)) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    public final void n(ArrayList arrayList) {
+        this.v.clear();
+        pt ptVar = this.w;
+        int i = 0;
+        if (ptVar == null) {
+            ptVar = new pt(0);
+            this.w = ptVar;
+        }
+        ptVar.clear();
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            f27 f27Var = (f27) obj;
+            p27 a = this.a.a(f27Var.a.d());
+            if (a != null) {
+                this.w.put(a.c, f27Var);
+                int i2 = f27Var.b;
+                if (i2 == 2 || i2 == 3) {
+                    this.v.add(a);
+                }
+            }
+        }
+        r27.c().a.b(uv7.h4, this);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MediaRouter.RouteInfo{ uniqueId=");
+        sb.append(this.c);
+        sb.append(", name=");
+        sb.append(this.d);
+        sb.append(", description=");
+        sb.append(this.e);
+        sb.append(", iconUri=");
+        sb.append(this.f);
+        sb.append(", enabled=");
+        sb.append(this.g);
+        sb.append(", isSystemRoute=");
+        sb.append(this.h);
+        sb.append(", connectionState=");
+        sb.append(this.i);
+        sb.append(", canDisconnect=");
+        sb.append(this.j);
+        sb.append(", playbackType=");
+        sb.append(this.l);
+        sb.append(", playbackStream=");
+        sb.append(this.m);
+        sb.append(", deviceType=");
+        sb.append(this.n);
+        sb.append(", volumeHandling=");
+        sb.append(this.o);
+        sb.append(", volume=");
+        sb.append(this.p);
+        sb.append(", volumeMax=");
+        sb.append(this.q);
+        sb.append(", presentationDisplayId=");
+        sb.append(this.r);
+        sb.append(", extras=");
+        sb.append(this.s);
+        sb.append(", settingsIntent=");
+        sb.append(this.t);
+        sb.append(", providerPackageName=");
+        sb.append(((ComponentName) this.a.d.b).getPackageName());
+        if (e()) {
+            sb.append(", members=[");
+            int size = this.v.size();
+            for (int i = 0; i < size; i++) {
+                if (i > 0) {
+                    sb.append(", ");
+                }
+                if (this.v.get(i) != this) {
+                    sb.append(((p27) this.v.get(i)).c);
+                }
+            }
+            sb.append(']');
+        }
+        sb.append(" }");
+        return sb.toString();
     }
 }

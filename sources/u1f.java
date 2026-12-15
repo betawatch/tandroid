@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.io.Serializable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class u1f {
-    public static final void a(d03 d03Var) {
-        s16 s16Var = (s16) d03Var.get(am5.c);
-        if (s16Var != null && !s16Var.isActive()) {
-            throw s16Var.getCancellationException();
+    public static final Object a(gq7 gq7Var, ws8 ws8Var, Serializable serializable) {
+        gq7Var.getClass();
+        ws8Var.getClass();
+        Object obj = gq7Var.a.get(ws8Var);
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            obj = Arrays.copyOf(bArr, bArr.length);
         }
-    }
-
-    public static final s16 b(d03 d03Var) {
-        s16 s16Var = (s16) d03Var.get(am5.c);
-        if (s16Var != null) {
-            return s16Var;
-        }
-        h95.j(d03Var, "Current context doesn't contain Job in it: ");
-        return null;
-    }
-
-    public static final es3 c(s16 s16Var, boolean z, w16 w16Var) {
-        return s16Var instanceof g26 ? ((g26) s16Var).z(z, w16Var) : s16Var.invokeOnCompletion(w16Var.k(), z, new v16(1, w16Var, w16.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
+        return obj == null ? serializable : obj;
     }
 }

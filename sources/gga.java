@@ -1,22 +1,18 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class gga implements RequestDelegate {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ iga b;
-
-    public gga(iga igaVar, String str) {
-        this.b = igaVar;
-        this.a = str;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        bm.f3(new uy9((Object) this, (Object) this.a, (byte) 20));
-    }
+public final class gga {
+    public TLObject a;
+    public db7 b;
+    public ArrayList c;
+    public String d;
+    public ArrayList e;
+    public ArrayList f;
+    public fga g;
+    public Object h;
+    public boolean i;
 }

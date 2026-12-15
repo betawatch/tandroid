@@ -5,7 +5,7 @@ import android.view.View;
 import androidx.appcompat.widget.SearchView;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ow3 implements View.OnFocusChangeListener {
     public final /* synthetic */ byte a;
@@ -47,13 +47,13 @@ public final class ow3 implements View.OnFocusChangeListener {
                 break;
             default:
                 if (z) {
-                    raa raaVar = (raa) callback;
-                    raaVar.Z1 = true;
-                    ob6 ob6Var = (ob6) raaVar.j1.getLayoutManager();
-                    qb6 qb6Var = new qb6(raaVar.getContext(), 2);
-                    qb6Var.a = 1;
-                    qb6Var.p = (a.getCurrentActionBarHeight() + bm.m) - bm.M(1.0f);
-                    ob6Var.v0(qb6Var);
+                    taa taaVar = (taa) callback;
+                    taaVar.Z1 = true;
+                    qb6 qb6Var = (qb6) taaVar.j1.getLayoutManager();
+                    sb6 sb6Var = new sb6(taaVar.getContext(), 2);
+                    sb6Var.a = 1;
+                    sb6Var.p = (a.getCurrentActionBarHeight() + bm.m) - bm.M(1.0f);
+                    qb6Var.v0(sb6Var);
                     break;
                 }
                 break;

@@ -1,102 +1,66 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import android.widget.TextView;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class xkc extends ReplacementSpan {
-    public View a;
-    public float d;
-    public boolean e;
-    public long f;
-    public boolean n;
-    public boolean r;
-    public int b = 1;
-    public int c = 2;
-    public final f73 h = new f73(0.0f, 0.5f, 0.5f, 1.0f);
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xkc implements zqb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d1a b;
 
-    public static CharSequence a(TextView textView, String str) {
-        int i;
-        int i2;
-        SpannableStringBuilder spannableStringBuilder = null;
-        int i3 = 0;
-        while (i3 < str.length()) {
-            if (str.charAt(i3) == 8230) {
-                i2 = 1;
-            } else {
-                if (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') {
-                    i2 = 3;
-                }
-                i3++;
-            }
-            if (spannableStringBuilder == null) {
-                spannableStringBuilder = new SpannableStringBuilder(str);
-            }
-            xkc xkcVar = new xkc();
-            xkcVar.a = textView;
-            xkcVar.n = false;
-            spannableStringBuilder.setSpan(xkcVar, i3, i3 + i2, 33);
-            i3 += i2 - 1;
-            i3++;
-        }
-        return spannableStringBuilder == null ? str : spannableStringBuilder;
+    public /* synthetic */ xkc(d1a d1aVar, byte b) {
+        this.a = b;
+        this.b = d1aVar;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        TextPaint textPaint = (TextPaint) paint;
-        float measureText = paint.measureText("…") / 3.0f;
-        float f3 = -(this.r ? textPaint.getFontMetrics().ascent : textPaint.getFontMetrics().top);
-        float f4 = (textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top) * (this.n ? 0.05f : 0.0365f);
-        float f5 = f3 - f4;
-        if (!this.e) {
-            float f6 = this.d + 0.053333335f;
-            this.d = f6;
-            if (f6 > 1.0f) {
-                this.d = 0.0f;
-                int i6 = this.b - 1;
-                this.b = i6;
-                this.c--;
-                if (i6 < 0) {
-                    this.b = 1;
-                    this.c = 2;
-                    this.e = true;
-                    this.f = System.currentTimeMillis();
+    @Override // zqb
+    public final Object m() {
+        SQLiteDatabase a;
+        byte b = this.a;
+        d1a d1aVar = this.b;
+        switch (b) {
+            case 0:
+                d1aVar.getClass();
+                int i = sl2.e;
+                s9d s9dVar = new s9d();
+                s9dVar.a = null;
+                s9dVar.b = new ArrayList();
+                s9dVar.c = null;
+                s9dVar.d = "";
+                HashMap hashMap = new HashMap();
+                a = d1aVar.a();
+                a.beginTransaction();
+                try {
+                    sl2 sl2Var = (sl2) d1a.h(a.rawQuery("SELECT log_source, reason, events_dropped_count FROM log_event_dropped", new String[0]), new hd8(d1aVar, hashMap, s9dVar, (byte) 10));
+                    a.setTransactionSuccessful();
+                    return sl2Var;
+                } finally {
                 }
-            }
-        } else if (System.currentTimeMillis() - this.f > 1000) {
-            this.e = false;
-        }
-        for (int i7 = 0; i7 < 3; i7++) {
-            float f7 = measureText / 2.0f;
-            float f8 = (i7 * measureText) + f + f7;
-            if (i7 == this.b) {
-                f8 = bm.U1(f8, zu2.f(measureText, i7 + 1, f, f7), this.d);
-                float f9 = this.d;
-                f2 = bm.U1(f5, f5 - f7, this.h.getInterpolation(f9 < 0.5f ? f9 / 0.5f : jo4.w(f9, 0.5f, 0.5f, 1.0f)));
-            } else {
-                if (i7 == this.c) {
-                    f8 = bm.U1(f8, zu2.f(measureText, i7 - 1, f, f7), this.d);
+            default:
+                long c = d1aVar.b.c() - d1aVar.d.d;
+                a = d1aVar.a();
+                a.beginTransaction();
+                try {
+                    String[] strArr = {String.valueOf(c)};
+                    Cursor rawQuery = a.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE timestamp_ms < ? GROUP BY transport_name", strArr);
+                    while (rawQuery.moveToNext()) {
+                        try {
+                            d1aVar.e(rawQuery.getInt(0), yk6.c, rawQuery.getString(1));
+                        } catch (Throwable th) {
+                            rawQuery.close();
+                            throw th;
+                        }
+                    }
+                    rawQuery.close();
+                    int delete = a.delete("events", "timestamp_ms < ?", strArr);
+                    a.setTransactionSuccessful();
+                    a.endTransaction();
+                    return Integer.valueOf(delete);
+                } finally {
                 }
-                f2 = f5;
-            }
-            canvas.drawCircle(f8, f2, f4, paint);
         }
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) paint.measureText("…");
     }
 }

@@ -1,28 +1,31 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j2b implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class j2b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ t4b b;
+    public final /* synthetic */ v4b b;
+    public final /* synthetic */ TLRPC.TL_payments_paymentResult c;
 
-    public /* synthetic */ j2b(t4b t4bVar, byte b) {
+    public /* synthetic */ j2b(v4b v4bVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
         this.a = b;
-        this.b = t4bVar;
+        this.b = v4bVar;
+        this.c = tL_payments_paymentResult;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        t4b t4bVar = this.b;
+        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
+        v4b v4bVar = this.b;
         switch (b) {
             case 0:
-                t4bVar.b2.setLoading(false);
+                oj7.s1(v4bVar.a).Z3(tL_payments_paymentResult.updates, false);
                 break;
             default:
-                t4bVar.b2.setLoading(false);
+                oj7.s1(v4bVar.a).Z3(tL_payments_paymentResult.updates, false);
                 break;
         }
     }

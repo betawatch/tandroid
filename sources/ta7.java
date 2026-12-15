@@ -1,36 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class ta7 {
-    public byte a;
-    public byte b;
-    public byte c;
-    public byte d;
-    public int e;
-    public float f;
-    public float g;
-    public boolean h;
-    public int i;
-    public int j;
-    public boolean k;
-    public int l;
-    public float[] m;
-    public float n;
-    public float o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
+import org.telegram.tgnet.TLRPC;
 
-    public final void a(float f, int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = (byte) i;
-        this.b = (byte) i2;
-        this.c = (byte) i3;
-        this.d = (byte) i4;
-        this.e = i5;
-        this.i = i5;
-        this.f = f;
-        this.l = (byte) i6;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ta7 implements nm {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ ta7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // nm
+    public final void a(TLRPC.Document document) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new qo6(obj, (Object) document, (byte) 21));
+                break;
+            case 1:
+                bm.f3(new z79((j89) obj, document));
+                break;
+            default:
+                bm.f3(new dra(obj, (Object) document, (byte) 28));
+                break;
+        }
     }
 }

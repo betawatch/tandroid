@@ -1,114 +1,87 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ua5 implements smc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fb5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
+public final /* synthetic */ class ua5 implements cnc {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ o61 b;
+    public final /* synthetic */ o61 c;
+    public final /* synthetic */ jr7 d;
+    public final /* synthetic */ cyb e;
+    public final /* synthetic */ eb5 f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ ua5(fb5 fb5Var, Object obj, long j, int i, byte b) {
-        this.a = b;
-        this.b = fb5Var;
-        this.e = obj;
-        this.c = j;
-        this.d = i;
+    public /* synthetic */ ua5(o61 o61Var, o61 o61Var2, ib5 ib5Var, eb5 eb5Var, jr7 jr7Var, cyb cybVar, pj4 pj4Var) {
+        this.b = o61Var;
+        this.c = o61Var2;
+        this.g = ib5Var;
+        this.f = eb5Var;
+        this.d = jr7Var;
+        this.e = cybVar;
+        this.h = pj4Var;
     }
 
-    @Override // smc
-    public final void a(Object obj, Object obj2) {
-        final long j;
-        final int i;
-        final TL_wallet.tonConnectRequest tonconnectrequest;
-        TL_wallet.tonConnectSession tonconnectsession;
+    @Override // cnc
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj3 = this.e;
+        boolean z = false;
+        Object obj2 = this.h;
+        Object obj3 = this.g;
         switch (b) {
             case 0:
-                final la5 la5Var = (la5) obj3;
-                final TL_wallet.tonConnectPending tonconnectpending = (TL_wallet.tonConnectPending) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                final fb5 fb5Var = this.b;
-                c cVar = fb5Var.b;
-                if (tL_error == null && tonconnectpending != null) {
-                    ArrayList<TL_wallet.tonConnectRequest> arrayList = tonconnectpending.requests;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (true) {
-                        j = this.c;
-                        i = this.d;
-                        if (i2 < size) {
-                            TL_wallet.tonConnectRequest tonconnectrequest2 = arrayList.get(i2);
-                            i2++;
-                            TL_wallet.tonConnectRequest tonconnectrequest3 = tonconnectrequest2;
-                            if (tonconnectrequest3.session_id == j && tonconnectrequest3.msg_id == i) {
-                                tonconnectrequest = tonconnectrequest3;
-                            }
-                        } else {
-                            tonconnectrequest = null;
-                        }
-                    }
-                    if (tonconnectrequest != null && (tonconnectsession = tonconnectpending.session) != null && tonconnectsession.id == j && tonconnectrequest.expires > fb5Var.f.getCurrentTime()) {
-                        final String y = cVar.y();
-                        final byte[] bArr = cVar.E() != null ? (byte[]) cVar.E().clone() : null;
-                        cVar.F(true, false, false, new smc() { // from class: va5
-                            @Override // smc
-                            public final void a(Object obj4, Object obj5) {
-                                fb5 fb5Var2 = fb5.this;
-                                la5 la5Var2 = la5Var;
-                                TL_wallet.tonConnectPending tonconnectpending2 = tonconnectpending;
-                                TL_wallet.tonConnectRequest tonconnectrequest4 = tonconnectrequest;
-                                String str = y;
-                                byte[] bArr2 = bArr;
-                                long j2 = j;
-                                int i3 = i;
-                                z85 z85Var = (z85) obj4;
-                                String str2 = (String) obj5;
-                                fb5Var2.getClass();
-                                if (z85Var != null && str2 == null) {
-                                    z85 b2 = z85Var.b();
-                                    Utilities.e.b(new mt0(fb5Var2, tonconnectpending2, tonconnectrequest4, b2, str, bArr2, new xg2(b2, la5Var2, (byte) 23), j2, i3));
-                                } else {
-                                    fb5Var2.h = false;
-                                    if (str2 == null) {
-                                        str2 = "Recovery phrase is unavailable";
-                                    }
-                                    la5Var2.a(null, str2);
-                                }
-                            }
-                        });
-                        break;
-                    } else {
-                        fb5Var.h = false;
-                        la5Var.a(null, "This request has expired or has already been answered");
-                        break;
-                    }
-                } else {
-                    fb5Var.h = false;
-                    la5Var.a(null, fb5.z(tL_error, "getPending"));
-                    break;
-                }
+                ib5 ib5Var = (ib5) obj3;
+                pj4 pj4Var = (pj4) obj2;
+                Boolean bool = (Boolean) obj;
+                o61 o61Var = this.b;
+                o61Var.setEnabled(false);
+                o61 o61Var2 = this.c;
+                o61Var2.setEnabled(false);
+                (bool.booleanValue() ? o61Var2 : o61Var).setLoading(true);
+                boolean booleanValue = bool.booleanValue();
+                jr7 jr7Var = this.d;
+                cyb cybVar = this.e;
+                eb5 eb5Var = this.f;
+                ib5Var.e(eb5Var, booleanValue, new wa5(o61Var, o61Var2, jr7Var, cybVar, pj4Var, eb5Var));
                 break;
             default:
-                zmc zmcVar = (zmc) obj3;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null || !(bool instanceof TLRPC.TL_boolTrue)) {
-                    zmcVar.a(fb5.z(tL_error2, "closeSession"));
-                    break;
+                boolean[] zArr = (boolean[]) obj3;
+                boolean[] zArr2 = (boolean[]) obj2;
+                String str = (String) obj;
+                o61 o61Var3 = this.b;
+                o61Var3.setLoading(false);
+                o61 o61Var4 = this.c;
+                o61Var4.setLoading(false);
+                jr7 jr7Var2 = this.d;
+                if (str != null) {
+                    if (!zArr[0]) {
+                        m41.d0(str, jr7Var2.E, this.e);
+                        eb5 eb5Var2 = this.f;
+                        o61Var3.setEnabled(!eb5Var2.n && zArr2[0]);
+                        if (!eb5Var2.n && !eb5Var2.o) {
+                            z = true;
+                        }
+                        o61Var4.setEnabled(z);
+                        break;
+                    } else {
+                        m41.c0(str);
+                        break;
+                    }
                 } else {
-                    this.b.d(this.d, this.c, zmcVar);
+                    jr7Var2.dismiss();
                     break;
                 }
                 break;
         }
+    }
+
+    public /* synthetic */ ua5(o61 o61Var, o61 o61Var2, jr7 jr7Var, boolean[] zArr, cyb cybVar, eb5 eb5Var, boolean[] zArr2) {
+        this.b = o61Var;
+        this.c = o61Var2;
+        this.d = jr7Var;
+        this.g = zArr;
+        this.e = cybVar;
+        this.f = eb5Var;
+        this.h = zArr2;
     }
 }

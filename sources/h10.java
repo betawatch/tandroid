@@ -14,7 +14,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.voip.ConferenceCall;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class h10 implements Function {
     public final /* synthetic */ byte a;
@@ -39,7 +39,7 @@ public final /* synthetic */ class h10 implements Function {
             case 1:
                 return Long.valueOf(si3.n((TLRPC.Peer) obj));
             case 2:
-                return Long.valueOf(((bb7) obj).a1());
+                return Long.valueOf(((db7) obj).a1());
             case 3:
                 lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
                 return lambda$poll$9;
@@ -78,7 +78,7 @@ public final /* synthetic */ class h10 implements Function {
                     return Optional.empty();
                 }
             case 6:
-                return Integer.valueOf(((bb7) obj).f1());
+                return Integer.valueOf(((db7) obj).f1());
             case 7:
                 TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
                 if (channelParticipant == null) {
@@ -106,11 +106,11 @@ public final /* synthetic */ class h10 implements Function {
             case 13:
                 return String.valueOf((Long) obj);
             case 14:
-                return mj7.V2((int[]) obj);
+                return oj7.V2((int[]) obj);
             case 15:
                 return ((x03) obj).a;
             default:
-                return ((bfc) obj).b;
+                return ((dfc) obj).b;
         }
     }
 

@@ -2,9 +2,9 @@
 
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class rf1 implements nob {
+public abstract class rf1 implements pob {
     public final ArrayDeque a = new ArrayDeque();
     public final ArrayDeque b;
     public final ArrayDeque c;
@@ -34,14 +34,14 @@ public abstract class rf1 implements nob {
         this.g = j;
     }
 
-    @Override // nob
+    @Override // pob
     public final void b(long j) {
         this.e = j;
     }
 
     @Override // ic3
     public final Object d() {
-        m7f.p(this.d == null);
+        o7f.p(this.d == null);
         ArrayDeque arrayDeque = this.a;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -53,9 +53,9 @@ public abstract class rf1 implements nob {
 
     @Override // ic3
     public final void e(Object obj) {
-        sob sobVar = (sob) obj;
-        m7f.f(sobVar == this.d);
-        pf1 pf1Var = (pf1) sobVar;
+        uob uobVar = (uob) obj;
+        o7f.f(uobVar == this.d);
+        pf1 pf1Var = (pf1) uobVar;
         if (!pf1Var.isEndOfStream()) {
             long j = pf1Var.e;
             if (j != Long.MIN_VALUE) {
@@ -89,7 +89,7 @@ public abstract class rf1 implements nob {
                 break;
             }
             pf1 pf1Var = (pf1) arrayDeque2.poll();
-            String str = pmc.a;
+            String str = smc.a;
             pf1Var.clear();
             arrayDeque.add(pf1Var);
         }
@@ -105,7 +105,7 @@ public abstract class rf1 implements nob {
 
     @Override // ic3
     /* renamed from: h, reason: merged with bridge method [inline-methods] */
-    public tob c() {
+    public vob c() {
         ArrayDeque arrayDeque = this.b;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -116,7 +116,7 @@ public abstract class rf1 implements nob {
                 return null;
             }
             pf1 pf1Var = (pf1) arrayDeque2.peek();
-            String str = pmc.a;
+            String str = smc.a;
             if (pf1Var.e > this.e) {
                 return null;
             }
@@ -124,23 +124,23 @@ public abstract class rf1 implements nob {
             boolean isEndOfStream = pf1Var2.isEndOfStream();
             ArrayDeque arrayDeque3 = this.a;
             if (isEndOfStream) {
-                tob tobVar = (tob) arrayDeque.pollFirst();
-                tobVar.addFlag(4);
+                vob vobVar = (vob) arrayDeque.pollFirst();
+                vobVar.addFlag(4);
                 pf1Var2.clear();
                 arrayDeque3.add(pf1Var2);
-                return tobVar;
+                return vobVar;
             }
             g(pf1Var2);
             if (i()) {
                 pv2 f = f();
-                tob tobVar2 = (tob) arrayDeque.pollFirst();
+                vob vobVar2 = (vob) arrayDeque.pollFirst();
                 long j = pf1Var2.e;
-                tobVar2.timeUs = j;
-                tobVar2.a = f;
-                tobVar2.b = j;
+                vobVar2.timeUs = j;
+                vobVar2.a = f;
+                vobVar2.b = j;
                 pf1Var2.clear();
                 arrayDeque3.add(pf1Var2);
-                return tobVar2;
+                return vobVar2;
             }
             pf1Var2.clear();
             arrayDeque3.add(pf1Var2);

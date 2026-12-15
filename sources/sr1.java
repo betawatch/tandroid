@@ -2,15 +2,15 @@
 
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class sr1 extends km0 {
     public final /* synthetic */ byte s;
     public final /* synthetic */ gw1 w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sr1(gw1 gw1Var, ayb aybVar, int i, byte b) {
-        super(i, aybVar);
+    public /* synthetic */ sr1(gw1 gw1Var, cyb cybVar, int i, byte b) {
+        super(i, cybVar);
         this.s = b;
         this.w = gw1Var;
     }
@@ -34,8 +34,8 @@ public final class sr1 extends km0 {
         switch (b) {
             case 0:
                 i = ((e) gw1Var).currentAccount;
-                if (!s4e.d(i, gw1Var.Ga)) {
-                    return hp2.o(gw1Var.getThemedColor(eyb.De), sv7.d4);
+                if (!u4e.d(i, gw1Var.Ga)) {
+                    return hp2.o(gw1Var.getThemedColor(gyb.De), uv7.d4);
                 }
                 ew1 ew1Var = gw1Var.Ga;
                 if (ew1Var == null || ew1Var.a()) {
@@ -43,13 +43,13 @@ public final class sr1 extends km0 {
                     return this.d;
                 }
                 a();
-                return hp2.o(this.d, sv7.s3);
+                return hp2.o(this.d, uv7.s3);
             case 1:
                 return gw1Var.x.K1();
             default:
                 i2 = ((e) gw1Var).currentAccount;
-                if (!s4e.d(i2, gw1Var.Ga)) {
-                    return hp2.o(gw1Var.getThemedColor(eyb.X5), sv7.d4);
+                if (!u4e.d(i2, gw1Var.Ga)) {
+                    return hp2.o(gw1Var.getThemedColor(gyb.X5), uv7.d4);
                 }
                 ew1 ew1Var2 = gw1Var.Ga;
                 if (ew1Var2 == null || ew1Var2.a()) {
@@ -57,7 +57,7 @@ public final class sr1 extends km0 {
                     return this.d;
                 }
                 a();
-                return hp2.o(this.d, sv7.s3);
+                return hp2.o(this.d, uv7.s3);
         }
     }
 

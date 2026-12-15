@@ -1,780 +1,159 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
+import android.util.SparseArray;
+import java.math.BigInteger;
+import java.util.regex.Pattern;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.webrtc.VideoSource;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class q6a implements Runnable {
+public final /* synthetic */ class q6a implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+    public final /* synthetic */ v6a b;
+    public final /* synthetic */ TLRPC.EncryptedChat c;
 
-    public /* synthetic */ q6a(WalletEngine2 walletEngine2, byte[] bArr, eb5 eb5Var, String str, eb5 eb5Var2, smc smcVar) {
-        this.a = (byte) 15;
-        this.c = walletEngine2;
-        this.h = bArr;
-        this.d = eb5Var;
-        this.e = str;
-        this.f = eb5Var2;
-        this.b = smcVar;
+    public /* synthetic */ q6a(v6a v6aVar, TLRPC.EncryptedChat encryptedChat, byte b) {
+        this.a = b;
+        this.b = v6aVar;
+        this.c = encryptedChat;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        int i2;
-        TLRPC.DisallowedGiftsSettings disallowedGiftsSettings;
-        e S;
-        String str;
-        byte b = 4;
-        long j = 0;
-        byte b2 = 5;
-        byte b3 = 8;
-        TLRPC.PhotoSize photoSize = null;
-        byte b4 = 1;
-        final byte b5 = 0;
-        switch (this.a) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte[] bArr;
+        byte b = this.a;
+        TLRPC.EncryptedChat encryptedChat = this.c;
+        v6a v6aVar = this.b;
+        byte b2 = 1;
+        switch (b) {
             case 0:
-                t6a t6aVar = (t6a) this.c;
-                Activity activity = (Activity) this.d;
-                de deVar = (de) this.e;
-                TLObject tLObject = (TLObject) this.f;
-                byte[] bArr = (byte[]) this.h;
-                TLRPC.User user = (TLRPC.User) this.b;
-                t6aVar.n = false;
-                if (!activity.isFinishing()) {
-                    try {
-                        deVar.dismiss();
-                    } catch (Exception e) {
-                        i = 1;
-                        cg4.g(e, true);
-                    }
-                }
-                i = 1;
-                TLRPC.EncryptedChat encryptedChat = (TLRPC.EncryptedChat) tLObject;
-                encryptedChat.user_id = encryptedChat.participant_id;
-                encryptedChat.seq_in = -2;
-                encryptedChat.seq_out = i;
-                encryptedChat.a_or_b = bArr;
-                t6aVar.getMessagesController().g4(encryptedChat, false);
-                TLRPC.TL_dialog tL_dialog = new TLRPC.TL_dialog();
-                tL_dialog.id = si3.E(encryptedChat.id);
-                tL_dialog.unread_count = 0;
-                tL_dialog.top_message = 0;
-                tL_dialog.last_message_date = t6aVar.getConnectionsManager().getCurrentTime();
-                t6aVar.getMessagesController().T.k(tL_dialog.id, tL_dialog);
-                t6aVar.getMessagesController().y.add(tL_dialog);
-                t6aVar.getMessagesController().i5(null);
-                am7 messagesStorage = t6aVar.getMessagesStorage();
-                messagesStorage.a.b(new y37(messagesStorage, encryptedChat, user, tL_dialog, (byte) 11));
-                t6aVar.getNotificationCenter().k(3, new Object[0]);
-                t6aVar.getNotificationCenter().k(40, encryptedChat);
-                Utilities.d.b(new jv9(t6aVar, (byte) 16));
-                break;
-            case 1:
-                final bba bbaVar = (bba) this.c;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.d;
-                TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP = (TLRPC.TL_inputCheckPasswordSRP) this.e;
-                TLRPC.User user2 = (TLRPC.User) this.b;
-                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.f;
-                TLRPC.TL_channels_editCreator tL_channels_editCreator = (TLRPC.TL_channels_editCreator) this.h;
+                SparseArray sparseArray = v6aVar.e;
                 if (tL_error != null) {
-                    if (bbaVar.a2 != null) {
-                        if ("PASSWORD_HASH_INVALID".equals(tL_error.text)) {
-                            if (tL_inputCheckPasswordSRP == null) {
-                                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(bbaVar.a2);
-                                alertDialog$Builder.a.S = ii6.M0(bf2.V(bbaVar.O1) ? 2131751281 : 2131751274, null);
-                                alertDialog$Builder.a.U = bm.V2(ii6.a0(null, null, 2131751251, bbaVar.O1.title, tlc.k(user2, true)));
-                                alertDialog$Builder.j(ii6.M0(2131751255, null), new y0a(bbaVar, user2, b));
-                                alertDialog$Builder.g(ii6.M0(2131752564, null), new vd() { // from class: saa
-                                    @Override // vd
-                                    public final void o(de deVar2, int i3) {
-                                        byte b6 = b5;
-                                        bba bbaVar2 = bbaVar;
-                                        switch (b6) {
-                                            case 0:
-                                                bbaVar2.Y1.setLoading(false);
-                                                break;
-                                            case 1:
-                                                e S2 = LaunchActivity.S();
-                                                if (S2 != null) {
-                                                    bbaVar2.dismiss();
-                                                    S2.presentFragment(new vhc(6, null));
-                                                    break;
-                                                }
-                                                break;
-                                            case 2:
-                                                bbaVar2.Y1.setLoading(false);
-                                                break;
-                                            default:
-                                                bbaVar2.Y1.setLoading(false);
-                                                break;
-                                        }
-                                    }
-                                });
-                                alertDialog$Builder.o();
-                                break;
-                            }
-                        } else if (!"PASSWORD_MISSING".equals(tL_error.text) && !tL_error.text.startsWith("PASSWORD_TOO_FRESH_") && !tL_error.text.startsWith("SESSION_TOO_FRESH_")) {
-                            if ("SRP_ID_INVALID".equals(tL_error.text)) {
-                                ConnectionsManager.getInstance(bbaVar.a).sendRequest(new TL_account.getPassword(), new iw8(bbaVar, twoStepVerificationActivity, user2, b3), 8);
-                                break;
-                            } else if (tL_error.text.equals("CHANNELS_TOO_MUCH")) {
-                                if (bbaVar.a2 != null && !glc.h(k5.a(bbaVar.a).a).p()) {
-                                    e S2 = LaunchActivity.S();
-                                    if (S2 != null) {
-                                        new cb6(5, bbaVar.a, null, bbaVar.a2, S2);
-                                        break;
-                                    }
-                                } else {
-                                    e S3 = LaunchActivity.S();
-                                    if (S3 != null) {
-                                        bbaVar.dismiss();
-                                        S3.presentFragment(new l7c(1));
-                                        break;
-                                    }
-                                }
-                            } else {
-                                if (twoStepVerificationActivity != null) {
-                                    twoStepVerificationActivity.u0();
-                                    twoStepVerificationActivity.finishFragment();
-                                }
-                                e S4 = LaunchActivity.S();
-                                if (S4 != null) {
-                                    dk.e0(tL_error, S4, bf2.V(bbaVar.O1), bf2.Y(bbaVar.O1), tL_channels_editCreator);
-                                    break;
-                                }
-                            }
-                        } else {
-                            if (twoStepVerificationActivity != null) {
-                                twoStepVerificationActivity.u0();
-                            }
-                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(bbaVar.a2);
-                            alertDialog$Builder2.a.S = ii6.M0(2131751256, null);
-                            LinearLayout linearLayout = new LinearLayout(bbaVar.a2);
-                            linearLayout.setPadding(bm.M(24.0f), bm.M(2.0f), bm.M(24.0f), 0);
-                            linearLayout.setOrientation(1);
-                            alertDialog$Builder2.n(linearLayout);
-                            TextView textView = new TextView(bbaVar.a2);
-                            int i3 = eyb.d5;
-                            gzb.X(textView, i3, null);
-                            textView.setTextSize(1, 16.0f);
-                            textView.setGravity((ii6.a0 ? 5 : 3) | 48);
-                            if (bf2.V(bbaVar.O1)) {
-                                qs9.q(null, null, 2131751242, new Object[]{tlc.k(user2, true)}, textView);
-                            } else {
-                                qs9.q(null, null, 2131751260, new Object[]{tlc.k(user2, true)}, textView);
-                            }
-                            linearLayout.addView(textView, j3f.o(-1, -2));
-                            LinearLayout linearLayout2 = new LinearLayout(bbaVar.a2);
-                            linearLayout2.setOrientation(0);
-                            linearLayout.addView(linearLayout2, j3f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                            ImageView imageView = new ImageView(bbaVar.a2);
-                            imageView.setImageResource(R.drawable.list_circle);
-                            imageView.setPadding(ii6.a0 ? bm.M(11.0f) : 0, bm.M(9.0f), ii6.a0 ? 0 : bm.M(11.0f), 0);
-                            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-                            gzb.s(imageView, i3, null, mode);
-                            TextView textView2 = new TextView(bbaVar.a2);
-                            gzb.X(textView2, i3, null);
-                            textView2.setTextSize(1, 16.0f);
-                            textView2.setGravity((ii6.a0 ? 5 : 3) | 48);
-                            textView2.setText(bm.V2(ii6.M0(2131751259, null)));
-                            if (ii6.a0) {
-                                linearLayout2.addView(textView2, j3f.o(-1, -2));
-                                linearLayout2.addView(imageView, j3f.r(-2, -2, 5));
-                            } else {
-                                linearLayout2.addView(imageView, j3f.o(-2, -2));
-                                linearLayout2.addView(textView2, j3f.o(-1, -2));
-                            }
-                            LinearLayout linearLayout3 = new LinearLayout(bbaVar.a2);
-                            linearLayout3.setOrientation(0);
-                            linearLayout.addView(linearLayout3, j3f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                            ImageView imageView2 = new ImageView(bbaVar.a2);
-                            imageView2.setImageResource(R.drawable.list_circle);
-                            imageView2.setPadding(ii6.a0 ? bm.M(11.0f) : 0, bm.M(9.0f), ii6.a0 ? 0 : bm.M(11.0f), 0);
-                            gzb.s(imageView2, i3, null, mode);
-                            TextView textView3 = new TextView(bbaVar.a2);
-                            gzb.X(textView3, i3, null);
-                            textView3.setTextSize(1, 16.0f);
-                            textView3.setGravity((ii6.a0 ? 5 : 3) | 48);
-                            textView3.setText(bm.V2(ii6.M0(2131751258, null)));
-                            if (ii6.a0) {
-                                linearLayout3.addView(textView3, j3f.o(-1, -2));
-                                i2 = 5;
-                                linearLayout3.addView(imageView2, j3f.r(-2, -2, 5));
-                            } else {
-                                i2 = 5;
-                                linearLayout3.addView(imageView2, j3f.o(-2, -2));
-                                linearLayout3.addView(textView3, j3f.o(-1, -2));
-                            }
-                            if ("PASSWORD_MISSING".equals(tL_error.text)) {
-                                final byte b6 = 1;
-                                alertDialog$Builder2.j(ii6.M0(2131751250, null), new vd() { // from class: saa
-                                    @Override // vd
-                                    public final void o(de deVar2, int i32) {
-                                        byte b62 = b6;
-                                        bba bbaVar2 = bbaVar;
-                                        switch (b62) {
-                                            case 0:
-                                                bbaVar2.Y1.setLoading(false);
-                                                break;
-                                            case 1:
-                                                e S22 = LaunchActivity.S();
-                                                if (S22 != null) {
-                                                    bbaVar2.dismiss();
-                                                    S22.presentFragment(new vhc(6, null));
-                                                    break;
-                                                }
-                                                break;
-                                            case 2:
-                                                bbaVar2.Y1.setLoading(false);
-                                                break;
-                                            default:
-                                                bbaVar2.Y1.setLoading(false);
-                                                break;
-                                        }
-                                    }
-                                });
-                                final byte b7 = 2;
-                                alertDialog$Builder2.g(ii6.M0(2131752564, null), new vd() { // from class: saa
-                                    @Override // vd
-                                    public final void o(de deVar2, int i32) {
-                                        byte b62 = b7;
-                                        bba bbaVar2 = bbaVar;
-                                        switch (b62) {
-                                            case 0:
-                                                bbaVar2.Y1.setLoading(false);
-                                                break;
-                                            case 1:
-                                                e S22 = LaunchActivity.S();
-                                                if (S22 != null) {
-                                                    bbaVar2.dismiss();
-                                                    S22.presentFragment(new vhc(6, null));
-                                                    break;
-                                                }
-                                                break;
-                                            case 2:
-                                                bbaVar2.Y1.setLoading(false);
-                                                break;
-                                            default:
-                                                bbaVar2.Y1.setLoading(false);
-                                                break;
-                                        }
-                                    }
-                                });
-                            } else {
-                                TextView textView4 = new TextView(bbaVar.a2);
-                                gzb.X(textView4, i3, null);
-                                textView4.setTextSize(1, 16.0f);
-                                qs9.p(textView4, (ii6.a0 ? i2 : 3) | 48, null, 2131751257);
-                                linearLayout.addView(textView4, j3f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                                final byte b8 = 3;
-                                alertDialog$Builder2.g(ii6.M0(2131747473, null), new vd() { // from class: saa
-                                    @Override // vd
-                                    public final void o(de deVar2, int i32) {
-                                        byte b62 = b8;
-                                        bba bbaVar2 = bbaVar;
-                                        switch (b62) {
-                                            case 0:
-                                                bbaVar2.Y1.setLoading(false);
-                                                break;
-                                            case 1:
-                                                e S22 = LaunchActivity.S();
-                                                if (S22 != null) {
-                                                    bbaVar2.dismiss();
-                                                    S22.presentFragment(new vhc(6, null));
-                                                    break;
-                                                }
-                                                break;
-                                            case 2:
-                                                bbaVar2.Y1.setLoading(false);
-                                                break;
-                                            default:
-                                                bbaVar2.Y1.setLoading(false);
-                                                break;
-                                        }
-                                    }
-                                });
-                            }
-                            alertDialog$Builder2.o();
+                    sparseArray.remove(encryptedChat.id);
+                    break;
+                } else {
+                    TLRPC.messages_DhConfig messages_dhconfig = (TLRPC.messages_DhConfig) tLObject;
+                    if (tLObject instanceof TLRPC.TL_messages_dhConfig) {
+                        byte[] bArr2 = messages_dhconfig.p;
+                        int i = messages_dhconfig.g;
+                        Pattern pattern = Utilities.a;
+                        if (!ConnectionsManager.native_isGoodPrime(bArr2, i)) {
+                            sparseArray.remove(encryptedChat.id);
+                            v6aVar.f(encryptedChat.id, false);
                             break;
+                        } else {
+                            cm7 messagesStorage = v6aVar.getMessagesStorage();
+                            byte[] bArr3 = messages_dhconfig.p;
+                            messagesStorage.I();
+                            messagesStorage.y = bArr3;
+                            cm7 messagesStorage2 = v6aVar.getMessagesStorage();
+                            int i2 = messages_dhconfig.g;
+                            messagesStorage2.I();
+                            messagesStorage2.E = i2;
+                            cm7 messagesStorage3 = v6aVar.getMessagesStorage();
+                            int i3 = messages_dhconfig.version;
+                            messagesStorage3.I();
+                            messagesStorage3.x = i3;
+                            cm7 messagesStorage4 = v6aVar.getMessagesStorage();
+                            cm7 messagesStorage5 = v6aVar.getMessagesStorage();
+                            messagesStorage5.I();
+                            int i4 = messagesStorage5.x;
+                            cm7 messagesStorage6 = v6aVar.getMessagesStorage();
+                            messagesStorage6.I();
+                            int i5 = messagesStorage6.E;
+                            cm7 messagesStorage7 = v6aVar.getMessagesStorage();
+                            messagesStorage7.I();
+                            messagesStorage4.a.b(new ir1((Object) messagesStorage4, i4, i5, (Object) messagesStorage7.y, (byte) 10));
                         }
                     }
-                } else if (tL_inputCheckPasswordSRP != null) {
-                    be beVar = bbaVar.Q1;
-                    if (beVar != null) {
-                        beVar.run();
+                    byte[] bArr4 = new byte[256];
+                    for (int i6 = 0; i6 < 256; i6++) {
+                        bArr4[i6] = (byte) (((byte) (Utilities.b.nextDouble() * 256.0d)) ^ messages_dhconfig.random[i6]);
                     }
-                    bbaVar.dismiss();
-                    twoStepVerificationActivity.u0();
-                    twoStepVerificationActivity.finishFragment();
-                    break;
-                }
-                break;
-            case 2:
-                rga rgaVar = (rga) this.c;
-                String str2 = (String) this.d;
-                String str3 = (String) this.e;
-                String str4 = (String) this.f;
-                ArrayList arrayList = (ArrayList) this.h;
-                ceb cebVar = (ceb) this.b;
-                mga mgaVar = new mga(rgaVar);
-                mgaVar.f = str2;
-                mgaVar.e = str3;
-                mgaVar.g = str4;
-                HashMap hashMap = new HashMap();
-                int size = arrayList.size();
-                int i4 = 0;
-                while (i4 < size) {
-                    kga kgaVar = (kga) arrayList.get(i4);
-                    File file = new File(kgaVar.a);
-                    if (file.exists()) {
-                        long length = file.length();
-                        if (length != j) {
-                            mgaVar.h += length;
-                            mgaVar.d.add(kgaVar);
-                            mgaVar.a.put(kgaVar.a, kgaVar);
-                            hashMap.put(kgaVar.a, mgaVar);
-                            i4++;
-                            j = 0;
+                    encryptedChat.a_or_b = bArr4;
+                    encryptedChat.seq_in = -1;
+                    encryptedChat.seq_out = 0;
+                    cm7 messagesStorage8 = v6aVar.getMessagesStorage();
+                    messagesStorage8.I();
+                    BigInteger bigInteger = new BigInteger(1, messagesStorage8.y);
+                    v6aVar.getMessagesStorage().I();
+                    BigInteger modPow = BigInteger.valueOf(r5.E).modPow(new BigInteger(1, bArr4), bigInteger);
+                    BigInteger bigInteger2 = new BigInteger(1, encryptedChat.g_a);
+                    if (!Utilities.w(bigInteger2, bigInteger)) {
+                        sparseArray.remove(encryptedChat.id);
+                        v6aVar.f(encryptedChat.id, false);
+                        break;
+                    } else {
+                        byte[] byteArray = modPow.toByteArray();
+                        if (byteArray.length > 256) {
+                            byte[] bArr5 = new byte[256];
+                            System.arraycopy(byteArray, 1, bArr5, 0, 256);
+                            byteArray = bArr5;
                         }
-                    }
-                    if (i4 == 0) {
-                        bm.f3(new afa(cebVar, b5));
-                        break;
-                    } else {
-                        i4++;
-                        j = 0;
-                    }
-                }
-                bm.f3(new c98((Object) rgaVar, (Object) mgaVar, (Object) hashMap, (Object) str3, (Object) cebVar, (byte) 22));
-                break;
-            case 3:
-                rga rgaVar2 = (rga) this.c;
-                TLRPC.TL_photo tL_photo = (TLRPC.TL_photo) this.d;
-                bb7 bb7Var = (bb7) this.e;
-                File file2 = (File) this.f;
-                dga dgaVar = (dga) this.h;
-                String str5 = (String) this.b;
-                if (tL_photo != null) {
-                    TLRPC.Message message = bb7Var.k;
-                    message.media.photo = tL_photo;
-                    message.attachPath = file2.toString();
-                    ArrayList arrayList2 = new ArrayList();
-                    arrayList2.add(bb7Var.k);
-                    rgaVar2.getMessagesStorage().n1(arrayList2, false, true, false, 0, false, bb7Var.r1 ? 1 : 0, 0L);
-                    rgaVar2.getNotificationCenter().k(51, bb7Var.k);
-                    dgaVar.g = (TLRPC.PhotoSize) o40.h(1, tL_photo.sizes);
-                    dgaVar.h = tL_photo;
-                    dgaVar.l = null;
-                    if (dgaVar.e == 4) {
-                        dgaVar.p = true;
-                        rgaVar2.L(dgaVar, dgaVar.x.indexOf(bb7Var));
-                        break;
-                    } else {
-                        rgaVar2.L(dgaVar, -1);
-                        break;
-                    }
-                } else {
-                    if (o21.a) {
-                        StringBuilder p = dt8.p("can't load image ", str5, " to file ");
-                        p.append(file2.toString());
-                        cg4.d(p.toString());
-                    }
-                    dgaVar.c();
-                    break;
-                }
-            case 4:
-                rga rgaVar3 = (rga) this.c;
-                TLObject tLObject2 = (TLObject) this.f;
-                TLRPC.InputMedia inputMedia = (TLRPC.InputMedia) this.d;
-                dga dgaVar2 = (dga) this.e;
-                String str6 = (String) this.h;
-                bb7 bb7Var2 = (bb7) this.b;
-                if (tLObject2 instanceof TLRPC.TL_messageMediaPhoto) {
-                    TLRPC.Photo photo = ((TLRPC.TL_messageMediaPhoto) tLObject2).photo;
-                    TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
-                    tL_inputPhoto.id = photo.id;
-                    tL_inputPhoto.access_hash = photo.access_hash;
-                    tL_inputPhoto.file_reference = photo.file_reference;
-                    if (inputMedia instanceof TLRPC.TL_inputMediaUploadedDocument) {
-                        inputMedia.flags |= 64;
-                        inputMedia.video_cover = tL_inputPhoto;
-                    } else if (inputMedia instanceof TLRPC.TL_inputMediaDocument) {
-                        inputMedia.flags |= 8;
-                        inputMedia.video_cover = tL_inputPhoto;
-                    }
-                    dgaVar2.j = null;
-                    dgaVar2.i = null;
-                    HashMap hashMap2 = dgaVar2.E;
-                    if (hashMap2 != null) {
-                        hashMap2.remove(str6 + "_ct");
-                    }
-                    int indexOf = dgaVar2.x.indexOf(bb7Var2);
-                    ArrayList arrayList3 = dgaVar2.A;
-                    if (arrayList3 != null && indexOf >= 0 && indexOf < arrayList3.size()) {
-                        TLRPC.InputMedia inputMedia2 = (TLRPC.InputMedia) dgaVar2.A.get(indexOf);
-                        if (inputMedia2 instanceof TLRPC.TL_inputMediaUploadedDocument) {
-                            inputMedia2.flags |= 64;
-                            inputMedia2.video_cover = tL_inputPhoto;
+                        byte[] byteArray2 = bigInteger2.modPow(new BigInteger(1, bArr4), bigInteger).toByteArray();
+                        if (byteArray2.length <= 256) {
+                            if (byteArray2.length < 256) {
+                                bArr = new byte[256];
+                                System.arraycopy(byteArray2, 0, bArr, 256 - byteArray2.length, byteArray2.length);
+                                for (int i7 = 0; i7 < 256 - byteArray2.length; i7++) {
+                                    bArr[i7] = 0;
+                                }
+                            }
+                            byte[] n = Utilities.n(byteArray2);
+                            byte[] bArr6 = new byte[8];
+                            System.arraycopy(n, n.length - 8, bArr6, 0, 8);
+                            encryptedChat.auth_key = byteArray2;
+                            encryptedChat.key_create_date = v6aVar.getConnectionsManager().getCurrentTime();
+                            TLRPC.TL_messages_acceptEncryption tL_messages_acceptEncryption = new TLRPC.TL_messages_acceptEncryption();
+                            tL_messages_acceptEncryption.g_b = byteArray;
+                            TLRPC.TL_inputEncryptedChat tL_inputEncryptedChat = new TLRPC.TL_inputEncryptedChat();
+                            tL_messages_acceptEncryption.peer = tL_inputEncryptedChat;
+                            tL_inputEncryptedChat.chat_id = encryptedChat.id;
+                            tL_inputEncryptedChat.access_hash = encryptedChat.access_hash;
+                            tL_messages_acceptEncryption.key_fingerprint = Utilities.g(bArr6);
+                            v6aVar.getConnectionsManager().sendRequest(tL_messages_acceptEncryption, new q6a(v6aVar, encryptedChat, b2), 64);
+                            break;
+                        } else {
+                            bArr = new byte[256];
+                            System.arraycopy(byteArray2, byteArray2.length - 256, bArr, 0, 256);
                         }
-                    }
-                    HashMap hashMap3 = dgaVar2.E;
-                    if (hashMap3 != null) {
-                        if (hashMap3.containsKey(str6 + "_t")) {
-                            photoSize = (TLRPC.PhotoSize) dgaVar2.E.get(str6 + "_t");
-                        }
-                    }
-                    dgaVar2.g = photoSize;
-                    if (inputMedia.thumb == null && photoSize != null && photoSize.location != null) {
-                        dgaVar2.p = true;
-                        rgaVar3.L(dgaVar2, indexOf);
-                        break;
-                    } else {
-                        rgaVar3.s0(dgaVar2, false);
-                        break;
-                    }
-                } else {
-                    dgaVar2.c();
-                    break;
-                }
-            case 5:
-                final t4b t4bVar = (t4b) this.c;
-                TLObject tLObject3 = (TLObject) this.f;
-                final CharSequence charSequence = (CharSequence) this.d;
-                final TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.e;
-                final TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails tL_inputInvoiceStarGiftDropOriginalDetails = (TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails) this.h;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.b;
-                t4bVar.getClass();
-                if (tLObject3 instanceof TLRPC.PaymentForm) {
-                    final TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject3;
-                    ArrayList<TLRPC.TL_labeledPrice> arrayList4 = paymentForm.invoice.prices;
-                    int size2 = arrayList4.size();
-                    int i5 = 0;
-                    while (i5 < size2) {
-                        TLRPC.TL_labeledPrice tL_labeledPrice = arrayList4.get(i5);
-                        i5++;
-                        j += tL_labeledPrice.amount;
-                    }
-                    LinearLayout linearLayout4 = new LinearLayout(t4bVar.getContext());
-                    linearLayout4.setOrientation(1);
-                    linearLayout4.setPadding(bm.M(23.0f), 0, bm.M(23.0f), 0);
-                    TextView b9 = mbf.b(t4bVar.getContext(), 16.0f, eyb.d5, false, null);
-                    b9.setText(ii6.M0(2131749989, null));
-                    linearLayout4.addView(b9, j3f.k(0.0f, 0.0f, 0.0f, 16.0f, -1, -2));
-                    mtb mtbVar = new mtb(t4bVar.getContext(), t4bVar.H0);
-                    ktb b10 = mtbVar.b(charSequence);
-                    b10.setFilled(true);
-                    lza lzaVar = (lza) b10.getChildAt(0);
-                    lzaVar.setTextSize(1, 12.0f);
-                    lzaVar.setGravity(17);
-                    linearLayout4.addView(mtbVar, j3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-                    AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(0, t4bVar.H0, t4bVar.getContext());
-                    alertDialog$Builder3.a.S = ii6.M0(2131749988, null);
-                    alertDialog$Builder3.n(linearLayout4);
-                    alertDialog$Builder3.g(ii6.M0(2131752564, null), null);
-                    final long j2 = j;
-                    alertDialog$Builder3.j(k9b.U0(ii6.a0(null, null, 2131749990, Integer.valueOf((int) j))), new vd() { // from class: e2b
-                        @Override // vd
-                        public final void o(de deVar2, int i6) {
-                            t4b t4bVar2 = t4b.this;
-                            t4bVar2.getClass();
-                            u11 h = deVar2.h(-1, true, true);
-                            h.d();
-                            TL_stars.TL_payments_sendStarsForm tL_payments_sendStarsForm = new TL_stars.TL_payments_sendStarsForm();
-                            tL_payments_sendStarsForm.form_id = paymentForm.form_id;
-                            tL_payments_sendStarsForm.invoice = tL_inputInvoiceStarGiftDropOriginalDetails;
-                            ConnectionsManager.getInstance(t4bVar2.a).sendRequest(tL_payments_sendStarsForm, new lk3(t4bVar2, h, deVar2, tL_starGiftUnique, j2, charSequence));
-                        }
-                    });
-                    alertDialog$Builder3.o();
-                    break;
-                } else if (tL_error2 != null) {
-                    t4bVar.j().g0(tL_error2, false);
-                    break;
-                }
-                break;
-            case 6:
-                t4b t4bVar2 = (t4b) this.c;
-                TLObject tLObject4 = (TLObject) this.f;
-                u25[] u25VarArr = (u25[]) this.d;
-                Long l = (Long) this.e;
-                kza kzaVar = (kza) this.h;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) this.b;
-                if (tLObject4 instanceof TLRPC.TL_users_userFull) {
-                    TLRPC.TL_users_userFull tL_users_userFull = (TLRPC.TL_users_userFull) tLObject4;
-                    mj7.s1(t4bVar2.a).k4(tL_users_userFull.users, false);
-                    mj7.s1(t4bVar2.a).d4(tL_users_userFull.chats, false);
-                    TLRPC.UserFull userFull = tL_users_userFull.full_user;
-                    if (userFull != null && (disallowedGiftsSettings = userFull.disallowed_stargifts) != null && disallowedGiftsSettings.disallow_unique_stargifts) {
-                        o40.w(ii6.a0(null, null, 2131743300, si3.s(l.longValue())), new m41(u25VarArr[0].c, t4bVar2.H0), R.raw.error, 36);
-                        break;
-                    } else {
-                        kzaVar.run();
-                        break;
-                    }
-                } else {
-                    e41 Z = t4bVar2.j().Z(tL_error3);
-                    Z.u = true;
-                    Z.j();
-                    break;
-                }
-                break;
-            case 7:
-                e7b e7bVar = (e7b) this.c;
-                List list = (List) this.e;
-                xg2 xg2Var = (xg2) this.f;
-                TLRPC.TL_inputStorePaymentStarsGiveaway tL_inputStorePaymentStarsGiveaway = (TLRPC.TL_inputStorePaymentStarsGiveaway) this.h;
-                qj0 qj0Var = (qj0) this.b;
-                Activity activity2 = (Activity) this.d;
-                if (list.isEmpty()) {
-                    bm.f3(new y5b(xg2Var, b5));
-                    break;
-                } else {
-                    sx8 sx8Var = (sx8) list.get(0);
-                    if (sx8Var.a() == null) {
-                        bm.f3(new y5b(xg2Var, b4));
-                        break;
-                    } else {
-                        TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore = new TLRPC.TL_payments_canPurchaseStore();
-                        tL_payments_canPurchaseStore.purpose = tL_inputStorePaymentStarsGiveaway;
-                        ConnectionsManager.getInstance(e7bVar.a).sendRequest(tL_payments_canPurchaseStore, new vo0(sx8Var, qj0Var, (smc) xg2Var, activity2, (TLRPC.InputStorePaymentPurpose) tL_inputStorePaymentStarsGiveaway, list, (byte) 5));
-                        break;
+                        byteArray2 = bArr;
+                        byte[] n2 = Utilities.n(byteArray2);
+                        byte[] bArr62 = new byte[8];
+                        System.arraycopy(n2, n2.length - 8, bArr62, 0, 8);
+                        encryptedChat.auth_key = byteArray2;
+                        encryptedChat.key_create_date = v6aVar.getConnectionsManager().getCurrentTime();
+                        TLRPC.TL_messages_acceptEncryption tL_messages_acceptEncryption2 = new TLRPC.TL_messages_acceptEncryption();
+                        tL_messages_acceptEncryption2.g_b = byteArray;
+                        TLRPC.TL_inputEncryptedChat tL_inputEncryptedChat2 = new TLRPC.TL_inputEncryptedChat();
+                        tL_messages_acceptEncryption2.peer = tL_inputEncryptedChat2;
+                        tL_inputEncryptedChat2.chat_id = encryptedChat.id;
+                        tL_inputEncryptedChat2.access_hash = encryptedChat.access_hash;
+                        tL_messages_acceptEncryption2.key_fingerprint = Utilities.g(bArr62);
+                        v6aVar.getConnectionsManager().sendRequest(tL_messages_acceptEncryption2, new q6a(v6aVar, encryptedChat, b2), 64);
                     }
                 }
-            case 8:
-                e7b e7bVar2 = (e7b) this.c;
-                boolean[] zArr = (boolean[]) this.d;
-                bb7 bb7Var3 = (bb7) this.e;
-                TLRPC.InputInvoice inputInvoice = (TLRPC.InputInvoice) this.f;
-                TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars = (TLRPC.TL_payments_paymentFormStars) this.h;
-                zmc zmcVar = (zmc) this.b;
-                zArr[0] = true;
-                e7bVar2.Y(bb7Var3, inputInvoice, tL_payments_paymentFormStars, new g82(zmcVar, b2));
-                break;
-            case 9:
-                e7b e7bVar3 = (e7b) this.c;
-                Runnable runnable = (Runnable) this.d;
-                bb7 bb7Var4 = (bb7) this.e;
-                TLRPC.InputInvoice inputInvoice2 = (TLRPC.InputInvoice) this.f;
-                TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars2 = (TLRPC.TL_payments_paymentFormStars) this.h;
-                zmc zmcVar2 = (zmc) this.b;
-                if (e7bVar3.e) {
-                    e7bVar3.X(bb7Var4, inputInvoice2, tL_payments_paymentFormStars2, runnable, zmcVar2);
-                    break;
-                } else {
-                    e7b.c("NO_BALANCE");
-                    runnable.run();
-                    break;
-                }
-            case 10:
-                e7b e7bVar4 = (e7b) this.c;
-                TLObject tLObject5 = (TLObject) this.f;
-                bb7 bb7Var5 = (bb7) this.d;
-                TLRPC.TL_inputInvoiceMessage tL_inputInvoiceMessage = (TLRPC.TL_inputInvoiceMessage) this.e;
-                hp1 hp1Var = (hp1) this.h;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) this.b;
-                if (tLObject5 instanceof TLRPC.TL_payments_paymentFormStars) {
-                    e7bVar4.X(bb7Var5, tL_inputInvoiceMessage, (TLRPC.TL_payments_paymentFormStars) tLObject5, hp1Var, null);
-                } else {
-                    e7b.c(tL_error4 == null ? "NO_PAYMENT_FORM" : tL_error4.text);
-                }
-                hp1Var.run();
-                break;
-            case 11:
-                u6b u6bVar = (u6b) this.c;
-                TLObject tLObject6 = (TLObject) this.f;
-                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) this.d;
-                v6b v6bVar = (v6b) this.e;
-                zmc zmcVar3 = (zmc) this.h;
-                TLRPC.TL_error tL_error5 = (TLRPC.TL_error) this.b;
-                long j3 = u6bVar.b;
-                int i6 = u6bVar.a;
-                HashMap hashMap4 = u6bVar.h;
-                ArrayList arrayList5 = u6bVar.e;
-                u6bVar.k = false;
-                if (tLObject6 instanceof TL_stars.TL_starGiftCollection) {
-                    TL_stars.TL_starGiftCollection tL_starGiftCollection2 = (TL_stars.TL_starGiftCollection) tLObject6;
-                    arrayList5.remove(tL_starGiftCollection);
-                    arrayList5.add(tL_starGiftCollection2);
-                    hashMap4.remove(-1);
-                    int i7 = tL_starGiftCollection2.collection_id;
-                    v6bVar.d = i7;
-                    hashMap4.put(Integer.valueOf(i7), v6bVar);
-                    u6bVar.j();
-                    sv7.f(i6).k(sv7.K3, Long.valueOf(j3), u6bVar);
-                    zmcVar3.a(tL_starGiftCollection2);
-                    break;
-                } else {
-                    if (tL_error5 != null && (S = LaunchActivity.S()) != null) {
-                        m41.b0(S).g0(tL_error5, false);
-                    }
-                    arrayList5.remove(tL_starGiftCollection);
-                    hashMap4.remove(-1);
-                    u6bVar.j();
-                    sv7.f(i6).k(sv7.K3, Long.valueOf(j3), u6bVar);
-                    break;
-                }
-                break;
-            case 12:
-                qeb qebVar = (qeb) this.c;
-                TLObject tLObject7 = (TLObject) this.f;
-                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.d;
-                TextView textView5 = (TextView) this.e;
-                TextView textView6 = (TextView) this.h;
-                int[] iArr = (int[]) this.b;
-                if (!(tLObject7 instanceof TLRPC.TL_stickers_suggestedShortName) || (str = ((TLRPC.TL_stickers_suggestedShortName) tLObject7).short_name) == null) {
-                    b4 = 0;
-                } else {
-                    editTextBoldCursor.setText(str);
-                    editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
-                    qebVar.z0(textView5, editTextBoldCursor.getText().toString(), true);
-                }
-                textView6.setVisibility(0);
-                editTextBoldCursor.setPadding(textView6.getMeasuredWidth(), bm.M(4.0f), 0, 0);
-                if (b4 == 0) {
-                    editTextBoldCursor.setText("");
-                }
-                iArr[0] = 2;
-                break;
-            case 13:
-                vfb vfbVar = (vfb) this.c;
-                ArrayList arrayList6 = (ArrayList) this.d;
-                ArrayList arrayList7 = (ArrayList) this.e;
-                ArrayList arrayList8 = (ArrayList) this.f;
-                ArrayList arrayList9 = (ArrayList) this.h;
-                HashSet hashSet = (HashSet) this.b;
-                StringBuilder sb = new StringBuilder("StoriesList ");
-                sb.append((int) vfbVar.e);
-                sb.append("{");
-                sb.append(vfbVar.d);
-                sb.append("} preloadCache {");
-                sb.append(cgb.k0(arrayList6));
-                qs9.r("}", sb);
-                ArrayList arrayList10 = vfbVar.g;
-                arrayList10.clear();
-                arrayList10.addAll(arrayList7);
-                vfbVar.t = false;
-                int i8 = vfbVar.c;
-                mj7.s1(i8).k4(arrayList8, true);
-                mj7.s1(i8).d4(arrayList9, true);
-                if (vfbVar.v) {
-                    vfbVar.v = false;
-                    vfbVar.y = null;
-                    vfbVar.j();
-                    break;
-                } else {
-                    vfbVar.m.addAll(hashSet);
-                    vfbVar.k.clear();
-                    for (int i9 = 0; i9 < arrayList6.size(); i9++) {
-                        vfbVar.t((bb7) arrayList6.get(i9), true);
-                    }
-                    vfbVar.d(false);
-                    ufb ufbVar = vfbVar.y;
-                    if (ufbVar != null) {
-                        ufbVar.a(0);
-                        vfbVar.y = null;
-                    }
-                    sv7.f(i8).k(sv7.C5, vfbVar);
-                    break;
-                }
-            case 14:
-                ((VideoSource) this.c).lambda$adaptOutputFormat$0((VideoSource.AspectRatio) this.d, (Integer) this.e, (VideoSource.AspectRatio) this.f, (Integer) this.h, (Integer) this.b);
-                break;
-            case 15:
-                ((WalletEngine2) this.c).lambda$prepareTonConnectTransferPair$8((byte[]) this.h, (eb5) this.d, (String) this.e, (eb5) this.f, (smc) this.b);
-                break;
-            case 16:
-                ((WalletEngine2) this.c).lambda$prepareSendNFT$29((String) this.d, (String) this.e, (String) this.f, (byte[]) this.h, (smc) this.b);
-                break;
             default:
-                int[] iArr2 = (int[]) this.c;
-                TLObject tLObject8 = (TLObject) this.f;
-                mj7 mj7Var = (mj7) this.d;
-                TLRPC.User[] userArr = (TLRPC.User[]) this.e;
-                u7d u7dVar = (u7d) this.h;
-                u62 u62Var = (u62) this.b;
-                iArr2[0] = 0;
-                if (tLObject8 instanceof TLRPC.TL_contacts_resolvedPeer) {
-                    TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject8;
-                    mj7Var.k4(tL_contacts_resolvedPeer.users, false);
-                    mj7Var.d4(tL_contacts_resolvedPeer.chats, false);
-                    TLRPC.User X1 = mj7Var.X1(Long.valueOf(si3.n(tL_contacts_resolvedPeer.peer)));
-                    userArr[0] = X1;
-                    if (X1 != null) {
-                        u7dVar.run();
-                        break;
-                    }
+                v6aVar.e.remove(encryptedChat.id);
+                if (tL_error == null) {
+                    TLRPC.EncryptedChat encryptedChat2 = (TLRPC.EncryptedChat) tLObject;
+                    encryptedChat2.auth_key = encryptedChat.auth_key;
+                    encryptedChat2.user_id = encryptedChat.user_id;
+                    encryptedChat2.seq_in = encryptedChat.seq_in;
+                    encryptedChat2.seq_out = encryptedChat.seq_out;
+                    encryptedChat2.key_create_date = encryptedChat.key_create_date;
+                    encryptedChat2.key_use_count_in = encryptedChat.key_use_count_in;
+                    encryptedChat2.key_use_count_out = encryptedChat.key_use_count_out;
+                    v6aVar.getMessagesStorage().a2(encryptedChat2);
+                    v6aVar.getMessagesController().g4(encryptedChat2, false);
+                    bm.f3(new o6a(v6aVar, encryptedChat2, (byte) 1));
+                    break;
                 }
-                u62Var.a(null);
                 break;
         }
-    }
-
-    public /* synthetic */ q6a(e7b e7bVar, List list, xg2 xg2Var, TLRPC.TL_inputStorePaymentStarsGiveaway tL_inputStorePaymentStarsGiveaway, qj0 qj0Var, Activity activity) {
-        this.a = (byte) 7;
-        this.c = e7bVar;
-        this.e = list;
-        this.f = xg2Var;
-        this.h = tL_inputStorePaymentStarsGiveaway;
-        this.b = qj0Var;
-        this.d = activity;
-    }
-
-    public /* synthetic */ q6a(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-        this.h = obj5;
-        this.b = obj6;
-    }
-
-    public /* synthetic */ q6a(Object obj, TLObject tLObject, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.f = tLObject;
-        this.d = obj2;
-        this.e = obj3;
-        this.h = obj4;
-        this.b = obj5;
-    }
-
-    public /* synthetic */ q6a(bba bbaVar, TLRPC.TL_error tL_error, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TLRPC.User user, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator) {
-        this.a = (byte) 1;
-        this.c = bbaVar;
-        this.d = tL_error;
-        this.e = tL_inputCheckPasswordSRP;
-        this.b = user;
-        this.f = twoStepVerificationActivity;
-        this.h = tL_channels_editCreator;
     }
 }

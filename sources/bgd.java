@@ -1,24 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class bgd extends c4 {
-    public static final Parcelable.Creator<bgd> CREATOR = new r37((byte) 25);
-    public final String a;
+public final class bgd implements zm4 {
+    public static final vi0 b = new vi0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
+    public final wed a;
 
-    public bgd(String str) {
+    public bgd(Context context, wed wedVar, b53 b53Var, ufd ufdVar, String str, String str2) {
+        context.getClass();
         str.getClass();
-        this.a = str;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = o9f.r(parcel, 20293);
-        o9f.l(parcel, 1, this.a);
-        o9f.s(parcel, r);
+        str2.getClass();
+        this.a = wedVar;
+        spb spbVar = new spb();
+        mf3 mf3Var = bs3.a;
+        bpe.c(spbVar, vp6.a);
     }
 }

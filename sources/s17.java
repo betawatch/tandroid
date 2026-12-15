@@ -1,196 +1,130 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+import android.widget.ImageButton;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
+import java.util.Collections;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class s17 extends AsyncTask {
-    public final Bitmap a;
-    public final Uri b;
-    public int c;
-    public final /* synthetic */ b27 d;
+public final class s17 extends dq {
+    public p27 E;
+    public final long F;
+    public long G;
+    public final d1 H;
+    public final r27 f;
+    public final t07 h;
+    public final Context n;
+    public j27 r;
+    public ArrayList s;
+    public r17 w;
+    public RecyclerView x;
+    public boolean y;
 
-    public s17(b27 b27Var) {
-        this.d = b27Var;
-        MediaDescriptionCompat mediaDescriptionCompat = b27Var.c0;
-        Bitmap bitmap = mediaDescriptionCompat == null ? null : mediaDescriptionCompat.e;
-        if (bitmap != null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
-            bitmap = null;
-        }
-        this.a = bitmap;
-        MediaDescriptionCompat mediaDescriptionCompat2 = b27Var.c0;
-        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
-    }
-
-    public final BufferedInputStream a(Uri uri) {
-        InputStream openInputStream;
-        String lowerCase = uri.getScheme().toLowerCase();
-        if ("android.resource".equals(lowerCase) || "content".equals(lowerCase) || "file".equals(lowerCase)) {
-            openInputStream = this.d.E.getContentResolver().openInputStream(uri);
-        } else {
-            URLConnection openConnection = new URL(uri.toString()).openConnection();
-            openConnection.setConnectTimeout(30000);
-            openConnection.setReadTimeout(30000);
-            openInputStream = openConnection.getInputStream();
-        }
-        if (openInputStream == null) {
-            return null;
-        }
-        return new BufferedInputStream(openInputStream);
-    }
-
-    /* JADX WARN: Not initialized variable reg: 5, insn: 0x00ab: MOVE (r3 I:??[OBJECT, ARRAY]) = (r5 I:??[OBJECT, ARRAY]) (LINE:172), block:B:61:0x00ab */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x00f2  */
-    @Override // android.os.AsyncTask
+    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object doInBackground(Object[] objArr) {
-        InputStream inputStream;
-        BufferedInputStream bufferedInputStream;
-        InputStream inputStream2 = null;
-        Bitmap bitmap = this.a;
-        if (bitmap == null) {
-            Uri uri = this.b;
-            try {
-                if (uri != null) {
-                    try {
-                        bufferedInputStream = a(uri);
-                        try {
-                            try {
-                                if (bufferedInputStream == null) {
-                                    Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri);
-                                    if (bufferedInputStream == null) {
-                                        return null;
-                                    }
-                                } else {
-                                    BitmapFactory.Options options = new BitmapFactory.Options();
-                                    options.inJustDecodeBounds = true;
-                                    BitmapFactory.decodeStream(bufferedInputStream, null, options);
-                                    if (options.outWidth != 0 && options.outHeight != 0) {
-                                        try {
-                                            bufferedInputStream.reset();
-                                        } catch (IOException unused) {
-                                            bufferedInputStream.close();
-                                            bufferedInputStream = a(uri);
-                                            if (bufferedInputStream == null) {
-                                                Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri);
-                                                if (bufferedInputStream == null) {
-                                                    return null;
-                                                }
-                                            }
-                                        }
-                                        options.inJustDecodeBounds = false;
-                                        options.inSampleSize = Math.max(1, Integer.highestOneBit(options.outHeight / this.d.E.getResources().getDimensionPixelSize(R.dimen.mr_cast_meta_art_size)));
-                                        if (!isCancelled()) {
-                                            bitmap = BitmapFactory.decodeStream(bufferedInputStream, null, options);
-                                            try {
-                                                bufferedInputStream.close();
-                                            } catch (IOException unused2) {
-                                            }
-                                        }
-                                        bufferedInputStream.close();
-                                        return null;
-                                    }
-                                }
-                                bufferedInputStream.close();
-                                return null;
-                            } catch (IOException unused3) {
-                                return null;
-                            }
-                        } catch (IOException e) {
-                            e = e;
-                            Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri, e);
-                            if (bufferedInputStream != null) {
-                                try {
-                                    bufferedInputStream.close();
-                                } catch (IOException unused4) {
-                                }
-                            }
-                            bitmap = null;
-                            if (bitmap == null) {
-                            }
-                            if (bitmap != null) {
-                                j68 j68Var = new j68(bitmap);
-                                j68Var.b = (byte) 1;
-                                ArrayList arrayList = (ArrayList) j68Var.a().a;
-                                this.c = DesugarCollections.unmodifiableList(arrayList).isEmpty() ? 0 : ((k68) DesugarCollections.unmodifiableList(arrayList).get(0)).d;
-                            }
-                            return bitmap;
-                        }
-                    } catch (IOException e2) {
-                        e = e2;
-                        bufferedInputStream = null;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (inputStream2 != null) {
-                            try {
-                                inputStream2.close();
-                            } catch (IOException unused5) {
-                            }
-                        }
-                        throw th;
-                    }
+    public s17(Context context) {
+        super(r3, r0 == 0 ? x4f.e(r3) : r0);
+        ContextThemeWrapper a = x4f.a(context, false);
+        int g = x4f.g(a, R.attr.mediaRouteTheme);
+        this.r = j27.c;
+        this.H = new d1(this, (byte) 8);
+        Context context2 = getContext();
+        this.f = r27.d(context2);
+        this.h = new t07(this, (byte) 2);
+        this.n = context2;
+        this.F = context2.getResources().getInteger(R.integer.mr_update_routes_delay_ms);
+    }
+
+    public final void e() {
+        if (this.E == null && this.y) {
+            this.f.getClass();
+            r27.b();
+            ArrayList arrayList = new ArrayList(r27.c().j);
+            int size = arrayList.size();
+            while (true) {
+                int i = size - 1;
+                if (size <= 0) {
+                    break;
                 }
-                bitmap = null;
-            } catch (Throwable th2) {
-                th = th2;
-                inputStream2 = inputStream;
+                p27 p27Var = (p27) arrayList.get(i);
+                if (p27Var.d() || !p27Var.g || !p27Var.h(this.r)) {
+                    arrayList.remove(i);
+                }
+                size = i;
+            }
+            Collections.sort(arrayList, v07.c);
+            long uptimeMillis = SystemClock.uptimeMillis() - this.G;
+            long j = this.F;
+            if (uptimeMillis < j) {
+                d1 d1Var = this.H;
+                d1Var.removeMessages(1);
+                d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.G + j);
+            } else {
+                this.G = SystemClock.uptimeMillis();
+                this.s.clear();
+                this.s.addAll(arrayList);
+                this.w.D();
             }
         }
-        if (bitmap == null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't use recycled bitmap: " + bitmap);
-            return null;
-        }
-        if (bitmap != null && bitmap.getWidth() < bitmap.getHeight()) {
-            j68 j68Var2 = new j68(bitmap);
-            j68Var2.b = (byte) 1;
-            ArrayList arrayList2 = (ArrayList) j68Var2.a().a;
-            this.c = DesugarCollections.unmodifiableList(arrayList2).isEmpty() ? 0 : ((k68) DesugarCollections.unmodifiableList(arrayList2).get(0)).d;
-        }
-        return bitmap;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        b27 b27Var = this.d;
-        b27Var.d0 = null;
-        Bitmap bitmap2 = b27Var.e0;
-        Bitmap bitmap3 = this.a;
-        boolean equals = Objects.equals(bitmap2, bitmap3);
-        Uri uri = this.b;
-        if (equals && Objects.equals(b27Var.f0, uri)) {
+    public final void f(j27 j27Var) {
+        if (j27Var == null) {
+            ji6.j("selector must not be null");
             return;
         }
-        b27Var.e0 = bitmap3;
-        b27Var.h0 = bitmap;
-        b27Var.f0 = uri;
-        b27Var.i0 = this.c;
-        b27Var.g0 = true;
-        b27Var.k();
+        if (this.r.equals(j27Var)) {
+            return;
+        }
+        this.r = j27Var;
+        if (this.y) {
+            r27 r27Var = this.f;
+            t07 t07Var = this.h;
+            r27Var.h(t07Var);
+            r27Var.a(j27Var, t07Var, 1);
+        }
+        e();
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPreExecute() {
-        b27 b27Var = this.d;
-        b27Var.g0 = false;
-        b27Var.h0 = null;
-        b27Var.i0 = 0;
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.y = true;
+        this.f.a(this.r, this.h, 1);
+        e();
+    }
+
+    @Override // dq, ct2, android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        setContentView(R.layout.mr_picker_dialog);
+        View decorView = getWindow().getDecorView();
+        Context context = this.n;
+        decorView.setBackgroundColor(context.getColor(x4f.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
+        this.s = new ArrayList();
+        ((ImageButton) findViewById(R.id.mr_picker_close_button)).setOnClickListener(new h6(this, (byte) 9));
+        this.w = new r17(this);
+        RecyclerView recyclerView = (RecyclerView) findViewById(R.id.mr_picker_list);
+        this.x = recyclerView;
+        recyclerView.setAdapter(this.w);
+        this.x.setLayoutManager(new qb6());
+        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : w4f.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.y = false;
+        this.f.h(this.h);
+        this.H.removeMessages(1);
     }
 }

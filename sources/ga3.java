@@ -2,7 +2,7 @@
 
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ga3 extends InputStream {
     public final ca3 a;
@@ -27,7 +27,7 @@ public final class ga3 extends InputStream {
 
     @Override // java.io.InputStream
     public final int read(byte[] bArr, int i, int i2) {
-        m7f.p(!this.e);
+        o7f.p(!this.e);
         boolean z = this.d;
         ca3 ca3Var = this.a;
         if (!z) {

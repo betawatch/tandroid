@@ -6,9 +6,9 @@ import android.os.Handler;
 import android.view.View;
 import android.view.Window;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class gt4 extends oye implements dsc, y96, t2a, mu4 {
+public final class gt4 extends qye implements fsc, aa6, v2a, mu4 {
     public final Activity a;
     public final Context b;
     public final Handler c;
@@ -24,29 +24,29 @@ public final class gt4 extends oye implements dsc, y96, t2a, mu4 {
         this.d = new ju4();
     }
 
-    @Override // oye
+    @Override // qye
     public final View b(int i) {
         return this.e.findViewById(i);
     }
 
-    @Override // oye
+    @Override // qye
     public final boolean c() {
         Window window = this.e.getWindow();
         return (window == null || window.peekDecorView() == null) ? false : true;
     }
 
-    @Override // dsc
-    public final csc f() {
+    @Override // fsc
+    public final esc f() {
         return this.e.f();
     }
 
-    @Override // t2a
+    @Override // v2a
     public final op g() {
         return (op) this.e.e.d;
     }
 
-    @Override // y96
-    public final aa6 m() {
+    @Override // aa6
+    public final ca6 m() {
         return this.e.L;
     }
 

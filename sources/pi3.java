@@ -14,7 +14,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class pi3 extends et4 implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
     public Handler l0;
@@ -218,7 +218,7 @@ public class pi3 extends et4 implements DialogInterface.OnCancelListener, Dialog
         iu4 p = p();
         int i = this.t0;
         if (i < 0) {
-            hi6.j(qs9.j(i, "Bad id: "));
+            ji6.j(ss9.j(i, "Bad id: "));
         } else {
             p.y(new gu4(p, i), true);
             this.t0 = -1;
@@ -233,7 +233,7 @@ public class pi3 extends et4 implements DialogInterface.OnCancelListener, Dialog
     }
 
     @Override // et4
-    public final oye h() {
+    public final qye h() {
         return new oi3(this, new oi3(this));
     }
 
@@ -257,36 +257,36 @@ public class pi3 extends et4 implements DialogInterface.OnCancelListener, Dialog
     public final void y(Context context) {
         Object obj;
         super.y(context);
-        dq7 dq7Var = this.f0;
-        dq7Var.getClass();
-        dq7.a("observeForever");
+        fq7 fq7Var = this.f0;
+        fq7Var.getClass();
+        fq7.a("observeForever");
         pv2 pv2Var = this.v0;
-        jg6 jg6Var = new jg6(dq7Var, pv2Var);
-        m1a m1aVar = dq7Var.b;
-        j1a h = m1aVar.h(pv2Var);
+        lg6 lg6Var = new lg6(fq7Var, pv2Var);
+        o1a o1aVar = fq7Var.b;
+        l1a h = o1aVar.h(pv2Var);
         if (h != null) {
             obj = h.b;
         } else {
-            j1a j1aVar = new j1a(pv2Var, jg6Var);
-            m1aVar.d++;
-            j1a j1aVar2 = m1aVar.b;
-            if (j1aVar2 == null) {
-                m1aVar.a = j1aVar;
-                m1aVar.b = j1aVar;
+            l1a l1aVar = new l1a(pv2Var, lg6Var);
+            o1aVar.d++;
+            l1a l1aVar2 = o1aVar.b;
+            if (l1aVar2 == null) {
+                o1aVar.a = l1aVar;
+                o1aVar.b = l1aVar;
             } else {
-                j1aVar2.c = j1aVar;
-                j1aVar.d = j1aVar2;
-                m1aVar.b = j1aVar;
+                l1aVar2.c = l1aVar;
+                l1aVar.d = l1aVar2;
+                o1aVar.b = l1aVar;
             }
             obj = null;
         }
-        lg6 lg6Var = (lg6) obj;
-        if (lg6Var instanceof kg6) {
-            hi6.j("Cannot add the same observer with different lifecycles");
+        ng6 ng6Var = (ng6) obj;
+        if (ng6Var instanceof mg6) {
+            ji6.j("Cannot add the same observer with different lifecycles");
             return;
         }
-        if (lg6Var == null) {
-            jg6Var.a(true);
+        if (ng6Var == null) {
+            lg6Var.a(true);
         }
         if (this.z0) {
             return;

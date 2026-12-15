@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-final class zzfe extends dqb implements hw4 {
+final class zzfe extends fqb implements jw4 {
     final /* synthetic */ zzyg zza;
     final /* synthetic */ zzfp zzb;
 
@@ -21,18 +21,18 @@ final class zzfe extends dqb implements hw4 {
         return new zzfe(this.zza, this.zzb, qz2Var);
     }
 
-    @Override // hw4
+    @Override // jw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfe) create((zzgr) obj, (qz2) obj2)).invokeSuspend(ojc.a);
+        return ((zzfe) create((zzgr) obj, (qz2) obj2)).invokeSuspend(qjc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
-        c9f.b(obj);
+        e9f.b(obj);
         try {
             zzyg zzygVar = this.zza;
             List<zzyi> zzk = zzygVar.zzk();
-            int b = or6.b(go2.c(zzk, 10));
+            int b = qr6.b(go2.c(zzk, 10));
             if (b < 16) {
                 b = 16;
             }
@@ -43,7 +43,7 @@ final class zzfe extends dqb implements hw4 {
             zzfp zzfpVar = this.zzb;
             zzfp.zze(zzfpVar).zzb(linkedHashMap);
             zzfp.zzb(zzfpVar).zze(zzygVar);
-            return ojc.a;
+            return qjc.a;
         } catch (zzcg e) {
             throw e;
         } catch (Exception e2) {

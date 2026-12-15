@@ -19,20 +19,20 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public class pu4 extends FrameLayout implements qb4, xxb {
+public class pu4 extends FrameLayout implements qb4, zxb {
     public Runnable E;
     public long F;
     public final qo G;
     public final ArrayList H;
-    public final syb I;
+    public final uyb I;
     public ou4 J;
     public int K;
     public final on0 a;
     public final on0 b;
     public final rb4 c;
-    public final ayb d;
+    public final cyb d;
     public final ImageView e;
     public final ImageView f;
     public final LinearLayout h;
@@ -43,7 +43,7 @@ public class pu4 extends FrameLayout implements qb4, xxb {
     public boolean x;
     public boolean y;
 
-    public pu4(Context context, ayb aybVar) {
+    public pu4(Context context, cyb cybVar) {
         super(context);
         f73 f73Var = f73.h;
         this.a = new on0(0, this, f73Var, 380L, false);
@@ -52,12 +52,12 @@ public class pu4 extends FrameLayout implements qb4, xxb {
         this.F = -1L;
         this.G = new qo((int[]) null);
         this.H = new ArrayList();
-        this.d = aybVar;
+        this.d = cybVar;
         n7 n7Var = new n7((byte) 3, context, this);
         this.r = n7Var;
         n7Var.setTextSize(1, 15.0f);
         n7Var.setCursorWidth(1.5f);
-        n7Var.setInputType(n7Var.getInputType() | sv7.F2);
+        n7Var.setInputType(n7Var.getInputType() | uv7.F2);
         n7Var.setSingleLine(true);
         n7Var.setBackground(null);
         n7Var.setVerticalScrollBarEnabled(false);
@@ -65,34 +65,34 @@ public class pu4 extends FrameLayout implements qb4, xxb {
         n7Var.setPadding(bm.M(48.0f), 0, bm.M(48.0f), 0);
         n7Var.setClipToPadding(true);
         n7Var.setImeOptions(268435459);
-        n7Var.setGravity((ii6.a0 ? 5 : 3) | 16);
+        n7Var.setGravity((ki6.a0 ? 5 : 3) | 16);
         n7Var.addTextChangedListener(new d7(this, (byte) 23));
         if (Build.VERSION.SDK_INT >= 35) {
             n7Var.setLocalePreferredLineHeightForMinimumUsed(false);
         }
-        addView(n7Var, j3f.d(-1, -1.0f, sv7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(n7Var, l3f.d(-1, -1.0f, uv7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setImageResource(R.drawable.outline_search_1_24);
-        addView(imageView, j3f.d(24, 24.0f, (ii6.a0 ? 5 : 3) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
+        addView(imageView, l3f.d(24, 24.0f, (ki6.a0 ? 5 : 3) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.h = linearLayout;
         linearLayout.setOrientation(0);
-        addView(linearLayout, j3f.d(-2, -1.0f, (ii6.a0 ? 3 : 5) | 16, 32.0f, 0.0f, 32.0f, 0.0f));
+        addView(linearLayout, l3f.d(-2, -1.0f, (ki6.a0 ? 3 : 5) | 16, 32.0f, 0.0f, 32.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.f = imageView2;
         imageView2.setScaleType(scaleType);
         imageView2.setImageResource(R.drawable.miniplayer_close);
         imageView2.setVisibility(8);
         imageView2.setOnClickListener(new vh3(this, (byte) 21));
-        addView(imageView2, j3f.d(24, 24.0f, (ii6.a0 ? 3 : 5) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
-        syb sybVar = new syb((byte) 7, getContext(), this);
-        this.I = sybVar;
-        sybVar.setOrientation(0);
-        sybVar.setVisibility(0);
-        addView(sybVar, j3f.d(-2, 32.0f, (ii6.a0 ? (byte) 5 : (byte) 3) | 16, 4.0f, 0.0f, 4.0f, 0.0f));
+        addView(imageView2, l3f.d(24, 24.0f, (ki6.a0 ? 3 : 5) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
+        uyb uybVar = new uyb((byte) 7, getContext(), this);
+        this.I = uybVar;
+        uybVar.setOrientation(0);
+        uybVar.setVisibility(0);
+        addView(uybVar, l3f.d(-2, 32.0f, (ki6.a0 ? (byte) 5 : (byte) 3) | 16, 4.0f, 0.0f, 4.0f, 0.0f));
         setWillNotDraw(false);
         c();
         updateColors();
@@ -102,12 +102,12 @@ public class pu4 extends FrameLayout implements qb4, xxb {
         this.h.addView(t7Var);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.X5));
-        hashSet.add(Integer.valueOf(eyb.A6));
-        hashSet.add(Integer.valueOf(eyb.c6));
-        hashSet.add(Integer.valueOf(eyb.Hi));
+        hashSet.add(Integer.valueOf(gyb.X5));
+        hashSet.add(Integer.valueOf(gyb.A6));
+        hashSet.add(Integer.valueOf(gyb.c6));
+        hashSet.add(Integer.valueOf(gyb.Hi));
     }
 
     public final void b() {
@@ -135,7 +135,7 @@ public class pu4 extends FrameLayout implements qb4, xxb {
     public final void c() {
         int max = Math.max(bm.M(6.0f) + ((int) this.c.f), bm.M(48.0f));
         int measuredWidth = this.h.getMeasuredWidth() + bm.M(48.0f);
-        if (!ii6.a0) {
+        if (!ki6.a0) {
             measuredWidth = max;
             max = measuredWidth;
         }
@@ -204,12 +204,12 @@ public class pu4 extends FrameLayout implements qb4, xxb {
         transitionSet.setOrdering(0);
         transitionSet.setInterpolator((TimeInterpolator) f73.g);
         transitionSet.addListener((Transition.TransitionListener) new k7(this, b));
-        syb sybVar = this.I;
-        TransitionManager.beginDelayedTransition(sybVar, transitionSet);
+        uyb uybVar = this.I;
+        TransitionManager.beginDelayedTransition(uybVar, transitionSet);
         int i = 0;
-        while (i < sybVar.getChildCount()) {
-            if (!arrayList2.remove(((s7) sybVar.getChildAt(i)).getFilter())) {
-                sybVar.removeViewAt(i);
+        while (i < uybVar.getChildCount()) {
+            if (!arrayList2.remove(((s7) uybVar.getChildAt(i)).getFilter())) {
+                uybVar.removeViewAt(i);
                 i--;
             }
             i++;
@@ -222,15 +222,15 @@ public class pu4 extends FrameLayout implements qb4, xxb {
             s7Var.updateColors();
             s7Var.setData(ql4Var);
             s7Var.setOnClickListener(new eh3(this, s7Var, (byte) 15));
-            boolean z = ii6.a0;
-            sybVar.addView(s7Var, j3f.t(-2, -1, 0, z ? 6 : 0, 0, z ? 0 : 6, 0));
+            boolean z = ki6.a0;
+            uybVar.addView(s7Var, l3f.t(-2, -1, 0, z ? 6 : 0, 0, z ? 0 : 6, 0));
         }
         int i3 = 0;
-        while (i3 < sybVar.getChildCount()) {
-            ((s7) sybVar.getChildAt(i3)).setExpanded(i3 == this.K);
+        while (i3 < uybVar.getChildCount()) {
+            ((s7) uybVar.getChildAt(i3)).setExpanded(i3 == this.K);
             i3++;
         }
-        sybVar.setTag(!isEmpty ? 1 : null);
+        uybVar.setTag(!isEmpty ? 1 : null);
     }
 
     public final void g(ql4 ql4Var) {
@@ -297,7 +297,7 @@ public class pu4 extends FrameLayout implements qb4, xxb {
     }
 
     public void setupBlurredBackground(rm0 rm0Var) {
-        dt8.s(rm0Var, bm.M(20.0f), 4.0f);
+        ft8.s(rm0Var, bm.M(20.0f), 4.0f);
         this.s = rm0Var;
     }
 
@@ -314,37 +314,37 @@ public class pu4 extends FrameLayout implements qb4, xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         int p1;
         Drawable Y;
-        ayb aybVar = this.d;
-        boolean a = aybVar != null ? aybVar.a() : eyb.I.o();
+        cyb cybVar = this.d;
+        boolean a = cybVar != null ? cybVar.a() : gyb.I.o();
         if (this.x) {
-            Y = eyb.a0(bm.M(20.0f), eyb.u0(eyb.X5, aybVar));
+            Y = gyb.a0(bm.M(20.0f), gyb.u0(gyb.X5, cybVar));
         } else {
             int M = bm.M(20.0f);
             if (this.y) {
-                p1 = eyb.u0(eyb.X5, aybVar);
+                p1 = gyb.u0(gyb.X5, cybVar);
             } else {
-                p1 = eyb.p1(a ? 0.07f : 0.05f, eyb.u0(eyb.A6, aybVar));
+                p1 = gyb.p1(a ? 0.07f : 0.05f, gyb.u0(gyb.A6, cybVar));
             }
-            Y = eyb.Y(M, p1);
+            Y = gyb.Y(M, p1);
         }
         this.w = Y;
-        int i = eyb.A6;
-        int p12 = eyb.p1(0.6f, eyb.u0(i, aybVar));
+        int i = gyb.A6;
+        int p12 = gyb.p1(0.6f, gyb.u0(i, cybVar));
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
         this.e.setColorFilter(p12, mode);
-        int p13 = eyb.p1(0.6f, eyb.u0(i, aybVar));
+        int p13 = gyb.p1(0.6f, gyb.u0(i, cybVar));
         ImageView imageView = this.f;
         imageView.setColorFilter(p13, mode);
-        imageView.setBackground(eyb.c0(eyb.u0(eyb.c6, aybVar), 1, bm.M(17.0f)));
-        int p14 = eyb.p1(0.5f, eyb.u0(i, aybVar));
+        imageView.setBackground(gyb.c0(gyb.u0(gyb.c6, cybVar), 1, bm.M(17.0f)));
+        int p14 = gyb.p1(0.5f, gyb.u0(i, cybVar));
         n7 n7Var = this.r;
         n7Var.setHintTextColor(p14);
-        n7Var.setTextColor(eyb.u0(i, aybVar));
-        n7Var.setCursorColor(eyb.u0(eyb.Hi, aybVar));
+        n7Var.setTextColor(gyb.u0(i, cybVar));
+        n7Var.setCursorColor(gyb.u0(gyb.Hi, cybVar));
         rm0 rm0Var = this.s;
         if (rm0Var != null) {
             rm0Var.updateColors();
@@ -356,16 +356,16 @@ public class pu4 extends FrameLayout implements qb4, xxb {
             if (childAt instanceof t7) {
                 t7 t7Var = (t7) childAt;
                 if (t7Var.getIconView() != null) {
-                    t7Var.getIconView().setColorFilter(eyb.p1(0.6f, eyb.u0(eyb.A6, aybVar)), PorterDuff.Mode.MULTIPLY);
+                    t7Var.getIconView().setColorFilter(gyb.p1(0.6f, gyb.u0(gyb.A6, cybVar)), PorterDuff.Mode.MULTIPLY);
                 }
-                childAt.setBackground(eyb.c0(eyb.u0(eyb.c6, aybVar), 1, bm.M(17.0f)));
+                childAt.setBackground(gyb.c0(gyb.u0(gyb.c6, cybVar), 1, bm.M(17.0f)));
             }
         }
-        syb sybVar = this.I;
-        int childCount2 = sybVar.getChildCount();
+        uyb uybVar = this.I;
+        int childCount2 = uybVar.getChildCount();
         for (int i3 = 0; i3 < childCount2; i3++) {
-            if (sybVar.getChildAt(i3) instanceof s7) {
-                ((s7) sybVar.getChildAt(i3)).updateColors();
+            if (uybVar.getChildAt(i3) instanceof s7) {
+                ((s7) uybVar.getChildAt(i3)).updateColors();
             }
         }
         invalidate();

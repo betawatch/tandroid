@@ -8,7 +8,7 @@ import android.view.View;
 import java.lang.reflect.Field;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class sw3 extends ActionMode.Callback2 {
     public final /* synthetic */ byte a;
@@ -92,26 +92,26 @@ public final class sw3 extends ActionMode.Callback2 {
                     break;
                 }
             default:
-                twb twbVar = (twb) this.c;
-                if (twbVar.w()) {
-                    twbVar.N();
-                    int[] k = twbVar.k();
+                vwb vwbVar = (vwb) this.c;
+                if (vwbVar.w()) {
+                    vwbVar.N();
+                    int[] k = vwbVar.k();
                     int i2 = 1;
-                    if (twbVar.W != null) {
-                        int i3 = -twbVar.l();
-                        int[] A = twbVar.A(twbVar.u);
-                        i = A[0] + twbVar.a;
-                        int M = ((i3 / 2) + ((A[1] + twbVar.b) + k[1])) - bm.M(4.0f);
+                    if (vwbVar.W != null) {
+                        int i3 = -vwbVar.l();
+                        int[] A = vwbVar.A(vwbVar.u);
+                        i = A[0] + vwbVar.a;
+                        int M = ((i3 / 2) + ((A[1] + vwbVar.b) + k[1])) - bm.M(4.0f);
                         if (M >= 1) {
                             i2 = M;
                         }
                     } else {
                         i = 0;
                     }
-                    int width = twbVar.F.getWidth();
-                    twbVar.M();
-                    if (twbVar.W != null) {
-                        width = twbVar.A(twbVar.v)[0] + twbVar.a;
+                    int width = vwbVar.F.getWidth();
+                    vwbVar.M();
+                    if (vwbVar.W != null) {
+                        width = vwbVar.A(vwbVar.v)[0] + vwbVar.a;
                     }
                     rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
                     break;

@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.Paint;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class yy1 extends jq0 {
     public boolean s;
@@ -18,7 +18,7 @@ public final class yy1 extends jq0 {
         Paint paint = new Paint(1);
         this.d = paint;
         this.f = true;
-        this.b = new p99((byte) 3);
+        this.b = new r99((byte) 3);
         cv cvVar = new cv((byte) 1, context, (Object) this);
         this.c = cvVar;
         cvVar.setOverScrollMode(2);
@@ -26,7 +26,7 @@ public final class yy1 extends jq0 {
         cvVar.setClipToOutline(true);
         cvVar.k(new y(this, (byte) 7));
         addView(cvVar);
-        paint.setColor(eyb.v0(null, eyb.rj, false));
+        paint.setColor(gyb.v0(null, gyb.rj, false));
         rm0 rm0Var = this.r;
         if (rm0Var != null) {
             rm0Var.updateColors();

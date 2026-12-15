@@ -1,93 +1,80 @@
 // default package
 
+import android.view.View;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class yq9 extends hwb {
-    public final /* synthetic */ ir9 F0;
-    public final /* synthetic */ kr9 G0;
+public final class yq9 implements os9 {
+    public final /* synthetic */ x67 a;
+    public final /* synthetic */ wl0 b;
+    public final /* synthetic */ mr9 c;
 
-    public yq9(kr9 kr9Var, ir9 ir9Var) {
-        this.G0 = kr9Var;
-        this.F0 = ir9Var;
+    public yq9(mr9 mr9Var, x67 x67Var, wl0 wl0Var) {
+        this.c = mr9Var;
+        this.a = x67Var;
+        this.b = wl0Var;
     }
 
-    @Override // twb
-    public final boolean B() {
-        kr9 kr9Var = this.G0;
-        CharSequence q = kr9Var.w3.q();
-        if (q == null || q.length() == 0) {
-            return true;
+    @Override // os9
+    public final void a() {
+        x67 x67Var = this.a;
+        x67Var.a = (byte) 3;
+        mr9 mr9Var = this.c;
+        mr9Var.i4.remove(x67Var);
+        ArrayList arrayList = mr9Var.u3;
+        int indexOf = arrayList.indexOf(this.b);
+        if (indexOf >= 0) {
+            arrayList.remove(indexOf);
+            mr9Var.h3.O(true);
         }
-        kr9Var.m5(q);
-        return true;
+        mr9Var.q3.onContentChanged();
     }
 
-    @Override // twb
-    public final void C() {
-        kr9 kr9Var = this.G0;
-        CharSequence q = kr9Var.w3.q();
-        if (q != null && q.length() > 0) {
-            kr9Var.m5(q);
+    @Override // os9
+    public final void f(TLRPC.Document document) {
+        x67 x67Var = this.a;
+        x67Var.h = document;
+        x67Var.i = document;
+        x67Var.a = (byte) 2;
+        TL_iv.PageBlock pageBlock = this.b.b;
+        if (pageBlock instanceof TL_iv.pageBlockAudio) {
+            ((TL_iv.pageBlockAudio) pageBlock).audio_id = document.id;
         }
-        kr9Var.H2();
+        mr9 mr9Var = this.c;
+        mr9Var.i4.remove(x67Var);
+        mr9Var.h3.O(false);
+        mr9Var.q3.onContentChanged();
     }
 
-    @Override // hwb, twb
-    public final void E() {
-        super.E();
-        this.F0.n();
-    }
-
-    @Override // twb
-    public final void G() {
-        this.G0.j4();
-    }
-
-    @Override // twb
-    public final boolean I() {
-        if (Z()) {
-            return true;
+    @Override // os9
+    public final void g(float f) {
+        this.a.f = f;
+        wl0 wl0Var = this.b;
+        mr9 mr9Var = this.c;
+        View J1 = mr9Var.J1(wl0Var);
+        if (J1 instanceof vn9) {
+            ((vn9) J1).o(false);
+            J1.invalidate();
         }
-        return this.G0.c5();
+        mr9Var.q3.onContentChanged();
     }
 
-    @Override // twb
-    public final void J(float f, float f2) {
-        kr9 kr9Var = this.G0;
-        kr9Var.B3 = true;
-        kr9Var.C3 = f;
-        kr9Var.D3 = f2;
+    @Override // os9
+    public final void c(TLRPC.Photo photo) {
     }
 
-    @Override // twb
-    public final boolean i() {
-        int size;
-        kr9 kr9Var = this.G0;
-        yq9 yq9Var = kr9Var.w3;
-        ArrayList arrayList = kr9Var.u3;
-        boolean z = false;
-        if (!arrayList.isEmpty() && yq9Var.w() && yq9Var.p0 == 0 && yq9Var.q0 == 0 && yq9Var.r0 <= 0 && yq9Var.s0 == (size = arrayList.size() - 1)) {
-            wl0 wl0Var = (wl0) arrayList.get(size);
-            String l = gv9.n(wl0Var.b) ? iv9.l(gv9.h(wl0Var.b)) : "";
-            boolean z2 = !l.isEmpty();
-            if (yq9Var.t0 == z2) {
-                if (yq9Var.u0 >= (z2 ? l.length() : gv9.y(wl0Var.b).length())) {
-                    z = true;
-                }
-            }
-        }
-        return !z;
+    @Override // os9
+    public final void d(TLRPC.Document document) {
     }
 
-    @Override // twb
-    public final int n() {
-        return this.G0.getPaddingBottom();
+    @Override // os9
+    public final void e(TLRPC.Document document) {
     }
 
-    @Override // twb
-    public final int o() {
-        return this.G0.getPaddingTop();
+    @Override // os9
+    public final void b(int i, int i2) {
     }
 }

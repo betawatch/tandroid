@@ -7,7 +7,7 @@ import android.view.animation.OvershootInterpolator;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class a44 extends fu3 {
     public int N;
@@ -31,7 +31,7 @@ public final class a44 extends fu3 {
             return;
         }
         boolean z = true;
-        boolean z2 = arrayList.size() <= 4 || hoa.o() == 0 || !ze6.e(16388);
+        boolean z2 = arrayList.size() <= 4 || joa.o() == 0 || !bf6.e(16388);
         if (!z2) {
             boolean z3 = p54Var.v2 > 0 && SystemClock.elapsedRealtime() - p54Var.v2 < c44Var.G1();
             for (int i4 = 0; i4 < this.P.size(); i4++) {
@@ -62,11 +62,11 @@ public final class a44 extends fu3 {
             y44 y44Var = (y44) arrayList.get(i);
             qm qmVar = y44Var.b;
             if (qmVar != null) {
-                vt5 vt5Var = y44Var.f[this.L];
+                xt5 xt5Var = y44Var.f[this.L];
                 hm hmVar = qmVar.k;
                 if (hmVar != null) {
                     hmVar.setAlpha(qmVar.l);
-                    qmVar.k.h(canvas, vt5Var);
+                    qmVar.k.h(canvas, xt5Var);
                 }
             }
             i++;
@@ -109,7 +109,7 @@ public final class a44 extends fu3 {
                                 SystemClock.elapsedRealtime();
                                 float elapsedRealtime = (SystemClock.elapsedRealtime() - p54Var.v2) / max;
                                 f2 = 0.0f;
-                                float interpolation = f73.g.getInterpolation(o4f.a(elapsedRealtime, 0.0f, 1.0f));
+                                float interpolation = f73.g.getInterpolation(q4f.a(elapsedRealtime, 0.0f, 1.0f));
                                 float f7 = i5;
                                 float f8 = f7 / 4.0f;
                                 float s = bm.s(interpolation, i4, f7, f8);
@@ -152,9 +152,9 @@ public final class a44 extends fu3 {
                 this.S.p3.Q.invalidate();
                 return;
             }
-            vt5[] vt5VarArr = ((y44) arrayList.get(i)).f;
-            if (vt5VarArr != null) {
-                vt5VarArr[this.L].c();
+            xt5[] xt5VarArr = ((y44) arrayList.get(i)).f;
+            if (xt5VarArr != null) {
+                xt5VarArr[this.L].c();
             }
             i++;
         }
@@ -169,22 +169,22 @@ public final class a44 extends fu3 {
         for (int i = 0; i < this.P.size(); i++) {
             y44 y44Var = (y44) this.P.get(i);
             bn span = y44Var.getSpan();
-            vt5[] vt5VarArr = y44Var.f;
+            xt5[] xt5VarArr = y44Var.f;
             if (span != null && (qmVar = (qm) p54Var.e2.get(y44Var.d.getDocumentId())) != null && qmVar.k != null) {
                 qmVar.s(j);
                 hm hmVar = qmVar.k;
                 int i2 = this.L;
-                vt5 Q = hmVar.Q(vt5VarArr[i2], i2);
-                vt5VarArr[i2] = Q;
+                xt5 Q = hmVar.Q(xt5VarArr[i2], i2);
+                xt5VarArr[i2] = Q;
                 Q.c = j;
                 Q.b = 1.0f;
-                qmVar.setAlpha(sv7.d4);
+                qmVar.setAlpha(uv7.d4);
                 int height = (int) (y44Var.getHeight() * 0.03f);
                 Rect rect = bm.Q;
                 rect.set((y44Var.getPaddingLeft() + y44Var.getLeft()) - this.O, height, (y44Var.getRight() - y44Var.getPaddingRight()) - this.O, ((y44Var.getMeasuredHeight() + height) - y44Var.getPaddingTop()) - y44Var.getPaddingBottom());
-                vt5VarArr[i2].d(rect);
+                xt5VarArr[i2].d(rect);
                 y44Var.b = qmVar;
-                vt5VarArr[i2].z = qmVar.c() ? p54Var.f2 : null;
+                xt5VarArr[i2].z = qmVar.c() ? p54Var.f2 : null;
                 arrayList.add(y44Var);
             }
         }

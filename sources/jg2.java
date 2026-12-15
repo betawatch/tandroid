@@ -2,18 +2,18 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class jg2 implements ValueAnimator.AnimatorUpdateListener {
     public boolean a = false;
-    public final /* synthetic */ e1c b;
+    public final /* synthetic */ g1c b;
     public final /* synthetic */ float c;
     public final /* synthetic */ boolean d;
     public final /* synthetic */ vg2 e;
 
-    public jg2(vg2 vg2Var, e1c e1cVar, float f, boolean z) {
+    public jg2(vg2 vg2Var, g1c g1cVar, float f, boolean z) {
         this.e = vg2Var;
-        this.b = e1cVar;
+        this.b = g1cVar;
         this.c = f;
         this.d = z;
     }

@@ -1,17 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class cn5 {
-    public final nn5 a;
-    public final long b;
-    public final int c;
-    public final boolean d;
+import java.util.List;
 
-    public cn5(nn5 nn5Var, long j, int i) {
-        this.a = nn5Var;
-        this.b = j;
-        this.c = i;
-        this.d = (nn5Var instanceof kn5) && ((kn5) nn5Var).y;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class cn5 extends ai0 {
+    public final List d;
+    public final long e;
+
+    public cn5(long j, List list) {
+        super(0L, list.size() - 1);
+        this.e = j;
+        this.d = list;
+    }
+
+    @Override // bt6
+    public final long a() {
+        b();
+        return this.e + ((pn5) this.d.get((int) this.c)).e;
+    }
+
+    @Override // bt6
+    public final long d() {
+        b();
+        pn5 pn5Var = (pn5) this.d.get((int) this.c);
+        return this.e + pn5Var.e + pn5Var.c;
     }
 }

@@ -1,62 +1,62 @@
 // default package
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class pc8 extends LinearLayout implements xxb {
-    public final gd6 a;
-    public final gd6 b;
-    public final /* synthetic */ rc8 c;
+public final class pc8 extends paa {
+    public final /* synthetic */ sc8 f2;
+    public final /* synthetic */ eaa[] g2;
+    public final /* synthetic */ tc8 h2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pc8(rc8 rc8Var, Context context) {
-        super(context);
-        ayb aybVar;
-        ayb aybVar2;
-        this.c = rc8Var;
-        setOrientation(1);
-        int i = eyb.X5;
-        yc8 yc8Var = rc8Var.q0;
-        gzb.h(i, yc8Var.getResourceProvider(), this);
-        mf0 mf0Var = new mf0(getContext());
-        mf0Var.setImageDrawable(new eb9(R.raw.utyan_draw, bm.M(120.0f), bm.M(120.0f)));
-        addView(mf0Var, j3f.t(sv7.E1, sv7.E1, 1, 0, 6, 0, 0));
-        Context context2 = getContext();
-        int i2 = eyb.s6;
-        aybVar = ((e) yc8Var).resourceProvider;
-        gd6 a = mbf.a(context2, 14.0f, i2, false, aybVar);
-        this.a = a;
-        a.setGravity(17);
-        a.setText(ii6.M0(!rc8Var.n0 ? 2131750031 : 2131750030, null));
-        addView(a, j3f.t(-1, -2, 1, 64, 8, 64, 8));
-        Context context3 = getContext();
-        int i3 = eyb.Rc;
-        aybVar2 = ((e) yc8Var).resourceProvider;
-        gd6 a2 = mbf.a(context3, 14.0f, i3, false, aybVar2);
-        this.b = a2;
-        a2.setGravity(17);
-        a2.setText(bm.I2(bm.Q2(ii6.M0(2131750032, null), -1, 0, new j38(this, (byte) 14), null), true, bm.M(2.6666667f), bm.M(1.33f), 1.0f, R.drawable.msg_mini_forumarrow));
-        addView(a2, j3f.t(-1, -2, 1, 32, 4, 32, 24));
+    public pc8(tc8 tc8Var, e eVar, Context context, Integer num, int i, cyb cybVar, int i2, int i3, sc8 sc8Var, eaa[] eaaVarArr) {
+        super(eVar, context, true, num, i, true, cybVar, i2, i3);
+        this.h2 = tc8Var;
+        this.f2 = sc8Var;
+        this.g2 = eaaVarArr;
     }
 
-    @Override // xxb
-    public final void updateColors() {
-        yc8 yc8Var = this.c.q0;
-        setBackgroundColor(yc8Var.getThemedColor(eyb.X5));
-        this.a.setTextColor(yc8Var.getThemedColor(eyb.s6));
-        int i = eyb.Rc;
-        int themedColor = yc8Var.getThemedColor(i);
-        gd6 gd6Var = this.b;
-        gd6Var.setTextColor(themedColor);
-        gd6Var.setLinkTextColor(yc8Var.getThemedColor(i));
+    @Override // paa
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
     }
 
-    @Override // xxb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // paa
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        tc8 tc8Var = this.h2;
+        if (tL_starGiftUnique != null) {
+            if (tc8Var.n0) {
+                tc8Var.s = null;
+                tc8Var.r = oj7.p0(tL_starGiftUnique);
+            } else {
+                TLRPC.PeerColor peerColor = tL_starGiftUnique.peer_color;
+                if (!(peerColor instanceof TLRPC.TL_peerColorCollectible)) {
+                    return;
+                }
+                tc8Var.s = (TLRPC.TL_peerColorCollectible) peerColor;
+                tc8Var.r = null;
+            }
+            tc8Var.J = null;
+            tc8Var.h = -1;
+        } else {
+            tc8Var.n = l == null ? 0L : l.longValue();
+            tc8Var.r = null;
+            tc8Var.s = null;
+            tc8Var.J = null;
+        }
+        this.f2.b(true);
+        tc8Var.j(true);
+        tc8Var.i();
+        tc8Var.f(true);
+        eaa eaaVar = this.g2[0];
+        if (eaaVar != null) {
+            tc8Var.p0 = null;
+            eaaVar.dismiss();
+        }
     }
 }

@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class m13 implements Callable {
     public final /* synthetic */ long a;
@@ -36,12 +36,12 @@ public final class m13 implements Callable {
             return Tasks.forResult(null);
         }
         o13Var.c.v();
-        mja mjaVar = o13Var.m;
+        oja ojaVar = o13Var.m;
         String concat = "Persisting fatal event for session ".concat(e);
         if (Log.isLoggable("FirebaseCrashlytics", 2)) {
             Log.v("FirebaseCrashlytics", concat, null);
         }
-        mjaVar.g(this.b, this.c, "crash", new f84(e, j2, z54.a), true);
+        ojaVar.g(this.b, this.c, "crash", new f84(e, j2, z54.a), true);
         try {
             if (!new File((File) o13Var.g.c, ".ae" + j).createNewFile()) {
                 throw new IOException("Create new file failed.");
@@ -52,6 +52,6 @@ public final class m13 implements Callable {
         ud1 ud1Var = this.d;
         o13Var.a(false, ud1Var, false);
         o13Var.b(new d71().a, Boolean.FALSE);
-        return !o13Var.b.a() ? Tasks.forResult(null) : ((TaskCompletionSource) ((AtomicReference) ud1Var.h).get()).getTask().onSuccessTask((y23) o13Var.e.b, new zv9(this, e));
+        return !o13Var.b.a() ? Tasks.forResult(null) : ((TaskCompletionSource) ((AtomicReference) ud1Var.h).get()).getTask().onSuccessTask((y23) o13Var.e.b, new bw9(this, e));
     }
 }

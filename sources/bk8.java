@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class bk8 extends qwb {
-    public final /* synthetic */ byte q0;
+import org.telegram.ui.PhotoViewer;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bk8(ehb ehbVar, s83 s83Var, byte b) {
-        super(ehbVar, s83Var);
-        this.q0 = b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class bk8 implements Runnable {
+    public final /* synthetic */ PhotoViewer a;
+
+    public bk8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
-    @Override // twb
-    public final int n() {
-        byte b = this.q0;
-        return 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        PhotoViewer photoViewer = this.a;
+        db7 db7Var = photoViewer.S4;
+        if (db7Var == null) {
+            return;
+        }
+        xf4.H(db7Var.K1).d0(photoViewer.S4.F0(), true, false);
     }
 }

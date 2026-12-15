@@ -1,216 +1,204 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class dc7 extends FrameLayout {
-    public final ex3 E;
-    public final ArrayList F;
-    public final zb7 G;
-    public final tm0 H;
-    public TLRPC.Peer a;
-    public final boolean b;
-    public final gw1 c;
-    public final fb7 d;
-    public final bc7 e;
-    public final hb7 f;
-    public ValueAnimator h;
-    public final TLRPC.User n;
-    public final TLRPC.Chat r;
-    public boolean s;
-    public boolean w;
-    public final int x;
-    public boolean y;
+public final class dc7 extends View implements zxb {
+    public final ArrayList a;
+    public float b;
+    public final cyb c;
+    public final Paint d;
+    public int e;
+    public int f;
+    public Drawable h;
+    public float n;
+    public float r;
+    public final RectF s;
+    public cnc w;
 
-    public dc7(Context context, gw1 gw1Var, tm0 tm0Var, fb7 fb7Var, TLRPC.User user, TLRPC.Chat chat, int i, zb7 zb7Var, int i2, final boolean z) {
+    public dc7(Context context, cyb cybVar) {
         super(context);
-        byte b = 29;
-        this.E = new ex3(this, b);
-        this.F = new ArrayList(10);
-        this.b = z;
-        this.c = gw1Var;
-        this.x = i;
-        this.H = tm0Var;
-        this.n = user;
-        this.r = chat;
-        this.d = fb7Var;
-        this.G = zb7Var;
-        this.f = new hb7(this, context, zb7Var);
-        bc7 bc7Var = new bc7(context, zb7Var);
-        this.e = bc7Var;
-        rm0 c = tm0Var.c(bc7Var, null, false);
-        c.q(s4e.k(zb7Var));
-        c.T.e = true;
-        c.r(bm.M(8.0f));
-        c.s(bm.M(16.0f));
-        bc7Var.setBackground(c);
-        int i3 = 0;
-        for (int i4 = 0; i4 < 3; i4++) {
-            if (i4 == 0 && fb7Var.a != null) {
-                this.e.a(0, ii6.M0(2131748265, null));
-            } else if (i4 != 1 || fb7Var.b == null || z) {
-                if (i4 == 2 && fb7Var.c != null && !z) {
-                    this.e.a(2, ii6.M0(2131748268, null));
-                }
-            } else {
-                this.e.a(1, ii6.M0(2131748269, null));
-            }
-            if (i4 == i2) {
-                i3 = this.e.a.size() - 1;
-            }
-        }
-        this.f.setAdapter(new ib7(this, context));
-        this.f.setPosition(i3);
-        this.e.setSelectedTab(i3);
-        addView(this.e, j3f.e(-1, 66, 87));
-        addView(this.f, j3f.d(-1, -1.0f, sv7.D1, 0.0f, 0.0f, 0.0f, 66.0f));
-        this.e.setOnTabClick(new bi3(this, b));
-        setOnTouchListener(new View.OnTouchListener() { // from class: gb7
-            @Override // android.view.View.OnTouchListener
-            public final boolean onTouch(View view, MotionEvent motionEvent) {
-                if (motionEvent.getAction() == 1 && !z) {
-                    dc7.this.a(true);
-                }
-                return true;
-            }
-        });
-        this.s = true;
-        setAlpha(0.0f);
-        setScaleX(0.95f);
-        setScaleY(0.95f);
-        animate().alpha(1.0f).scaleX(1.0f).setDuration(250L).setInterpolator(cd2.V).scaleY(1.0f);
+        this.a = new ArrayList();
+        this.d = new Paint(1);
+        this.n = bm.M(14.0f);
+        this.r = bm.M(0.0f);
+        this.s = new RectF();
+        this.c = cybVar;
+        b();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
-    
-        if (r3.k != null) goto L40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0089, code lost:
-    
-        r5 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x0087, code lost:
-    
-        if (r3.l == null) goto L38;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(boolean z) {
-        int i;
-        if (this.s) {
-            byte b = 0;
-            this.s = false;
-            animate().alpha(0.0f).scaleX(0.95f).scaleY(0.95f).setDuration(250L).setInterpolator(cd2.V).setListener(new gj4((byte) 13, this, z));
-            int i2 = 0;
+    public final void a(int i, String str) {
+        this.a.add(new cc7(i, str));
+    }
+
+    @Override // zxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(gyb.ye));
+    }
+
+    public final void b() {
+        int[] iArr;
+        boolean o = gyb.I.o();
+        Paint paint = this.d;
+        if (o) {
+            this.e = -1862270977;
+            this.f = -1325400065;
+            paint.setColor(285212671);
+            return;
+        }
+        int i = gyb.ye;
+        cyb cybVar = this.c;
+        int u0 = gyb.u0(i, cybVar);
+        if ((cybVar instanceof ew1) && (((ew1) cybVar).m() instanceof ao7) && (iArr = ((ao7) ((ew1) cybVar).m()).a) != null) {
+            u0 = bm.x0(bm.x0(iArr[0], iArr[1]), bm.x0(iArr[2], iArr[3]));
+        }
+        this.e = gyb.b(-1606201797, u0);
+        this.f = gyb.b(-448573893, u0);
+        paint.setColor(gyb.b(814980216, u0));
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ArrayList arrayList = this.a;
+        if (arrayList.size() > 1) {
+            float f = this.b;
+            double d = f;
+            int floor = (int) Math.floor(d);
+            boolean z = floor >= 0 && floor < arrayList.size();
+            int ceil = (int) Math.ceil(d);
+            boolean z2 = ceil >= 0 && ceil < arrayList.size();
+            RectF rectF = this.s;
+            if (z) {
+                if (z2) {
+                    bm.Y1(f - floor, ((cc7) arrayList.get(floor)).c, ((cc7) arrayList.get(ceil)).c, rectF);
+                } else {
+                    rectF.set(((cc7) arrayList.get(floor)).c);
+                }
+            } else if (z2) {
+                rectF.set(((cc7) arrayList.get(ceil)).c);
+            }
+            Drawable drawable = this.h;
+            if (drawable != null) {
+                drawable.draw(canvas);
+            }
+            if (z || z2) {
+                canvas.drawRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), this.d);
+            }
+            for (int i = 0; i < arrayList.size(); i++) {
+                cc7 cc7Var = (cc7) arrayList.get(i);
+                cc7Var.b.c(cc7Var.c.left + this.n, getMeasuredHeight() / 2.0f, 1.0f, hp2.f(1.0f - Math.abs(f - i), this.e, this.f), canvas);
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b;
+        cnc cncVar;
+        ArrayList arrayList = this.a;
+        if (arrayList.size() > 1) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            int i = 0;
             while (true) {
-                View[] viewArr = this.f.e;
-                if (i2 >= viewArr.length) {
+                if (i >= arrayList.size()) {
+                    b = -1;
                     break;
                 }
-                View view = viewArr[i2];
-                if (view instanceof xb7) {
-                    xb7 xb7Var = (xb7) view;
-                    if (xb7Var.a == 0) {
-                        xb7Var.k();
-                        break;
-                    }
+                if (((cc7) arrayList.get(i)).d.contains(x, y)) {
+                    b = ((cc7) arrayList.get(i)).a;
+                    break;
                 }
-                i2++;
+                i++;
             }
-            rt1 rt1Var = (rt1) this;
-            gw1 gw1Var = rt1Var.I;
-            vv1 vv1Var = null;
-            gw1Var.hb = null;
-            gw1Var.o5();
-            fb7 fb7Var = gw1Var.x5;
-            if (fb7Var != null) {
-                vv1 vv1Var2 = gw1Var.D5;
-                if (vv1Var2 == null) {
-                    vv1Var2 = fb7Var.d;
-                    gw1Var.D5 = vv1Var2;
+            if (motionEvent.getAction() == 0) {
+                if (b != -1) {
+                    return true;
                 }
-                vv1 vv1Var3 = fb7Var.d;
-                if (vv1Var3 == null) {
-                    gw1Var.D5 = null;
-                } else {
-                    vv1Var = vv1Var2;
-                }
-                if (vv1Var != null && vv1Var.m && vv1Var3 != null && vv1Var3.m) {
-                    boolean z2 = true;
-                    if (!vv1Var3.g) {
-                        if (!vv1Var3.h) {
-                            z2 = true ^ TextUtils.isEmpty(vv1Var3.i);
-                        }
-                        if (z2) {
-                            vv1 vv1Var4 = gw1Var.x5.d;
-                            gw1Var.D5 = vv1Var4;
-                            vv1Var4.f = false;
-                            if (gw1Var.pc == 2) {
-                                gw1Var.dc(gw1Var.F5, vv1Var4);
-                            }
-                        }
-                    }
-                }
-                vv1 vv1Var5 = gw1Var.D5;
-                if (vv1Var5 != null) {
-                    vv1Var5.f = false;
-                    fb7 fb7Var2 = gw1Var.x5;
-                    vv1Var5.b = fb7Var2.e;
-                    vv1Var5.c = fb7Var2.f;
-                    vv1Var5.f();
-                    if (gw1Var.pc == 2) {
-                        gw1Var.dc(gw1Var.F5, gw1Var.D5);
-                    }
-                } else {
-                    ArrayList arrayList = new ArrayList();
-                    db7 db7Var = gw1Var.x5.b;
-                    if (db7Var != null) {
-                        db7Var.b(arrayList);
-                    }
-                    gw1Var.C6();
-                }
+            } else if (motionEvent.getAction() == 1 && b != -1 && (cncVar = this.w) != null) {
+                cncVar.a(Integer.valueOf(b));
             }
-            if (gw1Var.bc && z) {
-                bm.g3(new qt1(rt1Var, b), 50L);
-                gw1Var.bc = false;
+        }
+        return false;
+    }
+
+    public int getColor() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        ArrayList arrayList;
+        super.onMeasure(i, i2);
+        this.n = bm.M(14.0f);
+        float f = 0.0f;
+        this.r = bm.M(0.0f);
+        int i3 = 0;
+        while (true) {
+            arrayList = this.a;
+            if (i3 >= arrayList.size()) {
+                break;
             }
-            Activity parentActivity = gw1Var.getParentActivity();
-            i = ((e) gw1Var).classGuid;
-            bm.Y2(parentActivity, i);
+            if (i3 > 0) {
+                f += this.r;
+            }
+            f += ((cc7) arrayList.get(i3)).b.j() + this.n + this.n;
+            i3++;
+        }
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        float M = (measuredHeight - bm.M(26.0f)) / 2.0f;
+        float M2 = (bm.M(26.0f) + measuredHeight) / 2.0f;
+        float f2 = measuredWidth;
+        float f3 = (f2 - f) / 2.0f;
+        float f4 = f3;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            float j = ((cc7) arrayList.get(i4)).b.j() + this.n + this.n;
+            ((cc7) arrayList.get(i4)).c.set(f4, M, f4 + j, M2);
+            ((cc7) arrayList.get(i4)).d.set(((cc7) arrayList.get(i4)).c);
+            ((cc7) arrayList.get(i4)).d.inset((-this.r) / 2.0f, -M);
+            f4 += j + this.r;
+        }
+        Drawable drawable = this.h;
+        if (drawable != null) {
+            Rect rect = bm.Q;
+            drawable.getPadding(rect);
+            int i5 = measuredHeight / 2;
+            this.h.setBounds((((int) f3) - bm.M(3.0f)) - rect.left, (i5 - bm.M(16.0f)) - rect.top, bm.M(3.0f) + ((int) ((f2 + f) / 2.0f)) + rect.right, bm.M(16.0f) + i5 + rect.bottom);
         }
     }
 
-    public abstract void b();
+    @Override // android.view.View
+    public void setBackground(Drawable drawable) {
+        this.h = drawable;
+    }
 
-    public abstract void c(boolean z);
+    public void setOnTabClick(cnc cncVar) {
+        this.w = cncVar;
+    }
 
-    public void setSendAsPeer(TLRPC.Peer peer) {
-        this.a = peer;
-        int i = 0;
-        while (true) {
-            View[] viewArr = this.f.e;
-            if (i >= viewArr.length) {
-                return;
-            }
-            View view = viewArr[i];
-            if (view != null) {
-                xb7 xb7Var = (xb7) view;
-                if (xb7Var.a == 1) {
-                    xb7Var.i();
-                }
-            }
-            i++;
+    public void setSelectedTab(float f) {
+        this.b = f;
+        invalidate();
+    }
+
+    @Override // zxb
+    public final void updateColors() {
+        try {
+            b();
+            invalidate();
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
     }
 }

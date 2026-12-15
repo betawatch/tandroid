@@ -1,57 +1,29 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class ood {
-    public static final String[] a = {"bluestacks", "memuhyperv", "virtualbox"};
+public final class ood implements et2, vv3 {
+    @Override // et2
+    public final Object H(mo2 mo2Var) {
+        return new p84(mo2Var.e(en7.class));
+    }
 
-    public static boolean a() {
-        File file = new File("/proc/bus/input/devices");
-        ArrayList arrayList = null;
-        if (file.canRead()) {
-            try {
-                ArrayList arrayList2 = new ArrayList();
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    }
-                    if (readLine.startsWith("N: Name=\"")) {
-                        String substring = readLine.substring(9, readLine.length() - 1);
-                        if (!TextUtils.isEmpty(substring)) {
-                            arrayList2.add(substring);
-                        }
-                    }
-                }
-                bufferedReader.close();
-                arrayList = arrayList2;
-            } catch (IOException e) {
-                cg4.g(e, true);
-            }
+    @Override // vv3
+    public final ae0 a(Context context, String str, uv3 uv3Var) {
+        ae0 ae0Var = new ae0();
+        int a = uv3Var.a(context, str, true);
+        ae0Var.b = a;
+        if (a != 0) {
+            ae0Var.c = 1;
+            return ae0Var;
         }
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                String str = (String) obj;
-                for (int i2 = 0; i2 < 3; i2++) {
-                    if (str.toLowerCase().contains(a[i2])) {
-                        return true;
-                    }
-                }
-            }
+        int b = uv3Var.b(context, str);
+        ae0Var.a = b;
+        if (b != 0) {
+            ae0Var.c = -1;
         }
-        return false;
+        return ae0Var;
     }
 }

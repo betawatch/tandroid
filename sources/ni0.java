@@ -6,10 +6,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ni0 extends c4 {
-    public static final Parcelable.Creator<ni0> CREATOR = new tgd((byte) 19);
+    public static final Parcelable.Creator<ni0> CREATOR = new vgd((byte) 19);
     public final boolean a;
     public final String b;
     public final String c;
@@ -23,10 +23,10 @@ public final class ni0 extends c4 {
         if (z2 && z3) {
             z4 = false;
         }
-        l7f.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
+        n7f.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
         this.a = z;
         if (z) {
-            l7f.i(str, "serverClientId must be provided if Google ID tokens are requested");
+            n7f.i(str, "serverClientId must be provided if Google ID tokens are requested");
         }
         this.b = str;
         this.c = str2;
@@ -46,7 +46,7 @@ public final class ni0 extends c4 {
             return false;
         }
         ni0 ni0Var = (ni0) obj;
-        return this.a == ni0Var.a && j6f.a(this.b, ni0Var.b) && j6f.a(this.c, ni0Var.c) && this.d == ni0Var.d && j6f.a(this.e, ni0Var.e) && j6f.a(this.f, ni0Var.f) && this.h == ni0Var.h;
+        return this.a == ni0Var.a && l6f.a(this.b, ni0Var.b) && l6f.a(this.c, ni0Var.c) && this.d == ni0Var.d && l6f.a(this.e, ni0Var.e) && l6f.a(this.f, ni0Var.f) && this.h == ni0Var.h;
     }
 
     public final int hashCode() {
@@ -55,17 +55,17 @@ public final class ni0 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 1, 4);
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
-        o9f.l(parcel, 2, this.b);
-        o9f.l(parcel, 3, this.c);
-        o9f.q(parcel, 4, 4);
+        q9f.l(parcel, 2, this.b);
+        q9f.l(parcel, 3, this.c);
+        q9f.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        o9f.l(parcel, 5, this.e);
-        o9f.n(parcel, 6, this.f);
-        o9f.q(parcel, 7, 4);
+        q9f.l(parcel, 5, this.e);
+        q9f.n(parcel, 6, this.f);
+        q9f.q(parcel, 7, 4);
         parcel.writeInt(this.h ? 1 : 0);
-        o9f.s(parcel, r);
+        q9f.s(parcel, r);
     }
 }

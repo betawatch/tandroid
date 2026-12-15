@@ -16,9 +16,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ex extends eg9 {
+public final class ex extends gg9 {
     public final /* synthetic */ byte g3 = 2;
     public final Object h3;
     public final /* synthetic */ KeyEvent.Callback i3;
@@ -43,7 +43,7 @@ public final class ex extends eg9 {
         }
     }
 
-    @Override // eg9, android.view.ViewGroup, android.view.View
+    @Override // gg9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         byte b = this.g3;
         KeyEvent.Callback callback = this.i3;
@@ -92,7 +92,7 @@ public final class ex extends eg9 {
                             }
                         }
                         if (i < i2) {
-                            paint.setColor(eyb.p1(e, eyb.u0(eyb.we, this.o2)));
+                            paint.setColor(gyb.p1(e, gyb.u0(gyb.we, this.o2)));
                             canvas.drawRect(0.0f, i, getMeasuredWidth(), i2, paint);
                         }
                         invalidate();
@@ -103,7 +103,7 @@ public final class ex extends eg9 {
         }
     }
 
-    @Override // eg9, android.view.ViewGroup, android.view.View
+    @Override // gg9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.g3) {
             case 1:
@@ -115,7 +115,7 @@ public final class ex extends eg9 {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.g3) {
             case 2:
@@ -125,7 +125,7 @@ public final class ex extends eg9 {
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         switch (this.g3) {
             case 2:
@@ -139,7 +139,7 @@ public final class ex extends eg9 {
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         MotionEvent motionEvent2;
         o8 o8Var;
@@ -170,7 +170,7 @@ public final class ex extends eg9 {
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         byte b = this.g3;
         KeyEvent.Callback callback = this.i3;
@@ -190,7 +190,7 @@ public final class ex extends eg9 {
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.g3) {
             case 2:
@@ -204,7 +204,7 @@ public final class ex extends eg9 {
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         o8 o8Var;
         switch (this.g3) {
@@ -240,8 +240,8 @@ public final class ex extends eg9 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ex(m14 m14Var, Context context, ayb aybVar) {
-        super(context, aybVar);
+    public ex(m14 m14Var, Context context, cyb cybVar) {
+        super(context, cybVar);
         this.i3 = m14Var;
         this.h3 = new Paint(1);
     }

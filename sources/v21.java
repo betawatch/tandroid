@@ -6,7 +6,7 @@ import j$.util.Objects;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class v21 implements View.OnLayoutChangeListener {
     public final /* synthetic */ boolean a;
@@ -27,8 +27,8 @@ public final class v21 implements View.OnLayoutChangeListener {
             i31Var.onShow();
             e eVar = e41Var.g;
             boolean z = this.a;
-            if (z && (eVar instanceof ssc)) {
-                eVar = ((ssc) eVar).d0();
+            if (z && (eVar instanceof usc)) {
+                eVar = ((usc) eVar).d0();
             }
             FrameLayout frameLayout = e41Var.h;
             if (eVar == null || (a31Var = eVar.getBulletinDelegate()) == null) {
@@ -46,8 +46,8 @@ public final class v21 implements View.OnLayoutChangeListener {
                 a31Var = new ih0(eVar, b);
                 e41Var.q = a31Var;
             }
-            nza nzaVar = e41Var.d;
-            if (nzaVar == null || !nzaVar.f) {
+            pza pzaVar = e41Var.d;
+            if (pzaVar == null || !pzaVar.f) {
                 e41Var.p = a31Var != null ? a31Var.e(e41Var.a) : 0;
             }
             a31 a31Var2 = e41Var.q;
@@ -57,7 +57,7 @@ public final class v21 implements View.OnLayoutChangeListener {
             if (eVar != null) {
                 eVar.setupBulletinGlass(e41Var);
             }
-            if (mj7.e1().getBoolean("view_animations", true) && !e41Var.t) {
+            if (oj7.e1().getBoolean("view_animations", true) && !e41Var.t) {
                 if (i31Var != null && e41Var.r == null) {
                     e41Var.r = i31Var.createTransition();
                 }

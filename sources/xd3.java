@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class xd3 {
     public static final rg3 a;
@@ -8,7 +8,7 @@ public abstract class xd3 {
     static {
         String str;
         rg3 rg3Var;
-        int i = hrb.a;
+        int i = jrb.a;
         try {
             str = System.getProperty("kotlinx.coroutines.main.delay");
         } catch (SecurityException unused) {
@@ -16,10 +16,10 @@ public abstract class xd3 {
         }
         if (str != null ? Boolean.parseBoolean(str) : false) {
             mf3 mf3Var = bs3.a;
-            vk5 vk5Var = tp6.a;
-            vk5 vk5Var2 = vk5Var.e;
-            rg3Var = vk5Var;
-            if (vk5Var == null) {
+            xk5 xk5Var = vp6.a;
+            xk5 xk5Var2 = xk5Var.e;
+            rg3Var = xk5Var;
+            if (xk5Var == null) {
                 rg3Var = wd3.w;
             }
         } else {

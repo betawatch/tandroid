@@ -3,7 +3,7 @@
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ps1 implements gz2 {
     public final /* synthetic */ gw1 a;
@@ -33,7 +33,7 @@ public final class ps1 implements gz2 {
     }
 
     @Override // gz2
-    public final t06 G(ViewGroup viewGroup) {
+    public final v06 G(ViewGroup viewGroup) {
         return null;
     }
 
@@ -50,12 +50,12 @@ public final class ps1 implements gz2 {
                 TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
                 tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
                 tL_inputStickerSetID.id = inputStickerSet.id;
-                qeb qebVar = new qeb(gw1Var.getParentActivity(), gw1Var, tL_inputStickerSetID, null, gw1Var.a0, gw1Var.Ga);
+                seb sebVar = new seb(gw1Var.getParentActivity(), gw1Var, tL_inputStickerSetID, null, gw1Var.a0, gw1Var.Ga);
                 boolean U7 = gw1Var.U7();
-                qebVar.g0 = U7;
-                qebVar.h = U7;
-                qebVar.Y1 = z;
-                gw1Var.showDialog(qebVar);
+                sebVar.g0 = U7;
+                sebVar.h = U7;
+                sebVar.Y1 = z;
+                gw1Var.showDialog(sebVar);
             }
         }
     }
@@ -141,7 +141,7 @@ public final class ps1 implements gz2 {
     }
 
     @Override // gz2
-    public final bb7 x() {
+    public final db7 x() {
         return null;
     }
 
@@ -159,7 +159,7 @@ public final class ps1 implements gz2 {
     }
 
     @Override // gz2
-    public final void J(kga kgaVar) {
+    public final void J(mga mgaVar) {
     }
 
     @Override // gz2

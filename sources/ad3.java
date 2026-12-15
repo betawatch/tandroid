@@ -5,7 +5,7 @@ import android.media.AudioFormat;
 import android.media.AudioManager;
 import android.os.Build;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ad3 {
     public final Context a;
@@ -42,13 +42,13 @@ public final class ad3 {
         }
         String str = is4Var.t;
         str.getClass();
-        int c = um7.c(str, is4Var.l);
-        if (c == 0 || i2 < pmc.s(c)) {
+        int c = wm7.c(str, is4Var.l);
+        if (c == 0 || i2 < smc.s(c)) {
             return s10.d;
         }
         int i3 = is4Var.O;
         if (i3 == -1) {
-            i3 = pmc.t(is4Var.N);
+            i3 = smc.t(is4Var.N);
         }
         if (i3 == 0) {
             return s10.d;

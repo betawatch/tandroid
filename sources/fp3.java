@@ -26,7 +26,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.webrtc.EglBase10Impl;
 import org.webrtc.EglBase14Impl;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class fp3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -66,11 +66,11 @@ public final /* synthetic */ class fp3 implements Runnable {
                 EglBase14Impl.EglConnection.lambda$new$1();
                 return;
             case 5:
-                sv7.e().k(sv7.n4, new Object[0]);
+                uv7.e().k(uv7.n4, new Object[0]);
                 return;
             case 6:
-                hoa.z1 = !hoa.z1;
-                a.b.getSharedPreferences("mainconfig", 0).edit().putBoolean("drawActionBarShadow", hoa.z1);
+                joa.z1 = !joa.z1;
+                a.b.getSharedPreferences("mainconfig", 0).edit().putBoolean("drawActionBarShadow", joa.z1);
                 bm.d0(LaunchActivity.I1.y0.getRootView(), new jn0((byte) 12));
                 return;
             case 7:
@@ -78,23 +78,23 @@ public final /* synthetic */ class fp3 implements Runnable {
                 SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
                 String str2 = "Blue";
                 String string = sharedPreferences.getString("lastDayTheme", "Blue");
-                if (eyb.O0(string) == null || eyb.O0(string).o()) {
+                if (gyb.O0(string) == null || gyb.O0(string).o()) {
                     string = "Blue";
                 }
                 String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                if (eyb.O0(string2) == null || !eyb.O0(string2).o()) {
+                if (gyb.O0(string2) == null || !gyb.O0(string2).o()) {
                     string2 = "Dark Blue";
                 }
-                dyb dybVar = eyb.I;
+                fyb fybVar = gyb.I;
                 if (!string.equals(string2)) {
                     str = string2;
-                } else if (dybVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                } else if (fybVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
                     str = string2;
-                    bm.g3(new dp4(eyb.I.o() ? eyb.O0(str) : eyb.O0(str2), b), 200L);
+                    bm.g3(new dp4(gyb.I.o() ? gyb.O0(str) : gyb.O0(str2), b), 200L);
                     return;
                 }
                 str2 = string;
-                bm.g3(new dp4(eyb.I.o() ? eyb.O0(str) : eyb.O0(str2), b), 200L);
+                bm.g3(new dp4(gyb.I.o() ? gyb.O0(str) : gyb.O0(str2), b), 200L);
                 return;
             case 8:
                 e Q = LaunchActivity.Q();
@@ -108,14 +108,14 @@ public final /* synthetic */ class fp3 implements Runnable {
             case 9:
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    e41 I = m41.b0(S).I(R.raw.contact_check, ii6.M0(2131742744, null), ii6.M0(2131742742, null));
+                    e41 I = m41.b0(S).I(R.raw.contact_check, ki6.M0(2131742744, null), ki6.M0(2131742742, null));
                     I.j = 5000;
                     I.j();
                     return;
                 }
                 return;
             case 10:
-                CopyOnWriteArrayList copyOnWriteArrayList = q95.j;
+                CopyOnWriteArrayList copyOnWriteArrayList = s95.j;
                 Iterator it = copyOnWriteArrayList.iterator();
                 while (it.hasNext()) {
                     WeakReference weakReference = (WeakReference) it.next();
@@ -128,9 +128,9 @@ public final /* synthetic */ class fp3 implements Runnable {
                 }
                 return;
             case 11:
-                vf5 vf5Var = vf5.o5;
-                if (vf5Var != null) {
-                    vf5Var.show();
+                xf5 xf5Var = xf5.o5;
+                if (xf5Var != null) {
+                    xf5Var.show();
                     return;
                 }
                 return;
@@ -141,7 +141,7 @@ public final /* synthetic */ class fp3 implements Runnable {
                 }
                 return;
             case 13:
-                sv7.e().k(sv7.G2, new Object[0]);
+                uv7.e().k(uv7.G2, new Object[0]);
                 return;
             case 14:
                 if (VoIPService.getSharedInstance() == null || !VoIPService.getSharedInstance().isMicMute()) {
@@ -150,7 +150,7 @@ public final /* synthetic */ class fp3 implements Runnable {
                 VoIPService.getSharedInstance().setMicMute(false, true, false);
                 return;
             case 15:
-                nh5.d();
+                ph5.d();
                 return;
             case 16:
                 return;
@@ -183,15 +183,15 @@ public final /* synthetic */ class fp3 implements Runnable {
             case 20:
                 try {
                     try {
-                        d3f.a();
+                        f3f.a();
                         return;
                     } catch (Exception e) {
                         cg4.g(e, false);
                         return;
                     }
                 } catch (IllegalStateException unused2) {
-                    an7.d(a.b);
-                    d3f.a();
+                    cn7.d(a.b);
+                    f3f.a();
                     return;
                 } catch (Exception e2) {
                     cg4.g(e2, false);
@@ -214,31 +214,31 @@ public final /* synthetic */ class fp3 implements Runnable {
                 } catch (Throwable th) {
                     cg4.g(th, true);
                 }
-                ze6.l = SystemClock.elapsedRealtime();
-                ze6.m = false;
+                bf6.l = SystemClock.elapsedRealtime();
+                bf6.m = false;
                 if (i < 0 || i > 100) {
                     return;
                 }
-                ze6.l = SystemClock.elapsedRealtime();
-                if (ze6.k != i) {
-                    ze6.k = i;
+                bf6.l = SystemClock.elapsedRealtime();
+                if (bf6.k != i) {
+                    bf6.k = i;
                     bm.f3(new fp3((byte) 24));
                     return;
                 }
                 return;
             case 24:
-                ze6.d(false);
+                bf6.d(false);
                 return;
             case 25:
-                sv7.e().k(sv7.C4, new Object[0]);
+                uv7.e().k(uv7.C4, new Object[0]);
                 return;
             case 26:
-                sv7.e().k(sv7.J4, new Object[0]);
+                uv7.e().k(uv7.J4, new Object[0]);
                 return;
             case 27:
                 int i2 = LocationSharingService.d;
                 for (int i3 = 0; i3 < 4; i3++) {
-                    ck6.f(i3).t();
+                    ek6.f(i3).t();
                 }
                 return;
             case 28:
@@ -249,7 +249,7 @@ public final /* synthetic */ class fp3 implements Runnable {
         }
     }
 
-    public /* synthetic */ fp3(View view, hd6 hd6Var, ClickableSpan clickableSpan, byte b) {
+    public /* synthetic */ fp3(View view, jd6 jd6Var, ClickableSpan clickableSpan, byte b) {
         this.a = b;
     }
 

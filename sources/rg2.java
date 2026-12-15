@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class rg2 implements ResultCallback {
     public final /* synthetic */ hh2 a;
@@ -20,7 +20,7 @@ public final class rg2 implements ResultCallback {
     public final void onComplete(Object obj) {
         ArrayList d = this.a.d(7);
         vg2 vg2Var = this.b;
-        sv7.f(vg2Var.a).d(new kc2(this, d, (byte) 7));
+        uv7.f(vg2Var.a).d(new kc2(this, d, (byte) 7));
         vg2Var.Q1 = false;
     }
 

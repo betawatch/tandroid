@@ -1,31 +1,34 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.Switch;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class rqb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Switch b;
+public final class rqb extends ry7 {
+    public final /* synthetic */ sqb z0;
 
-    public /* synthetic */ rqb(Switch r1, byte b) {
-        this.a = b;
-        this.b = r1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rqb(sqb sqbVar, Context context) {
+        super(13, null, context);
+        this.z0 = sqbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Switch r1 = this.b;
-        switch (b) {
-            case 0:
-                r1.d = null;
-                break;
-            default:
-                r1.e = null;
-                break;
+    @Override // ry7, android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int v0 = gyb.v0(null, gyb.d5, false);
+        sqb sqbVar = this.z0;
+        Paint paint = sqbVar.e;
+        if (v0 != sqbVar.a) {
+            sqbVar.a = v0;
+            setTextColor(v0);
         }
+        super.onDraw(canvas);
+        float M = bm.M(31.0f);
+        paint.setColor(gyb.v0(null, gyb.b7, false));
+        canvas.drawLine(bm.M(2.0f), M, getMeasuredWidth() - bm.M(2.0f), M, paint);
+        float measuredHeight = getMeasuredHeight() - bm.M(31.0f);
+        canvas.drawLine(bm.M(2.0f), measuredHeight, getMeasuredWidth() - bm.M(2.0f), measuredHeight, paint);
     }
 }

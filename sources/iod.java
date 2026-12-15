@@ -1,36 +1,57 @@
 // default package
 
 import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class iod extends mnd {
-    public final transient qod r;
-    public final transient nod s;
+public final class iod extends ond {
+    public final transient cnd r;
+    public final transient Object[] s;
+    public final transient int w;
 
-    public iod(qod qodVar, nod nodVar) {
+    public iod(cnd cndVar, Object[] objArr, int i) {
         super((byte) 2);
-        this.r = qodVar;
-        this.s = nodVar;
+        this.r = cndVar;
+        this.s = objArr;
+        this.w = i;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
-        return this.r.get(obj) != null;
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.r.get(key))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.s.listIterator(0);
+    public final Iterator iterator() {
+        omd omdVar = this.n;
+        if (omdVar == null) {
+            omdVar = new eod(this);
+            this.n = omdVar;
+        }
+        return omdVar.listIterator(0);
     }
 
-    @Override // cfd
+    @Override // efd
     public final int p(Object[] objArr) {
-        return this.s.p(objArr);
+        omd omdVar = this.n;
+        if (omdVar == null) {
+            omdVar = new eod(this);
+            this.n = omdVar;
+        }
+        return omdVar.p(objArr);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return this.r.h;
+        return this.w;
     }
 }

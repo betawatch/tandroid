@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public class o8 extends PopupWindow {
     public static Method l;
@@ -91,8 +91,8 @@ public class o8 extends PopupWindow {
         ofFloat.addUpdateListener(new g0(actionBarPopupWindow$ActionBarPopupWindowLayout, b));
         actionBarPopupWindow$ActionBarPopupWindowLayout.a = false;
         actionBarPopupWindow$ActionBarPopupWindowLayout.b = true;
-        animatorSet.playTogether(ObjectAnimator.ofFloat(actionBarPopupWindow$ActionBarPopupWindowLayout, "backScaleY", 0.0f, f), ObjectAnimator.ofInt(actionBarPopupWindow$ActionBarPopupWindowLayout, "backAlpha", 0, sv7.d4), ofFloat);
-        animatorSet.setDuration((i << 4) + sv7.f2);
+        animatorSet.playTogether(ObjectAnimator.ofFloat(actionBarPopupWindow$ActionBarPopupWindowLayout, "backScaleY", 0.0f, f), ObjectAnimator.ofInt(actionBarPopupWindow$ActionBarPopupWindowLayout, "backAlpha", 0, uv7.d4), ofFloat);
+        animatorSet.setDuration((i << 4) + uv7.f2);
         animatorSet.addListener(new h0(actionBarPopupWindow$ActionBarPopupWindowLayout, b));
         animatorSet.start();
     }
@@ -288,8 +288,8 @@ public class o8 extends PopupWindow {
             }
             AnimatorSet animatorSet = new AnimatorSet();
             this.a = animatorSet;
-            animatorSet.playTogether(ObjectAnimator.ofFloat(actionBarPopupWindow$ActionBarPopupWindowLayout, "backScaleY", 0.0f, f), ObjectAnimator.ofInt(actionBarPopupWindow$ActionBarPopupWindowLayout, "backAlpha", 0, sv7.d4));
-            this.a.setDuration((i2 << 4) + sv7.f2);
+            animatorSet.playTogether(ObjectAnimator.ofFloat(actionBarPopupWindow$ActionBarPopupWindowLayout, "backScaleY", 0.0f, f), ObjectAnimator.ofInt(actionBarPopupWindow$ActionBarPopupWindowLayout, "backAlpha", 0, uv7.d4));
+            this.a.setDuration((i2 << 4) + uv7.f2);
             this.a.addListener(new i8(this, b));
             this.a.start();
         }

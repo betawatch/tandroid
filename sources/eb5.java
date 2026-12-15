@@ -1,56 +1,48 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class eb5 {
-    public final long a;
-    public final List b;
-    public final long c;
+    public final TL_wallet.tonConnectSession a;
+    public final int b;
+    public final int c;
+    public final String d;
+    public final String e;
+    public final hb5 f;
+    public final byte[] g;
+    public final String h;
+    public final String i;
+    public final String j;
+    public final String k;
+    public final int l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public Runnable r;
 
-    public eb5(JSONObject jSONObject) {
-        long optLong = jSONObject.optLong("valid_until", 0L);
-        this.a = optLong;
-        JSONArray jSONArray = jSONObject.getJSONArray("messages");
-        if (jSONArray.length() == 0 || jSONArray.length() > 255 || optLong < 0) {
-            throw new JSONException("Invalid transaction");
+    public eb5(TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, JSONObject jSONObject, String str, byte[] bArr) {
+        this.a = tonconnectpending.session;
+        this.b = tonconnectrequest.msg_id;
+        this.c = tonconnectrequest.expires;
+        tonconnectrequest.body.clone();
+        this.i = tonconnectrequest.trace_id;
+        this.d = jSONObject.getString("id");
+        this.e = jSONObject.optString("method");
+        int optInt = jSONObject.optInt("errorCode", -1);
+        this.l = optInt;
+        String str2 = null;
+        this.j = jSONObject.optString("errorMessage", null);
+        this.f = (optInt >= 0 || !jSONObject.has("transaction")) ? null : new hb5(jSONObject.getJSONObject("transaction"));
+        if (optInt < 0 && jSONObject.has("data")) {
+            str2 = jSONObject.getJSONObject("data").toString();
         }
-        ArrayList arrayList = new ArrayList();
-        long j = 0;
-        int i = 0;
-        while (i < jSONArray.length()) {
-            db5 db5Var = new db5(jSONArray.getJSONObject(i));
-            long j2 = db5Var.e;
-            long j3 = j + j2;
-            if (!((j2 ^ j) < 0) && !((j ^ j3) >= 0)) {
-                throw new ArithmeticException();
-            }
-            arrayList.add(db5Var);
-            i++;
-            j = j3;
-        }
-        this.c = j;
-        this.b = DesugarCollections.unmodifiableList(arrayList);
-    }
-
-    public final String[] a() {
-        List list = this.b;
-        String[] strArr = new String[list.size() * 5];
-        for (int i = 0; i < list.size(); i++) {
-            db5 db5Var = (db5) list.get(i);
-            int i2 = i * 5;
-            strArr[i2] = db5Var.a;
-            strArr[i2 + 1] = Long.toString(db5Var.e);
-            strArr[i2 + 2] = db5Var.b;
-            strArr[i2 + 3] = db5Var.c;
-            strArr[i2 + 4] = db5Var.f ? "1" : "0";
-        }
-        return strArr;
+        this.k = str2;
+        this.h = str;
+        this.g = (byte[]) bArr.clone();
     }
 }

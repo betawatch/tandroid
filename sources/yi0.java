@@ -6,7 +6,7 @@ import java.io.File;
 import org.telegram.messenger.a;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class yi0 {
     public static yi0 m;
@@ -94,7 +94,7 @@ public final class yi0 {
         }
         this.h = true;
         this.g = false;
-        new yo5(new y0(this, runnable, (byte) 4)).execute("https://telegram.org/dl/android/apk-public-beta.json");
+        new ap5(new y0(this, runnable, (byte) 4)).execute("null");
     }
 
     public final void b(boolean z) {
@@ -105,16 +105,16 @@ public final class yi0 {
         this.j = true;
         this.k = 0.0f;
         final byte b2 = 0;
-        sv7.e().k(sv7.W4, new Object[0]);
+        uv7.e().k(uv7.W4, new Object[0]);
         if (!TextUtils.isEmpty(this.f)) {
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new zmc(this) { // from class: xi0
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new cnc(this) { // from class: xi0
                 public final /* synthetic */ yi0 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // zmc
+                @Override // cnc
                 public final void a(Object obj) {
                     byte b3 = b2;
                     yi0 yi0Var = this.b;
@@ -124,18 +124,18 @@ public final class yi0 {
                             break;
                         default:
                             yi0Var.k = ((Float) obj).floatValue();
-                            sv7.e().k(sv7.W4, new Object[0]);
+                            uv7.e().k(uv7.W4, new Object[0]);
                             break;
                     }
                 }
-            }, new zmc(this) { // from class: xi0
+            }, new cnc(this) { // from class: xi0
                 public final /* synthetic */ yi0 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // zmc
+                @Override // cnc
                 public final void a(Object obj) {
                     byte b3 = b;
                     yi0 yi0Var = this.b;
@@ -145,7 +145,7 @@ public final class yi0 {
                             break;
                         default:
                             yi0Var.k = ((Float) obj).floatValue();
-                            sv7.e().k(sv7.W4, new Object[0]);
+                            uv7.e().k(uv7.W4, new Object[0]);
                             break;
                     }
                 }

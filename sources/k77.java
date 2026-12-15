@@ -1,372 +1,138 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class k77 implements x67 {
-    public final boolean a;
-    public boolean b;
-    public final e g;
-    public final FrameLayout h;
-    public final a77 i;
-    public final long j;
-    public final int k;
-    public final boolean l;
-    public FrameLayout m;
-    public xcb n;
-    public xcb o;
-    public eg9 p;
-    public ro4 q;
-    public TLRPC.TL_chatInviteImporter r;
-    public j77 s;
-    public String t;
-    public b77 u;
-    public int v;
-    public boolean w;
-    public boolean y;
-    public boolean z;
-    public final ArrayList c = new ArrayList();
-    public final LongSparseArray d = new LongSparseArray();
-    public final ArrayList e = new ArrayList();
-    public final d77 f = new d77(this);
-    public boolean x = true;
-    public boolean A = true;
-    public boolean B = true;
-    public final b77 C = new b77(this, (byte) 0);
-    public final br2 D = new br2(this, 25);
+public final class k77 extends ViewGroup {
+    public final GestureDetector a;
+    private final Path b;
+    public final RectF c;
+    public boolean d;
+    public final /* synthetic */ l77 e;
 
-    public k77(e eVar, FrameLayout frameLayout, long j, boolean z) {
-        this.g = eVar;
-        this.h = frameLayout;
-        this.j = j;
-        int currentAccount = eVar.getCurrentAccount();
-        this.k = currentAccount;
-        this.a = bf2.U(currentAccount, j);
-        this.l = z;
-        this.i = a77.a(currentAccount);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k77(l77 l77Var, Context context) {
+        super(context);
+        this.e = l77Var;
+        this.a = new GestureDetector(getContext(), new qo3(this, (byte) 1));
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = true;
     }
 
-    public static void k(View view, boolean z, boolean z2) {
-        if (view != null) {
-            boolean z3 = view.getVisibility() == 0;
-            float f = z ? 1.0f : 0.0f;
-            if (z == z3 && f == view.getAlpha()) {
-                return;
-            }
-            if (!z2) {
-                view.setVisibility(z ? 0 : 4);
-                return;
-            }
-            if (z) {
-                view.setAlpha(0.0f);
-            }
-            view.setVisibility(0);
-            view.animate().alpha(f).setDuration(150L).start();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        this.e.c.draw(canvas);
+        super.onDraw(canvas);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int height = getHeight();
+        l77 l77Var = this.e;
+        int i5 = l77Var.a;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = l77Var.f;
+        int i6 = l77Var.b;
+        int c = (height - l77Var.c()) / 2;
+        int width = getWidth();
+        n29 n29Var = l77Var.h;
+        int measuredWidth = (width - n29Var.getMeasuredWidth()) / 2;
+        n29Var.layout(measuredWidth, c, n29Var.getMeasuredWidth() + measuredWidth, n29Var.getMeasuredHeight() + c);
+        i77 i77Var = l77Var.n;
+        i77Var.layout(n29Var.getLeft(), n29Var.getTop(), n29Var.getRight(), i77Var.getMeasuredHeight() + n29Var.getTop());
+        int v = ss9.v(12.0f, n29Var.getMeasuredHeight(), c);
+        TextView textView = l77Var.d;
+        textView.layout(bm.M(16.0f) + n29Var.getLeft(), v, n29Var.getRight() - bm.M(16.0f), textView.getMeasuredHeight() + v);
+        int measuredHeight = textView.getMeasuredHeight() + v;
+        TextView textView2 = l77Var.e;
+        if (textView2.getVisibility() != 8) {
+            int M = bm.M(4.0f) + measuredHeight;
+            textView2.layout(textView.getLeft(), M, textView.getRight(), textView2.getMeasuredHeight() + M);
+            measuredHeight = textView2.getMeasuredHeight() + M;
         }
+        int M2 = bm.M(12.0f) + measuredHeight;
+        l77Var.c.setBounds(n29Var.getLeft() - i6, n29Var.getTop() - i5, n29Var.getRight() + i6, i5 + M2);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.layout((n29Var.getRight() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + i6, M2, n29Var.getRight() + i6, actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight() + M2);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setVisibility(actionBarPopupWindow$ActionBarPopupWindowLayout.getBottom() < i4 ? 0 : 8);
+        int M3 = bm.M(6.0f);
+        float left = n29Var.getLeft();
+        float top = n29Var.getTop();
+        float right = n29Var.getRight();
+        float top2 = n29Var.getTop() + (M3 << 1);
+        RectF rectF = this.c;
+        rectF.set(left, top, right, top2);
+        this.b.reset();
+        Path path = this.b;
+        float f = M3;
+        Path.Direction direction = Path.Direction.CW;
+        path.addRoundRect(rectF, f, f, direction);
+        rectF.set(i, n29Var.getTop() + M3, i3, i4);
+        this.b.addRect(rectF, direction);
     }
 
-    public final xcb a() {
-        if (this.n == null) {
-            e eVar = this.g;
-            xcb xcbVar = new xcb(eVar.getParentActivity(), null, 16, eVar.getResourceProvider());
-            this.n = xcbVar;
-            boolean z = this.a;
-            xcbVar.d.setText(ii6.M0(z ? 2131747792 : 2131747841, null));
-            this.n.e.setText(ii6.M0(z ? 2131747791 : 2131747840, null));
-            this.n.setAnimateLayoutChange(true);
-            this.n.setVisibility(8);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setWillNotDraw(false);
+        super.onMeasure(i, i2);
+        int min = Math.min(Math.min(getMeasuredWidth(), getMeasuredHeight()), (int) (getMeasuredHeight() * 0.66d)) - (bm.M(12.0f) << 1);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_31);
+        l77 l77Var = this.e;
+        n29 n29Var = l77Var.h;
+        n29Var.measure(makeMeasureSpec, makeMeasureSpec);
+        l77Var.n.measure(makeMeasureSpec, makeMeasureSpec);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(min - (bm.M(16.0f) << 1), TLObject.FLAG_30);
+        l77Var.d.measure(makeMeasureSpec2, 0);
+        l77Var.e.measure(makeMeasureSpec2, 0);
+        l77Var.f.measure(View.MeasureSpec.makeMeasureSpec(n29Var.getMeasuredWidth() + (l77Var.b << 1), TLObject.FLAG_31), 0);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        Point point = bm.q;
+        int i5 = point.x;
+        int i6 = point.y;
+        l77 l77Var = this.e;
+        if (i5 > i6) {
+            super/*android.app.Dialog*/.dismiss();
         }
-        return this.n;
-    }
-
-    public final ro4 b() {
-        if (this.q == null) {
-            e eVar = this.g;
-            ro4 ro4Var = new ro4(eVar.getParentActivity(), eVar.getResourceProvider());
-            this.q = ro4Var;
-            ro4Var.setAlpha(0.0f);
-            if (this.B) {
-                gzb.h(eyb.X5, eVar.getResourceProvider(), this.q);
-            }
-            this.q.e(eyb.X5, eyb.U6, -1);
-            this.q.setViewType(15);
-            this.q.setMemberRequestButton(this.a);
-        }
-        return this.q;
-    }
-
-    public final xcb c() {
-        if (this.o == null) {
-            e eVar = this.g;
-            xcb xcbVar = new xcb(eVar.getParentActivity(), null, 1, eVar.getResourceProvider());
-            this.o = xcbVar;
-            if (this.B) {
-                gzb.h(eyb.X5, eVar.getResourceProvider(), xcbVar);
-            }
-            this.o.d.setText(ii6.M0(2131747813, null));
-            this.o.e.setText(ii6.M0(2131745447, null));
-            this.o.setAnimateLayoutChange(true);
-            this.o.setVisibility(8);
-        }
-        return this.o;
-    }
-
-    public final void d(TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z) {
-        TLRPC.User user = (TLRPC.User) this.d.get(tL_chatInviteImporter.user_id);
-        if (user == null) {
+        if (i == i3 || i2 == i4) {
             return;
         }
-        TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest = new TLRPC.TL_messages_hideChatJoinRequest();
-        tL_messages_hideChatJoinRequest.approved = z;
-        int i = this.k;
-        tL_messages_hideChatJoinRequest.peer = mj7.s1(i).j1(-this.j);
-        tL_messages_hideChatJoinRequest.user_id = mj7.s1(i).q1(user);
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_hideChatJoinRequest, new qi2(this, tL_chatInviteImporter, z, user, tL_messages_hideChatJoinRequest));
+        if (!this.d) {
+            l77Var.f();
+        }
+        this.d = false;
     }
 
-    public final void e() {
-        boolean z = true;
-        if (this.A) {
-            TLRPC.TL_messages_chatInviteImporters tL_messages_chatInviteImporters = (TLRPC.TL_messages_chatInviteImporters) this.i.a.get(this.j);
-            if (tL_messages_chatInviteImporters != null) {
-                this.z = true;
-                g(tL_messages_chatInviteImporters, null, true, true);
-                z = false;
-            }
-        }
-        bm.f3(new elc((byte) 27, this, z));
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.onTouchEvent(motionEvent);
     }
 
-    public void f(String str, boolean z, boolean z2) {
-        boolean z3;
-        boolean isEmpty = TextUtils.isEmpty(str);
-        ArrayList arrayList = this.e;
-        if (isEmpty) {
-            z3 = !arrayList.isEmpty() || z;
-            xcb xcbVar = this.n;
-            if (xcbVar != null) {
-                xcbVar.setVisibility(z3 ? 4 : 0);
-            }
-            xcb xcbVar2 = this.o;
-            if (xcbVar2 != null) {
-                xcbVar2.setVisibility(4);
-            }
-        } else {
-            z3 = !this.c.isEmpty() || z;
-            xcb xcbVar3 = this.n;
-            if (xcbVar3 != null) {
-                xcbVar3.setVisibility(4);
-            }
-            xcb xcbVar4 = this.o;
-            if (xcbVar4 != null) {
-                xcbVar4.setVisibility(z3 ? 4 : 0);
-            }
-        }
-        k(this.p, z3, true);
-        if (arrayList.isEmpty()) {
-            xcb xcbVar5 = this.n;
-            if (xcbVar5 != null) {
-                xcbVar5.setVisibility(0);
-            }
-            xcb xcbVar6 = this.o;
-            if (xcbVar6 != null) {
-                xcbVar6.setVisibility(4);
-            }
-            k(this.q, false, false);
-            if (this.y && this.l) {
-                this.g.getActionBar().x().h(true);
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0057  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x006f  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x00c4  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(TLRPC.TL_messages_chatInviteImporters tL_messages_chatInviteImporters, String str, boolean z, boolean z2) {
-        boolean z3;
-        ArrayList<TLRPC.TL_chatInviteImporter> arrayList;
-        int i;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        ArrayList arrayList2 = this.c;
-        boolean z8 = false;
-        boolean z9 = true;
-        boolean z10 = !arrayList2.isEmpty() && this.x;
-        for (int i2 = 0; i2 < tL_messages_chatInviteImporters.users.size(); i2++) {
-            TLRPC.User user = tL_messages_chatInviteImporters.users.get(i2);
-            this.d.put(user.id, user);
-        }
-        ArrayList<TLRPC.TL_chatInviteImporter> arrayList3 = tL_messages_chatInviteImporters.importers;
-        d77 d77Var = this.f;
-        if (z) {
-            d77Var.E(arrayList3);
-            z4 = true;
-        } else {
-            if (arrayList3.size() > 0) {
-                if (tL_messages_chatInviteImporters.importers.size() + arrayList2.size() < tL_messages_chatInviteImporters.count) {
-                    z3 = true;
-                    if (z3) {
-                        d77Var.s(arrayList2.size() + (!this.B ? 1 : 0));
-                    }
-                    arrayList = tL_messages_chatInviteImporters.importers;
-                    k77 k77Var = d77Var.c;
-                    ArrayList arrayList4 = k77Var.c;
-                    i = 0;
-                    boolean z11 = z3;
-                    while (i < arrayList.size()) {
-                        long j = arrayList.get(i).user_id;
-                        int i3 = 0;
-                        boolean z12 = z11;
-                        while (true) {
-                            if (i3 >= arrayList4.size()) {
-                                z6 = z9;
-                                z7 = z12;
-                                break;
-                            }
-                            z6 = z9;
-                            z7 = z12;
-                            if (((TLRPC.TL_chatInviteImporter) arrayList4.get(i3)).user_id == j) {
-                                arrayList.remove(i);
-                                i--;
-                                break;
-                            } else {
-                                i3++;
-                                z9 = z6;
-                                z12 = z7;
-                            }
-                        }
-                        i++;
-                        z9 = z6;
-                        z11 = z7;
-                    }
-                    z4 = z9;
-                    z5 = z11;
-                    arrayList4.addAll(arrayList);
-                    d77Var.p((arrayList4.size() + (!k77Var.B ? 1 : 0)) - arrayList.size(), arrayList.size());
-                    if (z5) {
-                        d77Var.i(arrayList2.size() + (!this.B ? 1 : 0));
-                    }
-                }
-            }
-            z3 = false;
-            if (z3) {
-            }
-            arrayList = tL_messages_chatInviteImporters.importers;
-            k77 k77Var2 = d77Var.c;
-            ArrayList arrayList42 = k77Var2.c;
-            i = 0;
-            boolean z112 = z3;
-            while (i < arrayList.size()) {
-            }
-            z4 = z9;
-            z5 = z112;
-            arrayList42.addAll(arrayList);
-            d77Var.p((arrayList42.size() + (!k77Var2.B ? 1 : 0)) - arrayList.size(), arrayList.size());
-            if (z5) {
-            }
-        }
-        if (TextUtils.isEmpty(str)) {
-            ArrayList arrayList5 = this.e;
-            if (z) {
-                arrayList5.clear();
-            }
-            arrayList5.addAll(tL_messages_chatInviteImporters.importers);
-            if (this.l) {
-                this.g.getActionBar().x().i(0).setVisibility(arrayList5.isEmpty() ? 8 : 0);
-            }
-        }
-        f(str, z2, false);
-        this.x = arrayList2.size() < tL_messages_chatInviteImporters.count ? z4 : false;
-        if (!arrayList2.isEmpty() && this.x) {
-            z8 = z4;
-        }
-        if (z10 != z8) {
-            if (this.x) {
-                d77Var.i(d77Var.b() - 1);
-            } else {
-                d77Var.s(d77Var.b());
-            }
-        }
-    }
-
-    public final void h(View view) {
-        if (view instanceof y67) {
-            if (this.y) {
-                bm.w1(this.g.getParentActivity().getCurrentFocus());
-            }
-            bm.g3(new oo6((Object) this, view, (byte) 20), this.y ? 100L : 0L);
-        }
-    }
-
-    public final void i(boolean z) {
-        int i;
-        eg9 eg9Var = this.p;
-        if (eg9Var == null || (i = !this.f.c.B ? 1 : 0) < 0 || i >= eg9Var.getChildCount()) {
-            return;
-        }
-        this.p.getChildAt(i).setEnabled(z);
-    }
-
-    public final void j(String str) {
-        if (this.u != null) {
-            Utilities.g.a(this.u);
-            this.u = null;
-        }
-        if (this.v != 0) {
-            ConnectionsManager.getInstance(this.k).cancelRequest(this.v, false);
-            this.v = 0;
-        }
-        this.t = str;
-        if (this.z && this.e.isEmpty()) {
-            k(this.q, false, false);
-            return;
-        }
-        boolean isEmpty = TextUtils.isEmpty(str);
-        d77 d77Var = this.f;
-        if (isEmpty) {
-            d77Var.E(this.e);
-            k(this.p, true, true);
-            k(this.q, false, false);
-            xcb xcbVar = this.o;
-            if (xcbVar != null) {
-                xcbVar.setVisibility(4);
-            }
-            if (str == null && this.l) {
-                this.g.getActionBar().x().i(0).setVisibility(this.e.isEmpty() ? 8 : 0);
-            }
-        } else {
-            d77Var.E(Collections.EMPTY_LIST);
-            k(this.p, false, false);
-            k(this.q, true, true);
-            tr3 tr3Var = Utilities.g;
-            b77 b77Var = new b77(this, (byte) 2);
-            this.u = b77Var;
-            tr3Var.c(b77Var, 300L);
-        }
-        if (str != null) {
-            xcb xcbVar2 = this.n;
-            if (xcbVar2 != null) {
-                xcbVar2.setVisibility(4);
-            }
-            xcb xcbVar3 = this.o;
-            if (xcbVar3 != null) {
-                xcbVar3.setVisibility(4);
-            }
-        }
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.e.c || super.verifyDrawable(drawable);
     }
 }

@@ -1,25 +1,11 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ci9 {
-    public final /* synthetic */ di9 a;
+public interface ci9 {
+    int a();
 
-    public ci9(di9 di9Var) {
-        this.a = di9Var;
-    }
+    void b(bi9 bi9Var);
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
-    }
-
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        di9 di9Var = this.a;
-        di9Var.g = string;
-        di9Var.h = bundle.getString("transferableTitle");
-    }
+    void c();
 }

@@ -1,62 +1,38 @@
 // default package
 
-import android.content.Context;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class lhf implements hgf {
-    public final y86 a;
-    public final cgf b;
-
-    public lhf(Context context, cgf cgfVar) {
-        this.b = cgfVar;
-        c71 c71Var = c71.e;
-        rfc.b(context);
-        ofc c = rfc.a().c(c71Var);
-        if (c71.d.contains(new o64("json"))) {
-            new y86(new bef(c, (byte) 2));
+public abstract class lhf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = mhf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    ji6.j(ss9.j(i2, "negative size: "));
+                    return;
+                }
+                a = mhf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
         }
-        this.a = new y86(new bef(c, (byte) 3));
     }
 
-    @Override // hgf
-    public final void a(sgc sgcVar) {
-        tnd tndVar;
-        gz7 gz7Var;
-        cgf cgfVar = this.b;
-        cgfVar.getClass();
-        qfc qfcVar = (qfc) this.a.get();
-        cgfVar.getClass();
-        aif aifVar = aif.n;
-        byd bydVar = (byd) sgcVar.b;
-        ((h8f) sgcVar.c).h = false;
-        h8f h8fVar = (h8f) sgcVar.c;
-        h8fVar.f = Boolean.FALSE;
-        bydVar.b = new hcf(h8fVar);
-        try {
-            aif.M3();
-            x1f x1fVar = new x1f(bydVar);
-            x59 x59Var = new x59();
-            aifVar.f(x59Var);
-            HashMap hashMap = new HashMap(x59Var.a);
-            HashMap hashMap2 = new HashMap(x59Var.b);
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            try {
-                tndVar = new tnd(byteArrayOutputStream, hashMap, hashMap2);
-                gz7Var = (gz7) hashMap.get(x1f.class);
-            } catch (IOException unused) {
-            }
-            if (gz7Var == null) {
-                throw new p64("No encoder for ".concat(String.valueOf(x1f.class)));
-            }
-            gz7Var.a(x1fVar, tndVar);
-            qfcVar.a(new ya0(null, byteArrayOutputStream.toByteArray(), nv8.b, null), new pfc((byte) 0));
-        } catch (UnsupportedEncodingException e) {
-            throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e);
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : mhf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return mhf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return mhf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        ji6.j(ss9.j(i2, "negative size: "));
+        return null;
     }
 }

@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class upe implements gz7 {
-    public static final upe a = new upe();
-
-    static {
-        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class upe {
+    public static final void a(d03 d03Var, Throwable th) {
+        try {
+            yk ykVar = (yk) d03Var.get(cm5.b);
+            if (ykVar != null) {
+                ykVar.c(th);
+            } else {
+                mpe.a(d03Var, th);
+            }
+        } catch (Throwable th2) {
+            if (th != th2) {
+                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                yve.a(runtimeException, th);
+                th = runtimeException;
+            }
+            mpe.a(d03Var, th);
         }
-        throw null;
     }
 }

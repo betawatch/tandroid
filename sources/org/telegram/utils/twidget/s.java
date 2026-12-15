@@ -2,9 +2,9 @@ package org.telegram.utils.twidget;
 
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class s implements rbd {
+public final /* synthetic */ class s implements tbd {
     public final /* synthetic */ byte a;
     public final /* synthetic */ w b;
     public final /* synthetic */ byte[] c;
@@ -17,7 +17,7 @@ public final /* synthetic */ class s implements rbd {
         this.d = i;
     }
 
-    @Override // rbd
+    @Override // tbd
     public final Object run() {
         switch (this.a) {
             case 0:
@@ -35,11 +35,11 @@ public final /* synthetic */ class s implements rbd {
                             wVar.f = min - 1.0d;
                             wVar.b.signal(i, b);
                         } else {
-                            trb.b("Widget engine: too many signals");
+                            vrb.b("Widget engine: too many signals");
                         }
                     }
                 } else {
-                    hi6.j("Signal too long");
+                    ji6.j("Signal too long");
                 }
                 return null;
             default:
@@ -49,7 +49,7 @@ public final /* synthetic */ class s implements rbd {
                 if (bArr2 != null && bArr2.length <= 262144) {
                     return Float.valueOf(wVar2.b.textWidth(i2, bArr2));
                 }
-                hi6.j("Text too long");
+                ji6.j("Text too long");
                 return null;
         }
     }

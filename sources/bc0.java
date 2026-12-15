@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class bc0 {
     public final String a;
@@ -35,7 +35,7 @@ public final class bc0 {
         }
         int i = bc0Var.c;
         int i2 = this.c;
-        return i2 == 0 ? i == 0 : dt8.c(i2, i);
+        return i2 == 0 ? i == 0 : ft8.c(i2, i);
     }
 
     public final int hashCode() {
@@ -44,7 +44,7 @@ public final class bc0 {
         long j = this.b;
         int i = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
         int i2 = this.c;
-        return i ^ (i2 != 0 ? dt8.F(i2) : 0);
+        return i ^ (i2 != 0 ? ft8.F(i2) : 0);
     }
 
     public final String toString() {

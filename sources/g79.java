@@ -2,48 +2,51 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import java.util.Arrays;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class g79 implements Parcelable {
+public final class g79 extends c4 {
+    public static final Parcelable.Creator<g79> CREATOR = new qkd((byte) 29);
+    public final String a;
+    public final String b;
+    public final String c;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    g79 EF5;
-    public static final /* synthetic */ g79[] a = {new g79("PUBLIC_KEY", 0)};
-    public static final Parcelable.Creator<g79> CREATOR = new fpd(1);
+    public g79(String str, String str2, String str3) {
+        n7f.h(str);
+        this.a = str;
+        n7f.h(str2);
+        this.b = str2;
+        this.c = str3;
+    }
 
-    public static g79 a(String str) {
-        for (g79 g79Var : values()) {
-            g79Var.getClass();
-            if (str.equals("public-key")) {
-                return g79Var;
-            }
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof g79)) {
+            return false;
         }
-        throw new f79(jo4.x("PublicKeyCredentialType ", str, " not supported"));
+        g79 g79Var = (g79) obj;
+        return l6f.a(this.a, g79Var.a) && l6f.a(this.b, g79Var.b) && l6f.a(this.c, g79Var.c);
     }
 
-    public static g79 valueOf(String str) {
-        return (g79) Enum.valueOf(g79.class, str);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
     }
 
-    public static g79[] values() {
-        return (g79[]) a.clone();
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
     public final String toString() {
-        return "public-key";
+        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
+        sb.append(this.a);
+        sb.append("', \n name='");
+        sb.append(this.b);
+        sb.append("', \n icon='");
+        return o40.l(sb, this.c, "'}");
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString("public-key");
+        int r = q9f.r(parcel, 20293);
+        q9f.l(parcel, 2, this.a);
+        q9f.l(parcel, 3, this.b);
+        q9f.l(parcel, 4, this.c);
+        q9f.s(parcel, r);
     }
 }

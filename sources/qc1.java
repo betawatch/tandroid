@@ -9,7 +9,7 @@ import android.os.SystemClock;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class qc1 extends Drawable {
     public static final oc1 H = new oc1((byte) 0);
@@ -45,7 +45,7 @@ public final class qc1 extends Drawable {
     public int A = -1;
     public float E = 1.0f;
     public final ct0 F = new ct0(this, 20);
-    public int G = sv7.d4;
+    public int G = uv7.d4;
 
     public qc1() {
         pc1 pc1Var = new pc1();
@@ -70,7 +70,7 @@ public final class qc1 extends Drawable {
     }
 
     public static int e(int i) {
-        return i != 0 ? i != 1 ? i != 3 ? eyb.v0(null, eyb.Kh, false) : hp2.f(0.5f, hp2.f(0.5f, eyb.v0(null, eyb.Rh, false), eyb.v0(null, eyb.Sh, false)), eyb.v0(null, eyb.Th, false)) : hp2.f(0.5f, eyb.v0(null, eyb.Ih, false), eyb.v0(null, eyb.Jh, false)) : hp2.f(0.5f, eyb.v0(null, eyb.Gh, false), eyb.v0(null, eyb.Hh, false));
+        return i != 0 ? i != 1 ? i != 3 ? gyb.v0(null, gyb.Kh, false) : hp2.f(0.5f, hp2.f(0.5f, gyb.v0(null, gyb.Rh, false), gyb.v0(null, gyb.Sh, false)), gyb.v0(null, gyb.Th, false)) : hp2.f(0.5f, gyb.v0(null, gyb.Ih, false), gyb.v0(null, gyb.Jh, false)) : hp2.f(0.5f, gyb.v0(null, gyb.Gh, false), gyb.v0(null, gyb.Hh, false));
     }
 
     public final void a(int i) {
@@ -107,7 +107,7 @@ public final class qc1 extends Drawable {
         float f7 = (f5 * f6) + f4;
         float f8 = 1.0f;
         float f9 = 0.0f;
-        float f10 = l4c.f(f6, 1.0f, 0.0f, this.d * pc1Var.e);
+        float f10 = n4c.f(f6, 1.0f, 0.0f, this.d * pc1Var.e);
         float[] fArr = pc1Var.u;
         float[] fArr2 = pc1Var.v;
         float[] fArr3 = pc1Var.w;
@@ -270,7 +270,7 @@ public final class qc1 extends Drawable {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         long min = (this.u || this.E < 1.0f) ? Math.min(40L, Math.max(0L, elapsedRealtime - this.t)) : 0L;
         this.t = elapsedRealtime;
-        boolean e = ze6.e(512);
+        boolean e = bf6.e(512);
         pc1 pc1Var = this.r;
         pc1 pc1Var2 = this.q;
         if (e && min > 0) {
@@ -313,8 +313,8 @@ public final class qc1 extends Drawable {
         float f7 = 1.0f - (this.v * 0.7f);
         float f8 = pc1Var2.f;
         float f9 = this.e;
-        float f10 = l4c.f((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
-        float f11 = l4c.f((float) Math.sin(this.s + pc1Var.b), 0.5f, 0.5f, f9 * pc1Var.f * f7);
+        float f10 = n4c.f((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
+        float f11 = n4c.f((float) Math.sin(this.s + pc1Var.b), 0.5f, 0.5f, f9 * pc1Var.f * f7);
         c(canvas, this.q, exactCenterX, exactCenterY, f10);
         c(canvas, this.r, exactCenterX, exactCenterY, f11);
         if (this.E < 1.0f) {
@@ -324,7 +324,7 @@ public final class qc1 extends Drawable {
 
     public final void f(float f) {
         this.w = f;
-        if (ze6.e(512)) {
+        if (bf6.e(512)) {
             float f2 = this.w - this.v;
             this.x = f2 / (((f2 > 0.0f ? 400.0f : 500.0f) * 0.55f) + 100.0f);
         }
@@ -334,7 +334,7 @@ public final class qc1 extends Drawable {
         if (i != this.A || this.E < 1.0f) {
             this.A = i;
             int e = e(i);
-            if (z && this.B != 0 && ze6.e(512)) {
+            if (z && this.B != 0 && bf6.e(512)) {
                 this.C = this.B;
                 this.D = e;
                 this.E = 0.0f;

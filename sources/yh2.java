@@ -5,7 +5,7 @@ import java.util.Collections;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class yh2 implements ci2 {
     public final /* synthetic */ ji2 a;
@@ -17,9 +17,9 @@ public final class yh2 implements ci2 {
     @Override // ci2
     public final void c(long j, TLObject tLObject) {
         ji2 ji2Var = this.a;
-        uo6 uo6Var = ji2Var.K;
+        wo6 wo6Var = ji2Var.K;
         ArrayList arrayList = ji2Var.F;
-        if (uo6Var.f(j) == null) {
+        if (wo6Var.f(j) == null) {
             di2 B0 = ji2Var.B0();
             arrayList.add(tLObject);
             ji2Var.K.k(j, tLObject);
@@ -31,9 +31,9 @@ public final class yh2 implements ci2 {
     @Override // ci2
     public final void d(long j) {
         ji2 ji2Var = this.a;
-        uo6 uo6Var = ji2Var.K;
+        wo6 wo6Var = ji2Var.K;
         ArrayList arrayList = ji2Var.F;
-        if (uo6Var.f(j) == null) {
+        if (wo6Var.f(j) == null) {
             di2 B0 = ji2Var.B0();
             TLRPC.TL_channelParticipantBanned tL_channelParticipantBanned = new TLRPC.TL_channelParticipantBanned();
             if (j > 0) {
@@ -46,7 +46,7 @@ public final class yh2 implements ci2 {
                 tL_peerChannel.channel_id = -j;
             }
             tL_channelParticipantBanned.date = ji2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantBanned.kicked_by = glc.h(ji2Var.getAccountInstance().a).n;
+            tL_channelParticipantBanned.kicked_by = ilc.h(ji2Var.getAccountInstance().a).n;
             ji2Var.r.kicked_count++;
             arrayList.add(tL_channelParticipantBanned);
             ji2Var.K.k(j, tL_channelParticipantBanned);

@@ -15,7 +15,7 @@ import javax.microedition.khronos.egl.EGLDisplay;
 import javax.microedition.khronos.egl.EGLSurface;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class sj4 extends ur3 {
     public final float[] E;
@@ -45,7 +45,7 @@ public final class sj4 extends ur3 {
     public EGL10 b;
     public long b0;
     public EGLDisplay c;
-    public final f3c c0;
+    public final h3c c0;
     public EGLContext d;
     public boolean d0;
     public EGLSurface e;
@@ -139,10 +139,10 @@ public final class sj4 extends ur3 {
         this.W = vj4Var.Y0;
     }
 
-    public final boolean e(fib fibVar) {
+    public final boolean e(hib hibVar) {
         int h;
         int h2;
-        int a = fibVar != null ? fibVar.a() : 0;
+        int a = hibVar != null ? hibVar.a() : 0;
         String y2 = a == 1 ? bm.y2(null, R.raw.hdr2sdr_hlg) : a == 2 ? bm.y2(null, R.raw.hdr2sdr_pq) : "";
         if (a != 0) {
             h = vj4.h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;}");
@@ -376,7 +376,7 @@ public final class sj4 extends ur3 {
         super.run();
     }
 
-    public sj4(SurfaceTexture surfaceTexture, f3c f3cVar, fib fibVar, cn0 cn0Var, int i, int i2) {
+    public sj4(SurfaceTexture surfaceTexture, h3c h3cVar, hib hibVar, cn0 cn0Var, int i, int i2) {
         super("VideoFilterGLThread", false);
         this.E = new float[16];
         this.F = new int[1];
@@ -384,7 +384,7 @@ public final class sj4 extends ur3 {
         this.a = surfaceTexture;
         this.n = i;
         this.r = i2;
-        this.c0 = f3cVar;
+        this.c0 = h3cVar;
         this.I = cn0Var;
         boolean z = cn0Var != null;
         this.H = z;
@@ -402,7 +402,7 @@ public final class sj4 extends ur3 {
             }
         }
         this.h = true;
-        this.K = new vj4(true, fibVar);
+        this.K = new vj4(true, hibVar);
         start();
     }
 }

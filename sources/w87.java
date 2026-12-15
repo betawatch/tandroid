@@ -1,18 +1,60 @@
 // default package
 
-import android.widget.PopupWindow;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class w87 implements PopupWindow.OnDismissListener {
-    public final /* synthetic */ y87 a;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public interface w87 {
+    boolean a();
 
-    public w87(y87 y87Var) {
-        this.a = y87Var;
-    }
+    void b(nva nvaVar, t7 t7Var);
 
-    @Override // android.widget.PopupWindow.OnDismissListener
-    public final void onDismiss() {
-        this.a.c();
-    }
+    boolean c(t7 t7Var, RectF rectF);
+
+    boolean e();
+
+    boolean f(t7 t7Var);
+
+    boolean g();
+
+    int getButtonsGlassBackgroundColor();
+
+    jm0 getButtonsGlassColorProvider();
+
+    int getMenuAnchorTint();
+
+    int getMenuDimAlpha();
+
+    int getMenuExtraBelow();
+
+    jm0 getMenuGlassColorProvider();
+
+    View getMenuHostView();
+
+    int getMenuMaxHeight();
+
+    cyb getMenuResourcesProvider();
+
+    int getMenuRise();
+
+    int getMenuShiftX();
+
+    int getMenuShiftY();
+
+    View getMenuView();
+
+    nva getOpenMenuOverlay();
+
+    boolean h();
+
+    boolean i();
+
+    boolean j(t7 t7Var);
+
+    rm0 k(nva nvaVar);
+
+    boolean l();
+
+    void setMenuGlassFrostedProgress(float f);
 }

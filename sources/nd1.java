@@ -5,7 +5,7 @@ import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class nd1 {
     public final int a;
@@ -15,8 +15,8 @@ public final class nd1 {
     public final gn e;
     public final RectF f;
     public String g;
-    public vub h;
-    public vub i;
+    public xub h;
+    public xub i;
     public float j;
     public boolean k;
     public final /* synthetic */ od1 l;
@@ -44,20 +44,20 @@ public final class nd1 {
     }
 
     public final void b(String str) {
-        vub vubVar;
+        xub xubVar;
         if (TextUtils.equals(str, this.g)) {
             return;
         }
         this.g = str;
         od1 od1Var = this.l;
         if (str == null) {
-            vubVar = null;
+            xubVar = null;
         } else {
-            vub vubVar2 = new vub(str, 14.0f, bm.o());
-            vubVar2.p = o40.d(110.0f, od1Var.getWidth(), bm.M(40.0f));
-            vubVar = vubVar2;
+            xub xubVar2 = new xub(str, 14.0f, bm.o());
+            xubVar2.p = o40.d(110.0f, od1Var.getWidth(), bm.M(40.0f));
+            xubVar = xubVar2;
         }
-        this.h = vubVar;
+        this.h = xubVar;
         od1Var.invalidate();
     }
 }

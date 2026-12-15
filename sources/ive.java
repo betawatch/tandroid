@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class ive implements gz7 {
-    public static final ive a = new ive();
+import android.os.Build;
+import android.widget.EdgeEffect;
 
-    static {
-        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)));
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class ive {
+    public static float a(EdgeEffect edgeEffect) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return gw3.b(edgeEffect);
+        }
+        return 0.0f;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static float b(EdgeEffect edgeEffect, float f, float f2) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return gw3.c(edgeEffect, f, f2);
         }
-        throw null;
+        fw3.a(edgeEffect, f, f2);
+        return f;
     }
 }

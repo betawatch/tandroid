@@ -1,37 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public enum b6f implements szd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(8),
-    b(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF69(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF78(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF91(9);
+public final class b6f implements iz7 {
+    public static final b6f a = new b6f();
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    b6f(int i) {
-        this.a = i;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)));
     }
 
-    @Override // szd
-    public final int zza() {
-        return this.a;
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,16 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class wu5 extends ru5 {
-    @Override // su5
-    public final su5 a(Object obj) {
-        c(obj);
-        return this;
+public final class wu5 extends n3 implements Serializable {
+    public final Object b;
+    public final Object c;
+
+    public wu5(Object obj, Object obj2) {
+        super((byte) 0, false);
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public final ji9 f() {
-        this.c = true;
-        return zu5.o(this.b, this.a);
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.c;
+    }
+
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

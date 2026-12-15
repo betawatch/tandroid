@@ -6,7 +6,7 @@ import android.text.TextUtils;
 import android.widget.TextView;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class qt4 extends j30 {
     public final /* synthetic */ byte E;
@@ -35,7 +35,7 @@ public final class qt4 extends j30 {
                 textView.setEllipsize(TextUtils.TruncateAt.END);
                 textView.setTextSize(1, 15.0f);
                 textView.setGravity(19);
-                ayb aybVar = fragmentContextView.q0;
+                cyb cybVar = fragmentContextView.q0;
                 int i = fragmentContextView.U;
                 if (i == 0 || i == 2) {
                     textView.setGravity(19);
@@ -43,12 +43,12 @@ public final class qt4 extends j30 {
                     textView.setTextSize(1, 15.0f);
                 } else if (i == 4) {
                     textView.setGravity(51);
-                    gzb.X(textView, eyb.n7, aybVar);
+                    izb.X(textView, gyb.n7, cybVar);
                     textView.setTypeface(bm.o());
                     textView.setTextSize(1, 15.0f);
                 } else if (i == 1 || i == 3) {
                     textView.setGravity(19);
-                    gzb.X(textView, eyb.u7, aybVar);
+                    izb.X(textView, gyb.u7, cybVar);
                     textView.setTypeface(bm.o());
                     textView.setTextSize(1, 14.0f);
                 }
@@ -61,7 +61,7 @@ public final class qt4 extends j30 {
                 textView2.setEllipsize(TextUtils.TruncateAt.END);
                 textView2.setGravity(3);
                 textView2.setTextSize(1, 13.0f);
-                gzb.X(textView2, eyb.r7, fragmentContextView.q0);
+                izb.X(textView2, gyb.r7, fragmentContextView.q0);
                 return textView2;
         }
     }

@@ -1,47 +1,19 @@
 // default package
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class ycf {
-    public static long a;
-    public static Method b;
+public final class ycf implements iz7 {
+    public static final ycf a = new ycf();
 
-    public static void a(String str) {
-        if (str.length() > 127) {
-            str = str.substring(0, sv7.K1);
-        }
-        Trace.beginSection(str);
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static boolean b() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return ubc.a();
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        try {
-            Method method = b;
-            if (method == null) {
-                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
-                b = method;
-            }
-            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
-        } catch (Exception e) {
-            if (!(e instanceof InvocationTargetException)) {
-                Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
-                return false;
-            }
-            Throwable cause = e.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
-            }
-            trb.c(cause);
-            return false;
-        }
+        throw null;
     }
 }

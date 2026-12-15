@@ -16,7 +16,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract class on extends Drawable {
     public final TextPaint a;
@@ -48,7 +48,7 @@ public abstract class on extends Drawable {
         this.l = 0.18f;
         this.m = 0.18f;
         this.n = f73.h;
-        this.o = sv7.d4;
+        this.o = uv7.d4;
         textPaint.setTextSize(bm.M(16.0f));
     }
 
@@ -77,7 +77,7 @@ public abstract class on extends Drawable {
     }
 
     public final void b(Canvas canvas, StaticLayout staticLayout, RectF rectF, int i, float f, float f2, float f3, float f4, boolean z) {
-        int max = Math.max(0, Math.min(sv7.d4, Math.round(this.o * f4)));
+        int max = Math.max(0, Math.min(uv7.d4, Math.round(this.o * f4)));
         if (max <= 0) {
             return;
         }
@@ -108,7 +108,7 @@ public abstract class on extends Drawable {
         } else {
             TextPaint paint = staticLayout.getPaint();
             int alpha = paint.getAlpha();
-            paint.setAlpha((max * alpha) / sv7.d4);
+            paint.setAlpha((max * alpha) / uv7.d4);
             staticLayout.draw(canvas);
             paint.setAlpha(alpha);
         }
@@ -187,7 +187,7 @@ public abstract class on extends Drawable {
                 }
                 i6++;
             }
-            int i8 = sv7.d4;
+            int i8 = uv7.d4;
             ArrayList arrayList3 = onVar.f;
             float f6 = 0.0f;
             if (!z && arrayList3.isEmpty()) {
@@ -201,7 +201,7 @@ public abstract class on extends Drawable {
                     } else {
                         TextPaint paint = staticLayout.getPaint();
                         int alpha = paint.getAlpha();
-                        paint.setAlpha((i9 * alpha) / sv7.d4);
+                        paint.setAlpha((i9 * alpha) / uv7.d4);
                         staticLayout.draw(canvas2);
                         paint.setAlpha(alpha);
                     }
@@ -222,7 +222,7 @@ public abstract class on extends Drawable {
                 if (uptimeMillis >= j + j2) {
                     arrayList3.remove(size);
                 } else {
-                    float c = onVar.c(j2 > 0 ? e37.d(uptimeMillis - j, j2, 1.0f, f6) : 1.0f);
+                    float c = onVar.c(j2 > 0 ? g37.d(uptimeMillis - j, j2, 1.0f, f6) : 1.0f);
                     float f7 = (1.0f - c) * mnVar.h;
                     if (f7 > 0.005f) {
                         float U1 = bm.U1(mnVar.f, mnVar.g, c);
@@ -237,7 +237,7 @@ public abstract class on extends Drawable {
                         float f8 = mnVar.e;
                         boolean z2 = mnVar.d;
                         arrayList2 = arrayList4;
-                        i5 = sv7.d4;
+                        i5 = uv7.d4;
                         onVar.b(canvas2, staticLayout2, rectF, i11, f8, U1, f, f7, z2);
                         size = i4 - 1;
                         i8 = i5;
@@ -587,11 +587,11 @@ public abstract class on extends Drawable {
                                 case 33:
                                 case 44:
                                 case 46:
-                                case sv7.u0 /* 58 */:
-                                case sv7.v0 /* 59 */:
-                                case sv7.z0 /* 63 */:
-                                case sv7.A2 /* 171 */:
-                                case sv7.Q2 /* 187 */:
+                                case uv7.u0 /* 58 */:
+                                case uv7.v0 /* 59 */:
+                                case uv7.z0 /* 63 */:
+                                case uv7.A2 /* 171 */:
+                                case uv7.Q2 /* 187 */:
                                 case 1548:
                                 case 1563:
                                 case 1567:
@@ -613,11 +613,11 @@ public abstract class on extends Drawable {
                                                     case 33:
                                                     case 44:
                                                     case 46:
-                                                    case sv7.u0 /* 58 */:
-                                                    case sv7.v0 /* 59 */:
-                                                    case sv7.z0 /* 63 */:
-                                                    case sv7.A2 /* 171 */:
-                                                    case sv7.Q2 /* 187 */:
+                                                    case uv7.u0 /* 58 */:
+                                                    case uv7.v0 /* 59 */:
+                                                    case uv7.z0 /* 63 */:
+                                                    case uv7.A2 /* 171 */:
+                                                    case uv7.Q2 /* 187 */:
                                                     case 1548:
                                                     case 1563:
                                                     case 1567:
@@ -1198,7 +1198,7 @@ public abstract class on extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
-        this.o = Math.max(0, Math.min(sv7.d4, i));
+        this.o = Math.max(0, Math.min(uv7.d4, i));
     }
 
     @Override // android.graphics.drawable.Drawable

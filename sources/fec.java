@@ -1,34 +1,63 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class fec extends lza {
-    public final lp3 V;
-    public final /* synthetic */ iec W;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fec(iec iecVar, Context context) {
-        super(context);
-        this.W = iecVar;
-        this.V = new lp3((byte) 8);
+public final class fec extends jic {
+    static {
+        jic.h(new fec());
     }
 
-    @Override // lza, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int M = bm.M(8.0f) + this.W.d.getWidth();
-        canvas.saveLayerAlpha(getScrollX(), 0.0f, (getWidth() + getScrollX()) - M, getHeight(), sv7.d4, 31);
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        pza.a(canvas, getLayout());
-        canvas.restore();
-        RectF rectF = bm.P;
-        rectF.set((getWidth() - M) - bm.M(24.0f), 0.0f, getWidth() - M, getHeight());
-        this.V.q(canvas, rectF, 2, 1.0f);
-        canvas.restore();
+    public static kic i(int i, String str, String str2, String str3, dec decVar) {
+        return j(i, str, str2, str3, decVar, false, null, null);
+    }
+
+    public static kic j(int i, String str, String str2, String str3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, b0 b0Var) {
+        kic M = kic.M(fec.class);
+        M.d = i;
+        M.m = str;
+        M.n = str2;
+        M.o = str3;
+        M.E = onClickListener;
+        M.e = z;
+        M.F = onClickListener2;
+        M.H = b0Var;
+        return M;
+    }
+
+    @Override // jic
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        gec gecVar = (gec) view;
+        CharSequence charSequence = kicVar.m;
+        CharSequence charSequence2 = kicVar.n;
+        CharSequence charSequence3 = kicVar.o;
+        View.OnClickListener onClickListener = kicVar.E;
+        boolean z2 = kicVar.e;
+        View.OnClickListener onClickListener2 = kicVar.F;
+        Object obj = kicVar.H;
+        gecVar.a(charSequence, charSequence2, charSequence3, onClickListener, z2, onClickListener2, obj instanceof View.OnClickListener ? (View.OnClickListener) obj : null);
+    }
+
+    @Override // jic
+    public final boolean c(kic kicVar, kic kicVar2) {
+        return TextUtils.equals(kicVar.m, kicVar2.m) && TextUtils.equals(kicVar.n, kicVar2.n) && TextUtils.equals(kicVar.o, kicVar2.o) && kicVar.F == kicVar2.F;
+    }
+
+    @Override // jic
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        return new gec(context, cybVar);
+    }
+
+    @Override // jic
+    public final boolean e(kic kicVar, kic kicVar2) {
+        return kicVar.d == kicVar2.d;
+    }
+
+    @Override // jic
+    public final boolean f() {
+        return false;
     }
 }

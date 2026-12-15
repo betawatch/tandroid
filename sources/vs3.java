@@ -1,12 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class vs3 implements u36 {
+public final class vs3 implements w36 {
     public static final vs3 a = new vs3();
-    public static final mv8 b = new mv8("kotlin.Double", lv8.c);
+    public static final ov8 b = new ov8("kotlin.Double", nv8.c);
 
-    @Override // u36
+    @Override // w36
     public final void b(k40 k40Var, Object obj) {
         double doubleValue = ((Number) obj).doubleValue();
         il1 il1Var = (il1) ((w41) k40Var.b).c;
@@ -16,29 +16,29 @@ public final class vs3 implements u36 {
             il1Var.c(String.valueOf(doubleValue));
         }
         if (Double.isInfinite(doubleValue) || Double.isNaN(doubleValue)) {
-            throw new j36("Unexpected special floating-point value " + Double.valueOf(doubleValue) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) y1f.b(-1, il1Var.toString())));
+            throw new l36("Unexpected special floating-point value " + Double.valueOf(doubleValue) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) a2f.b(-1, il1Var.toString())));
         }
     }
 
-    @Override // u36
-    public final Object c(awf awfVar) {
-        lcc lccVar = (lcc) awfVar.d;
-        String k = lccVar.k();
+    @Override // w36
+    public final Object c(cwf cwfVar) {
+        ncc nccVar = (ncc) cwfVar.d;
+        String k = nccVar.k();
         try {
             double parseDouble = Double.parseDouble(k);
             if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
                 return Double.valueOf(parseDouble);
             }
-            lcc.m(lccVar, "Unexpected special floating-point value " + Double.valueOf(parseDouble) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
+            ncc.m(nccVar, "Unexpected special floating-point value " + Double.valueOf(parseDouble) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
             throw null;
         } catch (IllegalArgumentException unused) {
-            lcc.m(lccVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
+            ncc.m(nccVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
             throw null;
         }
     }
 
-    @Override // u36
-    public final pha d() {
+    @Override // w36
+    public final rha d() {
         return b;
     }
 }

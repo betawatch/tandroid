@@ -1,9 +1,12 @@
 // default package
 
-import android.os.Binder;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public abstract class kp5 extends Binder implements lp5 {
-    public static final /* synthetic */ int a = 0;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public interface kp5 {
+    void a(xob xobVar, RectF rectF);
+
+    void e(Canvas canvas, RectF rectF);
 }

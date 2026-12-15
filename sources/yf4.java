@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class yf4 implements Runnable {
     public final /* synthetic */ byte a;
@@ -36,7 +36,7 @@ public final /* synthetic */ class yf4 implements Runnable {
             default:
                 boolean z = zf4Var.b;
                 int i3 = zf4Var.a;
-                int f = (z ? mj7.s1(i3).n4.o3 : mj7.s1(i3).n4.p3).f();
+                int f = (z ? oj7.s1(i3).n4.o3 : oj7.s1(i3).n4.p3).f();
                 ((ArrayList) zf4Var.e).clear();
                 if (zf4Var.b && !((ArrayList) zf4Var.d).isEmpty()) {
                     hf4Var = (hf4) ((ArrayList) zf4Var.d).get(0);

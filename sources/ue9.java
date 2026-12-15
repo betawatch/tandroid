@@ -1,77 +1,45 @@
 // default package
 
-import android.os.SystemClock;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ue9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ we9 b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class ue9 {
+    public final int a;
+    public final TLRPC.InputPeer b;
+    public final int c;
+    public final byte[] d;
+    public final j49 e;
+    public final cnc f;
+    public String g;
+    public boolean h;
+    public boolean i;
+    public final ArrayList j = new ArrayList();
 
-    public /* synthetic */ ue9(we9 we9Var, byte b) {
-        this.a = b;
-        this.b = we9Var;
+    public ue9(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, j49 j49Var, cnc cncVar) {
+        this.a = i;
+        this.b = inputPeer;
+        this.c = i2;
+        this.d = bArr;
+        this.e = j49Var;
+        this.f = cncVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        we9 we9Var = this.b;
-        switch (b) {
-            case 0:
-                we9Var.s0 = false;
-                we9Var.A0 = false;
-                we9Var.w0 = SystemClock.elapsedRealtime();
-                we9Var.v0 = true;
-                we9Var.x0 = false;
-                we9Var.K.c(false);
-                we9Var.L.c(false);
-                we9Var.M.c(false);
-                ((xkb) we9Var.a).e(true);
-                break;
-            case 1:
-                we9Var.R = System.currentTimeMillis();
-                we9Var.S = 0L;
-                we9Var.s0 = true;
-                ((xkb) we9Var.a).a.K0.a(0L, true);
-                break;
-            case 2:
-                if (!we9Var.s0 && !we9Var.b()) {
-                    if (!((xkb) we9Var.a).a.Z()) {
-                        we9Var.x0 = false;
-                        we9Var.K.c(false);
-                        we9Var.L.c(false);
-                        we9Var.M.c(false);
-                        break;
-                    } else {
-                        we9Var.A0 = true;
-                        we9Var.B0 = true;
-                        ((xkb) we9Var.a).f(new ue9(we9Var, (byte) 4), true);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                if (!we9Var.s0 && !we9Var.b()) {
-                    clb clbVar = ((xkb) we9Var.a).a.C0;
-                    if (clbVar != null) {
-                        clbVar.toggleDual();
-                    }
-                    we9Var.d(360.0f);
-                    we9Var.x0 = false;
-                    we9Var.K.c(false);
-                    we9Var.L.c(false);
-                    we9Var.M.c(false);
-                    break;
-                }
-                break;
-            default:
-                we9Var.R = System.currentTimeMillis();
-                we9Var.s0 = true;
-                ve9 ve9Var = we9Var.a;
-                we9Var.S = 0L;
-                ((xkb) ve9Var).a.K0.a(0L, true);
-                break;
+    public final void a() {
+        if (this.h || this.i) {
+            return;
         }
+        byte b = 1;
+        this.i = true;
+        TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
+        String str = this.g;
+        tL_messages_getPollVotes.limit = str != null ? 10 : 15;
+        tL_messages_getPollVotes.peer = this.b;
+        tL_messages_getPollVotes.id = this.c;
+        tL_messages_getPollVotes.option = this.d;
+        tL_messages_getPollVotes.offset = str;
+        ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_getPollVotes, new tc((byte) 0), new pe9(this, b));
     }
 }

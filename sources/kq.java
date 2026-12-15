@@ -28,9 +28,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public class kq implements yj0, vw4, jna {
+public class kq implements yj0, xw4, lna {
     public final /* synthetic */ byte a;
     public int b;
     public Object c;
@@ -45,7 +45,7 @@ public class kq implements yj0, vw4, jna {
                 break;
             default:
                 int i = ol0.y;
-                this.c = new qu5[i];
+                this.c = new su5[i];
                 this.d = new Bitmap[i];
                 break;
         }
@@ -189,7 +189,7 @@ public class kq implements yj0, vw4, jna {
                 if (!name2.equals("gradient")) {
                     throw new XmlPullParserException(xml.getPositionDescription() + ": invalid gradient color tag " + name2);
                 }
-                TypedArray d = fdf.d(resources, theme, asAttributeSet, wa9.d);
+                TypedArray d = hdf.d(resources, theme, asAttributeSet, ya9.d);
                 float f3 = xml.getAttributeValue("http://schemas.android.com/apk/res/android", "startX") != null ? d.getFloat(8, 0.0f) : 0.0f;
                 float f4 = xml.getAttributeValue("http://schemas.android.com/apk/res/android", "startY") != null ? d.getFloat(9, 0.0f) : 0.0f;
                 float f5 = xml.getAttributeValue("http://schemas.android.com/apk/res/android", "endX") != null ? d.getFloat(10, 0.0f) : 0.0f;
@@ -227,7 +227,7 @@ public class kq implements yj0, vw4, jna {
                         break;
                     }
                     if (next2 == 2 && depth2 <= depth && xml.getName().equals("item")) {
-                        TypedArray d2 = fdf.d(resources, theme, asAttributeSet, wa9.e);
+                        TypedArray d2 = hdf.d(resources, theme, asAttributeSet, ya9.e);
                         boolean hasValue = d2.hasValue(0);
                         boolean hasValue2 = d2.hasValue(1);
                         if (!hasValue || !hasValue2) {
@@ -249,10 +249,10 @@ public class kq implements yj0, vw4, jna {
     }
 
     public final void A(long j, int i, long j2) {
-        pz6 pz6Var = new pz6(1, i, null, 3, null, pmc.i0(j), pmc.i0(j2));
-        a67 a67Var = (a67) this.c;
-        a67Var.getClass();
-        h(new ww2((Object) this, (Object) a67Var, (Object) pz6Var, (byte) 18));
+        rz6 rz6Var = new rz6(1, i, null, 3, null, smc.i0(j), smc.i0(j2));
+        c67 c67Var = (c67) this.c;
+        c67Var.getClass();
+        h(new ww2((Object) this, (Object) c67Var, (Object) rz6Var, (byte) 18));
     }
 
     public final void B(String str, yb4 yb4Var) {
@@ -262,7 +262,7 @@ public class kq implements yj0, vw4, jna {
         int i2 = i << 1;
         if (i2 > length) {
             if (i2 < 0) {
-                j57.a("cannot store more than MAX_VALUE elements");
+                l57.a("cannot store more than MAX_VALUE elements");
                 return;
             }
             int i3 = length + (length >> 1) + 1;
@@ -295,9 +295,9 @@ public class kq implements yj0, vw4, jna {
                 }
                 ((Bitmap[]) this.d)[i4] = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
             }
-            qu5[] qu5VarArr = (qu5[]) this.c;
-            if (qu5VarArr[i4] == null) {
-                qu5VarArr[i4] = new qu5((i2 * i) << 1);
+            su5[] su5VarArr = (su5[]) this.c;
+            if (su5VarArr[i4] == null) {
+                su5VarArr[i4] = new su5((i2 * i) << 1);
             }
         }
     }
@@ -316,17 +316,17 @@ public class kq implements yj0, vw4, jna {
             default:
                 long j6 = yd3Var.d;
                 int min = (int) Math.min(112800L, yd3Var.c - j6);
-                t68 t68Var = (t68) this.d;
-                t68Var.K(min);
-                yd3Var.f(t68Var.a, 0, min, false);
-                int i = t68Var.c;
+                v68 v68Var = (v68) this.d;
+                v68Var.K(min);
+                yd3Var.f(v68Var.a, 0, min, false);
+                int i = v68Var.c;
                 long j7 = -1;
                 long j8 = -1;
                 long j9 = -9223372036854775807L;
                 while (true) {
-                    if (t68Var.a() >= 188) {
-                        byte[] bArr = t68Var.a;
-                        int i2 = t68Var.b;
+                    if (v68Var.a() >= 188) {
+                        byte[] bArr = v68Var.a;
+                        int i2 = v68Var.b;
                         while (true) {
                             if (i2 < i) {
                                 j2 = -9223372036854775807L;
@@ -337,11 +337,11 @@ public class kq implements yj0, vw4, jna {
                                 j2 = -9223372036854775807L;
                             }
                         }
-                        int i3 = i2 + sv7.R2;
+                        int i3 = i2 + uv7.R2;
                         if (i3 <= i) {
-                            long a = bdf.a(t68Var, i2, this.b);
+                            long a = ddf.a(v68Var, i2, this.b);
                             if (a != j2) {
-                                long b = ((e3c) this.c).b(a);
+                                long b = ((g3c) this.c).b(a);
                                 if (b > j) {
                                     return j9 == j2 ? new xj0(b, -1, j6) : new xj0(-9223372036854775807L, 0, j6 + j8);
                                 }
@@ -351,7 +351,7 @@ public class kq implements yj0, vw4, jna {
                                 }
                                 j8 = i2;
                             }
-                            t68Var.N(i3);
+                            v68Var.N(i3);
                             j7 = i3;
                         }
                     } else {
@@ -371,7 +371,7 @@ public class kq implements yj0, vw4, jna {
             if (d64Var != null) {
                 int[] drawableState = imageView.getDrawableState();
                 PorterDuff.Mode mode = fq.b;
-                qm9.n(drawable, d64Var, drawableState);
+                sm9.n(drawable, d64Var, drawableState);
             }
         }
     }
@@ -382,40 +382,40 @@ public class kq implements yj0, vw4, jna {
             case 4:
                 break;
             default:
-                t68 t68Var = (t68) this.d;
-                byte[] bArr = pmc.b;
-                t68Var.L(bArr.length, bArr);
+                v68 v68Var = (v68) this.d;
+                byte[] bArr = smc.b;
+                v68Var.L(bArr.length, bArr);
                 break;
         }
     }
 
-    public final oi9 e(boolean z) {
-        cv5 cv5Var;
-        cv5 cv5Var2;
-        if (z && (cv5Var2 = (cv5) this.d) != null) {
-            throw cv5Var2.a();
+    public final qi9 e(boolean z) {
+        ev5 ev5Var;
+        ev5 ev5Var2;
+        if (z && (ev5Var2 = (ev5) this.d) != null) {
+            throw ev5Var2.a();
         }
-        oi9 g = oi9.g(this.b, (Object[]) this.c, this);
-        if (!z || (cv5Var = (cv5) this.d) == null) {
+        qi9 g = qi9.g(this.b, (Object[]) this.c, this);
+        if (!z || (ev5Var = (ev5) this.d) == null) {
             return g;
         }
-        throw cv5Var.a();
+        throw ev5Var.a();
     }
 
-    public dv5 f() {
+    public fv5 f() {
         return e(false);
     }
 
     public final void h(ew2 ew2Var) {
         Iterator it = ((CopyOnWriteArrayList) this.d).iterator();
         while (it.hasNext()) {
-            d67 d67Var = (d67) it.next();
-            pmc.X(d67Var.a, new oo6((Object) ew2Var, (Object) d67Var.b, (byte) 18));
+            f67 f67Var = (f67) it.next();
+            smc.X(f67Var.a, new qo6((Object) ew2Var, (Object) f67Var.b, (byte) 18));
         }
     }
 
     public final void i(int i, is4 is4Var, int i2, Object obj, long j) {
-        h(new ht6(this, new pz6(1, i, is4Var, i2, obj, pmc.i0(j), -9223372036854775807L), (byte) 8));
+        h(new jt6(this, new rz6(1, i, is4Var, i2, obj, smc.i0(j), -9223372036854775807L), (byte) 8));
     }
 
     public final long j(yd3 yd3Var) {
@@ -432,24 +432,24 @@ public class kq implements yj0, vw4, jna {
             }
             int i = this.b;
             long g = yd3Var.g();
-            t68 t68Var = new t68(17);
-            yd3Var.f(t68Var.a, 0, 2, false);
-            if (t68Var.g(0, ByteOrder.BIG_ENDIAN) != i) {
+            v68 v68Var = new v68(17);
+            yd3Var.f(v68Var.a, 0, 2, false);
+            if (v68Var.g(0, ByteOrder.BIG_ENDIAN) != i) {
                 yd3Var.f = 0;
                 yd3Var.a((int) (g - yd3Var.d), false);
                 a = false;
                 j = 6;
             } else {
-                byte[] bArr = t68Var.a;
+                byte[] bArr = v68Var.a;
                 int i2 = 0;
                 j = 6;
                 while (i2 < 15 && (e = yd3Var.e(2 + i2, 15 - i2, bArr)) != -1) {
                     i2 += e;
                 }
-                t68Var.M(i2 + 2);
+                v68Var.M(i2 + 2);
                 yd3Var.f = 0;
                 yd3Var.a((int) (g - yd3Var.d), false);
-                a = ywe.a(t68Var, eo4Var, i, e31Var);
+                a = axe.a(v68Var, eo4Var, i, e31Var);
             }
             if (a) {
                 break;
@@ -486,22 +486,22 @@ public class kq implements yj0, vw4, jna {
         int i = this.b + 1;
         for (int i2 = 0; i2 < i; i2++) {
             Object obj = ((Object[]) this.c)[i2];
-            if (obj instanceof pha) {
-                pha phaVar = (pha) obj;
-                boolean a = ey5.a(phaVar.e(), ynb.c);
+            if (obj instanceof rha) {
+                rha rhaVar = (rha) obj;
+                boolean a = gy5.a(rhaVar.e(), aob.c);
                 int[] iArr = (int[]) this.d;
                 if (!a) {
                     int i3 = iArr[i2];
                     if (i3 >= 0) {
                         sb.append(".");
-                        sb.append(phaVar.g(i3));
+                        sb.append(rhaVar.g(i3));
                     }
                 } else if (iArr[i2] != -1) {
                     sb.append("[");
                     sb.append(((int[]) this.d)[i2]);
                     sb.append("]");
                 }
-            } else if (obj != in7.c) {
+            } else if (obj != kn7.c) {
                 sb.append("['");
                 sb.append(obj);
                 sb.append("']");
@@ -515,66 +515,66 @@ public class kq implements yj0, vw4, jna {
         return ((Shader) this.c) == null && (colorStateList = (ColorStateList) this.d) != null && colorStateList.isStateful();
     }
 
-    public final void o(ch6 ch6Var, int i, int i2, is4 is4Var, int i3, Object obj, long j, long j2) {
-        h(new c67(this, ch6Var, new pz6(i, i2, is4Var, i3, obj, pmc.i0(j), pmc.i0(j2)), (byte) 1));
+    public final void o(eh6 eh6Var, int i, int i2, is4 is4Var, int i3, Object obj, long j, long j2) {
+        h(new e67(this, eh6Var, new rz6(i, i2, is4Var, i3, obj, smc.i0(j), smc.i0(j2)), (byte) 1));
     }
 
-    @Override // vw4
+    @Override // xw4
     public final void onSuccess(Object obj) {
         List list = (List) obj;
-        v47 v47Var = (v47) this.d;
-        e47 e47Var = v47Var.j;
-        b37 b37Var = (b37) this.c;
+        x47 x47Var = (x47) this.d;
+        g47 g47Var = x47Var.j;
+        d37 d37Var = (d37) this.c;
         int i = this.b;
-        e47Var.getClass();
-        e47 e47Var2 = v47Var.j;
+        g47Var.getClass();
+        g47 g47Var2 = x47Var.j;
         if (i == -1) {
-            e47Var2.t();
-            e47Var2.t.w0(list);
+            g47Var2.t();
+            g47Var2.t.w0(list);
         } else {
-            e47Var2.t();
-            e47Var2.t.Z(i, list);
+            g47Var2.t();
+            g47Var2.t.Z(i, list);
         }
-        to8 to8Var = new to8();
-        to8Var.a.b(20);
-        to8Var.b();
-        e47Var2.n(b37Var);
+        vo8 vo8Var = new vo8();
+        vo8Var.a.b(20);
+        vo8Var.b();
+        g47Var2.n(d37Var);
     }
 
-    public final void p(ch6 ch6Var, int i) {
-        q(ch6Var, i, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
+    public final void p(eh6 eh6Var, int i) {
+        q(eh6Var, i, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
     }
 
-    public final void q(ch6 ch6Var, int i, int i2, is4 is4Var, int i3, Object obj, long j, long j2) {
-        h(new c67(this, ch6Var, new pz6(i, i2, is4Var, i3, obj, pmc.i0(j), pmc.i0(j2)), (byte) 0));
+    public final void q(eh6 eh6Var, int i, int i2, is4 is4Var, int i3, Object obj, long j, long j2) {
+        h(new e67(this, eh6Var, new rz6(i, i2, is4Var, i3, obj, smc.i0(j), smc.i0(j2)), (byte) 0));
     }
 
-    @Override // jna
+    @Override // lna
     public final boolean q0() {
-        nt7 nt7Var = (nt7) this.d;
-        nt7Var.I1(nt7Var.G0(this.b, (bb7) this.c, "forward", "copy_link"));
+        pt7 pt7Var = (pt7) this.d;
+        pt7Var.I1(pt7Var.G0(this.b, (db7) this.c, "forward", "copy_link"));
         return false;
     }
 
-    public final void r(ch6 ch6Var, int i, int i2, is4 is4Var, int i3, Object obj, long j, long j2, IOException iOException, boolean z) {
-        h(new mg(this, ch6Var, new pz6(i, i2, is4Var, i3, obj, pmc.i0(j), pmc.i0(j2)), iOException, z));
+    public final void r(eh6 eh6Var, int i, int i2, is4 is4Var, int i3, Object obj, long j, long j2, IOException iOException, boolean z) {
+        h(new mg(this, eh6Var, new rz6(i, i2, is4Var, i3, obj, smc.i0(j), smc.i0(j2)), iOException, z));
     }
 
-    public final void s(ch6 ch6Var, int i, IOException iOException, boolean z) {
-        r(ch6Var, i, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, iOException, z);
+    public final void s(eh6 eh6Var, int i, IOException iOException, boolean z) {
+        r(eh6Var, i, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, iOException, z);
     }
 
     public final void t(AttributeSet attributeSet, int i) {
         int resourceId;
         ImageView imageView = (ImageView) this.c;
         Context context = imageView.getContext();
-        int[] iArr = za9.f;
-        cn9 v = cn9.v(context, attributeSet, iArr, i);
+        int[] iArr = bb9.f;
+        en9 v = en9.v(context, attributeSet, iArr, i);
         TypedArray typedArray = (TypedArray) v.c;
-        trc.k(imageView, imageView.getContext(), iArr, attributeSet, (TypedArray) v.c, i);
+        vrc.k(imageView, imageView.getContext(), iArr, attributeSet, (TypedArray) v.c, i);
         try {
             Drawable drawable = imageView.getDrawable();
-            if (drawable == null && (resourceId = typedArray.getResourceId(1, -1)) != -1 && (drawable = g2e.a(imageView.getContext(), resourceId)) != null) {
+            if (drawable == null && (resourceId = typedArray.getResourceId(1, -1)) != -1 && (drawable = i2e.a(imageView.getContext(), resourceId)) != null) {
                 imageView.setImageDrawable(drawable);
             }
             if (drawable != null) {
@@ -600,17 +600,17 @@ public class kq implements yj0, vw4, jna {
         }
     }
 
-    public final void u(ch6 ch6Var, int i, int i2, is4 is4Var, int i3, Object obj, long j, long j2, int i4) {
-        h(new ao((Object) this, (Object) ch6Var, (Object) new pz6(i, i2, is4Var, i3, obj, pmc.i0(j), pmc.i0(j2)), i4, (byte) 5));
+    public final void u(eh6 eh6Var, int i, int i2, is4 is4Var, int i3, Object obj, long j, long j2, int i4) {
+        h(new ao((Object) this, (Object) eh6Var, (Object) new rz6(i, i2, is4Var, i3, obj, smc.i0(j), smc.i0(j2)), i4, (byte) 5));
     }
 
     public kq w(Object obj, Object obj2) {
         int i = (this.b + 1) << 1;
         Object[] objArr = (Object[]) this.c;
         if (i > objArr.length) {
-            this.c = Arrays.copyOf(objArr, su5.b(objArr.length, i));
+            this.c = Arrays.copyOf(objArr, uu5.b(objArr.length, i));
         }
-        u7e.a(obj, obj2);
+        w7e.a(obj, obj2);
         Object[] objArr2 = (Object[]) this.c;
         int i2 = this.b;
         int i3 = i2 << 1;
@@ -621,11 +621,11 @@ public class kq implements yj0, vw4, jna {
     }
 
     public kq x(Set set) {
-        if (dt8.B(set)) {
+        if (ft8.B(set)) {
             int size = (set.size() + this.b) << 1;
             Object[] objArr = (Object[]) this.c;
             if (size > objArr.length) {
-                this.c = Arrays.copyOf(objArr, su5.b(objArr.length, size));
+                this.c = Arrays.copyOf(objArr, uu5.b(objArr.length, size));
             }
         }
         Iterator it = set.iterator();
@@ -660,11 +660,11 @@ public class kq implements yj0, vw4, jna {
     private final void v() {
     }
 
-    @Override // jna
+    @Override // lna
     public final void S() {
     }
 
-    @Override // vw4
+    @Override // xw4
     public final void l(Throwable th) {
     }
 
@@ -689,9 +689,9 @@ public class kq implements yj0, vw4, jna {
         this.b = i;
     }
 
-    public kq(eg9 eg9Var) {
+    public kq(gg9 gg9Var) {
         this.a = (byte) 12;
-        this.d = eg9Var;
+        this.d = gg9Var;
     }
 
     public kq(ImageView imageView) {
@@ -700,10 +700,10 @@ public class kq implements yj0, vw4, jna {
         this.c = imageView;
     }
 
-    public kq(hy9 hy9Var) {
+    public kq(jy9 jy9Var) {
         this.a = (byte) 14;
         this.c = new SparseArray();
-        this.d = hy9Var;
+        this.d = jy9Var;
         this.b = -1;
     }
 
@@ -714,17 +714,17 @@ public class kq implements yj0, vw4, jna {
         this.d = new e31();
     }
 
-    public kq(int i, e3c e3cVar) {
+    public kq(int i, g3c g3cVar) {
         this.a = (byte) 17;
         this.b = i;
-        this.c = e3cVar;
-        this.d = new t68();
+        this.c = g3cVar;
+        this.d = new v68();
     }
 
-    public kq(int i, nhb nhbVar, lp3 lp3Var) {
+    public kq(int i, phb phbVar, lp3 lp3Var) {
         this.a = (byte) 15;
         this.b = i;
-        this.c = nhbVar;
+        this.c = phbVar;
         this.d = lp3Var;
     }
 
@@ -745,10 +745,10 @@ public class kq implements yj0, vw4, jna {
         this.d = str;
     }
 
-    public kq(v47 v47Var, b37 b37Var, int i) {
+    public kq(x47 x47Var, d37 d37Var, int i) {
         this.a = (byte) 8;
-        this.d = v47Var;
-        this.c = b37Var;
+        this.d = x47Var;
+        this.c = d37Var;
         this.b = i;
     }
 }

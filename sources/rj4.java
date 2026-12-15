@@ -2,7 +2,7 @@
 
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rj4 implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,8 +21,8 @@ public final /* synthetic */ class rj4 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        vbd vbdVar;
-        acd acdVar;
+        xbd xbdVar;
+        ccd ccdVar;
         switch (this.a) {
             case 0:
                 sj4 sj4Var = (sj4) this.e;
@@ -49,8 +49,8 @@ public final /* synthetic */ class rj4 implements Runnable {
                 boolean z4 = this.b;
                 boolean z5 = this.c;
                 boolean z6 = this.d;
-                if (!zVar.A && (vbdVar = zVar.R) != null && (acdVar = vbdVar.g) != null && acdVar.w && !acdVar.x) {
-                    acdVar.l(z4, z5, z6);
+                if (!zVar.A && (xbdVar = zVar.R) != null && (ccdVar = xbdVar.g) != null && ccdVar.w && !ccdVar.x) {
+                    ccdVar.l(z4, z5, z6);
                     break;
                 }
                 break;

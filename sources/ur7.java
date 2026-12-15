@@ -1,67 +1,157 @@
 // default package
 
-import android.util.SparseArray;
+import android.content.Context;
+import android.view.View;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class ur7 {
-    public static final SparseArray a;
-    public static final /* synthetic */ ur7[] b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public abstract class ur7 extends pwa implements sr7, View.OnLayoutChangeListener {
+    public final r99 U;
+    public View V;
+    public tr7 W;
+    public ty0 a0;
+    public int b0;
+    public boolean c0;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    ur7 EF0;
-
-    static {
-        ur7 ur7Var = new ur7("MOBILE", 0);
-        ur7 ur7Var2 = new ur7("WIFI", 1);
-        ur7 ur7Var3 = new ur7("MOBILE_MMS", 2);
-        ur7 ur7Var4 = new ur7("MOBILE_SUPL", 3);
-        ur7 ur7Var5 = new ur7("MOBILE_DUN", 4);
-        ur7 ur7Var6 = new ur7("MOBILE_HIPRI", 5);
-        ur7 ur7Var7 = new ur7("WIMAX", 6);
-        ur7 ur7Var8 = new ur7("BLUETOOTH", 7);
-        ur7 ur7Var9 = new ur7("DUMMY", 8);
-        ur7 ur7Var10 = new ur7("ETHERNET", 9);
-        ur7 ur7Var11 = new ur7("MOBILE_FOTA", 10);
-        ur7 ur7Var12 = new ur7("MOBILE_IMS", 11);
-        ur7 ur7Var13 = new ur7("MOBILE_CBS", 12);
-        ur7 ur7Var14 = new ur7("WIFI_P2P", 13);
-        ur7 ur7Var15 = new ur7("MOBILE_IA", 14);
-        ur7 ur7Var16 = new ur7("MOBILE_EMERGENCY", 15);
-        ur7 ur7Var17 = new ur7("PROXY", 16);
-        ur7 ur7Var18 = new ur7("VPN", 17);
-        ur7 ur7Var19 = new ur7("NONE", 18);
-        b = new ur7[]{ur7Var, ur7Var2, ur7Var3, ur7Var4, ur7Var5, ur7Var6, ur7Var7, ur7Var8, ur7Var9, ur7Var10, ur7Var11, ur7Var12, ur7Var13, ur7Var14, ur7Var15, ur7Var16, ur7Var17, ur7Var18, ur7Var19};
-        SparseArray sparseArray = new SparseArray();
-        a = sparseArray;
-        sparseArray.put(0, ur7Var);
-        sparseArray.put(1, ur7Var2);
-        sparseArray.put(2, ur7Var3);
-        sparseArray.put(3, ur7Var4);
-        sparseArray.put(4, ur7Var5);
-        sparseArray.put(5, ur7Var6);
-        sparseArray.put(6, ur7Var7);
-        sparseArray.put(7, ur7Var8);
-        sparseArray.put(8, ur7Var9);
-        sparseArray.put(9, ur7Var10);
-        sparseArray.put(10, ur7Var11);
-        sparseArray.put(11, ur7Var12);
-        sparseArray.put(12, ur7Var13);
-        sparseArray.put(13, ur7Var14);
-        sparseArray.put(14, ur7Var15);
-        sparseArray.put(15, ur7Var16);
-        sparseArray.put(16, ur7Var17);
-        sparseArray.put(17, ur7Var18);
-        sparseArray.put(-1, ur7Var19);
+    public ur7(Context context) {
+        super(context, null);
+        this.U = new r99((byte) 3);
     }
 
-    public static ur7 valueOf(String str) {
-        return (ur7) Enum.valueOf(ur7.class, str);
+    public final void R() {
+        View view = this.V;
+        if (view == null || this.W == null) {
+            return;
+        }
+        this.b0 = (view.getMeasuredHeight() - this.V.getPaddingBottom()) - this.W.getMeasuredHeight();
     }
 
-    public static ur7[] values() {
-        return (ur7[]) b.clone();
+    @Override // rr7
+    public final void k(int i, View view) {
+        this.U.b = 0;
+        ty0 ty0Var = this.a0;
+        if (ty0Var != null) {
+            ty0Var.onStopNestedScroll(view);
+        }
+    }
+
+    @Override // sr7
+    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        tr7 tr7Var;
+        if (view != this.V || (tr7Var = this.W) == null || ((j91) tr7Var).getListView() == null) {
+            return;
+        }
+        gg9 listView = ((j91) this.W).getListView();
+        if (this.W.getTop() == this.b0) {
+            iArr[1] = i4;
+            listView.scrollBy(0, i4);
+        }
+    }
+
+    @Override // rr7
+    public final boolean n(View view, View view2, int i, int i2) {
+        return view.isAttachedToWindow() && i == 2;
+    }
+
+    @Override // pwa, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c0 = true;
+        tr7 tr7Var = this.W;
+        if (tr7Var != null) {
+            tr7Var.addOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override // pwa, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c0 = false;
+        tr7 tr7Var = this.W;
+        if (tr7Var != null) {
+            tr7Var.removeOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        R();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        R();
+    }
+
+    @Override // rr7
+    public final void q(View view, View view2, int i, int i2) {
+        this.U.b = i;
+    }
+
+    @Override // rr7
+    public final void r(View view, int i, int i2, int[] iArr, int i3) {
+        tr7 tr7Var;
+        if (view != this.V || (tr7Var = this.W) == null || ((j91) tr7Var).getListView() == null) {
+            return;
+        }
+        int top = this.W.getTop();
+        if (i2 >= 0) {
+            ty0 ty0Var = this.a0;
+            if (ty0Var != null) {
+                ty0Var.onNestedPreScroll(view, i, i2, iArr);
+                return;
+            }
+            return;
+        }
+        if (top > this.b0) {
+            if (this.a0 == null || this.V.canScrollVertically(i2)) {
+                return;
+            }
+            this.a0.onNestedScroll(view, 0, 0, i, i2);
+            return;
+        }
+        gg9 listView = ((j91) this.W).getListView();
+        int K0 = ((qb6) listView.getLayoutManager()).K0();
+        if (K0 != -1) {
+            hh9 M = listView.M(K0);
+            int top2 = M != null ? M.a.getTop() : -1;
+            int paddingTop = listView.getPaddingTop();
+            if (top2 == paddingTop && K0 == 0) {
+                return;
+            }
+            iArr[1] = K0 != 0 ? i2 : Math.max(i2, top2 - paddingTop);
+            listView.scrollBy(0, i2);
+        }
+    }
+
+    public void setBottomSheetContainerView(ty0 ty0Var) {
+        this.a0 = ty0Var;
+    }
+
+    public void setChildLayout(tr7 tr7Var) {
+        if (this.W != tr7Var) {
+            this.W = tr7Var;
+            if (this.c0 && tr7Var != null) {
+                j91 j91Var = (j91) tr7Var;
+                if (j91Var.getListView() != null) {
+                    j91Var.getListView().addOnLayoutChangeListener(this);
+                }
+            }
+        }
+        R();
+    }
+
+    public void setTargetListView(View view) {
+        this.V = view;
+        R();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onStopNestedScroll(View view) {
+    }
+
+    @Override // rr7
+    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

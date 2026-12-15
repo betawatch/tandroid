@@ -4,7 +4,7 @@ import android.graphics.Typeface;
 import android.text.TextPaint;
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class kx {
     public TextPaint a;
@@ -35,15 +35,15 @@ public final class kx {
     public final SparseArray z = new SparseArray();
     public final SparseArray A = new SparseArray();
 
-    public static void a(hp5 hp5Var, SparseArray sparseArray) {
+    public static void a(jp5 jp5Var, SparseArray sparseArray) {
         for (int i = 0; i < sparseArray.size(); i++) {
             int keyAt = sparseArray.keyAt(i);
             TextPaint textPaint = (TextPaint) sparseArray.valueAt(i);
             if (textPaint != null) {
                 if ((keyAt & 8) == 0 && (keyAt & 512) == 0) {
-                    textPaint.setColor(eyb.v0(null, eyb.A6, false));
+                    textPaint.setColor(gyb.v0(null, gyb.A6, false));
                 } else {
-                    textPaint.setColor(eyb.v0(null, eyb.D6, false));
+                    textPaint.setColor(gyb.v0(null, gyb.D6, false));
                 }
             }
         }

@@ -1,35 +1,34 @@
 // default package
 
-import android.net.Uri;
-import j$.util.Objects;
+import android.util.SparseArray;
+import j$.util.Comparator$-CC;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class qi6 {
-    public final Uri a;
-    public final String b;
+    public SparseArray a;
 
-    public qi6(Uri uri) {
-        this(uri, uri.toString());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(HashMap hashMap) {
+        if (this.a != null) {
+            for (Map.Entry entry : hashMap.entrySet()) {
+                this.a.put(((String) entry.getKey()).hashCode(), (String) entry.getValue());
+            }
+            return;
         }
-        if (!(obj instanceof qi6)) {
-            return false;
+        this.a = new SparseArray(hashMap.size());
+        ArrayList arrayList = new ArrayList(hashMap.entrySet());
+        Collections.sort(arrayList, Comparator$-CC.comparingInt(new hn((byte) 6)));
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Map.Entry entry2 = (Map.Entry) obj;
+            this.a.append(((String) entry2.getKey()).hashCode(), (String) entry2.getValue());
         }
-        qi6 qi6Var = (qi6) obj;
-        return Objects.equals(this.a, qi6Var.a) && Objects.equals(this.b, qi6Var.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
-    }
-
-    public qi6(Uri uri, String str) {
-        this.a = uri;
-        this.b = str;
     }
 }

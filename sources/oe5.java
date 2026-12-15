@@ -1,39 +1,31 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class oe5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wg5 b;
-    public final /* synthetic */ vf5 c;
+public final class oe5 implements xm8 {
+    public final /* synthetic */ xf5 a;
 
-    public /* synthetic */ oe5(vf5 vf5Var, wg5 wg5Var, byte b) {
-        this.a = b;
-        this.c = vf5Var;
-        this.b = wg5Var;
+    public oe5(xf5 xf5Var) {
+        this.a = xf5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vf5 vf5Var = this.c;
-        wg5 wg5Var = this.b;
-        switch (b) {
-            case 0:
-                if (wg5Var.getParent() != null) {
-                    vf5Var.b.removeView(wg5Var);
-                    break;
-                }
-                break;
-            default:
-                if (wg5Var.getParent() != null) {
-                    vf5Var.b.removeView(wg5Var);
-                    break;
-                }
-                break;
-        }
+    @Override // xm8
+    public final void h(db7 db7Var) {
+        xf5 xf5Var = this.a;
+        xf5Var.F1.O0(true);
+        xf5Var.R3.f.r0(bm.M(13.0f), bm.M(13.0f), 0, 0);
+        xf5Var.b.invalidate();
+    }
+
+    @Override // xm8
+    public final TextureView m0() {
+        return null;
+    }
+
+    @Override // xm8
+    public final void w0(db7 db7Var) {
+        this.a.b.invalidate();
     }
 }

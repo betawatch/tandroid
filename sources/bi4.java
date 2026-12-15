@@ -8,9 +8,9 @@ import android.graphics.RectF;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class bi4 extends FrameLayout implements xxb {
+public final class bi4 extends FrameLayout implements zxb {
     public final Paint a;
     public final float[] b;
     private Path c;
@@ -23,7 +23,7 @@ public final class bi4 extends FrameLayout implements xxb {
         this.b = new float[8];
         this.c = new Path();
         setWillNotDraw(false);
-        paint.setColor(eyb.v0(null, eyb.xi, false));
+        paint.setColor(gyb.v0(null, gyb.xi, false));
     }
 
     public final void a(float f, float f2) {
@@ -60,17 +60,17 @@ public final class bi4 extends FrameLayout implements xxb {
         canvas.drawPath(this.c, paint);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         try {
-            this.a.setColor(eyb.v0(null, eyb.xi, false));
+            this.a.setColor(gyb.v0(null, gyb.xi, false));
             invalidate();
         } catch (Exception e) {
             cg4.g(e, true);
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

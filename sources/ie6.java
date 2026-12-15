@@ -1,29 +1,16 @@
 // default package
 
-import android.widget.AbsListView;
+import android.graphics.Rect;
+import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ie6 implements AbsListView.OnScrollListener {
-    public final /* synthetic */ je6 a;
-
-    public ie6(je6 je6Var) {
-        this.a = je6Var;
+public abstract class ie6 {
+    public static void a(PopupWindow popupWindow, Rect rect) {
+        popupWindow.setEpicenterBounds(rect);
     }
 
-    @Override // android.widget.AbsListView.OnScrollListener
-    public final void onScrollStateChanged(AbsListView absListView, int i) {
-        je6 je6Var = this.a;
-        he6 he6Var = je6Var.H;
-        nq nqVar = je6Var.P;
-        if (i != 1 || nqVar.getInputMethodMode() == 2 || nqVar.getContentView() == null) {
-            return;
-        }
-        je6Var.L.removeCallbacks(he6Var);
-        he6Var.run();
-    }
-
-    @Override // android.widget.AbsListView.OnScrollListener
-    public final void onScroll(AbsListView absListView, int i, int i2, int i3) {
+    public static void b(PopupWindow popupWindow, boolean z) {
+        popupWindow.setIsClippedToScreen(z);
     }
 }

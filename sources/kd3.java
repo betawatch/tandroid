@@ -4,16 +4,16 @@ import j$.util.Objects;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class kd3 {
-    public final kh6 a;
-    public final aia b;
+    public final mh6 a;
+    public final cia b;
     public final int[] c;
     public final int d;
     public final ca3 e;
     public final long f;
-    public final ap8 g;
+    public final cp8 g;
     public final id3[] h;
     public da4 i;
     public u83 j;
@@ -21,86 +21,86 @@ public final class kd3 {
     public ti0 l;
     public boolean m;
 
-    public kd3(w41 w41Var, kh6 kh6Var, u83 u83Var, aia aiaVar, int i, int[] iArr, da4 da4Var, int i2, ca3 ca3Var, long j, boolean z, ji9 ji9Var, ap8 ap8Var) {
-        wk9 wk9Var;
+    public kd3(w41 w41Var, mh6 mh6Var, u83 u83Var, cia ciaVar, int i, int[] iArr, da4 da4Var, int i2, ca3 ca3Var, long j, boolean z, li9 li9Var, cp8 cp8Var) {
+        yk9 yk9Var;
         id3[] id3VarArr;
-        cb4 gv4Var;
+        cb4 iv4Var;
         is4 is4Var;
         x41 x41Var;
-        this.a = kh6Var;
+        this.a = mh6Var;
         this.j = u83Var;
-        this.b = aiaVar;
+        this.b = ciaVar;
         this.c = iArr;
         this.i = da4Var;
         this.d = i2;
         this.e = ca3Var;
         this.k = i;
         this.f = j;
-        ap8 ap8Var2 = ap8Var;
-        this.g = ap8Var2;
+        cp8 cp8Var2 = cp8Var;
+        this.g = cp8Var2;
         long d = u83Var.d(i);
         ArrayList a = a();
         this.h = new id3[da4Var.length()];
         int i3 = 0;
         int i4 = 0;
         while (i4 < this.h.length) {
-            wk9 wk9Var2 = (wk9) a.get(da4Var.j(i4));
-            gi0 b0 = aiaVar.b0(wk9Var2.b);
+            yk9 yk9Var2 = (yk9) a.get(da4Var.j(i4));
+            gi0 b0 = ciaVar.b0(yk9Var2.b);
             id3[] id3VarArr2 = this.h;
-            gi0 gi0Var = b0 == null ? (gi0) wk9Var2.b.get(i3) : b0;
-            is4 is4Var2 = wk9Var2.a;
+            gi0 gi0Var = b0 == null ? (gi0) yk9Var2.b.get(i3) : b0;
+            is4 is4Var2 = yk9Var2.a;
             String str = is4Var2.s;
-            if (!um7.l(str)) {
+            if (!wm7.l(str)) {
                 if (str != null && (str.startsWith("video/webm") || str.startsWith("audio/webm") || str.startsWith("application/webm") || str.startsWith("video/x-matroska") || str.startsWith("audio/x-matroska") || str.startsWith("application/x-matroska"))) {
-                    wk9Var = wk9Var2;
+                    yk9Var = yk9Var2;
                     is4Var = is4Var2;
                     id3VarArr = id3VarArr2;
-                    gv4Var = new os6((wtf) w41Var.c, !w41Var.b ? 3 : 1);
+                    iv4Var = new qs6((ytf) w41Var.c, !w41Var.b ? 3 : 1);
                 } else if (Objects.equals(str, "image/jpeg")) {
-                    gv4Var = new hm5(1, (byte) 1);
+                    iv4Var = new jm5(1, (byte) 1);
                 } else if (Objects.equals(str, "image/png")) {
-                    gv4Var = new in0((byte) 1);
+                    iv4Var = new in0((byte) 1);
                 } else {
                     int i5 = z ? 4 : 0;
-                    wk9Var = wk9Var2;
+                    yk9Var = yk9Var2;
                     id3VarArr = id3VarArr2;
-                    gv4Var = new gv4((wtf) w41Var.c, (w41Var.b ? i5 : i5 | 32) | gv4.g(3), null, ji9Var, ap8Var2);
+                    iv4Var = new iv4((ytf) w41Var.c, (w41Var.b ? i5 : i5 | 32) | iv4.g(3), null, li9Var, cp8Var2);
                     is4Var = is4Var2;
                 }
-                x41Var = new x41(gv4Var, i2, is4Var);
+                x41Var = new x41(iv4Var, i2, is4Var);
                 x41 x41Var2 = x41Var;
                 long j2 = d;
                 int i6 = i4;
-                id3VarArr[i6] = new id3(j2, wk9Var, gi0Var, x41Var2, 0L, wk9Var.b());
+                id3VarArr[i6] = new id3(j2, yk9Var, gi0Var, x41Var2, 0L, yk9Var.b());
                 i4 = i6 + 1;
-                ap8Var2 = ap8Var;
+                cp8Var2 = cp8Var;
                 d = j2;
                 i3 = 0;
             } else if (w41Var.b) {
-                gv4Var = new rob(((wtf) w41Var.c).p(is4Var2), is4Var2);
+                iv4Var = new tob(((ytf) w41Var.c).p(is4Var2), is4Var2);
             } else {
                 x41Var = null;
-                wk9Var = wk9Var2;
+                yk9Var = yk9Var2;
                 id3VarArr = id3VarArr2;
                 x41 x41Var22 = x41Var;
                 long j22 = d;
                 int i62 = i4;
-                id3VarArr[i62] = new id3(j22, wk9Var, gi0Var, x41Var22, 0L, wk9Var.b());
+                id3VarArr[i62] = new id3(j22, yk9Var, gi0Var, x41Var22, 0L, yk9Var.b());
                 i4 = i62 + 1;
-                ap8Var2 = ap8Var;
+                cp8Var2 = cp8Var;
                 d = j22;
                 i3 = 0;
             }
-            wk9Var = wk9Var2;
+            yk9Var = yk9Var2;
             is4Var = is4Var2;
             id3VarArr = id3VarArr2;
-            x41Var = new x41(gv4Var, i2, is4Var);
+            x41Var = new x41(iv4Var, i2, is4Var);
             x41 x41Var222 = x41Var;
             long j222 = d;
             int i622 = i4;
-            id3VarArr[i622] = new id3(j222, wk9Var, gi0Var, x41Var222, 0L, wk9Var.b());
+            id3VarArr[i622] = new id3(j222, yk9Var, gi0Var, x41Var222, 0L, yk9Var.b());
             i4 = i622 + 1;
-            ap8Var2 = ap8Var;
+            cp8Var2 = cp8Var;
             d = j222;
             i3 = 0;
         }

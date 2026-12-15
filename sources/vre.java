@@ -1,33 +1,44 @@
 // default package
 
 import android.os.Parcel;
-import android.os.Parcelable;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class vre extends c4 {
-    public static final Parcelable.Creator<vre> CREATOR = new jee((byte) 29);
-    public final String a;
-    public final String b;
-    public final float c;
-    public final int d;
+public final class vre extends th0 {
+    public final h9e q;
 
-    public vre(float f, int i, String str, String str2) {
-        this.b = str2;
-        this.c = f;
-        this.a = str;
-        this.d = i;
+    public vre(h9e h9eVar, rhd rhdVar) {
+        super(ll2.j, rhdVar);
+        this.q = h9eVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.l(parcel, 2, this.b);
-        o9f.q(parcel, 3, 4);
-        parcel.writeFloat(this.c);
-        o9f.l(parcel, 4, this.a);
-        o9f.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        o9f.s(parcel, r);
+    @Override // th0
+    public final void n(b65 b65Var) {
+        h9e h9eVar = this.q;
+        t2f t2fVar = (t2f) b65Var;
+        oxe oxeVar = new oxe(this);
+        try {
+            nse nseVar = h9eVar.r;
+            int c = nseVar.c();
+            byte[] bArr = new byte[c];
+            gke.b(nseVar, bArr, c);
+            h9eVar.b = bArr;
+            dlf dlfVar = (dlf) t2fVar.k();
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+            int i = fwd.a;
+            obtain.writeStrongBinder(oxeVar);
+            obtain.writeInt(1);
+            h9eVar.writeToParcel(obtain, 0);
+            try {
+                dlfVar.a.transact(1, obtain, null, 1);
+            } finally {
+                obtain.recycle();
+            }
+        } catch (RuntimeException e) {
+            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
+            o(new Status(10, "MessageProducer", null, null));
+        }
     }
 }

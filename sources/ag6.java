@@ -1,31 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class ag6 extends hic {
-    public static final /* synthetic */ int b = 0;
+public final class ag6 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Paint c;
+    public final xub d;
 
-    static {
-        hic.h(new ag6());
+    public ag6(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new xub(ki6.M0(2131748543, null), 9.0f, bm.o());
+                break;
+            default:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new xub(ki6.M0(2131748543, null), 8.0f, bm.o());
+                break;
+        }
     }
 
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        ((bg6) view).set((gg6) iicVar.H);
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        xub xubVar = this.d;
+        Object obj = this.b;
+        Paint paint2 = this.c;
+        switch (b) {
+            case 0:
+                float M = ((i3 + i5) / 2.0f) + bm.M(0.0f);
+                RectF rectF = (RectF) obj;
+                rectF.set(f, M - bm.M(6.0f), xubVar.j() + f + bm.M(8.0f), bm.M(6.0f) + M);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
+                this.d.c(bm.M(4.0f) + f, M, 1.0f, -1, canvas);
+                break;
+            case 1:
+                float M2 = ((i3 + i5) / 2.0f) + bm.M(1.33f);
+                RectF rectF2 = (RectF) obj;
+                rectF2.set(f, M2 - bm.M(7.0f), xubVar.j() + f + bm.M(12.0f), bm.M(7.0f) + M2);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
+                this.d.c(bm.M(6.0f) + f, M2, 1.0f, -1, canvas);
+                break;
+            default:
+                float M3 = ((i3 + i5) / 2.0f) + bm.M(1.0f);
+                paint2.setColor(gyb.u0(gyb.xi, (cyb) obj));
+                RectF rectF3 = bm.P;
+                rectF3.set(f, M3 - bm.M(9.0f), bm.M(16.0f) + f + xubVar.c, bm.M(9.0f) + M3);
+                canvas.drawRoundRect(rectF3, bm.M(9.0f), bm.M(9.0f), paint2);
+                this.d.c(f + bm.M(8.0f), M3, 1.0f, -1, canvas);
+                break;
+        }
     }
 
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        bg6 bg6Var = new bg6(i, context, false);
-        bg6Var.setLayoutParams(new rg9(-2, -2));
-        return bg6Var;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return (int) (this.d.j() + bm.M(8.0f));
+            case 1:
+                return (int) (this.d.j() + bm.M(12.0f));
+            default:
+                return (int) (bm.M(16.0f) + this.d.c);
+        }
     }
 
-    @Override // hic
-    public final boolean e(iic iicVar, iic iicVar2) {
-        return iicVar.H == iicVar2.H;
+    public ag6(cyb cybVar) {
+        this.a = (byte) 2;
+        this.b = cybVar;
+        this.d = new xub(ki6.M0(2131744797, null), 12.0f, bm.o());
+        this.c = new Paint(1);
     }
 }

@@ -3,9 +3,9 @@ package com.google.android.play.core.integrity;
 import android.os.Bundle;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-class bi extends yfd {
+class bi extends agd {
     final TaskCompletionSource a;
     final /* synthetic */ bn b;
 
@@ -16,22 +16,22 @@ class bi extends yfd {
         this.a = taskCompletionSource;
     }
 
-    @Override // yfd
+    @Override // agd
     public final void b(Bundle bundle) {
         this.b.a.d(this.a);
     }
 
-    @Override // yfd
+    @Override // agd
     public void c(Bundle bundle) {
         this.b.a.d(this.a);
     }
 
-    @Override // yfd
+    @Override // agd
     public final void d(Bundle bundle) {
         this.b.a.d(this.a);
     }
 
-    @Override // yfd
+    @Override // agd
     public void e(Bundle bundle) {
         this.b.a.d(this.a);
     }

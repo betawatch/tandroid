@@ -5,18 +5,18 @@ import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ms1 extends l8c {
+public final class ms1 extends n8c {
     public final /* synthetic */ gw1 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ms1(gw1 gw1Var, Context context, int i, ayb aybVar) {
-        super(i, aybVar, context);
+    public ms1(gw1 gw1Var, Context context, int i, cyb cybVar) {
+        super(i, cybVar, context);
         this.e = gw1Var;
     }
 
-    @Override // l8c, android.view.View
+    @Override // n8c, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         a aVar;
         if (getAlpha() == 0.0f) {

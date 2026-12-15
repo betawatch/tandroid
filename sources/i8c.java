@@ -1,51 +1,49 @@
 // default package
 
-import android.graphics.Canvas;
+import android.app.Activity;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class i8c extends FrameLayout implements xxb {
-    public boolean a;
-    public mf0 b;
-    public TextView c;
-    public TextView d;
+public final class i8c extends paa {
+    public boolean f2;
+    public final /* synthetic */ j8c g2;
 
-    @Override // xxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.W8));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i8c(j8c j8cVar, j8c j8cVar2, Activity activity) {
+        super(j8cVar2, activity, false, null, 3, null);
+        this.g2 = j8cVar;
+        this.f2 = true;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.a) {
-            canvas.drawLine(bm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, eyb.h0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), TLObject.FLAG_30));
-    }
-
-    @Override // xxb
-    public final void updateColors() {
-        mf0 mf0Var = this.b;
-        if (mf0Var != null) {
-            try {
-                if (mf0Var.getImageReceiver() == null || !(mf0Var.getImageReceiver().t() instanceof os4)) {
-                    return;
-                }
-                ((os4) mf0Var.getImageReceiver().t()).a(eyb.v0(null, eyb.W8, false));
-                mf0Var.invalidate();
-            } catch (Exception e) {
-                cg4.g(e, true);
+    @Override // paa
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
+        int i2;
+        j8c j8cVar = this.g2;
+        i = ((e) j8cVar).currentAccount;
+        boolean z = false;
+        if (!TextUtils.isEmpty(ilc.h(i).f0)) {
+            sy6 mediaDataController = j8cVar.getMediaDataController();
+            i2 = ((e) j8cVar).currentAccount;
+            TLRPC.TL_messages_stickerSet o0 = mediaDataController.o0(ilc.h(i2).f0);
+            if ((o0 == null ? 0L : o0.set.id) == sy6.r0(document)) {
+                z = true;
             }
+        }
+        j8cVar.h0(l, z);
+    }
+
+    @Override // paa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.f2) {
+            this.f2 = false;
+            this.g2.f.r(null);
         }
     }
 }

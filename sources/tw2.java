@@ -25,13 +25,13 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class tw2 extends e implements ov7, iu5 {
-    public yub E;
+public final class tw2 extends e implements qv7, ku5 {
+    public avb E;
     public rw2 F;
-    public yub G;
-    public ui7 H;
+    public avb G;
+    public wi7 H;
     public long I;
     public boolean J;
     public boolean K;
@@ -40,18 +40,18 @@ public final class tw2 extends e implements ov7, iu5 {
     public String N;
     public String O;
     public sw2 P;
-    public final ju5 Q;
+    public final lu5 Q;
     public TLRPC.FileLocation R;
     public byte S;
     public byte T;
     public TLRPC.Photo U;
     public mf0 V;
     public FrameLayout W;
-    public yjc X;
+    public akc X;
     public boolean Y;
     public boolean Z;
-    public fva a;
-    public bb7 a0;
+    public hva a;
+    public db7 a0;
     public ax3 b;
     public ax3 c;
     public ax3 d;
@@ -59,21 +59,21 @@ public final class tw2 extends e implements ov7, iu5 {
     public TextView f;
     public TextView h;
     public ad0 n;
-    public final ayb r;
+    public final cyb r;
     public RadialProgressView s;
     public n91 w;
     public AnimatorSet x;
-    public yub y;
+    public avb y;
 
-    public tw2(Bundle bundle, ayb aybVar) {
+    public tw2(Bundle bundle, cyb cybVar) {
         super(bundle);
         this.Y = false;
         this.Z = true;
-        this.r = aybVar;
-        this.Q = new ju5(0, true, true);
+        this.r = cybVar;
+        this.Q = new lu5(0, true, true);
     }
 
-    @Override // iu5
+    @Override // ku5
     public final void J(float f) {
         RadialProgressView radialProgressView = this.s;
         if (radialProgressView == null) {
@@ -82,7 +82,7 @@ public final class tw2 extends e implements ov7, iu5 {
         radialProgressView.setProgress(f);
     }
 
-    @Override // iu5
+    @Override // ku5
     public final void P(boolean z, boolean z2) {
         RadialProgressView radialProgressView = this.s;
         if (radialProgressView == null) {
@@ -92,12 +92,12 @@ public final class tw2 extends e implements ov7, iu5 {
         radialProgressView.setProgress(0.0f);
     }
 
-    @Override // iu5
+    @Override // ku5
     public final void U() {
         bm.f3(new gw2(this, (byte) 0));
     }
 
-    @Override // iu5
+    @Override // ku5
     public final void V(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, final boolean z, final TLRPC.VideoSize videoSize) {
         bm.f3(new Runnable() { // from class: hw2
             @Override // java.lang.Runnable
@@ -110,19 +110,19 @@ public final class tw2 extends e implements ov7, iu5 {
     @Override // org.telegram.ui.ActionBar.e
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(eyb.O7));
-        hashSet.add(Integer.valueOf(eyb.N7));
-        hashSet.add(Integer.valueOf(eyb.M7));
-        hashSet.add(Integer.valueOf(eyb.L7));
-        hashSet.add(Integer.valueOf(eyb.K7));
-        hashSet.add(Integer.valueOf(eyb.J7));
-        hashSet.add(Integer.valueOf(eyb.I7));
-        hashSet.add(Integer.valueOf(eyb.D7));
-        hashSet.add(Integer.valueOf(eyb.f6));
-        hashSet.add(Integer.valueOf(eyb.e6));
-        hashSet.add(Integer.valueOf(eyb.B6));
-        hashSet.add(Integer.valueOf(eyb.n8));
-        hashSet.add(Integer.valueOf(eyb.u8));
+        hashSet.add(Integer.valueOf(gyb.O7));
+        hashSet.add(Integer.valueOf(gyb.N7));
+        hashSet.add(Integer.valueOf(gyb.M7));
+        hashSet.add(Integer.valueOf(gyb.L7));
+        hashSet.add(Integer.valueOf(gyb.K7));
+        hashSet.add(Integer.valueOf(gyb.J7));
+        hashSet.add(Integer.valueOf(gyb.I7));
+        hashSet.add(Integer.valueOf(gyb.D7));
+        hashSet.add(Integer.valueOf(gyb.f6));
+        hashSet.add(Integer.valueOf(gyb.e6));
+        hashSet.add(Integer.valueOf(gyb.B6));
+        hashSet.add(Integer.valueOf(gyb.n8));
+        hashSet.add(Integer.valueOf(gyb.u8));
     }
 
     public final String c0() {
@@ -136,40 +136,40 @@ public final class tw2 extends e implements ov7, iu5 {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
         boolean z = this.J;
-        cva cvaVar = this.simpleActionBar;
+        eva evaVar = this.simpleActionBar;
         if (z) {
-            cvaVar.setTitle(ii6.M0(2131747994, null));
+            evaVar.setTitle(ki6.M0(2131747994, null));
         } else {
-            cvaVar.setTitle(ii6.M0(2131751241, null));
+            evaVar.setTitle(ki6.M0(2131751241, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new pw2(this));
-        this.a = this.simpleActionBar.C(1, ii6.M0(this.J ? 2131751712 : 2131745586, null), null, null);
+        this.a = this.simpleActionBar.C(1, ki6.M0(this.J ? 2131751712 : 2131745586, null), null, null);
         FrameLayout frameLayout = new FrameLayout(context);
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.W = frameLayout2;
-        int i = eyb.X5;
-        ayb aybVar = this.r;
-        gzb.h(i, aybVar, frameLayout2);
+        int i = gyb.X5;
+        cyb cybVar = this.r;
+        izb.h(i, cybVar, frameLayout2);
         mf0 mf0Var = new mf0(context);
         this.e = mf0Var;
         mf0Var.setRoundRadius(bm.M(32.0f));
-        this.W.addView(this.e, j3f.d(64, 64.0f, (ii6.a0 ? 5 : 3) | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        this.W.addView(this.e, l3f.d(64, 64.0f, (ki6.a0 ? 5 : 3) | 48, 16.0f, 13.0f, 16.0f, 13.0f));
         Paint paint = new Paint(1);
         paint.setColor(1426063360);
         n91 n91Var = new n91(this, context, paint, (byte) 5);
         this.w = n91Var;
-        this.W.addView(n91Var, j3f.d(64, 64.0f, (ii6.a0 ? 5 : 3) | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        this.W.addView(n91Var, l3f.d(64, 64.0f, (ki6.a0 ? 5 : 3) | 48, 16.0f, 13.0f, 16.0f, 13.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.s = radialProgressView;
         radialProgressView.setSize(bm.M(30.0f));
         this.s.setProgressColor(-1);
         final byte b2 = 0;
         this.s.setNoProgress(false);
-        this.W.addView(this.s, j3f.d(64, 64.0f, (ii6.a0 ? 5 : 3) | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        this.W.addView(this.s, l3f.d(64, 64.0f, (ki6.a0 ? 5 : 3) | 48, 16.0f, 13.0f, 16.0f, 13.0f));
         j0(false, false);
         TextView textView = new TextView(context);
         this.f = textView;
-        gzb.X(textView, eyb.A6, aybVar);
+        izb.X(textView, gyb.A6, cybVar);
         this.f.setTextSize(1, 18.0f);
         this.f.setLines(1);
         this.f.setMaxLines(1);
@@ -177,28 +177,28 @@ public final class tw2 extends e implements ov7, iu5 {
         TextView textView2 = this.f;
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView2.setEllipsize(truncateAt);
-        this.f.setGravity(ii6.a0 ? 5 : 3);
+        this.f.setGravity(ki6.a0 ? 5 : 3);
         this.f.setTypeface(bm.o());
         FrameLayout frameLayout3 = this.W;
         TextView textView3 = this.f;
-        boolean z2 = ii6.a0;
-        TextView l = dt8.l(frameLayout3, textView3, j3f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 94.0f, 25.66f, z2 ? 94.0f : 0.0f, 0.0f), context);
+        boolean z2 = ki6.a0;
+        TextView l = ft8.l(frameLayout3, textView3, l3f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 94.0f, 25.66f, z2 ? 94.0f : 0.0f, 0.0f), context);
         this.h = l;
-        gzb.X(l, eyb.u6, aybVar);
+        izb.X(l, gyb.u6, cybVar);
         this.h.setTextSize(1, 14.0f);
         this.h.setLines(1);
         this.h.setMaxLines(1);
         this.h.setSingleLine(true);
         this.h.setEllipsize(truncateAt);
-        this.h.setGravity(ii6.a0 ? 5 : 3);
+        this.h.setGravity(ki6.a0 ? 5 : 3);
         FrameLayout frameLayout4 = this.W;
         TextView textView4 = this.h;
-        boolean z3 = ii6.a0;
-        frameLayout4.addView(textView4, j3f.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 94.0f, 49.66f, z3 ? 94.0f : 0.0f, 0.0f));
-        ax3 ax3Var = new ax3(context, ii6.M0(2131750648, null), false, false, -1, this.r);
+        boolean z3 = ki6.a0;
+        frameLayout4.addView(textView4, l3f.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 94.0f, 49.66f, z3 ? 94.0f : 0.0f, 0.0f));
+        ax3 ax3Var = new ax3(context, ki6.M0(2131750648, null), false, false, -1, this.r);
         this.b = ax3Var;
         ax3Var.d.setImeOptions(5);
-        gzb.h(i, aybVar, this.b);
+        izb.h(i, cybVar, this.b);
         this.b.setDivider(true);
         this.b.d.setOnEditorActionListener(new TextView.OnEditorActionListener(this) { // from class: lw2
             public final /* synthetic */ tw2 b;
@@ -240,10 +240,10 @@ public final class tw2 extends e implements ov7, iu5 {
         });
         this.b.d.setOnFocusChangeListener(new qw2());
         this.b.setText(this.N);
-        ax3 ax3Var2 = new ax3(context, ii6.M0(2131748750, null), false, false, -1, this.r);
+        ax3 ax3Var2 = new ax3(context, ki6.M0(2131748750, null), false, false, -1, this.r);
         this.c = ax3Var2;
         ax3Var2.d.setImeOptions(5);
-        gzb.h(i, aybVar, this.c);
+        izb.h(i, cybVar, this.c);
         this.c.d.setOnEditorActionListener(new TextView.OnEditorActionListener(this) { // from class: lw2
             public final /* synthetic */ tw2 b;
 
@@ -283,11 +283,11 @@ public final class tw2 extends e implements ov7, iu5 {
             }
         });
         this.c.setText(this.O);
-        ax3 ax3Var3 = new ax3(context, ii6.M0(2131754388, null), true, true, getMessagesController().n4.G.f(), this.r);
+        ax3 ax3Var3 = new ax3(context, ki6.M0(2131754388, null), true, true, getMessagesController().n4.G.f(), this.r);
         this.d = ax3Var3;
-        gzb.G(ax3Var3.d, eyb.Rc, aybVar);
+        izb.G(ax3Var3.d, gyb.Rc, cybVar);
         this.d.d.setImeOptions(6);
-        gzb.h(i, aybVar, this.d);
+        izb.h(i, cybVar, this.d);
         final byte b3 = 2;
         this.d.d.setOnEditorActionListener(new TextView.OnEditorActionListener(this) { // from class: lw2
             public final /* synthetic */ tw2 b;
@@ -329,17 +329,17 @@ public final class tw2 extends e implements ov7, iu5 {
         });
         if (!this.J) {
             final TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
-            yub yubVar = new yub(context, aybVar);
-            this.y = yubVar;
-            yubVar.o(R.drawable.msg_addphoto, ii6.a0(null, null, 2131743954, X1.first_name), true);
-            this.y.setBackground(eyb.J0(aybVar, true));
-            yub yubVar2 = this.y;
-            int i2 = eyb.p6;
-            int i3 = eyb.o6;
-            yubVar2.g(i2, i3);
-            final eb9 eb9Var = new eb9(R.raw.photo_suggest_icon, bm.M(50.0f), bm.M(50.0f), false, null);
+            avb avbVar = new avb(context, cybVar);
+            this.y = avbVar;
+            avbVar.o(R.drawable.msg_addphoto, ki6.a0(null, null, 2131743954, X1.first_name), true);
+            this.y.setBackground(gyb.J0(cybVar, true));
+            avb avbVar2 = this.y;
+            int i2 = gyb.p6;
+            int i3 = gyb.o6;
+            avbVar2.g(i2, i3);
+            final gb9 gb9Var = new gb9(R.raw.photo_suggest_icon, bm.M(50.0f), bm.M(50.0f), false, null);
             this.y.e.setTranslationX(-bm.M(8.0f));
-            this.y.e.setAnimation(eb9Var);
+            this.y.e.setAnimation(gb9Var);
             this.y.setOnClickListener(new View.OnClickListener(this) { // from class: nw2
                 public final /* synthetic */ tw2 b;
 
@@ -350,7 +350,7 @@ public final class tw2 extends e implements ov7, iu5 {
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     byte b4 = b2;
-                    final eb9 eb9Var2 = eb9Var;
+                    final gb9 gb9Var2 = gb9Var;
                     TLRPC.User user = X1;
                     final tw2 tw2Var = this.b;
                     final byte b5 = 1;
@@ -358,89 +358,89 @@ public final class tw2 extends e implements ov7, iu5 {
                     switch (b4) {
                         case 0:
                             tw2Var.S = (byte) 1;
-                            ju5 ju5Var = tw2Var.Q;
-                            ju5Var.M = user;
+                            lu5 lu5Var = tw2Var.Q;
+                            lu5Var.M = user;
                             TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
-                            ju5Var.n((userProfilePhoto != null ? userProfilePhoto.photo_small : null) != null, new vc((byte) 10), new DialogInterface.OnDismissListener() { // from class: jw2
+                            lu5Var.n((userProfilePhoto != null ? userProfilePhoto.photo_small : null) != null, new vc((byte) 10), new DialogInterface.OnDismissListener() { // from class: jw2
                                 @Override // android.content.DialogInterface.OnDismissListener
                                 public final void onDismiss(DialogInterface dialogInterface) {
                                     byte b7 = b5;
-                                    eb9 eb9Var3 = eb9Var2;
+                                    gb9 gb9Var3 = gb9Var2;
                                     tw2 tw2Var2 = tw2Var;
                                     switch (b7) {
                                         case 0:
                                             if (!tw2Var2.Q.g()) {
-                                                eb9Var3.L(86);
+                                                gb9Var3.L(86);
                                                 tw2Var2.E.e.d();
                                                 break;
                                             } else {
-                                                eb9Var3.J(0, false, false);
+                                                gb9Var3.J(0, false, false);
                                                 break;
                                             }
                                         default:
                                             if (!tw2Var2.Q.g()) {
-                                                eb9Var3.L(85);
+                                                gb9Var3.L(85);
                                                 tw2Var2.y.e.d();
                                                 break;
                                             } else {
-                                                eb9Var3.J(0, false, false);
+                                                gb9Var3.J(0, false, false);
                                                 break;
                                             }
                                     }
                                 }
                             }, 2);
-                            eb9Var2.I(0);
-                            eb9Var2.L(43);
+                            gb9Var2.I(0);
+                            gb9Var2.L(43);
                             tw2Var.y.e.d();
                             break;
                         default:
                             tw2Var.S = (byte) 2;
-                            ju5 ju5Var2 = tw2Var.Q;
-                            ju5Var2.M = user;
+                            lu5 lu5Var2 = tw2Var.Q;
+                            lu5Var2.M = user;
                             TLRPC.UserProfilePhoto userProfilePhoto2 = user.photo;
-                            ju5Var2.n((userProfilePhoto2 != null ? userProfilePhoto2.photo_small : null) != null, new vc((byte) 10), new DialogInterface.OnDismissListener() { // from class: jw2
+                            lu5Var2.n((userProfilePhoto2 != null ? userProfilePhoto2.photo_small : null) != null, new vc((byte) 10), new DialogInterface.OnDismissListener() { // from class: jw2
                                 @Override // android.content.DialogInterface.OnDismissListener
                                 public final void onDismiss(DialogInterface dialogInterface) {
                                     byte b7 = b6;
-                                    eb9 eb9Var3 = eb9Var2;
+                                    gb9 gb9Var3 = gb9Var2;
                                     tw2 tw2Var2 = tw2Var;
                                     switch (b7) {
                                         case 0:
                                             if (!tw2Var2.Q.g()) {
-                                                eb9Var3.L(86);
+                                                gb9Var3.L(86);
                                                 tw2Var2.E.e.d();
                                                 break;
                                             } else {
-                                                eb9Var3.J(0, false, false);
+                                                gb9Var3.J(0, false, false);
                                                 break;
                                             }
                                         default:
                                             if (!tw2Var2.Q.g()) {
-                                                eb9Var3.L(85);
+                                                gb9Var3.L(85);
                                                 tw2Var2.y.e.d();
                                                 break;
                                             } else {
-                                                eb9Var3.J(0, false, false);
+                                                gb9Var3.J(0, false, false);
                                                 break;
                                             }
                                     }
                                 }
                             }, 1);
-                            eb9Var2.I(0);
-                            eb9Var2.L(43);
+                            gb9Var2.I(0);
+                            gb9Var2.L(43);
                             tw2Var.E.e.d();
                             break;
                     }
                 }
             });
-            yub yubVar3 = new yub(context, aybVar);
-            this.E = yubVar3;
-            yubVar3.o(R.drawable.msg_addphoto, ii6.a0(null, null, 2131743237, X1.first_name), false);
-            this.E.setBackground(eyb.J0(aybVar, true));
+            avb avbVar3 = new avb(context, cybVar);
+            this.E = avbVar3;
+            avbVar3.o(R.drawable.msg_addphoto, ki6.a0(null, null, 2131743237, X1.first_name), false);
+            this.E.setBackground(gyb.J0(cybVar, true));
             this.E.g(i2, i3);
-            final eb9 eb9Var2 = new eb9(R.raw.camera_outline, bm.M(50.0f), bm.M(50.0f), false, null);
+            final gb9 gb9Var2 = new gb9(R.raw.camera_outline, bm.M(50.0f), bm.M(50.0f), false, null);
             this.E.e.setTranslationX(-bm.M(8.0f));
-            this.E.e.setAnimation(eb9Var2);
+            this.E.e.setAnimation(gb9Var2);
             this.E.setOnClickListener(new View.OnClickListener(this) { // from class: nw2
                 public final /* synthetic */ tw2 b;
 
@@ -451,7 +451,7 @@ public final class tw2 extends e implements ov7, iu5 {
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     byte b4 = b;
-                    final eb9 eb9Var22 = eb9Var2;
+                    final gb9 gb9Var22 = gb9Var2;
                     TLRPC.User user = X1;
                     final tw2 tw2Var = this.b;
                     final byte b5 = 1;
@@ -459,99 +459,99 @@ public final class tw2 extends e implements ov7, iu5 {
                     switch (b4) {
                         case 0:
                             tw2Var.S = (byte) 1;
-                            ju5 ju5Var = tw2Var.Q;
-                            ju5Var.M = user;
+                            lu5 lu5Var = tw2Var.Q;
+                            lu5Var.M = user;
                             TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
-                            ju5Var.n((userProfilePhoto != null ? userProfilePhoto.photo_small : null) != null, new vc((byte) 10), new DialogInterface.OnDismissListener() { // from class: jw2
+                            lu5Var.n((userProfilePhoto != null ? userProfilePhoto.photo_small : null) != null, new vc((byte) 10), new DialogInterface.OnDismissListener() { // from class: jw2
                                 @Override // android.content.DialogInterface.OnDismissListener
                                 public final void onDismiss(DialogInterface dialogInterface) {
                                     byte b7 = b5;
-                                    eb9 eb9Var3 = eb9Var22;
+                                    gb9 gb9Var3 = gb9Var22;
                                     tw2 tw2Var2 = tw2Var;
                                     switch (b7) {
                                         case 0:
                                             if (!tw2Var2.Q.g()) {
-                                                eb9Var3.L(86);
+                                                gb9Var3.L(86);
                                                 tw2Var2.E.e.d();
                                                 break;
                                             } else {
-                                                eb9Var3.J(0, false, false);
+                                                gb9Var3.J(0, false, false);
                                                 break;
                                             }
                                         default:
                                             if (!tw2Var2.Q.g()) {
-                                                eb9Var3.L(85);
+                                                gb9Var3.L(85);
                                                 tw2Var2.y.e.d();
                                                 break;
                                             } else {
-                                                eb9Var3.J(0, false, false);
+                                                gb9Var3.J(0, false, false);
                                                 break;
                                             }
                                     }
                                 }
                             }, 2);
-                            eb9Var22.I(0);
-                            eb9Var22.L(43);
+                            gb9Var22.I(0);
+                            gb9Var22.L(43);
                             tw2Var.y.e.d();
                             break;
                         default:
                             tw2Var.S = (byte) 2;
-                            ju5 ju5Var2 = tw2Var.Q;
-                            ju5Var2.M = user;
+                            lu5 lu5Var2 = tw2Var.Q;
+                            lu5Var2.M = user;
                             TLRPC.UserProfilePhoto userProfilePhoto2 = user.photo;
-                            ju5Var2.n((userProfilePhoto2 != null ? userProfilePhoto2.photo_small : null) != null, new vc((byte) 10), new DialogInterface.OnDismissListener() { // from class: jw2
+                            lu5Var2.n((userProfilePhoto2 != null ? userProfilePhoto2.photo_small : null) != null, new vc((byte) 10), new DialogInterface.OnDismissListener() { // from class: jw2
                                 @Override // android.content.DialogInterface.OnDismissListener
                                 public final void onDismiss(DialogInterface dialogInterface) {
                                     byte b7 = b6;
-                                    eb9 eb9Var3 = eb9Var22;
+                                    gb9 gb9Var3 = gb9Var22;
                                     tw2 tw2Var2 = tw2Var;
                                     switch (b7) {
                                         case 0:
                                             if (!tw2Var2.Q.g()) {
-                                                eb9Var3.L(86);
+                                                gb9Var3.L(86);
                                                 tw2Var2.E.e.d();
                                                 break;
                                             } else {
-                                                eb9Var3.J(0, false, false);
+                                                gb9Var3.J(0, false, false);
                                                 break;
                                             }
                                         default:
                                             if (!tw2Var2.Q.g()) {
-                                                eb9Var3.L(85);
+                                                gb9Var3.L(85);
                                                 tw2Var2.y.e.d();
                                                 break;
                                             } else {
-                                                eb9Var3.J(0, false, false);
+                                                gb9Var3.J(0, false, false);
                                                 break;
                                             }
                                     }
                                 }
                             }, 1);
-                            eb9Var22.I(0);
-                            eb9Var22.L(43);
+                            gb9Var22.I(0);
+                            gb9Var22.L(43);
                             tw2Var.E.e.d();
                             break;
                     }
                 }
             });
             this.V = new mf0(context);
-            this.F = new rw2(this, context, aybVar);
+            this.F = new rw2(this, context, cybVar);
             ad0 ad0Var = this.n;
             if (ad0Var == null) {
                 ad0Var = new ad0(0, X1);
                 this.n = ad0Var;
             }
             this.V.g(X1.photo, ad0Var);
-            this.F.addView(this.V, j3f.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
-            this.F.k(ii6.M0(2131745727, null), false);
+            this.F.addView(this.V, l3f.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
+            this.F.k(ki6.M0(2131745727, null), false);
             this.F.getImageView().setVisibility(0);
-            this.F.setBackground(eyb.J0(aybVar, true));
+            this.F.setBackground(gyb.J0(cybVar, true));
             this.F.g(i2, i3);
             this.F.setOnClickListener(new c0(this, context, X1, (byte) 26));
-            yub yubVar4 = new yub(context, aybVar);
-            this.G = yubVar4;
-            yubVar4.o(R.drawable.menu_birthday, ii6.a0(null, null, 2131743236, new Object[0]), false);
-            this.G.setBackground(eyb.J0(aybVar, true));
+            avb avbVar4 = new avb(context, cybVar);
+            this.G = avbVar4;
+            avbVar4.o(R.drawable.menu_birthday, ki6.a0(null, null, 2131743236, new Object[0]), false);
+            this.G.setBackground(gyb.J0(cybVar, true));
             this.G.g(i2, i3);
             this.G.setNeedDivider(true);
             this.G.e.setTranslationX(bm.M(4.0f));
@@ -566,12 +566,12 @@ public final class tw2 extends e implements ov7, iu5 {
             }
             l0();
         }
-        yjc yjcVar = new yjc(this, new la2(this, (byte) 10), new ow2(this, b2), null);
-        this.X = yjcVar;
-        yjcVar.y1();
+        akc akcVar = new akc(this, new la2(this, (byte) 10), new ow2(this, b2), null);
+        this.X = akcVar;
+        akcVar.y1();
         this.X.setSectionsDrawBackground(true);
         this.X.setOnScrollListener(new ok1(this, frameLayout, b3));
-        frameLayout.addView(this.X, j3f.e(-1, -1, sv7.D1));
+        frameLayout.addView(this.X, l3f.e(-1, -1, uv7.D1));
         if (this.J && this.L) {
             this.Y = true;
         }
@@ -587,20 +587,20 @@ public final class tw2 extends e implements ov7, iu5 {
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_users_suggestBirthday, new tf(this, (byte) 15));
     }
 
-    @Override // ov7
+    @Override // qv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ui7 ui7Var;
+        wi7 wi7Var;
         if (i == 2) {
             int intValue = ((Integer) objArr[0]).intValue();
-            int i3 = mj7.w5;
+            int i3 = oj7.w5;
             if ((intValue & 2) == 0 && (intValue & 4) == 0) {
                 return;
             }
             k0();
             return;
         }
-        if (i == sv7.h3 && (ui7Var = (ui7) objArr[0]) == this.H) {
-            ArrayList arrayList = new ArrayList(ui7Var.b);
+        if (i == uv7.h3 && (wi7Var = (wi7) objArr[0]) == this.H) {
+            ArrayList arrayList = new ArrayList(wi7Var.b);
             int i4 = 0;
             while (i4 < arrayList.size()) {
                 if (arrayList.get(i4) == null) {
@@ -616,7 +616,7 @@ public final class tw2 extends e implements ov7, iu5 {
         }
     }
 
-    @Override // iu5
+    @Override // ku5
     public final boolean e() {
         return this.T != 1;
     }
@@ -626,7 +626,7 @@ public final class tw2 extends e implements ov7, iu5 {
         i0(null, null, null, null, null, 0.0d, 2);
         TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
         X1.photo.personal = false;
-        TLRPC.UserFull Y1 = mj7.s1(this.currentAccount).Y1(this.I);
+        TLRPC.UserFull Y1 = oj7.s1(this.currentAccount).Y1(this.I);
         if (Y1 != null) {
             Y1.personal_photo = null;
             Y1.flags &= -2097153;
@@ -652,7 +652,7 @@ public final class tw2 extends e implements ov7, iu5 {
         arrayList2.add(user);
         getMessagesStorage().q1(arrayList2, null, false, true);
         l0();
-        getNotificationCenter().k(sv7.e0, new Object[0]);
+        getNotificationCenter().k(uv7.e0, new Object[0]);
         getNotificationCenter().k(2, 2);
     }
 
@@ -660,20 +660,20 @@ public final class tw2 extends e implements ov7, iu5 {
         if (this.a0 != null) {
             ArrayList arrayList = new ArrayList();
             arrayList.add(Integer.valueOf(this.a0.f1()));
-            sv7.f(this.currentAccount).k(sv7.v, arrayList, 0L, Boolean.FALSE);
+            uv7.f(this.currentAccount).k(uv7.v, arrayList, 0L, Boolean.FALSE);
         }
     }
 
     public final void g0(TLRPC.PhotoSize photoSize, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.PhotoSize photoSize2, TLRPC.VideoSize videoSize, double d, boolean z) {
-        ju5 ju5Var = this.Q;
-        if (ju5Var.U) {
+        lu5 lu5Var = this.Q;
+        if (lu5Var.U) {
             return;
         }
         byte b = this.T;
         if (b == 2) {
             this.R = photoSize.location;
         } else if (b == 1 && getParentLayout() != null) {
-            gr5 parentLayout = getParentLayout();
+            ir5 parentLayout = getParentLayout();
             e lastFragment = getParentLayout().getLastFragment();
             List fragmentStack = lastFragment.getParentLayout().getFragmentStack();
             ArrayList arrayList = new ArrayList();
@@ -707,13 +707,13 @@ public final class tw2 extends e implements ov7, iu5 {
             }
         }
         if (inputFile == null && inputFile2 == null) {
-            this.e.n(tt5.e(this.R), "50_50", this.n, getMessagesController().X1(Long.valueOf(this.I)));
+            this.e.n(vt5.e(this.R), "50_50", this.n, getMessagesController().X1(Long.valueOf(this.I)));
             if (this.T == 2) {
                 j0(true, false);
             } else {
                 TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
-                rga.B(this.currentAccount);
-                tL_messageService.random_id = rga.D();
+                tga.B(this.currentAccount);
+                tL_messageService.random_id = tga.D();
                 tL_messageService.dialog_id = this.I;
                 tL_messageService.unread = true;
                 tL_messageService.out = true;
@@ -737,12 +737,12 @@ public final class tw2 extends e implements ov7, iu5 {
                 tL_messageActionSuggestProfilePhoto.video = z;
                 tL_messageActionSuggestProfilePhoto.photo.file_reference = new byte[0];
                 ArrayList arrayList2 = new ArrayList();
-                bb7 bb7Var = new bb7(this.currentAccount, tL_messageService, false, false);
-                this.a0 = bb7Var;
-                arrayList2.add(bb7Var);
+                db7 db7Var = new db7(this.currentAccount, tL_messageService, false, false);
+                this.a0 = db7Var;
+                arrayList2.add(db7Var);
                 new ArrayList().add(tL_messageService);
-                mj7.s1(this.currentAccount).A5(0, this.I, arrayList2);
-                getMessagesController().p4.put(tL_messageService.local_id, ju5Var);
+                oj7.s1(this.currentAccount).A5(0, this.I, arrayList2);
+                getMessagesController().p4.put(tL_messageService.local_id, lu5Var);
             }
         } else {
             TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
@@ -763,9 +763,9 @@ public final class tw2 extends e implements ov7, iu5 {
                 ArrayList arrayList3 = new ArrayList();
                 arrayList3.add(X1);
                 getMessagesStorage().q1(arrayList3, null, false, true);
-                getNotificationCenter().k(sv7.e0, new Object[0]);
-                sv7 notificationCenter = getNotificationCenter();
-                int i2 = mj7.w5;
+                getNotificationCenter().k(uv7.e0, new Object[0]);
+                uv7 notificationCenter = getNotificationCenter();
+                int i2 = oj7.w5;
                 notificationCenter.k(2, 2);
             }
             i0(this.R, photoSize2.location, inputFile, inputFile2, videoSize, d, this.T);
@@ -774,23 +774,23 @@ public final class tw2 extends e implements ov7, iu5 {
         l0();
     }
 
-    @Override // iu5
-    public final zl8 getCloseIntoObject() {
+    @Override // ku5
+    public final bm8 getCloseIntoObject() {
         return null;
     }
 
-    @Override // iu5
+    @Override // ku5
     public final String getInitialSearchString() {
         return null;
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final eg9 getListViewForSimpleGlass() {
+    public final gg9 getListViewForSimpleGlass() {
         return this.X;
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final ayb getResourceProvider() {
+    public final cyb getResourceProvider() {
         return this.r;
     }
 
@@ -807,7 +807,7 @@ public final class tw2 extends e implements ov7, iu5 {
             TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
             ArrayList<TLRPC.PhotoSize> arrayList = tL_photos_photo.photo.sizes;
             TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
-            TLRPC.UserFull Y1 = mj7.s1(this.currentAccount).Y1(this.I);
+            TLRPC.UserFull Y1 = oj7.s1(this.currentAccount).Y1(this.I);
             if (Y1 != null) {
                 Y1.personal_photo = tL_photos_photo.photo;
                 Y1.flags |= TLObject.FLAG_21;
@@ -824,11 +824,11 @@ public final class tw2 extends e implements ov7, iu5 {
                     StringBuilder sb = new StringBuilder();
                     sb.append(fileLocation.volume_id);
                     sb.append("_");
-                    String k = qs9.k(sb, fileLocation.local_id, "@50_50");
+                    String k = ss9.k(sb, fileLocation.local_id, "@50_50");
                     StringBuilder sb2 = new StringBuilder();
                     sb2.append(x.location.volume_id);
                     sb2.append("_");
-                    st5.z().P(k, qs9.k(sb2, x.location.local_id, "@50_50"), tt5.l(this.currentAccount, 1, X1));
+                    ut5.z().P(k, ss9.k(sb2, x.location.local_id, "@50_50"), vt5.l(this.currentAccount, 1, X1));
                 }
                 if (x2 != null && fileLocation2 != null) {
                     xf4.H(this.currentAccount);
@@ -836,18 +836,18 @@ public final class tw2 extends e implements ov7, iu5 {
                     xf4.H(this.currentAccount);
                     xf4.L(fileLocation2, null, true, true).renameTo(L2);
                 }
-                ki8.a(tL_photos_photo.photo, X1, true);
+                mi8.a(tL_photos_photo.photo, X1, true);
                 ArrayList arrayList2 = new ArrayList();
                 arrayList2.add(X1);
                 getMessagesStorage().q1(arrayList2, null, false, true);
                 getMessagesController().U0(this.I);
-                getNotificationCenter().k(sv7.e0, new Object[0]);
+                getNotificationCenter().k(uv7.e0, new Object[0]);
                 getNotificationCenter().k(2, 2);
                 if (getParentActivity() != null) {
                     if (i == 2) {
-                        m41.b0(this).V(arrayList2, bm.V2(ii6.a0("UserCustomPhotoSeted", null, 2131743301, X1.first_name)), null, null).j();
+                        m41.b0(this).V(arrayList2, bm.V2(ki6.a0("UserCustomPhotoSeted", null, 2131743301, X1.first_name)), null, null).j();
                     } else {
-                        m41.b0(this).V(arrayList2, bm.V2(ii6.a0("UserCustomPhotoSeted", null, 2131743301, X1.first_name)), null, null).j();
+                        m41.b0(this).V(arrayList2, bm.V2(ki6.a0("UserCustomPhotoSeted", null, 2131743301, X1.first_name)), null, null).j();
                     }
                 }
             }
@@ -944,11 +944,11 @@ public final class tw2 extends e implements ov7, iu5 {
         boolean isEmpty = TextUtils.isEmpty(c0());
         TextView textView = this.f;
         if (isEmpty) {
-            textView.setText(ii6.M0(2131748121, null));
+            textView.setText(ki6.M0(2131748121, null));
         } else {
-            textView.setText(wf8.g().f("+" + c0()));
+            textView.setText(yf8.g().f("+" + c0()));
         }
-        this.h.setText(ii6.d0(this.currentAccount, X1, null, null));
+        this.h.setText(ki6.d0(this.currentAccount, X1, null, null));
         if (this.R == null) {
             mf0 mf0Var = this.e;
             ad0 ad0Var = new ad0(0, X1);
@@ -965,7 +965,7 @@ public final class tw2 extends e implements ov7, iu5 {
         TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
         TLRPC.UserProfilePhoto userProfilePhoto = X1.photo;
         if (userProfilePhoto != null && userProfilePhoto.personal && (photo = this.U) != null) {
-            this.V.n(tt5.i(xf4.x(photo.sizes, 1000, false, null, false), this.U), "50_50", this.n, null);
+            this.V.n(vt5.i(xf4.x(photo.sizes, 1000, false, null, false), this.U), "50_50", this.n, null);
         }
         ad0 ad0Var = this.n;
         if (ad0Var == null) {
@@ -977,28 +977,28 @@ public final class tw2 extends e implements ov7, iu5 {
         if (fileLocation == null) {
             mf0Var.g(X1, ad0Var);
         } else {
-            mf0Var.n(tt5.e(fileLocation), "50_50", this.n, getMessagesController().X1(Long.valueOf(this.I)));
+            mf0Var.n(vt5.e(fileLocation), "50_50", this.n, getMessagesController().X1(Long.valueOf(this.I)));
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
         getNotificationCenter().b(this, 2);
-        getNotificationCenter().b(this, sv7.h3);
+        getNotificationCenter().b(this, uv7.h3);
         this.I = getArguments().getLong("user_id", 0L);
         this.M = getArguments().getString("phone");
         this.N = getArguments().getString("first_name_card");
         this.O = getArguments().getString("last_name_card");
         this.J = getArguments().getBoolean("addContact", false);
         this.K = getArguments().getBoolean("focus_notes", false);
-        this.L = mj7.s1(this.currentAccount).Z3.getBoolean("dialog_bar_exception" + this.I, false);
+        this.L = oj7.s1(this.currentAccount).Z3.getBoolean("dialog_bar_exception" + this.I, false);
         TLRPC.User X1 = this.I != 0 ? getMessagesController().X1(Long.valueOf(this.I)) : null;
-        ju5 ju5Var = this.Q;
-        if (ju5Var != null) {
-            ju5Var.a = this;
-            ju5Var.b = this;
+        lu5 lu5Var = this.Q;
+        if (lu5Var != null) {
+            lu5Var.a = this;
+            lu5Var.b = this;
         }
-        this.H = mj7.s1(this.currentAccount).U0(this.I);
+        this.H = oj7.s1(this.currentAccount).U0(this.I);
         return X1 != null && super.onFragmentCreate();
     }
 
@@ -1006,10 +1006,10 @@ public final class tw2 extends e implements ov7, iu5 {
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
         getNotificationCenter().n(this, 2);
-        getNotificationCenter().n(this, sv7.h3);
-        ju5 ju5Var = this.Q;
-        if (ju5Var != null) {
-            ju5Var.c();
+        getNotificationCenter().n(this, uv7.h3);
+        lu5 lu5Var = this.Q;
+        if (lu5Var != null) {
+            lu5Var.c();
         }
     }
 
@@ -1046,7 +1046,7 @@ public final class tw2 extends e implements ov7, iu5 {
         return true;
     }
 
-    @Override // iu5
+    @Override // ku5
     public final boolean y() {
         return false;
     }
@@ -1055,6 +1055,6 @@ public final class tw2 extends e implements ov7, iu5 {
         super(bundle);
         this.Y = false;
         this.Z = true;
-        this.Q = new ju5(0, true, true);
+        this.Q = new lu5(0, true, true);
     }
 }

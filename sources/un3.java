@@ -6,7 +6,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class un3 extends LinearLayout {
     Path a;
@@ -14,7 +14,7 @@ public final class un3 extends LinearLayout {
 
     @Override // android.widget.LinearLayout, android.view.View
     public final void onDraw(Canvas canvas) {
-        int v0 = eyb.v0(null, eyb.X5, false);
+        int v0 = gyb.v0(null, gyb.X5, false);
         Paint paint = this.b;
         if (paint.getColor() != v0) {
             paint.setColor(v0);

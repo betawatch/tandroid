@@ -3,9 +3,9 @@
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yf2 implements as8 {
+public final /* synthetic */ class yf2 implements cs8 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ViewGroup b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class yf2 implements as8 {
         this.b = viewGroup;
     }
 
-    @Override // as8
+    @Override // cs8
     public final void a(float f, float f2) {
         byte b = this.a;
         ViewGroup viewGroup = this.b;
@@ -29,7 +29,7 @@ public final /* synthetic */ class yf2 implements as8 {
                 zf2Var.b();
                 break;
             default:
-                ((lva) viewGroup).invalidate();
+                ((nva) viewGroup).invalidate();
                 break;
         }
     }

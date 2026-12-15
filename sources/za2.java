@@ -3,7 +3,7 @@
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class za2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -34,7 +34,7 @@ public final /* synthetic */ class za2 implements Runnable {
                 break;
             default:
                 fb2Var.e.setImageDrawable(fb2Var.r);
-                fb2Var.c0.o(R.drawable.msg_addphoto, ii6.M0(2131752171, "ChatSetPhotoOrVideo"), true);
+                fb2Var.c0.o(R.drawable.msg_addphoto, ki6.M0(2131752171, "ChatSetPhotoOrVideo"), true);
                 TLRPC.User user = fb2Var.D0;
                 if (user != null) {
                     user.photo = null;
@@ -42,7 +42,7 @@ public final /* synthetic */ class za2 implements Runnable {
                 }
                 fb2Var.P0 = true;
                 if (fb2Var.S0 == null) {
-                    fb2Var.S0 = new eb9(R.raw.camera_outline, bm.M(50.0f), bm.M(50.0f), false, null);
+                    fb2Var.S0 = new gb9(R.raw.camera_outline, bm.M(50.0f), bm.M(50.0f), false, null);
                 }
                 fb2Var.c0.e.setTranslationX(-bm.M(8.0f));
                 fb2Var.c0.e.setAnimation(fb2Var.S0);

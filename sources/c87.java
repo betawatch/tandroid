@@ -1,46 +1,90 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class c87 {
-    public final /* synthetic */ e a;
-    public final /* synthetic */ h87 b;
+public final class c87 extends pa4 {
+    public final kwa X;
+    public final /* synthetic */ j87 Y;
 
-    public c87(h87 h87Var, e eVar) {
-        this.b = h87Var;
-        this.a = eVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c87(j87 j87Var) {
+        super(100, false);
+        this.Y = j87Var;
+        this.X = new kwa();
     }
 
-    public final void a(boolean z) {
-        h87 h87Var = this.b;
-        x77 x77Var = h87Var.f;
-        if (h87Var.getNeededLayoutManager() != h87Var.getCurrentLayoutManager() && h87Var.a()) {
-            if (x77Var.N0 > 0) {
-                h87Var.P = true;
-                h87Var.o(false);
-                return;
+    @Override // pa4
+    public final kwa B1(int i) {
+        TLRPC.PhotoSize x;
+        z77 z77Var = this.Y.f;
+        kwa kwaVar = this.X;
+        int i2 = 0;
+        kwaVar.c = false;
+        if (i == 0) {
+            kwaVar.a = this.m;
+            kwaVar.b = r0.e.h;
+            kwaVar.c = true;
+            return kwaVar;
+        }
+        int i3 = i - 1;
+        if (z77Var.I() == null && z77Var.V == null) {
+            i = i3;
+        }
+        kwaVar.a = 0.0f;
+        kwaVar.b = 0.0f;
+        Object J = z77Var.J(i);
+        if (J instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) J;
+            TLRPC.Document document = botInlineResult.document;
+            if (document != null) {
+                TLRPC.PhotoSize x2 = xf4.x(document.thumbs, 90, false, null, false);
+                kwaVar.a = x2 != null ? x2.w : 100.0f;
+                kwaVar.b = x2 != null ? x2.h : 100.0f;
+                while (i2 < botInlineResult.document.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute = botInlineResult.document.attributes.get(i2);
+                    if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                        kwaVar.a = documentAttribute.w;
+                        kwaVar.b = documentAttribute.h;
+                        return kwaVar;
+                    }
+                    i2++;
+                }
+            } else if (botInlineResult.content != null) {
+                while (i2 < botInlineResult.content.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute2 = botInlineResult.content.attributes.get(i2);
+                    if ((documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        kwaVar.a = documentAttribute2.w;
+                        kwaVar.b = documentAttribute2.h;
+                        return kwaVar;
+                    }
+                    i2++;
+                }
+            } else if (botInlineResult.thumb != null) {
+                while (i2 < botInlineResult.thumb.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute3 = botInlineResult.thumb.attributes.get(i2);
+                    if ((documentAttribute3 instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute3 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        kwaVar.a = documentAttribute3.w;
+                        kwaVar.b = documentAttribute3.h;
+                        return kwaVar;
+                    }
+                    i2++;
+                }
+            } else {
+                TLRPC.Photo photo = botInlineResult.photo;
+                if (photo != null && (x = xf4.x(photo.sizes, bm.a1(false), false, null, false)) != null) {
+                    kwaVar.a = x.w;
+                    kwaVar.b = x.h;
+                }
             }
-            h87Var.b.setLayoutManager(h87Var.getNeededLayoutManager());
         }
-        if (z && !h87Var.a()) {
-            z = false;
-        }
-        h87Var.o((!z || x77Var.K() > 0) ? z : false);
+        return kwaVar;
     }
 
-    public final void b(boolean z) {
-        this.b.l(z);
-    }
-
-    public final void c() {
-        h87 h87Var = this.b;
-        g86 g86Var = h87Var.L;
-        if (h87Var.b.getLayoutManager() == h87Var.d || !h87Var.K) {
-            return;
-        }
-        bm.r(g86Var);
-        bm.g3(g86Var, this.a.getFragmentBeginToShow() ? 0L : 100L);
+    @Override // sg9
+    public final int z() {
+        z77 z77Var = this.Y.f;
+        return (z77Var.I() == null && z77Var.V == null) ? A() : A() - 1;
     }
 }

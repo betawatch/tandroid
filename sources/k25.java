@@ -1,56 +1,136 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k25 implements zmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u25 b;
+public final class k25 {
+    public final TLRPC.TL_premiumGiftOption a;
+    public final TLRPC.TL_premiumGiftCodeOption b;
+    public final TLRPC.TL_premiumGiftOption c;
+    public final TLRPC.TL_premiumGiftCodeOption d;
+    public int e;
+    public long f;
+    public long g;
+    public ux8 h;
 
-    public /* synthetic */ k25(u25 u25Var, byte b) {
-        this.a = b;
-        this.b = u25Var;
+    public k25(TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption, TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption2) {
+        this.a = null;
+        this.b = tL_premiumGiftCodeOption;
+        this.c = null;
+        this.d = ft8.B(tL_premiumGiftCodeOption2) ? tL_premiumGiftCodeOption2 : null;
     }
 
-    @Override // zmc
-    public final void a(Object obj) {
-        TL_account.TL_birthday tL_birthday;
-        byte b = this.a;
-        u25 u25Var = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).getClass();
-                u25Var.dismiss();
-                break;
-            case 1:
-                ArrayList arrayList = u25Var.d2;
-                arrayList.clear();
-                arrayList.addAll((List) obj);
-                break;
-            default:
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
-                updatebirthday.flags |= 1;
-                updatebirthday.birthday = tL_birthday2;
-                TLRPC.UserFull Y1 = mj7.s1(u25Var.a).Y1(glc.h(u25Var.a).e());
-                if (Y1 != null) {
-                    tL_birthday = Y1.birthday;
-                    Y1.flags2 |= 32;
-                    Y1.birthday = tL_birthday2;
-                } else {
-                    tL_birthday = null;
-                }
-                ConnectionsManager.getInstance(u25Var.a).sendRequest(updatebirthday, new oo0((Object) u25Var, (Object) Y1, (Object) tL_birthday, (byte) 27), 1024);
-                mj7.s1(u25Var.a).j2();
-                mj7.s1(u25Var.a).w4(0L, "BIRTHDAY_SETUP");
-                sv7.f(u25Var.a).k(sv7.u1, new Object[0]);
-                u25Var.e2.O(true);
-                break;
+    public final String a() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption == null) {
+            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+            if (tL_premiumGiftCodeOption != null && (o21.b() || tL_premiumGiftCodeOption.store_product == null)) {
+                return tL_premiumGiftCodeOption.currency;
+            }
+        } else if (o21.b() || tL_premiumGiftOption.store_product == null) {
+            return tL_premiumGiftOption.currency;
         }
+        ux8 ux8Var = this.h;
+        return ux8Var == null ? "" : ux8Var.a().c;
+    }
+
+    public final int b() {
+        if (this.e == 0) {
+            if (f() == 0) {
+                return 0;
+            }
+            if (this.g != 0) {
+                int f = (int) ((1.0d - (f() / this.g)) * 100.0d);
+                this.e = f;
+                if (f == 0) {
+                    this.e = -1;
+                }
+            }
+        }
+        return this.e;
+    }
+
+    public final String c() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption;
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption;
+        if (o21.b() || (((tL_premiumGiftOption = this.a) != null && tL_premiumGiftOption.store_product == null) || ((tL_premiumGiftCodeOption = this.b) != null && tL_premiumGiftCodeOption.store_product == null))) {
+            return mj0.h().e(e(), a());
+        }
+        if (this.h == null) {
+            return "";
+        }
+        mj0.h();
+        return mj0.f(a(), 6, e(), false);
+    }
+
+    public final int d() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.months;
+        }
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+        if (tL_premiumGiftCodeOption != null) {
+            return tL_premiumGiftCodeOption.months;
+        }
+        return 1;
+    }
+
+    public final long e() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption == null) {
+            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+            if (tL_premiumGiftCodeOption != null && (o21.b() || tL_premiumGiftCodeOption.store_product == null)) {
+                return tL_premiumGiftCodeOption.amount;
+            }
+        } else if (o21.b() || tL_premiumGiftOption.store_product == null) {
+            return tL_premiumGiftOption.amount;
+        }
+        ux8 ux8Var = this.h;
+        if (ux8Var == null) {
+            return 0L;
+        }
+        return ux8Var.a().b;
+    }
+
+    public final long f() {
+        if (this.f == 0) {
+            long e = e();
+            if (e != 0) {
+                this.f = e / d();
+            }
+        }
+        return this.f;
+    }
+
+    public final long g() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.c;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.amount;
+        }
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.d;
+        if (tL_premiumGiftCodeOption != null) {
+            return tL_premiumGiftCodeOption.amount;
+        }
+        return 0L;
+    }
+
+    public final String h() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.store_product;
+        }
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+        if (tL_premiumGiftCodeOption != null) {
+            return tL_premiumGiftCodeOption.store_product;
+        }
+        return null;
+    }
+
+    public k25(TLRPC.TL_premiumGiftOption tL_premiumGiftOption) {
+        this.a = tL_premiumGiftOption;
+        this.b = null;
+        this.c = null;
+        this.d = null;
     }
 }

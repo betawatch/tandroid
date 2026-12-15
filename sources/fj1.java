@@ -5,7 +5,7 @@ import java.util.List;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class fj1 implements ResultCallback {
     public final /* synthetic */ int a;
@@ -18,7 +18,7 @@ public final class fj1 implements ResultCallback {
 
     @Override // org.telegram.tgnet.ResultCallback
     public final void onComplete(Object obj) {
-        sv7.f(this.a).d(new i41(this, (List) obj, (byte) 25));
+        uv7.f(this.a).d(new i41(this, (List) obj, (byte) 25));
     }
 
     @Override // org.telegram.tgnet.ResultCallback

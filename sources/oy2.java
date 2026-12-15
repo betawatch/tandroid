@@ -10,7 +10,7 @@ import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class oy2 implements ny2, qy2 {
     public static oy2 g;
@@ -28,12 +28,12 @@ public final class oy2 implements ny2, qy2 {
         byte b = oy2Var.c;
         if (b < 0) {
             Locale locale = Locale.US;
-            hi6.j("source is out of range of [0, 5] (too low)");
+            ji6.j("source is out of range of [0, 5] (too low)");
             throw null;
         }
         if (b > 5) {
             Locale locale2 = Locale.US;
-            hi6.j("source is out of range of [0, 5] (too high)");
+            ji6.j("source is out of range of [0, 5] (too high)");
             throw null;
         }
         this.c = b;
@@ -103,9 +103,9 @@ public final class oy2 implements ny2, qy2 {
         CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) this.e;
         Iterator it = copyOnWriteArrayList.iterator();
         while (it.hasNext()) {
-            xr7 xr7Var = (xr7) it.next();
-            if (xr7Var.a.get() == null) {
-                copyOnWriteArrayList.remove(xr7Var);
+            zr7 zr7Var = (zr7) it.next();
+            if (zr7Var.a.get() == null) {
+                copyOnWriteArrayList.remove(zr7Var);
             }
         }
         synchronized (this.f) {
@@ -116,8 +116,8 @@ public final class oy2 implements ny2, qy2 {
             this.c = i;
             Iterator it2 = ((CopyOnWriteArrayList) this.e).iterator();
             while (it2.hasNext()) {
-                xr7 xr7Var2 = (xr7) it2.next();
-                xr7Var2.b.execute(new da7(xr7Var2, (byte) 11));
+                zr7 zr7Var2 = (zr7) it2.next();
+                zr7Var2.b.execute(new da7(zr7Var2, (byte) 12));
             }
         }
     }
@@ -158,7 +158,7 @@ public final class oy2 implements ny2, qy2 {
         this.e = new CopyOnWriteArrayList();
         this.f = new Object();
         this.c = (byte) 0;
-        a.execute(new gl7(this, context, (byte) 4));
+        a.execute(new il7(this, context, (byte) 4));
     }
 
     public /* synthetic */ oy2() {

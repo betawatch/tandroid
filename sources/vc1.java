@@ -9,7 +9,7 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vc1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -40,9 +40,9 @@ public final /* synthetic */ class vc1 implements Runnable {
                         valueAnimator.cancel();
                         dd1Var.q0 = null;
                     }
-                    zmc zmcVar = dd1Var.k0;
-                    if (zmcVar != null) {
-                        zmcVar.a(Boolean.valueOf(z));
+                    cnc cncVar = dd1Var.k0;
+                    if (cncVar != null) {
+                        cncVar.a(Boolean.valueOf(z));
                     }
                     dd1Var.d(z);
                     if (z) {
@@ -89,7 +89,7 @@ public final /* synthetic */ class vc1 implements Runnable {
                     if (!z) {
                         xc1Var.getEditText().j(false, true);
                         break;
-                    } else if (hoa.o() >= 1 && !ze6.f()) {
+                    } else if (joa.o() >= 1 && !bf6.f()) {
                         Bitmap bitmap = dd1Var.r0;
                         if (bitmap == null) {
                             bitmap = Bitmap.createBitmap((int) (frameLayout.getWidth() / 12.0f), (int) (frameLayout.getHeight() / 12.0f), Bitmap.Config.ARGB_8888);

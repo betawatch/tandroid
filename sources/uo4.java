@@ -4,26 +4,26 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class uo4 extends r7a {
+public abstract class uo4 extends t7a {
     public final boolean d;
 
     public uo4(boolean z) {
         this.d = z;
     }
 
-    @Override // r7a
+    @Override // t7a
     public final boolean a() {
         return k() > j();
     }
 
-    @Override // r7a
+    @Override // t7a
     public final boolean b() {
         return k() < i();
     }
 
-    @Override // r7a
+    @Override // t7a
     public final void c(boolean z) {
         float h = h();
         if (z) {
@@ -32,7 +32,7 @@ public abstract class uo4 extends r7a {
         l(Math.min(i(), Math.max(j(), k() + h)));
     }
 
-    @Override // r7a
+    @Override // t7a
     public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
         super.e(view, accessibilityNodeInfo);
         if (this.d) {
@@ -41,7 +41,7 @@ public abstract class uo4 extends r7a {
         }
     }
 
-    @Override // r7a
+    @Override // t7a
     public final boolean g(View view, int i, Bundle bundle) {
         if (super.g(view, i, bundle)) {
             return true;

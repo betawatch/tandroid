@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class t02 extends sd0 {
     public final /* synthetic */ byte e;
@@ -19,11 +19,11 @@ public final class t02 extends sd0 {
     public final void invalidate() {
         switch (this.e) {
             case 1:
-                if (!cp5.c) {
+                if (!ep5.c) {
                     super.invalidate();
                     break;
                 } else {
-                    cp5.b.add(this);
+                    ep5.b.add(this);
                     break;
                 }
             default:
@@ -48,8 +48,8 @@ public final class t02 extends sd0 {
     public final void invalidate(int i, int i2, int i3, int i4) {
         switch (this.e) {
             case 1:
-                if (cp5.c) {
-                    cp5.b.add(this);
+                if (ep5.c) {
+                    ep5.b.add(this);
                     break;
                 } else {
                     super.invalidate(i, i2, i3, i4);

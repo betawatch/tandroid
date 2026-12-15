@@ -2,7 +2,7 @@
 
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class s92 implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,18 +20,18 @@ public final /* synthetic */ class s92 implements Runnable {
         switch (b) {
             case 0:
                 AtomicReference atomicReference = aa2Var.n;
-                wva wvaVar = (wva) atomicReference.get();
-                if (wvaVar != null) {
-                    aa2Var.removeView(wvaVar);
+                yva yvaVar = (yva) atomicReference.get();
+                if (yvaVar != null) {
+                    aa2Var.removeView(yvaVar);
                     atomicReference.set(null);
                     break;
                 }
                 break;
             case 1:
                 AtomicReference atomicReference2 = aa2Var.w;
-                wva wvaVar2 = (wva) atomicReference2.get();
-                if (wvaVar2 != null) {
-                    aa2Var.removeView(wvaVar2);
+                yva yvaVar2 = (yva) atomicReference2.get();
+                if (yvaVar2 != null) {
+                    aa2Var.removeView(yvaVar2);
                     atomicReference2.set(null);
                     if (!aa2Var.b) {
                         aa2Var.setClipChildren(true);

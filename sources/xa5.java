@@ -1,82 +1,114 @@
 // default package
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class xa5 implements zmc {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final /* synthetic */ class xa5 implements vmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ib5 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
     public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
 
-    public /* synthetic */ xa5(fb5 fb5Var, bb5 bb5Var, m85 m85Var, boolean z, z85 z85Var) {
-        this.c = fb5Var;
-        this.d = bb5Var;
-        this.e = m85Var;
-        this.b = z;
-        this.f = z85Var;
+    public /* synthetic */ xa5(ib5 ib5Var, Object obj, long j, int i, byte b) {
+        this.a = b;
+        this.b = ib5Var;
+        this.e = obj;
+        this.c = j;
+        this.d = i;
     }
 
-    @Override // zmc
-    public final void a(Object obj) {
+    @Override // vmc
+    public final void a(Object obj, Object obj2) {
+        final long j;
+        final int i;
+        final TL_wallet.tonConnectRequest tonconnectrequest;
+        TL_wallet.tonConnectSession tonconnectsession;
         byte b = this.a;
-        Object obj2 = this.f;
         Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
         switch (b) {
             case 0:
-                fb5 fb5Var = (fb5) obj5;
-                bb5 bb5Var = (bb5) obj4;
-                m85 m85Var = (m85) obj3;
-                z85 z85Var = (z85) obj2;
-                byte[] bArr = (byte[]) obj;
-                if (!fb5Var.i(bb5Var) && fb5Var.A(bb5Var)) {
-                    TL_wallet.tonConnectClaimRequest tonconnectclaimrequest = new TL_wallet.tonConnectClaimRequest();
-                    tonconnectclaimrequest.session_id = bb5Var.a.id;
-                    tonconnectclaimrequest.msg_id = bb5Var.b;
-                    tonconnectclaimrequest.app_request_id = bb5Var.d;
-                    boolean z = this.b;
-                    tonconnectclaimrequest.declined = z;
-                    tonconnectclaimrequest.challenge_answer = bArr;
-                    fb5Var.f.sendRequestTyped(tonconnectclaimrequest, new tc((byte) 0), new wa5(fb5Var, bArr, bb5Var, m85Var, z, z85Var));
-                    break;
-                } else {
-                    if (bArr != null) {
-                        Arrays.fill(bArr, (byte) 0);
+                final na5 na5Var = (na5) obj3;
+                final TL_wallet.tonConnectPending tonconnectpending = (TL_wallet.tonConnectPending) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                final ib5 ib5Var = this.b;
+                c cVar = ib5Var.b;
+                if (tL_error == null && tonconnectpending != null) {
+                    ArrayList<TL_wallet.tonConnectRequest> arrayList = tonconnectpending.requests;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (true) {
+                        j = this.c;
+                        i = this.d;
+                        if (i2 < size) {
+                            TL_wallet.tonConnectRequest tonconnectrequest2 = arrayList.get(i2);
+                            i2++;
+                            TL_wallet.tonConnectRequest tonconnectrequest3 = tonconnectrequest2;
+                            if (tonconnectrequest3.session_id == j && tonconnectrequest3.msg_id == i) {
+                                tonconnectrequest = tonconnectrequest3;
+                            }
+                        } else {
+                            tonconnectrequest = null;
+                        }
                     }
-                    m85Var.a("Request expired or wallet changed");
+                    if (tonconnectrequest != null && (tonconnectsession = tonconnectpending.session) != null && tonconnectsession.id == j && tonconnectrequest.expires > ib5Var.f.getCurrentTime()) {
+                        final String y = cVar.y();
+                        final byte[] bArr = cVar.E() != null ? (byte[]) cVar.E().clone() : null;
+                        cVar.F(true, false, false, new vmc() { // from class: ya5
+                            @Override // vmc
+                            public final void a(Object obj4, Object obj5) {
+                                ib5 ib5Var2 = ib5.this;
+                                na5 na5Var2 = na5Var;
+                                TL_wallet.tonConnectPending tonconnectpending2 = tonconnectpending;
+                                TL_wallet.tonConnectRequest tonconnectrequest4 = tonconnectrequest;
+                                String str = y;
+                                byte[] bArr2 = bArr;
+                                long j2 = j;
+                                int i3 = i;
+                                b95 b95Var = (b95) obj4;
+                                String str2 = (String) obj5;
+                                ib5Var2.getClass();
+                                if (b95Var != null && str2 == null) {
+                                    b95 b2 = b95Var.b();
+                                    Utilities.e.b(new mt0(ib5Var2, tonconnectpending2, tonconnectrequest4, b2, str, bArr2, new xg2(b2, na5Var2, (byte) 23), j2, i3));
+                                } else {
+                                    ib5Var2.h = false;
+                                    if (str2 == null) {
+                                        str2 = "Recovery phrase is unavailable";
+                                    }
+                                    na5Var2.a(null, str2);
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        ib5Var.h = false;
+                        na5Var.a(null, "This request has expired or has already been answered");
+                        break;
+                    }
+                } else {
+                    ib5Var.h = false;
+                    na5Var.a(null, ib5.z(tL_error, "getPending"));
                     break;
                 }
+                break;
             default:
-                t4b t4bVar = (t4b) obj5;
-                u11 u11Var = (u11) obj4;
-                Runnable runnable = (Runnable) obj3;
-                de deVar = (de) obj2;
-                if (!((Boolean) obj).booleanValue()) {
-                    u11Var.c(false);
-                    deVar.dismiss();
-                    runnable.run();
+                cnc cncVar = (cnc) obj3;
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (tL_error2 != null || !(bool instanceof TLRPC.TL_boolTrue)) {
+                    cncVar.a(ib5.z(tL_error2, "closeSession"));
                     break;
                 } else {
-                    glc h = glc.h(t4bVar.a);
-                    h.y = null;
-                    h.u(false);
-                    t4bVar.W1(this.b, u11Var, runnable);
+                    this.b.d(this.d, this.c, cncVar);
                     break;
                 }
+                break;
         }
-    }
-
-    public /* synthetic */ xa5(t4b t4bVar, boolean z, u11 u11Var, Runnable runnable, de deVar) {
-        this.c = t4bVar;
-        this.b = z;
-        this.d = u11Var;
-        this.e = runnable;
-        this.f = deVar;
     }
 }

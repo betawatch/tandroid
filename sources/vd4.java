@@ -13,9 +13,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public class vd4 extends ViewGroup implements ov7 {
+public class vd4 extends ViewGroup implements qv7 {
     public static View P;
     public static final int Q = bm.M(20.0f);
     public int E;
@@ -29,7 +29,7 @@ public class vd4 extends ViewGroup implements ov7 {
     public String M;
     public String N;
     public boolean O;
-    public final ayb a;
+    public final cyb a;
     public final int b;
     public final TextView c;
     public final ArrayList d;
@@ -43,14 +43,14 @@ public class vd4 extends ViewGroup implements ov7 {
     public int x;
     public int y;
 
-    public vd4(int i, ayb aybVar, Context context) {
+    public vd4(int i, cyb cybVar, Context context) {
         super(context);
         this.d = new ArrayList();
         this.e = new ArrayList();
         this.G = 1.0f;
         this.H = -1;
         this.I = 1.0f;
-        this.a = aybVar;
+        this.a = cybVar;
         this.b = i;
         setWillNotDraw(false);
         TextView textView = new TextView(context);
@@ -59,7 +59,7 @@ public class vd4 extends ViewGroup implements ov7 {
         textView.setTypeface(bm.o());
         textView.setIncludeFontPadding(false);
         textView.setGravity(1);
-        gzb.X(textView, eyb.A6, aybVar);
+        izb.X(textView, gyb.A6, cybVar);
         addView(textView);
     }
 
@@ -93,8 +93,8 @@ public class vd4 extends ViewGroup implements ov7 {
         setSubtitle(null);
         if (!TextUtils.equals(this.N, td4Var.g)) {
             this.N = td4Var.g;
-            zs7 zs7Var = td4Var.e;
-            setArt(zs7Var != null ? (View) zs7Var.a(getContext()) : null);
+            bt7 bt7Var = td4Var.e;
+            setArt(bt7Var != null ? (View) bt7Var.a(getContext()) : null);
         }
         setClose(td4Var.h);
         b();
@@ -143,7 +143,7 @@ public class vd4 extends ViewGroup implements ov7 {
                         qd4Var.setCompoundDrawablesRelative(ny3Var2, null, null, null);
                         qd4Var.setCompoundDrawablePadding(bm.M(5.0f));
                     }
-                    t9f.a(qd4Var);
+                    v9f.a(qd4Var);
                     qd4Var.setContentDescription(m);
                     this.d.add(qd4Var);
                     addView(qd4Var);
@@ -176,7 +176,7 @@ public class vd4 extends ViewGroup implements ov7 {
             qd4Var2.setPadding(bm.M(ny3Var2 == null ? 8.0f : 11.0f), 0, bm.M(11.0f), 0);
             if (ny3Var2 != null) {
             }
-            t9f.a(qd4Var2);
+            v9f.a(qd4Var2);
             qd4Var2.setContentDescription(m2);
             this.d.add(qd4Var2);
             addView(qd4Var2);
@@ -221,7 +221,7 @@ public class vd4 extends ViewGroup implements ov7 {
         arrayList2.clear();
     }
 
-    @Override // ov7
+    @Override // qv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         ArrayList arrayList = this.d;
         int size = arrayList.size();
@@ -249,12 +249,12 @@ public class vd4 extends ViewGroup implements ov7 {
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        sv7.e().b(this, sv7.n4);
+        uv7.e().b(this, uv7.n4);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
-        sv7.e().n(this, sv7.n4);
+        uv7.e().n(this, uv7.n4);
         ValueAnimator valueAnimator = this.K;
         if (valueAnimator != null) {
             valueAnimator.end();
@@ -267,7 +267,7 @@ public class vd4 extends ViewGroup implements ov7 {
         if (this.O) {
             return;
         }
-        canvas.drawLine(bm.M(14.0f), getHeight() - 1, getWidth() - bm.M(14.0f), getHeight() - 1, eyb.h0);
+        canvas.drawLine(bm.M(14.0f), getHeight() - 1, getWidth() - bm.M(14.0f), getHeight() - 1, gyb.h0);
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -308,7 +308,7 @@ public class vd4 extends ViewGroup implements ov7 {
             while (i5 < size) {
                 int measuredWidth2 = ((qd4) arrayList.get(i5)).getMeasuredWidth();
                 if (i12 != 0) {
-                    measuredWidth2 = qs9.v(5.0f, i12, measuredWidth2);
+                    measuredWidth2 = ss9.v(5.0f, i12, measuredWidth2);
                 }
                 if (i12 > 0 && measuredWidth2 > M2) {
                     break;
@@ -316,13 +316,13 @@ public class vd4 extends ViewGroup implements ov7 {
                 i5++;
                 i12 = measuredWidth2;
             }
-            int i13 = this.O ? ii6.a0 ? (width - i9) - i12 : i9 : (width - i12) / 2;
+            int i13 = this.O ? ki6.a0 ? (width - i9) - i12 : i9 : (width - i12) / 2;
             int i14 = i11;
             while (i14 < i5) {
-                View view3 = (View) arrayList.get(ii6.a0 ? ((i11 + i5) - 1) - i14 : i14);
+                View view3 = (View) arrayList.get(ki6.a0 ? ((i11 + i5) - 1) - i14 : i14);
                 float f2 = f;
                 view3.layout(i13, i10, view3.getMeasuredWidth() + i13, bm.M(f2) + i10);
-                i13 = qs9.v(5.0f, view3.getMeasuredWidth(), i13);
+                i13 = ss9.v(5.0f, view3.getMeasuredWidth(), i13);
                 i14++;
                 f = f2;
             }
@@ -343,9 +343,9 @@ public class vd4 extends ViewGroup implements ov7 {
         }
         int i17 = (width - i15) / 2;
         for (int i18 = 0; i18 < arrayList2.size(); i18++) {
-            View view4 = (View) arrayList2.get(ii6.a0 ? (arrayList2.size() - 1) - i18 : i18);
+            View view4 = (View) arrayList2.get(ki6.a0 ? (arrayList2.size() - 1) - i18 : i18);
             view4.layout(i17, this.E, view4.getMeasuredWidth() + i17, view4.getMeasuredHeight() + this.E);
-            i17 = qs9.v(8.0f, view4.getMeasuredWidth(), i17);
+            i17 = ss9.v(8.0f, view4.getMeasuredWidth(), i17);
         }
     }
 
@@ -391,7 +391,7 @@ public class vd4 extends ViewGroup implements ov7 {
         this.s = M4;
         int measuredHeight = textView2.getMeasuredHeight();
         this.w = measuredHeight;
-        int v = qs9.v(5.0f, measuredHeight, M4);
+        int v = ss9.v(5.0f, measuredHeight, M4);
         if (this.O) {
             this.w = 0;
             v = bm.M(10.0f);
@@ -418,7 +418,7 @@ public class vd4 extends ViewGroup implements ov7 {
                 v = bm.M(34.0f) + v;
                 i4 = 0;
             }
-            i4 = qs9.v(5.0f, qd4Var.getMeasuredWidth(), i4);
+            i4 = ss9.v(5.0f, qd4Var.getMeasuredWidth(), i4);
             f2 = f3;
         }
         float f4 = f2;
@@ -501,9 +501,9 @@ public class vd4 extends ViewGroup implements ov7 {
             imageView2.setScaleType(ImageView.ScaleType.FIT_CENTER);
             this.n.setImageResource(R.drawable.msg_close);
             this.n.setPadding(bm.M(6.0f), bm.M(6.0f), bm.M(6.0f), bm.M(6.0f));
-            gzb.s(this.n, eyb.s6, this.a, PorterDuff.Mode.SRC_IN);
-            this.n.setBackground(wxb.c(null, wxb.b(eyb.v0(null, wxb.a, false))));
-            this.n.setContentDescription(ii6.M0(2131752000, null));
+            izb.s(this.n, gyb.s6, this.a, PorterDuff.Mode.SRC_IN);
+            this.n.setBackground(yxb.c(null, yxb.b(gyb.v0(null, yxb.a, false))));
+            this.n.setContentDescription(ki6.M0(2131752000, null));
             addView(this.n);
         }
         this.n.setVisibility(0);
@@ -527,7 +527,7 @@ public class vd4 extends ViewGroup implements ov7 {
             this.f.setGravity(1);
             this.f.setLineSpacing(bm.M(1.5f), 1.0f);
             this.f.setIncludeFontPadding(false);
-            gzb.X(this.f, eyb.s6, this.a);
+            izb.X(this.f, gyb.s6, this.a);
             addView(this.f);
         }
         this.f.setVisibility(0);

@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ps3 implements z59 {
+public final class ps3 implements b69 {
     public static final Object c = new Object();
-    public volatile z59 a;
+    public volatile b69 a;
     public volatile Object b;
 
-    public static z59 a(z59 z59Var) {
-        if (z59Var instanceof ps3) {
-            return z59Var;
+    public static b69 a(b69 b69Var) {
+        if (b69Var instanceof ps3) {
+            return b69Var;
         }
         ps3 ps3Var = new ps3();
         ps3Var.b = c;
-        ps3Var.a = z59Var;
+        ps3Var.a = b69Var;
         return ps3Var;
     }
 
-    @Override // a69
+    @Override // c69
     public final Object get() {
         Object obj;
         Object obj2 = this.b;

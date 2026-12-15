@@ -1,106 +1,111 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ni8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
+public final class ni8 extends g74 {
+    public final Paint n;
+    private Path r;
 
-    public /* synthetic */ ni8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    public ni8(oi8 oi8Var, Context context) {
+        super(oi8Var, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                photoViewer.i3.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.f9;
-                CropAreaView cropAreaView = photoViewer.D1.b.a;
-                float U1 = bm.U1(photoViewer.Z5, photoViewer.d6, photoViewer.k6);
-                float U12 = bm.U1(photoViewer.W5, photoViewer.b6, photoViewer.k6);
-                float U13 = bm.U1(photoViewer.X5, photoViewer.c6, photoViewer.k6);
-                cropAreaView.o0 = 0.0f;
-                cropAreaView.p0 = U1;
-                cropAreaView.q0 = U12;
-                cropAreaView.r0 = U13;
-                cropAreaView.invalidate();
-                break;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.f9;
-                photoViewer.M1.p0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.f9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.f9;
-                photoViewer.D2();
-                break;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.f9;
-                photoViewer.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 6:
-                Drawable[] drawableArr7 = PhotoViewer.f9;
-                zk8 zk8Var = photoViewer.M1;
-                if (zk8Var != null) {
-                    zk8Var.E0.invalidate();
-                    break;
-                }
-                break;
-            case 7:
-                Drawable[] drawableArr8 = PhotoViewer.f9;
-                photoViewer.M1.p0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 8:
-                Drawable[] drawableArr9 = PhotoViewer.f9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 9:
-                Drawable[] drawableArr10 = PhotoViewer.f9;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.Y5 = floatValue;
-                zk8 zk8Var2 = photoViewer.M1;
-                if (zk8Var2 != null && Math.abs(floatValue - zk8Var2.y1) > 0.1f) {
-                    zk8Var2.y1 = floatValue;
-                    zk8Var2.r0(zk8Var2.j0, zk8Var2.k0, zk8Var2.l0, zk8Var2.o0, zk8Var2.p0);
-                }
-                photoViewer.f0.invalidate();
-                break;
-            case 10:
-                Drawable[] drawableArr11 = PhotoViewer.f9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.H0();
-                break;
-            case 11:
-                Drawable[] drawableArr12 = PhotoViewer.f9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 12:
-                Drawable[] drawableArr13 = PhotoViewer.f9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 13:
-                Drawable[] drawableArr14 = PhotoViewer.f9;
-                photoViewer.X0[0].e(1, ((Float) valueAnimator.getAnimatedValue()).floatValue(), false);
-                break;
-            default:
-                Drawable[] drawableArr15 = PhotoViewer.f9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
+    @Override // g74
+    public final int a(float f, float f2) {
+        float M = bm.M(1.0f);
+        float M2 = bm.M(19.5f);
+        float f3 = M + M2;
+        float f4 = f3 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f4;
+        float measuredHeight = getMeasuredHeight() - f4;
+        float f5 = (measuredHeight / 2.0f) + f3;
+        if (f > f3 - M2 && f2 > f5 - M2 && f < f3 + M2 && f2 < f5 + M2) {
+            return 1;
         }
+        float f6 = f3 + measuredWidth;
+        if (f <= f6 - M2 || f2 <= f5 - M2 || f >= f6 + M2 || f2 >= f5 + M2) {
+            return (f <= f3 || f >= measuredWidth || f2 <= f3 || f2 >= measuredHeight) ? 0 : 3;
+        }
+        return 2;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
+        }
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        float M = bm.M(2.0f);
+        float O = bm.O(5.66f);
+        float M2 = M + O + bm.M(15.0f);
+        float f = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = bm.P;
+        float f2 = M2 + measuredWidth;
+        float f3 = M2 + measuredHeight;
+        rectF.set(M2, M2, f2, f3);
+        float M3 = bm.M(12.0f);
+        float min = Math.min(M3, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M3, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M2 + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M2 + f7;
+        rectF.set(M2, M2, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M2, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M2, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M2 + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M2, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M2, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), uv7.d4, 31);
+        float f12 = M2 + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M2, f12, M2, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (bm.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M2, f11, (O + bm.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

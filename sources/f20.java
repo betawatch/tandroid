@@ -16,7 +16,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class f20 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -49,7 +49,7 @@ public final /* synthetic */ class f20 implements View.OnClickListener {
                 }
                 break;
             case 3:
-                u25.a1(false, null);
+                w25.a1(false, null);
                 break;
             case 4:
                 ArrayList arrayList = ExternalActionActivity.y;
@@ -60,17 +60,17 @@ public final /* synthetic */ class f20 implements View.OnClickListener {
             case 7:
                 float[] fArr = FragmentContextView.W0;
                 MediaController y = MediaController.y();
-                vpc vpcVar = y.F0;
-                if (vpcVar != null) {
-                    vpcVar.r0(false);
+                xpc xpcVar = y.F0;
+                if (xpcVar != null) {
+                    xpcVar.r0(false);
                 }
                 y.l0();
                 y.h();
-                bb7 bb7Var = y.v0;
-                if (bb7Var != null) {
-                    sv7 f = sv7.f(bb7Var.K1);
-                    bb7 bb7Var2 = y.v0;
-                    f.k(sv7.i2, Integer.valueOf(bb7Var2 != null ? bb7Var2.f1() : 0));
+                db7 db7Var = y.v0;
+                if (db7Var != null) {
+                    uv7 f = uv7.f(db7Var.K1);
+                    db7 db7Var2 = y.v0;
+                    f.k(uv7.i2, Integer.valueOf(db7Var2 != null ? db7Var2.f1() : 0));
                     break;
                 }
                 break;
@@ -83,14 +83,14 @@ public final /* synthetic */ class f20 implements View.OnClickListener {
             case 10:
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    S.presentFragment(new k1d());
+                    S.presentFragment(new m1d());
                     break;
                 }
                 break;
             case 11:
                 e S2 = LaunchActivity.S();
                 if (S2 != null) {
-                    S2.presentFragment(new k1d());
+                    S2.presentFragment(new m1d());
                     break;
                 }
                 break;
@@ -115,7 +115,7 @@ public final /* synthetic */ class f20 implements View.OnClickListener {
             default:
                 VoIPService sharedInstance = VoIPService.getSharedInstance();
                 if (sharedInstance == null) {
-                    pvc.b();
+                    rvc.b();
                     break;
                 } else {
                     sharedInstance.hangUp();

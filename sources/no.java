@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class no extends cs2 implements Animatable {
     public final Context d;
@@ -158,15 +158,15 @@ public final class no extends cs2 implements Animatable {
                 String name = xmlPullParser.getName();
                 XmlResourceParser xmlResourceParser = null;
                 if ("animated-vector".equals(name)) {
-                    TypedArray d = fdf.d(resources, theme, attributeSet, af0.f);
+                    TypedArray d = hdf.d(resources, theme, attributeSet, af0.f);
                     int resourceId = d.getResourceId(0, 0);
                     if (resourceId != 0) {
-                        boc c = boc.c(resources, resourceId, theme);
+                        eoc c = eoc.c(resources, resourceId, theme);
                         c.h = false;
                         c.setCallback(this.e);
-                        boc bocVar = loVar.a;
-                        if (bocVar != null) {
-                            bocVar.setCallback(null);
+                        eoc eocVar = loVar.a;
+                        if (eocVar != null) {
+                            eocVar.setCallback(null);
                         }
                         loVar.a = c;
                     }
@@ -179,7 +179,7 @@ public final class no extends cs2 implements Animatable {
                         Context context = this.d;
                         if (context == null) {
                             obtainAttributes.recycle();
-                            trb.b("Context can't be null when inflating animators");
+                            vrb.b("Context can't be null when inflating animators");
                             return;
                         }
                         if (Build.VERSION.SDK_INT >= 24) {
@@ -194,7 +194,7 @@ public final class no extends cs2 implements Animatable {
                                     th = th;
                                 }
                                 try {
-                                    a = w1e.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
+                                    a = y1e.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
                                     animation.close();
                                 } catch (IOException e) {
                                     e = e;

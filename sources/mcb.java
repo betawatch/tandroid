@@ -1,36 +1,33 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class mcb extends AnimatorListenerAdapter {
+public final /* synthetic */ class mcb implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ncb b;
+    public final /* synthetic */ pcb b;
 
-    public /* synthetic */ mcb(ncb ncbVar, byte b) {
+    public /* synthetic */ mcb(pcb pcbVar, byte b) {
         this.a = b;
-        this.b = ncbVar;
+        this.b = pcbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ncb ncbVar = this.b;
+        pcb pcbVar = this.b;
         switch (b) {
             case 0:
-                ncbVar.E = 1.0f;
-                ncbVar.invalidate();
-                ncbVar.H = null;
+                pcbVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pcbVar.invalidate();
                 break;
             case 1:
-                ncbVar.m(((Float) ncbVar.w.getAnimatedValue()).floatValue());
-                ncbVar.w = null;
+                pcbVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                super.onAnimationEnd(animator);
-                ncbVar.G = null;
+                pcbVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pcbVar.invalidate();
                 break;
         }
     }

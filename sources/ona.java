@@ -1,159 +1,150 @@
 // default package
 
-import android.util.Pair;
-import java.util.Comparator;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ona implements Comparator {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class ona extends fg9 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public final wo6 e = new wo6();
+    public final /* synthetic */ wna f;
 
-    public /* synthetic */ ona(byte b) {
-        this.a = b;
+    public ona(wna wnaVar, Context context) {
+        this.f = wnaVar;
+        this.c = context;
+        E();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:93:0x016d, code lost:
-    
-        if (r9 > r3) goto L83;
-     */
-    /* JADX WARN: Type inference failed for: r3v0, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r9v24, types: [boolean] */
-    @Override // java.util.Comparator
+    @Override // fg9
+    public final boolean D(hh9 hh9Var) {
+        return hh9Var.f != 1;
+    }
+
+    public final void E() {
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        ArrayList arrayList = this.d;
+        arrayList.clear();
+        wo6 wo6Var = this.e;
+        wo6Var.b();
+        wna wnaVar = this.f;
+        long j = ilc.h(wnaVar.a).n;
+        if (wnaVar.Q1) {
+            nna nnaVar = new nna();
+            nnaVar.id = Long.MAX_VALUE;
+            arrayList.add(nnaVar);
+            wo6Var.k(nnaVar.id, nnaVar);
+        }
+        if (!oj7.s1(wnaVar.a).E.isEmpty()) {
+            TLRPC.Dialog dialog = (TLRPC.Dialog) oj7.s1(wnaVar.a).E.get(0);
+            arrayList.add(dialog);
+            wo6Var.k(dialog.id, dialog);
+        }
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = oj7.s1(wnaVar.a).y;
+        for (int i = 0; i < arrayList3.size(); i++) {
+            TLRPC.Dialog dialog2 = (TLRPC.Dialog) arrayList3.get(i);
+            if (dialog2 instanceof TLRPC.TL_dialog) {
+                long j2 = dialog2.id;
+                if (j2 != j && !si3.B(j2)) {
+                    if (si3.D(dialog2.id)) {
+                        if (dialog2.folder_id == 1) {
+                            arrayList2.add(dialog2);
+                        } else {
+                            arrayList.add(dialog2);
+                        }
+                        wo6Var.k(dialog2.id, dialog2);
+                    } else {
+                        TLRPC.Chat M0 = oj7.s1(wnaVar.a).M0(Long.valueOf(-dialog2.id));
+                        if (M0 != null && !bf2.r0(M0) && ((!M0.gigagroup || bf2.N(M0)) && (!bf2.T(M0) || M0.creator || (((tL_chatAdminRights = M0.admin_rights) != null && tL_chatAdminRights.post_messages) || M0.megagroup)))) {
+                            if (dialog2.folder_id == 1) {
+                                arrayList2.add(dialog2);
+                            } else {
+                                arrayList.add(dialog2);
+                            }
+                            wo6Var.k(dialog2.id, dialog2);
+                        }
+                    }
+                }
+            }
+        }
+        arrayList.addAll(arrayList2);
+        gw1 gw1Var = wnaVar.W1;
+        if (gw1Var != null) {
+            int i2 = gw1Var.a;
+            if (i2 == 1) {
+                ArrayList arrayList4 = new ArrayList(arrayList.subList(0, Math.min(4, arrayList.size())));
+                arrayList.clear();
+                arrayList.addAll(arrayList4);
+            } else if (i2 == 2) {
+                while (!arrayList.isEmpty() && arrayList.size() < 80) {
+                    arrayList.add((TLRPC.Dialog) o40.h(1, arrayList));
+                }
+            }
+        }
+        f();
+    }
+
+    @Override // lg9
+    public final int b() {
+        int size = this.d.size();
+        return size != 0 ? size + 1 : size;
+    }
+
+    @Override // lg9
+    public final int d(int i) {
+        return i == 0 ? 1 : 0;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:15:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001f  */
+    @Override // lg9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                int i = ((ina) obj).c;
-                int i2 = ((ina) obj2).c;
-                if (i < i2) {
-                    return 1;
-                }
-                return i > i2 ? -1 : 0;
-            case 1:
-                goa goaVar = (goa) obj;
-                goa goaVar2 = (goa) obj2;
-                goa goaVar3 = hoa.x1;
-                long j = goaVar3 == goaVar ? -200000L : 0L;
-                if (!goaVar.d) {
-                    j += 100000;
-                }
-                long j2 = goaVar3 == goaVar2 ? -200000L : 0L;
-                if (!goaVar2.d) {
-                    j2 += 100000;
-                }
-                return Long.compare(goaVar.b + j, goaVar2.b + j2);
-            case 2:
-                return ((rra) obj2).c - ((rra) obj).c;
-            case 3:
-                return ((wwa) obj).a - ((wwa) obj2).a;
-            case 4:
-                return Float.compare(((wwa) obj).c, ((wwa) obj2).c);
-            case 5:
-                return ((TL_stars.SavedStarGift) obj2).date - ((TL_stars.SavedStarGift) obj).date;
-            case 6:
-                return ((TL_stars.SavedStarGift) obj2).date - ((TL_stars.SavedStarGift) obj).date;
-            case 7:
-                return (int) (((w9b) obj2).d - ((w9b) obj).d);
-            case 8:
-                return (int) (((Long) obj2).longValue() - ((Long) obj).longValue());
-            case 9:
-                cyb cybVar = (cyb) obj;
-                cyb cybVar2 = (cyb) obj2;
-                if (!eyb.j1(cybVar)) {
-                    if (!eyb.j1(cybVar2)) {
-                        ?? r9 = cybVar.z;
-                        ?? r3 = cybVar2.z;
-                        if (r9 == r3) {
-                            int i3 = cybVar.a;
-                            int i4 = cybVar2.a;
-                            if (r9 != 0) {
-                                if (i3 <= i4) {
-                                    if (i3 >= i4) {
-                                        return 0;
-                                    }
-                                }
-                            } else if (i3 <= i4) {
-                                if (i3 >= i4) {
-                                    return 0;
-                                }
-                            }
-                        }
-                    }
-                    return 1;
-                }
-                return -1;
-            case 10:
-                dyb dybVar = (dyb) obj;
-                dyb dybVar2 = (dyb) obj2;
-                if (dybVar.b == null && dybVar.d == null) {
-                    return -1;
-                }
-                if (dybVar2.b == null && dybVar2.d == null) {
-                    return 1;
-                }
-                return dybVar.a.compareTo(dybVar2.a);
-            case 11:
-                return Integer.compare(((dyb) obj).W, ((dyb) obj2).W);
-            case 12:
-                return String.valueOf(rbf.c(((Integer) obj).intValue())).compareTo(String.valueOf(rbf.c(((Integer) obj2).intValue())));
-            case 13:
-                return (int) (((p2c) obj2).e - ((p2c) obj).e);
-            case 14:
-                return Long.compare(((TLRPC.PollAnswer) obj).shuffle_hash ^ Long.MIN_VALUE, ((TLRPC.PollAnswer) obj2).shuffle_hash ^ Long.MIN_VALUE);
-            case 15:
-                TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj;
-                TLRPC.TL_forumTopic tL_forumTopic2 = (TLRPC.TL_forumTopic) obj2;
-                boolean z = tL_forumTopic.hidden;
-                if (z == tL_forumTopic2.hidden) {
-                    boolean z2 = tL_forumTopic.pinned;
-                    boolean z3 = tL_forumTopic2.pinned;
-                    if (z2 == z3) {
-                        if (z2 && z3) {
-                            return tL_forumTopic.pinnedOrder - tL_forumTopic2.pinnedOrder;
-                        }
-                        TLRPC.Message message = tL_forumTopic2.topMessage;
-                        int i5 = message != null ? message.date : 0;
-                        TLRPC.Message message2 = tL_forumTopic.topMessage;
-                        return i5 - (message2 != null ? message2.date : 0);
-                    }
-                    if (z2) {
-                        return -1;
-                    }
-                } else if (z) {
-                    return -1;
-                }
-                return 1;
-            case 16:
-                long j3 = glc.h(((Integer) obj).intValue()).Z;
-                long j4 = glc.h(((Integer) obj2).intValue()).Z;
-                if (j3 > j4) {
-                    return 1;
-                }
-                return j3 < j4 ? -1 : 0;
-            case 17:
-                Pair pair = (Pair) obj;
-                Pair pair2 = (Pair) obj2;
-                if (((Float) pair.first).floatValue() > ((Float) pair2.first).floatValue()) {
-                    return 1;
-                }
-                return ((Float) pair2.first).floatValue() > ((Float) pair.first).floatValue() ? -1 : 0;
-            case 18:
-                long j5 = glc.h(((Integer) obj).intValue()).Z;
-                long j6 = glc.h(((Integer) obj2).intValue()).Z;
-                if (j5 > j6) {
-                    return 1;
-                }
-                return j5 < j6 ? -1 : 0;
-            case 19:
-                return Integer.compare(((rad) obj).a.b, ((rad) obj2).a.b);
-            case 20:
-                return Long.compare(((qad) obj).b, ((qad) obj2).b);
-            default:
-                return Long.compare(((mbd) obj2).A, ((mbd) obj).A);
+    public final void t(hh9 hh9Var, int i) {
+        TLRPC.Dialog dialog;
+        if (hh9Var.f != 0) {
+            return;
         }
+        zna znaVar = (zna) hh9Var.a;
+        int i2 = i - 1;
+        if (i2 >= 0) {
+            ArrayList arrayList = this.d;
+            if (i2 < arrayList.size()) {
+                dialog = (TLRPC.Dialog) arrayList.get(i2);
+                if (dialog == null) {
+                    wna wnaVar = this.f;
+                    znaVar.d((TLRPC.TL_forumTopic) wnaVar.M1.get(dialog), oj7.s1(wnaVar.a).B2(dialog.id), false);
+                    long j = dialog.id;
+                    znaVar.c(j, wnaVar.L1.h(j) >= 0, null);
+                    return;
+                }
+                return;
+            }
+        }
+        dialog = null;
+        if (dialog == null) {
+        }
+    }
+
+    @Override // lg9
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        View view;
+        wna wnaVar = this.f;
+        Context context = this.c;
+        if (i != 0) {
+            view = new View(context);
+            view.setLayoutParams(new tg9(-1, bm.M((!wnaVar.Y1 || wnaVar.f2[1] == null) ? 56.0f : 109.0f)));
+        } else {
+            mna mnaVar = new mna(this, context, wnaVar.H0);
+            mnaVar.setLayoutParams(new tg9(-1, bm.M(100.0f)));
+            view = mnaVar;
+        }
+        return new qf9(view);
     }
 }

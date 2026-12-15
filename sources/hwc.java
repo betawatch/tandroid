@@ -1,30 +1,35 @@
 // default package
 
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hwc implements smc {
+public final /* synthetic */ class hwc implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ TLRPC.Updates c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ hwc(VoIPService voIPService, byte b) {
+    public /* synthetic */ hwc(VoIPService voIPService, TLRPC.Updates updates, long j, byte b) {
         this.a = b;
         this.b = voIPService;
+        this.c = updates;
+        this.d = j;
     }
 
-    @Override // smc
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
+        long j = this.d;
+        TLRPC.Updates updates = this.c;
         VoIPService voIPService = this.b;
-        Boolean bool = (Boolean) obj;
-        Boolean bool2 = (Boolean) obj2;
         switch (b) {
             case 0:
-                voIPService.lambda$switchToSpeaker$88(bool, bool2);
+                voIPService.lambda$startConferenceGroupCall$49(updates, j);
                 break;
             default:
-                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
+                voIPService.lambda$startConferenceGroupCall$41(updates, j);
                 break;
         }
     }

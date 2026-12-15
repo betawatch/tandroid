@@ -2,7 +2,7 @@
 
 import android.graphics.Point;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class oj4 implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,7 +28,7 @@ public final /* synthetic */ class oj4 implements Runnable {
                 if (sj4Var.X != i2 || sj4Var.Y != i3) {
                     sj4Var.X = i2;
                     sj4Var.Y = i3;
-                    int o = hoa.o();
+                    int o = joa.o();
                     int i4 = 1920;
                     if (o != 1) {
                         if (o != 2) {
@@ -38,7 +38,7 @@ public final /* synthetic */ class oj4 implements Runnable {
                             i4 = Math.min(1920, Math.max(point.x, point.y));
                         }
                     }
-                    if (hoa.o() == 0 && ((i = sj4Var.X) > 1280 || sj4Var.Y > 1280)) {
+                    if (joa.o() == 0 && ((i = sj4Var.X) > 1280 || sj4Var.Y > 1280)) {
                         sj4Var.X = i / 2;
                         sj4Var.Y /= 2;
                     }

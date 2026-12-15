@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class zr1 implements q7, qu1 {
     public final /* synthetic */ gw1 a;
@@ -11,7 +11,7 @@ public final class zr1 implements q7, qu1 {
 
     @Override // q7
     public final void B() {
-        k3a.d(new ym1(this.a, (byte) 0));
+        m3a.d(new ym1(this.a, (byte) 0));
     }
 
     @Override // qu1

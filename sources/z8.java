@@ -3,7 +3,7 @@
 import android.view.View;
 import androidx.appcompat.view.menu.ActionMenuItemView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class z8 extends ss4 {
     public final /* synthetic */ byte s = 0;
@@ -16,7 +16,7 @@ public final class z8 extends ss4 {
     }
 
     @Override // ss4
-    public final zta b() {
+    public final bua b() {
         b9 b9Var;
         byte b = this.s;
         View view = this.w;
@@ -38,14 +38,14 @@ public final class z8 extends ss4 {
 
     @Override // ss4
     public final boolean c() {
-        zta b;
+        bua b;
         byte b2 = this.s;
         View view = this.w;
         switch (b2) {
             case 0:
                 ActionMenuItemView actionMenuItemView = (ActionMenuItemView) view;
-                k87 k87Var = actionMenuItemView.w;
-                if (k87Var == null || !k87Var.a(actionMenuItemView.n) || (b = b()) == null || !b.a()) {
+                m87 m87Var = actionMenuItemView.w;
+                if (m87Var == null || !m87Var.a(actionMenuItemView.n) || (b = b()) == null || !b.a()) {
                 }
                 break;
             default:

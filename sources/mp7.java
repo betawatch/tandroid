@@ -1,30 +1,63 @@
 // default package
 
-import java.io.FileInputStream;
-import java.nio.channels.FileLock;
-import org.telegram.tgnet.TLObject;
+import android.os.ParcelFileDescriptor;
+import androidx.datastore.core.NativeSharedCounter;
+import java.io.File;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class mp7 extends rz2 {
-    public kq7 a;
-    public FileInputStream b;
-    public FileLock c;
-    public boolean d;
-    public /* synthetic */ Object e;
-    public final /* synthetic */ np7 f;
-    public int h;
+public final class mp7 extends q56 implements tv4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ pp7 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mp7(np7 np7Var, qz2 qz2Var) {
-        super(qz2Var);
-        this.f = np7Var;
+    public /* synthetic */ mp7(pp7 pp7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = pp7Var;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= TLObject.FLAG_31;
-        return this.f.e(null, this);
+    @Override // tv4
+    public final Object invoke() {
+        ParcelFileDescriptor parcelFileDescriptor;
+        byte b = this.b;
+        pp7 pp7Var = this.c;
+        switch (b) {
+            case 0:
+                System.loadLibrary("datastore_shared_counter");
+                File file = new File(pp7Var.b.getAbsolutePath() + pp7Var.e);
+                pp7.f(file);
+                try {
+                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
+                    try {
+                        int fd = parcelFileDescriptor.getFd();
+                        NativeSharedCounter nativeSharedCounter = koa.b;
+                        if (nativeSharedCounter.nativeTruncateFile(fd) != 0) {
+                            throw new IOException("Failed to truncate counter file");
+                        }
+                        long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
+                        if (nativeCreateSharedCounter < 0) {
+                            throw new IOException("Failed to mmap counter file");
+                        }
+                        koa koaVar = new koa(nativeCreateSharedCounter);
+                        parcelFileDescriptor.close();
+                        return koaVar;
+                    } catch (Throwable th) {
+                        th = th;
+                        if (parcelFileDescriptor != null) {
+                            parcelFileDescriptor.close();
+                        }
+                        throw th;
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    parcelFileDescriptor = null;
+                }
+            default:
+                File file2 = new File(pp7Var.b.getAbsolutePath() + pp7Var.d);
+                pp7.f(file2);
+                return file2;
+        }
     }
 }

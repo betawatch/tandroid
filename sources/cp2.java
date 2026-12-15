@@ -8,7 +8,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class cp2 extends FrameLayout {
     public final TextView a;
@@ -27,27 +27,27 @@ public final class cp2 extends FrameLayout {
         textView.setTextColor(-1711276033);
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(bm.o());
-        addView(textView, j3f.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
+        addView(textView, l3f.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
         zo2 zo2Var = new zo2(fp2Var, context);
         this.b = zo2Var;
-        addView(zo2Var, j3f.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
+        addView(zo2Var, l3f.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         this.c = editTextBoldCursor;
         editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setBackground(eyb.Y(bm.M(10.0f), 436207615));
+        editTextBoldCursor.setBackground(gyb.Y(bm.M(10.0f), 436207615));
         editTextBoldCursor.setPadding(0, 0, 0, 0);
         editTextBoldCursor.setTextColor(-1);
         editTextBoldCursor.setGravity(17);
         editTextBoldCursor.setSingleLine();
         editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setImeActionLabel(ii6.M0(2131751313, null), 6);
+        editTextBoldCursor.setImeActionLabel(ki6.M0(2131751313, null), 6);
         byte b = 2;
         editTextBoldCursor.setInputType(2);
         editTextBoldCursor.setTypeface(bm.o());
         editTextBoldCursor.addTextChangedListener(new b00(this));
         editTextBoldCursor.setOnFocusChangeListener(new cu0(this, b));
         editTextBoldCursor.setOnEditorActionListener(new gi(b));
-        addView(editTextBoldCursor, j3f.e(72, 36, 85));
+        addView(editTextBoldCursor, l3f.e(72, 36, 85));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -56,11 +56,11 @@ public final class cp2 extends FrameLayout {
         this.b.c = i;
         TextView textView = this.a;
         if (i == 0) {
-            textView.setText(ii6.M0(2131747306, null).toUpperCase());
+            textView.setText(ki6.M0(2131747306, null).toUpperCase());
         } else if (i == 1) {
-            textView.setText(ii6.M0(2131747308, null).toUpperCase());
+            textView.setText(ki6.M0(2131747308, null).toUpperCase());
         } else if (i == 2) {
-            textView.setText(ii6.M0(2131747309, null).toUpperCase());
+            textView.setText(ki6.M0(2131747309, null).toUpperCase());
         }
         b();
     }
@@ -68,7 +68,7 @@ public final class cp2 extends FrameLayout {
     public final void b() {
         this.e = true;
         zo2 zo2Var = this.b;
-        zo2Var.d = hp2.o(zo2Var.e.l1, sv7.d4);
+        zo2Var.d = hp2.o(zo2Var.e.l1, uv7.d4);
         zo2Var.a();
         zo2Var.invalidate();
         EditTextBoldCursor editTextBoldCursor = this.c;

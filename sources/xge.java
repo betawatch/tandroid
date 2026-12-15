@@ -1,58 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class xge extends f3f {
-    private static final xge zzl;
-    private static volatile vbf zzm;
-    private int zzc;
-    private boolean zze;
-    private int zzf;
-    private long zzg;
-    private long zzh;
-    private long zzi;
-    private boolean zzk;
-    private String zzd = "";
-    private String zzj = "";
+public final class xge extends h3f {
+    private static final xge zzd;
+    private static volatile xbf zze;
+    private e5f zzc = ocf.d;
 
     static {
         xge xgeVar = new xge();
-        zzl = xgeVar;
-        f3f.g(xge.class, xgeVar);
+        zzd = xgeVar;
+        h3f.g(xge.class, xgeVar);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, vbf] */
-    @Override // f3f
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, xbf] */
+    @Override // h3f
     public final Object d(int i) {
-        vbf vbfVar;
-        switch (eie.a[i - 1]) {
+        xbf xbfVar;
+        switch (gie.a[i - 1]) {
             case 1:
                 return new xge();
             case 2:
-                return new sge(zzl);
+                return new uge(zzd);
             case 3:
-                return new kcf(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဌ\u0002\u0004ဂ\u0003\u0005ဂ\u0004\u0006ဂ\u0005\u0007ဈ\u0006\bဇ\u0007", new Object[]{"zzc", "zzd", "zze", "zzf", uie.b, "zzg", "zzh", "zzi", "zzj", "zzk"});
+                return new mcf(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", phe.class});
             case 4:
-                return zzl;
+                return zzd;
             case 5:
-                vbf vbfVar2 = zzm;
-                if (vbfVar2 != null) {
-                    return vbfVar2;
+                xbf xbfVar2 = zze;
+                if (xbfVar2 != null) {
+                    return xbfVar2;
                 }
                 synchronized (xge.class) {
-                    vbf vbfVar3 = zzm;
-                    vbfVar = vbfVar3;
-                    if (vbfVar3 == null) {
-                        ?? a3fVar = new a3f();
-                        zzm = a3fVar;
-                        vbfVar = a3fVar;
+                    xbf xbfVar3 = zze;
+                    xbfVar = xbfVar3;
+                    if (xbfVar3 == null) {
+                        ?? c3fVar = new c3f();
+                        zze = c3fVar;
+                        xbfVar = c3fVar;
                     }
                 }
-                return vbfVar;
+                return xbfVar;
             case 6:
                 return (byte) 1;
             default:
-                zad.b();
+                bbd.b();
             case 7:
                 return null;
         }

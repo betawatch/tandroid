@@ -1,29 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class okf extends c4 implements en9 {
-    public static final Parcelable.Creator<okf> CREATOR = new uff(12);
-    public Status a;
-    public ArrayList b;
-    public String[] c;
+public final class okf extends puf {
+    private static final okf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-    @Override // en9
-    public final Status a() {
-        return this.a;
+    static {
+        okf okfVar = new okf();
+        zzb = okfVar;
+        puf.e(okf.class, okfVar);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.k(parcel, 1, this.a, i);
-        o9f.p(parcel, 2, this.b);
-        o9f.m(parcel, 3, this.c);
-        o9f.s(parcel, r);
+    public static mkf l() {
+        return (mkf) zzb.j();
+    }
+
+    public static /* synthetic */ void m(okf okfVar, int i) {
+        okfVar.zzd |= 2;
+        okfVar.zzf = i;
+    }
+
+    public static /* synthetic */ void n(okf okfVar, int i) {
+        okfVar.zze = i - 1;
+        okfVar.zzd |= 1;
+    }
+
+    @Override // puf
+    public final Object h(int i, puf pufVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new mwf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", ilf.y, "zzf"});
+        }
+        if (i2 == 3) {
+            return new okf();
+        }
+        if (i2 == 4) {
+            return new mkf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

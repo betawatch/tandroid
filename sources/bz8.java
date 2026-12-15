@@ -1,54 +1,130 @@
 // default package
 
+import android.content.Context;
 import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class bz8 extends ob6 {
-    public final /* synthetic */ ProfileActivity I;
+public final class bz8 extends gg9 implements kgb {
+    public final /* synthetic */ ProfileActivity g3;
+    public VelocityTracker h3;
+    public final /* synthetic */ ProfileActivity i3;
 
-    public bz8(ProfileActivity profileActivity) {
-        this.I = profileActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bz8(ProfileActivity profileActivity, Context context, cyb cybVar) {
+        super(context, cybVar);
+        this.i3 = profileActivity;
+        this.g3 = profileActivity;
     }
 
-    @Override // ob6, qg9
-    public final int n0(int i, yj2 yj2Var, ch9 ch9Var) {
-        ProfileActivity profileActivity = this.I;
-        View m = profileActivity.c.m(0);
-        if (m != null && !profileActivity.G0) {
-            int top = m.getTop() - profileActivity.o2();
-            if (profileActivity.p2) {
-                if (i >= top) {
-                    profileActivity.p2 = false;
-                    i = top;
-                } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
-                    i /= 2;
-                }
-            } else if (top > i) {
-                if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().E() && !bm.D1() && ((!profileActivity.o2 && !bm.R1()) || profileActivity.J0)) {
-                    profileActivity.p2 = profileActivity.K2 == null;
-                }
-                i = top;
+    @Override // gg9
+    public final boolean L0(View view) {
+        return view != this.i3.O;
+    }
+
+    @Override // gg9
+    public final boolean N0(View view, float f, float f2) {
+        return !(view instanceof t1);
+    }
+
+    @Override // kgb
+    public final void b(int[] iArr) {
+        a aVar;
+        aVar = ((e) this.g3).actionBar;
+        iArr[0] = aVar.getMeasuredHeight();
+        iArr[1] = getMeasuredHeight() - getPaddingBottom();
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        View view = this.i3.fragmentView;
+        if (view != null) {
+            view.invalidate();
+        }
+    }
+
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        zy8 zy8Var = this.i3.O;
+        if (zy8Var == null || !zy8Var.r0()) {
+            return super.onInterceptTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        RectF rectF = ProfileActivity.s7;
+        this.i3.U3();
+    }
+
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        VelocityTracker velocityTracker;
+        View m;
+        a aVar;
+        int e2;
+        int action = motionEvent.getAction();
+        ProfileActivity profileActivity = this.i3;
+        if (action == 0) {
+            VelocityTracker velocityTracker2 = this.h3;
+            if (velocityTracker2 == null) {
+                this.h3 = VelocityTracker.obtain();
+            } else {
+                velocityTracker2.clear();
+            }
+            this.h3.addMovement(motionEvent);
+        } else if (action == 2) {
+            VelocityTracker velocityTracker3 = this.h3;
+            if (velocityTracker3 != null) {
+                velocityTracker3.addMovement(motionEvent);
+                this.h3.computeCurrentVelocity(1000);
+                profileActivity.j2 = this.h3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
+            }
+        } else if ((action == 1 || action == 3) && (velocityTracker = this.h3) != null) {
+            if (action == 1) {
+                velocityTracker.addMovement(motionEvent);
+                this.h3.computeCurrentVelocity(1000);
+                profileActivity.j2 = this.h3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
+            }
+            this.h3.recycle();
+            this.h3 = null;
+        }
+        boolean onTouchEvent = super.onTouchEvent(motionEvent);
+        if (action == 2) {
+            int currentActionBarHeight = a.getCurrentActionBarHeight();
+            aVar = ((e) profileActivity).actionBar;
+            int i = currentActionBarHeight + (aVar.getOccupyStatusBar() ? bm.m : 0);
+            if (!profileActivity.o2 || profileActivity.J0) {
+                i = profileActivity.a.getMeasuredWidth();
+                e2 = profileActivity.e2();
+            } else {
+                e2 = profileActivity.o2();
+            }
+            if (profileActivity.Q1 >= (e2 + i) - 1.0f) {
+                profileActivity.l3(true);
+                onTouchEvent = false;
             }
         }
-        if (!profileActivity.O1 || profileActivity.a.Q0) {
-            return super.n0(i, yj2Var, ch9Var);
+        if ((action == 1 || action == 3) && (m = profileActivity.c.m(0)) != null) {
+            if (profileActivity.O1) {
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
+            }
+            profileActivity.L3(m, profileActivity.j2);
         }
-        return 0;
+        return onTouchEvent;
     }
 
-    @Override // ob6, qg9
-    public final boolean x0() {
-        return this.I.r0 != null;
-    }
-
-    @Override // ob6
-    public final void y0(ch9 ch9Var, int[] iArr) {
-        super.y0(ch9Var, iArr);
-        int i = iArr[0];
-        RectF rectF = ProfileActivity.s7;
-        iArr[0] = Math.max(i, this.I.m2());
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void w0(View view, View view2) {
     }
 }

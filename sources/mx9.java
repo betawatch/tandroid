@@ -1,40 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.messenger.camera.CameraView;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class mx9 extends CameraView {
-    private final Path a;
-    public final /* synthetic */ nx9 b;
+public final /* synthetic */ class mx9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ px9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mx9(nx9 nx9Var, Context context) {
-        super(context, true, false);
-        this.b = nx9Var;
-        this.a = new Path();
+    public /* synthetic */ mx9(px9 px9Var, byte b) {
+        this.a = b;
+        this.b = px9Var;
     }
 
-    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        this.a.rewind();
-        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final void receivedAmplitude(double d) {
-        ((kd1) this.b).G.setAmplitude(d);
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final boolean square() {
-        return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        px9 px9Var = this.b;
+        switch (b) {
+            case 0:
+                px9Var.c();
+                break;
+            default:
+                px9Var.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(f73.h).setDuration(280L).start();
+                px9Var.c = System.currentTimeMillis();
+                px9Var.invalidate();
+                try {
+                    px9Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                bm.g3(px9Var.h, 59500L);
+                break;
+        }
     }
 }

@@ -8,7 +8,7 @@ import android.os.SystemClock;
 import android.text.TextUtils;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class NotificationsDisabledReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
@@ -29,7 +29,7 @@ public class NotificationsDisabledReceiver extends BroadcastReceiver {
                 if (o21.a) {
                     cg4.b("received disabled notification channel event for " + stringExtra + " state = " + booleanExtra);
                 }
-                if (SystemClock.elapsedRealtime() - qx7.n(k5.a(intValue).a).P <= 1000) {
+                if (SystemClock.elapsedRealtime() - sx7.n(k5.a(intValue).a).P <= 1000) {
                     if (o21.a) {
                         cg4.b("received disable notification event right after creating notification channel, ignoring");
                         return;
@@ -46,8 +46,8 @@ public class NotificationsDisabledReceiver extends BroadcastReceiver {
                     if (o21.a) {
                         cg4.b("apply channel{channel} " + stringExtra + " state");
                     }
-                    d.edit().putInt(qx7.k(2), booleanExtra ? Integer.MAX_VALUE : 0).commit();
-                    qx7.n(k5.a(intValue).a).b0(2);
+                    d.edit().putInt(sx7.k(2), booleanExtra ? Integer.MAX_VALUE : 0).commit();
+                    sx7.n(k5.a(intValue).a).b0(2);
                 } else if (split[1].startsWith("groups")) {
                     if (!stringExtra.equals(d.getString("groups", null))) {
                         return;
@@ -56,12 +56,12 @@ public class NotificationsDisabledReceiver extends BroadcastReceiver {
                         cg4.b("apply channel{groups} " + stringExtra + " state");
                     }
                     SharedPreferences.Editor edit = d.edit();
-                    String k = qx7.k(0);
+                    String k = sx7.k(0);
                     if (!booleanExtra) {
                         i = 0;
                     }
                     edit.putInt(k, i).commit();
-                    qx7.n(k5.a(intValue).a).b0(0);
+                    sx7.n(k5.a(intValue).a).b0(0);
                 } else if (split[1].startsWith("private")) {
                     if (!stringExtra.equals(d.getString("private", null))) {
                         return;
@@ -69,14 +69,14 @@ public class NotificationsDisabledReceiver extends BroadcastReceiver {
                     if (o21.a) {
                         cg4.b("apply channel{private} " + stringExtra + " state");
                     }
-                    d.edit().putInt(qx7.k(1), booleanExtra ? Integer.MAX_VALUE : 0).commit();
-                    qx7.n(k5.a(intValue).a).b0(1);
+                    d.edit().putInt(sx7.k(1), booleanExtra ? Integer.MAX_VALUE : 0).commit();
+                    sx7.n(k5.a(intValue).a).b0(1);
                 } else if (!split[1].startsWith("stories")) {
                     long longValue = Utilities.A(split[1]).longValue();
                     if (longValue == 0) {
                         return;
                     }
-                    String p = qx7.p(longValue, 0L, false);
+                    String p = sx7.p(longValue, 0L, false);
                     if (!stringExtra.equals(d.getString("org.telegram.key" + longValue, null))) {
                         return;
                     }
@@ -89,7 +89,7 @@ public class NotificationsDisabledReceiver extends BroadcastReceiver {
                         edit2.remove("notifyuntil_" + p);
                     }
                     edit2.commit();
-                    qx7.n(k5.a(intValue).a).c0(longValue, 0L, true);
+                    sx7.n(k5.a(intValue).a).c0(longValue, 0L, true);
                 } else {
                     if (!stringExtra.equals(d.getString("stories", null))) {
                         return;
@@ -97,8 +97,8 @@ public class NotificationsDisabledReceiver extends BroadcastReceiver {
                     if (o21.a) {
                         cg4.b("apply channel{stories} " + stringExtra + " state");
                     }
-                    d.edit().putBoolean(qx7.k(3), !booleanExtra).commit();
-                    qx7.n(k5.a(intValue).a).b0(1);
+                    d.edit().putBoolean(sx7.k(3), !booleanExtra).commit();
+                    sx7.n(k5.a(intValue).a).b0(1);
                 }
                 ConnectionsManager.getInstance(k5.a(intValue).a).resumeNetworkMaybe();
             }

@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nf implements Runnable {
     public final /* synthetic */ byte a;
@@ -76,7 +76,7 @@ public final /* synthetic */ class nf implements Runnable {
                         vr3Var.g++;
                         vr3Var.c.add(ur3Var);
                         vr3Var.b.put(ur3Var.index, vr3Var.b.get(ur3Var.index, 0) + 1);
-                        if (bp5.b) {
+                        if (dp5.b) {
                             ur3Var.setPriority(1);
                         } else if (ur3Var.getPriority() != 10) {
                             ur3Var.setPriority(10);
@@ -98,12 +98,12 @@ public final /* synthetic */ class nf implements Runnable {
                 }
                 return;
             case 7:
-                sv7.e().k(sv7.j4, arrayList);
+                uv7.e().k(uv7.j4, arrayList);
                 return;
             case 8:
-                k48.h = arrayList;
-                k48.i = false;
-                sv7.e().k(sv7.H5, new Object[0]);
+                m48.h = arrayList;
+                m48.i = false;
+                uv7.e().k(uv7.H5, new Object[0]);
                 return;
             default:
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {

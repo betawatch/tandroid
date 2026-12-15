@@ -1,14 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public class o37 extends m37 {
-    @Override // l37
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return iw1.f(context, str, bundle);
+public class o37 extends n37 {
+    @Override // n37
+    public final y47 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        y47 y47Var = new y47();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName == null) {
+            bbd.f("package shouldn't be null");
+            return null;
+        }
+        if (TextUtils.isEmpty(packageName)) {
+            ji6.j("packageName should be nonempty");
+            return null;
+        }
+        y47Var.a = new a57(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+        return y47Var;
+    }
+
+    @Override // n37
+    public final void d(y47 y47Var) {
     }
 }

@@ -11,9 +11,9 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class hh4 implements z59 {
+public final class hh4 implements b69 {
     public Object a;
     public Object b;
     public Object c;
@@ -24,18 +24,18 @@ public final class hh4 implements z59 {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r2v3, types: [java.util.Map] */
-    public hh4(Set set, pt ptVar, String str, String str2, lua luaVar) {
+    public hh4(Set set, pt ptVar, String str, String str2, nua nuaVar) {
         Set unmodifiableSet = set == null ? Collections.EMPTY_SET : DesugarCollections.unmodifiableSet(set);
         this.b = unmodifiableSet;
         pt ptVar2 = ptVar == null ? Collections.EMPTY_MAP : ptVar;
         this.d = ptVar2;
         this.a = str;
         this.e = str2;
-        this.f = luaVar == null ? lua.a : luaVar;
+        this.f = nuaVar == null ? nua.a : nuaVar;
         HashSet hashSet = new HashSet(unmodifiableSet);
         Iterator it = ptVar2.values().iterator();
         if (it.hasNext()) {
-            throw e37.l(it);
+            throw g37.l(it);
         }
         this.c = DesugarCollections.unmodifiableSet(hashSet);
     }
@@ -137,9 +137,9 @@ public final class hh4 implements z59 {
         return fArr3[2] * f4;
     }
 
-    @Override // a69
+    @Override // c69
     public final Object get() {
-        return new jta((ika) ((z59) this.a).get(), (fja) ((z59) this.b).get(), (eja) ((z59) this.c).get(), (b2c) ((z59) this.d).get(), (ja3) ((z59) this.e).get(), (gx8) ((z59) this.f).get(), (d03) ((yw5) this.h).a);
+        return new lta((kka) ((b69) this.a).get(), (hja) ((b69) this.b).get(), (gja) ((b69) this.c).get(), (d2c) ((b69) this.d).get(), (ja3) ((b69) this.e).get(), (ix8) ((b69) this.f).get(), (d03) ((ax5) this.h).a);
     }
 
     public hh4() {

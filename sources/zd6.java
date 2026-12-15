@@ -1,19 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class zd6 {
-    public static final yd6 a;
-    public static final yd6 b;
+public final class zd6 extends rk6 {
+    public final byte d;
 
-    static {
-        u59 u59Var = u59.c;
-        yd6 yd6Var = null;
-        try {
-            yd6Var = (yd6) Class.forName("androidx.datastore.preferences.protobuf.ListFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = yd6Var;
-        b = new yd6();
+    /* JADX WARN: Multi-variable type inference failed */
+    public zd6(int i) {
+        this.d = i;
     }
 }

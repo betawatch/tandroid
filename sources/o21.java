@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract class o21 {
     public static boolean a = true;
@@ -59,30 +59,30 @@ public abstract class o21 {
     }
 
     public static boolean b() {
-        sx8 sx8Var;
+        ux8 ux8Var;
         if (mj0.n) {
             return true;
         }
         a.t();
         a();
         a.q();
-        if (mj0.h().j() && (sx8Var = mj0.l) != null) {
-            ArrayList arrayList = sx8Var.h;
+        if (mj0.h().j() && (ux8Var = mj0.l) != null) {
+            ArrayList arrayList = ux8Var.h;
             int size = arrayList.size();
             int i2 = 0;
             while (i2 < size) {
                 Object obj = arrayList.get(i2);
                 i2++;
-                ArrayList arrayList2 = ((rx8) obj).b.b;
+                ArrayList arrayList2 = ((tx8) obj).b.b;
                 int size2 = arrayList2.size();
                 int i3 = 0;
                 while (i3 < size2) {
                     Object obj2 = arrayList2.get(i3);
                     i3++;
-                    qx8 qx8Var = (qx8) obj2;
-                    Iterator it = mj7.s1(glc.t0).n4.J3.f.iterator();
+                    sx8 sx8Var = (sx8) obj2;
+                    Iterator it = oj7.s1(ilc.t0).n4.J3.f.iterator();
                     while (it.hasNext()) {
-                        if (Objects.equals(qx8Var.c, (String) it.next())) {
+                        if (Objects.equals(sx8Var.c, (String) it.next())) {
                             return true;
                         }
                     }

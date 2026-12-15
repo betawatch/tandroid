@@ -18,7 +18,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class bm4 extends pi3 {
     public final Handler B0 = new Handler(Looper.getMainLooper());
@@ -43,12 +43,12 @@ public class bm4 extends pi3 {
         wk0Var.d(1);
         wk0 wk0Var2 = this.D0;
         String q = q(R.string.fingerprint_dialog_touch_sensor);
-        dq7 dq7Var = wk0Var2.y;
-        if (dq7Var == null) {
-            dq7Var = new dq7();
-            wk0Var2.y = dq7Var;
+        fq7 fq7Var = wk0Var2.y;
+        if (fq7Var == null) {
+            fq7Var = new fq7();
+            wk0Var2.y = fq7Var;
         }
-        wk0.f(dq7Var, q);
+        wk0.f(fq7Var, q);
     }
 
     @Override // pi3
@@ -78,7 +78,7 @@ public class bm4 extends pi3 {
         }
         this.G0 = (ImageView) inflate.findViewById(R.id.fingerprint_icon);
         this.H0 = (TextView) inflate.findViewById(R.id.fingerprint_error);
-        if (n3e.b(this.D0.c())) {
+        if (p3e.b(this.D0.c())) {
             str = q(R.string.confirm_device_credential_password);
         } else {
             wk0 wk0Var = this.D0;
@@ -119,12 +119,12 @@ public class bm4 extends pi3 {
     @Override // pi3, android.content.DialogInterface.OnCancelListener
     public final void onCancel(DialogInterface dialogInterface) {
         wk0 wk0Var = this.D0;
-        dq7 dq7Var = wk0Var.v;
-        if (dq7Var == null) {
-            dq7Var = new dq7();
-            wk0Var.v = dq7Var;
+        fq7 fq7Var = wk0Var.v;
+        if (fq7Var == null) {
+            fq7Var = new fq7();
+            wk0Var.v = fq7Var;
         }
-        wk0.f(dq7Var, Boolean.TRUE);
+        wk0.f(fq7Var, Boolean.TRUE);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -135,21 +135,21 @@ public class bm4 extends pi3 {
         Object[] objArr = 0;
         Object[] objArr2 = 0;
         if (k != null) {
-            wk0 wk0Var = (wk0) new lx8(k).g(wk0.class);
+            wk0 wk0Var = (wk0) new nx8(k).g(wk0.class);
             this.D0 = wk0Var;
-            dq7 dq7Var = wk0Var.x;
-            if (dq7Var == null) {
-                dq7Var = new dq7();
-                wk0Var.x = dq7Var;
+            fq7 fq7Var = wk0Var.x;
+            if (fq7Var == null) {
+                fq7Var = new fq7();
+                wk0Var.x = fq7Var;
             }
-            dq7Var.d(this, new xl4((Object) this, (byte) (objArr2 == true ? 1 : 0)));
+            fq7Var.d(this, new xl4((Object) this, (byte) (objArr2 == true ? 1 : 0)));
             wk0 wk0Var2 = this.D0;
-            dq7 dq7Var2 = wk0Var2.y;
-            if (dq7Var2 == null) {
-                dq7Var2 = new dq7();
-                wk0Var2.y = dq7Var2;
+            fq7 fq7Var2 = wk0Var2.y;
+            if (fq7Var2 == null) {
+                fq7Var2 = new fq7();
+                wk0Var2.y = fq7Var2;
             }
-            dq7Var2.d(this, new yl4((Object) this, (byte) (objArr == true ? 1 : 0)));
+            fq7Var2.d(this, new yl4((Object) this, (byte) (objArr == true ? 1 : 0)));
         }
         if (Build.VERSION.SDK_INT >= 26) {
             this.E0 = Q(am4.a());

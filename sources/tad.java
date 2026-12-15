@@ -1,18 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class tad implements Comparable {
-    public final int a;
-    public final pad b;
+public final class tad {
+    public static final qna c = new qna((byte) 19);
+    public final uad a;
+    public final int b;
 
-    public tad(int i, pad padVar) {
-        this.a = i;
-        this.b = padVar;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.a, ((tad) obj).a);
+    public tad(uad uadVar, int i) {
+        this.a = uadVar;
+        this.b = i;
     }
 }

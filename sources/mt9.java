@@ -1,105 +1,222 @@
 // default package
 
-import android.graphics.Point;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Rect;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.OverScroller;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class mt9 extends lt9 {
-    public final TL_iv.pageBlockPhoto t0;
-    public final TLRPC.Photo u0;
-    public final TLRPC.PhotoSize v0;
-    public final TLRPC.TL_photoStrippedSize w0;
+public final class mt9 extends bt9 {
+    public final TL_iv.pageBlockMath Z;
+    public final Bitmap a0;
+    public final int b0;
+    public final int c0;
+    public final int d0;
+    public final int e0;
+    public final int f0;
+    public int g0;
+    public float h0;
+    public int i0;
+    public boolean j0;
+    public int k0;
+    public final Paint l0;
+    public int m0;
+    public int n0;
+    public VelocityTracker o0;
+    public OverScroller p0;
+    public final jd7 q0;
 
-    public mt9(du9 du9Var, Rect rect, int i, TL_iv.pageBlockPhoto pageblockphoto, boolean z) {
-        super(du9Var, rect, i, z);
-        int i2;
-        int i3;
-        this.t0 = pageblockphoto;
-        TLRPC.Photo u = du9Var.u(pageblockphoto.photo_id);
-        this.u0 = u;
-        TLRPC.PhotoSize photoSize = null;
-        if (u != null) {
-            photoSize = xf4.x(u.sizes, bm.a1(false), false, null, false);
-            this.v0 = photoSize;
-            this.w0 = xf4.S(u.sizes);
-        } else {
-            this.v0 = null;
-            this.w0 = null;
+    public mt9(gu9 gu9Var, Rect rect, int i, TL_iv.pageBlockMath pageblockmath) {
+        super(gu9Var, rect, i);
+        this.l0 = new Paint(3);
+        this.q0 = new jd7(this, (byte) 19);
+        this.Z = pageblockmath;
+        int i2 = this.c;
+        this.d0 = i2;
+        g66 a = !TextUtils.isEmpty(pageblockmath.source) ? g66.a(pageblockmath.source, bm.M(gu9Var.M + 4), false) : null;
+        if (a != null) {
+            this.a0 = a.a;
+            this.b0 = a.b;
+            this.c0 = a.c;
         }
-        if (photoSize != null) {
-            i2 = photoSize.w;
-            i3 = photoSize.h;
-        } else {
-            i2 = 100;
-            i3 = 100;
-        }
-        int i4 = this.c;
-        int max = (int) ((i4 / Math.max(1, i2)) * i3);
-        Point point = bm.q;
-        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
-        if (max > max2) {
-            i4 = (int) ((max2 / Math.max(1, i3)) * i2);
-            max = max2;
-        }
-        this.e0 = i4;
-        this.f0 = max;
-        n0();
+        int M = this.b0 + (bm.M(0.0f) << 1);
+        this.e0 = M;
+        this.f0 = Math.max(0, M - i2);
     }
 
-    @Override // lt9
-    public final void k0(boolean z) {
-        TLRPC.PhotoSize photoSize;
-        TLRPC.Photo photo = this.u0;
-        if (photo == null || (photoSize = this.v0) == null) {
+    @Override // bt9
+    public final int J() {
+        Rect rect = this.b;
+        return rect.top + this.c0 + (bm.M(8.0f) << 1) + rect.bottom;
+    }
+
+    @Override // bt9
+    public final int K() {
+        return L();
+    }
+
+    @Override // bt9
+    public final int L() {
+        Rect rect = this.b;
+        return Math.min(this.d0, this.e0) + rect.left + rect.right;
+    }
+
+    @Override // bt9
+    public final boolean R() {
+        if (this.j0) {
+            return true;
+        }
+        OverScroller overScroller = this.p0;
+        return (overScroller == null || overScroller.isFinished()) ? false : true;
+    }
+
+    @Override // bt9
+    public final void X(Canvas canvas) {
+        float f;
+        Canvas canvas2;
+        Bitmap bitmap = this.a0;
+        if (bitmap == null) {
             return;
         }
-        TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.w0;
-        tt5 i = tL_photoStrippedSize != null ? tt5.i(tL_photoStrippedSize, photo) : null;
-        tt5 i2 = tt5.i(photoSize, photo);
-        ImageReceiver imageReceiver = this.a0;
-        imageReceiver.O = i2;
-        du9 du9Var = this.a;
-        if (z) {
-            imageReceiver.Y(null, null, tt5.i(photoSize, photo), null, i, "b1", null, photoSize.size, null, du9Var.b, 1);
+        gu9 gu9Var = this.a;
+        boolean D = gu9Var.D();
+        lp3 lp3Var = gu9Var.z;
+        int u0 = gyb.u0(D ? gyb.Qc : gyb.Pc, gu9Var.D);
+        Paint paint = this.l0;
+        paint.setColor(u0);
+        int M = this.c0 + (bm.M(8.0f) << 1);
+        int i = this.f0;
+        Rect rect = this.b;
+        if (i > 0) {
+            f = 0.0f;
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(-gu9Var.S, 0.0f, ((gu9Var.C + gu9Var.T) - rect.left) - rect.right, M, uv7.d4, 31);
+            canvas2.save();
+            canvas2.translate(bm.M(0.0f) - this.g0, bm.M(8.0f));
         } else {
-            imageReceiver.Y(null, null, null, null, i, "b1", null, photoSize.size, null, du9Var.b, 1);
+            f = 0.0f;
+            canvas2 = canvas;
+            canvas2.save();
+            canvas2.translate(((gu9Var.C / 2.0f) - rect.left) - (this.b0 / 2.0f), bm.M(8.0f));
         }
+        float f2 = f;
+        canvas2.drawBitmap(bitmap, f2, f2, paint);
+        if (i > 0) {
+            canvas2.restore();
+            RectF rectF = bm.P;
+            float f3 = M;
+            rectF.set(-gu9Var.S, f2, bm.M(12.0f) + r3, f3);
+            lp3Var.q(canvas2, rectF, 0, 1.0f);
+            rectF.set(r3 - bm.M(12.0f), f2, ((gu9Var.C + gu9Var.T) - rect.left) - rect.right, f3);
+            lp3Var.q(canvas2, rectF, 2, 1.0f);
+        }
+        canvas2.restore();
     }
 
-    @Override // lt9
-    public final boolean m0() {
-        TLRPC.PhotoSize photoSize = this.v0;
-        if (photoSize != null) {
-            du9 du9Var = this.a;
-            xf4.H(du9Var.a);
-            File L = xf4.L(photoSize, null, true, true);
-            xf4.H(du9Var.a);
-            File L2 = xf4.L(photoSize, null, false, true);
-            if (!L.exists() && (L2 == null || !L2.exists())) {
-                return false;
+    @Override // bt9
+    public final boolean Z(MotionEvent motionEvent) {
+        VelocityTracker velocityTracker;
+        View view;
+        int i = this.f0;
+        if (i > 0) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked == 0) {
+                if (this.k0 == 0 && (view = this.Y) != null) {
+                    ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
+                    this.k0 = viewConfiguration.getScaledTouchSlop();
+                    this.m0 = viewConfiguration.getScaledMinimumFlingVelocity();
+                    this.n0 = viewConfiguration.getScaledMaximumFlingVelocity();
+                }
+                OverScroller overScroller = this.p0;
+                if (overScroller == null && this.Y != null) {
+                    overScroller = new OverScroller(this.Y.getContext());
+                    this.p0 = overScroller;
+                }
+                if (overScroller != null && !overScroller.isFinished()) {
+                    this.p0.forceFinished(true);
+                }
+                this.h0 = motionEvent.getX();
+                this.i0 = this.g0;
+                this.j0 = false;
+                VelocityTracker velocityTracker2 = this.o0;
+                if (velocityTracker2 == null) {
+                    this.o0 = VelocityTracker.obtain();
+                } else {
+                    velocityTracker2.clear();
+                }
+                this.o0.addMovement(motionEvent);
+                return true;
+            }
+            if (actionMasked == 2) {
+                VelocityTracker velocityTracker3 = this.o0;
+                if (velocityTracker3 != null) {
+                    velocityTracker3.addMovement(motionEvent);
+                }
+                float x = motionEvent.getX() - this.h0;
+                if (!this.j0 && Math.abs(x) > this.k0) {
+                    this.j0 = true;
+                    b0(true);
+                }
+                if (this.j0) {
+                    int i2 = (int) (this.i0 - x);
+                    int i3 = i2 >= 0 ? i2 : 0;
+                    if (i3 <= i) {
+                        i = i3;
+                    }
+                    if (i != this.g0) {
+                        this.g0 = i;
+                        View view2 = this.Y;
+                        if (view2 != null) {
+                            view2.invalidate();
+                            return true;
+                        }
+                    }
+                    return true;
+                }
+            } else if (actionMasked == 1 || actionMasked == 3) {
+                boolean z = this.j0;
+                this.j0 = false;
+                if (z) {
+                    b0(false);
+                    if (actionMasked == 1 && (velocityTracker = this.o0) != null && this.p0 != null && this.Y != null) {
+                        velocityTracker.addMovement(motionEvent);
+                        this.o0.computeCurrentVelocity(1000, this.n0);
+                        float f = -this.o0.getXVelocity();
+                        if (Math.abs(f) > this.m0) {
+                            this.p0.fling(this.g0, 0, (int) f, 0, 0, this.f0, 0, 0);
+                            this.Y.postOnAnimation(this.q0);
+                        }
+                    }
+                }
+                VelocityTracker velocityTracker4 = this.o0;
+                if (velocityTracker4 != null) {
+                    velocityTracker4.recycle();
+                    this.o0 = null;
+                }
+                if (z || actionMasked == 1) {
+                    return true;
+                }
             }
         }
-        return true;
+        return false;
     }
 
-    @Override // lt9
-    public final TL_iv.PageBlock o0() {
-        return this.t0;
-    }
-
-    @Override // lt9
-    public final String p0() {
-        return xf4.s(null, this.v0);
-    }
-
-    @Override // lt9
-    public final boolean s0() {
-        TL_iv.pageBlockPhoto pageblockphoto = this.t0;
-        return pageblockphoto != null && pageblockphoto.spoiler;
+    @Override // bt9
+    public final void l(SpannableStringBuilder spannableStringBuilder) {
+        TL_iv.pageBlockMath pageblockmath = this.Z;
+        if (pageblockmath == null || TextUtils.isEmpty(pageblockmath.source)) {
+            return;
+        }
+        spannableStringBuilder.append((CharSequence) pageblockmath.source);
     }
 }

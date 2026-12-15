@@ -11,15 +11,15 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract /* synthetic */ class ds1 {
     public static int A(int i, int i2, Drawable drawable) {
         return i2 - (drawable.getIntrinsicWidth() / i);
     }
 
-    public static boolean a(bb7 bb7Var) {
-        return bb7Var != null && bb7.B0(bb7Var.k) == 1271266957;
+    public static boolean a(db7 db7Var) {
+        return db7Var != null && db7.B0(db7Var.k) == 1271266957;
     }
 
     public static ju2 b() {
@@ -81,11 +81,11 @@ public abstract /* synthetic */ class ds1 {
         return (drawable.getIntrinsicHeight() / i) + i2;
     }
 
-    public static oza n(float f, float f2, float f3) {
-        oza ozaVar = new oza(f);
-        ozaVar.b(f2);
-        ozaVar.a(f3);
-        return ozaVar;
+    public static qza n(float f, float f2, float f3) {
+        qza qzaVar = new qza(f);
+        qzaVar.b(f2);
+        qzaVar.a(f3);
+        return qzaVar;
     }
 
     public static SharedPreferences o(StringBuilder sb, int i, Context context, int i2) {
@@ -106,13 +106,13 @@ public abstract /* synthetic */ class ds1 {
         hashMap.put(str2, Integer.valueOf(i2));
     }
 
-    public static void s(aia aiaVar) {
-        cl9.a().getClass();
-        cl9.b(aiaVar);
+    public static void s(cia ciaVar) {
+        el9.a().getClass();
+        el9.b(ciaVar);
     }
 
     public static void t(String str, String str2, String str3) {
-        lqd.f(str3, str + str2);
+        nqd.f(str3, str + str2);
     }
 
     public static boolean u(String str) {

@@ -1,71 +1,35 @@
 // default package
 
-import android.os.Build;
-import android.view.KeyEvent;
 import android.view.View;
-import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oma implements i45, wz7, m8, j45 {
+public final /* synthetic */ class oma implements rv3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ una b;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ qv7 c;
+    public final /* synthetic */ View d;
 
-    public /* synthetic */ oma(una unaVar, byte b) {
+    public /* synthetic */ oma(qv7 qv7Var, View view, int[] iArr, byte b) {
         this.a = b;
-        this.b = unaVar;
+        this.c = qv7Var;
+        this.d = view;
+        this.b = iArr;
     }
 
-    @Override // j45
-    public final int h() {
-        return eyb.u0(eyb.X5, this.b.H0);
-    }
-
-    @Override // m8
-    public final void n(KeyEvent keyEvent) {
-        o8 o8Var;
-        o8 o8Var2;
+    @Override // rv3
+    public final void a(pza pzaVar, float f, float f2) {
         byte b = this.a;
-        una unaVar = this.b;
+        int[] iArr = this.b;
+        View view = this.d;
+        qv7 qv7Var = this.c;
         switch (b) {
-            case 2:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = unaVar.A2) != null && o8Var.isShowing()) {
-                    unaVar.A2.d(true);
-                    break;
-                }
+            case 0:
+                ((wna) qv7Var).F0((zna) view, iArr, f / 1000.0f);
                 break;
             default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var2 = unaVar.A2) != null && o8Var2.isShowing()) {
-                    unaVar.A2.d(true);
-                    break;
-                }
+                ((dna) qv7Var).d.F0(view, iArr, f / 1000.0f);
                 break;
         }
-    }
-
-    @Override // i45
-    public final void q(int i) {
-        una unaVar = this.b;
-        tt3 tt3Var = unaVar.F2;
-        if (Build.VERSION.SDK_INT < 31 || tt3Var == null) {
-            return;
-        }
-        if (l4e.a(i, 4)) {
-            tt3Var.h(unaVar.V0.e());
-        }
-        tt3Var.e(unaVar.K2, unaVar.b.getWidth(), unaVar.b.getHeight());
-    }
-
-    @Override // wz7
-    public final pdd r1(View view, pdd pddVar) {
-        WindowInsets g = pddVar.g();
-        una unaVar = this.b;
-        unaVar.m0(g);
-        vw5 f = pddVar.a.f(519);
-        if (!unaVar.x2.equals(f)) {
-            unaVar.x2 = f;
-            unaVar.c.requestLayout();
-        }
-        return pdd.b;
     }
 }

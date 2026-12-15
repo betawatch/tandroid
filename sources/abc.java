@@ -1,63 +1,45 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.util.Log;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class abc implements qb4, xmc, ymc {
-    public final /* synthetic */ tbc a;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class abc extends BroadcastReceiver {
+    public bbc a;
+    public final /* synthetic */ bbc b;
 
-    public /* synthetic */ abc(tbc tbcVar) {
-        this.a = tbcVar;
+    public abc(bbc bbcVar, bbc bbcVar2) {
+        this.b = bbcVar;
+        this.a = bbcVar2;
     }
 
-    @Override // ymc
-    public final Boolean i(iic iicVar, View view, Integer num, Float f, Float f2) {
-        tbc tbcVar = this.a;
-        boolean z = false;
-        if (!tbcVar.K.l3 && !tbcVar.y.l3) {
-            Object obj = iicVar.H;
-            if (obj instanceof TLRPC.TL_forumTopic) {
-                z = tbcVar.l((TLRPC.TL_forumTopic) obj, view, false);
-            }
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
         }
-        return Boolean.valueOf(z);
+        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
     }
 
-    @Override // xmc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        iic iicVar = (iic) obj;
-        tbc tbcVar = this.a;
-        if (tbcVar.n) {
-            smc smcVar = tbcVar.j0;
-            if (smcVar != null) {
-                smcVar.a(Long.valueOf(iicVar.C), Boolean.FALSE);
-                return;
-            }
+    @Override // android.content.BroadcastReceiver
+    public final synchronized void onReceive(Context context, Intent intent) {
+        bbc bbcVar = this.a;
+        if (bbcVar == null) {
             return;
         }
-        if (iicVar.C == -2) {
-            Runnable runnable = tbcVar.i0;
-            if (runnable != null) {
-                runnable.run();
-                return;
+        if (bbcVar.d()) {
+            if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+                Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
             }
-            return;
+            bbc bbcVar2 = this.a;
+            bbcVar2.d.e.schedule(bbcVar2, 0L, TimeUnit.SECONDS);
+            context.unregisterReceiver(this);
+            this.a = null;
         }
-        smc smcVar2 = tbcVar.h0;
-        if (smcVar2 != null) {
-            smcVar2.a(Integer.valueOf(iicVar.d), Boolean.FALSE);
-        }
-    }
-
-    @Override // qb4
-    public final void u(int i, float f, float f2, rb4 rb4Var) {
-        this.a.e();
-    }
-
-    @Override // qb4
-    public final void E(float f, int i) {
     }
 }

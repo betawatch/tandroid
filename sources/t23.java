@@ -15,13 +15,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class t23 {
     public static final HashMap f;
     public static final String g;
     public final Context a;
-    public final js5 b;
+    public final ls5 b;
     public final ds c;
     public final rq4 d;
     public final ud1 e;
@@ -36,38 +36,38 @@ public final class t23 {
         g = "Crashlytics Android SDK/20.1.1";
     }
 
-    public t23(Context context, js5 js5Var, ds dsVar, rq4 rq4Var, ud1 ud1Var) {
+    public t23(Context context, ls5 ls5Var, ds dsVar, rq4 rq4Var, ud1 ud1Var) {
         this.a = context;
-        this.b = js5Var;
+        this.b = ls5Var;
         this.c = dsVar;
         this.d = rq4Var;
         this.e = ud1Var;
     }
 
-    public static ha0 c(q9d q9dVar, int i) {
-        String str = (String) q9dVar.b;
-        String str2 = (String) q9dVar.a;
-        StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) q9dVar.c;
+    public static ha0 c(s9d s9dVar, int i) {
+        String str = (String) s9dVar.b;
+        String str2 = (String) s9dVar.a;
+        StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) s9dVar.c;
         int i2 = 0;
         if (stackTraceElementArr == null) {
             stackTraceElementArr = new StackTraceElement[0];
         }
-        q9d q9dVar2 = (q9d) q9dVar.d;
+        s9d s9dVar2 = (s9d) s9dVar.d;
         if (i >= 8) {
-            q9d q9dVar3 = q9dVar2;
-            while (q9dVar3 != null) {
-                q9dVar3 = (q9d) q9dVar3.d;
+            s9d s9dVar3 = s9dVar2;
+            while (s9dVar3 != null) {
+                s9dVar3 = (s9d) s9dVar3.d;
                 i2++;
             }
         }
         int i3 = i2;
         List d = d(stackTraceElementArr, 4);
         if (d == null) {
-            zad.f("Null frames");
+            bbd.f("Null frames");
             return null;
         }
         byte b = (byte) (0 | 1);
-        ha0 c = (q9dVar2 == null || i3 != 0) ? null : c(q9dVar2, i + 1);
+        ha0 c = (s9dVar2 == null || i3 != 0) ? null : c(s9dVar2, i + 1);
         if (b == 1) {
             return new ha0(str, str2, d, c, i3);
         }
@@ -75,7 +75,7 @@ public final class t23 {
         if ((b & 1) == 0) {
             sb.append(" overflowCount");
         }
-        trb.b(zu2.m("Missing required properties:", sb));
+        vrb.b(zu2.m("Missing required properties:", sb));
         return null;
     }
 
@@ -112,7 +112,7 @@ public final class t23 {
         ds dsVar = this.c;
         String str = dsVar.e;
         if (str == null) {
-            zad.f("Null name");
+            bbd.f("Null name");
             return null;
         }
         String str2 = dsVar.b;
@@ -126,7 +126,7 @@ public final class t23 {
         if ((b & 2) == 0) {
             sb.append(" size");
         }
-        trb.b(zu2.m("Missing required properties:", sb));
+        vrb.b(zu2.m("Missing required properties:", sb));
         return null;
     }
 

@@ -1,17 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class hdc {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float[] g;
-    public float[] h;
-    public float[] i;
-    public float[] j;
-    public float[] k;
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class hdc implements Iterator {
+    public final Iterator a;
+
+    public hdc(Iterator it) {
+        it.getClass();
+        this.a = it;
+    }
+
+    public Object a(Object obj) {
+        return ((Map.Entry) obj).getValue();
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.a.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        return a(this.a.next());
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        this.a.remove();
+    }
 }

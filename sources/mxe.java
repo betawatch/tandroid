@@ -1,13 +1,8 @@
 // default package
 
-/* loaded from: classes.dex */
-public final class mxe extends ved {
-    public final /* synthetic */ tre b;
+import android.os.IInterface;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mxe(tre treVar) {
-        super((byte) 5, false);
-        this.b = treVar;
-        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
-    }
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public interface mxe extends IInterface {
 }

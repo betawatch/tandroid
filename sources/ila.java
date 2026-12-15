@@ -1,28 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class ila {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final js5 e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final byte i;
+import android.content.SharedPreferences;
+import org.telegram.messenger.a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ila(String str, String str2, String str3, String str4, js5 js5Var, String str5, String str6, String str7, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = js5Var;
-        this.f = str5;
-        this.g = str6;
-        this.h = str7;
-        this.i = i;
-    }
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public abstract class ila {
+    public static final SharedPreferences a = a.b.getSharedPreferences("mainconfig", 0);
 }

@@ -1,150 +1,93 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class j9b extends LinearLayout implements ov7 {
-    public final int a;
-    public final ftc b;
-    public final i9b c;
-    public final FrameLayout d;
-    public final iua e;
+public final class j9b extends FrameLayout implements qv7 {
+    public final akc a;
+    public final cyb b;
+    public final int c;
+    public final int d;
+    public final boolean e;
     public final long f;
+    public final h9b h;
+    public ucc n;
+    public String r;
 
-    public j9b(Context context, int i, boolean z, long j, int i2, ayb aybVar, iua iuaVar) {
+    public j9b(Context context, boolean z, long j, int i, int i2, int i3, cyb cybVar) {
         super(context);
-        this.e = iuaVar;
-        this.a = i;
+        this.d = i;
+        this.e = z;
+        this.c = i2;
         this.f = j;
-        setOrientation(1);
-        ftc ftcVar = iuaVar == null ? new ftc(context, null) : new hg9(context, aybVar, iuaVar);
-        this.b = ftcVar;
-        i9b i9bVar = new i9b(context, i, z, j, i2, aybVar);
-        this.c = i9bVar;
-        i9bVar.g = iuaVar == null ? null : (hg9) ftcVar;
-        ftcVar.setAdapter(i9bVar);
-        View l = ftcVar.l(iuaVar == null ? 3 : -2, true);
-        View view = new View(context);
-        gzb.h(eyb.X6, aybVar, view);
-        if (iuaVar == null) {
-            this.d = null;
-            addView(l, j3f.o(-1, 48));
-            addView(view, new LinearLayout.LayoutParams(j3f.z(-1.0f), j3f.z(1.0f / bm.p)));
-            setBackgroundColor(eyb.u0(eyb.b5, aybVar));
-        } else {
-            setClipChildren(false);
-            setClipToPadding(false);
-            FrameLayout frameLayout = new FrameLayout(context);
-            this.d = frameLayout;
-            frameLayout.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-            frameLayout.addView(l, j3f.e(-1, 48, 48));
-        }
-        addView(ftcVar, j3f.o(-1, -1));
+        this.b = cybVar;
+        this.h = new h9b(i2, i, j, z);
+        akc akcVar = new akc(context, i2, i3, true, new i9b(this, (byte) 0), new ppa(this, (byte) 11), null, cybVar);
+        this.a = akcVar;
+        addView(akcVar, l3f.c(-1.0f, -1));
+        akcVar.setOnScrollListener(new r8b(this, (byte) 1));
     }
 
-    public final void a(boolean z) {
-        ftc ftcVar = this.b;
-        iua iuaVar = this.e;
-        i9b i9bVar = this.c;
-        if (iuaVar == null) {
-            i9bVar.i();
-            ftcVar.m(z);
-            return;
-        }
-        ArrayList arrayList = i9bVar.i;
-        ArrayList arrayList2 = i9bVar.i;
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            i |= 1 << ((iic) arrayList.get(i2)).A;
-        }
-        View currentView = ftcVar.getCurrentView();
-        int i3 = currentView instanceof h9b ? ((h9b) currentView).d : 0;
-        i9bVar.i();
-        int i4 = 0;
-        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-            i4 |= 1 << ((iic) arrayList2.get(i5)).A;
-        }
-        if (i == i4) {
-            if (z) {
+    @Override // qv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = uv7.C3;
+        akc akcVar = this.a;
+        if (i == i3) {
+            akcVar.h3.O(true);
+            if (akcVar.canScrollVertically(1)) {
+                for (int i4 = 0; i4 < akcVar.getChildCount(); i4++) {
+                    if (!(akcVar.getChildAt(i4) instanceof ro4)) {
+                    }
+                }
                 return;
             }
-            ftcVar.m(false);
+            this.h.run();
             return;
         }
-        ftcVar.onTouchEvent(null);
-        int i6 = 0;
-        while (true) {
-            if (i6 >= arrayList2.size()) {
-                i6 = 0;
-                break;
-            } else if (((iic) arrayList2.get(i6)).A == i3) {
-                break;
-            } else {
-                i6++;
+        if (i == uv7.G3) {
+            if (((Long) objArr[0]).longValue() == this.f) {
+                akcVar.h3.O(true);
             }
+        } else {
+            if (i != uv7.e4 || this.n == null || TextUtils.equals(this.r, c.D(this.c).y())) {
+                return;
+            }
+            akcVar.h3.O(true);
         }
-        ftcVar.setPosition(i6);
-        ftcVar.J();
-        ftcVar.m(false);
-        iuaVar.s();
-    }
-
-    @Override // ov7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = sv7.C3;
-        long j = this.f;
-        if ((i == i3 && j == 0) || (i == sv7.G3 && j != 0 && ((Long) objArr[0]).longValue() == j)) {
-            a(true);
-        }
-    }
-
-    public eg9 getCurrentListView() {
-        View currentView = this.b.getCurrentView();
-        if (currentView instanceof h9b) {
-            return ((h9b) currentView).a;
-        }
-        return null;
-    }
-
-    public FrameLayout getTabsContainer() {
-        return this.d;
-    }
-
-    public ftc getViewPager() {
-        return this.b;
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
-        a(false);
-        sv7.f(this.a).b(this, this.f == 0 ? sv7.C3 : sv7.G3);
         super.onAttachedToWindow();
+        long j = this.f;
+        int i = this.c;
+        if (j != 0) {
+            uv7.f(i).b(this, uv7.G3);
+        } else {
+            uv7.f(i).b(this, uv7.C3);
+            if (this.e) {
+                uv7.f(i).b(this, uv7.e4);
+            }
+        }
+        this.a.h3.O(false);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
-        sv7.f(this.a).n(this, this.f == 0 ? sv7.C3 : sv7.G3);
         super.onDetachedFromWindow();
-    }
-
-    public void setGlassEngine(m45 m45Var) {
-        if (m45Var != null) {
-            i9b i9bVar = this.c;
-            if (i9bVar.h != m45Var) {
-                i9bVar.h = m45Var;
-                ftc ftcVar = this.b;
-                m45Var.c(ftcVar);
-                for (View view : ftcVar.getViewPages()) {
-                    if (view instanceof h9b) {
-                        m45Var.b(((h9b) view).a);
-                    }
-                }
-            }
+        long j = this.f;
+        int i = this.c;
+        if (j != 0) {
+            uv7.f(i).n(this, uv7.G3);
+            return;
+        }
+        uv7.f(i).n(this, uv7.C3);
+        if (this.e) {
+            uv7.f(i).n(this, uv7.e4);
         }
     }
 }

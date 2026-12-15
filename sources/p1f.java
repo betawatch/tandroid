@@ -1,37 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class p1f extends vhe {
-    private static final p1f zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
+import java.util.AbstractCollection;
+import java.util.Iterator;
+import java.util.List;
 
-    static {
-        p1f p1fVar = new p1f();
-        zzb = p1fVar;
-        vhe.k(p1f.class, p1fVar);
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class p1f {
+    public static Object a(AbstractCollection abstractCollection, String str) {
+        Iterator it = abstractCollection.iterator();
+        return it.hasNext() ? it.next() : str;
     }
 
-    @Override // vhe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static Object b(Iterable iterable) {
+        Object next;
+        if (!(iterable instanceof List)) {
+            Iterator it = iterable.iterator();
+            do {
+                next = it.next();
+            } while (it.hasNext());
+            return next;
         }
-        if (i2 == 2) {
-            return new nqe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        List list = (List) iterable;
+        if (!list.isEmpty()) {
+            return ds1.p(1, list);
         }
-        if (i2 == 3) {
-            return new p1f();
+        j95.p();
+        return null;
+    }
+
+    public static void c(List list, ms8 ms8Var, int i, int i2) {
+        for (int size = list.size() - 1; size > i2; size--) {
+            if (ms8Var.apply(list.get(size))) {
+                list.remove(size);
+            }
         }
-        if (i2 == 4) {
-            return new x4e(zzb);
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            list.remove(i3);
         }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
     }
 }

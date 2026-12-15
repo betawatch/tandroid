@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class l42 implements Runnable {
     public final /* synthetic */ byte a;
@@ -18,7 +18,7 @@ public final /* synthetic */ class l42 implements Runnable {
         switch (b) {
             case 0:
                 if (n42Var.f != null) {
-                    n42Var.w = l4c.k(new StringBuilder("+"), n42Var.f.phone, wf8.g());
+                    n42Var.w = n4c.k(new StringBuilder("+"), n42Var.f.phone, yf8.g());
                     n42Var.s = n42Var.f;
                     bm.f3(new l42(n42Var, (byte) 1));
                     break;

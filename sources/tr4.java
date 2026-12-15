@@ -10,7 +10,7 @@ import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class tr4 implements h04 {
     public final Context a;
@@ -19,10 +19,10 @@ public final class tr4 implements h04 {
     public Handler d;
     public ThreadPoolExecutor e;
     public ThreadPoolExecutor f;
-    public hve h;
+    public jve h;
 
     public tr4(Context context, sr4 sr4Var) {
-        z7f.a(context, "Context cannot be null");
+        b8f.a(context, "Context cannot be null");
         this.a = context.getApplicationContext();
         this.b = sr4Var;
     }
@@ -45,9 +45,9 @@ public final class tr4 implements h04 {
     }
 
     @Override // h04
-    public final void b(hve hveVar) {
+    public final void b(jve jveVar) {
         synchronized (this.c) {
-            this.h = hveVar;
+            this.h = jveVar;
         }
         c();
     }
@@ -90,7 +90,7 @@ public final class tr4 implements h04 {
             lm4.j("fetchFonts failed (empty result)");
             return null;
         } catch (PackageManager.NameNotFoundException e) {
-            pfc.h("provider not found", e);
+            rfc.h("provider not found", e);
             return null;
         }
     }

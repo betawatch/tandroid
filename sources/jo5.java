@@ -1,205 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class jo5 extends HorizontalScrollView {
-    public static final RectF w = new RectF();
-    public final ayb a;
-    public final gn b;
-    public final gn c;
-    public final LinearLayout d;
-    public final Paint e;
-    public final TextPaint f;
-    public boolean h;
-    public int n;
-    private final Path r;
-    private final Path s;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class jo5 implements lm7 {
+    public final String a;
+    public final String b;
+    public final List c;
 
-    public jo5(Context context, ayb aybVar) {
-        super(context);
-        final byte b = 1;
-        this.e = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        this.r = new Path();
-        this.s = new Path();
-        this.a = aybVar;
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.d = linearLayout;
-        final byte b2 = 0;
-        linearLayout.setLayerType(0, null);
-        linearLayout.setOrientation(0);
-        addView(linearLayout, j3f.x(-1, -1, 8388611));
-        textPaint.setTextSize(bm.M(13.0f));
-        textPaint.setTypeface(bm.o());
-        gn gnVar = new gn(new Runnable(this) { // from class: io5
-            public final /* synthetic */ jo5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b3 = b2;
-                int i = 0;
-                jo5 jo5Var = this.b;
-                switch (b3) {
-                    case 0:
-                        jo5Var.invalidate();
-                        LinearLayout linearLayout2 = jo5Var.d;
-                        linearLayout2.invalidate();
-                        while (i < linearLayout2.getChildCount()) {
-                            linearLayout2.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        break;
-                    default:
-                        jo5Var.invalidate();
-                        LinearLayout linearLayout3 = jo5Var.d;
-                        linearLayout3.invalidate();
-                        while (i < linearLayout3.getChildCount()) {
-                            linearLayout3.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        break;
-                }
-            }
-        });
-        this.b = gnVar;
-        gnVar.g = 180L;
-        gn gnVar2 = new gn(new Runnable(this) { // from class: io5
-            public final /* synthetic */ jo5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b3 = b;
-                int i = 0;
-                jo5 jo5Var = this.b;
-                switch (b3) {
-                    case 0:
-                        jo5Var.invalidate();
-                        LinearLayout linearLayout2 = jo5Var.d;
-                        linearLayout2.invalidate();
-                        while (i < linearLayout2.getChildCount()) {
-                            linearLayout2.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        break;
-                    default:
-                        jo5Var.invalidate();
-                        LinearLayout linearLayout3 = jo5Var.d;
-                        linearLayout3.invalidate();
-                        while (i < linearLayout3.getChildCount()) {
-                            linearLayout3.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        break;
-                }
-            }
-        });
-        this.c = gnVar2;
-        gnVar2.g = 180L;
-        setVerticalScrollBarEnabled(false);
-        setHorizontalScrollBarEnabled(false);
+    public jo5(String str, String str2, List list) {
+        this.a = str;
+        this.b = str2;
+        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
     }
 
-    public final void a(int i, boolean z) {
-        this.n = i;
-        LinearLayout linearLayout = this.d;
-        boolean z2 = !z;
-        this.b.e(z2, linearLayout.getChildAt(i).getLeft());
-        this.c.e(z2, linearLayout.getChildAt(i).getRight());
+    @Override // lm7
+    public final is4 a() {
+        return null;
     }
 
-    public final void b(ArrayList arrayList, tl7 tl7Var) {
-        LinearLayout linearLayout = this.d;
-        linearLayout.removeAllViews();
-        for (int i = 0; i < arrayList.size(); i++) {
-            CharSequence charSequence = (CharSequence) arrayList.get(i);
-            wb wbVar = new wb(getContext(), (byte) 16);
-            wbVar.setDrawingCacheEnabled(false);
-            wbVar.setOnClickListener(new ue((Object) this, i, (Object) tl7Var, (byte) 8));
-            wbVar.setPadding(bm.M(12.0f), bm.M(5.0f), bm.M(12.0f), bm.M(5.0f));
-            LinearLayout.LayoutParams o = j3f.o(-2, -2);
-            if (i < arrayList.size() - 1) {
-                o.rightMargin = bm.M(4.0f);
-            }
-            wbVar.b = new vub(charSequence, this.f);
-            linearLayout.addView(wbVar, o);
+    @Override // lm7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float c = this.b.c();
-        float c2 = this.c.c();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = w;
-        rectF.set(c, 0.0f, c2, measuredHeight);
-        this.r.rewind();
-        Path path = this.r;
-        float M = bm.M(13.0f);
-        float M2 = bm.M(13.0f);
-        Path.Direction direction = Path.Direction.CW;
-        path.addRoundRect(rectF, M, M2, direction);
-        this.r.close();
-        this.s.rewind();
-        Path path2 = this.s;
-        LinearLayout linearLayout = this.d;
-        path2.addRect(0.0f, 0.0f, linearLayout.getMeasuredWidth(), getMeasuredHeight(), direction);
-        this.s.addRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), Path.Direction.CCW);
-        this.s.close();
-        boolean z = this.h;
-        ayb aybVar = this.a;
-        int p1 = z ? eyb.p1(0.1f, eyb.u0(eyb.xi, aybVar)) : eyb.u0(eyb.s6, aybVar) & 520093695;
-        Paint paint = this.e;
-        paint.setColor(p1);
-        canvas.drawPath(this.r, paint);
-        int u0 = eyb.u0(eyb.s6, aybVar);
-        TextPaint textPaint = this.f;
-        textPaint.setColor(u0);
-        canvas.save();
-        canvas.clipPath(this.s);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        textPaint.setColor(this.h ? eyb.u0(eyb.xi, aybVar) : eyb.u0(eyb.S8, aybVar));
-        canvas.save();
-        canvas.clipPath(this.r);
-        for (int i = 0; i < linearLayout.getChildCount(); i++) {
-            View childAt = linearLayout.getChildAt(i);
-            if (rectF.right >= childAt.getLeft() && rectF.left <= childAt.getRight()) {
-                canvas.save();
-                canvas.translate(childAt.getLeft(), childAt.getTop());
-                childAt.draw(canvas);
-                canvas.restore();
+        if (obj != null && jo5.class == obj.getClass()) {
+            jo5 jo5Var = (jo5) obj;
+            if (TextUtils.equals(this.a, jo5Var.a) && TextUtils.equals(this.b, jo5Var.b) && this.c.equals(jo5Var.c)) {
+                return true;
             }
         }
-        canvas.restore();
+        return false;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a(this.n, false);
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (str != null ? str.hashCode() : 0) * 31;
+        String str2 = this.b;
+        return this.c.hashCode() + ((hashCode + (str2 != null ? str2.hashCode() : 0)) * 31);
     }
 
-    public void setAccent(boolean z) {
-        this.h = z;
+    public final String toString() {
+        String str = this.a;
+        return "HlsTrackMetadataEntry".concat(str != null ? o40.l(ft8.p(" [", str, ", "), this.b, "]") : "");
+    }
+
+    @Override // lm7
+    public final void b(tz6 tz6Var) {
     }
 }

@@ -8,13 +8,13 @@ import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class uz3 extends FrameLayout implements xxb {
-    public final ayb a;
+public final class uz3 extends FrameLayout implements zxb {
+    public final cyb a;
     public final FrameLayout b;
     public final ImageView c;
-    public final b5a d;
+    public final d5a d;
     public final n7 e;
     public final int f;
     public tz3 h;
@@ -22,67 +22,67 @@ public final class uz3 extends FrameLayout implements xxb {
     public final ImageView r;
     public boolean s;
     public boolean w;
-    public smc x;
+    public vmc x;
 
-    public uz3(Context context, ayb aybVar) {
+    public uz3(Context context, cyb cybVar) {
         super(context);
         this.f = -1;
-        this.a = aybVar;
+        this.a = cybVar;
         FrameLayout frameLayout = new FrameLayout(context);
         this.b = frameLayout;
         int M = bm.M(18.0f);
-        int i = eyb.uf;
-        Drawable Y = eyb.Y(M, eyb.u0(i, aybVar));
-        czb M2 = gzb.M(i);
+        int i = gyb.uf;
+        Drawable Y = gyb.Y(M, gyb.u0(i, cybVar));
+        ezb M2 = izb.M(i);
         frameLayout.setBackground(Y);
-        gzb.j(frameLayout, Y, M2, null, aybVar);
+        izb.j(frameLayout, Y, M2, null, cybVar);
         final byte b = 1;
         frameLayout.setClipToOutline(true);
         frameLayout.setOutlineProvider(new sj((byte) 3));
-        addView(frameLayout, j3f.d(-1, 36.0f, sv7.D1, 10.0f, 6.0f, 10.0f, 8.0f));
+        addView(frameLayout, l3f.d(-1, 36.0f, uv7.D1, 10.0f, 6.0f, 10.0f, 8.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
-        frameLayout.addView(frameLayout2, j3f.d(-1, 40.0f, 51, 38.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(frameLayout2, l3f.d(-1, 40.0f, 51, 38.0f, 0.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        b5a b5aVar = new b5a();
-        this.d = b5aVar;
+        d5a d5aVar = new d5a();
+        this.d = d5aVar;
         final byte b2 = 0;
-        b5aVar.c(0, false, false);
-        int i2 = eyb.vf;
-        b5aVar.a(eyb.u0(i2, aybVar));
-        imageView.setImageDrawable(b5aVar);
-        frameLayout.addView(imageView, j3f.e(36, 36, 51));
+        d5aVar.c(0, false, false);
+        int i2 = gyb.vf;
+        d5aVar.a(gyb.u0(i2, cybVar));
+        imageView.setImageDrawable(d5aVar);
+        frameLayout.addView(imageView, l3f.e(36, 36, 51));
         n7 n7Var = new n7((byte) 2, context, this);
         this.e = n7Var;
         n7Var.setTextSize(1, 16.0f);
-        gzb.D(n7Var, i2, aybVar);
-        gzb.X(n7Var, eyb.A6, aybVar);
+        izb.D(n7Var, i2, cybVar);
+        izb.X(n7Var, gyb.A6, cybVar);
         n7Var.setBackgroundDrawable(null);
         n7Var.setPadding(0, 0, 0, 0);
         n7Var.setMaxLines(1);
         n7Var.setLines(1);
         n7Var.setSingleLine(true);
         n7Var.setImeOptions(268435459);
-        n7Var.setHint(ii6.M0(2131745476, null));
-        int i3 = eyb.vi;
-        gzb.l(n7Var, 30, i3, aybVar);
-        gzb.l(n7Var, 36, i3, aybVar);
+        n7Var.setHint(ki6.M0(2131745476, null));
+        int i3 = gyb.vi;
+        izb.l(n7Var, 30, i3, cybVar);
+        izb.l(n7Var, 36, i3, cybVar);
         n7Var.setCursorSize(bm.M(20.0f));
         n7Var.setCursorWidth(1.5f);
         n7Var.setTranslationY(bm.M(-2.0f));
-        frameLayout2.addView(n7Var, j3f.d(-1, 40.0f, 51, 0.0f, 0.0f, 28.0f, 0.0f));
+        frameLayout2.addView(n7Var, l3f.d(-1, 40.0f, 51, 0.0f, 0.0f, 28.0f, 0.0f));
         n7Var.addTextChangedListener(new d7(this, (byte) 19));
         ImageView imageView2 = new ImageView(context);
         this.r = imageView2;
         imageView2.setScaleType(scaleType);
-        imageView2.setImageDrawable(new f7(aybVar));
-        int i4 = eyb.c6;
-        xv9 c0 = eyb.c0(eyb.u0(i4, aybVar), 1, bm.M(15.0f));
-        czb M3 = gzb.M(i4);
+        imageView2.setImageDrawable(new f7(cybVar));
+        int i4 = gyb.c6;
+        zv9 c0 = gyb.c0(gyb.u0(i4, cybVar), 1, bm.M(15.0f));
+        ezb M3 = izb.M(i4);
         imageView2.setBackground(c0);
-        gzb.j(imageView2, c0, null, M3, aybVar);
+        izb.j(imageView2, c0, null, M3, cybVar);
         imageView2.setAlpha(0.0f);
         imageView2.setScaleX(0.7f);
         imageView2.setScaleY(0.7f);
@@ -121,7 +121,7 @@ public final class uz3 extends FrameLayout implements xxb {
                 }
             }
         });
-        frameLayout.addView(imageView2, j3f.e(36, 36, 53));
+        frameLayout.addView(imageView2, l3f.e(36, 36, 53));
         imageView.setOnClickListener(new View.OnClickListener(this) { // from class: rz3
             public final /* synthetic */ uz3 b;
 
@@ -171,14 +171,14 @@ public final class uz3 extends FrameLayout implements xxb {
             this.h = tz3Var2;
             n7 n7Var = this.e;
             tz3Var2.setDontOccupyWidth(bm.M(16.0f) + ((int) n7Var.getPaint().measureText(((Object) n7Var.getHint()) + "")));
-            this.h.setOnScrollIntoOccupiedWidth(new zmc(this) { // from class: sz3
+            this.h.setOnScrollIntoOccupiedWidth(new cnc(this) { // from class: sz3
                 public final /* synthetic */ uz3 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // zmc
+                @Override // cnc
                 public final void a(Object obj) {
                     byte b3 = b;
                     uz3 uz3Var = this.b;
@@ -190,25 +190,25 @@ public final class uz3 extends FrameLayout implements xxb {
                             uz3Var.d(false);
                             break;
                         default:
-                            ocb ocbVar = (ocb) obj;
+                            qcb qcbVar = (qcb) obj;
                             tz3 tz3Var3 = uz3Var.h;
                             if (tz3Var3 != null) {
-                                ocb selectedCategory = tz3Var3.getSelectedCategory();
+                                qcb selectedCategory = tz3Var3.getSelectedCategory();
                                 tz3 tz3Var4 = uz3Var.h;
-                                if (selectedCategory != ocbVar) {
-                                    tz3Var4.P1(ocbVar);
-                                    String str = ocbVar.a;
+                                if (selectedCategory != qcbVar) {
+                                    tz3Var4.P1(qcbVar);
+                                    String str = qcbVar.a;
                                     int categoryIndex = uz3Var.h.getCategoryIndex();
-                                    smc smcVar = uz3Var.x;
-                                    if (smcVar != null) {
-                                        smcVar.a(str, Integer.valueOf(categoryIndex));
+                                    vmc vmcVar = uz3Var.x;
+                                    if (vmcVar != null) {
+                                        vmcVar.a(str, Integer.valueOf(categoryIndex));
                                         break;
                                     }
                                 } else {
                                     tz3Var4.P1(null);
-                                    smc smcVar2 = uz3Var.x;
-                                    if (smcVar2 != null) {
-                                        smcVar2.a(null, -1);
+                                    vmc vmcVar2 = uz3Var.x;
+                                    if (vmcVar2 != null) {
+                                        vmcVar2.a(null, -1);
                                         break;
                                     }
                                 }
@@ -217,14 +217,14 @@ public final class uz3 extends FrameLayout implements xxb {
                     }
                 }
             });
-            this.h.setOnCategoryClick(new zmc(this) { // from class: sz3
+            this.h.setOnCategoryClick(new cnc(this) { // from class: sz3
                 public final /* synthetic */ uz3 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // zmc
+                @Override // cnc
                 public final void a(Object obj) {
                     byte b3 = b2;
                     uz3 uz3Var = this.b;
@@ -236,25 +236,25 @@ public final class uz3 extends FrameLayout implements xxb {
                             uz3Var.d(false);
                             break;
                         default:
-                            ocb ocbVar = (ocb) obj;
+                            qcb qcbVar = (qcb) obj;
                             tz3 tz3Var3 = uz3Var.h;
                             if (tz3Var3 != null) {
-                                ocb selectedCategory = tz3Var3.getSelectedCategory();
+                                qcb selectedCategory = tz3Var3.getSelectedCategory();
                                 tz3 tz3Var4 = uz3Var.h;
-                                if (selectedCategory != ocbVar) {
-                                    tz3Var4.P1(ocbVar);
-                                    String str = ocbVar.a;
+                                if (selectedCategory != qcbVar) {
+                                    tz3Var4.P1(qcbVar);
+                                    String str = qcbVar.a;
                                     int categoryIndex = uz3Var.h.getCategoryIndex();
-                                    smc smcVar = uz3Var.x;
-                                    if (smcVar != null) {
-                                        smcVar.a(str, Integer.valueOf(categoryIndex));
+                                    vmc vmcVar = uz3Var.x;
+                                    if (vmcVar != null) {
+                                        vmcVar.a(str, Integer.valueOf(categoryIndex));
                                         break;
                                     }
                                 } else {
                                     tz3Var4.P1(null);
-                                    smc smcVar2 = uz3Var.x;
-                                    if (smcVar2 != null) {
-                                        smcVar2.a(null, -1);
+                                    vmc vmcVar2 = uz3Var.x;
+                                    if (vmcVar2 != null) {
+                                        vmcVar2.a(null, -1);
                                         break;
                                     }
                                 }
@@ -263,15 +263,15 @@ public final class uz3 extends FrameLayout implements xxb {
                     }
                 }
             });
-            frameLayout.addView(this.h, Math.max(0, frameLayout.getChildCount() - 1), j3f.d(-1, 36.0f, 51, 36.0f, 0.0f, 0.0f, 0.0f));
+            frameLayout.addView(this.h, Math.max(0, frameLayout.getChildCount() - 1), l3f.d(-1, 36.0f, 51, 36.0f, 0.0f, 0.0f, 0.0f));
         }
     }
 
     public final void b() {
         this.e.setText("");
-        smc smcVar = this.x;
-        if (smcVar != null) {
-            smcVar.a(null, -1);
+        vmc vmcVar = this.x;
+        if (vmcVar != null) {
+            vmcVar.a(null, -1);
         }
         tz3 tz3Var = this.h;
         if (tz3Var != null) {
@@ -304,13 +304,13 @@ public final class uz3 extends FrameLayout implements xxb {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         try {
-            b5a b5aVar = this.d;
-            ayb aybVar = this.a;
-            if (b5aVar != null) {
-                b5aVar.a(eyb.u0(eyb.vf, aybVar));
+            d5a d5aVar = this.d;
+            cyb cybVar = this.a;
+            if (d5aVar != null) {
+                d5aVar.a(gyb.u0(gyb.vf, cybVar));
             }
             ImageView imageView = this.c;
             if (imageView != null) {
@@ -318,9 +318,9 @@ public final class uz3 extends FrameLayout implements xxb {
             }
             n7 n7Var = this.e;
             if (n7Var != null) {
-                int i = eyb.vi;
-                n7Var.setCursorColor(eyb.u0(i, aybVar));
-                n7Var.setHandlesColor(eyb.u0(i, aybVar));
+                int i = gyb.vi;
+                n7Var.setCursorColor(gyb.u0(i, cybVar));
+                n7Var.setHandlesColor(gyb.u0(i, cybVar));
             }
             ImageView imageView2 = this.r;
             if (imageView2 != null) {
@@ -331,7 +331,7 @@ public final class uz3 extends FrameLayout implements xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

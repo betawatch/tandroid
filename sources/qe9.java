@@ -1,22 +1,24 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class qe9 extends hic {
-    public static final /* synthetic */ int b = 0;
+public final class qe9 extends akc {
+    public final /* synthetic */ int o3;
 
-    static {
-        hic.h(new qe9());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qe9(e eVar, pe9 pe9Var, int i) {
+        super(eVar, pe9Var, null, null);
+        this.o3 = i;
     }
 
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        ro4 ro4Var = new ro4(context, null);
-        ro4Var.setViewType(16);
-        ro4Var.setMinimumHeight(bm.M(48.0f));
-        return ro4Var;
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(bm.M(220.0f), View.MeasureSpec.getSize(i));
+        View.MeasureSpec.getSize(i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(q4f.b(this.o3, 1, 5) * 48), TLObject.FLAG_30));
     }
 }

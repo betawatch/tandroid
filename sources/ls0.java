@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ls0 extends ro4 {
     public final Paint V;
@@ -30,7 +30,7 @@ public final class ls0 extends ro4 {
 
     @Override // ro4, android.view.View
     public final void onDraw(Canvas canvas) {
-        int u0 = eyb.u0(eyb.X5, this.W.a0.c);
+        int u0 = gyb.u0(gyb.X5, this.W.a0.c);
         Paint paint = this.V;
         paint.setColor(u0);
         canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);

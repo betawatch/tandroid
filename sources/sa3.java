@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class sa3 extends dqb implements jw4 {
+public final class sa3 extends fqb implements lw4 {
     public final /* synthetic */ byte a = 1;
     public boolean b;
     public /* synthetic */ Object c;
@@ -13,18 +13,18 @@ public final class sa3 extends dqb implements jw4 {
         this.c = jb3Var;
     }
 
-    @Override // jw4
+    @Override // lw4
     public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        ojc ojcVar = ojc.a;
+        qjc qjcVar = qjc.a;
         switch (b) {
             case 0:
-                return new sa3((jb3) this.c, (qz2) obj3).invokeSuspend(ojcVar);
+                return new sa3((jb3) this.c, (qz2) obj3).invokeSuspend(qjcVar);
             default:
                 ((Boolean) obj2).getClass();
                 sa3 sa3Var = new sa3(3, (qz2) obj3);
                 sa3Var.c = (mg4) obj;
-                return sa3Var.invokeSuspend(ojcVar);
+                return sa3Var.invokeSuspend(qjcVar);
         }
     }
 
@@ -36,7 +36,7 @@ public final class sa3 extends dqb implements jw4 {
             case 0:
                 boolean z = this.b;
                 if (!z) {
-                    c9f.b(obj);
+                    e9f.b(obj);
                     jb3 jb3Var = (jb3) this.c;
                     this.b = true;
                     if (jb3Var.b(this) == m03Var) {
@@ -44,23 +44,23 @@ public final class sa3 extends dqb implements jw4 {
                     }
                 } else {
                     if (!z) {
-                        trb.b("call to 'resume' before 'invoke' with coroutine");
+                        vrb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    c9f.b(obj);
+                    e9f.b(obj);
                 }
-                return ojc.a;
+                return qjc.a;
             default:
                 boolean z2 = this.b;
                 if (z2) {
                     if (z2) {
-                        c9f.b(obj);
+                        e9f.b(obj);
                         return obj;
                     }
-                    trb.b("call to 'resume' before 'invoke' with coroutine");
+                    vrb.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                c9f.b(obj);
+                e9f.b(obj);
                 mg4 mg4Var = (mg4) this.c;
                 this.b = true;
                 mg4Var.getClass();

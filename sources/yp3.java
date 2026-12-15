@@ -10,7 +10,7 @@ import android.os.SystemClock;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class yp3 extends FrameLayout {
     public final TextView a;
@@ -31,14 +31,14 @@ public final class yp3 extends FrameLayout {
         TextView textView = new TextView(context);
         textView.setTextSize(1, 19.0f);
         textView.setGravity(17);
-        addView(textView, j3f.d(28, 28.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        addView(textView, l3f.d(28, 28.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
         long j = uo3Var.b;
         if (j != 0) {
             this.b = qm.m(i2, j, null, 2);
         } else if (uo3Var.f != 0) {
             Drawable mutate = context.getResources().getDrawable(uo3Var.f).mutate();
             this.c = mutate;
-            mutate.setColorFilter(new PorterDuffColorFilter(eyb.v0(null, eyb.z8, false), PorterDuff.Mode.SRC_IN));
+            mutate.setColorFilter(new PorterDuffColorFilter(gyb.v0(null, gyb.z8, false), PorterDuff.Mode.SRC_IN));
         } else if (uo3Var.d) {
             sc scVar = new sc(context);
             this.c = scVar;
@@ -51,7 +51,7 @@ public final class yp3 extends FrameLayout {
         textView2.setTextColor(i);
         textView2.setSingleLine(true);
         textView2.setGravity(16);
-        addView(textView2, j3f.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
+        addView(textView2, l3f.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(bm.O(1.75f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -73,7 +73,7 @@ public final class yp3 extends FrameLayout {
             }
             float min = this.h == 0 ? 0.0f : Math.min(1.0f, (SystemClock.uptimeMillis() - this.h) / 260.0f);
             if (min < 1.0f) {
-                int p1 = eyb.p1((1.0f - min) * 0.08f, this.a.getCurrentTextColor());
+                int p1 = gyb.p1((1.0f - min) * 0.08f, this.a.getCurrentTextColor());
                 Paint paint = this.f;
                 paint.setColor(p1);
                 canvas.drawRoundRect(bm.M(1.0f) + M2, height - bm.M(11.0f), (M2 + M) - bm.M(1.0f), height + bm.M(11.0f), bm.M(7.0f), bm.M(7.0f), paint);

@@ -1,20 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class u9b {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public long f;
-    public long g;
-    public float h;
-    public float i;
-    public final /* synthetic */ v9b j;
+import android.os.Bundle;
 
-    public u9b(v9b v9bVar) {
-        this.j = v9bVar;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class u9b extends gw1 {
+    public final /* synthetic */ boolean Yd;
+    public final /* synthetic */ dab Zd;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u9b(dab dabVar, Bundle bundle, boolean z) {
+        super(bundle);
+        this.Zd = dabVar;
+        this.Yd = z;
+    }
+
+    @Override // gw1, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (this.Yd) {
+            return;
+        }
+        this.Zd.show();
     }
 }

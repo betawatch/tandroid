@@ -1,29 +1,54 @@
 // default package
 
-import java.util.List;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtcError;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
+import android.view.Surface;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.EglBase;
+import org.webrtc.SurfaceTextureHelper;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class s0a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ List a;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class s0a implements q0a {
+    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
+    public SurfaceTextureHelper b;
+    public Surface c;
 
-    public /* synthetic */ s0a(List list) {
-        this.a = list;
+    public s0a() {
+        EglBase eglBase = VideoCapturerDevice.getEglBase();
+        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", eglBase != null ? eglBase.getEglBaseContext() : null);
+        this.b = create;
+        if (create != null) {
+            this.c = new Surface(this.b.getSurfaceTexture());
+            this.b.startListening(new l11(this, (byte) 1));
+        }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        RtcError lambda$setCodecPreferences$7;
-        lambda$setCodecPreferences$7 = RtpTransceiver.lambda$setCodecPreferences$7(this.a, j);
-        return lambda$setCodecPreferences$7;
+    @Override // q0a
+    public final void a(int i, int i2) {
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        if (surfaceTextureHelper != null) {
+            surfaceTextureHelper.setTextureSize(i, i2);
+            this.b.setFrameRotation(0);
+        }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        RtpSender.lambda$setStreams$2(this.a, j);
+    @Override // q0a
+    public final boolean b() {
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            VideoSink videoSink = (VideoSink) it.next();
+            if (!(videoSink instanceof VoIPService.ProxyVideoSink) || !((VoIPService.ProxyVideoSink) videoSink).isUnused()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // q0a
+    public final Surface getSurface() {
+        return this.c;
     }
 }

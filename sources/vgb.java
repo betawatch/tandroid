@@ -1,38 +1,39 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class vgb extends FrameLayout {
-    public ff8 a;
-    public long b;
-    public ArrayList c;
-    public boolean d;
-    public final /* synthetic */ gmb e;
+public final class vgb extends hf8 {
+    public final /* synthetic */ wgb G3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vgb(gmb gmbVar, Context context) {
-        super(context);
-        this.e = gmbVar;
+    public vgb(wgb wgbVar, Context context, smb smbVar, ff8 ff8Var, s83 s83Var) {
+        super(context, smbVar, ff8Var, s83Var);
+        this.G3 = wgbVar;
     }
 
-    public final void a(boolean z) {
-        if (this.d != z) {
-            this.d = z;
-            invalidate();
-            this.a.setIsVisible(z);
-            this.e.A();
+    @Override // android.view.View
+    public final void invalidate() {
+        if (ep5.c) {
+            ep5.b.add(this);
+        } else {
+            super.invalidate();
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d) {
-            super.dispatchDraw(canvas);
+    @Override // hf8
+    public final boolean w0() {
+        return getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.G3.f.getCurrentItem();
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (ep5.c) {
+            ep5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
         }
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class hl2 implements pwa {
+public final class hl2 implements rwa {
     public final /* synthetic */ fl2 a;
     public final /* synthetic */ jl2 b;
 
@@ -11,14 +11,14 @@ public final class hl2 implements pwa {
         this.a = fl2Var;
     }
 
-    @Override // pwa
+    @Override // rwa
     public final void k(int i) {
         jl2 jl2Var = this.b;
         jl2Var.p1 = i;
         jl2Var.z0(true);
     }
 
-    @Override // pwa
+    @Override // rwa
     public final void p() {
         int measuredHeight = this.b.j1.getMeasuredHeight();
         fl2 fl2Var = this.a;

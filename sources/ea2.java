@@ -12,27 +12,27 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract class ea2 extends fa2 {
     public final View E0;
     public h61 F0;
     public final ImageReceiver G0;
     public final ad0 H0;
-    public final pgb I0;
+    public final rgb I0;
 
-    public ea2(ayb aybVar, Context context, boolean z) {
-        super(aybVar, context, z);
+    public ea2(cyb cybVar, Context context, boolean z) {
+        super(cybVar, context, z);
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.G0 = imageReceiver;
-        this.H0 = new ad0((ayb) null);
-        pgb pgbVar = new pgb(null, false);
-        this.I0 = pgbVar;
+        this.H0 = new ad0((cyb) null);
+        rgb rgbVar = new rgb(null, false);
+        this.I0 = rgbVar;
         imageReceiver.q0(bm.u / 2);
-        pgbVar.a = false;
+        rgbVar.a = false;
         View view = new View(context);
         this.E0 = view;
-        view.setBackground(eyb.c0(eyb.p1(0.1f, -16777216), 7, bm.M(16.0f)));
+        view.setBackground(gyb.c0(gyb.p1(0.1f, -16777216), 7, bm.M(16.0f)));
         view.setVisibility(8);
         addView(view);
     }
@@ -79,9 +79,9 @@ public abstract class ea2 extends fa2 {
             ea2 ea2Var = m0.a;
             RectF rectF = m0.t;
             m0.m = textY;
-            bb7 bb7Var = m0.i;
-            boolean z = bb7Var.D == 25;
-            int t = m0.t(bb7Var);
+            db7 db7Var = m0.i;
+            boolean z = db7Var.D == 25;
+            int t = m0.t(db7Var);
             int i = textY + textHeight;
             float f4 = m0.f(i);
             if (m0.j) {
@@ -125,13 +125,13 @@ public abstract class ea2 extends fa2 {
             if (m0.H == null) {
                 m0.r = 0;
             } else if (m0.B != null) {
-                m0.r = qs9.v(10.0f, height2, m0.r);
+                m0.r = ss9.v(10.0f, height2, m0.r);
             } else {
-                if (bb7Var.D == 18 || bb7Var.t4()) {
+                if (db7Var.D == 18 || db7Var.t4()) {
                     f3 = 12.0f;
                     m0.r = ds1.k(m0.M == null ? 0.0f : 10.0f, height2, m0.r);
                 } else {
-                    if (bb7Var.D == 30) {
+                    if (db7Var.D == 30) {
                         m0.r = ds1.k(20.0f, height2, m0.r);
                     } else if (m0.D) {
                         m0.r += height2;
@@ -148,7 +148,7 @@ public abstract class ea2 extends fa2 {
                 int M5 = bm.M(14.0f) + bm.M(f3) + textHeight + m0.n + m0.r;
                 if (m0.M == null) {
                     float y = ds1.y((M5 - M2) - r6.getHeight(), bm.M(8.0f), 2.0f, M2);
-                    if (bb7Var.t4()) {
+                    if (db7Var.t4()) {
                         y += bm.M(f2);
                     }
                     float f5 = (m0.n - m0.N) / 2.0f;
@@ -156,7 +156,7 @@ public abstract class ea2 extends fa2 {
                 } else {
                     int M6 = m0.r - bm.M(40.0f);
                     m0.r = M6;
-                    TLRPC.Message message = bb7Var.k;
+                    TLRPC.Message message = db7Var.k;
                     if (message != null && (message.action instanceof TLRPC.TL_messageActionStarGift)) {
                         m0.r = M6 - bm.M(8.0f);
                     }
@@ -179,7 +179,7 @@ public abstract class ea2 extends fa2 {
                     m0.p = M7;
                     StaticLayout staticLayout = m0.B;
                     if (staticLayout != null) {
-                        M7 = qs9.v(10.0f, staticLayout.getHeight(), M7);
+                        M7 = ss9.v(10.0f, staticLayout.getHeight(), M7);
                         m0.p = M7;
                     }
                     if (m0.A != null) {
@@ -230,13 +230,13 @@ public abstract class ea2 extends fa2 {
     public final void c0() {
         h61 m0 = m0();
         if (m0 != null) {
-            bb7 bb7Var = m0.i;
+            db7 db7Var = m0.i;
             int z = o40.z(64.0f, (bm.q.y - a.getCurrentActionBarHeight()) - bm.m, (int) (bm.R1() ? bm.R0() * 0.6f : (bm.q.x * 0.62f) - bm.M(34.0f)));
             m0.n = z;
-            int w = (int) (m0.w(bb7Var) * z);
+            int w = (int) (m0.w(db7Var) * z);
             m0.n = w;
             m0.o = w - bm.M(106.0f);
-            m0.T(bb7Var);
+            m0.T(db7Var);
             m0.e.q0(m0.u());
         }
     }
@@ -263,13 +263,13 @@ public abstract class ea2 extends fa2 {
         return this.e;
     }
 
-    @Override // fa2, lm1, zq5
+    @Override // fa2, lm1, br5
     public float getCheckBoxTranslation() {
         return 0.0f;
     }
 
     @Override // fa2, lm1
-    public ta7 getCurrentPosition() {
+    public va7 getCurrentPosition() {
         return null;
     }
 
@@ -290,7 +290,7 @@ public abstract class ea2 extends fa2 {
         return this.G0;
     }
 
-    @Override // fa2, lm1, zq5
+    @Override // fa2, lm1, br5
     public float getSlidingOffsetX() {
         return 0.0f;
     }
@@ -302,7 +302,7 @@ public abstract class ea2 extends fa2 {
     }
 
     @Override // fa2
-    public final q8 j0(bb7 bb7Var, boolean z) {
+    public final q8 j0(db7 db7Var, boolean z) {
         h61 h61Var = this.F0;
         if (h61Var != null) {
             return h61Var;
@@ -365,11 +365,11 @@ public abstract class ea2 extends fa2 {
     }
 
     @Override // fa2, lm1
-    public final void w(bb7 bb7Var, boolean z, boolean z2) {
+    public final void w(db7 db7Var, boolean z, boolean z2) {
         ImageReceiver imageReceiver = this.G0;
         imageReceiver.N(0);
         imageReceiver.e();
-        super.w(bb7Var, z, z2);
+        super.w(db7Var, z, z2);
         h61 m0 = m0();
         this.E0.setVisibility(m0 != null ? 0 : 8);
         if (m0 == null) {
@@ -378,11 +378,11 @@ public abstract class ea2 extends fa2 {
             imageReceiver.g0(null);
             return;
         }
-        if (m0.i != bb7Var) {
+        if (m0.i != db7Var) {
             m0.a0 = null;
         }
-        m0.i = bb7Var;
-        m0.j = m0.F(bb7Var);
+        m0.i = db7Var;
+        m0.j = m0.F(db7Var);
         m0.f0 = false;
         g61 g61Var = m0.H;
         if (g61Var != null && z2) {
@@ -390,7 +390,7 @@ public abstract class ea2 extends fa2 {
             m0.H = null;
             m0.C = false;
         }
-        m0.P(bb7Var, z2);
+        m0.P(db7Var, z2);
     }
 
     @Override // lm1

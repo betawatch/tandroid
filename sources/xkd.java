@@ -1,47 +1,37 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class xkd extends bxf {
-    public final transient and h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public final class xkd extends c4 {
+    public static final Parcelable.Creator<xkd> CREATOR = new hpd(16);
+    public final String a;
 
-    public xkd(and andVar, Object[] objArr) {
-        super((byte) 3);
-        this.h = andVar;
-        this.n = objArr;
-        this.r = true;
+    public xkd(String str) {
+        this.a = str;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof xkd) {
+            return ef1.d(this.a, ((xkd) obj).a);
         }
         return false;
     }
 
-    @Override // tod
-    public final int h(Object[] objArr) {
-        return l().h(objArr);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return l().listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.l(parcel, 2, this.a);
+        q9f.s(parcel, r);
     }
 }

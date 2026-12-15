@@ -1,19 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class jje implements gz7 {
-    public static final jje a = new jje();
+public final class jje extends pje {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ pje w;
 
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jje(pje pjeVar, int i, int i2) {
+        super((byte) 5);
+        this.w = pjeVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // java.util.List
+    public final Object get(int i) {
+        shf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override // efd
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override // efd
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // efd
+    public final Object[] x() {
+        return this.w.x();
+    }
+
+    @Override // pje, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final pje subList(int i, int i2) {
+        shf.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

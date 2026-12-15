@@ -1,37 +1,74 @@
 // default package
 
-import android.view.animation.Interpolator;
+import android.os.Build;
+import android.view.WindowInsets;
+import android.view.WindowInsetsAnimation;
+import android.view.WindowInsetsAnimation$Callback;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class zcd {
-    public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
+public final class zcd extends WindowInsetsAnimation$Callback {
+    public final pcd a;
+    public List b;
+    public ArrayList c;
+    public final HashMap d;
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public zcd(int i, Interpolator interpolator, long j) {
-        this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
+    public zcd(pcd pcdVar) {
+        super(0);
+        this.d = new HashMap();
+        this.a = pcdVar;
     }
 
-    public long a() {
-        return this.d;
+    public final cdd a(WindowInsetsAnimation windowInsetsAnimation) {
+        HashMap hashMap = this.d;
+        cdd cddVar = (cdd) hashMap.get(windowInsetsAnimation);
+        if (cddVar == null) {
+            cddVar = new cdd(0, null, 0L);
+            if (Build.VERSION.SDK_INT >= 30) {
+                cddVar.a = new add(windowInsetsAnimation);
+            }
+            hashMap.put(windowInsetsAnimation, cddVar);
+        }
+        return cddVar;
     }
 
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        return interpolator != null ? interpolator.getInterpolation(f) : f;
+    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
+        this.a.b(a(windowInsetsAnimation));
+        this.d.remove(windowInsetsAnimation);
     }
 
-    public int c() {
-        return this.a;
+    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
+        this.a.c(a(windowInsetsAnimation));
     }
 
-    public void d(float f) {
-        this.b = f;
+    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
+        ArrayList arrayList = this.c;
+        if (arrayList == null) {
+            ArrayList arrayList2 = new ArrayList(list.size());
+            this.c = arrayList2;
+            this.b = DesugarCollections.unmodifiableList(arrayList2);
+        } else {
+            arrayList.clear();
+        }
+        for (int size = list.size() - 1; size >= 0; size--) {
+            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
+            cdd a = a(windowInsetsAnimation);
+            a.a.d(windowInsetsAnimation.getFraction());
+            this.c.add(a);
+        }
+        rdd h = rdd.h(null, windowInsets);
+        this.a.d(h, this.b);
+        return h.g();
+    }
+
+    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
+        hza e = this.a.e(a(windowInsetsAnimation), new hza(bounds));
+        e.getClass();
+        pf3.d();
+        return pf3.a(((xw5) e.b).d(), ((xw5) e.c).d());
     }
 }

@@ -1,35 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class qq7 {
-    public final int a;
-    public final nq7 b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final float i;
-    public final int j;
-    public final int k;
-    public final int l;
-    public final int m;
+    public final bv5 a;
+    public final int[] b;
 
-    public qq7(int i, nq7 nq7Var, int i2, int i3, int i4, int i5, int i6, int i7, float f, int i8, int i9, int i10, int i11) {
-        this.a = i;
-        this.b = nq7Var;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.i = f;
-        this.j = i8;
-        this.k = i9;
-        this.l = i10;
-        this.m = i11;
-        this.g = i6;
-        this.h = i7;
+    public qq7(li9 li9Var, int[] iArr, byte b) {
+        switch (b) {
+            case 1:
+                this.a = bv5.q(li9Var);
+                this.b = iArr;
+                break;
+            default:
+                this.a = bv5.q(li9Var);
+                this.b = iArr;
+                break;
+        }
     }
 }

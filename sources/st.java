@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public abstract class st extends q2e {
+public abstract class st extends s2e {
     public static boolean a(Object[] objArr, Object obj) {
         int i;
         objArr.getClass();
@@ -66,7 +66,7 @@ public abstract class st extends q2e {
             if (i > 1) {
                 sb.append((CharSequence) ",");
             }
-            jnb.a(sb, obj, null);
+            lnb.a(sb, obj, null);
         }
         sb.append((CharSequence) "]");
         return sb.toString();
@@ -85,7 +85,7 @@ public abstract class st extends q2e {
         ArrayList arrayList = new ArrayList(jArr.length);
         int length2 = jArr.length;
         while (i < length2) {
-            i = eaf.c(i, 1, jArr[i], arrayList);
+            i = gaf.c(i, 1, jArr[i], arrayList);
         }
         return arrayList;
     }

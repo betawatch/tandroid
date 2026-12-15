@@ -5,44 +5,44 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class c72 extends t7 {
     public final /* synthetic */ byte C0;
-    public final /* synthetic */ ov7 D0;
+    public final /* synthetic */ qv7 D0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ c72(FrameLayout frameLayout, Context context, s6 s6Var, ayb aybVar, byte b) {
-        super(context, s6Var, 0, 0, false, aybVar);
+    public /* synthetic */ c72(FrameLayout frameLayout, Context context, s6 s6Var, cyb cybVar, byte b) {
+        super(context, s6Var, 0, 0, false, cybVar);
         this.C0 = b;
-        this.D0 = (ov7) frameLayout;
+        this.D0 = (qv7) frameLayout;
     }
 
     @Override // t7, android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         byte b = this.C0;
-        ov7 ov7Var = this.D0;
+        qv7 qv7Var = this.D0;
         switch (b) {
             case 0:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) ov7Var).O.getText());
+                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) qv7Var).O.getText());
                 break;
             case 1:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((by4) ov7Var).E.getText());
+                accessibilityNodeInfo.setText(((dy4) qv7Var).E.getText());
                 break;
             default:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((y0c) ov7Var).h.getText());
+                accessibilityNodeInfo.setText(((a1c) qv7Var).h.getText());
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c72(y0c y0cVar, Context context, s6 s6Var) {
+    public c72(a1c a1cVar, Context context, s6 s6Var) {
         super(context, s6Var, 0);
         this.C0 = (byte) 2;
-        this.D0 = y0cVar;
+        this.D0 = a1cVar;
     }
 }

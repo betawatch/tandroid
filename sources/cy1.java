@@ -7,7 +7,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class cy1 implements View.OnClickListener {
     public final /* synthetic */ gw1 a;
@@ -33,13 +33,13 @@ public final class cy1 implements View.OnClickListener {
         chatActivityEnterView.V2 = !chatActivityEnterView.V2;
         x63 x63Var = chatActivityEnterView.f0;
         if (x63Var == null) {
-            x63Var = new x63(this.b, R.drawable.input_notify_on, eyb.Fl);
+            x63Var = new x63(this.b, R.drawable.input_notify_on, gyb.Fl);
             chatActivityEnterView.f0 = x63Var;
         }
         x63Var.a(chatActivityEnterView.V2, true);
         imageView.setImageDrawable(chatActivityEnterView.f0);
-        mj7.s1(chatActivityEnterView.R).Z3.edit().putBoolean("silent_" + chatActivityEnterView.F3, chatActivityEnterView.V2).commit();
-        qx7.n(chatActivityEnterView.R).c0(chatActivityEnterView.F3, gw1Var.c(), true);
+        oj7.s1(chatActivityEnterView.R).Z3.edit().putBoolean("silent_" + chatActivityEnterView.F3, chatActivityEnterView.V2).commit();
+        sx7.n(chatActivityEnterView.R).c0(chatActivityEnterView.F3, gw1Var.c(), true);
         gw1Var.h6();
         UndoView undoView = gw1Var.N3;
         if (undoView != null) {
@@ -52,7 +52,7 @@ public final class cy1 implements View.OnClickListener {
             str = "AccDescrChanSilentOff";
             i = 2131754903;
         }
-        imageView.setContentDescription(ii6.M0(i, str));
+        imageView.setContentDescription(ki6.M0(i, str));
         chatActivityEnterView.w2(true);
     }
 }

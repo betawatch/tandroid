@@ -20,7 +20,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class yg4 extends zg0 {
     public static volatile yg4[] s = new yg4[4];
@@ -307,20 +307,20 @@ public final class yg4 extends zg0 {
         TLRPC.Message message;
         TLRPC.MessageFwdHeader messageFwdHeader;
         TLRPC.Peer peer;
-        if (obj instanceof ofb) {
-            ofb ofbVar = (ofb) obj;
-            if (ofbVar.a == null) {
+        if (obj instanceof qfb) {
+            qfb qfbVar = (qfb) obj;
+            if (qfbVar.a == null) {
                 cg4.b("failed request reference can't find list in botpreview");
                 return null;
             }
-            TLRPC.MessageMedia messageMedia = ofbVar.media;
+            TLRPC.MessageMedia messageMedia = qfbVar.media;
             if (messageMedia.document != null) {
-                return "botstory_doc_" + ofbVar.media.document.id;
+                return "botstory_doc_" + qfbVar.media.document.id;
             }
             if (messageMedia.photo != null) {
-                return "botstory_photo_" + ofbVar.media.photo.id;
+                return "botstory_photo_" + qfbVar.media.photo.id;
             }
-            return "botstory_" + ofbVar.id;
+            return "botstory_" + qfbVar.id;
         }
         if (obj instanceof TL_stories.StoryItem) {
             TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
@@ -340,15 +340,15 @@ public final class yg4 extends zg0 {
             return "bot_info_" + ((TL_bots.BotInfo) obj).user_id;
         }
         if (obj instanceof TLRPC.TL_attachMenuBot) {
-            return e37.n(((TLRPC.TL_attachMenuBot) obj).bot_id, "attach_menu_bot_");
+            return g37.n(((TLRPC.TL_attachMenuBot) obj).bot_id, "attach_menu_bot_");
         }
-        if (obj instanceof bb7) {
-            bb7 bb7Var = (bb7) obj;
-            long v0 = bb7.v0(bb7Var.k);
-            if (bb7Var.D == 29 && (message = bb7Var.k) != null && (messageFwdHeader = message.fwd_from) != null && (peer = messageFwdHeader.from_id) != null) {
+        if (obj instanceof db7) {
+            db7 db7Var = (db7) obj;
+            long v0 = db7.v0(db7Var.k);
+            if (db7Var.D == 29 && (message = db7Var.k) != null && (messageFwdHeader = message.fwd_from) != null && (peer = messageFwdHeader.from_id) != null) {
                 v0 = si3.n(peer);
             }
-            return "message" + bb7Var.M1() + "_" + v0 + "_" + bb7Var.r1 + "_" + bb7.J1(bb7Var.k);
+            return "message" + db7Var.M1() + "_" + v0 + "_" + db7Var.r1 + "_" + db7.J1(db7Var.k);
         }
         if (obj instanceof TLRPC.Message) {
             TLRPC.Message message2 = (TLRPC.Message) obj;
@@ -404,20 +404,20 @@ public final class yg4 extends zg0 {
         if (z2 && (((TL_ephemeral.TL_sendMessage) obj2).media instanceof TLRPC.TL_inputMediaPoll) && (obj instanceof ArrayList)) {
             return null;
         }
-        if (obj2 instanceof ofb) {
-            ofb ofbVar = (ofb) obj2;
-            TLRPC.MessageMedia messageMedia = ofbVar.media;
+        if (obj2 instanceof qfb) {
+            qfb qfbVar = (qfb) obj2;
+            TLRPC.MessageMedia messageMedia = qfbVar.media;
             if (messageMedia.document != null) {
                 TLRPC.TL_inputDocumentFileLocation tL_inputDocumentFileLocation = new TLRPC.TL_inputDocumentFileLocation();
-                tL_inputDocumentFileLocation.id = ofbVar.media.document.id;
-                return new Pair(tL_inputDocumentFileLocation, "botstory_doc_" + ofbVar.media.document.id);
+                tL_inputDocumentFileLocation.id = qfbVar.media.document.id;
+                return new Pair(tL_inputDocumentFileLocation, "botstory_doc_" + qfbVar.media.document.id);
             }
             if (messageMedia.photo == null) {
-                return new Pair(new TLRPC.TL_inputDocumentFileLocation(), "botstory_" + ofbVar.id);
+                return new Pair(new TLRPC.TL_inputDocumentFileLocation(), "botstory_" + qfbVar.id);
             }
             TLRPC.TL_inputPhotoFileLocation tL_inputPhotoFileLocation = new TLRPC.TL_inputPhotoFileLocation();
-            tL_inputPhotoFileLocation.id = ofbVar.media.photo.id;
-            return new Pair(tL_inputPhotoFileLocation, "botstory_photo_" + ofbVar.media.photo.id);
+            tL_inputPhotoFileLocation.id = qfbVar.media.photo.id;
+            return new Pair(tL_inputPhotoFileLocation, "botstory_photo_" + qfbVar.media.photo.id);
         }
         if (obj2 instanceof TL_stories.TL_storyItem) {
             TL_stories.TL_storyItem tL_storyItem = (TL_stories.TL_storyItem) obj2;
@@ -930,8 +930,8 @@ public final class yg4 extends zg0 {
                 inputFileLocationArr[0] = (TLRPC.InputFileLocation) obj;
             }
         }
-        if (tLObject instanceof ofb) {
-            TLRPC.MessageMedia messageMedia3 = ((ofb) tLObject).media;
+        if (tLObject instanceof qfb) {
+            TLRPC.MessageMedia messageMedia3 = ((qfb) tLObject).media;
             TLRPC.Document document2 = messageMedia3.document;
             if (document2 != null) {
                 bArr = e(document2, messageMedia3.alt_documents, inputFileLocation, zArr, inputFileLocationArr);
@@ -1044,13 +1044,13 @@ public final class yg4 extends zg0 {
         } else if (tLObject instanceof TLRPC.TL_help_appUpdate) {
             TLRPC.TL_help_appUpdate tL_help_appUpdate = (TLRPC.TL_help_appUpdate) tLObject;
             try {
-                hoa.f1 = tL_help_appUpdate;
-                hoa.x();
+                joa.f1 = tL_help_appUpdate;
+                joa.x();
             } catch (Exception e2) {
                 cg4.g(e2, true);
             }
             try {
-                sv7.e().k(sv7.V4, new Object[0]);
+                uv7.e().k(uv7.V4, new Object[0]);
             } catch (Exception e3) {
                 cg4.g(e3, true);
             }
@@ -1209,16 +1209,16 @@ public final class yg4 extends zg0 {
                     } else {
                         TLRPC.User X1 = getMessagesController().X1(Long.valueOf(storyItem2.dialogId));
                         if (X1 != null && X1.contact) {
-                            mj7.s1(this.currentAccount).O1().k.k(storyItem2.dialogId, storyItem);
+                            oj7.s1(this.currentAccount).O1().k.k(storyItem2.dialogId, storyItem);
                         }
                     }
                     if (storyItem != null && bArr == null) {
                         TL_stories.TL_updateStory tL_updateStory2 = new TL_stories.TL_updateStory();
-                        tL_updateStory2.peer = mj7.s1(this.currentAccount).y1(storyItem2.dialogId);
+                        tL_updateStory2.peer = oj7.s1(this.currentAccount).y1(storyItem2.dialogId);
                         tL_updateStory2.story = storyItem;
                         ArrayList arrayList5 = new ArrayList();
                         arrayList5.add(tL_updateStory2);
-                        mj7.s1(this.currentAccount).Y3(arrayList5, null, null, false, 0);
+                        oj7.s1(this.currentAccount).Y3(arrayList5, null, null, false, 0);
                     }
                 }
             }
@@ -1412,8 +1412,8 @@ public final class yg4 extends zg0 {
                                 z4 = true;
                             }
                             wg4Var3.d = z4;
-                            if (tLObject instanceof ofb) {
-                                TLRPC.MessageMedia messageMedia2 = ((ofb) tLObject).media;
+                            if (tLObject instanceof qfb) {
+                                TLRPC.MessageMedia messageMedia2 = ((qfb) tLObject).media;
                                 arrayList2 = arrayList;
                                 TLRPC.Document document3 = messageMedia2.document;
                                 if (document3 != null) {
@@ -1607,13 +1607,13 @@ public final class yg4 extends zg0 {
                                                 if (tLObject instanceof TLRPC.TL_help_appUpdate) {
                                                     TLRPC.TL_help_appUpdate tL_help_appUpdate = (TLRPC.TL_help_appUpdate) tLObject;
                                                     try {
-                                                        hoa.f1 = tL_help_appUpdate;
-                                                        hoa.x();
+                                                        joa.f1 = tL_help_appUpdate;
+                                                        joa.x();
                                                     } catch (Exception e4) {
                                                         cg4.g(e4, true);
                                                     }
                                                     try {
-                                                        sv7.e().k(sv7.V4, new Object[0]);
+                                                        uv7.e().k(uv7.V4, new Object[0]);
                                                     } catch (Exception e5) {
                                                         cg4.g(e5, true);
                                                     }
@@ -1927,17 +1927,17 @@ public final class yg4 extends zg0 {
                                                                             wg4Var = wg4Var3;
                                                                             TLRPC.User X1 = getMessagesController().X1(Long.valueOf(storyItem3.dialogId));
                                                                             if (X1 != null && X1.contact) {
-                                                                                mj7.s1(this.currentAccount).O1().k.k(storyItem3.dialogId, storyItem2);
+                                                                                oj7.s1(this.currentAccount).O1().k.k(storyItem3.dialogId, storyItem2);
                                                                             }
                                                                         }
                                                                         if (storyItem2 != null && bArr == null) {
                                                                             TL_stories.TL_updateStory tL_updateStory2 = new TL_stories.TL_updateStory();
                                                                             hashMap = hashMap2;
-                                                                            tL_updateStory2.peer = mj7.s1(this.currentAccount).y1(storyItem3.dialogId);
+                                                                            tL_updateStory2.peer = oj7.s1(this.currentAccount).y1(storyItem3.dialogId);
                                                                             tL_updateStory2.story = storyItem2;
                                                                             ArrayList arrayList14 = new ArrayList();
                                                                             arrayList14.add(tL_updateStory2);
-                                                                            mj7.s1(this.currentAccount).Y3(arrayList14, null, null, false, 0);
+                                                                            oj7.s1(this.currentAccount).Y3(arrayList14, null, null, false, 0);
                                                                             if (bArr != null) {
                                                                                 v(wg4Var.b);
                                                                             } else if (t(wg4Var, bArr, inputFileLocationArr != null ? inputFileLocationArr[0] : null, z2)) {
@@ -2052,7 +2052,7 @@ public final class yg4 extends zg0 {
         final byte b = 0;
         sb.append(wg4Var.b[0]);
         sb.append(" ");
-        qs9.r(wg4Var.c, sb);
+        ss9.r(wg4Var.c, sb);
         Object[] objArr2 = wg4Var.b;
         Object obj = objArr2[0];
         final byte b2 = 1;
@@ -2227,48 +2227,48 @@ public final class yg4 extends zg0 {
                         yg4 yg4Var = this.b;
                         switch (b5) {
                             case 0:
-                                rga sendMessagesHelper = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper = yg4Var.getSendMessagesHelper();
                                 Object[] objArr6 = wg4Var2.b;
                                 TLObject tLObject = (TLObject) objArr6[0];
-                                bb7 bb7Var = (bb7) objArr6[1];
+                                db7 db7Var = (db7) objArr6[1];
                                 String str2 = (String) objArr6[2];
-                                dga dgaVar = (dga) objArr6[3];
+                                fga fgaVar = (fga) objArr6[3];
                                 boolean booleanValue = ((Boolean) objArr6[4]).booleanValue();
                                 Object[] objArr7 = wg4Var2.b;
-                                sendMessagesHelper.N(tLObject, bb7Var, str2, dgaVar, booleanValue, (dga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
+                                sendMessagesHelper.N(tLObject, db7Var, str2, fgaVar, booleanValue, (fga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
                                 break;
                             case 1:
-                                rga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr8 = wg4Var2.b;
                                 TLObject tLObject2 = (TLObject) objArr8[0];
-                                bb7 bb7Var2 = (bb7) objArr8[1];
+                                db7 db7Var2 = (db7) objArr8[1];
                                 String str3 = (String) objArr8[2];
-                                dga dgaVar2 = (dga) objArr8[3];
+                                fga fgaVar2 = (fga) objArr8[3];
                                 boolean booleanValue2 = ((Boolean) objArr8[4]).booleanValue();
                                 Object[] objArr9 = wg4Var2.b;
-                                sendMessagesHelper2.N(tLObject2, bb7Var2, str3, dgaVar2, booleanValue2, (dga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
+                                sendMessagesHelper2.N(tLObject2, db7Var2, str3, fgaVar2, booleanValue2, (fga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
                                 break;
                             case 2:
-                                rga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr10 = wg4Var2.b;
                                 TLObject tLObject3 = (TLObject) objArr10[0];
-                                bb7 bb7Var3 = (bb7) objArr10[1];
+                                db7 db7Var3 = (db7) objArr10[1];
                                 String str4 = (String) objArr10[2];
-                                dga dgaVar3 = (dga) objArr10[3];
+                                fga fgaVar3 = (fga) objArr10[3];
                                 boolean booleanValue3 = ((Boolean) objArr10[4]).booleanValue();
                                 Object[] objArr11 = wg4Var2.b;
-                                sendMessagesHelper3.N(tLObject3, bb7Var3, str4, dgaVar3, booleanValue3, (dga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
+                                sendMessagesHelper3.N(tLObject3, db7Var3, str4, fgaVar3, booleanValue3, (fga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
                                 break;
                             default:
-                                rga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr12 = wg4Var2.b;
                                 TLObject tLObject4 = (TLObject) objArr12[0];
-                                bb7 bb7Var4 = (bb7) objArr12[1];
+                                db7 db7Var4 = (db7) objArr12[1];
                                 String str5 = (String) objArr12[2];
-                                dga dgaVar4 = (dga) objArr12[3];
+                                fga fgaVar4 = (fga) objArr12[3];
                                 boolean booleanValue4 = ((Boolean) objArr12[4]).booleanValue();
                                 Object[] objArr13 = wg4Var2.b;
-                                sendMessagesHelper4.N(tLObject4, bb7Var4, str5, dgaVar4, booleanValue4, (dga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
+                                sendMessagesHelper4.N(tLObject4, db7Var4, str5, fgaVar4, booleanValue4, (fga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
                                 break;
                         }
                     }
@@ -2292,48 +2292,48 @@ public final class yg4 extends zg0 {
                         yg4 yg4Var = this.b;
                         switch (b5) {
                             case 0:
-                                rga sendMessagesHelper = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper = yg4Var.getSendMessagesHelper();
                                 Object[] objArr6 = wg4Var2.b;
                                 TLObject tLObject = (TLObject) objArr6[0];
-                                bb7 bb7Var = (bb7) objArr6[1];
+                                db7 db7Var = (db7) objArr6[1];
                                 String str2 = (String) objArr6[2];
-                                dga dgaVar = (dga) objArr6[3];
+                                fga fgaVar = (fga) objArr6[3];
                                 boolean booleanValue = ((Boolean) objArr6[4]).booleanValue();
                                 Object[] objArr7 = wg4Var2.b;
-                                sendMessagesHelper.N(tLObject, bb7Var, str2, dgaVar, booleanValue, (dga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
+                                sendMessagesHelper.N(tLObject, db7Var, str2, fgaVar, booleanValue, (fga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
                                 break;
                             case 1:
-                                rga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr8 = wg4Var2.b;
                                 TLObject tLObject2 = (TLObject) objArr8[0];
-                                bb7 bb7Var2 = (bb7) objArr8[1];
+                                db7 db7Var2 = (db7) objArr8[1];
                                 String str3 = (String) objArr8[2];
-                                dga dgaVar2 = (dga) objArr8[3];
+                                fga fgaVar2 = (fga) objArr8[3];
                                 boolean booleanValue2 = ((Boolean) objArr8[4]).booleanValue();
                                 Object[] objArr9 = wg4Var2.b;
-                                sendMessagesHelper2.N(tLObject2, bb7Var2, str3, dgaVar2, booleanValue2, (dga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
+                                sendMessagesHelper2.N(tLObject2, db7Var2, str3, fgaVar2, booleanValue2, (fga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
                                 break;
                             case 2:
-                                rga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr10 = wg4Var2.b;
                                 TLObject tLObject3 = (TLObject) objArr10[0];
-                                bb7 bb7Var3 = (bb7) objArr10[1];
+                                db7 db7Var3 = (db7) objArr10[1];
                                 String str4 = (String) objArr10[2];
-                                dga dgaVar3 = (dga) objArr10[3];
+                                fga fgaVar3 = (fga) objArr10[3];
                                 boolean booleanValue3 = ((Boolean) objArr10[4]).booleanValue();
                                 Object[] objArr11 = wg4Var2.b;
-                                sendMessagesHelper3.N(tLObject3, bb7Var3, str4, dgaVar3, booleanValue3, (dga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
+                                sendMessagesHelper3.N(tLObject3, db7Var3, str4, fgaVar3, booleanValue3, (fga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
                                 break;
                             default:
-                                rga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr12 = wg4Var2.b;
                                 TLObject tLObject4 = (TLObject) objArr12[0];
-                                bb7 bb7Var4 = (bb7) objArr12[1];
+                                db7 db7Var4 = (db7) objArr12[1];
                                 String str5 = (String) objArr12[2];
-                                dga dgaVar4 = (dga) objArr12[3];
+                                fga fgaVar4 = (fga) objArr12[3];
                                 boolean booleanValue4 = ((Boolean) objArr12[4]).booleanValue();
                                 Object[] objArr13 = wg4Var2.b;
-                                sendMessagesHelper4.N(tLObject4, bb7Var4, str5, dgaVar4, booleanValue4, (dga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
+                                sendMessagesHelper4.N(tLObject4, db7Var4, str5, fgaVar4, booleanValue4, (fga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
                                 break;
                         }
                     }
@@ -2363,48 +2363,48 @@ public final class yg4 extends zg0 {
                         yg4 yg4Var = this.b;
                         switch (b5) {
                             case 0:
-                                rga sendMessagesHelper = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper = yg4Var.getSendMessagesHelper();
                                 Object[] objArr6 = wg4Var2.b;
                                 TLObject tLObject = (TLObject) objArr6[0];
-                                bb7 bb7Var = (bb7) objArr6[1];
+                                db7 db7Var = (db7) objArr6[1];
                                 String str2 = (String) objArr6[2];
-                                dga dgaVar = (dga) objArr6[3];
+                                fga fgaVar = (fga) objArr6[3];
                                 boolean booleanValue = ((Boolean) objArr6[4]).booleanValue();
                                 Object[] objArr7 = wg4Var2.b;
-                                sendMessagesHelper.N(tLObject, bb7Var, str2, dgaVar, booleanValue, (dga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
+                                sendMessagesHelper.N(tLObject, db7Var, str2, fgaVar, booleanValue, (fga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
                                 break;
                             case 1:
-                                rga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr8 = wg4Var2.b;
                                 TLObject tLObject2 = (TLObject) objArr8[0];
-                                bb7 bb7Var2 = (bb7) objArr8[1];
+                                db7 db7Var2 = (db7) objArr8[1];
                                 String str3 = (String) objArr8[2];
-                                dga dgaVar2 = (dga) objArr8[3];
+                                fga fgaVar2 = (fga) objArr8[3];
                                 boolean booleanValue2 = ((Boolean) objArr8[4]).booleanValue();
                                 Object[] objArr9 = wg4Var2.b;
-                                sendMessagesHelper2.N(tLObject2, bb7Var2, str3, dgaVar2, booleanValue2, (dga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
+                                sendMessagesHelper2.N(tLObject2, db7Var2, str3, fgaVar2, booleanValue2, (fga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
                                 break;
                             case 2:
-                                rga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr10 = wg4Var2.b;
                                 TLObject tLObject3 = (TLObject) objArr10[0];
-                                bb7 bb7Var3 = (bb7) objArr10[1];
+                                db7 db7Var3 = (db7) objArr10[1];
                                 String str4 = (String) objArr10[2];
-                                dga dgaVar3 = (dga) objArr10[3];
+                                fga fgaVar3 = (fga) objArr10[3];
                                 boolean booleanValue3 = ((Boolean) objArr10[4]).booleanValue();
                                 Object[] objArr11 = wg4Var2.b;
-                                sendMessagesHelper3.N(tLObject3, bb7Var3, str4, dgaVar3, booleanValue3, (dga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
+                                sendMessagesHelper3.N(tLObject3, db7Var3, str4, fgaVar3, booleanValue3, (fga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
                                 break;
                             default:
-                                rga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr12 = wg4Var2.b;
                                 TLObject tLObject4 = (TLObject) objArr12[0];
-                                bb7 bb7Var4 = (bb7) objArr12[1];
+                                db7 db7Var4 = (db7) objArr12[1];
                                 String str5 = (String) objArr12[2];
-                                dga dgaVar4 = (dga) objArr12[3];
+                                fga fgaVar4 = (fga) objArr12[3];
                                 boolean booleanValue4 = ((Boolean) objArr12[4]).booleanValue();
                                 Object[] objArr13 = wg4Var2.b;
-                                sendMessagesHelper4.N(tLObject4, bb7Var4, str5, dgaVar4, booleanValue4, (dga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
+                                sendMessagesHelper4.N(tLObject4, db7Var4, str5, fgaVar4, booleanValue4, (fga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
                                 break;
                         }
                     }
@@ -2428,48 +2428,48 @@ public final class yg4 extends zg0 {
                         yg4 yg4Var = this.b;
                         switch (b5) {
                             case 0:
-                                rga sendMessagesHelper = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper = yg4Var.getSendMessagesHelper();
                                 Object[] objArr6 = wg4Var2.b;
                                 TLObject tLObject = (TLObject) objArr6[0];
-                                bb7 bb7Var = (bb7) objArr6[1];
+                                db7 db7Var = (db7) objArr6[1];
                                 String str2 = (String) objArr6[2];
-                                dga dgaVar = (dga) objArr6[3];
+                                fga fgaVar = (fga) objArr6[3];
                                 boolean booleanValue = ((Boolean) objArr6[4]).booleanValue();
                                 Object[] objArr7 = wg4Var2.b;
-                                sendMessagesHelper.N(tLObject, bb7Var, str2, dgaVar, booleanValue, (dga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
+                                sendMessagesHelper.N(tLObject, db7Var, str2, fgaVar, booleanValue, (fga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
                                 break;
                             case 1:
-                                rga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr8 = wg4Var2.b;
                                 TLObject tLObject2 = (TLObject) objArr8[0];
-                                bb7 bb7Var2 = (bb7) objArr8[1];
+                                db7 db7Var2 = (db7) objArr8[1];
                                 String str3 = (String) objArr8[2];
-                                dga dgaVar2 = (dga) objArr8[3];
+                                fga fgaVar2 = (fga) objArr8[3];
                                 boolean booleanValue2 = ((Boolean) objArr8[4]).booleanValue();
                                 Object[] objArr9 = wg4Var2.b;
-                                sendMessagesHelper2.N(tLObject2, bb7Var2, str3, dgaVar2, booleanValue2, (dga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
+                                sendMessagesHelper2.N(tLObject2, db7Var2, str3, fgaVar2, booleanValue2, (fga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
                                 break;
                             case 2:
-                                rga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr10 = wg4Var2.b;
                                 TLObject tLObject3 = (TLObject) objArr10[0];
-                                bb7 bb7Var3 = (bb7) objArr10[1];
+                                db7 db7Var3 = (db7) objArr10[1];
                                 String str4 = (String) objArr10[2];
-                                dga dgaVar3 = (dga) objArr10[3];
+                                fga fgaVar3 = (fga) objArr10[3];
                                 boolean booleanValue3 = ((Boolean) objArr10[4]).booleanValue();
                                 Object[] objArr11 = wg4Var2.b;
-                                sendMessagesHelper3.N(tLObject3, bb7Var3, str4, dgaVar3, booleanValue3, (dga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
+                                sendMessagesHelper3.N(tLObject3, db7Var3, str4, fgaVar3, booleanValue3, (fga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
                                 break;
                             default:
-                                rga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr12 = wg4Var2.b;
                                 TLObject tLObject4 = (TLObject) objArr12[0];
-                                bb7 bb7Var4 = (bb7) objArr12[1];
+                                db7 db7Var4 = (db7) objArr12[1];
                                 String str5 = (String) objArr12[2];
-                                dga dgaVar4 = (dga) objArr12[3];
+                                fga fgaVar4 = (fga) objArr12[3];
                                 boolean booleanValue4 = ((Boolean) objArr12[4]).booleanValue();
                                 Object[] objArr13 = wg4Var2.b;
-                                sendMessagesHelper4.N(tLObject4, bb7Var4, str5, dgaVar4, booleanValue4, (dga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
+                                sendMessagesHelper4.N(tLObject4, db7Var4, str5, fgaVar4, booleanValue4, (fga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
                                 break;
                         }
                     }
@@ -2521,48 +2521,48 @@ public final class yg4 extends zg0 {
                                 yg4 yg4Var = this.b;
                                 switch (b5) {
                                     case 0:
-                                        rga sendMessagesHelper = yg4Var.getSendMessagesHelper();
+                                        tga sendMessagesHelper = yg4Var.getSendMessagesHelper();
                                         Object[] objArr6 = wg4Var2.b;
                                         TLObject tLObject = (TLObject) objArr6[0];
-                                        bb7 bb7Var = (bb7) objArr6[1];
+                                        db7 db7Var = (db7) objArr6[1];
                                         String str2 = (String) objArr6[2];
-                                        dga dgaVar = (dga) objArr6[3];
+                                        fga fgaVar = (fga) objArr6[3];
                                         boolean booleanValue = ((Boolean) objArr6[4]).booleanValue();
                                         Object[] objArr7 = wg4Var2.b;
-                                        sendMessagesHelper.N(tLObject, bb7Var, str2, dgaVar, booleanValue, (dga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
+                                        sendMessagesHelper.N(tLObject, db7Var, str2, fgaVar, booleanValue, (fga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
                                         break;
                                     case 1:
-                                        rga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
+                                        tga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
                                         Object[] objArr8 = wg4Var2.b;
                                         TLObject tLObject2 = (TLObject) objArr8[0];
-                                        bb7 bb7Var2 = (bb7) objArr8[1];
+                                        db7 db7Var2 = (db7) objArr8[1];
                                         String str3 = (String) objArr8[2];
-                                        dga dgaVar2 = (dga) objArr8[3];
+                                        fga fgaVar2 = (fga) objArr8[3];
                                         boolean booleanValue2 = ((Boolean) objArr8[4]).booleanValue();
                                         Object[] objArr9 = wg4Var2.b;
-                                        sendMessagesHelper2.N(tLObject2, bb7Var2, str3, dgaVar2, booleanValue2, (dga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
+                                        sendMessagesHelper2.N(tLObject2, db7Var2, str3, fgaVar2, booleanValue2, (fga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
                                         break;
                                     case 2:
-                                        rga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
+                                        tga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
                                         Object[] objArr10 = wg4Var2.b;
                                         TLObject tLObject3 = (TLObject) objArr10[0];
-                                        bb7 bb7Var3 = (bb7) objArr10[1];
+                                        db7 db7Var3 = (db7) objArr10[1];
                                         String str4 = (String) objArr10[2];
-                                        dga dgaVar3 = (dga) objArr10[3];
+                                        fga fgaVar3 = (fga) objArr10[3];
                                         boolean booleanValue3 = ((Boolean) objArr10[4]).booleanValue();
                                         Object[] objArr11 = wg4Var2.b;
-                                        sendMessagesHelper3.N(tLObject3, bb7Var3, str4, dgaVar3, booleanValue3, (dga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
+                                        sendMessagesHelper3.N(tLObject3, db7Var3, str4, fgaVar3, booleanValue3, (fga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
                                         break;
                                     default:
-                                        rga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
+                                        tga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
                                         Object[] objArr12 = wg4Var2.b;
                                         TLObject tLObject4 = (TLObject) objArr12[0];
-                                        bb7 bb7Var4 = (bb7) objArr12[1];
+                                        db7 db7Var4 = (db7) objArr12[1];
                                         String str5 = (String) objArr12[2];
-                                        dga dgaVar4 = (dga) objArr12[3];
+                                        fga fgaVar4 = (fga) objArr12[3];
                                         boolean booleanValue4 = ((Boolean) objArr12[4]).booleanValue();
                                         Object[] objArr13 = wg4Var2.b;
-                                        sendMessagesHelper4.N(tLObject4, bb7Var4, str5, dgaVar4, booleanValue4, (dga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
+                                        sendMessagesHelper4.N(tLObject4, db7Var4, str5, fgaVar4, booleanValue4, (fga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
                                         break;
                                 }
                             }
@@ -2586,48 +2586,48 @@ public final class yg4 extends zg0 {
                                 yg4 yg4Var = this.b;
                                 switch (b5) {
                                     case 0:
-                                        rga sendMessagesHelper = yg4Var.getSendMessagesHelper();
+                                        tga sendMessagesHelper = yg4Var.getSendMessagesHelper();
                                         Object[] objArr6 = wg4Var2.b;
                                         TLObject tLObject = (TLObject) objArr6[0];
-                                        bb7 bb7Var = (bb7) objArr6[1];
+                                        db7 db7Var = (db7) objArr6[1];
                                         String str2 = (String) objArr6[2];
-                                        dga dgaVar = (dga) objArr6[3];
+                                        fga fgaVar = (fga) objArr6[3];
                                         boolean booleanValue = ((Boolean) objArr6[4]).booleanValue();
                                         Object[] objArr7 = wg4Var2.b;
-                                        sendMessagesHelper.N(tLObject, bb7Var, str2, dgaVar, booleanValue, (dga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
+                                        sendMessagesHelper.N(tLObject, db7Var, str2, fgaVar, booleanValue, (fga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
                                         break;
                                     case 1:
-                                        rga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
+                                        tga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
                                         Object[] objArr8 = wg4Var2.b;
                                         TLObject tLObject2 = (TLObject) objArr8[0];
-                                        bb7 bb7Var2 = (bb7) objArr8[1];
+                                        db7 db7Var2 = (db7) objArr8[1];
                                         String str3 = (String) objArr8[2];
-                                        dga dgaVar2 = (dga) objArr8[3];
+                                        fga fgaVar2 = (fga) objArr8[3];
                                         boolean booleanValue2 = ((Boolean) objArr8[4]).booleanValue();
                                         Object[] objArr9 = wg4Var2.b;
-                                        sendMessagesHelper2.N(tLObject2, bb7Var2, str3, dgaVar2, booleanValue2, (dga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
+                                        sendMessagesHelper2.N(tLObject2, db7Var2, str3, fgaVar2, booleanValue2, (fga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
                                         break;
                                     case 2:
-                                        rga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
+                                        tga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
                                         Object[] objArr10 = wg4Var2.b;
                                         TLObject tLObject3 = (TLObject) objArr10[0];
-                                        bb7 bb7Var3 = (bb7) objArr10[1];
+                                        db7 db7Var3 = (db7) objArr10[1];
                                         String str4 = (String) objArr10[2];
-                                        dga dgaVar3 = (dga) objArr10[3];
+                                        fga fgaVar3 = (fga) objArr10[3];
                                         boolean booleanValue3 = ((Boolean) objArr10[4]).booleanValue();
                                         Object[] objArr11 = wg4Var2.b;
-                                        sendMessagesHelper3.N(tLObject3, bb7Var3, str4, dgaVar3, booleanValue3, (dga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
+                                        sendMessagesHelper3.N(tLObject3, db7Var3, str4, fgaVar3, booleanValue3, (fga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
                                         break;
                                     default:
-                                        rga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
+                                        tga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
                                         Object[] objArr12 = wg4Var2.b;
                                         TLObject tLObject4 = (TLObject) objArr12[0];
-                                        bb7 bb7Var4 = (bb7) objArr12[1];
+                                        db7 db7Var4 = (db7) objArr12[1];
                                         String str5 = (String) objArr12[2];
-                                        dga dgaVar4 = (dga) objArr12[3];
+                                        fga fgaVar4 = (fga) objArr12[3];
                                         boolean booleanValue4 = ((Boolean) objArr12[4]).booleanValue();
                                         Object[] objArr13 = wg4Var2.b;
-                                        sendMessagesHelper4.N(tLObject4, bb7Var4, str5, dgaVar4, booleanValue4, (dga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
+                                        sendMessagesHelper4.N(tLObject4, db7Var4, str5, fgaVar4, booleanValue4, (fga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
                                         break;
                                 }
                             }
@@ -2738,48 +2738,48 @@ public final class yg4 extends zg0 {
                         yg4 yg4Var = this.b;
                         switch (b5) {
                             case 0:
-                                rga sendMessagesHelper = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper = yg4Var.getSendMessagesHelper();
                                 Object[] objArr6 = wg4Var2.b;
                                 TLObject tLObject = (TLObject) objArr6[0];
-                                bb7 bb7Var = (bb7) objArr6[1];
+                                db7 db7Var = (db7) objArr6[1];
                                 String str2 = (String) objArr6[2];
-                                dga dgaVar = (dga) objArr6[3];
+                                fga fgaVar = (fga) objArr6[3];
                                 boolean booleanValue = ((Boolean) objArr6[4]).booleanValue();
                                 Object[] objArr7 = wg4Var2.b;
-                                sendMessagesHelper.N(tLObject, bb7Var, str2, dgaVar, booleanValue, (dga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
+                                sendMessagesHelper.N(tLObject, db7Var, str2, fgaVar, booleanValue, (fga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
                                 break;
                             case 1:
-                                rga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr8 = wg4Var2.b;
                                 TLObject tLObject2 = (TLObject) objArr8[0];
-                                bb7 bb7Var2 = (bb7) objArr8[1];
+                                db7 db7Var2 = (db7) objArr8[1];
                                 String str3 = (String) objArr8[2];
-                                dga dgaVar2 = (dga) objArr8[3];
+                                fga fgaVar2 = (fga) objArr8[3];
                                 boolean booleanValue2 = ((Boolean) objArr8[4]).booleanValue();
                                 Object[] objArr9 = wg4Var2.b;
-                                sendMessagesHelper2.N(tLObject2, bb7Var2, str3, dgaVar2, booleanValue2, (dga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
+                                sendMessagesHelper2.N(tLObject2, db7Var2, str3, fgaVar2, booleanValue2, (fga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
                                 break;
                             case 2:
-                                rga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr10 = wg4Var2.b;
                                 TLObject tLObject3 = (TLObject) objArr10[0];
-                                bb7 bb7Var3 = (bb7) objArr10[1];
+                                db7 db7Var3 = (db7) objArr10[1];
                                 String str4 = (String) objArr10[2];
-                                dga dgaVar3 = (dga) objArr10[3];
+                                fga fgaVar3 = (fga) objArr10[3];
                                 boolean booleanValue3 = ((Boolean) objArr10[4]).booleanValue();
                                 Object[] objArr11 = wg4Var2.b;
-                                sendMessagesHelper3.N(tLObject3, bb7Var3, str4, dgaVar3, booleanValue3, (dga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
+                                sendMessagesHelper3.N(tLObject3, db7Var3, str4, fgaVar3, booleanValue3, (fga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
                                 break;
                             default:
-                                rga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr12 = wg4Var2.b;
                                 TLObject tLObject4 = (TLObject) objArr12[0];
-                                bb7 bb7Var4 = (bb7) objArr12[1];
+                                db7 db7Var4 = (db7) objArr12[1];
                                 String str5 = (String) objArr12[2];
-                                dga dgaVar4 = (dga) objArr12[3];
+                                fga fgaVar4 = (fga) objArr12[3];
                                 boolean booleanValue4 = ((Boolean) objArr12[4]).booleanValue();
                                 Object[] objArr13 = wg4Var2.b;
-                                sendMessagesHelper4.N(tLObject4, bb7Var4, str5, dgaVar4, booleanValue4, (dga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
+                                sendMessagesHelper4.N(tLObject4, db7Var4, str5, fgaVar4, booleanValue4, (fga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
                                 break;
                         }
                     }
@@ -2803,48 +2803,48 @@ public final class yg4 extends zg0 {
                         yg4 yg4Var = this.b;
                         switch (b5) {
                             case 0:
-                                rga sendMessagesHelper = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper = yg4Var.getSendMessagesHelper();
                                 Object[] objArr6 = wg4Var2.b;
                                 TLObject tLObject = (TLObject) objArr6[0];
-                                bb7 bb7Var = (bb7) objArr6[1];
+                                db7 db7Var = (db7) objArr6[1];
                                 String str2 = (String) objArr6[2];
-                                dga dgaVar = (dga) objArr6[3];
+                                fga fgaVar = (fga) objArr6[3];
                                 boolean booleanValue = ((Boolean) objArr6[4]).booleanValue();
                                 Object[] objArr7 = wg4Var2.b;
-                                sendMessagesHelper.N(tLObject, bb7Var, str2, dgaVar, booleanValue, (dga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
+                                sendMessagesHelper.N(tLObject, db7Var, str2, fgaVar, booleanValue, (fga) objArr7[5], null, null, ((Boolean) objArr7[6]).booleanValue());
                                 break;
                             case 1:
-                                rga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper2 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr8 = wg4Var2.b;
                                 TLObject tLObject2 = (TLObject) objArr8[0];
-                                bb7 bb7Var2 = (bb7) objArr8[1];
+                                db7 db7Var2 = (db7) objArr8[1];
                                 String str3 = (String) objArr8[2];
-                                dga dgaVar2 = (dga) objArr8[3];
+                                fga fgaVar2 = (fga) objArr8[3];
                                 boolean booleanValue2 = ((Boolean) objArr8[4]).booleanValue();
                                 Object[] objArr9 = wg4Var2.b;
-                                sendMessagesHelper2.N(tLObject2, bb7Var2, str3, dgaVar2, booleanValue2, (dga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
+                                sendMessagesHelper2.N(tLObject2, db7Var2, str3, fgaVar2, booleanValue2, (fga) objArr9[5], null, null, ((Boolean) objArr9[6]).booleanValue());
                                 break;
                             case 2:
-                                rga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper3 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr10 = wg4Var2.b;
                                 TLObject tLObject3 = (TLObject) objArr10[0];
-                                bb7 bb7Var3 = (bb7) objArr10[1];
+                                db7 db7Var3 = (db7) objArr10[1];
                                 String str4 = (String) objArr10[2];
-                                dga dgaVar3 = (dga) objArr10[3];
+                                fga fgaVar3 = (fga) objArr10[3];
                                 boolean booleanValue3 = ((Boolean) objArr10[4]).booleanValue();
                                 Object[] objArr11 = wg4Var2.b;
-                                sendMessagesHelper3.N(tLObject3, bb7Var3, str4, dgaVar3, booleanValue3, (dga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
+                                sendMessagesHelper3.N(tLObject3, db7Var3, str4, fgaVar3, booleanValue3, (fga) objArr11[5], null, null, ((Boolean) objArr11[6]).booleanValue());
                                 break;
                             default:
-                                rga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
+                                tga sendMessagesHelper4 = yg4Var.getSendMessagesHelper();
                                 Object[] objArr12 = wg4Var2.b;
                                 TLObject tLObject4 = (TLObject) objArr12[0];
-                                bb7 bb7Var4 = (bb7) objArr12[1];
+                                db7 db7Var4 = (db7) objArr12[1];
                                 String str5 = (String) objArr12[2];
-                                dga dgaVar4 = (dga) objArr12[3];
+                                fga fgaVar4 = (fga) objArr12[3];
                                 boolean booleanValue4 = ((Boolean) objArr12[4]).booleanValue();
                                 Object[] objArr13 = wg4Var2.b;
-                                sendMessagesHelper4.N(tLObject4, bb7Var4, str5, dgaVar4, booleanValue4, (dga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
+                                sendMessagesHelper4.N(tLObject4, db7Var4, str5, fgaVar4, booleanValue4, (fga) objArr13[5], null, null, ((Boolean) objArr13[6]).booleanValue());
                                 break;
                         }
                     }
@@ -2894,10 +2894,10 @@ public final class yg4 extends zg0 {
                 StringBuilder sb2 = new StringBuilder("story(dialogId=");
                 sb2.append(storyItem.dialogId);
                 sb2.append(" id=");
-                simpleName = qs9.k(sb2, storyItem.id, ")");
-            } else if (obj instanceof bb7) {
-                bb7 bb7Var = (bb7) obj;
-                simpleName = "message(dialogId=" + bb7.B0(bb7Var.k) + "messageId" + bb7Var.f1() + ")";
+                simpleName = ss9.k(sb2, storyItem.id, ")");
+            } else if (obj instanceof db7) {
+                db7 db7Var = (db7) obj;
+                simpleName = "message(dialogId=" + db7.B0(db7Var.k) + "messageId" + db7Var.f1() + ")";
             } else {
                 simpleName = obj == null ? null : obj.getClass().getSimpleName();
             }
@@ -2964,9 +2964,9 @@ public final class yg4 extends zg0 {
         }
         TLRPC.InputFileLocation inputFileLocation = (TLRPC.InputFileLocation) p.first;
         String str9 = (String) p.second;
-        if (obj instanceof bb7) {
-            bb7 bb7Var2 = (bb7) obj;
-            if (bb7Var2.M1() < 0 && (message = bb7Var2.k) != null && (messageMedia = message.media) != null && (webPage = messageMedia.webpage) != null) {
+        if (obj instanceof db7) {
+            db7 db7Var2 = (db7) obj;
+            if (db7Var2.M1() < 0 && (message = db7Var2.k) != null && (messageMedia = message.media) != null && (webPage = messageMedia.webpage) != null) {
                 obj2 = webPage;
                 o = o(obj2);
                 if (o != null) {
@@ -3071,24 +3071,24 @@ public final class yg4 extends zg0 {
                     }
                     byte b3 = 21;
                     final byte b4 = 18;
-                    if (!(obj3 instanceof ofb)) {
-                        ofb ofbVar = (ofb) obj3;
-                        pfb pfbVar = ofbVar.a;
-                        if (pfbVar == null) {
+                    if (!(obj3 instanceof qfb)) {
+                        qfb qfbVar = (qfb) obj3;
+                        rfb rfbVar = qfbVar.a;
+                        if (rfbVar == null) {
                             v(objArr);
                             return;
                         }
-                        kza kzaVar = new kza(pfbVar, ofbVar, new rd(this, str7, str8, b4), b3);
-                        if (pfbVar.F != 0) {
-                            ConnectionsManager.getInstance(pfbVar.c).cancelRequest(pfbVar.F, true);
+                        mza mzaVar = new mza(rfbVar, qfbVar, new rd(this, str7, str8, b4), b3);
+                        if (rfbVar.F != 0) {
+                            ConnectionsManager.getInstance(rfbVar.c).cancelRequest(rfbVar.F, true);
                             z = false;
-                            pfbVar.F = 0;
+                            rfbVar.F = 0;
                         } else {
                             z = false;
                         }
-                        pfbVar.C = z;
-                        pfbVar.D = z;
-                        pfbVar.H(kzaVar);
+                        rfbVar.C = z;
+                        rfbVar.D = z;
+                        rfbVar.H(mzaVar);
                         return;
                     }
                     if (obj3 instanceof TL_stories.StoryItem) {
@@ -3590,14 +3590,14 @@ public final class yg4 extends zg0 {
                         });
                         return;
                     }
-                    if (obj3 instanceof bb7) {
-                        bb7 bb7Var3 = (bb7) obj3;
-                        long v0 = bb7.v0(bb7Var3.k);
-                        TLRPC.InputPeer j1 = getMessagesController().j1(bb7.B0(bb7Var3.k));
-                        if (bb7Var3.r1) {
+                    if (obj3 instanceof db7) {
+                        db7 db7Var3 = (db7) obj3;
+                        long v0 = db7.v0(db7Var3.k);
+                        TLRPC.InputPeer j1 = getMessagesController().j1(db7.B0(db7Var3.k));
+                        if (db7Var3.r1) {
                             TLRPC.TL_messages_getScheduledMessages tL_messages_getScheduledMessages = new TLRPC.TL_messages_getScheduledMessages();
-                            tL_messages_getScheduledMessages.peer = getMessagesController().j1(bb7.B0(bb7Var3.k));
-                            tL_messages_getScheduledMessages.id.add(Integer.valueOf(bb7Var3.M1()));
+                            tL_messages_getScheduledMessages.peer = getMessagesController().j1(db7.B0(db7Var3.k));
+                            tL_messages_getScheduledMessages.id.add(Integer.valueOf(db7Var3.M1()));
                             final byte b9 = 21;
                             getConnectionsManager().sendRequest(tL_messages_getScheduledMessages, new RequestDelegate(this) { // from class: ng4
                                 public final /* synthetic */ yg4 b;
@@ -3695,11 +3695,11 @@ public final class yg4 extends zg0 {
                             });
                             return;
                         }
-                        if (bb7.c4(bb7Var3.k)) {
+                        if (db7.c4(db7Var3.k)) {
                             TLRPC.TL_messages_getQuickReplyMessages tL_messages_getQuickReplyMessages = new TLRPC.TL_messages_getQuickReplyMessages();
-                            tL_messages_getQuickReplyMessages.shortcut_id = bb7.J1(bb7Var3.k);
+                            tL_messages_getQuickReplyMessages.shortcut_id = db7.J1(db7Var3.k);
                             tL_messages_getQuickReplyMessages.flags |= 1;
-                            tL_messages_getQuickReplyMessages.id.add(Integer.valueOf(bb7Var3.M1()));
+                            tL_messages_getQuickReplyMessages.id.add(Integer.valueOf(db7Var3.M1()));
                             final byte b10 = 22;
                             getConnectionsManager().sendRequest(tL_messages_getQuickReplyMessages, new RequestDelegate(this) { // from class: ng4
                                 public final /* synthetic */ yg4 b;
@@ -3797,11 +3797,11 @@ public final class yg4 extends zg0 {
                             });
                             return;
                         }
-                        TLRPC.Message message2 = bb7Var3.k;
+                        TLRPC.Message message2 = db7Var3.k;
                         if (message2 != null && message2.rich_message != null) {
                             TL_iv.getRichMessage getrichmessage = new TL_iv.getRichMessage();
                             getrichmessage.peer = j1;
-                            getrichmessage.id = bb7Var3.M1();
+                            getrichmessage.id = db7Var3.M1();
                             final byte b11 = 23;
                             getConnectionsManager().sendRequest(getrichmessage, new RequestDelegate(this) { // from class: ng4
                                 public final /* synthetic */ yg4 b;
@@ -3901,7 +3901,7 @@ public final class yg4 extends zg0 {
                         }
                         if (v0 == 0) {
                             TLRPC.TL_messages_getMessages tL_messages_getMessages = new TLRPC.TL_messages_getMessages();
-                            tL_messages_getMessages.id.add(Integer.valueOf(bb7Var3.M1()));
+                            tL_messages_getMessages.id.add(Integer.valueOf(db7Var3.M1()));
                             final byte b12 = 0;
                             getConnectionsManager().sendRequest(tL_messages_getMessages, new RequestDelegate(this) { // from class: ng4
                                 public final /* synthetic */ yg4 b;
@@ -4001,7 +4001,7 @@ public final class yg4 extends zg0 {
                         }
                         TLRPC.TL_channels_getMessages tL_channels_getMessages = new TLRPC.TL_channels_getMessages();
                         tL_channels_getMessages.channel = getMessagesController().h1(v0);
-                        tL_channels_getMessages.id.add(Integer.valueOf(bb7Var3.M1()));
+                        tL_channels_getMessages.id.add(Integer.valueOf(db7Var3.M1()));
                         final byte b13 = 24;
                         getConnectionsManager().sendRequest(tL_channels_getMessages, new RequestDelegate(this) { // from class: ng4
                             public final /* synthetic */ yg4 b;
@@ -4613,7 +4613,7 @@ public final class yg4 extends zg0 {
                         }
                         if ((chat instanceof TLRPC.TL_channel) || (chat instanceof TLRPC.TL_community)) {
                             TLRPC.TL_channels_getChannels tL_channels_getChannels = new TLRPC.TL_channels_getChannels();
-                            tL_channels_getChannels.id.add(mj7.i1(chat));
+                            tL_channels_getChannels.id.add(oj7.i1(chat));
                             final byte b19 = 6;
                             getConnectionsManager().sendRequest(tL_channels_getChannels, new RequestDelegate(this) { // from class: ng4
                                 public final /* synthetic */ yg4 b;
@@ -5479,7 +5479,7 @@ public final class yg4 extends zg0 {
                             return;
                         }
                         TLRPC.TL_channels_getMessages tL_channels_getMessages2 = new TLRPC.TL_channels_getMessages();
-                        tL_channels_getMessages2.channel = mj7.i1(getMessagesController().M0(A));
+                        tL_channels_getMessages2.channel = oj7.i1(getMessagesController().M0(A));
                         tL_channels_getMessages2.id.add(Utilities.z(split[2]));
                         final byte b29 = 12;
                         getConnectionsManager().sendRequest(tL_channels_getMessages2, new RequestDelegate(this) { // from class: ng4
@@ -5585,7 +5585,7 @@ public final class yg4 extends zg0 {
                         tL_photos_getUserPhotos.limit = 80;
                         tL_photos_getUserPhotos.offset = 0;
                         tL_photos_getUserPhotos.max_id = 0L;
-                        mj7 messagesController = getMessagesController();
+                        oj7 messagesController = getMessagesController();
                         tL_photos_getUserPhotos.user_id = messagesController.q1(messagesController.X1(A2));
                         final byte b30 = 10;
                         getConnectionsManager().sendRequest(tL_photos_getUserPhotos, new RequestDelegate(this) { // from class: ng4
@@ -5797,7 +5797,7 @@ public final class yg4 extends zg0 {
                 }
                 byte b32 = 21;
                 final byte b42 = 18;
-                if (!(obj3 instanceof ofb)) {
+                if (!(obj3 instanceof qfb)) {
                 }
             }
         }
@@ -5906,10 +5906,10 @@ public final class yg4 extends zg0 {
                     yg4 yg4Var = this.b;
                     switch (b3) {
                         case 0:
-                            yg4Var.getSendMessagesHelper().N((TLObject) objArr5[0], (bb7) objArr5[1], (String) objArr5[2], (dga) objArr5[3], ((Boolean) objArr5[4]).booleanValue(), (dga) objArr5[5], null, null, ((Boolean) objArr5[6]).booleanValue());
+                            yg4Var.getSendMessagesHelper().N((TLObject) objArr5[0], (db7) objArr5[1], (String) objArr5[2], (fga) objArr5[3], ((Boolean) objArr5[4]).booleanValue(), (fga) objArr5[5], null, null, ((Boolean) objArr5[6]).booleanValue());
                             break;
                         default:
-                            yg4Var.getSendMessagesHelper().N((TLObject) objArr5[0], (bb7) objArr5[1], (String) objArr5[2], (dga) objArr5[3], ((Boolean) objArr5[4]).booleanValue(), (dga) objArr5[5], null, null, ((Boolean) objArr5[6]).booleanValue());
+                            yg4Var.getSendMessagesHelper().N((TLObject) objArr5[0], (db7) objArr5[1], (String) objArr5[2], (fga) objArr5[3], ((Boolean) objArr5[4]).booleanValue(), (fga) objArr5[5], null, null, ((Boolean) objArr5[6]).booleanValue());
                             break;
                     }
                 }
@@ -5930,10 +5930,10 @@ public final class yg4 extends zg0 {
                 yg4 yg4Var = this.b;
                 switch (b3) {
                     case 0:
-                        yg4Var.getSendMessagesHelper().N((TLObject) objArr5[0], (bb7) objArr5[1], (String) objArr5[2], (dga) objArr5[3], ((Boolean) objArr5[4]).booleanValue(), (dga) objArr5[5], null, null, ((Boolean) objArr5[6]).booleanValue());
+                        yg4Var.getSendMessagesHelper().N((TLObject) objArr5[0], (db7) objArr5[1], (String) objArr5[2], (fga) objArr5[3], ((Boolean) objArr5[4]).booleanValue(), (fga) objArr5[5], null, null, ((Boolean) objArr5[6]).booleanValue());
                         break;
                     default:
-                        yg4Var.getSendMessagesHelper().N((TLObject) objArr5[0], (bb7) objArr5[1], (String) objArr5[2], (dga) objArr5[3], ((Boolean) objArr5[4]).booleanValue(), (dga) objArr5[5], null, null, ((Boolean) objArr5[6]).booleanValue());
+                        yg4Var.getSendMessagesHelper().N((TLObject) objArr5[0], (db7) objArr5[1], (String) objArr5[2], (fga) objArr5[3], ((Boolean) objArr5[4]).booleanValue(), (fga) objArr5[5], null, null, ((Boolean) objArr5[6]).booleanValue());
                         break;
                 }
             }

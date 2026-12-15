@@ -1,81 +1,84 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Rect;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class x0b extends r55 implements qb4 {
-    public static final /* synthetic */ int w = 0;
-    public final rb4 f;
-    public final ip9 h;
-    public final q55[] n;
-    public final ayb r;
-    public int s;
+public final class x0b extends jic {
+    static {
+        jic.h(new x0b());
+    }
 
-    public x0b(Context context, ayb aybVar, ip9 ip9Var) {
-        super(context);
-        this.f = new rb4(0, this, f73.h, 1600L);
-        this.h = ip9Var;
-        this.r = aybVar;
-        int i = eyb.Fl;
-        int p1 = eyb.p1(0.09411765f, eyb.u0(i, aybVar));
-        eyb.p1(0.1254902f, eyb.u0(i, aybVar));
-        this.e.setColor(p1);
-        this.n = new q55[]{q55.c(context, aybVar, p55.I, 2131749381), q55.c(context, aybVar, p55.x, 2131749398), q55.c(context, aybVar, p55.L, 2131749379)};
-        int i2 = 0;
-        while (true) {
-            q55[] q55VarArr = this.n;
-            if (i2 >= q55VarArr.length) {
-                q55VarArr[0].f(true, false);
-                return;
-            } else {
-                this.a.addView(q55VarArr[i2], j3f.l(1.0f, 0, -1));
-                this.n[i2].setOnClickListener(new w0(this, i2, (byte) 27));
-                i2++;
-            }
+    public static kic i(int i, w0b w0bVar) {
+        kic M = kic.M(x0b.class);
+        M.v = 1;
+        M.A = i;
+        M.H = w0bVar;
+        return M;
+    }
+
+    @Override // jic
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        String str;
+        y0b y0bVar = (y0b) view;
+        w0b w0bVar = (w0b) kicVar.H;
+        int i = kicVar.A;
+        Integer[] numArr = new Integer[1];
+        y0bVar.s = i == 0;
+        mf0 mf0Var = y0bVar.d;
+        TextView textView = y0bVar.e;
+        j35 j35Var = y0bVar.c;
+        y0bVar.w = w0bVar;
+        if (i == 0) {
+            j35Var.e(null);
+            j35Var.f(null);
+            TL_stars.starGiftAttributeModel stargiftattributemodel = w0bVar.c;
+            textView.setText(stargiftattributemodel.name);
+            y0bVar.b(80, kicVar.H, stargiftattributemodel.document, true);
+            mf0Var.setColorFilter(null);
+            j35Var.B = gyb.xi;
+            str = v4b.v1(stargiftattributemodel.rarity, numArr);
+        } else if (i == 1) {
+            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = w0bVar.a;
+            TL_stars.starGiftAttributePattern stargiftattributepattern = w0bVar.b;
+            j35Var.e(stargiftattributebackdrop);
+            j35Var.f(stargiftattributepattern);
+            j35Var.B = gyb.X5;
+            textView.setText(stargiftattributebackdrop.name);
+            y0bVar.b(48, kicVar.H, stargiftattributepattern.document, false);
+            mf0Var.setColorFilter(new PorterDuffColorFilter(hp2.o(stargiftattributebackdrop.pattern_color, 64), PorterDuff.Mode.SRC_IN));
+            str = v4b.v1(stargiftattributebackdrop.rarity, numArr);
+        } else if (i == 2) {
+            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop2 = w0bVar.a;
+            TL_stars.starGiftAttributePattern stargiftattributepattern2 = w0bVar.b;
+            j35Var.e(stargiftattributebackdrop2);
+            j35Var.f(stargiftattributepattern2);
+            j35Var.B = gyb.X5;
+            textView.setText(stargiftattributepattern2.name);
+            y0bVar.b(64, kicVar.H, stargiftattributepattern2.document, false);
+            mf0Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            str = v4b.v1(stargiftattributepattern2.rarity, numArr);
+        } else {
+            str = "";
         }
-    }
-
-    public final void a(int i) {
-        int i2 = this.s;
-        if (i2 != i) {
-            q55[] q55VarArr = this.n;
-            q55VarArr[i2].f(false, true);
-            q55VarArr[i].f(true, true);
-            this.s = i;
-            this.f.a(i);
-            this.h.a(Integer.valueOf(i));
+        if (i == 0) {
+            izb.X(textView, gyb.d5, y0bVar.a);
+        } else {
+            izb.q(textView);
+            textView.setTextColor(-1);
         }
+        y0bVar.f.setText(str);
+        y0bVar.h = numArr[0];
+        y0bVar.a();
     }
 
-    public final void b() {
-        float f = this.f.f;
-        float X1 = bm.X1(f / 3.0f, bm.M(8.0f), getMeasuredWidth() - bm.M(8.0f));
-        float X12 = bm.X1((f + 1.0f) / 3.0f, bm.M(8.0f), getMeasuredWidth() - bm.M(8.0f));
-        int measuredHeight = getMeasuredHeight() - bm.M(8.0f);
-        Rect rect = this.c;
-        rect.set((int) X1, bm.M(8.0f), (int) X12, measuredHeight);
-        int M = bm.M(this.b * 7.0f);
-        Rect rect2 = this.d;
-        rect2.set(rect);
-        int i = -M;
-        rect2.inset(i, i);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        b();
-    }
-
-    @Override // qb4
-    public final void u(int i, float f, float f2, rb4 rb4Var) {
-        b();
-        invalidate();
-    }
-
-    @Override // qb4
-    public final void E(float f, int i) {
+    @Override // jic
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        return new y0b(context, cybVar);
     }
 }

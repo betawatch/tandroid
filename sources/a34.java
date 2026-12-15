@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_chatlists;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class a34 implements Runnable {
     public final /* synthetic */ byte a;
@@ -77,8 +77,8 @@ public final /* synthetic */ class a34 implements Runnable {
                 int i4 = l34Var.a.d1;
                 if (tLObject instanceof TLRPC.TL_messages_stickerSet) {
                     TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject;
-                    qy6.d0(i4).M1(tL_messages_stickerSet, true);
-                    qy6.d0(i4).T1(tL_messages_stickerSet);
+                    sy6.d0(i4).M1(tL_messages_stickerSet, true);
+                    sy6.d0(i4).T1(tL_messages_stickerSet);
                     return;
                 }
                 return;
@@ -109,15 +109,15 @@ public final /* synthetic */ class a34 implements Runnable {
                 String[] G0 = bm.G0();
                 p54 p54Var = o44Var2.a.G;
                 if (!Arrays.equals(p54Var.X0, G0)) {
-                    qy6.d0(p54Var.d1).O(G0, false);
+                    sy6.d0(p54Var.d1).O(G0, false);
                 }
                 p54Var.X0 = G0;
                 ArrayList arrayList4 = new ArrayList();
                 final ArrayList arrayList5 = new ArrayList();
                 final ArrayList arrayList6 = new ArrayList();
                 final byte b3 = r9 ? (byte) 1 : (byte) 0;
-                Utilities.u(0, new zmc() { // from class: n44
-                    @Override // zmc
+                Utilities.u(0, new cnc() { // from class: n44
+                    @Override // cnc
                     public final void a(Object obj) {
                         TLRPC.StickerSet stickerSet;
                         ArrayList<TLRPC.Document> arrayList7;
@@ -130,14 +130,14 @@ public final /* synthetic */ class a34 implements Runnable {
                         Runnable runnable = (Runnable) obj;
                         switch (b4) {
                             case 0:
-                                qy6.d0(o44Var3.a.G.d1).b2(true, str2, new rd(o44Var3, arrayList9, runnable, (byte) 16));
+                                sy6.d0(o44Var3.a.G.d1).b2(true, str2, new rd(o44Var3, arrayList9, runnable, (byte) 16));
                                 break;
                             default:
                                 p54 p54Var2 = o44Var3.a.G;
-                                if (hoa.E || glc.h(p54Var2.d1).p()) {
+                                if (joa.E || ilc.h(p54Var2.d1).p()) {
                                     String L3 = bm.L3((str2 + "").toLowerCase());
                                     int i5 = p54Var2.d1;
-                                    ArrayList t0 = qy6.d0(p54Var2.d1).t0(5);
+                                    ArrayList t0 = sy6.d0(p54Var2.d1).t0(5);
                                     HashSet hashSet = new HashSet();
                                     if (t0 != null) {
                                         for (int i6 = 0; i6 < t0.size(); i6++) {
@@ -151,7 +151,7 @@ public final /* synthetic */ class a34 implements Runnable {
                                             }
                                         }
                                     }
-                                    ArrayList arrayList10 = qy6.d0(i5).t0[1];
+                                    ArrayList arrayList10 = sy6.d0(i5).t0[1];
                                     if (arrayList10 != null) {
                                         for (int i7 = 0; i7 < arrayList10.size(); i7++) {
                                             TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList10.get(i7);
@@ -161,7 +161,7 @@ public final /* synthetic */ class a34 implements Runnable {
                                                     if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
                                                         arrayList7 = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
                                                     } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered) {
-                                                        TLRPC.TL_messages_stickerSet m0 = qy6.d0(i5).m0(qy6.b0(stickerSetCovered.set), Integer.valueOf(stickerSetCovered.set.hash), true, false, null);
+                                                        TLRPC.TL_messages_stickerSet m0 = sy6.d0(i5).m0(sy6.b0(stickerSetCovered.set), Integer.valueOf(stickerSetCovered.set.hash), true, false, null);
                                                         arrayList7 = m0 != null ? m0.documents : null;
                                                     } else {
                                                         arrayList7 = stickerSetCovered.covers;
@@ -179,8 +179,8 @@ public final /* synthetic */ class a34 implements Runnable {
                                 break;
                         }
                     }
-                }, new ux1((Object) o44Var2, (Object) str, (byte) 19), new zmc() { // from class: n44
-                    @Override // zmc
+                }, new ux1((Object) o44Var2, (Object) str, (byte) 19), new cnc() { // from class: n44
+                    @Override // cnc
                     public final void a(Object obj) {
                         TLRPC.StickerSet stickerSet;
                         ArrayList<TLRPC.Document> arrayList7;
@@ -193,14 +193,14 @@ public final /* synthetic */ class a34 implements Runnable {
                         Runnable runnable = (Runnable) obj;
                         switch (b4) {
                             case 0:
-                                qy6.d0(o44Var3.a.G.d1).b2(true, str2, new rd(o44Var3, arrayList9, runnable, (byte) 16));
+                                sy6.d0(o44Var3.a.G.d1).b2(true, str2, new rd(o44Var3, arrayList9, runnable, (byte) 16));
                                 break;
                             default:
                                 p54 p54Var2 = o44Var3.a.G;
-                                if (hoa.E || glc.h(p54Var2.d1).p()) {
+                                if (joa.E || ilc.h(p54Var2.d1).p()) {
                                     String L3 = bm.L3((str2 + "").toLowerCase());
                                     int i5 = p54Var2.d1;
-                                    ArrayList t0 = qy6.d0(p54Var2.d1).t0(5);
+                                    ArrayList t0 = sy6.d0(p54Var2.d1).t0(5);
                                     HashSet hashSet = new HashSet();
                                     if (t0 != null) {
                                         for (int i6 = 0; i6 < t0.size(); i6++) {
@@ -214,7 +214,7 @@ public final /* synthetic */ class a34 implements Runnable {
                                             }
                                         }
                                     }
-                                    ArrayList arrayList10 = qy6.d0(i5).t0[1];
+                                    ArrayList arrayList10 = sy6.d0(i5).t0[1];
                                     if (arrayList10 != null) {
                                         for (int i7 = 0; i7 < arrayList10.size(); i7++) {
                                             TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList10.get(i7);
@@ -224,7 +224,7 @@ public final /* synthetic */ class a34 implements Runnable {
                                                     if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
                                                         arrayList7 = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
                                                     } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered) {
-                                                        TLRPC.TL_messages_stickerSet m0 = qy6.d0(i5).m0(qy6.b0(stickerSetCovered.set), Integer.valueOf(stickerSetCovered.set.hash), true, false, null);
+                                                        TLRPC.TL_messages_stickerSet m0 = sy6.d0(i5).m0(sy6.b0(stickerSetCovered.set), Integer.valueOf(stickerSetCovered.set.hash), true, false, null);
                                                         arrayList7 = m0 != null ? m0.documents : null;
                                                     } else {
                                                         arrayList7 = stickerSetCovered.covers;
@@ -248,9 +248,9 @@ public final /* synthetic */ class a34 implements Runnable {
                 u44 u44Var = (u44) this.b;
                 TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) ((TLObject) this.c);
                 int i5 = u44Var.M.d1;
-                mj7.s1(i5).k4(tL_contacts_resolvedPeer.users, false);
-                mj7.s1(i5).d4(tL_contacts_resolvedPeer.chats, false);
-                am7.a0(i5).q1(tL_contacts_resolvedPeer.users, tL_contacts_resolvedPeer.chats, true, true);
+                oj7.s1(i5).k4(tL_contacts_resolvedPeer.users, false);
+                oj7.s1(i5).d4(tL_contacts_resolvedPeer.chats, false);
+                cm7.a0(i5).q1(tL_contacts_resolvedPeer.users, tL_contacts_resolvedPeer.chats, true, true);
                 String str2 = u44Var.x;
                 u44Var.x = null;
                 u44Var.F(str2, "", false, false, false);
@@ -271,16 +271,16 @@ public final /* synthetic */ class a34 implements Runnable {
                     r11.L = true;
                 }
                 if (i6 == 0) {
-                    j2c j2cVar = y94Var.b.a;
-                    if (!r11.p0.a.p() && j2cVar.p()) {
+                    l2c l2cVar = y94Var.b.a;
+                    if (!r11.p0.a.p() && l2cVar.p()) {
                         r11.q0 = -1;
                         r11.r0 = 0L;
                     }
-                    if (!j2cVar.p()) {
-                        List asList = Arrays.asList(((mp8) j2cVar).k);
-                        m7f.p(asList.size() == r11.p.size());
+                    if (!l2cVar.p()) {
+                        List asList = Arrays.asList(((op8) l2cVar).k);
+                        o7f.p(asList.size() == r11.p.size());
                         for (int i7 = 0; i7 < asList.size(); i7++) {
-                            ((o94) r11.p.get(i7)).c = (j2c) asList.get(i7);
+                            ((o94) r11.p.get(i7)).c = (l2c) asList.get(i7);
                         }
                     }
                     long j2 = -9223372036854775807L;
@@ -293,16 +293,16 @@ public final /* synthetic */ class a34 implements Runnable {
                         }
                         if (b2 != 0) {
                             i2 = r11.l0();
-                            if (j2cVar.p() || y94Var.b.b.c()) {
+                            if (l2cVar.p() || y94Var.b.b.c()) {
                                 j2 = y94Var.b.d;
                             } else {
-                                io8 io8Var = y94Var.b;
-                                a67 a67Var = io8Var.b;
-                                long j3 = io8Var.d;
-                                Object obj = a67Var.a;
-                                g2c g2cVar = r11.o;
-                                j2cVar.g(obj, g2cVar);
-                                j2 = j3 + g2cVar.e;
+                                ko8 ko8Var = y94Var.b;
+                                c67 c67Var = ko8Var.b;
+                                long j3 = ko8Var.d;
+                                Object obj = c67Var.a;
+                                i2c i2cVar = r11.o;
+                                l2cVar.g(obj, i2cVar);
+                                j2 = j3 + i2cVar.e;
                             }
                         }
                         i = i2;
@@ -326,21 +326,21 @@ public final /* synthetic */ class a34 implements Runnable {
                 while (i3 < size) {
                     Object obj2 = arrayList7.get(i3);
                     i3++;
-                    ((vpc) ((npc) obj2)).K.onSurfaceTextureUpdated(surfaceTexture);
+                    ((xpc) ((ppc) obj2)).K.onSurfaceTextureUpdated(surfaceTexture);
                 }
                 return;
             case 9:
-                ((zec) this.b).a((ArrayList) this.c);
+                ((bfc) this.b).a((ArrayList) this.c);
                 return;
             case 10:
-                mj7.s1(((ob4) this.b).a).Z3((TLRPC.Updates) ((TLObject) this.c), false);
+                oj7.s1(((ob4) this.b).a).Z3((TLRPC.Updates) ((TLObject) this.c), false);
                 return;
             case 11:
-                am7 am7Var = (am7) this.b;
+                cm7 cm7Var = (cm7) this.b;
                 TLRPC.TL_factCheck tL_factCheck = (TLRPC.TL_factCheck) this.c;
                 try {
                     try {
-                        sQLitePreparedStatement = am7Var.b.executeFast("REPLACE INTO fact_checks VALUES(?, ?, ?)");
+                        sQLitePreparedStatement = cm7Var.b.executeFast("REPLACE INTO fact_checks VALUES(?, ?, ?)");
                         sQLitePreparedStatement.requery();
                         sQLitePreparedStatement.bindLong(1, tL_factCheck.hash);
                         NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_factCheck.getObjectSize());
@@ -394,17 +394,17 @@ public final /* synthetic */ class a34 implements Runnable {
                     if (bm.G1(e2)) {
                         LaunchActivity.E(1);
                     } else if (bm.H1(e2)) {
-                        hoa.h(hf4Var.L0);
+                        joa.h(hf4Var.L0);
                     }
                 }
                 if (hf4Var.S0 != null) {
                     int size2 = arrayList8.size();
                     int i8 = (size2 << 4) + 4;
-                    qu5 qu5Var = hf4.l1;
-                    if (qu5Var == null) {
-                        hf4.l1 = new qu5(i8);
+                    su5 su5Var = hf4.l1;
+                    if (su5Var == null) {
+                        hf4.l1 = new su5(i8);
                     } else {
-                        qu5Var.b();
+                        su5Var.b();
                     }
                     hf4.l1.c(size2);
                     for (int i9 = 0; i9 < size2; i9++) {
@@ -453,9 +453,9 @@ public final /* synthetic */ class a34 implements Runnable {
                 }
             case 17:
                 xf4 xf4Var = (xf4) this.b;
-                ov7[] ov7VarArr = (ov7[]) this.c;
-                xf4Var.getNotificationCenter().n(ov7VarArr[0], sv7.W1);
-                xf4Var.getNotificationCenter().n(ov7VarArr[0], sv7.X1);
+                qv7[] qv7VarArr = (qv7[]) this.c;
+                xf4Var.getNotificationCenter().n(qv7VarArr[0], uv7.W1);
+                xf4Var.getNotificationCenter().n(qv7VarArr[0], uv7.X1);
                 return;
             case 18:
                 hf4 hf4Var3 = (hf4) ((xf4) this.b).w.get(xf4.s("mp4", (TLRPC.TL_fileLocationToBeDeprecated) this.c));
@@ -474,7 +474,7 @@ public final /* synthetic */ class a34 implements Runnable {
             case 19:
                 xf4 xf4Var2 = (xf4) this.b;
                 xf4Var2.getDownloadController().I.removeAll((ArrayList) this.c);
-                xf4Var2.getNotificationCenter().k(sv7.g5, new Object[0]);
+                xf4Var2.getNotificationCenter().k(uv7.g5, new Object[0]);
                 return;
             case 20:
                 hf4 hf4Var4 = (hf4) this.b;
@@ -532,9 +532,9 @@ public final /* synthetic */ class a34 implements Runnable {
                 ii4 ii4Var = (ii4) this.b;
                 ((de) this.c).dismiss();
                 ki4 ki4Var = ii4Var.F.c;
-                zmc zmcVar = ki4Var.x;
-                if (zmcVar != null) {
-                    zmcVar.a(ki4Var.d);
+                cnc cncVar = ki4Var.x;
+                if (cncVar != null) {
+                    cncVar.a(ki4Var.d);
                 }
                 ki4Var.finishFragment();
                 return;
@@ -552,7 +552,7 @@ public final /* synthetic */ class a34 implements Runnable {
                 nj4Var.s = false;
                 nj4Var.r.g = nj4Var.E;
                 nj4Var.m0(true);
-                nj4Var.getNotificationCenter().k(sv7.P2, new Object[0]);
+                nj4Var.getNotificationCenter().k(uv7.P2, new Object[0]);
                 runnable2.run();
                 return;
             case 28:
@@ -573,7 +573,7 @@ public final /* synthetic */ class a34 implements Runnable {
             default:
                 nj4 nj4Var3 = (nj4) this.b;
                 de deVar = (de) this.c;
-                ri7 ri7Var = nj4Var3.r;
+                ti7 ti7Var = nj4Var3.r;
                 if (deVar != null) {
                     try {
                         deVar.dismiss();
@@ -581,9 +581,9 @@ public final /* synthetic */ class a34 implements Runnable {
                         cg4.g(e5, true);
                     }
                 }
-                nj4Var3.getMessagesController().t4(ri7Var);
-                am7 messagesStorage = nj4Var3.getMessagesStorage();
-                messagesStorage.a.b(new bf7(messagesStorage, ri7Var, (byte) 27));
+                nj4Var3.getMessagesController().t4(ti7Var);
+                cm7 messagesStorage = nj4Var3.getMessagesStorage();
+                messagesStorage.a.b(new df7(messagesStorage, ti7Var, (byte) 27));
                 nj4Var3.finishFragment();
                 return;
         }

@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import javax.microedition.khronos.egl.EGL10;
 import org.telegram.messenger.video.MediaCodecVideoConvertor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
     private static final int EGL_CONTEXT_CLIENT_VERSION = 12440;
@@ -29,8 +29,8 @@ public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
     private EGLSurface mEGLSurface = null;
     private final Object mFrameSyncObject = new Object();
 
-    public OutputSurface(wu6 wu6Var, String str, String str2, String str3, ArrayList<xoc> arrayList, lu6 lu6Var, int i, int i2, int i3, int i4, int i5, float f, boolean z, Integer num, Integer num2, fib fibVar, MediaCodecVideoConvertor.ConvertVideoParams convertVideoParams) {
-        TextureRenderer textureRenderer = new TextureRenderer(wu6Var, str, str2, str3, arrayList, lu6Var, i, i2, i3, i4, i5, f, z, num, num2, fibVar, convertVideoParams);
+    public OutputSurface(yu6 yu6Var, String str, String str2, String str3, ArrayList<zoc> arrayList, nu6 nu6Var, int i, int i2, int i3, int i4, int i5, float f, boolean z, Integer num, Integer num2, hib hibVar, MediaCodecVideoConvertor.ConvertVideoParams convertVideoParams) {
+        TextureRenderer textureRenderer = new TextureRenderer(yu6Var, str, str2, str3, arrayList, nu6Var, i, i2, i3, i4, i5, f, z, num, num2, hibVar, convertVideoParams);
         this.mTextureRender = textureRenderer;
         textureRenderer.surfaceCreated();
         this.mSurfaceTexture = new SurfaceTexture(this.mTextureRender.getTextureId());

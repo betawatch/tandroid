@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class kr0 extends zg0 {
     public static volatile kr0[] b = new kr0[4];
@@ -39,17 +39,17 @@ public final class kr0 extends zg0 {
 
     public final void a(long j, long j2, TLRPC.JoinChatBotResult joinChatBotResult) {
         this.a.get(j2, 0L);
-        getNotificationCenter().k(sv7.V5, new jr0(j, joinChatBotResult));
+        getNotificationCenter().k(uv7.V5, new jr0(j, joinChatBotResult));
         HashSet hashSet = fy0.b1;
         if (hashSet != null) {
             Iterator it = hashSet.iterator();
             while (it.hasNext()) {
                 fy0 fy0Var = (fy0) it.next();
-                kad kadVar = fy0Var.x0;
-                if (kadVar != null && kadVar.g == 5) {
-                    long j3 = kadVar.b;
+                mad madVar = fy0Var.x0;
+                if (madVar != null && madVar.g == 5) {
+                    long j3 = madVar.b;
                     if (j3 == j || j3 == 0) {
-                        TLObject tLObject = kadVar.q;
+                        TLObject tLObject = madVar.q;
                         if ((tLObject instanceof TLRPC.TL_webViewResultUrl) && ((TLRPC.TL_webViewResultUrl) tLObject).query_id == j2) {
                             fy0Var.m(false);
                             return;
@@ -67,7 +67,7 @@ public final class kr0 extends zg0 {
         }
         TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j2));
         if (!z) {
-            if (gaf.b(this.currentAccount, j2) || getMessagesController().V3.contains(Long.valueOf(j2))) {
+            if (iaf.b(this.currentAccount, j2) || getMessagesController().V3.contains(Long.valueOf(j2))) {
                 c(j, j2, j3, true);
                 return;
             } else {
@@ -77,7 +77,7 @@ public final class kr0 extends zg0 {
         }
         this.a.put(j3, j2);
         e Q2 = LaunchActivity.Q();
-        kad b2 = kad.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
+        mad b2 = mad.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
         b2.d = j3;
         fy0 fy0Var = new fy0(LaunchActivity.I1, null);
         fy0Var.B(false);

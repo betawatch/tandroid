@@ -1,51 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class xee extends AbstractList implements i2e, RandomAccess {
-    public final x1e a;
+public final class xee implements iz7 {
+    public static final xee a = new xee();
 
-    public xee(x1e x1eVar) {
-        this.a = x1eVar;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)));
     }
 
-    @Override // i2e
-    public final List c() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        return (String) this.a.get(i);
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        zrd zrdVar = new zrd((byte) 2);
-        zrdVar.b = this.a.iterator();
-        return zrdVar;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        yee yeeVar = new yee((byte) 0);
-        yeeVar.b = this.a.listIterator(i);
-        return yeeVar;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override // i2e
-    public final i2e g() {
-        return this;
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

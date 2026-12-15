@@ -4,14 +4,14 @@ import android.graphics.Rect;
 import androidx.car.app.IOnDoneCallback;
 import androidx.car.app.ISurfaceCallback;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 class RemoteUtils$SurfaceCallbackStub extends ISurfaceCallback.Stub {
-    private final q96 mLifecycle;
-    private final aqb mSurfaceCallback;
+    private final s96 mLifecycle;
+    private final cqb mSurfaceCallback;
 
-    public RemoteUtils$SurfaceCallbackStub(q96 q96Var, aqb aqbVar) {
-        this.mLifecycle = q96Var;
+    public RemoteUtils$SurfaceCallbackStub(s96 s96Var, cqb cqbVar) {
+        this.mLifecycle = s96Var;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -56,18 +56,18 @@ class RemoteUtils$SurfaceCallbackStub extends ISurfaceCallback.Stub {
 
     @Override // androidx.car.app.ISurfaceCallback
     public void onClick(float f, float f2) {
-        q1c.a(new va8((Object) this.mLifecycle, (Object) new b(this, f, f2, (byte) 0), (Object) "onClick", (byte) 25));
+        s1c.a(new xa8((Object) this.mLifecycle, (Object) new b(this, f, f2, (byte) 0), (Object) "onClick", (byte) 25));
     }
 
     @Override // androidx.car.app.ISurfaceCallback
     public void onFling(float f, float f2) {
-        q1c.a(new va8((Object) this.mLifecycle, (Object) new b(this, f, f2, (byte) 2), (Object) "onFling", (byte) 25));
+        s1c.a(new xa8((Object) this.mLifecycle, (Object) new b(this, f, f2, (byte) 2), (Object) "onFling", (byte) 25));
     }
 
     @Override // androidx.car.app.ISurfaceCallback
     public void onScale(final float f, final float f2, final float f3) {
-        q1c.a(new va8((Object) this.mLifecycle, (Object) new dj9() { // from class: androidx.car.app.utils.d
-            @Override // dj9
+        s1c.a(new xa8((Object) this.mLifecycle, (Object) new fj9() { // from class: androidx.car.app.utils.d
+            @Override // fj9
             public final Object a() {
                 Object lambda$onScale$6;
                 lambda$onScale$6 = RemoteUtils$SurfaceCallbackStub.this.lambda$onScale$6(f, f2, f3);
@@ -78,7 +78,7 @@ class RemoteUtils$SurfaceCallbackStub extends ISurfaceCallback.Stub {
 
     @Override // androidx.car.app.ISurfaceCallback
     public void onScroll(float f, float f2) {
-        q1c.a(new va8((Object) this.mLifecycle, (Object) new b(this, f, f2, (byte) 1), (Object) "onScroll", (byte) 25));
+        s1c.a(new xa8((Object) this.mLifecycle, (Object) new b(this, f, f2, (byte) 1), (Object) "onScroll", (byte) 25));
     }
 
     @Override // androidx.car.app.ISurfaceCallback

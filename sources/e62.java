@@ -3,9 +3,9 @@
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class e62 extends vg9 {
+public final class e62 extends xg9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ i62 b;
 
@@ -14,9 +14,9 @@ public final class e62 extends vg9 {
         this.b = i62Var;
     }
 
-    @Override // vg9
+    @Override // xg9
     public final void a(RecyclerView recyclerView, int i) {
-        of9 of9Var;
+        qf9 qf9Var;
         byte b = this.a;
         i62 i62Var = this.b;
         switch (b) {
@@ -31,8 +31,8 @@ public final class e62 extends vg9 {
                 if (i == 0) {
                     int q0 = b32Var.q0();
                     int i2 = b32Var.s;
-                    if (((b32Var.f3.b[0] - i2) - q0) + i2 < b32Var.N0() && (of9Var = (of9) cvVar.M(0)) != null) {
-                        View view = of9Var.a;
+                    if (((b32Var.f3.b[0] - i2) - q0) + i2 < b32Var.N0() && (qf9Var = (qf9) cvVar.M(0)) != null) {
+                        View view = qf9Var.a;
                         if (view.getTop() > 0) {
                             cvVar.B0(0, view.getTop(), null);
                             break;
@@ -50,7 +50,7 @@ public final class e62 extends vg9 {
         }
     }
 
-    @Override // vg9
+    @Override // xg9
     public final void b(RecyclerView recyclerView, int i, int i2) {
         switch (this.a) {
             case 0:

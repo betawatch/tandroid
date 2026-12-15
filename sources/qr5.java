@@ -1,25 +1,10 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
+import android.os.Binder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class qr5 extends ved {
-    public qr5() {
-        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
-    }
-
-    public abstract void T(Status status);
-
-    @Override // ved
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        if (i != 1) {
-            return false;
-        }
-        Status status = (Status) whd.a(parcel, Status.CREATOR);
-        whd.d(parcel);
-        T(status);
-        return true;
-    }
+public abstract class qr5 extends Binder implements rr5, IInterface {
+    public static final /* synthetic */ int a = 0;
 }

@@ -5,19 +5,19 @@ import android.view.MotionEvent;
 import android.view.WindowManager;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class m31 extends kd9 {
+public final class m31 extends md9 {
     public final /* synthetic */ byte n1 = 1;
     public final /* synthetic */ Object o1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m31(iz2 iz2Var, Context context, int i, ayb aybVar) {
-        super(4, i, aybVar, context, null);
+    public m31(iz2 iz2Var, Context context, int i, cyb cybVar) {
+        super(4, i, cybVar, context, null);
         this.o1 = iz2Var;
     }
 
-    @Override // kd9, android.view.ViewGroup, android.view.View
+    @Override // md9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         e41 e41Var;
         switch (this.n1) {
@@ -36,7 +36,7 @@ public final class m31 extends kd9 {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // kd9
+    @Override // md9
     public final void g() {
         switch (this.n1) {
             case 1:
@@ -63,7 +63,7 @@ public final class m31 extends kd9 {
         }
     }
 
-    @Override // kd9
+    @Override // md9
     public final void j() {
         switch (this.n1) {
             case 0:
@@ -77,8 +77,8 @@ public final class m31 extends kd9 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m31(p31 p31Var, e eVar, Context context, int i, ayb aybVar) {
-        super(3, i, aybVar, context, eVar);
+    public m31(p31 p31Var, e eVar, Context context, int i, cyb cybVar) {
+        super(3, i, cybVar, context, eVar);
         this.o1 = p31Var;
     }
 }

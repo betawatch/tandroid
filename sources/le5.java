@@ -1,43 +1,19 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class le5 extends ym8 {
-    public final /* synthetic */ vf5 T;
+public final class le5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ xf5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public le5(vf5 vf5Var, ViewGroup viewGroup, ViewGroup viewGroup2) {
-        super(viewGroup, viewGroup2);
-        this.T = vf5Var;
+    public le5(xf5 xf5Var) {
+        this.a = xf5Var;
     }
 
-    @Override // ym8
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        vf5 vf5Var = this.T;
-        td5 td5Var = vf5Var.h1;
-        vd5 vd5Var = vf5Var.o4;
-        if (f > 0.0f) {
-            float x = vf5Var.b.getX() + vd5Var.getX();
-            float y = vf5Var.b.getY() + vd5Var.getY();
-            RectF rectF = bm.P;
-            rectF.set(x, y, td5Var.getMeasuredWidth() + x, td5Var.getMeasuredHeight() + y);
-            canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
-            canvas.translate(x, y);
-            vd5Var.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override // ym8
-    public final void f() {
-        td5 td5Var = this.T.h1;
-        super.f();
-        for (int i = 0; i < td5Var.getChildCount(); i++) {
-            td5Var.getChildAt(i).invalidate();
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.a.M2 = null;
     }
 }

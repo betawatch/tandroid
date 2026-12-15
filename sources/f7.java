@@ -2,7 +2,7 @@
 
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class f7 extends cm2 {
     public final /* synthetic */ byte h;
@@ -24,23 +24,23 @@ public final class f7 extends cm2 {
             case 0:
                 return ((t7) obj).c.b.s0;
             case 1:
-                return eyb.u0(eyb.vf, (ayb) obj);
+                return gyb.u0(gyb.vf, (cyb) obj);
             case 2:
-                return eyb.u0(eyb.vf, ((d54) obj).H.a2);
+                return gyb.u0(gyb.vf, ((d54) obj).H.a2);
             case 3:
-                return ((j15) obj).q;
+                return ((l15) obj).q;
             case 4:
-                return eyb.u0(eyb.K5, ((a5a) obj).e);
+                return gyb.u0(gyb.K5, ((c5a) obj).e);
             default:
-                return eyb.u0(eyb.vf, ((d9a) obj).G.a1);
+                return gyb.u0(gyb.vf, ((f9a) obj).G.a1);
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f7(j15 j15Var) {
+    public f7(l15 l15Var) {
         super(1.5f);
         this.h = (byte) 3;
-        this.i = j15Var;
+        this.i = l15Var;
     }
 
     public /* synthetic */ f7(FrameLayout frameLayout, byte b) {
@@ -49,18 +49,18 @@ public final class f7 extends cm2 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f7(ayb aybVar) {
+    public f7(cyb cybVar) {
         super(1.25f);
         this.h = (byte) 1;
-        this.i = aybVar;
+        this.i = cybVar;
         this.f = bm.M(7.0f);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f7(d9a d9aVar) {
+    public f7(f9a f9aVar) {
         super(1.25f);
         this.h = (byte) 5;
-        this.i = d9aVar;
+        this.i = f9aVar;
         this.f = bm.M(7.0f);
     }
 }

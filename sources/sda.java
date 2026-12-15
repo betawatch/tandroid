@@ -1,85 +1,43 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class sda implements im1 {
-    @Override // im1
-    public final boolean S(lm1 lm1Var, float f, float f2) {
-        return false;
+public final /* synthetic */ class sda implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bea b;
+
+    public /* synthetic */ sda(bea beaVar, byte b) {
+        this.a = b;
+        this.b = beaVar;
     }
 
-    @Override // im1
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // im1
-    public final long c() {
-        return 0L;
-    }
-
-    @Override // im1
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // im1
-    public final e v() {
-        return null;
-    }
-
-    @Override // im1
-    public final void A(long j) {
-    }
-
-    @Override // im1
-    public final void F(lm1 lm1Var) {
-    }
-
-    @Override // im1
-    public final void I(lm1 lm1Var) {
-    }
-
-    @Override // im1
-    public final void L(lm1 lm1Var) {
-    }
-
-    @Override // im1
-    public final void n(lm1 lm1Var) {
-    }
-
-    @Override // im1
-    public final void s(lm1 lm1Var) {
-    }
-
-    @Override // im1
-    public final void w(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override // im1
-    public final void o(lm1 lm1Var, String str) {
-    }
-
-    @Override // im1
-    public final void z(lm1 lm1Var, int i) {
-    }
-
-    @Override // im1
-    public final void M(vb2 vb2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override // im1
-    public final void O(lm1 lm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override // im1
-    public final void p(lm1 lm1Var, int i, int i2) {
-    }
-
-    @Override // im1
-    public final void y(lm1 lm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bea beaVar = this.b;
+        switch (b) {
+            case 0:
+                beaVar.V0(false);
+                break;
+            case 1:
+                beaVar.V0(true);
+                break;
+            case 2:
+                v4b v4bVar = new v4b(beaVar.getContext(), beaVar.P1, beaVar.Q1, beaVar.H0, null);
+                long j = beaVar.T1.id;
+                String str = beaVar.W1;
+                v4bVar.l3 = true;
+                g7b.v(v4bVar.a, false).H(j, new wo9(v4bVar, str, (byte) 12));
+                break;
+            case 3:
+                p00.W0(beaVar.H0, beaVar.getContext(), beaVar.T1);
+                break;
+            case 4:
+                new c9b(beaVar.getContext(), beaVar.H0).show();
+                break;
+            default:
+                beaVar.dismiss();
+                break;
+        }
     }
 }

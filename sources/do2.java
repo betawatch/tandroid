@@ -4,15 +4,15 @@ import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class do2 extends ro4 {
     public static int W;
     public final /* synthetic */ byte V;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ do2(Context context, ayb aybVar, byte b) {
-        super(context, aybVar);
+    public /* synthetic */ do2(Context context, cyb cybVar, byte b) {
+        super(context, cybVar);
         this.V = b;
     }
 
@@ -48,7 +48,7 @@ public final class do2 extends ro4 {
                     int i4 = 0;
                     while (i3 < viewGroup.getChildCount()) {
                         View childAt = viewGroup.getChildAt(i3);
-                        if ((childAt instanceof d3d) && childAt.getMeasuredHeight() > 0) {
+                        if ((childAt instanceof f3d) && childAt.getMeasuredHeight() > 0) {
                             i4 = Math.max(i4, childAt.getMeasuredHeight());
                         }
                         i3++;

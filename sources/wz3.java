@@ -11,7 +11,7 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class wz3 extends vz3 {
     public Drawable i;
@@ -52,14 +52,14 @@ public final class wz3 extends vz3 {
         canvas.scale(a, a, rectF.centerX(), rectF.centerY());
         canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.o.a);
         if (this.j != null) {
-            canvas.saveLayerAlpha(rectF, sv7.d4, 31);
+            canvas.saveLayerAlpha(rectF, uv7.d4, 31);
         }
         Drawable drawable = this.i;
         Drawable drawable2 = drawable;
         if (drawable == null) {
             ny3 f5 = ry3.f(null);
             this.i = f5;
-            boolean B = dt8.B(f5);
+            boolean B = ft8.B(f5);
             drawable2 = f5;
             if (B) {
                 f5.a = false;
@@ -79,7 +79,7 @@ public final class wz3 extends vz3 {
             this.j.draw(canvas);
             canvas.restore();
         }
-        qs9.m(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (rectF.left + bm.M(6 + (this.i != null ? 28 : 0))) - this.m, canvas);
+        ss9.m(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (rectF.left + bm.M(6 + (this.i != null ? 28 : 0))) - this.m, canvas);
         this.k.draw(canvas);
         canvas.restore();
     }

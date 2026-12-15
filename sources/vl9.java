@@ -1,61 +1,36 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class vl9 extends hic {
-    public static final /* synthetic */ int b = 0;
+public final class vl9 extends c8 {
+    public final int b0;
+    public long c0;
+    public tl9 d0;
 
-    static {
-        hic.h(new vl9());
+    public vl9(int i, cyb cybVar, Context context) {
+        super(0, cybVar, context, false, false);
+        this.b0 = i;
+        setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
+        c(gyb.y8, gyb.z8);
+        setIconColor(-1);
+        this.c.setTranslationX(bm.M(2.0f));
+        this.c.setScaleX(1.2f);
+        this.c.setScaleY(1.2f);
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new id(this, (byte) 15));
     }
 
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        wl9 wl9Var = (wl9) view;
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) iicVar.H;
-        int i = iicVar.A;
-        String str = (String) iicVar.m;
-        boolean z2 = iicVar.e;
-        ayb aybVar = wl9Var.P;
-        hb9 hb9Var = wl9Var.c;
-        ul9 ul9Var = wl9Var.d0;
-        if (ul9Var == null || wl9Var.c0 != stargiftattributepattern.document.id) {
-            wl9Var.c0 = stargiftattributepattern.document.id;
-            if (ul9Var != null) {
-                ul9Var.o(hb9Var);
-            }
-            ul9 ul9Var2 = new ul9(3, wl9Var.b0, stargiftattributepattern.document);
-            wl9Var.d0 = ul9Var2;
-            gzb.x(wl9Var, ul9Var2, eyb.y8, aybVar, PorterDuff.Mode.SRC_IN);
+    @Override // c8, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = bm.M(250.0f);
         }
-        if (hb9Var.isAttachedToWindow()) {
-            wl9Var.d0.b(hb9Var);
-        }
-        CharSequence charSequence = stargiftattributepattern.name;
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = bm.x1(charSequence, str, aybVar);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder.append((CharSequence) "  ");
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder.setSpan(new fic(bm.o()), length, spannableStringBuilder.length(), 33);
-            charSequence = spannableStringBuilder;
-        }
-        wl9Var.k(charSequence, 0, wl9Var.d0);
-        wl9Var.setChecked(z2);
-    }
-
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new wl9(i, aybVar, context);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 }

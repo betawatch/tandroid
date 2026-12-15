@@ -23,7 +23,7 @@ import javax.crypto.spec.GCMParameterSpec;
 import org.json.JSONObject;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class xu0 {
     public final int a;
@@ -181,7 +181,7 @@ public final class xu0 {
                 wu0 wu0Var = new wu0();
                 wu0Var.a = uuid;
                 wu0Var.b = j;
-                wu0Var.c = si3.l(glc.h(this.a).f());
+                wu0Var.c = si3.l(ilc.h(this.a).f());
                 long currentTimeMillis = System.currentTimeMillis();
                 wu0Var.e = currentTimeMillis;
                 wu0Var.d = currentTimeMillis;
@@ -244,7 +244,7 @@ public final class xu0 {
         if (this.d && optString == null && !e.keys().hasNext()) {
             HashSet hashSet = new HashSet();
             for (int i = 0; i < 4; i++) {
-                glc h = glc.h(i);
+                ilc h = ilc.h(i);
                 if (h.o()) {
                     hashSet.add(Long.valueOf(h.e()));
                 }
@@ -276,7 +276,7 @@ public final class xu0 {
         ArrayList arrayList = new ArrayList();
         HashSet hashSet = new HashSet();
         for (int i = 0; i < 4; i++) {
-            glc h = glc.h(i);
+            ilc h = ilc.h(i);
             if (h.o()) {
                 hashSet.add(Long.valueOf(h.e()));
             }
@@ -301,7 +301,7 @@ public final class xu0 {
         }
         HashSet hashSet = new HashSet();
         for (int i = 0; i < 4; i++) {
-            glc h = glc.h(i);
+            ilc h = ilc.h(i);
             if (h.o()) {
                 hashSet.add(Long.valueOf(h.e()));
             }
@@ -313,7 +313,7 @@ public final class xu0 {
             return;
         }
         wu0Var.b = this.c;
-        wu0Var.c = si3.l(glc.h(this.a).f());
+        wu0Var.c = si3.l(ilc.h(this.a).f());
         wu0Var.e = System.currentTimeMillis();
         k(i2);
         this.e = wu0Var.a;

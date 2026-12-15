@@ -1,172 +1,209 @@
 // default package
 
-import android.accounts.Account;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.net.Uri;
 import android.text.TextUtils;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Scope;
+import android.util.LongSparseArray;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.concurrent.locks.ReentrantLock;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class zeb {
-    public static final ReentrantLock c = new ReentrantLock();
-    public static zeb d;
-    public final ReentrantLock a = new ReentrantLock();
-    public final SharedPreferences b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class zeb implements Runnable {
+    public final /* synthetic */ afb a;
 
-    public zeb(Context context) {
-        this.b = context.getSharedPreferences("com.google.android.gms.signin", 0);
+    public zeb(afb afbVar) {
+        this.a = afbVar;
     }
 
-    public static zeb a(Context context) {
-        l7f.h(context);
-        ReentrantLock reentrantLock = c;
-        reentrantLock.lock();
-        try {
-            zeb zebVar = d;
-            if (zebVar == null) {
-                zebVar = new zeb(context.getApplicationContext());
-                d = zebVar;
-            }
-            return zebVar;
-        } finally {
-            reentrantLock.unlock();
+    public final void a() {
+        afb afbVar = this.a;
+        if (afbVar.R) {
+            return;
         }
+        afbVar.R = true;
+        afbVar.J.clear();
+        afbVar.K.clear();
+        afbVar.G.clear();
+        afbVar.F.clear();
+        afbVar.H.clear();
+        afbVar.I.clear();
     }
 
-    public static final String f(String str, String str2) {
-        return e37.o(str, ":", str2, new StringBuilder(str.length() + 1 + String.valueOf(str2).length()));
-    }
-
-    public final GoogleSignInAccount b() {
-        String e;
-        String e2 = e("defaultGoogleSignInAccount");
-        if (!TextUtils.isEmpty(e2) && (e = e(f("googleSignInAccount", e2))) != null) {
-            try {
-                return GoogleSignInAccount.b(e);
-            } catch (JSONException unused) {
-            }
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x007d, code lost:
+    
+        if (r14.charAt(r7) <= 57343) goto L25;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x009a, code lost:
+    
+        if (r14.charAt(r7) != 9794) goto L28;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r7v27, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r7v37, types: [java.lang.CharSequence] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        int i2;
+        int B1;
+        HashMap hashMap;
+        int B12;
+        int i3;
+        String str;
+        afb afbVar = this.a;
+        HashMap hashMap2 = afbVar.H;
+        HashMap hashMap3 = afbVar.I;
+        HashMap hashMap4 = afbVar.J;
+        ArrayList arrayList = afbVar.G;
+        cgc cgcVar = afbVar.e;
+        int i4 = afbVar.c;
+        if (TextUtils.isEmpty(afbVar.S)) {
+            return;
         }
-        return null;
-    }
-
-    public final void c(GoogleSignInAccount googleSignInAccount, GoogleSignInOptions googleSignInOptions) {
-        l7f.h(googleSignInAccount);
-        l7f.h(googleSignInOptions);
-        String str = googleSignInAccount.n;
-        d("defaultGoogleSignInAccount", str);
-        String f = f("googleSignInAccount", str);
-        JSONObject jSONObject = new JSONObject();
-        try {
-            String str2 = googleSignInAccount.a;
-            if (str2 != null) {
-                jSONObject.put("id", str2);
-            }
-            String str3 = googleSignInAccount.b;
-            if (str3 != null) {
-                jSONObject.put("tokenId", str3);
-            }
-            String str4 = googleSignInAccount.c;
-            if (str4 != null) {
-                jSONObject.put("email", str4);
-            }
-            String str5 = googleSignInAccount.d;
-            if (str5 != null) {
-                jSONObject.put("displayName", str5);
-            }
-            String str6 = googleSignInAccount.s;
-            if (str6 != null) {
-                jSONObject.put("givenName", str6);
-            }
-            String str7 = googleSignInAccount.w;
-            if (str7 != null) {
-                jSONObject.put("familyName", str7);
-            }
-            Uri uri = googleSignInAccount.e;
-            if (uri != null) {
-                jSONObject.put("photoUrl", uri.toString());
-            }
-            String str8 = googleSignInAccount.f;
-            if (str8 != null) {
-                jSONObject.put("serverAuthCode", str8);
-            }
-            jSONObject.put("expirationTime", googleSignInAccount.h);
-            jSONObject.put("obfuscatedIdentifier", str);
-            JSONArray jSONArray = new JSONArray();
-            ArrayList arrayList = googleSignInAccount.r;
-            Scope[] scopeArr = (Scope[]) arrayList.toArray(new Scope[arrayList.size()]);
-            Arrays.sort(scopeArr, t07.f);
-            int i = 0;
-            for (Scope scope : scopeArr) {
-                jSONArray.put(scope.b);
-            }
-            jSONObject.put("grantedScopes", jSONArray);
-            jSONObject.remove("serverAuthCode");
-            d(f, jSONObject.toString());
-            String f2 = f("googleSignInOptions", str);
-            String str9 = googleSignInOptions.n;
-            String str10 = googleSignInOptions.h;
-            JSONObject jSONObject2 = new JSONObject();
-            try {
-                JSONArray jSONArray2 = new JSONArray();
-                ArrayList arrayList2 = googleSignInOptions.b;
-                Collections.sort(arrayList2, GoogleSignInOptions.G);
-                int size = arrayList2.size();
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    jSONArray2.put(((Scope) obj).b);
+        cm2 progressDrawable = cgcVar.b.h.getProgressDrawable();
+        progressDrawable.e = true;
+        progressDrawable.b = System.currentTimeMillis();
+        progressDrawable.invalidateSelf();
+        afbVar.R = false;
+        int i5 = afbVar.Q + 1;
+        afbVar.Q = i5;
+        ArrayList arrayList2 = new ArrayList(0);
+        LongSparseArray longSparseArray = new LongSparseArray(0);
+        HashMap hashMap5 = sy6.d0(i4).e0;
+        if (afbVar.S.length() <= 14) {
+            String str2 = afbVar.S;
+            int length = str2.length();
+            i2 = 1;
+            int i6 = 0;
+            while (i6 < length) {
+                int i7 = i4;
+                if (i6 < length - 1) {
+                    if (str2.charAt(i6) == 55356) {
+                        int i8 = i6 + 1;
+                        i3 = length;
+                        if (str2.charAt(i8) >= 57339) {
+                        }
+                    } else {
+                        i3 = length;
+                    }
+                    if (str2.charAt(i6) == 8205) {
+                        int i9 = i6 + 1;
+                        if (str2.charAt(i9) != 9792) {
+                        }
+                        length = i3 - 2;
+                        str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 2, str2.length()));
+                        i6--;
+                        str2 = str;
+                        i6++;
+                        i4 = i7;
+                    }
+                } else {
+                    i3 = length;
                 }
-                jSONObject2.put("scopes", jSONArray2);
-                Account account = googleSignInOptions.c;
-                if (account != null) {
-                    jSONObject2.put("accountName", account.name);
+                if (str2.charAt(i6) == 65039) {
+                    length = i3 - 1;
+                    str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 1, str2.length()));
+                    i6--;
+                    str2 = str;
+                    i6++;
+                    i4 = i7;
+                } else {
+                    length = i3;
+                    i6++;
+                    i4 = i7;
                 }
-                jSONObject2.put("idTokenRequested", googleSignInOptions.d);
-                jSONObject2.put("forceCodeForRefreshToken", googleSignInOptions.f);
-                jSONObject2.put("serverAuthRequested", googleSignInOptions.e);
-                if (!TextUtils.isEmpty(str10)) {
-                    jSONObject2.put("serverClientId", str10);
-                }
-                if (!TextUtils.isEmpty(str9)) {
-                    jSONObject2.put("hostedDomain", str9);
-                }
-                d(f2, jSONObject2.toString());
-            } catch (JSONException e) {
-                trb.c(e);
             }
-        } catch (JSONException e2) {
-            trb.c(e2);
+            i = i4;
+            ArrayList arrayList3 = hashMap5 != null ? (ArrayList) hashMap5.get(str2.toString()) : null;
+            if (arrayList3 != null && !arrayList3.isEmpty()) {
+                a();
+                arrayList2.addAll(arrayList3);
+                int i10 = 0;
+                for (int size = arrayList3.size(); i10 < size; size = size) {
+                    TLRPC.Document document = (TLRPC.Document) arrayList3.get(i10);
+                    longSparseArray.put(document.id, document);
+                    i10++;
+                    arrayList3 = arrayList3;
+                }
+                hashMap4.put(arrayList2, afbVar.S);
+                afbVar.K.add(arrayList2);
+            }
+        } else {
+            i = i4;
+            i2 = 1;
         }
-    }
-
-    public final void d(String str, String str2) {
-        ReentrantLock reentrantLock = this.a;
-        reentrantLock.lock();
-        try {
-            this.b.edit().putString(str, str2).apply();
-        } finally {
-            reentrantLock.unlock();
+        if (hashMap5 != null && !hashMap5.isEmpty() && afbVar.S.length() > i2) {
+            String[] G0 = bm.G0();
+            if (!Arrays.equals(cgcVar.a.b(), G0)) {
+                sy6.d0(i).O(G0, false);
+            }
+            cgcVar.a.i(G0);
+            sy6.d0(i).W(cgcVar.a.b(), afbVar.S, false, new wf(this, i5, hashMap5, (byte) 19), false);
         }
-    }
-
-    public final String e(String str) {
-        ReentrantLock reentrantLock = this.a;
-        reentrantLock.lock();
-        try {
-            return this.b.getString(str, null);
-        } finally {
-            reentrantLock.unlock();
+        ArrayList t0 = sy6.d0(i).t0(0);
+        int size2 = t0.size();
+        int i11 = 0;
+        while (i11 < size2) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i11);
+            int B13 = bm.B1(tL_messages_stickerSet.set.title, afbVar.S);
+            if (B13 >= 0) {
+                if (B13 != 0) {
+                    hashMap = hashMap4;
+                    if (tL_messages_stickerSet.set.title.charAt(B13 - 1) != ' ') {
+                    }
+                } else {
+                    hashMap = hashMap4;
+                }
+                a();
+                arrayList.add(tL_messages_stickerSet);
+                hashMap3.put(tL_messages_stickerSet, Integer.valueOf(B13));
+            } else {
+                hashMap = hashMap4;
+                String str3 = tL_messages_stickerSet.set.short_name;
+                if (str3 != null && (B12 = bm.B1(str3, afbVar.S)) >= 0 && (B12 == 0 || tL_messages_stickerSet.set.short_name.charAt(B12 - 1) == ' ')) {
+                    a();
+                    arrayList.add(tL_messages_stickerSet);
+                    hashMap2.put(tL_messages_stickerSet, Boolean.TRUE);
+                }
+            }
+            i11++;
+            hashMap4 = hashMap;
         }
+        HashMap hashMap6 = hashMap4;
+        ArrayList t02 = sy6.d0(i).t0(3);
+        int size3 = t02.size();
+        for (int i12 = 0; i12 < size3; i12++) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) t02.get(i12);
+            int B14 = bm.B1(tL_messages_stickerSet2.set.title, afbVar.S);
+            if (B14 < 0) {
+                String str4 = tL_messages_stickerSet2.set.short_name;
+                if (str4 != null && (B1 = bm.B1(str4, afbVar.S)) >= 0 && (B1 == 0 || tL_messages_stickerSet2.set.short_name.charAt(B1 - 1) == ' ')) {
+                    a();
+                    arrayList.add(tL_messages_stickerSet2);
+                    hashMap2.put(tL_messages_stickerSet2, Boolean.TRUE);
+                }
+            } else if (B14 == 0 || tL_messages_stickerSet2.set.title.charAt(B14 - 1) == ' ') {
+                a();
+                arrayList.add(tL_messages_stickerSet2);
+                hashMap3.put(tL_messages_stickerSet2, Integer.valueOf(B14));
+            }
+        }
+        if (!arrayList.isEmpty() || !hashMap6.isEmpty()) {
+            cgcVar.b(true);
+        }
+        TLRPC.TL_messages_searchStickerSets tL_messages_searchStickerSets = new TLRPC.TL_messages_searchStickerSets();
+        tL_messages_searchStickerSets.q = afbVar.S;
+        afbVar.O = ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchStickerSets, new w2b(this, tL_messages_searchStickerSets, (byte) 7));
+        if (ry3.h(afbVar.S)) {
+            TLRPC.TL_messages_getStickers tL_messages_getStickers = new TLRPC.TL_messages_getStickers();
+            tL_messages_getStickers.emoticon = afbVar.S;
+            tL_messages_getStickers.hash = 0L;
+            afbVar.P = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getStickers, new jv0((Object) this, (Object) tL_messages_getStickers, (Object) arrayList2, (Object) longSparseArray, (byte) 27));
+        }
+        afbVar.f();
     }
 }

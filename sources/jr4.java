@@ -12,9 +12,9 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class jr4 extends FrameLayout implements xxb {
+public final class jr4 extends FrameLayout implements zxb {
     public float E;
     public boolean F;
     public ValueAnimator G;
@@ -132,7 +132,7 @@ public final class jr4 extends FrameLayout implements xxb {
         accessibilityNodeInfo.setClassName("android.widget.Button");
         StringBuilder sb = new StringBuilder();
         sb.append((Object) this.b.i);
-        sb.append(this.y > 0 ? ", ".concat(ii6.G(this.y, "Chats", new Object[0])) : "");
+        sb.append(this.y > 0 ? ", ".concat(ki6.G(this.y, "Chats", new Object[0])) : "");
         accessibilityNodeInfo.setContentDescription(sb.toString());
     }
 
@@ -154,7 +154,7 @@ public final class jr4 extends FrameLayout implements xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         ShapeDrawable shapeDrawable = this.h;
         io ioVar = this.b;
@@ -162,27 +162,27 @@ public final class jr4 extends FrameLayout implements xxb {
         if (paint == null || ioVar == null) {
             return;
         }
-        int i = eyb.xi;
-        int v0 = eyb.v0(null, i, false);
-        if (v0 != this.I || this.J != eyb.I.o()) {
+        int i = gyb.xi;
+        int v0 = gyb.v0(null, i, false);
+        if (v0 != this.I || this.J != gyb.I.o()) {
             this.I = v0;
-            this.J = eyb.I.o();
+            this.J = gyb.I.o();
             View view = this.f;
             if (view != null) {
-                view.setBackground(wxb.d(0, wxb.b(v0), 8.0f));
+                view.setBackground(yxb.d(0, yxb.b(v0), 8.0f));
             }
             if (shapeDrawable != null) {
                 shapeDrawable.getPaint().setColor(v0);
                 shapeDrawable.invalidateSelf();
             }
         }
-        int i2 = eyb.Bi;
-        paint.setColor(eyb.v0(null, i2, false));
-        ioVar.u(eyb.v0(null, i2, false));
+        int i2 = gyb.Bi;
+        paint.setColor(gyb.v0(null, i2, false));
+        ioVar.u(gyb.v0(null, i2, false));
         try {
             io ioVar2 = this.c;
             if (ioVar2 != null) {
-                ioVar2.u(eyb.v0(null, i, false));
+                ioVar2.u(gyb.v0(null, i, false));
             }
         } catch (Exception e) {
             cg4.g(e, true);
@@ -195,7 +195,7 @@ public final class jr4 extends FrameLayout implements xxb {
         return this.b == drawable || this.c == drawable || super.verifyDrawable(drawable);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

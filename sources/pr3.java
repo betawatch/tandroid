@@ -3,17 +3,17 @@
 import java.io.EOFException;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class pr3 implements fcc {
+public final class pr3 implements hcc {
     public final byte[] a = new byte[TLObject.FLAG_12];
 
-    @Override // fcc
-    public final void b(t68 t68Var, int i, int i2) {
-        t68Var.O(i);
+    @Override // hcc
+    public final void b(v68 v68Var, int i, int i2) {
+        v68Var.O(i);
     }
 
-    @Override // fcc
+    @Override // hcc
     public final int c(u93 u93Var, int i, boolean z) {
         byte[] bArr = this.a;
         int read = u93Var.read(bArr, 0, Math.min(bArr.length, i));
@@ -26,25 +26,25 @@ public final class pr3 implements fcc {
         throw new EOFException();
     }
 
-    @Override // fcc
-    public final /* synthetic */ void e(int i, t68 t68Var) {
-        l4c.b(this, t68Var, i);
+    @Override // hcc
+    public final /* synthetic */ void e(int i, v68 v68Var) {
+        n4c.b(this, v68Var, i);
     }
 
-    @Override // fcc
+    @Override // hcc
     public final int f(u93 u93Var, int i, boolean z) {
         return c(u93Var, i, z);
     }
 
-    @Override // fcc
+    @Override // hcc
     public final void d(long j) {
     }
 
-    @Override // fcc
+    @Override // hcc
     public final void g(is4 is4Var) {
     }
 
-    @Override // fcc
-    public final void a(long j, int i, int i2, int i3, ecc eccVar) {
+    @Override // hcc
+    public final void a(long j, int i, int i2, int i3, gcc gccVar) {
     }
 }

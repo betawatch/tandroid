@@ -1,63 +1,100 @@
 // default package
 
+import android.os.Bundle;
 import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class sab extends xsc {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ tbb e;
+public final /* synthetic */ class sab implements wf9, qb4 {
+    public final /* synthetic */ vbb a;
 
-    public sab(tbb tbbVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
-        this.e = tbbVar;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = frameLayout;
+    public /* synthetic */ sab(vbb vbbVar) {
+        this.a = vbbVar;
     }
 
-    @Override // xsc
-    public final View d(int i) {
-        tbb tbbVar = this.e;
-        if (tbbVar.o0) {
-            return tbbVar.j0;
-        }
-        if (this.a) {
-            if (i != 0) {
-                i--;
+    @Override // wf9
+    public final boolean c(int i, View view) {
+        final vbb vbbVar = this.a;
+        de[] deVarArr = vbbVar.h0;
+        abb abbVar = vbbVar.X;
+        int i2 = abbVar.J;
+        final byte b = 0;
+        final byte b2 = 1;
+        if (i < i2 || i > abbVar.K) {
+            int i3 = abbVar.V;
+            if (i >= i3 && i <= abbVar.W) {
+                ((obb) vbbVar.R.get(i - i3)).c(vbbVar.a, vbbVar, deVarArr, true);
+                return true;
             }
-            return this.d;
-        }
-        if (this.b) {
-            if (i == 0) {
-                return tbbVar.j0;
+            int i4 = abbVar.S;
+            if (i >= i4 && i <= abbVar.T) {
+                ((obb) vbbVar.P.get(i - i4)).c(vbbVar.a, vbbVar, deVarArr, true);
+                return true;
             }
-            i--;
+            int i5 = abbVar.Y;
+            if (i >= i5 && i <= abbVar.Z) {
+                ((obb) vbbVar.Q.get(i - i5)).c(vbbVar.a, vbbVar, deVarArr, true);
+                return true;
+            }
+        } else {
+            final db7 db7Var = ((sbb) vbbVar.z0.get(i - i2)).b;
+            if (!db7Var.y4()) {
+                v06 K = v06.K(vbbVar, view);
+                K.b(R.drawable.msg_stats, ki6.M0(2131743104, null), new Runnable() { // from class: rab
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b;
+                        db7 db7Var2 = db7Var;
+                        vbb vbbVar2 = vbbVar;
+                        switch (b3) {
+                            case 0:
+                                vbbVar2.presentFragment(new od7(db7Var2));
+                                break;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", vbbVar2.b);
+                                bundle.putInt("message_id", db7Var2.f1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                vbbVar2.presentFragment(new gw1(bundle), false);
+                                break;
+                        }
+                    }
+                }, false);
+                K.b(R.drawable.msg_msgbubble3, ki6.M0(2131743105, null), new Runnable() { // from class: rab
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        db7 db7Var2 = db7Var;
+                        vbb vbbVar2 = vbbVar;
+                        switch (b3) {
+                            case 0:
+                                vbbVar2.presentFragment(new od7(db7Var2));
+                                break;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", vbbVar2.b);
+                                bundle.putInt("message_id", db7Var2.f1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                vbbVar2.presentFragment(new gw1(bundle), false);
+                                break;
+                        }
+                    }
+                }, false);
+                K.Z(vbbVar.T.b1(view, false));
+                K.c0();
+                return true;
+            }
         }
-        if (this.c && i == 0) {
-            return tbbVar.k0;
-        }
-        return this.d;
+        return false;
     }
 
-    @Override // xsc
-    public final int e() {
-        if (this.e.o0) {
-            return 1;
-        }
-        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
+    @Override // qb4
+    public final void u(int i, float f, float f2, rb4 rb4Var) {
+        this.a.u0();
     }
 
-    @Override // xsc
-    public final int h(int i) {
-        return i;
-    }
-
-    @Override // xsc
-    public final void b(View view, int i, int i2) {
+    @Override // qb4
+    public final void E(float f, int i) {
     }
 }

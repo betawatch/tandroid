@@ -2,7 +2,7 @@
 
 import android.graphics.Color;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract class hp2 {
     public static final ThreadLocal a = new ThreadLocal();
@@ -113,7 +113,7 @@ public abstract class hp2 {
 
     public static void d(int i, int i2, int i3, double[] dArr) {
         if (dArr.length != 3) {
-            hi6.j("outXyz must have a length of 3.");
+            ji6.j("outXyz must have a length of 3.");
             return;
         }
         double d = i / 255.0d;
@@ -165,13 +165,13 @@ public abstract class hp2 {
 
     public static int i(float f, int i, int i2) {
         int alpha = Color.alpha(i2);
-        int i3 = sv7.d4;
+        int i3 = uv7.d4;
         if (alpha != 255) {
             p32.c(Integer.toHexString(i2), "background can not be translucent: #");
             return 0;
         }
         double d = f;
-        if (g(o(i, sv7.d4), i2) < d) {
+        if (g(o(i, uv7.d4), i2) < d) {
             return -1;
         }
         int i4 = 0;
@@ -192,7 +192,7 @@ public abstract class hp2 {
         double d2 = dArr[1];
         double d3 = dArr[2];
         if (dArr.length != 3) {
-            hi6.j("outLab must have a length of 3.");
+            ji6.j("outLab must have a length of 3.");
             return;
         }
         double n = n(d / 95.047d);
@@ -206,7 +206,7 @@ public abstract class hp2 {
     public static int k(int i, int i2) {
         int alpha = Color.alpha(i2);
         int alpha2 = Color.alpha(i);
-        int i3 = 255 - (((255 - alpha2) * (255 - alpha)) / sv7.d4);
+        int i3 = 255 - (((255 - alpha2) * (255 - alpha)) / uv7.d4);
         return Color.argb(i3, l(Color.red(i), alpha2, Color.red(i2), alpha, i3), l(Color.green(i), alpha2, Color.green(i2), alpha, i3), l(Color.blue(i), alpha2, Color.blue(i2), alpha, i3));
     }
 
@@ -214,14 +214,14 @@ public abstract class hp2 {
         if (i5 == 0) {
             return 0;
         }
-        return ds1.l(sv7.d4, i2, i3 * i4, (i * sv7.d4) * i2) / (i5 * sv7.d4);
+        return ds1.l(uv7.d4, i2, i3 * i4, (i * uv7.d4) * i2) / (i5 * uv7.d4);
     }
 
     public static int m(int i) {
         if (i < 0) {
             return 0;
         }
-        return Math.min(i, sv7.d4);
+        return Math.min(i, uv7.d4);
     }
 
     public static double n(double d) {
@@ -232,7 +232,7 @@ public abstract class hp2 {
         if (i2 >= 0 && i2 <= 255) {
             return (i & 16777215) | (i2 << 24);
         }
-        hi6.j("alpha must be between 0 and 255.");
+        ji6.j("alpha must be between 0 and 255.");
         return 0;
     }
 }

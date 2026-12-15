@@ -9,7 +9,7 @@ import android.text.Editable;
 import android.text.TextUtils;
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class d {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -52,9 +52,9 @@ public final class d {
         gw1 gw1Var = chatActivityEnterView.E3;
         if (gw1Var != null) {
             gw1Var.ed();
-            fpb fpbVar = gw1Var.s1;
-            if (fpbVar != null) {
-                fpbVar.e();
+            hpb hpbVar = gw1Var.s1;
+            if (hpbVar != null) {
+                hpbVar.e();
             }
         }
     }
@@ -63,7 +63,7 @@ public final class d {
         ChatActivityEnterView chatActivityEnterView = this.a;
         by1 by1Var = chatActivityEnterView.R0;
         SparseArray sparseArray = chatActivityEnterView.C1;
-        int i2 = eyb.Fl;
+        int i2 = gyb.Fl;
         int i3 = ChatActivityEnterView.U7;
         int I0 = chatActivityEnterView.I0(i2);
         if (f <= 0.004f) {
@@ -115,9 +115,9 @@ public final class d {
             chatActivityEnterView.c2((chatActivityEnterView.F0.getLineCount() <= 2 || text == null || TextUtils.isEmpty(text.toString().trim())) ? false : true);
         }
         chatActivityEnterView.v2();
-        syb sybVar = chatActivityEnterView.e2;
-        if (sybVar != null) {
-            sybVar.invalidate();
+        uyb uybVar = chatActivityEnterView.e2;
+        if (uybVar != null) {
+            uybVar.invalidate();
         }
         dy1 dy1Var = chatActivityEnterView.g2;
         if (dy1Var != null) {

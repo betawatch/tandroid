@@ -6,9 +6,9 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-final class zzn extends dqb implements hw4 {
+final class zzn extends fqb implements jw4 {
     int zza;
     final /* synthetic */ zzq zzb;
     final /* synthetic */ zzgr zzc;
@@ -32,26 +32,26 @@ final class zzn extends dqb implements hw4 {
         return zznVar;
     }
 
-    @Override // hw4
+    @Override // jw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzn) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
+        return ((zzn) create((l03) obj, (qz2) obj2)).invokeSuspend(qjc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        c9f.b(obj);
+        e9f.b(obj);
         if (i == 0) {
             l03 l03Var = (l03) this.zzf;
             ArrayList arrayList = new ArrayList();
             Iterator it = this.zzb.zzd().iterator();
             while (it.hasNext()) {
-                arrayList.add(u5e.a(l03Var, new zzm(this.zzc, (zzg) it.next(), this.zzd, this.zze, null)));
+                arrayList.add(w5e.a(l03Var, new zzm(this.zzc, (zzg) it.next(), this.zzd, this.zze, null)));
             }
             ng3[] ng3VarArr = (ng3[]) arrayList.toArray(new ng3[0]);
             ng3[] ng3VarArr2 = (ng3[]) Arrays.copyOf(ng3VarArr, ng3VarArr.length);
             this.zza = 1;
-            obj = o3e.a(ng3VarArr2, this);
+            obj = q3e.a(ng3VarArr2, this);
             m03 m03Var = m03.a;
             if (obj == m03Var) {
                 return m03Var;
@@ -61,8 +61,8 @@ final class zzn extends dqb implements hw4 {
         if (!(list instanceof Collection) || !list.isEmpty()) {
             Iterator it2 = list.iterator();
             while (it2.hasNext()) {
-                if (!(((dn9) it2.next()).a instanceof bn9)) {
-                    return ojc.a;
+                if (!(((fn9) it2.next()).a instanceof dn9)) {
+                    return qjc.a;
                 }
             }
         }

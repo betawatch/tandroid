@@ -8,7 +8,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class x04 implements gz2 {
     public final /* synthetic */ m14 a;
@@ -24,7 +24,7 @@ public final class x04 implements gz2 {
 
     @Override // gz2
     public final boolean B(TLRPC.Document document) {
-        return glc.h(glc.t0).p() && bb7.J2(document);
+        return ilc.h(ilc.t0).p() && db7.J2(document);
     }
 
     @Override // gz2
@@ -34,11 +34,11 @@ public final class x04 implements gz2 {
 
     @Override // gz2
     public final void E(TLRPC.Document document) {
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(bb7.U(document));
+        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(db7.U(document));
         valueOf.setSpan(new bn(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
         if (bm.g(valueOf)) {
             m14 m14Var = this.a;
-            new m41((FrameLayout) m14Var.b, m14Var.H0).i(ii6.M0(2131751143, null)).j();
+            new m41((FrameLayout) m14Var.b, m14Var.H0).i(ki6.M0(2131751143, null)).j();
         }
     }
 
@@ -48,7 +48,7 @@ public final class x04 implements gz2 {
     }
 
     @Override // gz2
-    public final t06 G(ViewGroup viewGroup) {
+    public final v06 G(ViewGroup viewGroup) {
         return null;
     }
 
@@ -65,10 +65,10 @@ public final class x04 implements gz2 {
     @Override // gz2
     public final Boolean S(TLRPC.Document document) {
         TLRPC.User f;
-        if (!glc.h(glc.t0).p() || !bb7.J2(document) || (f = glc.h(glc.t0).f()) == null) {
+        if (!ilc.h(ilc.t0).p() || !db7.J2(document) || (f = ilc.h(ilc.t0).f()) == null) {
             return null;
         }
-        Long i = tlc.i(f);
+        Long i = wlc.i(f);
         return Boolean.valueOf(document != null && (i == null || i.longValue() != document.id));
     }
 
@@ -132,10 +132,10 @@ public final class x04 implements gz2 {
         if (!(eVar instanceof gw1) || !((gw1) eVar).M4()) {
             return false;
         }
-        if (glc.h(glc.t0).p()) {
+        if (ilc.h(ilc.t0).p()) {
             return true;
         }
-        return ((gw1) eVar).h() != null && tlc.D(((gw1) eVar).h());
+        return ((gw1) eVar).h() != null && wlc.D(((gw1) eVar).h());
     }
 
     @Override // gz2
@@ -153,17 +153,17 @@ public final class x04 implements gz2 {
             tL_emojiStatus.document_id = document.id;
             emojiStatus = tL_emojiStatus;
         }
-        TLRPC.User f = glc.h(glc.t0).f();
+        TLRPC.User f = ilc.h(ilc.t0).f();
         Object tL_emojiStatusEmpty = f == null ? new TLRPC.TL_emojiStatusEmpty() : f.emoji_status;
         m14 m14Var = this.a;
-        mj7.s1(m14Var.a).w5(emojiStatus, null);
+        oj7.s1(m14Var.a).w5(emojiStatus, null);
         vj3 vj3Var = new vj3(this, tL_emojiStatusEmpty, (byte) 28);
         if (document != null) {
-            new m41((FrameLayout) m14Var.b, m14Var.H0).r(document, ii6.M0(2131745179, null), ii6.M0(2131743443, null), vj3Var).j();
+            new m41((FrameLayout) m14Var.b, m14Var.H0).r(document, ki6.M0(2131745179, null), ki6.M0(2131743443, null), vj3Var).j();
             return;
         }
         w31 w31Var = new w31(m14Var.getContext(), m14Var.H0);
-        w31Var.b.setText(ii6.M0(2131745929, null));
+        w31Var.b.setText(ki6.M0(2131745929, null));
         w31Var.a.setImageResource(R.drawable.msg_settings_premium);
         c41 c41Var = new c41(m14Var.H0, m14Var.getContext(), true);
         c41Var.b = vj3Var;
@@ -177,7 +177,7 @@ public final class x04 implements gz2 {
     }
 
     @Override // gz2
-    public final bb7 x() {
+    public final db7 x() {
         return null;
     }
 
@@ -202,7 +202,7 @@ public final class x04 implements gz2 {
     }
 
     @Override // gz2
-    public final void J(kga kgaVar) {
+    public final void J(mga mgaVar) {
     }
 
     @Override // gz2

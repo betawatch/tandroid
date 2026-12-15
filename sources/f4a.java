@@ -1,74 +1,29 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.util.Log;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class f4a implements ServiceConnection {
-    public pr5 a;
-    public final /* synthetic */ g4a b;
+public final class f4a {
+    public static final f4a b;
+    public final nv5 a;
 
-    public f4a(g4a g4aVar) {
-        this.b = g4aVar;
+    static {
+        c09 c09Var = new c09((byte) 10);
+        c09Var.b = nv5.p(2, 1, 5);
+        b = new f4a(c09Var);
     }
 
-    public final boolean a() {
-        return this.a != null;
+    public f4a(c09 c09Var) {
+        this.a = (nv5) c09Var.b;
     }
 
-    public final boolean b(Intent intent, Bundle bundle) {
-        pr5 pr5Var = this.a;
-        if (pr5Var != null) {
-            nr5 nr5Var = (nr5) pr5Var;
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
-            int i = en2.a;
-            if (intent == null) {
-                obtain.writeInt(0);
-            } else {
-                obtain.writeInt(1);
-                intent.writeToParcel(obtain, 0);
-            }
-            obtain.writeInt(1);
-            bundle.writeToParcel(obtain, 0);
-            Parcel a = nr5Var.a(obtain, 1);
-            boolean z = a.readInt() != 0;
-            a.recycle();
-            if (z) {
-                return true;
-            }
-        }
-        return false;
+    public final boolean equals(Object obj) {
+        return (obj instanceof f4a) && this.a.equals(((f4a) obj).a);
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        pr5 nr5Var;
-        if (this.b.a) {
-            Log.d("SAVerificationClientS", "onServiceConnected");
-        }
-        int i = or5.a;
-        if (iBinder == null) {
-            nr5Var = null;
-        } else {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.search.verification.api.ISearchActionVerificationService");
-            nr5Var = queryLocalInterface instanceof pr5 ? (pr5) queryLocalInterface : new nr5(iBinder);
-        }
-        this.a = nr5Var;
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.a = null;
-        if (this.b.a) {
-            Log.d("SAVerificationClientS", "onServiceDisconnected");
-        }
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
     }
 }

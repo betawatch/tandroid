@@ -1,78 +1,32 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ht8 extends jo {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ jt8 w;
+public final class ht8 extends ms {
+    public b5b e;
+    public Paint f;
+    public float h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ht8(jt8 jt8Var, Context context, byte b) {
-        super(context, true, true, true);
-        this.s = b;
-        this.w = jt8Var;
-    }
-
-    @Override // jo, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.s;
-        jt8 jt8Var = this.w;
-        switch (b) {
-            case 0:
-                if (jt8Var.P > 0.0f) {
-                    if (jt8Var.O == null) {
-                        jt8Var.O = new nk2(jt8Var.f.getTextColor());
-                    }
-                    int M = (int) ((1.0f - jt8Var.P) * bm.M(24.0f));
-                    jt8Var.O.setBounds(0, M, getWidth(), getHeight() + M);
-                    jt8Var.O.setAlpha((int) (jt8Var.P * 255.0f));
-                    jt8Var.O.draw(canvas);
-                    invalidate();
-                }
-                float f = jt8Var.P;
-                if (f < 1.0f) {
-                    if (f == 0.0f) {
-                        super.onDraw(canvas);
-                        break;
-                    } else {
-                        canvas.save();
-                        canvas.translate(0.0f, (int) (jt8Var.P * bm.M(-24.0f)));
-                        canvas.scale(1.0f, 1.0f - (jt8Var.P * 0.4f));
-                        super.onDraw(canvas);
-                        canvas.restore();
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (jt8Var.P > 0.0f) {
-                    if (jt8Var.O == null) {
-                        jt8Var.O = new nk2(jt8Var.f.getTextColor());
-                    }
-                    int M2 = (int) ((1.0f - jt8Var.P) * bm.M(24.0f));
-                    jt8Var.O.setBounds(0, M2, getWidth(), getHeight() + M2);
-                    jt8Var.O.setAlpha((int) (jt8Var.P * 255.0f));
-                    jt8Var.O.draw(canvas);
-                    invalidate();
-                }
-                float f2 = jt8Var.P;
-                if (f2 < 1.0f) {
-                    if (f2 == 0.0f) {
-                        super.onDraw(canvas);
-                        break;
-                    } else {
-                        canvas.save();
-                        canvas.translate(0.0f, (int) (jt8Var.P * bm.M(-24.0f)));
-                        canvas.scale(1.0f, 1.0f - (jt8Var.P * 0.4f));
-                        super.onDraw(canvas);
-                        canvas.restore();
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // ms, android.view.View
+    public final void draw(Canvas canvas) {
+        int M = bm.M(10.0f);
+        b5b b5bVar = this.e;
+        b5bVar.c.set(bm.M(5.0f), bm.M(5.0f), getMeasuredWidth() - bm.M(5.0f), getMeasuredHeight() - bm.M(5.0f));
+        float f = -M;
+        b5bVar.a.set(f, f, getWidth() + M, getHeight() + M);
+        canvas.save();
+        float f2 = 1.0f - this.h;
+        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        b5bVar.d(canvas);
+        canvas.restore();
+        invalidate();
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), this.f);
+        super.draw(canvas);
     }
 }

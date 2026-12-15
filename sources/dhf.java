@@ -1,13 +1,13 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class dhf {
-    public static /* synthetic */ boolean a(Unsafe unsafe, uzd uzdVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(uzdVar, j, obj, obj2)) {
-            if (unsafe.getObject(uzdVar, j) != obj && unsafe.getObject(uzdVar, j) != obj) {
+    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, wzd wzdVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(wzdVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(wzdVar) != obj && atomicReferenceFieldUpdater.get(wzdVar) != obj) {
                 return false;
             }
         }

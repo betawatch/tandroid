@@ -2,47 +2,47 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ut2 implements jha {
-    public final ji9 a;
+public final class ut2 implements lha {
+    public final li9 a;
     public long b;
 
     public ut2(List list, List list2) {
-        wu5 p = zu5.p();
-        m7f.f(list.size() == list2.size());
+        yu5 p = bv5.p();
+        o7f.f(list.size() == list2.size());
         for (int i = 0; i < list.size(); i++) {
-            p.c(new tt2((jha) list.get(i), (List) list2.get(i)));
+            p.c(new tt2((lha) list.get(i), (List) list2.get(i)));
         }
         this.a = p.f();
         this.b = -9223372036854775807L;
     }
 
-    @Override // jha
+    @Override // lha
     public final boolean d() {
         int i = 0;
         while (true) {
-            ji9 ji9Var = this.a;
-            if (i >= ji9Var.d) {
+            li9 li9Var = this.a;
+            if (i >= li9Var.d) {
                 return false;
             }
-            if (((tt2) ji9Var.get(i)).a.d()) {
+            if (((tt2) li9Var.get(i)).a.d()) {
                 return true;
             }
             i++;
         }
     }
 
-    @Override // jha
+    @Override // lha
     public final long g() {
         int i = 0;
         long j = Long.MAX_VALUE;
         while (true) {
-            ji9 ji9Var = this.a;
-            if (i >= ji9Var.d) {
+            li9 li9Var = this.a;
+            if (i >= li9Var.d) {
                 break;
             }
-            long g = ((tt2) ji9Var.get(i)).a.g();
+            long g = ((tt2) li9Var.get(i)).a.g();
             if (g != Long.MIN_VALUE) {
                 j = Math.min(j, g);
             }
@@ -54,8 +54,8 @@ public final class ut2 implements jha {
         return j;
     }
 
-    @Override // jha
-    public final boolean u(qh6 qh6Var) {
+    @Override // lha
+    public final boolean u(sh6 sh6Var) {
         boolean z;
         boolean z2 = false;
         do {
@@ -66,14 +66,14 @@ public final class ut2 implements jha {
             int i = 0;
             z = false;
             while (true) {
-                ji9 ji9Var = this.a;
-                if (i >= ji9Var.d) {
+                li9 li9Var = this.a;
+                if (i >= li9Var.d) {
                     break;
                 }
-                long g2 = ((tt2) ji9Var.get(i)).a.g();
-                boolean z3 = g2 != Long.MIN_VALUE && g2 <= qh6Var.a;
+                long g2 = ((tt2) li9Var.get(i)).a.g();
+                boolean z3 = g2 != Long.MIN_VALUE && g2 <= sh6Var.a;
                 if (g2 == g || z3) {
-                    z |= ((tt2) ji9Var.get(i)).a.u(qh6Var);
+                    z |= ((tt2) li9Var.get(i)).a.u(sh6Var);
                 }
                 i++;
             }
@@ -82,20 +82,20 @@ public final class ut2 implements jha {
         return z2;
     }
 
-    @Override // jha
+    @Override // lha
     public final long v() {
         int i = 0;
         long j = Long.MAX_VALUE;
         long j2 = Long.MAX_VALUE;
         while (true) {
-            ji9 ji9Var = this.a;
-            if (i >= ji9Var.d) {
+            li9 li9Var = this.a;
+            if (i >= li9Var.d) {
                 break;
             }
-            tt2 tt2Var = (tt2) ji9Var.get(i);
+            tt2 tt2Var = (tt2) li9Var.get(i);
             long v = tt2Var.a.v();
-            zu5 zu5Var = tt2Var.b;
-            if ((zu5Var.contains(1) || zu5Var.contains(2) || zu5Var.contains(4)) && v != Long.MIN_VALUE) {
+            bv5 bv5Var = tt2Var.b;
+            if ((bv5Var.contains(1) || bv5Var.contains(2) || bv5Var.contains(4)) && v != Long.MIN_VALUE) {
                 j = Math.min(j, v);
             }
             if (v != Long.MIN_VALUE) {
@@ -114,15 +114,15 @@ public final class ut2 implements jha {
         return j3 != -9223372036854775807L ? j3 : j2;
     }
 
-    @Override // jha
+    @Override // lha
     public final void w(long j) {
         int i = 0;
         while (true) {
-            ji9 ji9Var = this.a;
-            if (i >= ji9Var.d) {
+            li9 li9Var = this.a;
+            if (i >= li9Var.d) {
                 return;
             }
-            ((tt2) ji9Var.get(i)).w(j);
+            ((tt2) li9Var.get(i)).w(j);
             i++;
         }
     }

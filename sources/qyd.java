@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class qyd implements gz7 {
-    public static final qyd a = new qyd();
-
+public final class qyd {
     static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        int i = xud.a;
+        Class cls = qud.a;
+        if (cls != null) {
+            try {
+                return;
+            } catch (Exception unused) {
+            }
         }
-        throw null;
+        int i2 = xud.a;
     }
 }

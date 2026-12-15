@@ -1,38 +1,65 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class lsf extends tod implements Set {
-    public transient xmf f;
+public final class lsf extends c4 {
+    public static final Parcelable.Creator<lsf> CREATOR = new wff(26);
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final int d;
+    public final boolean e;
+    public final String f;
+    public final qff[] h;
+    public final String n;
+    public final cvf r;
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    public lsf(String str, String str2, boolean z, int i, boolean z2, String str3, qff[] qffVarArr, String str4, cvf cvfVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = z;
+        this.d = i;
+        this.e = z2;
+        this.f = str3;
+        this.h = qffVarArr;
+        this.n = str4;
+        this.r = cvfVar;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return i;
+        if (!(obj instanceof lsf)) {
+            return false;
+        }
+        lsf lsfVar = (lsf) obj;
+        return this.c == lsfVar.c && this.d == lsfVar.d && this.e == lsfVar.e && l6f.a(this.a, lsfVar.a) && l6f.a(this.b, lsfVar.b) && l6f.a(this.f, lsfVar.f) && l6f.a(this.n, lsfVar.n) && l6f.a(this.r, lsfVar.r) && Arrays.equals(this.h, lsfVar.h);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, Boolean.valueOf(this.c), Integer.valueOf(this.d), Boolean.valueOf(this.e), this.f, Integer.valueOf(Arrays.hashCode(this.h)), this.n, this.r});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.l(parcel, 1, this.a);
+        q9f.l(parcel, 2, this.b);
+        q9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        q9f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        q9f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        q9f.l(parcel, 6, this.f);
+        q9f.o(parcel, 7, this.h, i);
+        q9f.l(parcel, 11, this.n);
+        q9f.k(parcel, 12, this.r, i);
+        q9f.s(parcel, r);
     }
 }

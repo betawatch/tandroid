@@ -1,40 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ho7 implements jm7 {
-    public final int a;
+public final class ho7 {
+    public final byte a;
+    public final byte b;
+    public final float c;
 
-    public ho7(int i) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public ho7(float f, int i, int i2) {
         this.a = i;
+        this.b = i2;
+        this.c = f;
     }
 
-    @Override // jm7
-    public final is4 a() {
-        return null;
-    }
-
-    @Override // jm7
-    public final byte[] c() {
-        return null;
+    public static ho7 a(int i) {
+        int i2 = (i >> 13) & 7;
+        if (i2 == 0) {
+            return null;
+        }
+        return new ho7(((i & 511) * ((i & 512) != 0 ? -1 : 1)) / 10.0f, i2, (i >> 10) & 7);
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (!(obj instanceof ho7)) {
+            return false;
         }
-        return (obj instanceof ho7) && this.a == ((ho7) obj).a;
+        ho7 ho7Var = (ho7) obj;
+        return this.a == ho7Var.a && this.b == ho7Var.b && Float.compare(this.c, ho7Var.c) == 0;
     }
 
     public final int hashCode() {
-        return this.a;
+        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
     }
 
     public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
-    }
-
-    @Override // jm7
-    public final void b(rz6 rz6Var) {
+        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
     }
 }

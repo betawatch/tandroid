@@ -1,17 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class xu6 {
-    public final bb7 a;
-    public final float b;
-    public final int c;
-    public final int d;
+    public final String a;
+    public final ql4 b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public int f;
+    public boolean g;
+    public int h;
+    public boolean i;
 
-    public xu6(bb7 bb7Var) {
-        this.a = bb7Var;
-        this.b = bb7Var.b0;
-        this.c = bb7Var.d0;
-        this.d = bb7Var.i0;
+    public xu6(String str, long j, long j2, long j3, ql4 ql4Var) {
+        this.b = ql4Var;
+        this.a = str;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

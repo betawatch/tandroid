@@ -13,7 +13,7 @@ import android.graphics.Typeface;
 import android.view.View;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public class ClippingImageView extends View {
     public static final float[] R = new float[8];
@@ -40,7 +40,7 @@ public class ClippingImageView extends View {
     public int n;
     public final RectF r;
     public final Paint s;
-    public wt5 w;
+    public yt5 w;
     public final Matrix x;
     public boolean y;
 
@@ -64,14 +64,14 @@ public class ClippingImageView extends View {
     }
 
     public Bitmap getBitmap() {
-        wt5 wt5Var = this.w;
-        if (wt5Var != null) {
-            return wt5Var.c;
+        yt5 yt5Var = this.w;
+        if (yt5Var != null) {
+            return yt5Var.c;
         }
         return null;
     }
 
-    public wt5 getBitmapHolder() {
+    public yt5 getBitmapHolder() {
         return this.w;
     }
 
@@ -120,14 +120,14 @@ public class ClippingImageView extends View {
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        wt5 wt5Var;
+        yt5 yt5Var;
         Bitmap bitmap;
         float height;
         float width;
         float height2;
         boolean z;
         float[] fArr;
-        if (getVisibility() != 0 || (wt5Var = this.w) == null || (bitmap = wt5Var.c) == null || bitmap.isRecycled()) {
+        if (getVisibility() != 0 || (yt5Var = this.w) == null || (bitmap = yt5Var.c) == null || bitmap.isRecycled()) {
             return;
         }
         float scaleY = getScaleY();
@@ -355,20 +355,20 @@ public class ClippingImageView extends View {
         invalidate();
     }
 
-    public void setImageBitmap(wt5 wt5Var) {
+    public void setImageBitmap(yt5 yt5Var) {
         Bitmap bitmap;
         Bitmap bitmap2;
-        wt5 wt5Var2 = this.w;
-        if (wt5Var2 != null) {
-            wt5Var2.a();
+        yt5 yt5Var2 = this.w;
+        if (yt5Var2 != null) {
+            yt5Var2.a();
             this.F = null;
         }
-        if (wt5Var != null && ((bitmap2 = wt5Var.c) == null || bitmap2.isRecycled())) {
-            wt5Var = null;
+        if (yt5Var != null && ((bitmap2 = yt5Var.c) == null || bitmap2.isRecycled())) {
+            yt5Var = null;
         }
-        this.w = wt5Var;
-        if (wt5Var != null && (bitmap = wt5Var.c) != null) {
-            this.I.set(0.0f, 0.0f, bitmap != null ? bitmap.getWidth() : 0, wt5Var.c != null ? r4.getHeight() : 0);
+        this.w = yt5Var;
+        if (yt5Var != null && (bitmap = yt5Var.c) != null) {
+            this.I.set(0.0f, 0.0f, bitmap != null ? bitmap.getWidth() : 0, yt5Var.c != null ? r4.getHeight() : 0);
             Bitmap bitmap3 = this.w.c;
             Shader.TileMode tileMode = Shader.TileMode.CLAMP;
             BitmapShader bitmapShader = new BitmapShader(bitmap3, tileMode, tileMode);

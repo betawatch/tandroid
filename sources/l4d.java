@@ -1,72 +1,64 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class l4d implements smc {
+public final /* synthetic */ class l4d implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ v4d b;
+    public final /* synthetic */ x4d b;
 
-    public /* synthetic */ l4d(v4d v4dVar, byte b) {
+    public /* synthetic */ l4d(x4d x4dVar, byte b) {
         this.a = b;
-        this.b = v4dVar;
+        this.b = x4dVar;
     }
 
-    @Override // smc
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
         byte b = this.a;
-        v4d v4dVar = this.b;
+        x4d x4dVar = this.b;
         switch (b) {
             case 0:
-                v4dVar.r0((TL_wallet.walletUserAddress) obj);
+                if (x4dVar.J && (editTextBoldCursor = x4dVar.I) != null && editTextBoldCursor.isAttachedToWindow() && x4dVar.I.hasWindowFocus()) {
+                    x4dVar.I.requestFocus();
+                    if (bm.H3(x4dVar.I)) {
+                        x4dVar.J = false;
+                        break;
+                    }
+                }
                 break;
             case 1:
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                if (wallettransaction != null) {
-                    v4dVar.f0 = wallettransaction.fee;
-                    v4dVar.E0();
+                float f = x4dVar.c0;
+                if (f < 1.0f && x4dVar.b0 == null) {
+                    pza pzaVar = new pza(new vo4(f));
+                    x4dVar.b0 = pzaVar;
+                    qza qzaVar = new qza(1.0f);
+                    qzaVar.a(0.55f);
+                    qzaVar.b(65.0f);
+                    pzaVar.m = qzaVar;
+                    x4dVar.b0.f(0.001f);
+                    x4dVar.b0.b(new p20(x4dVar, (byte) 20));
+                    x4dVar.b0.a(new qx0(x4dVar, (byte) 15));
+                    x4dVar.b0.h();
                     break;
                 }
                 break;
             case 2:
-                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
-                v4dVar.r = false;
-                if (!TextUtils.equals((String) obj2, "WALLET_USER_UNAVAILABLE")) {
-                    v4dVar.e = walletuseraddress;
-                    if (walletuseraddress != null) {
-                        v4dVar.h = walletuseraddress.address;
-                    }
-                    za zaVar = v4dVar.a;
-                    if (zaVar != null) {
-                        zaVar.h3.O(true);
-                    }
-                    v4dVar.D0();
-                    v4dVar.t0();
-                    d4d d4dVar = v4dVar.w;
-                    if (d4dVar != null) {
-                        d4dVar.a(v4dVar.h, v4dVar.f);
-                        break;
-                    }
-                } else {
-                    v4dVar.finishFragment();
-                    break;
-                }
+                x4dVar.e0.setLoading(false);
                 break;
             case 3:
-                v4dVar.h0 = (String) obj;
-                v4dVar.i0 = ((Boolean) obj2).booleanValue();
-                v4dVar.Q.setText(v4dVar.h0);
-                v4dVar.Q.setVisibility(TextUtils.isEmpty(v4dVar.h0) ? 8 : 0);
-                v4dVar.F0();
+                x4dVar.e0.setLoading(false);
+                break;
+            case 4:
+                x4dVar.w0();
+                break;
+            case 5:
+                x4dVar.presentFragment(gw1.da(x4dVar.f.id));
                 break;
             default:
-                v4dVar.h0 = (String) obj;
-                v4dVar.i0 = ((Boolean) obj2).booleanValue();
-                v4dVar.Q.setText(v4dVar.h0);
-                v4dVar.Q.setVisibility(TextUtils.isEmpty(v4dVar.h0) ? 8 : 0);
-                v4dVar.F0();
+                zu2.u(null, 2131742754, m41.b0(x4dVar), R.raw.copy, 36);
                 break;
         }
     }

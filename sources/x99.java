@@ -1,66 +1,32 @@
 // default package
 
-import android.view.KeyEvent;
 import android.view.View;
-import android.widget.TextView;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class x99 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ s52 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ da9 c;
-    public final /* synthetic */ TextView d;
-    public final /* synthetic */ tv0 e;
-    public final /* synthetic */ zmc f;
-    public final /* synthetic */ de[] g;
-    public final /* synthetic */ View h;
+public final /* synthetic */ class x99 implements anc, bnc {
+    public final /* synthetic */ ca9 a;
 
-    public x99(s52 s52Var, int i, da9 da9Var, TextView textView, tv0 tv0Var, zmc zmcVar, de[] deVarArr, View view) {
-        this.a = s52Var;
-        this.b = i;
-        this.c = da9Var;
-        this.d = textView;
-        this.e = tv0Var;
-        this.f = zmcVar;
-        this.g = deVarArr;
-        this.h = view;
+    public /* synthetic */ x99(ca9 ca9Var) {
+        this.a = ca9Var;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    @Override // bnc
+    public final Boolean i(kic kicVar, View view, Integer num, Float f, Float f2) {
+        boolean z = false;
+        if (kicVar.a == 16) {
+            Object obj = kicVar.H;
+            if (!(obj instanceof fa9) || !((fa9) obj).g) {
+                this.a.j0(kicVar, view);
+                z = true;
+            }
         }
-        s52 s52Var = this.a;
-        String obj = s52Var.getText().toString();
-        if (obj.length() <= 0 || obj.length() > 32) {
-            bm.C3(s52Var);
-            return true;
-        }
-        ea9 f = ea9.f(this.b);
-        da9 da9Var = this.c;
-        int i2 = da9Var == null ? -1 : da9Var.a;
-        da9 d = f.d(obj);
-        if (d != null && d.a != i2) {
-            bm.C3(s52Var);
-            this.d.setText(ii6.M0(2131752637, null));
-            this.e.a(Boolean.TRUE);
-            return true;
-        }
-        this.f.a(obj);
-        de[] deVarArr = this.g;
-        de deVar = deVarArr[0];
-        if (deVar != null) {
-            deVar.dismiss();
-        }
-        if (deVarArr[0] == aa9.f) {
-            aa9.f = null;
-        }
-        View view = this.h;
-        if (view != null) {
-            view.requestFocus();
-        }
-        return true;
+        return Boolean.valueOf(z);
+    }
+
+    @Override // anc
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.h0((kic) obj, (View) obj2);
     }
 }

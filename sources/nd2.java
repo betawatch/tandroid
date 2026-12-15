@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class nd2 extends q7a {
+public final class nd2 extends s7a {
     public final /* synthetic */ yd2 H;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -11,8 +11,8 @@ public final class nd2 extends q7a {
         this.H = yd2Var;
     }
 
-    @Override // q7a
-    public final void d(mic micVar) {
-        this.H.v3(micVar);
+    @Override // s7a
+    public final void d(oic oicVar) {
+        this.H.v3(oicVar);
     }
 }

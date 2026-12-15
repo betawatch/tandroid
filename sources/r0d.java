@@ -1,53 +1,43 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class r0d implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ mm5 a;
-    public final /* synthetic */ TL_wallet.walletTransaction[] b;
-    public final /* synthetic */ q0d c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ smc e;
-    public final /* synthetic */ yr7[] f;
-    public final /* synthetic */ String[] h;
-    public final /* synthetic */ boolean[] n;
+public final class r0d implements TextWatcher {
+    public final /* synthetic */ String[] a;
+    public final /* synthetic */ kwc b;
+    public final /* synthetic */ Runnable[] c;
+    public final /* synthetic */ kl0 d;
 
-    public r0d(mm5 mm5Var, TL_wallet.walletTransaction[] wallettransactionArr, q0d q0dVar, int i, smc smcVar, yr7[] yr7VarArr, String[] strArr, boolean[] zArr) {
-        this.a = mm5Var;
-        this.b = wallettransactionArr;
-        this.c = q0dVar;
-        this.d = i;
-        this.e = smcVar;
-        this.f = yr7VarArr;
-        this.h = strArr;
-        this.n = zArr;
+    public r0d(String[] strArr, kwc kwcVar, Runnable[] runnableArr, kl0 kl0Var) {
+        this.a = strArr;
+        this.b = kwcVar;
+        this.c = runnableArr;
+        this.d = kl0Var;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.a.a(this.b[0]);
-        q0d q0dVar = this.c;
-        if (q0dVar != null) {
-            int i = this.d;
-            sv7.f(i).b(q0dVar, sv7.e4);
-            sv7.f(i).b(q0dVar, sv7.f4);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        this.a[0] = editable.toString();
+        this.b.run();
+        Runnable[] runnableArr = this.c;
+        Runnable runnable = runnableArr[0];
+        if (runnable != null) {
+            runnable.run();
+            runnableArr[0] = null;
         }
-        smc smcVar = this.e;
-        if (smcVar != null) {
-            this.f[0].n(new d0d(smcVar, this.h, this.n, (byte) 2));
-        }
+        kl0 kl0Var = this.d;
+        bm.r(kl0Var);
+        bm.g3(kl0Var, 1000L);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        q0d q0dVar = this.c;
-        if (q0dVar != null) {
-            int i = this.d;
-            sv7.f(i).n(q0dVar, sv7.e4);
-            sv7.f(i).n(q0dVar, sv7.f4);
-        }
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

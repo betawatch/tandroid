@@ -1,34 +1,9 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class g55 {
-    public h55 b;
-    public long c;
-    public final Matrix a = new Matrix();
-    public int d = -1;
-    public int e = -1;
-    public float f = -1.0f;
-    public float g = -1.0f;
-
-    public final Matrix a(h55 h55Var, Bitmap bitmap, float f, float f2) {
-        long e = h55Var.e();
-        h55 h55Var2 = this.b;
-        Matrix matrix = this.a;
-        if (h55Var2 == h55Var && this.c == e && this.d == bitmap.getWidth() && this.e == bitmap.getHeight() && this.f == f && this.g == f2) {
-            return matrix;
-        }
-        this.b = h55Var;
-        this.c = e;
-        this.d = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        this.e = height;
-        this.f = f;
-        this.g = f2;
-        h55Var.m(this.d, height, f, f2, matrix);
-        return matrix;
-    }
+public interface g55 {
+    void J(float f, float f2, float f3, float f4, Canvas canvas);
 }

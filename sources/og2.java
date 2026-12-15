@@ -10,7 +10,7 @@ import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class og2 implements v22 {
     public final /* synthetic */ vg2 a;
@@ -33,17 +33,17 @@ public final class og2 implements v22 {
             if (selectedPhotos.isEmpty()) {
                 return;
             }
-            uu6 uu6Var = (uu6) selectedPhotos.values().iterator().next();
-            String str = uu6Var.h;
+            wu6 wu6Var = (wu6) selectedPhotos.values().iterator().next();
+            String str = wu6Var.h;
             if (str == null) {
-                str = uu6Var.I;
+                str = wu6Var.I;
             }
             if (str != null) {
                 File file = new File(xf4.A(4), Utilities.b.nextInt() + ".jpg");
                 Point e1 = bm.e1();
-                Bitmap H = st5.H(str, null, (float) e1.x, (float) e1.y, true);
+                Bitmap H = ut5.H(str, null, (float) e1.x, (float) e1.y, true);
                 H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                lg2 lg2Var = new lg2(new c7d(file, file, ""), H, false, (byte) 2);
+                lg2 lg2Var = new lg2(new e7d(file, file, ""), H, false, (byte) 2);
                 lg2Var.X1 = vg2Var.U1;
                 lg2Var.H1 = false;
                 lg2Var.G1 = false;

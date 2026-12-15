@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nv0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -41,7 +41,7 @@ public final /* synthetic */ class nv0 implements RequestDelegate {
                 bm.f3(new pu((zw0) obj4, (String) obj, tLObject, tL_error, this.b, (uw0) obj2, (ww0) obj3));
                 break;
             case 1:
-                bm.f3(new of(tLObject, this.b, (de) obj4, (Context) obj, (ayb) obj2, (ri5) obj3));
+                bm.f3(new of(tLObject, this.b, (de) obj4, (Context) obj, (cyb) obj2, (ti5) obj3));
                 break;
             case 2:
                 bm.f3(new of(obj4, this.b, tLObject, obj, obj2, obj3, (byte) 5));
@@ -54,18 +54,18 @@ public final /* synthetic */ class nv0 implements RequestDelegate {
                 break;
             case 5:
                 String str = LaunchActivity.D1;
-                bm.f3(new pu((ov7) obj4, tLObject, obj2, (TLObject) tL_error, obj3, this.b, (String) obj, (byte) 9));
+                bm.f3(new pu((qv7) obj4, tLObject, obj2, (TLObject) tL_error, obj3, this.b, (String) obj, (byte) 9));
                 break;
             case 6:
                 String str2 = LaunchActivity.D1;
-                bm.f3(new pu((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (a86) obj3, this.b, (String) obj));
+                bm.f3(new pu((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (d86) obj3, this.b, (String) obj));
                 break;
             case 7:
                 String str3 = LaunchActivity.D1;
-                bm.f3(new pu((LaunchActivity) obj4, tL_error, tLObject, this.b, (de) obj2, (a86) obj3, (String) obj));
+                bm.f3(new pu((LaunchActivity) obj4, tL_error, tLObject, this.b, (de) obj2, (d86) obj3, (String) obj));
                 break;
             case 8:
-                bm.f3(new pu((t77) obj4, this.b, (ArrayList) obj, (uo6) obj2, tL_error, tLObject, (mj7) obj3));
+                bm.f3(new pu((v77) obj4, this.b, (ArrayList) obj, (wo6) obj2, tL_error, tLObject, (oj7) obj3));
                 break;
             case 9:
                 bm.f3(new of((Object) tLObject, this.b, (TLObject) obj4, obj, obj2, obj3, (byte) 8));
@@ -74,16 +74,16 @@ public final /* synthetic */ class nv0 implements RequestDelegate {
                 bm.f3(new of((KeyEvent.Callback) obj4, obj, this.b, (Object) tLObject, obj2, (TLObject) obj3, (byte) 9));
                 break;
             case 11:
-                bm.f3(new of((o61) obj4, tLObject, (vy0[]) obj, (ayb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
+                bm.f3(new of((o61) obj4, tLObject, (vy0[]) obj, (cyb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
                 break;
             case 12:
-                bm.f3(new be7(obj4, obj2, this.b, obj3, obj, (byte) 28));
+                bm.f3(new de7(obj4, obj2, this.b, obj3, obj, (byte) 28));
                 break;
             case 13:
                 bm.f3(new pu((de) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (TLRPC.TL_stickers_addStickerToSet) obj3));
                 break;
             default:
-                bm.f3(new of((yhb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
+                bm.f3(new of((aib) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
                 break;
         }
     }
@@ -97,18 +97,18 @@ public final /* synthetic */ class nv0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public /* synthetic */ nv0(o61 o61Var, vy0[] vy0VarArr, ayb aybVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
+    public /* synthetic */ nv0(o61 o61Var, vy0[] vy0VarArr, cyb cybVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
         this.a = (byte) 11;
         this.c = o61Var;
         this.d = vy0VarArr;
-        this.e = aybVar;
+        this.e = cybVar;
         this.b = i;
         this.f = tL_messages_checkChatInvite;
     }
 
-    public /* synthetic */ nv0(yhb yhbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+    public /* synthetic */ nv0(aib aibVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
         this.a = (byte) 14;
-        this.c = yhbVar;
+        this.c = aibVar;
         this.d = obj;
         this.e = arrayList;
         this.f = zArr;
@@ -133,12 +133,12 @@ public final /* synthetic */ class nv0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public /* synthetic */ nv0(LaunchActivity launchActivity, int i, de deVar, a86 a86Var, String str) {
+    public /* synthetic */ nv0(LaunchActivity launchActivity, int i, de deVar, d86 d86Var, String str) {
         this.a = (byte) 7;
         this.c = launchActivity;
         this.b = i;
         this.e = deVar;
-        this.f = a86Var;
+        this.f = d86Var;
         this.d = str;
     }
 

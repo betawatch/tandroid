@@ -1,55 +1,102 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.ui.Components.r;
+import android.app.Notification;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.PackageInfo;
+import android.hardware.display.DisplayManager;
+import android.view.Display;
+import android.view.ViewConfiguration;
+import android.webkit.WebView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bx5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class bx5 {
+    public static Context a;
+    public static Boolean b;
 
-    public /* synthetic */ bx5(r rVar, byte b) {
-        this.a = b;
-        this.b = rVar;
+    public static Notification.Builder a(Context context, String str) {
+        return new Notification.Builder(context, str);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        fy9 fy9Var;
-        byte b = this.a;
-        r rVar = this.b;
-        switch (b) {
-            case 0:
-                fy9 fy9Var2 = rVar.S;
-                if (fy9Var2 != null && fy9Var2.a == 3) {
-                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-                    long j = rVar.I0;
-                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
-                        rVar.B();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                int i = r.N0;
-                rVar.k();
-                break;
-            default:
-                int i2 = r.N0;
-                gy9 gy9Var = rVar.Q;
-                if (gy9Var != null && (fy9Var = rVar.S) != null) {
-                    if (fy9Var.a != 3) {
-                        if (fy9Var.e) {
-                            gy9Var.p();
-                            break;
-                        }
-                    } else {
-                        rVar.r();
-                        break;
-                    }
-                }
-                break;
+    public static boolean b(Context context) {
+        Display.HdrCapabilities hdrCapabilities;
+        DisplayManager displayManager = (DisplayManager) context.getSystemService("display");
+        Display display = displayManager != null ? displayManager.getDisplay(0) : null;
+        if (display == null || !display.isHdr() || (hdrCapabilities = display.getHdrCapabilities()) == null) {
+            return false;
         }
+        for (int i : hdrCapabilities.getSupportedHdrTypes()) {
+            if (i == 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static PackageInfo c() {
+        return WebView.getCurrentWebViewPackage();
+    }
+
+    public static float d(ViewConfiguration viewConfiguration) {
+        return viewConfiguration.getScaledHorizontalScrollFactor();
+    }
+
+    public static float e(ViewConfiguration viewConfiguration) {
+        return viewConfiguration.getScaledVerticalScrollFactor();
+    }
+
+    public static synchronized boolean f(Context context) {
+        Boolean bool;
+        Boolean bool2;
+        synchronized (bx5.class) {
+            Context applicationContext = context.getApplicationContext();
+            Context context2 = a;
+            if (context2 != null && (bool2 = b) != null && context2 == applicationContext) {
+                return bool2.booleanValue();
+            }
+            b = null;
+            if (i7f.a()) {
+                bool = Boolean.valueOf(applicationContext.getPackageManager().isInstantApp());
+                b = bool;
+            } else {
+                try {
+                    context.getClassLoader().loadClass("com.google.android.instantapps.supervisor.InstantAppsRuntime");
+                    bool = Boolean.TRUE;
+                    b = bool;
+                } catch (ClassNotFoundException unused) {
+                    bool = Boolean.FALSE;
+                    b = bool;
+                }
+            }
+            a = applicationContext;
+            return bool.booleanValue();
+        }
+    }
+
+    public static Intent g(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
+        return context.registerReceiver(broadcastReceiver, intentFilter, null, null, i);
+    }
+
+    public static void h(Notification.Builder builder) {
+        builder.setBadgeIconType(0);
+    }
+
+    public static void i(Notification.Builder builder, int i) {
+        builder.setGroupAlertBehavior(i);
+    }
+
+    public static void j(Notification.Builder builder) {
+        builder.setSettingsText(null);
+    }
+
+    public static void k(Notification.Builder builder, String str) {
+        builder.setShortcutId(str);
+    }
+
+    public static void l(Notification.Builder builder, long j) {
+        builder.setTimeoutAfter(j);
     }
 }

@@ -1,30 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class mbf implements iz7 {
+    public static final mbf a = new mbf();
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public abstract class mbf {
-    public static gd6 a(Context context, float f, int i, boolean z, ayb aybVar) {
-        int i2 = eyb.Rc;
-        gd6 gd6Var = new gd6(context, null);
-        gd6Var.setTextSize(1, f);
-        gzb.X(gd6Var, i, aybVar);
-        gzb.G(gd6Var, i2, aybVar);
-        if (z) {
-            gd6Var.setTypeface(bm.o());
-        }
-        return gd6Var;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
-    public static TextView b(Context context, float f, int i, boolean z, ayb aybVar) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, f);
-        gzb.X(textView, i, aybVar);
-        if (z) {
-            textView.setTypeface(bm.o());
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return textView;
+        throw null;
     }
 }

@@ -27,7 +27,7 @@ import java.util.regex.Pattern;
 import java.util.zip.CRC32;
 import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class x84 {
     public static final String[] E;
@@ -83,14 +83,14 @@ public final class x84 {
         E = new String[]{"", "BYTE", "STRING", "USHORT", "ULONG", "URATIONAL", "SBYTE", "UNDEFINED", "SSHORT", "SLONG", "SRATIONAL", "SINGLE", "DOUBLE", "IFD"};
         F = new int[]{0, 1, 1, 2, 4, 8, 1, 1, 2, 4, 8, 4, 8, 1};
         G = new byte[]{65, 83, 67, 73, 73, 0, 0, 0};
-        u84[] u84VarArr = {new u84("NewSubfileType", sv7.c4, 4), new u84("SubfileType", sv7.d4, 4), new u84(256, 3, 4, "ImageWidth"), new u84(sv7.f4, 3, 4, "ImageLength"), new u84("BitsPerSample", sv7.g4, 3), new u84("Compression", sv7.h4, 3), new u84("PhotometricInterpretation", sv7.k4, 3), new u84("ImageDescription", sv7.s4, 2), new u84("Make", sv7.t4, 2), new u84("Model", sv7.u4, 2), new u84(sv7.v4, 3, 4, "StripOffsets"), new u84("Orientation", sv7.w4, 3), new u84("SamplesPerPixel", sv7.z4, 3), new u84(sv7.A4, 3, 4, "RowsPerStrip"), new u84(sv7.B4, 3, 4, "StripByteCounts"), new u84("XResolution", sv7.E4, 5), new u84("YResolution", sv7.F4, 5), new u84("PlanarConfiguration", sv7.G4, 3), new u84("ResolutionUnit", sv7.S4, 3), new u84("TransferFunction", sv7.X4, 3), new u84("Software", sv7.b5, 2), new u84("DateTime", sv7.c5, 2), new u84("Artist", sv7.l5, 2), new u84("WhitePoint", sv7.o5, 5), new u84("PrimaryChromaticities", sv7.p5, 5), new u84("SubIFDPointer", sv7.A5, 4), new u84("JPEGInterchangeFormat", 513, 4), new u84("JPEGInterchangeFormatLength", 514, 4), new u84("YCbCrCoefficients", 529, 5), new u84("YCbCrSubSampling", 530, 3), new u84("YCbCrPositioning", 531, 3), new u84("ReferenceBlackWhite", 532, 5), new u84("Copyright", 33432, 2), new u84("ExifIFDPointer", 34665, 4), new u84("GPSInfoIFDPointer", 34853, 4), new u84("SensorTopBorder", 4, 4), new u84("SensorLeftBorder", 5, 4), new u84("SensorBottomBorder", 6, 4), new u84("SensorRightBorder", 7, 4), new u84("ISO", 23, 3), new u84("JpgFromRaw", 46, 7), new u84("Xmp", 700, 1)};
+        u84[] u84VarArr = {new u84("NewSubfileType", uv7.c4, 4), new u84("SubfileType", uv7.d4, 4), new u84(256, 3, 4, "ImageWidth"), new u84(uv7.f4, 3, 4, "ImageLength"), new u84("BitsPerSample", uv7.g4, 3), new u84("Compression", uv7.h4, 3), new u84("PhotometricInterpretation", uv7.k4, 3), new u84("ImageDescription", uv7.s4, 2), new u84("Make", uv7.t4, 2), new u84("Model", uv7.u4, 2), new u84(uv7.v4, 3, 4, "StripOffsets"), new u84("Orientation", uv7.w4, 3), new u84("SamplesPerPixel", uv7.z4, 3), new u84(uv7.A4, 3, 4, "RowsPerStrip"), new u84(uv7.B4, 3, 4, "StripByteCounts"), new u84("XResolution", uv7.E4, 5), new u84("YResolution", uv7.F4, 5), new u84("PlanarConfiguration", uv7.G4, 3), new u84("ResolutionUnit", uv7.S4, 3), new u84("TransferFunction", uv7.X4, 3), new u84("Software", uv7.b5, 2), new u84("DateTime", uv7.c5, 2), new u84("Artist", uv7.l5, 2), new u84("WhitePoint", uv7.o5, 5), new u84("PrimaryChromaticities", uv7.p5, 5), new u84("SubIFDPointer", uv7.A5, 4), new u84("JPEGInterchangeFormat", 513, 4), new u84("JPEGInterchangeFormatLength", 514, 4), new u84("YCbCrCoefficients", 529, 5), new u84("YCbCrSubSampling", 530, 3), new u84("YCbCrPositioning", 531, 3), new u84("ReferenceBlackWhite", 532, 5), new u84("Copyright", 33432, 2), new u84("ExifIFDPointer", 34665, 4), new u84("GPSInfoIFDPointer", 34853, 4), new u84("SensorTopBorder", 4, 4), new u84("SensorLeftBorder", 5, 4), new u84("SensorBottomBorder", 6, 4), new u84("SensorRightBorder", 7, 4), new u84("ISO", 23, 3), new u84("JpgFromRaw", 46, 7), new u84("Xmp", 700, 1)};
         u84[] u84VarArr2 = {new u84("ExposureTime", 33434, 5), new u84("FNumber", 33437, 5), new u84("ExposureProgram", 34850, 3), new u84("SpectralSensitivity", 34852, 2), new u84("PhotographicSensitivity", 34855, 3), new u84("OECF", 34856, 7), new u84("SensitivityType", 34864, 3), new u84("StandardOutputSensitivity", 34865, 4), new u84("RecommendedExposureIndex", 34866, 4), new u84("ISOSpeed", 34867, 4), new u84("ISOSpeedLatitudeyyy", 34868, 4), new u84("ISOSpeedLatitudezzz", 34869, 4), new u84("ExifVersion", 36864, 2), new u84("DateTimeOriginal", 36867, 2), new u84("DateTimeDigitized", 36868, 2), new u84("OffsetTime", 36880, 2), new u84("OffsetTimeOriginal", 36881, 2), new u84("OffsetTimeDigitized", 36882, 2), new u84("ComponentsConfiguration", 37121, 7), new u84("CompressedBitsPerPixel", 37122, 5), new u84("ShutterSpeedValue", 37377, 10), new u84("ApertureValue", 37378, 5), new u84("BrightnessValue", 37379, 10), new u84("ExposureBiasValue", 37380, 10), new u84("MaxApertureValue", 37381, 5), new u84("SubjectDistance", 37382, 5), new u84("MeteringMode", 37383, 3), new u84("LightSource", 37384, 3), new u84("Flash", 37385, 3), new u84("FocalLength", 37386, 5), new u84("SubjectArea", 37396, 3), new u84("MakerNote", 37500, 7), new u84("UserComment", 37510, 7), new u84("SubSecTime", 37520, 2), new u84("SubSecTimeOriginal", 37521, 2), new u84("SubSecTimeDigitized", 37522, 2), new u84("FlashpixVersion", 40960, 7), new u84("ColorSpace", 40961, 3), new u84(40962, 3, 4, "PixelXDimension"), new u84(40963, 3, 4, "PixelYDimension"), new u84("RelatedSoundFile", 40964, 2), new u84("InteroperabilityIFDPointer", 40965, 4), new u84("FlashEnergy", 41483, 5), new u84("SpatialFrequencyResponse", 41484, 7), new u84("FocalPlaneXResolution", 41486, 5), new u84("FocalPlaneYResolution", 41487, 5), new u84("FocalPlaneResolutionUnit", 41488, 3), new u84("SubjectLocation", 41492, 3), new u84("ExposureIndex", 41493, 5), new u84("SensingMethod", 41495, 3), new u84("FileSource", 41728, 7), new u84("SceneType", 41729, 7), new u84("CFAPattern", 41730, 7), new u84("CustomRendered", 41985, 3), new u84("ExposureMode", 41986, 3), new u84("WhiteBalance", 41987, 3), new u84("DigitalZoomRatio", 41988, 5), new u84("FocalLengthIn35mmFilm", 41989, 3), new u84("SceneCaptureType", 41990, 3), new u84("GainControl", 41991, 3), new u84("Contrast", 41992, 3), new u84("Saturation", 41993, 3), new u84("Sharpness", 41994, 3), new u84("DeviceSettingDescription", 41995, 7), new u84("SubjectDistanceRange", 41996, 3), new u84("ImageUniqueID", 42016, 2), new u84("CameraOwnerName", 42032, 2), new u84("BodySerialNumber", 42033, 2), new u84("LensSpecification", 42034, 5), new u84("LensMake", 42035, 2), new u84("LensModel", 42036, 2), new u84("Gamma", 42240, 5), new u84("DNGVersion", 50706, 1), new u84(50720, 3, 4, "DefaultCropSize")};
         u84[] u84VarArr3 = {new u84("GPSVersionID", 0, 1), new u84("GPSLatitudeRef", 1, 2), new u84(2, 5, 10, "GPSLatitude"), new u84("GPSLongitudeRef", 3, 2), new u84(4, 5, 10, "GPSLongitude"), new u84("GPSAltitudeRef", 5, 1), new u84("GPSAltitude", 6, 5), new u84("GPSTimeStamp", 7, 5), new u84("GPSSatellites", 8, 2), new u84("GPSStatus", 9, 2), new u84("GPSMeasureMode", 10, 2), new u84("GPSDOP", 11, 5), new u84("GPSSpeedRef", 12, 2), new u84("GPSSpeed", 13, 5), new u84("GPSTrackRef", 14, 2), new u84("GPSTrack", 15, 5), new u84("GPSImgDirectionRef", 16, 2), new u84("GPSImgDirection", 17, 5), new u84("GPSMapDatum", 18, 2), new u84("GPSDestLatitudeRef", 19, 2), new u84("GPSDestLatitude", 20, 5), new u84("GPSDestLongitudeRef", 21, 2), new u84("GPSDestLongitude", 22, 5), new u84("GPSDestBearingRef", 23, 2), new u84("GPSDestBearing", 24, 5), new u84("GPSDestDistanceRef", 25, 2), new u84("GPSDestDistance", 26, 5), new u84("GPSProcessingMethod", 27, 7), new u84("GPSAreaInformation", 28, 7), new u84("GPSDateStamp", 29, 2), new u84("GPSDifferential", 30, 3), new u84("GPSHPositioningError", 31, 5)};
         u84[] u84VarArr4 = {new u84("InteroperabilityIndex", 1, 2)};
-        u84[] u84VarArr5 = {new u84("NewSubfileType", sv7.c4, 4), new u84("SubfileType", sv7.d4, 4), new u84(256, 3, 4, "ThumbnailImageWidth"), new u84(sv7.f4, 3, 4, "ThumbnailImageLength"), new u84("BitsPerSample", sv7.g4, 3), new u84("Compression", sv7.h4, 3), new u84("PhotometricInterpretation", sv7.k4, 3), new u84("ImageDescription", sv7.s4, 2), new u84("Make", sv7.t4, 2), new u84("Model", sv7.u4, 2), new u84(sv7.v4, 3, 4, "StripOffsets"), new u84("ThumbnailOrientation", sv7.w4, 3), new u84("SamplesPerPixel", sv7.z4, 3), new u84(sv7.A4, 3, 4, "RowsPerStrip"), new u84(sv7.B4, 3, 4, "StripByteCounts"), new u84("XResolution", sv7.E4, 5), new u84("YResolution", sv7.F4, 5), new u84("PlanarConfiguration", sv7.G4, 3), new u84("ResolutionUnit", sv7.S4, 3), new u84("TransferFunction", sv7.X4, 3), new u84("Software", sv7.b5, 2), new u84("DateTime", sv7.c5, 2), new u84("Artist", sv7.l5, 2), new u84("WhitePoint", sv7.o5, 5), new u84("PrimaryChromaticities", sv7.p5, 5), new u84("SubIFDPointer", sv7.A5, 4), new u84("JPEGInterchangeFormat", 513, 4), new u84("JPEGInterchangeFormatLength", 514, 4), new u84("YCbCrCoefficients", 529, 5), new u84("YCbCrSubSampling", 530, 3), new u84("YCbCrPositioning", 531, 3), new u84("ReferenceBlackWhite", 532, 5), new u84("Copyright", 33432, 2), new u84("ExifIFDPointer", 34665, 4), new u84("GPSInfoIFDPointer", 34853, 4), new u84("DNGVersion", 50706, 1), new u84(50720, 3, 4, "DefaultCropSize")};
-        H = new u84("StripOffsets", sv7.v4, 3);
-        I = new u84[][]{u84VarArr, u84VarArr2, u84VarArr3, u84VarArr4, u84VarArr5, u84VarArr, new u84[]{new u84("ThumbnailImage", 256, 7), new u84("CameraSettingsIFDPointer", 8224, 4), new u84("ImageProcessingIFDPointer", 8256, 4)}, new u84[]{new u84("PreviewImageStart", sv7.f4, 4), new u84("PreviewImageLength", sv7.g4, 4)}, new u84[]{new u84("AspectFrame", 4371, 3)}, new u84[]{new u84("ColorSpace", 55, 3)}};
-        J = new u84[]{new u84("SubIFDPointer", sv7.A5, 4), new u84("ExifIFDPointer", 34665, 4), new u84("GPSInfoIFDPointer", 34853, 4), new u84("InteroperabilityIFDPointer", 40965, 4), new u84("CameraSettingsIFDPointer", 8224, 1), new u84("ImageProcessingIFDPointer", 8256, 1)};
+        u84[] u84VarArr5 = {new u84("NewSubfileType", uv7.c4, 4), new u84("SubfileType", uv7.d4, 4), new u84(256, 3, 4, "ThumbnailImageWidth"), new u84(uv7.f4, 3, 4, "ThumbnailImageLength"), new u84("BitsPerSample", uv7.g4, 3), new u84("Compression", uv7.h4, 3), new u84("PhotometricInterpretation", uv7.k4, 3), new u84("ImageDescription", uv7.s4, 2), new u84("Make", uv7.t4, 2), new u84("Model", uv7.u4, 2), new u84(uv7.v4, 3, 4, "StripOffsets"), new u84("ThumbnailOrientation", uv7.w4, 3), new u84("SamplesPerPixel", uv7.z4, 3), new u84(uv7.A4, 3, 4, "RowsPerStrip"), new u84(uv7.B4, 3, 4, "StripByteCounts"), new u84("XResolution", uv7.E4, 5), new u84("YResolution", uv7.F4, 5), new u84("PlanarConfiguration", uv7.G4, 3), new u84("ResolutionUnit", uv7.S4, 3), new u84("TransferFunction", uv7.X4, 3), new u84("Software", uv7.b5, 2), new u84("DateTime", uv7.c5, 2), new u84("Artist", uv7.l5, 2), new u84("WhitePoint", uv7.o5, 5), new u84("PrimaryChromaticities", uv7.p5, 5), new u84("SubIFDPointer", uv7.A5, 4), new u84("JPEGInterchangeFormat", 513, 4), new u84("JPEGInterchangeFormatLength", 514, 4), new u84("YCbCrCoefficients", 529, 5), new u84("YCbCrSubSampling", 530, 3), new u84("YCbCrPositioning", 531, 3), new u84("ReferenceBlackWhite", 532, 5), new u84("Copyright", 33432, 2), new u84("ExifIFDPointer", 34665, 4), new u84("GPSInfoIFDPointer", 34853, 4), new u84("DNGVersion", 50706, 1), new u84(50720, 3, 4, "DefaultCropSize")};
+        H = new u84("StripOffsets", uv7.v4, 3);
+        I = new u84[][]{u84VarArr, u84VarArr2, u84VarArr3, u84VarArr4, u84VarArr5, u84VarArr, new u84[]{new u84("ThumbnailImage", 256, 7), new u84("CameraSettingsIFDPointer", 8224, 4), new u84("ImageProcessingIFDPointer", 8256, 4)}, new u84[]{new u84("PreviewImageStart", uv7.f4, 4), new u84("PreviewImageLength", uv7.g4, 4)}, new u84[]{new u84("AspectFrame", 4371, 3)}, new u84[]{new u84("ColorSpace", 55, 3)}};
+        J = new u84[]{new u84("SubIFDPointer", uv7.A5, 4), new u84("ExifIFDPointer", 34665, 4), new u84("GPSInfoIFDPointer", 34853, 4), new u84("InteroperabilityIFDPointer", 40965, 4), new u84("CameraSettingsIFDPointer", 8224, 1), new u84("ImageProcessingIFDPointer", 8256, 1)};
         K = new HashMap[10];
         L = new HashMap[10];
         M = new HashSet(Arrays.asList("FNumber", "DigitalZoomRatio", "ExposureTime", "SubjectDistance", "GPSTimeStamp"));
@@ -136,7 +136,7 @@ public final class x84 {
         this.f = new HashSet(u84VarArr.length);
         this.g = ByteOrder.BIG_ENDIAN;
         if (inputStream == null) {
-            zad.f("inputStream cannot be null");
+            bbd.f("inputStream cannot be null");
             throw null;
         }
         this.a = null;
@@ -297,7 +297,7 @@ public final class x84 {
         String str2;
         String str3;
         if (Build.VERSION.SDK_INT < 28) {
-            pfc.g("Reading EXIF from HEIF files is supported from SDK 28 and above");
+            rfc.g("Reading EXIF from HEIF files is supported from SDK 28 and above");
             return;
         }
         MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
@@ -843,7 +843,7 @@ public final class x84 {
                 if (Arrays.equals(bArr2, y)) {
                     byte[] bArr3 = new byte[readInt];
                     if (s84Var.read(bArr3) != readInt) {
-                        throw new IOException("Failed to read given length for given PNG chunk type: " + awe.a(bArr2));
+                        throw new IOException("Failed to read given length for given PNG chunk type: " + cwe.a(bArr2));
                     }
                     int readInt2 = s84Var.readInt();
                     CRC32 crc32 = new CRC32();
@@ -981,7 +981,7 @@ public final class x84 {
                         x(new s84(bArr3));
                         return;
                     } else {
-                        throw new IOException("Failed to read given length for given PNG chunk type: " + awe.a(bArr2));
+                        throw new IOException("Failed to read given length for given PNG chunk type: " + cwe.a(bArr2));
                     }
                 }
                 if (readInt2 % 2 == 1) {
@@ -1025,7 +1025,7 @@ public final class x84 {
     public final void o(String str) {
         boolean z2;
         if (str == null) {
-            zad.f("filename cannot be null");
+            bbd.f("filename cannot be null");
             return;
         }
         FileInputStream fileInputStream = null;
@@ -1085,7 +1085,7 @@ public final class x84 {
     public final void q(InputStream inputStream) {
         boolean z2 = m;
         if (inputStream == null) {
-            zad.f("inputstream shouldn't be null");
+            bbd.f("inputstream shouldn't be null");
             return;
         }
         for (int i = 0; i < I.length; i++) {
@@ -1154,7 +1154,7 @@ public final class x84 {
         }
         int readInt = w84Var.readInt();
         if (readInt < 8) {
-            wu3.d(qs9.j(readInt, "Invalid first Ifd offset: "));
+            wu3.d(ss9.j(readInt, "Invalid first Ifd offset: "));
             return;
         }
         int i2 = readInt - 8;
@@ -1170,7 +1170,7 @@ public final class x84 {
             if (i >= hashMapArr.length) {
                 return;
             }
-            StringBuilder l = qs9.l(i, "The size of tag group[", "]: ");
+            StringBuilder l = ss9.l(i, "The size of tag group[", "]: ");
             l.append(hashMapArr[i].size());
             Log.d("ExifInterface", l.toString());
             for (Map.Entry entry : hashMapArr[i].entrySet()) {
@@ -1476,8 +1476,8 @@ public final class x84 {
                 if (t84Var4 == null || t84Var5 == null) {
                     return;
                 }
-                long[] b = awe.b(t84Var4.g(this.g));
-                long[] b2 = awe.b(t84Var5.g(this.g));
+                long[] b = cwe.b(t84Var4.g(this.g));
+                long[] b2 = cwe.b(t84Var5.g(this.g));
                 if (b == null || b.length == 0) {
                     Log.w("ExifInterface", "stripOffsets should not be null or have zero length.");
                     return;
@@ -1649,7 +1649,7 @@ public final class x84 {
         if (str != null) {
             o(str);
         } else {
-            zad.f("filename cannot be null");
+            bbd.f("filename cannot be null");
             throw null;
         }
     }
@@ -1662,7 +1662,7 @@ public final class x84 {
         if (file != null) {
             o(file.getAbsolutePath());
         } else {
-            zad.f("file cannot be null");
+            bbd.f("file cannot be null");
             throw null;
         }
     }

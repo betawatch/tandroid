@@ -3,7 +3,7 @@
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class el implements qv3 {
     public final /* synthetic */ byte a = 0;
@@ -18,7 +18,7 @@ public final /* synthetic */ class el implements qv3 {
     }
 
     @Override // qv3
-    public final void a(nza nzaVar, boolean z, float f, float f2) {
+    public final void a(pza pzaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.d;
         float f3 = this.b;
@@ -35,16 +35,16 @@ public final /* synthetic */ class el implements qv3 {
                 view.setTag(R.id.spring_was_translation_x_tag, null);
                 break;
             default:
-                jy4 jy4Var = (jy4) obj2;
-                gy4 gy4Var = (gy4) obj;
-                iy4 iy4Var = jy4Var.h1;
+                ly4 ly4Var = (ly4) obj2;
+                iy4 iy4Var = (iy4) obj;
+                ky4 ky4Var = ly4Var.h1;
                 if (!z) {
-                    iy4Var.setTranslationY(f3);
-                    iy4Var.L = false;
-                    jy4Var.j1 = null;
-                    jy4Var.k1 = null;
-                    if (gy4Var != null) {
-                        gy4Var.run();
+                    ky4Var.setTranslationY(f3);
+                    ky4Var.L = false;
+                    ly4Var.j1 = null;
+                    ly4Var.k1 = null;
+                    if (iy4Var != null) {
+                        iy4Var.run();
                         break;
                     }
                 }
@@ -52,9 +52,9 @@ public final /* synthetic */ class el implements qv3 {
         }
     }
 
-    public /* synthetic */ el(jy4 jy4Var, float f, gy4 gy4Var) {
-        this.c = jy4Var;
+    public /* synthetic */ el(ly4 ly4Var, float f, iy4 iy4Var) {
+        this.c = ly4Var;
         this.b = f;
-        this.d = gy4Var;
+        this.d = iy4Var;
     }
 }

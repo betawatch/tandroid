@@ -1,21 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.widget.Scroller;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class nt8 extends Scroller {
-    public final /* synthetic */ ot8 a;
+public final class nt8 extends xg9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ut8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nt8(ot8 ot8Var, Context context) {
-        super(context);
-        this.a = ot8Var;
+    public /* synthetic */ nt8(ut8 ut8Var, byte b) {
+        this.a = b;
+        this.b = ut8Var;
     }
 
-    @Override // android.widget.Scroller
-    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
-        super.startScroll(i, i2, i3, i4, i5 * (this.a.y0 ? 3 : 1));
+    @Override // xg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        ut8 ut8Var = this.b;
+        switch (b) {
+            case 0:
+                ut8Var.b.invalidate();
+                ut8Var.y0();
+                break;
+            default:
+                ut8Var.b.invalidate();
+                ut8Var.y0();
+                break;
+        }
     }
 }

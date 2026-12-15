@@ -19,15 +19,15 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class pc4 extends View implements s06 {
+public final class pc4 extends View implements u06 {
     public final RectF E;
     public final Paint F;
     private final Path G;
     public final Drawable H;
     public nc4 I;
-    public ot7 J;
+    public qt7 J;
     public oc4 K;
     public float L;
     public boolean M;
@@ -41,7 +41,7 @@ public final class pc4 extends View implements s06 {
     public StaticLayout U;
     public StaticLayout V;
     public CharSequence W;
-    public final ayb a;
+    public final cyb a;
     public CharSequence[] a0;
     public final ImageReceiver b;
     public float b0;
@@ -63,7 +63,7 @@ public final class pc4 extends View implements s06 {
     public final Paint x;
     public final RectF y;
 
-    public pc4(Context context, ayb aybVar) {
+    public pc4(Context context, cyb cybVar) {
         super(context);
         this.b = new ImageReceiver(this);
         this.c = new ImageReceiver(this);
@@ -97,7 +97,7 @@ public final class pc4 extends View implements s06 {
         this.a0 = new CharSequence[0];
         this.f0 = -1.0f;
         this.h0 = new RectF();
-        this.a = aybVar;
+        this.a = cybVar;
         textPaint.setTypeface(bm.o());
         textPaint.setTextSize(bm.M(15.0f));
         textPaint2.setTextSize(bm.M(12.0f));
@@ -109,7 +109,7 @@ public final class pc4 extends View implements s06 {
         textPaint6.setTextSize(bm.M(14.0f));
         textPaint7.setTextSize(bm.M(14.0f));
         this.H = context.getDrawable(R.drawable.mini_external_link).mutate();
-        sv7.i(this);
+        uv7.i(this);
     }
 
     public static float b(TextPaint textPaint, float f) {
@@ -119,7 +119,7 @@ public final class pc4 extends View implements s06 {
 
     public static StaticLayout k(CharSequence charSequence, TextPaint textPaint, int i, int i2, int i3) {
         int max = Math.max(1, i);
-        return lab.c(ry3.m(charSequence, textPaint.getFontMetricsInt(), false, null, 0), textPaint, max, Layout.Alignment.ALIGN_NORMAL, Math.max(0.0f, bm.M(i3) - textPaint.getFontSpacing()), TextUtils.TruncateAt.END, max, i2, true);
+        return nab.c(ry3.m(charSequence, textPaint.getFontMetricsInt(), false, null, 0), textPaint, max, Layout.Alignment.ALIGN_NORMAL, Math.max(0.0f, bm.M(i3) - textPaint.getFontSpacing()), TextUtils.TruncateAt.END, max, i2, true);
     }
 
     public static void l(float f, RectF rectF, RectF rectF2, RectF rectF3) {
@@ -160,12 +160,12 @@ public final class pc4 extends View implements s06 {
         }
     }
 
-    @Override // s06
+    @Override // u06
     public final void d(RectF rectF) {
         rectF.set(0.0f, 0.0f, getWidth(), getHeight());
     }
 
-    @Override // s06
+    @Override // u06
     public final void e(Canvas canvas, float f) {
         this.O = true;
         draw(canvas);
@@ -230,7 +230,7 @@ public final class pc4 extends View implements s06 {
         rectF.inset(f3, f3);
     }
 
-    public ot7 getAd() {
+    public qt7 getAd() {
         return this.J;
     }
 
@@ -305,7 +305,7 @@ public final class pc4 extends View implements s06 {
                 u = f;
                 f4 = f2;
             } else {
-                u = qs9.u(M, bm.M(8.0f), i % 2, f);
+                u = ss9.u(M, bm.M(8.0f), i % 2, f);
                 f4 = M + u;
             }
             float M2 = bm.M(10.0f) + f3 + (bm.M(48.0f) * i2);
@@ -357,7 +357,7 @@ public final class pc4 extends View implements s06 {
         int i;
         Paint paint;
         mc4 mc4Var;
-        ayb aybVar;
+        cyb cybVar;
         boolean z;
         mc4 mc4Var2;
         RectF rectF;
@@ -369,7 +369,7 @@ public final class pc4 extends View implements s06 {
         float U1;
         float U12;
         float n;
-        ayb aybVar2;
+        cyb cybVar2;
         float n2;
         pc4 pc4Var2;
         float f2;
@@ -383,11 +383,11 @@ public final class pc4 extends View implements s06 {
             return;
         }
         float f5 = this.Q;
-        int i4 = eyb.h6;
-        ayb aybVar3 = this.a;
-        int u0 = eyb.u0(i4, aybVar3);
-        int u02 = eyb.u0(eyb.X5, aybVar3);
-        int u03 = eyb.u0(eyb.A6, aybVar3);
+        int i4 = gyb.h6;
+        cyb cybVar3 = this.a;
+        int u0 = gyb.u0(i4, cybVar3);
+        int u02 = gyb.u0(gyb.X5, cybVar3);
+        int u03 = gyb.u0(gyb.A6, cybVar3);
         boolean z2 = this.K.a == 2;
         Paint paint2 = this.w;
         mc4 mc4Var3 = this.T;
@@ -396,7 +396,7 @@ public final class pc4 extends View implements s06 {
         if (z2) {
             i = 0;
             l(f5, rectF2, mc4Var4.c, mc4Var3.c);
-            paint2.setColor(hp2.f(eyb.I.o() ? 0.1f : 0.06f, u02, u0));
+            paint2.setColor(hp2.f(gyb.I.o() ? 0.1f : 0.06f, u02, u0));
             canvas3.drawRoundRect(rectF2, bm.M(16.0f), bm.M(16.0f), paint2);
             this.G.rewind();
             this.G.addRoundRect(rectF2, bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
@@ -476,7 +476,7 @@ public final class pc4 extends View implements s06 {
                         canvas3 = canvas;
                         f((rectF2.right - bm.M(14.0f)) - this.c0, rectF2.centerY(), f2, -1, canvas3);
                         pc4Var = this;
-                        aybVar = aybVar3;
+                        cybVar = cybVar3;
                         rectF = rectF2;
                         paint = paint2;
                         mc4Var = mc4Var3;
@@ -516,7 +516,7 @@ public final class pc4 extends View implements s06 {
                                 float M4 = rectF6.left + bm.M(12.0f);
                                 float b2 = b(textPaint, rectF6.centerY());
                                 f4 = f8;
-                                aybVar = aybVar3;
+                                cybVar = cybVar3;
                                 paint = paint2;
                                 mc4Var2 = mc4Var4;
                                 rectF = rectF2;
@@ -526,7 +526,7 @@ public final class pc4 extends View implements s06 {
                             } else {
                                 f4 = f8;
                                 paint = paint2;
-                                aybVar = aybVar3;
+                                cybVar = cybVar3;
                                 mc4Var = mc4Var3;
                                 mc4Var2 = mc4Var4;
                                 rectF = rectF2;
@@ -535,7 +535,7 @@ public final class pc4 extends View implements s06 {
                             pc4Var.f(bm.M(16.0f) + rectF.left, rectF.centerY(), f4, -1, canvas3);
                         } else {
                             paint = paint2;
-                            aybVar = aybVar3;
+                            cybVar = cybVar3;
                             mc4Var = mc4Var3;
                             mc4Var2 = mc4Var4;
                             rectF = rectF2;
@@ -588,10 +588,10 @@ public final class pc4 extends View implements s06 {
                     float n5 = n(f5, 0.0f, 0.6f);
                     n = n(f5, 0.3f, 1.0f);
                     if (pc4Var.U != null || n5 >= 1.0f) {
-                        aybVar2 = aybVar;
+                        cybVar2 = cybVar;
                     } else {
-                        aybVar2 = aybVar;
-                        int u04 = eyb.u0(eyb.a9, aybVar2);
+                        cybVar2 = cybVar;
+                        int u04 = gyb.u0(gyb.a9, cybVar2);
                         TextPaint textPaint4 = pc4Var.f;
                         textPaint4.setColor(u04);
                         textPaint4.setAlpha((int) ((1.0f - n5) * 255.0f));
@@ -639,19 +639,19 @@ public final class pc4 extends View implements s06 {
                         if (!pc4Var.a() && pc4Var.K.b != 4) {
                             pc4Var.c(rectF, f5);
                             boolean z3 = pc4Var.K.a == 3;
-                            pc4Var.h(canvas2, rectF, z3 ? eyb.u0(eyb.xi, aybVar2) : hp2.o(u0, z ? 38 : 26), n2);
+                            pc4Var.h(canvas2, rectF, z3 ? gyb.u0(gyb.xi, cybVar2) : hp2.o(u0, z ? 38 : 26), n2);
                             if (rectF.height() > bm.M(20.0f)) {
                                 float centerX = rectF.centerX() - (pc4Var.c0 / 2.0f);
                                 float centerY = rectF.centerY();
                                 if (z3) {
-                                    u0 = eyb.u0(eyb.Bi, aybVar2);
+                                    u0 = gyb.u0(gyb.Bi, cybVar2);
                                 }
                                 pc4Var2 = pc4Var;
                                 pc4Var2.f(centerX, centerY, n2, u0, canvas2);
                                 if (!pc4Var2.N || z || pc4Var2.O) {
                                     return;
                                 }
-                                canvas.drawLine(bm.U1(mc4Var2.m, mc4Var.m, f5), pc4Var2.getHeight() - 1, pc4Var2.getWidth(), pc4Var2.getHeight() - 1, eyb.h0);
+                                canvas.drawLine(bm.U1(mc4Var2.m, mc4Var.m, f5), pc4Var2.getHeight() - 1, pc4Var2.getWidth(), pc4Var2.getHeight() - 1, gyb.h0);
                                 return;
                             }
                         }
@@ -665,13 +665,13 @@ public final class pc4 extends View implements s06 {
                 }
             }
             paint = paint2;
-            aybVar = aybVar3;
+            cybVar = cybVar3;
             mc4Var = mc4Var3;
             mc4Var2 = mc4Var4;
         } else {
             paint = paint2;
             mc4Var = mc4Var3;
-            aybVar = aybVar3;
+            cybVar = cybVar3;
             z = z2;
             mc4Var2 = mc4Var4;
         }
@@ -719,7 +719,7 @@ public final class pc4 extends View implements s06 {
         n = n(f5, 0.3f, 1.0f);
         if (pc4Var.U != null) {
         }
-        aybVar2 = aybVar;
+        cybVar2 = cybVar;
         if (pc4Var.V != null) {
             TextPaint textPaint52 = pc4Var.h;
             textPaint52.setColor(u03);
@@ -816,7 +816,7 @@ public final class pc4 extends View implements s06 {
             mc4Var2.o = M5;
             mc4Var2.n = M5;
             if (this.M) {
-                f3 = j(f4, 0.75f, sv7.W4) + f9;
+                f3 = j(f4, 0.75f, uv7.W4) + f9;
                 rectF3.set(f10, f9, f11, f3);
             } else {
                 rectF3.set(rectF5);
@@ -858,7 +858,7 @@ public final class pc4 extends View implements s06 {
             mc4Var2.k = bm.M(66.0f);
             mc4Var2.l = bm.M(33.0f);
             i3 = size;
-            rectF7.set(e37.x(14.0f, i3, r2), bm.M(8.0f), i3 - bm.M(14.0f), bm.M(8.0f) + r2);
+            rectF7.set(g37.x(14.0f, i3, r2), bm.M(8.0f), i3 - bm.M(14.0f), bm.M(8.0f) + r2);
             float M8 = bm.M(8.0f);
             mc4Var2.o = M8;
             mc4Var2.n = M8;
@@ -947,7 +947,7 @@ public final class pc4 extends View implements s06 {
     public final void p() {
         nc4 nc4Var = this.I;
         if (nc4Var != null) {
-            setProgress(((it7) nc4Var).F3.V.a);
+            setProgress(((kt7) nc4Var).F3.V.a);
         }
     }
 
@@ -973,7 +973,7 @@ public final class pc4 extends View implements s06 {
         invalidate();
     }
 
-    @Override // s06
+    @Override // u06
     public void setScrimHidden(boolean z) {
         if (this.P != z) {
             this.P = z;

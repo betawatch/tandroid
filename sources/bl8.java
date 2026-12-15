@@ -1,67 +1,90 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.transition.Fade;
-import android.transition.TransitionValues;
-import android.view.View;
-import android.view.ViewGroup;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.widget.FrameLayout;
+import java.io.File;
+import java.util.ArrayList;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class bl8 extends Fade {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ PhotoViewer d;
+public final class bl8 extends m56 {
+    public boolean T1;
+    public final /* synthetic */ PhotoViewer U1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bl8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
-        super(1);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                super(2);
-                break;
-            default:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                break;
-        }
+    public bl8(PhotoViewer photoViewer, Context context, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, nu6 nu6Var, ri8 ri8Var, cyb cybVar) {
+        super(context, activity, i, bitmap, bitmap2, i2, arrayList, nu6Var, ri8Var, cybVar);
+        this.U1 = photoViewer;
     }
 
-    @Override // android.transition.Fade, android.transition.Visibility
-    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 0:
-                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-                if (this.b && !this.c && view == this.d.R1) {
-                    onAppear.addListener(new c48(this, (byte) 16));
-                    ((ObjectAnimator) onAppear).addUpdateListener(new tf6(this, (byte) 14));
-                }
-                return onAppear;
-            default:
-                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-        }
+    @Override // m56
+    public final FrameLayout getCaptionsBulletinContainer() {
+        return this.U1.f0;
     }
 
-    @Override // android.transition.Fade, android.transition.Visibility
-    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 1:
-                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-                if (!this.b && this.c && view == this.d.R1) {
-                    onDisappear.addListener(new c48(this, (byte) 17));
-                    ((ObjectAnimator) onDisappear).addUpdateListener(new tf6(this, (byte) 15));
+    @Override // m56
+    public final long getCaptionsTrimEnd() {
+        fk8 fk8Var = this.U1.Z7;
+        if (fk8Var == null) {
+            return 0L;
+        }
+        return (long) (fk8Var.getRightProgress() * r3.z0());
+    }
+
+    @Override // m56
+    public final long getCaptionsTrimStart() {
+        fk8 fk8Var = this.U1.Z7;
+        if (fk8Var == null) {
+            return 0L;
+        }
+        return (long) (fk8Var.getLeftProgress() * r3.z0());
+    }
+
+    @Override // m56
+    public final File getCaptionsVideoFile() {
+        int i;
+        PhotoViewer photoViewer = this.U1;
+        if (!photoViewer.s1 || photoViewer.d5 == null || (i = photoViewer.d2) == 1 || i == 11) {
+            return null;
+        }
+        return new File(photoViewer.d5);
+    }
+
+    @Override // m56
+    public final long getCaptionsVideoPosition() {
+        xpc xpcVar = this.U1.G2;
+        if (xpcVar != null) {
+            return xpcVar.S();
+        }
+        return 0L;
+    }
+
+    @Override // m56
+    public final int getPKeyboardHeight() {
+        g46 g46Var = this.U1.L1;
+        if (g46Var != null) {
+            return g46Var.l;
+        }
+        return 0;
+    }
+
+    @Override // m56
+    public final void k0(boolean z) {
+        PhotoViewer photoViewer = this.U1;
+        if (photoViewer.G2 != null) {
+            photoViewer.H2 = false;
+            photoViewer.m();
+            if (z) {
+                photoViewer.G2.f0();
+            } else {
+                if (photoViewer.T0()) {
+                    return;
                 }
-                return onDisappear;
-            default:
-                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                photoViewer.G2.g0();
+            }
         }
     }
 }

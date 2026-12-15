@@ -9,7 +9,7 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class qi3 extends rg0 {
     public boolean E;
@@ -43,7 +43,7 @@ public final class qi3 extends rg0 {
         Canvas canvas2;
         if (this.G) {
             canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), eyb.r0);
+            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), gyb.r0);
         } else {
             canvas2 = canvas;
         }
@@ -64,10 +64,10 @@ public final class qi3 extends rg0 {
             canvas2.restore();
         }
         if (this.E) {
-            rg0.r(this.s, bm.M(16.5f), eyb.c1);
-            rg0.r(this.s, bm.M(16.5f), eyb.g1);
-            eyb.c1.draw(canvas2);
-            eyb.g1.draw(canvas2);
+            rg0.r(this.s, bm.M(16.5f), gyb.c1);
+            rg0.r(this.s, bm.M(16.5f), gyb.g1);
+            gyb.c1.draw(canvas2);
+            gyb.g1.draw(canvas2);
         }
         this.f.h(canvas2, null);
     }
@@ -139,14 +139,14 @@ public final class qi3 extends rg0 {
         int i5 = this.H;
         ImageReceiver imageReceiver = this.f;
         ad0 ad0Var = this.h;
-        TextPaint textPaint = eyb.y0[0];
-        TextPaint textPaint2 = eyb.C0[0];
+        TextPaint textPaint = gyb.y0[0];
+        TextPaint textPaint2 = gyb.C0[0];
         this.E = false;
         TLRPC.RecentMeUrl recentMeUrl = this.e;
         if (recentMeUrl instanceof TLRPC.TL_recentMeUrlChat) {
-            TLRPC.Chat M0 = mj7.s1(i5).M0(Long.valueOf(this.e.chat_id));
+            TLRPC.Chat M0 = oj7.s1(i5).M0(Long.valueOf(this.e.chat_id));
             this.E = M0.verified;
-            if (ii6.a0) {
+            if (ki6.a0) {
                 getMeasuredWidth();
                 bm.M(bm.C);
                 this.n = bm.M(14.0f);
@@ -159,7 +159,7 @@ public final class qi3 extends rg0 {
         } else {
             if (!(recentMeUrl instanceof TLRPC.TL_recentMeUrlUser)) {
                 if (recentMeUrl instanceof TLRPC.TL_recentMeUrlStickerSet) {
-                    if (ii6.a0) {
+                    if (ki6.a0) {
                         this.n = bm.M(14.0f);
                     } else {
                         this.n = bm.M(bm.C);
@@ -167,12 +167,12 @@ public final class qi3 extends rg0 {
                     String str3 = this.e.set.set.title;
                     ad0Var.j(5L, str3, null, null);
                     str = null;
-                    imageReceiver.d0(tt5.b(this.e.set.cover), null, ad0Var, null, this.e, 0);
+                    imageReceiver.d0(vt5.b(this.e.set.cover), null, ad0Var, null, this.e, 0);
                     str2 = str3;
                 } else {
                     str = null;
                     if (recentMeUrl instanceof TLRPC.TL_recentMeUrlChatInvite) {
-                        if (ii6.a0) {
+                        if (ki6.a0) {
                             this.n = bm.M(14.0f);
                         } else {
                             this.n = bm.M(bm.C);
@@ -189,10 +189,10 @@ public final class qi3 extends rg0 {
                         } else {
                             String str4 = chatInvite.title;
                             ad0Var.j(5L, str4, null, null);
-                            imageReceiver.d0(tt5.i(xf4.x(this.e.chat_invite.photo.sizes, 50, false, null, false), this.e.chat_invite.photo), "50_50", ad0Var, null, this.e, 0);
+                            imageReceiver.d0(vt5.i(xf4.x(this.e.chat_invite.photo.sizes, 50, false, null, false), this.e.chat_invite.photo), "50_50", ad0Var, null, this.e, 0);
                             str2 = str4;
                         }
-                        if (ii6.a0) {
+                        if (ki6.a0) {
                             getMeasuredWidth();
                             bm.M(bm.C);
                             this.n = bm.M(14.0f);
@@ -200,7 +200,7 @@ public final class qi3 extends rg0 {
                             this.n = bm.M(bm.C + 4);
                         }
                     } else if (recentMeUrl instanceof TLRPC.TL_recentMeUrlUnknown) {
-                        if (ii6.a0) {
+                        if (ki6.a0) {
                             this.n = bm.M(14.0f);
                         } else {
                             this.n = bm.M(bm.C);
@@ -212,11 +212,11 @@ public final class qi3 extends rg0 {
                         str2 = "";
                     }
                 }
-                String str5 = mj7.s1(i5).P2 + "/" + this.e.url;
+                String str5 = oj7.s1(i5).P2 + "/" + this.e.url;
                 if (TextUtils.isEmpty(str2)) {
-                    str2 = ii6.M0(2131749049, str);
+                    str2 = ki6.M0(2131749049, str);
                 }
-                if (ii6.a0) {
+                if (ki6.a0) {
                     measuredWidth = getMeasuredWidth() - this.n;
                     M = bm.M(14.0f);
                 } else {
@@ -225,9 +225,9 @@ public final class qi3 extends rg0 {
                 }
                 int i6 = measuredWidth - M;
                 if (this.E) {
-                    int intrinsicWidth = eyb.c1.getIntrinsicWidth() + bm.M(6.0f);
+                    int intrinsicWidth = gyb.c1.getIntrinsicWidth() + bm.M(6.0f);
                     i6 -= intrinsicWidth;
-                    if (ii6.a0) {
+                    if (ki6.a0) {
                         this.n += intrinsicWidth;
                     }
                 }
@@ -239,7 +239,7 @@ public final class qi3 extends rg0 {
                 int measuredWidth3 = getMeasuredWidth();
                 byte b = bm.C;
                 int M2 = measuredWidth3 - bm.M(b + 16);
-                if (ii6.a0) {
+                if (ki6.a0) {
                     this.x = bm.M(16.0f);
                     measuredWidth2 = getMeasuredWidth() - bm.M(bm.R1() ? 65.0f : 61.0f);
                 } else {
@@ -250,7 +250,7 @@ public final class qi3 extends rg0 {
                 int max2 = Math.max(bm.M(12.0f), M2);
                 int i8 = max2;
                 this.y = new StaticLayout(TextUtils.ellipsize(str5, textPaint3, max2 - bm.M(12.0f), TextUtils.TruncateAt.END), textPaint3, max2, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                z2 = ii6.a0;
+                z2 = ki6.a0;
                 StaticLayout staticLayout = this.r;
                 if (z2) {
                     if (staticLayout != null && staticLayout.getLineCount() > 0) {
@@ -282,7 +282,7 @@ public final class qi3 extends rg0 {
                     float lineLeft = this.r.getLineLeft(0);
                     double ceil3 = Math.ceil(this.r.getLineWidth(0));
                     if (this.E) {
-                        this.s = (int) ((((i7 - ceil3) + this.n) - bm.M(6.0f)) - eyb.c1.getIntrinsicWidth());
+                        this.s = (int) ((((i7 - ceil3) + this.n) - bm.M(6.0f)) - gyb.c1.getIntrinsicWidth());
                     }
                     if (lineLeft == 0.0f) {
                         double d3 = i7;
@@ -303,15 +303,15 @@ public final class qi3 extends rg0 {
                 }
                 return;
             }
-            TLRPC.User X1 = mj7.s1(i5).X1(Long.valueOf(this.e.user_id));
-            if (ii6.a0) {
+            TLRPC.User X1 = oj7.s1(i5).X1(Long.valueOf(this.e.user_id));
+            if (ki6.a0) {
                 this.n = bm.M(14.0f);
             } else {
                 this.n = bm.M(bm.C);
             }
             if (X1 != null) {
                 if (X1.bot) {
-                    if (ii6.a0) {
+                    if (ki6.a0) {
                         getMeasuredWidth();
                         bm.M(bm.C);
                         this.n = bm.M(14.0f);
@@ -321,15 +321,15 @@ public final class qi3 extends rg0 {
                 }
                 this.E = X1.verified;
             }
-            str2 = tlc.r(X1);
+            str2 = wlc.r(X1);
             ad0Var.q(X1);
             imageReceiver.U(X1, ad0Var, this.e);
         }
         str = null;
-        String str52 = mj7.s1(i5).P2 + "/" + this.e.url;
+        String str52 = oj7.s1(i5).P2 + "/" + this.e.url;
         if (TextUtils.isEmpty(str2)) {
         }
-        if (ii6.a0) {
+        if (ki6.a0) {
         }
         int i62 = measuredWidth - M;
         if (this.E) {
@@ -342,13 +342,13 @@ public final class qi3 extends rg0 {
         int measuredWidth32 = getMeasuredWidth();
         byte b2 = bm.C;
         int M22 = measuredWidth32 - bm.M(b2 + 16);
-        if (ii6.a0) {
+        if (ki6.a0) {
         }
         imageReceiver.i0(measuredWidth2, this.F, bm.M(52.0f), bm.M(52.0f));
         int max22 = Math.max(bm.M(12.0f), M22);
         int i82 = max22;
         this.y = new StaticLayout(TextUtils.ellipsize(str52, textPaint32, max22 - bm.M(12.0f), TextUtils.TruncateAt.END), textPaint32, max22, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        z2 = ii6.a0;
+        z2 = ki6.a0;
         StaticLayout staticLayout4 = this.r;
         if (z2) {
         }

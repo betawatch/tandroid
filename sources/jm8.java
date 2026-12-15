@@ -1,75 +1,44 @@
 // default package
 
-import android.webkit.JavascriptInterface;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class jm8 {
-    public final /* synthetic */ gl8 a;
+public final /* synthetic */ class jm8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lm8 b;
 
-    public jm8(gl8 gl8Var) {
-        this.a = gl8Var;
+    public /* synthetic */ jm8(lm8 lm8Var, byte b) {
+        this.a = b;
+        this.b = lm8Var;
     }
 
-    @JavascriptInterface
-    public void onPlayerError(String str) {
-        bm.f3(new ki7(this, Integer.parseInt(str), (byte) 11));
-    }
-
-    @JavascriptInterface
-    public void onPlayerLoaded() {
-        bm.f3(new hm8(this, (byte) 0));
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyBufferedPosition(float f) {
-        this.a.K = f;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyCurrentPosition(int i) {
-        this.a.J = i * 1000;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyDuration(int i) {
-        gl8 gl8Var = this.a;
-        gl8Var.I = i * 1000;
-        String str = gl8Var.s;
-        if (str != null) {
-            gl8Var.g(str);
-            gl8Var.s = null;
-        }
-    }
-
-    @JavascriptInterface
-    public void onPlayerStateChange(String str) {
-        int i;
-        int parseInt = Integer.parseInt(str);
-        gl8 gl8Var = this.a;
-        boolean z = gl8Var.H;
-        boolean z2 = false;
-        byte b = 1;
-        gl8Var.H = parseInt == 1 || parseInt == 3;
-        gl8Var.a(z);
-        if (parseInt != 0) {
-            if (parseInt != 1) {
-                i = 2;
-                if (parseInt == 2) {
-                    i = 3;
-                } else if (parseInt != 3) {
-                    i = 1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        lm8 lm8Var = this.b;
+        switch (b) {
+            case 0:
+                jl8 jl8Var = lm8Var.a;
+                RadialProgressView radialProgressView = jl8Var.n;
+                c8 c8Var = jl8Var.r;
+                radialProgressView.setVisibility(4);
+                if (jl8Var.G) {
+                    jl8Var.G = false;
+                    jl8Var.setPlaybackSpeed(jl8Var.F);
                 }
-            } else {
-                i = 3;
-            }
-            z2 = true;
-        } else {
-            i = 4;
+                c8Var.setEnabled(true);
+                c8Var.setAlpha(1.0f);
+                PhotoViewer photoViewer = jl8Var.b;
+                if (photoViewer != null) {
+                    photoViewer.s();
+                    break;
+                }
+                break;
+            default:
+                lm8Var.a.h.setVisibility(4);
+                break;
         }
-        if (i == 3 && gl8Var.h.getVisibility() != 4) {
-            bm.g3(new hm8(this, b), 300L);
-        }
-        bm.f3(new by6(this, z2, i, b));
     }
 }

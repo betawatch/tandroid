@@ -10,7 +10,7 @@ import android.util.Property;
 import android.view.View;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class j7 extends Visibility {
     public final /* synthetic */ byte a;
@@ -50,17 +50,17 @@ public final class j7 extends Visibility {
                 return animatorSet4;
             case 4:
                 ObjectAnimator ofPropertyValuesHolder = ObjectAnimator.ofPropertyValuesHolder(view, PropertyValuesHolder.ofFloat((Property<?, Float>) View.TRANSLATION_Y, bm.M(100.0f), 0.0f), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_Y, 0.0f, 1.0f), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_X, 0.0f, 1.0f));
-                if (view instanceof wwc) {
+                if (view instanceof ywc) {
                     view.setTranslationY(bm.M(100.0f));
                     view.setScaleX(0.0f);
                     view.setScaleY(0.0f);
-                    ofPropertyValuesHolder.setStartDelay(((wwc) view).G);
+                    ofPropertyValuesHolder.setStartDelay(((ywc) view).G);
                 }
-                if (view instanceof rxc) {
+                if (view instanceof txc) {
                     view.setTranslationY(bm.M(100.0f));
                     view.setScaleX(0.0f);
                     view.setScaleY(0.0f);
-                    ofPropertyValuesHolder.setStartDelay(((rxc) view).f);
+                    ofPropertyValuesHolder.setStartDelay(((txc) view).f);
                 }
                 return ofPropertyValuesHolder;
             default:
@@ -107,8 +107,8 @@ public final class j7 extends Visibility {
                 return ObjectAnimator.ofPropertyValuesHolder(view, PropertyValuesHolder.ofFloat((Property<?, Float>) View.TRANSLATION_Y, view.getTranslationY(), bm.M(100.0f)), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_Y, view.getScaleY(), 0.0f), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_X, view.getScaleX(), 0.0f));
             default:
                 AnimatorSet animatorSet5 = new AnimatorSet();
-                if (view instanceof kvc) {
-                    ((kvc) view).d = true;
+                if (view instanceof mvc) {
+                    ((mvc) view).d = true;
                 }
                 animatorSet5.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 0.7f, 0.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_X, 1.0f, 0.6f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, 1.0f, 0.6f));
                 animatorSet5.setInterpolator(f73.f);

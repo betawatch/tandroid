@@ -1,25 +1,49 @@
 // default package
 
-import android.graphics.SurfaceTexture;
+import android.net.Uri;
+import java.util.Map;
+import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public interface tpc {
-    void onError(vpc vpcVar, Exception exc);
+public final class tpc implements ca3 {
+    public final ExtendedDefaultDataSource a;
+    public final long b;
 
-    void onRenderedFirstFrame();
+    public tpc(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
+        this.a = extendedDefaultDataSource;
+        this.b = j;
+    }
 
-    void onRenderedFirstFrame(ok okVar);
+    @Override // ca3
+    public final void addTransferListener(fdc fdcVar) {
+        this.a.addTransferListener(fdcVar);
+    }
 
-    void onSeekFinished(ok okVar);
+    @Override // ca3
+    public final void close() {
+        this.a.close();
+    }
 
-    void onSeekStarted(ok okVar);
+    @Override // ca3
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
 
-    void onStateChanged(boolean z, int i);
+    @Override // ca3
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
 
-    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
+    @Override // ca3
+    public final long open(ia3 ia3Var) {
+        ha3 a = ia3Var.a();
+        a.e = ia3Var.e + this.b;
+        return this.a.open(a.a());
+    }
 
-    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
-
-    void onVideoSizeChanged(int i, int i2, int i3, float f);
+    @Override // u93
+    public final int read(byte[] bArr, int i, int i2) {
+        return this.a.read(bArr, i, i2);
+    }
 }

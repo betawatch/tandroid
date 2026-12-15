@@ -19,9 +19,9 @@ import org.telegram.ui.Components.Switch;
 import org.telegram.ui.DataAutoDownloadActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u implements sf9 {
+public final /* synthetic */ class u implements uf9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -48,7 +48,7 @@ public final /* synthetic */ class u implements sf9 {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // sf9
+    @Override // uf9
     public final void c(int i, View view) {
         TLRPC.InputStickerSet tL_inputStickerSetShortName;
         TLRPC.StickerSet stickerSet;
@@ -56,7 +56,7 @@ public final /* synthetic */ class u implements sf9 {
         TLRPC.Chat chat;
         String M0;
         String a0;
-        fub fubVar;
+        wrb wrbVar;
         a13 a13Var;
         a aVar;
         TLRPC.Document document;
@@ -94,20 +94,20 @@ public final /* synthetic */ class u implements sf9 {
                         TLRPC.GlobalPrivacySettings globalPrivacySettings = btVar.d;
                         boolean z = !globalPrivacySettings.keep_archived_unmuted;
                         globalPrivacySettings.keep_archived_unmuted = z;
-                        ((cvb) view).setChecked(z);
+                        ((evb) view).setChecked(z);
                         btVar.c = true;
                         break;
                     } else if (b3 == 4) {
                         TLRPC.GlobalPrivacySettings globalPrivacySettings2 = btVar.d;
                         boolean z2 = !globalPrivacySettings2.keep_archived_folders;
                         globalPrivacySettings2.keep_archived_folders = z2;
-                        ((cvb) view).setChecked(z2);
+                        ((evb) view).setChecked(z2);
                         btVar.c = true;
                         break;
                     } else if (b3 == 7) {
                         if (!btVar.getUserConfig().p() && !btVar.getMessagesController().n4.U0.f && !btVar.d.archive_and_mute_new_noncontact_peers) {
                             w31 w31Var = new w31(btVar.getParentActivity(), btVar.getResourceProvider());
-                            w31Var.b.setText(bm.Q2(ii6.M0(2131743424, null), eyb.pj, 0, new c1(btVar, (byte) 19), null));
+                            w31Var.b.setText(bm.Q2(ki6.M0(2131743424, null), gyb.pj, 0, new c1(btVar, (byte) 19), null));
                             w31Var.b.setSingleLine(false);
                             w31Var.b.setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
                             w31Var.a.setImageResource(R.drawable.msg_settings_premium);
@@ -121,7 +121,7 @@ public final /* synthetic */ class u implements sf9 {
                             TLRPC.GlobalPrivacySettings globalPrivacySettings3 = btVar.d;
                             boolean z3 = !globalPrivacySettings3.archive_and_mute_new_noncontact_peers;
                             globalPrivacySettings3.archive_and_mute_new_noncontact_peers = z3;
-                            ((cvb) view).setChecked(z3);
+                            ((evb) view).setChecked(z3);
                             btVar.c = true;
                             break;
                         }
@@ -143,19 +143,19 @@ public final /* synthetic */ class u implements sf9 {
                     }
                     TLRPC.InputStickerSet inputStickerSet = tL_inputStickerSetShortName;
                     inputStickerSet.access_hash = stickerSet.access_hash;
-                    qeb qebVar = new qeb(gtVar.getParentActivity(), gtVar, inputStickerSet, null, null, null);
-                    qebVar.S1 = new et(gtVar, view, stickerSetCovered);
-                    gtVar.showDialog(qebVar);
+                    seb sebVar = new seb(gtVar.getParentActivity(), gtVar, inputStickerSet, null, null, null);
+                    sebVar.S1 = new et(gtVar, view, stickerSetCovered);
+                    gtVar.showDialog(sebVar);
                     break;
                 }
                 break;
             case 5:
-                jy9 jy9Var = (jy9) this.b;
+                ly9 ly9Var = (ly9) this.b;
                 if (i == 1) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(jy9Var.getParentActivity());
-                    alertDialog$Builder.a.S = ii6.M0(2131753907, null);
-                    alertDialog$Builder.e(new CharSequence[]{ii6.M0(2131753906, null), ii6.M0(2131753905, null)}, new y30(jy9Var, b2));
-                    jy9Var.showDialog(alertDialog$Builder.a);
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ly9Var.getParentActivity());
+                    alertDialog$Builder.a.S = ki6.M0(2131753907, null);
+                    alertDialog$Builder.e(new CharSequence[]{ki6.M0(2131753906, null), ki6.M0(2131753905, null)}, new y30(ly9Var, b2));
+                    ly9Var.showDialog(alertDialog$Builder.a);
                     break;
                 }
                 break;
@@ -238,14 +238,14 @@ public final /* synthetic */ class u implements sf9 {
                     linearLayout.setPadding(0, bm.M(8.0f), 0, 0);
                     linearLayout.addView(mc0Var);
                     FrameLayout frameLayout = new FrameLayout(xc0Var.getParentActivity());
-                    frameLayout.setBackground(wxb.f(eyb.xi, 8.0f));
+                    frameLayout.setBackground(yxb.f(gyb.xi, 8.0f));
                     TextView textView = new TextView(xc0Var.getParentActivity());
                     zu2.p(14.0f, 1, 2131745172, textView, null);
                     textView.setGravity(17);
                     textView.setTypeface(bm.o());
-                    gzb.X(textView, eyb.Bi, null);
-                    frameLayout.addView(textView, j3f.e(-2, -2, 17));
-                    linearLayout.addView(frameLayout, j3f.d(-1, 48.0f, 0, 16.0f, -8.0f, 16.0f, 16.0f));
+                    izb.X(textView, gyb.Bi, null);
+                    frameLayout.addView(textView, l3f.e(-2, -2, 17));
+                    linearLayout.addView(frameLayout, l3f.d(-1, 48.0f, 0, 16.0f, -8.0f, 16.0f, 16.0f));
                     frameLayout.setOnClickListener(new t(xc0Var, zArr, (byte) 22));
                     kc0 kc0Var2 = xc0Var.R;
                     kc0Var2.N = linearLayout;
@@ -258,29 +258,29 @@ public final /* synthetic */ class u implements sf9 {
                 break;
             case 7:
                 ps0 ps0Var = (ps0) this.b;
-                lpa lpaVar = ps0Var.a0;
-                e eVar = lpaVar.a;
-                if (view instanceof usa) {
-                    bb7 messageObject = ((usa) view).getMessageObject();
-                    if (lpaVar.H.F1) {
-                        if (lpaVar.c(messageObject)) {
-                            lpaVar.g(messageObject);
+                npa npaVar = ps0Var.a0;
+                e eVar = npaVar.a;
+                if (view instanceof wsa) {
+                    db7 messageObject = ((wsa) view).getMessageObject();
+                    if (npaVar.H.F1) {
+                        if (npaVar.c(messageObject)) {
+                            npaVar.g(messageObject);
                             break;
                         } else {
-                            lpaVar.e(messageObject);
+                            npaVar.e(messageObject);
                             break;
                         }
                     } else {
-                        qmb orCreateStoryViewer = eVar.getOrCreateStoryViewer();
+                        smb orCreateStoryViewer = eVar.getOrCreateStoryViewer();
                         Context context = ps0Var.getContext();
                         int f1 = messageObject.f1();
-                        pfb pfbVar = ps0Var.a;
-                        kgb a = kgb.a(ps0Var.f);
+                        rfb rfbVar = ps0Var.a;
+                        mgb a = mgb.a(ps0Var.f);
                         if ((eVar instanceof ProfileActivity) && ((ProfileActivity) eVar).s1) {
                             b2 = bm.M(68.0f);
                         }
                         a.s += b2;
-                        orCreateStoryViewer.G(context, f1, pfbVar, a);
+                        orCreateStoryViewer.G(context, f1, rfbVar, a);
                         break;
                     }
                 }
@@ -288,18 +288,18 @@ public final /* synthetic */ class u implements sf9 {
             case 8:
                 gj1 gj1Var = (gj1) this.b;
                 ArrayList arrayList = gj1Var.c;
-                uyb uybVar = gj1Var.d;
+                wyb wybVar = gj1Var.d;
                 if (i >= 0 && i < arrayList.size()) {
                     ug2 ug2Var = (ug2) arrayList.get(i);
                     gj1Var.a(ug2Var.a(), true);
-                    if (view.getLeft() < bm.M(24.0f) + uybVar.getPaddingLeft()) {
-                        uybVar.B0(-((bm.M(48.0f) + uybVar.getPaddingLeft()) - view.getLeft()), 0, null);
-                    } else if (view.getWidth() + view.getLeft() > (uybVar.getMeasuredWidth() - uybVar.getPaddingRight()) - bm.M(24.0f)) {
-                        uybVar.B0(qs9.f(48.0f, uybVar.getMeasuredWidth() - uybVar.getPaddingRight(), view.getWidth() + view.getLeft()), 0, null);
+                    if (view.getLeft() < bm.M(24.0f) + wybVar.getPaddingLeft()) {
+                        wybVar.B0(-((bm.M(48.0f) + wybVar.getPaddingLeft()) - view.getLeft()), 0, null);
+                    } else if (view.getWidth() + view.getLeft() > (wybVar.getMeasuredWidth() - wybVar.getPaddingRight()) - bm.M(24.0f)) {
+                        wybVar.B0(ss9.f(48.0f, wybVar.getMeasuredWidth() - wybVar.getPaddingRight(), view.getWidth() + view.getLeft()), 0, null);
                     }
-                    zmc zmcVar = gj1Var.r;
-                    if (zmcVar != null) {
-                        zmcVar.a(ug2Var.a());
+                    cnc cncVar = gj1Var.r;
+                    if (cncVar != null) {
+                        cncVar.a(ug2Var.a());
                         break;
                     }
                 }
@@ -308,7 +308,7 @@ public final /* synthetic */ class u implements sf9 {
                 a92 a92Var = (a92) this.b;
                 x82 x82Var = a92Var.O;
                 b32 b32Var = a92Var.d;
-                jg9 adapter = a92Var.L.getAdapter();
+                lg9 adapter = a92Var.L.getAdapter();
                 y82 y82Var = a92Var.P;
                 if (adapter == y82Var) {
                     ArrayList arrayList2 = y82Var.d;
@@ -323,13 +323,13 @@ public final /* synthetic */ class u implements sf9 {
                         obj = x82Var.O(S, Q);
                     }
                 }
-                if (obj instanceof da9) {
-                    if (glc.h(b32Var.N2).p()) {
-                        da9 da9Var = (da9) obj;
-                        dk.X(b32Var.N2, b32Var.k0(), da9Var.a(), new ux1((Object) a92Var, (Object) da9Var, (byte) 6));
+                if (obj instanceof fa9) {
+                    if (ilc.h(b32Var.N2).p()) {
+                        fa9 fa9Var = (fa9) obj;
+                        dk.X(b32Var.N2, b32Var.k0(), fa9Var.a(), new ux1((Object) a92Var, (Object) fa9Var, (byte) 6));
                         break;
                     } else if (b32Var.k1 != null) {
-                        new st8(b32Var.k1, a92Var.getContext(), b32Var.N2, true, 31, false, null).show();
+                        new ut8(b32Var.k1, a92Var.getContext(), b32Var.N2, true, 31, false, null).show();
                         break;
                     }
                 }
@@ -338,7 +338,7 @@ public final /* synthetic */ class u implements sf9 {
                 pc2 pc2Var = (pc2) this.b;
                 boolean z4 = pc2Var.s;
                 if (pc2Var.getParentActivity() != null) {
-                    jg9 adapter2 = pc2Var.b.getAdapter();
+                    lg9 adapter2 = pc2Var.b.getAdapter();
                     oc2 oc2Var = pc2Var.e;
                     if (adapter2 == oc2Var) {
                         chat = (TLRPC.Chat) oc2Var.d.get(i);
@@ -362,21 +362,21 @@ public final /* synthetic */ class u implements sf9 {
                                 TLRPC.Chat chat2 = (TLRPC.Chat) pc2Var.w.get(0);
                                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(pc2Var.getParentActivity());
                                 if (z4) {
-                                    M0 = ii6.M0(2131751330, null);
-                                    a0 = ii6.a0("DiscussionUnlinkChannelAlert", null, 2131751331, chat2.title);
+                                    M0 = ki6.M0(2131751330, null);
+                                    a0 = ki6.a0("DiscussionUnlinkChannelAlert", null, 2131751331, chat2.title);
                                 } else {
-                                    M0 = ii6.M0(2131751332, null);
-                                    a0 = ii6.a0("DiscussionUnlinkGroupAlert", null, 2131751329, chat2.title);
+                                    M0 = ki6.M0(2131751332, null);
+                                    a0 = ki6.a0("DiscussionUnlinkGroupAlert", null, 2131751329, chat2.title);
                                 }
                                 alertDialog$Builder2.a.S = M0;
                                 alertDialog$Builder2.a.U = bm.V2(a0);
-                                alertDialog$Builder2.j(ii6.M0(2131751333, null), new ff1((Object) pc2Var, (byte) 22));
-                                alertDialog$Builder2.g(ii6.M0(2131752564, null), null);
+                                alertDialog$Builder2.j(ki6.M0(2131751333, null), new ff1((Object) pc2Var, (byte) 22));
+                                alertDialog$Builder2.g(ki6.M0(2131752564, null), null);
                                 de deVar = alertDialog$Builder2.a;
                                 pc2Var.showDialog(deVar);
                                 TextView textView2 = (TextView) deVar.d(-1);
                                 if (textView2 != null) {
-                                    gzb.X(textView2, eyb.k7, null);
+                                    izb.X(textView2, gyb.k7, null);
                                     break;
                                 }
                             }
@@ -386,11 +386,11 @@ public final /* synthetic */ class u implements sf9 {
                             bundle2.putInt("chatType", 4);
                             TLRPC.Chat chat3 = pc2Var.f;
                             if (chat3 != null) {
-                                bundle2.putString("title", ii6.a0("GroupCreateDiscussionDefaultName", null, 2131749175, chat3.title));
+                                bundle2.putString("title", ki6.a0("GroupCreateDiscussionDefaultName", null, 2131749175, chat3.title));
                             }
-                            hj5 hj5Var = new hj5(bundle2);
-                            hj5Var.X = new gc2(pc2Var);
-                            pc2Var.presentFragment(hj5Var);
+                            jj5 jj5Var = new jj5(bundle2);
+                            jj5Var.X = new gc2(pc2Var);
+                            pc2Var.presentFragment(jj5Var);
                             break;
                         }
                     }
@@ -431,22 +431,22 @@ public final /* synthetic */ class u implements sf9 {
                 break;
             case 12:
                 vg2 vg2Var = (vg2) this.b;
-                eg9 eg9Var = vg2Var.r1;
+                gg9 gg9Var = vg2Var.r1;
                 tg2 tg2Var = vg2Var.m1;
                 if (tg2Var.d.get(i) != vg2Var.B1 && vg2Var.G1 == null) {
                     vg2Var.B1 = (ug2) tg2Var.d.get(i);
                     vg2Var.H0();
                     tg2Var.E(i);
                     vg2Var.b.postDelayed(new pg0(vg2Var, i, b), 100L);
-                    for (int i12 = 0; i12 < eg9Var.getChildCount(); i12++) {
-                        j1c j1cVar = (j1c) eg9Var.getChildAt(i12);
-                        if (j1cVar != view && (fubVar = j1cVar.K) != null) {
-                            bm.r(fubVar);
-                            j1cVar.K.run();
+                    for (int i12 = 0; i12 < gg9Var.getChildCount(); i12++) {
+                        l1c l1cVar = (l1c) gg9Var.getChildAt(i12);
+                        if (l1cVar != view && (wrbVar = l1cVar.K) != null) {
+                            bm.r(wrbVar);
+                            l1cVar.K.run();
                         }
                     }
                     if (!((ug2) tg2Var.d.get(i)).a.a) {
-                        ((j1c) view).e();
+                        ((l1c) view).e();
                     }
                     vg2Var.P0(true);
                     break;
@@ -454,7 +454,7 @@ public final /* synthetic */ class u implements sf9 {
                 break;
             case 13:
                 ni2 ni2Var = (ni2) this.b;
-                iic G = ni2Var.V1.G(i - 1);
+                kic G = ni2Var.V1.G(i - 1);
                 if (G != null) {
                     d61 d61Var = ni2Var.Q1;
                     if (!d61Var.h(G)) {
@@ -479,9 +479,9 @@ public final /* synthetic */ class u implements sf9 {
                 }
                 break;
             case 14:
-                zmc zmcVar2 = ((qn2) this.b).c;
-                if (zmcVar2 != null) {
-                    zmcVar2.a((mn2) mn2.a().get(i));
+                cnc cncVar2 = ((qn2) this.b).c;
+                if (cncVar2 != null) {
+                    cncVar2.a((mn2) mn2.a().get(i));
                     break;
                 }
                 break;
@@ -505,7 +505,7 @@ public final /* synthetic */ class u implements sf9 {
                     reactionsWindow.d();
                 }
                 if (stickerSetCovered2 instanceof TLRPC.TL_stickerSetNoCovered) {
-                    web.c(null, iz2Var.c0, iz2Var.z.getContext(), new la2(ez2Var, (byte) 12));
+                    yeb.c(null, iz2Var.c0, iz2Var.z.getContext(), new la2(ez2Var, (byte) 12));
                     break;
                 } else {
                     gz2 gz2Var = iz2Var.l;
@@ -541,16 +541,16 @@ public final /* synthetic */ class u implements sf9 {
                 break;
             case 18:
                 a43 a43Var = (a43) this.b;
-                eg9 eg9Var2 = a43Var.j1;
+                gg9 gg9Var2 = a43Var.j1;
                 if (i > 3) {
                     a43Var.U1 = (TLRPC.Peer) a43Var.P1.get(i - 4);
-                    if (view instanceof kj5) {
-                        ((kj5) view).c(true, true);
+                    if (view instanceof mj5) {
+                        ((mj5) view).c(true, true);
                     }
-                    for (int i16 = 0; i16 < eg9Var2.getChildCount(); i16++) {
-                        View childAt = eg9Var2.getChildAt(i16);
-                        if (childAt != view && (childAt instanceof kj5)) {
-                            ((kj5) childAt).c(false, true);
+                    for (int i16 = 0; i16 < gg9Var2.getChildCount(); i16++) {
+                        View childAt = gg9Var2.getChildAt(i16);
+                        if (childAt != view && (childAt instanceof mj5)) {
+                            ((mj5) childAt).c(false, true);
                         }
                     }
                     break;
@@ -561,17 +561,17 @@ public final /* synthetic */ class u implements sf9 {
                 ArrayList arrayList6 = sb3Var.l3;
                 vb3 vb3Var = sb3Var.x3;
                 if (!(view instanceof lb3) || i < 0 || i >= arrayList6.size()) {
-                    if (view instanceof yub) {
+                    if (view instanceof avb) {
                         AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(vb3Var.getParentActivity());
-                        alertDialog$Builder3.a.S = ii6.M0(2131745728, null);
-                        alertDialog$Builder3.a.U = ii6.M0(2131745729, null);
-                        alertDialog$Builder3.j(ii6.M0(2131745757, null), new ob3(sb3Var));
-                        alertDialog$Builder3.g(ii6.M0(2131752564, null), null);
+                        alertDialog$Builder3.a.S = ki6.M0(2131745728, null);
+                        alertDialog$Builder3.a.U = ki6.M0(2131745729, null);
+                        alertDialog$Builder3.j(ki6.M0(2131745757, null), new ob3(sb3Var));
+                        alertDialog$Builder3.g(ki6.M0(2131752564, null), null);
                         de deVar2 = alertDialog$Builder3.a;
                         vb3Var.showDialog(deVar2);
                         TextView textView3 = (TextView) deVar2.d(-1);
                         if (textView3 != null) {
-                            gzb.X(textView3, eyb.k7, null);
+                            izb.X(textView3, gyb.k7, null);
                             break;
                         }
                     }
@@ -595,12 +595,12 @@ public final /* synthetic */ class u implements sf9 {
                 break;
             case 21:
                 lo3 lo3Var = (lo3) this.b;
-                if (view instanceof pm5) {
-                    pm5 pm5Var = (pm5) view;
-                    if (pm5Var.F) {
+                if (view instanceof rm5) {
+                    rm5 rm5Var = (rm5) view;
+                    if (rm5Var.F) {
                         xl3 xl3Var = lo3Var.V;
                         if (xl3Var != null) {
-                            xl3Var.a.j5(pm5Var.getDialogId(), view);
+                            xl3Var.a.j5(rm5Var.getDialogId(), view);
                             break;
                         }
                     }
@@ -640,7 +640,7 @@ public final /* synthetic */ class u implements sf9 {
                                     tk3Var.s = longValue;
                                     i18++;
                                 } else {
-                                    int i19 = mj7.w5;
+                                    int i19 = oj7.w5;
                                     om3Var.H5(512, true);
                                 }
                             }
@@ -668,9 +668,9 @@ public final /* synthetic */ class u implements sf9 {
                 } else if (E instanceof TLRPC.Document) {
                     document = (TLRPC.Document) E;
                 }
-                vmc vmcVar = b04Var.u1;
-                if (vmcVar != null) {
-                    vmcVar.h(botInlineResult, document, Boolean.TRUE);
+                ymc ymcVar = b04Var.u1;
+                if (ymcVar != null) {
+                    ymcVar.h(botInlineResult, document, Boolean.TRUE);
                 }
                 b04Var.dismiss();
                 break;
@@ -700,9 +700,9 @@ public final /* synthetic */ class u implements sf9 {
                                 document2 = qm.e(b04Var2.a, longValue2);
                             }
                             if (document2 != null) {
-                                vmc vmcVar2 = b04Var2.u1;
-                                if (vmcVar2 != null) {
-                                    vmcVar2.h(pz3Var.f.get(Long.valueOf(document2.id)), document2, Boolean.FALSE);
+                                ymc ymcVar2 = b04Var2.u1;
+                                if (ymcVar2 != null) {
+                                    ymcVar2.h(pz3Var.f.get(Long.valueOf(document2.id)), document2, Boolean.FALSE);
                                 }
                                 b04Var2.dismiss();
                                 break;
@@ -718,7 +718,7 @@ public final /* synthetic */ class u implements sf9 {
                     TLRPC.StickerSetCovered stickerSetCovered3 = (TLRPC.StickerSetCovered) view.getTag();
                     ArrayList arrayList9 = new ArrayList();
                     e eVar2 = p54Var.Z1;
-                    ArrayList arrayList10 = qy6.d0(i20).t0[1];
+                    ArrayList arrayList10 = sy6.d0(i20).t0[1];
                     for (int i21 = 0; i21 < arrayList10.size(); i21++) {
                         TLRPC.StickerSetCovered stickerSetCovered4 = (TLRPC.StickerSetCovered) arrayList10.get(i21);
                         if (stickerSetCovered4 != null && stickerSetCovered4.set != null) {
@@ -732,7 +732,7 @@ public final /* synthetic */ class u implements sf9 {
                             }
                         }
                     }
-                    qy6.d0(i20).f1(true, true);
+                    sy6.d0(i20).f1(true, true);
                     m14 m14Var = new m14(eVar2, p54Var.getContext(), eVar2 == null ? p54Var.a2 : eVar2.getResourceProvider(), arrayList9);
                     if (i4 >= 0) {
                         m14Var.E1 = i4;
@@ -748,7 +748,7 @@ public final /* synthetic */ class u implements sf9 {
                 break;
             case 25:
                 p54 p54Var2 = ((h54) this.b).w;
-                p54Var2.u1.g(new mgc(p54Var2.getContext(), new k34(p54Var2), p54Var2.y1, p54Var2.z1, p54Var2.A1, (TLRPC.StickerSetCovered) view.getTag(), p54Var2.a2));
+                p54Var2.u1.g(new ogc(p54Var2.getContext(), new k34(p54Var2), p54Var2.y1, p54Var2.z1, p54Var2.A1, (TLRPC.StickerSetCovered) view.getTag(), p54Var2.a2));
                 break;
             case 26:
                 ((ki4) this.b).g0(i, view);
@@ -763,8 +763,8 @@ public final /* synthetic */ class u implements sf9 {
                     } else {
                         int i22 = ej4Var.a;
                         if (i22 == 1) {
-                            clc clcVar = (clc) view;
-                            nj4Var.C0(ej4Var, clcVar.getName(), clcVar.getCurrentObject(), ej4Var.g);
+                            elc elcVar = (elc) view;
+                            nj4Var.C0(ej4Var, elcVar.getName(), elcVar.getCurrentObject(), ej4Var.g);
                             break;
                         } else if (i22 == 7) {
                             a34 a34Var = new a34(nj4Var, ej4Var, (byte) 26);
@@ -776,12 +776,12 @@ public final /* synthetic */ class u implements sf9 {
                                 break;
                             }
                         } else if (i22 == 8 || (i22 == 4 && ej4Var.k == R.drawable.msg2_link2)) {
-                            ri7 ri7Var = nj4Var.r;
+                            ti7 ti7Var = nj4Var.r;
                             gy0 gy0Var = gy0.E;
                             if (!nj4Var.s || !nj4Var.c.x.f) {
-                                if (!TextUtils.isEmpty(nj4Var.x) || !TextUtils.isEmpty(ri7Var.b)) {
+                                if (!TextUtils.isEmpty(nj4Var.x) || !TextUtils.isEmpty(ti7Var.b)) {
                                     int i23 = nj4Var.E;
-                                    int i24 = mj7.w5;
+                                    int i24 = oj7.w5;
                                     if ((i23 & (-1537)) == 0 && nj4Var.H.isEmpty() && !nj4Var.G.isEmpty()) {
                                         nj4Var.z0(new pi4(nj4Var, (byte) 1), false);
                                         break;
@@ -791,12 +791,12 @@ public final /* synthetic */ class u implements sf9 {
                                 nj4Var.R = f;
                                 bm.D3(f, view, null);
                                 gy0Var.a();
-                                if (TextUtils.isEmpty(nj4Var.x) && TextUtils.isEmpty(ri7Var.b)) {
+                                if (TextUtils.isEmpty(nj4Var.x) && TextUtils.isEmpty(ti7Var.b)) {
                                     b0 = m41.b0(nj4Var);
                                     i2 = 2131750721;
                                 } else {
                                     int i25 = nj4Var.E;
-                                    int i26 = mj7.w5;
+                                    int i26 = oj7.w5;
                                     if ((i25 & (-1537)) != 0) {
                                         if (nj4Var.H.isEmpty()) {
                                             b0 = m41.b0(nj4Var);
@@ -813,7 +813,7 @@ public final /* synthetic */ class u implements sf9 {
                                         i2 = 2131750720;
                                     }
                                 }
-                                l4c.x(null, i2, b0, null);
+                                n4c.x(null, i2, b0, null);
                                 break;
                             } else {
                                 float f2 = -nj4Var.R;
@@ -821,22 +821,22 @@ public final /* synthetic */ class u implements sf9 {
                                 bm.D3(f2, view, null);
                                 gy0Var.a();
                                 nj4Var.w = true;
-                                vm5 vm5Var = nj4Var.S;
-                                if ((vm5Var == null || !vm5Var.W) && (nj4Var.fragmentView instanceof FrameLayout)) {
-                                    vm5 vm5Var2 = new vm5(nj4Var.getParentActivity(), 1);
-                                    vm5Var2.q(true);
-                                    vm5Var2.d = 2300L;
-                                    vm5Var2.U = true;
-                                    vm5Var2.e = true;
-                                    vm5Var2.n(11.0f, 6.0f, 11.0f, 7.0f);
-                                    vm5Var2.v0 = -bm.M(10.0f);
-                                    nj4Var.S = vm5Var2;
-                                    vm5Var2.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-                                    vm5Var2.l(nj4Var.getBaseSimpleGlass().c);
-                                    vm5Var2.u(ii6.M0(2131750734, null));
-                                    vm5Var2.r0 = new oh(vm5Var2, b);
-                                    ((FrameLayout) nj4Var.fragmentView).addView(vm5Var2, j3f.e(-1, sv7.f2, 55));
-                                    vm5Var2.y(nj4Var.c, true);
+                                xm5 xm5Var = nj4Var.S;
+                                if ((xm5Var == null || !xm5Var.W) && (nj4Var.fragmentView instanceof FrameLayout)) {
+                                    xm5 xm5Var2 = new xm5(nj4Var.getParentActivity(), 1);
+                                    xm5Var2.q(true);
+                                    xm5Var2.d = 2300L;
+                                    xm5Var2.U = true;
+                                    xm5Var2.e = true;
+                                    xm5Var2.n(11.0f, 6.0f, 11.0f, 7.0f);
+                                    xm5Var2.v0 = -bm.M(10.0f);
+                                    nj4Var.S = xm5Var2;
+                                    xm5Var2.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
+                                    xm5Var2.l(nj4Var.getBaseSimpleGlass().c);
+                                    xm5Var2.u(ki6.M0(2131750734, null));
+                                    xm5Var2.r0 = new oh(xm5Var2, b);
+                                    ((FrameLayout) nj4Var.fragmentView).addView(xm5Var2, l3f.e(-1, uv7.f2, 55));
+                                    xm5Var2.y(nj4Var.c, true);
                                     break;
                                 }
                             }
@@ -849,14 +849,14 @@ public final /* synthetic */ class u implements sf9 {
                 break;
             default:
                 zk4 zk4Var = (zk4) this.b;
-                if (view instanceof joa) {
-                    zk4Var.e(i, view, ((joa) view).getMessage(), 0);
+                if (view instanceof loa) {
+                    zk4Var.e(i, view, ((loa) view).getMessage(), 0);
                     break;
-                } else if (view instanceof moa) {
-                    zk4Var.e(i, view, ((moa) view).getMessage(), 0);
+                } else if (view instanceof ooa) {
+                    zk4Var.e(i, view, ((ooa) view).getMessage(), 0);
                     break;
-                } else if (view instanceof foa) {
-                    zk4Var.e(i, view, ((foa) view).getMessage(), 0);
+                } else if (view instanceof hoa) {
+                    zk4Var.e(i, view, ((hoa) view).getMessage(), 0);
                     break;
                 } else if (view instanceof mz2) {
                     zk4Var.e(i, view, ((mz2) view).getMessageObject(), 0);

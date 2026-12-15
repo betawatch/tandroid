@@ -7,9 +7,9 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ht2 implements b69 {
+public final /* synthetic */ class ht2 implements d69 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -20,7 +20,7 @@ public final /* synthetic */ class ht2 implements b69 {
         this.c = obj2;
     }
 
-    @Override // b69
+    @Override // d69
     public final Object get() {
         ApplicationInfo applicationInfo;
         Bundle bundle;
@@ -32,7 +32,7 @@ public final /* synthetic */ class ht2 implements b69 {
                 qs2 qs2Var = (qs2) obj;
                 return qs2Var.f.H(new mo2(qs2Var, (it2) obj2));
             case 1:
-                return new em5((Context) obj2, (String) obj);
+                return new gm5((Context) obj2, (String) obj);
             default:
                 jm4 jm4Var = (jm4) obj2;
                 Context context = (Context) obj;

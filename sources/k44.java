@@ -3,11 +3,11 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class k44 extends yjc {
-    public k44(Context context, int i, smc smcVar, xmc xmcVar, ayb aybVar) {
-        super(context, i, -1, false, smcVar, xmcVar, null, aybVar, -1, 0);
+public final class k44 extends akc {
+    public k44(Context context, int i, vmc vmcVar, anc ancVar, cyb cybVar) {
+        super(context, i, -1, false, vmcVar, ancVar, null, cybVar, -1, 0);
         this.z2 = true;
         setOverScrollMode(2);
     }
@@ -20,7 +20,7 @@ public final class k44 extends yjc {
             float width2 = view.getWidth() + x;
             int i = x < M ? (int) (x - M) : width2 > width ? (int) (width2 - width) : 0;
             if (i != 0) {
-                bm.K(this, new ql7((Object) this, (Object) view, i, (byte) 28));
+                bm.K(this, new sl7((Object) this, (Object) view, i, (byte) 28));
             }
         }
     }

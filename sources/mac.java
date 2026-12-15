@@ -1,40 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class mac extends AnimatorListenerAdapter {
+public final /* synthetic */ class mac implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uac b;
+    public final /* synthetic */ wac b;
 
-    public /* synthetic */ mac(uac uacVar, byte b) {
+    public /* synthetic */ mac(wac wacVar, byte b) {
         this.a = b;
-        this.b = uacVar;
+        this.b = wacVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        qb6 qb6Var;
         byte b = this.a;
-        uac uacVar = this.b;
+        wac wacVar = this.b;
         switch (b) {
             case 0:
-                if (uacVar.b0 == animator) {
-                    uacVar.b0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                if (uacVar.k0 == animator) {
-                    uacVar.k0 = null;
-                }
-                uacVar.b(1.0f);
+                wacVar.P = null;
+                wacVar.j();
                 break;
             default:
-                if (uacVar.K == animator) {
-                    uacVar.K = null;
-                    break;
+                long j = wacVar.b;
+                if (!wacVar.d && wacVar.y > 0.0f && (qb6Var = (qb6) wacVar.r.getLayoutManager()) != null && qb6Var.M0() >= wacVar.s.c.size() - 3) {
+                    if (!wacVar.i()) {
+                        d9c d9cVar = oj7.s1(wacVar.a).j4;
+                        long j2 = -j;
+                        if (!d9cVar.e(j2)) {
+                            d9cVar.o(j2);
+                            break;
+                        }
+                    } else {
+                        wacVar.j();
+                        break;
+                    }
                 }
                 break;
         }

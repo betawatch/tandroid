@@ -3,14 +3,14 @@
 import android.content.Context;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ax2 extends fx2 {
     public final /* synthetic */ ContactsActivity P;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ax2(ContactsActivity contactsActivity, Context context, int i, boolean z, uo6 uo6Var, int i2) {
-        super(context, i, z, uo6Var, i2);
+    public ax2(ContactsActivity contactsActivity, Context context, int i, boolean z, wo6 wo6Var, int i2) {
+        super(context, i, z, wo6Var, i2);
         this.P = contactsActivity;
     }
 
@@ -19,7 +19,7 @@ public final class ax2 extends fx2 {
     /* JADX WARN: Removed duplicated region for block: B:32:0x005e  */
     /* JADX WARN: Removed duplicated region for block: B:6:0x0031  */
     /* JADX WARN: Removed duplicated region for block: B:9:0x0037  */
-    @Override // zf9
+    @Override // bg9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -27,7 +27,7 @@ public final class ax2 extends fx2 {
         int size;
         boolean z;
         boolean z2;
-        jva jvaVar;
+        lva lvaVar;
         boolean z3 = false;
         this.J = false;
         byte b = this.G;
@@ -57,13 +57,13 @@ public final class ax2 extends fx2 {
             }
             ContactsActivity contactsActivity = this.P;
             contactsActivity.f0();
-            jvaVar = contactsActivity.n;
-            if (jvaVar != null) {
+            lvaVar = contactsActivity.n;
+            if (lvaVar != null) {
                 ax2 ax2Var = contactsActivity.b;
                 if (ax2Var != null && !ax2Var.J) {
                     z3 = true;
                 }
-                jvaVar.Y(z3, true);
+                lvaVar.Y(z3, true);
             }
             contactsActivity.g0();
             return i3;
@@ -84,28 +84,28 @@ public final class ax2 extends fx2 {
         }
         ContactsActivity contactsActivity2 = this.P;
         contactsActivity2.f0();
-        jvaVar = contactsActivity2.n;
-        if (jvaVar != null) {
+        lvaVar = contactsActivity2.n;
+        if (lvaVar != null) {
         }
         contactsActivity2.g0();
         return i3;
     }
 
-    @Override // zf9, jg9
+    @Override // bg9, lg9
     public final void f() {
         X(false);
         ContactsActivity contactsActivity = this.P;
-        eg9 eg9Var = contactsActivity.d;
-        if (eg9Var == null || eg9Var.getAdapter() != this) {
+        gg9 gg9Var = contactsActivity.d;
+        if (gg9Var == null || gg9Var.getAdapter() != this) {
             return;
         }
         int b = b();
         boolean z = contactsActivity.G;
-        eg9 eg9Var2 = contactsActivity.d;
+        gg9 gg9Var2 = contactsActivity.d;
         if (z) {
-            eg9Var2.setFastScrollVisible(b != 2);
+            gg9Var2.setFastScrollVisible(b != 2);
         } else {
-            eg9Var2.setFastScrollVisible(b != 0);
+            gg9Var2.setFastScrollVisible(b != 0);
         }
     }
 }

@@ -21,19 +21,19 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tv0 implements zmc {
+public final /* synthetic */ class tv0 implements cnc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ tv0(ChatActivityEnterView chatActivityEnterView, bb7 bb7Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer, TLRPC.User user) {
+    public /* synthetic */ tv0(ChatActivityEnterView chatActivityEnterView, db7 db7Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer, TLRPC.User user) {
         this.a = (byte) 3;
         this.b = chatActivityEnterView;
-        this.c = bb7Var;
+        this.c = db7Var;
         this.e = tL_buttonTypeRequestPeer;
         this.d = user;
     }
@@ -47,7 +47,7 @@ public final /* synthetic */ class tv0 implements zmc {
         if (r6.charAt(r11) != 9794) goto L51;
      */
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // zmc
+    @Override // cnc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -73,10 +73,10 @@ public final /* synthetic */ class tv0 implements zmc {
                     break;
                 } else {
                     TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
-                    tL_messages_sendBotRequestedPeer.peer = mj7.n1(zw0Var.V);
+                    tL_messages_sendBotRequestedPeer.peer = oj7.n1(zw0Var.V);
                     tL_messages_sendBotRequestedPeer.webapp_req_id = str;
                     tL_messages_sendBotRequestedPeer.button_id = tL_buttonTypeRequestPeer.button_id;
-                    tL_messages_sendBotRequestedPeer.requested_peers.add(mj7.n1(user));
+                    tL_messages_sendBotRequestedPeer.requested_peers.add(oj7.n1(user));
                     ConnectionsManager.getInstance(zw0Var.N).sendRequestTyped(tL_messages_sendBotRequestedPeer, new tc(b3), new wv0((Object) zw0Var, (Object) ww0Var, (Object) str, (Object) user, (byte) 0));
                     zw0Var.u(ww0Var, "requested_chat_sent", zw0.x(str, "req_id"));
                     break;
@@ -97,22 +97,22 @@ public final /* synthetic */ class tv0 implements zmc {
             case 2:
                 ij1 ij1Var = (ij1) obj5;
                 ij1Var.getClass();
-                bm.f3(new wg7((byte) 15, (Object) ij1Var, obj4, obj3, obj2, (TLRPC.TL_error) obj));
+                bm.f3(new yg7((byte) 15, (Object) ij1Var, obj4, obj3, obj2, (TLRPC.TL_error) obj));
                 break;
             case 3:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj5;
-                bb7 bb7Var = (bb7) obj4;
+                db7 db7Var = (db7) obj4;
                 TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer2 = (TL_keyboard.TL_buttonTypeRequestPeer) obj2;
                 TLRPC.User user2 = (TLRPC.User) obj3;
                 TLRPC.User user3 = (TLRPC.User) obj;
                 int i = ChatActivityEnterView.U7;
                 if (user3 != null) {
                     TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer2 = new TLRPC.TL_messages_sendBotRequestedPeer();
-                    tL_messages_sendBotRequestedPeer2.peer = mj7.s1(chatActivityEnterView.R).m1(bb7Var.k.peer_id);
+                    tL_messages_sendBotRequestedPeer2.peer = oj7.s1(chatActivityEnterView.R).m1(db7Var.k.peer_id);
                     tL_messages_sendBotRequestedPeer2.flags |= 1;
-                    tL_messages_sendBotRequestedPeer2.msg_id = bb7Var.f1();
+                    tL_messages_sendBotRequestedPeer2.msg_id = db7Var.f1();
                     tL_messages_sendBotRequestedPeer2.button_id = tL_buttonTypeRequestPeer2.button_id;
-                    tL_messages_sendBotRequestedPeer2.requested_peers.add(mj7.n1(user3));
+                    tL_messages_sendBotRequestedPeer2.requested_peers.add(oj7.n1(user3));
                     ConnectionsManager.getInstance(chatActivityEnterView.R).sendRequest(tL_messages_sendBotRequestedPeer2, null);
                     long j = user2.id;
                     Bundle bundle = new Bundle();
@@ -126,10 +126,10 @@ public final /* synthetic */ class tv0 implements zmc {
                 }
                 break;
             case 4:
-                ((i62) obj5).m0((gw1) obj4, (TLRPC.TL_messageMediaGeo) obj3, (ayb) obj2, (Long) obj);
+                ((i62) obj5).m0((gw1) obj4, (TLRPC.TL_messageMediaGeo) obj3, (cyb) obj2, (Long) obj);
                 break;
             case 5:
-                ((i62) obj5).n0((gw1) obj4, (TLRPC.TL_messageMediaVenue) obj3, (ayb) obj2);
+                ((i62) obj5).n0((gw1) obj4, (TLRPC.TL_messageMediaVenue) obj3, (cyb) obj2);
                 break;
             case 6:
                 v82 v82Var = (v82) obj5;
@@ -159,10 +159,10 @@ public final /* synthetic */ class tv0 implements zmc {
                     int size = arrayList3.size();
                     while (b3 < size) {
                         Object obj6 = arrayList3.get(b3);
-                        my6 my6Var = new my6();
-                        my6Var.a = "animated_" + ((TLRPC.Document) obj6).id;
-                        my6Var.b = null;
-                        arrayList2.add(my6Var);
+                        oy6 oy6Var = new oy6();
+                        oy6Var.a = "animated_" + ((TLRPC.Document) obj6).id;
+                        oy6Var.b = null;
+                        arrayList2.add(oy6Var);
                         b3++;
                     }
                     runnable.run();
@@ -170,11 +170,11 @@ public final /* synthetic */ class tv0 implements zmc {
                 }
                 break;
             case 9:
-                f05 f05Var = (f05) obj5;
+                h05 h05Var = (h05) obj5;
                 TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj4;
-                f05Var.d(tL_StarGiftAuctionState.gift.id).c = (ArrayList) obj;
-                f05Var.f(tL_StarGiftAuctionState.gift.id, tL_StarGiftAuctionState);
-                ((smc) obj3).a(tL_StarGiftAuctionState, (TLRPC.TL_error) obj2);
+                h05Var.d(tL_StarGiftAuctionState.gift.id).c = (ArrayList) obj;
+                h05Var.f(tL_StarGiftAuctionState.gift.id, tL_StarGiftAuctionState);
+                ((vmc) obj3).a(tL_StarGiftAuctionState, (TLRPC.TL_error) obj2);
                 break;
             case 10:
                 e eVar = (e) obj4;
@@ -192,13 +192,13 @@ public final /* synthetic */ class tv0 implements zmc {
                         TLRPC.User user4 = h;
                         boolean z = tL_payments_checkedGiftCode.used_date != 0;
                         e Q = LaunchActivity.Q();
-                        if (Q != null && tu8.J2 == null) {
-                            tu8 tu8Var = new tu8(Q, glc.t0, user4, new i25(tL_premiumGiftOption), str4, z, Q.getResourceProvider());
-                            tu8Var.show();
-                            tu8.J2 = tu8Var;
+                        if (Q != null && vu8.J2 == null) {
+                            vu8 vu8Var = new vu8(Q, ilc.t0, user4, new k25(tL_premiumGiftOption), str4, z, Q.getResourceProvider());
+                            vu8Var.show();
+                            vu8.J2 = vu8Var;
                         }
                     } else {
-                        eVar.showDialog(new m05(eVar, tL_payments_checkedGiftCode, str4));
+                        eVar.showDialog(new o05(eVar, tL_payments_checkedGiftCode, str4));
                     }
                     if (u11Var != null) {
                         u11Var.b();
@@ -207,63 +207,63 @@ public final /* synthetic */ class tv0 implements zmc {
                 }
                 break;
             case 11:
-                q35 q35Var = (q35) obj5;
-                zmc zmcVar = (zmc) obj3;
-                e35 e35Var = (e35) obj2;
+                s35 s35Var = (s35) obj5;
+                cnc cncVar = (cnc) obj3;
+                g35 g35Var = (g35) obj2;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
                 ((u11) obj4).b();
-                if (zmcVar != null) {
-                    zmcVar.a(Boolean.FALSE);
+                if (cncVar != null) {
+                    cncVar.a(Boolean.FALSE);
                 }
-                q35Var.dismiss();
+                s35Var.dismiss();
                 if (tL_error != null) {
-                    bm.f3(new si4(e35Var, tL_error, b2));
+                    bm.f3(new si4(g35Var, tL_error, b2));
                     break;
                 } else {
-                    q35Var.dismiss();
+                    s35Var.dismiss();
                     break;
                 }
             case 12:
                 c cVar = (c) obj5;
-                s85 s85Var = (s85) obj4;
+                u85 u85Var = (u85) obj4;
                 Runnable runnable2 = (Runnable) obj2;
-                s85Var.c = (byte[]) obj;
-                if (cVar.R.get((String) obj3) == s85Var) {
-                    cVar.C0(s85Var);
+                u85Var.c = (byte[]) obj;
+                if (cVar.R.get((String) obj3) == u85Var) {
+                    cVar.C0(u85Var);
                     cVar.W();
                 }
                 runnable2.run();
                 break;
             case 13:
-                ((tu7) obj5).h((TLRPC.Message) obj4, (String) obj3, (String) obj2, (String) obj);
+                ((vu7) obj5).h((TLRPC.Message) obj4, (String) obj3, (String) obj2, (String) obj);
                 break;
             case 14:
                 TLRPC.TL_document tL_document = (TLRPC.TL_document) obj4;
                 Long l2 = (Long) obj;
-                ff8 ff8Var = ((be8) obj5).a;
-                rga.B(ff8Var.d2).t0(tL_document, (String) obj3, ff8Var.c1, null, null, ff8Var.p1.a, null, null, true, 0, 0, false, this.e, null, l2.longValue(), ff8Var.C1.getSendMonoForumPeerId(), ff8Var.C1.getSendMessageSuggestionParams());
-                ff8Var.C1.j(tL_document);
-                ff8Var.C1.setFieldText("");
-                ff8Var.U(l2.longValue() <= 0);
+                hf8 hf8Var = ((de8) obj5).a;
+                tga.B(hf8Var.d2).t0(tL_document, (String) obj3, hf8Var.c1, null, null, hf8Var.p1.a, null, null, true, 0, 0, false, this.e, null, l2.longValue(), hf8Var.C1.getSendMonoForumPeerId(), hf8Var.C1.getSendMessageSuggestionParams());
+                hf8Var.C1.j(tL_document);
+                hf8Var.C1.setFieldText("");
+                hf8Var.U(l2.longValue() <= 0);
                 break;
             case 15:
-                pe8 pe8Var = (pe8) obj5;
-                ahb ahbVar = (ahb) obj4;
-                qmb qmbVar = (qmb) obj3;
+                re8 re8Var = (re8) obj5;
+                chb chbVar = (chb) obj4;
+                smb smbVar = (smb) obj3;
                 s83 s83Var = (s83) obj2;
                 TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
                 if (storyItem != null) {
                     e Q2 = LaunchActivity.Q();
                     if (Q2 != null) {
-                        storyItem.dialogId = ahbVar.b.longValue();
-                        qmb createOverlayStoryViewer = Q2.createOverlayStoryViewer();
-                        createOverlayStoryViewer.J(pe8Var.getContext(), storyItem, null);
-                        createOverlayStoryViewer.o1 = new oe8(qmbVar, (byte) 0);
-                        qmbVar.U();
+                        storyItem.dialogId = chbVar.b.longValue();
+                        smb createOverlayStoryViewer = Q2.createOverlayStoryViewer();
+                        createOverlayStoryViewer.J(re8Var.getContext(), storyItem, null);
+                        createOverlayStoryViewer.o1 = new qe8(smbVar, (byte) 0);
+                        smbVar.U();
                         break;
                     }
                 } else {
-                    e41 Q3 = new m41(pe8Var.z0.D0, s83Var).Q(R.raw.story_bomb2, 36, ii6.M0(2131744163, null));
+                    e41 Q3 = new m41(re8Var.z0.D0, s83Var).Q(R.raw.story_bomb2, 36, ki6.M0(2131744163, null));
                     Q3.a = 3;
                     Q3.k(true);
                     break;
@@ -272,26 +272,26 @@ public final /* synthetic */ class tv0 implements zmc {
             case 16:
                 TL_stories.StoryItem storyItem2 = (TL_stories.StoryItem) obj3;
                 s83 s83Var2 = (s83) obj2;
-                wfb wfbVar = (wfb) obj;
-                boolean contains = ((HashSet) obj4).contains(Integer.valueOf(wfbVar.a));
-                ff8 ff8Var2 = ((af8) obj5).x;
-                cgb cgbVar = ff8Var2.t1;
+                yfb yfbVar = (yfb) obj;
+                boolean contains = ((HashSet) obj4).contains(Integer.valueOf(yfbVar.a));
+                hf8 hf8Var2 = ((cf8) obj5).x;
+                egb egbVar = hf8Var2.t1;
                 if (contains) {
-                    cgbVar.b(wfbVar.a, ff8Var2.c1, storyItem2);
-                    a0 = ii6.a0(null, null, 2131744291, wfbVar.b);
+                    egbVar.b(yfbVar.a, hf8Var2.c1, storyItem2);
+                    a0 = ki6.a0(null, null, 2131744291, yfbVar.b);
                 } else {
-                    long j2 = ff8Var2.c1;
-                    int i2 = wfbVar.a;
-                    cgbVar.getClass();
+                    long j2 = hf8Var2.c1;
+                    int i2 = yfbVar.a;
+                    egbVar.getClass();
                     ArrayList arrayList4 = new ArrayList(1);
                     arrayList4.add(storyItem2);
-                    cgbVar.e0(i2, j2, arrayList4);
-                    a0 = ii6.a0(null, null, 2131744051, wfbVar.b);
+                    egbVar.e0(i2, j2, arrayList4);
+                    a0 = ki6.a0(null, null, 2131744051, yfbVar.b);
                 }
-                o40.w(a0, new m41(ff8Var2.D0, s83Var2), R.raw.contact_check, 36);
-                af8 af8Var = ff8Var2.U0;
-                if (af8Var != null) {
-                    af8Var.a();
+                o40.w(a0, new m41(hf8Var2.D0, s83Var2), R.raw.contact_check, 36);
+                cf8 cf8Var = hf8Var2.U0;
+                if (cf8Var != null) {
+                    cf8Var.a();
                     break;
                 }
                 break;
@@ -318,41 +318,41 @@ public final /* synthetic */ class tv0 implements zmc {
                 }
                 break;
             case 18:
-                le9 le9Var = (le9) obj5;
-                mj7.s1(le9Var.a).G0().a(-((TLRPC.Chat) obj4).id, new tv0((Object) le9Var, obj, obj3, obj2, (byte) 19));
+                ne9 ne9Var = (ne9) obj5;
+                oj7.s1(ne9Var.a).G0().a(-((TLRPC.Chat) obj4).id, new tv0((Object) ne9Var, obj, obj3, obj2, (byte) 19));
                 break;
             case 19:
-                ((le9) obj5).dismiss();
-                sv7.f(glc.t0).k(sv7.X2, (TL_stories.TL_premium_myBoosts) obj4, Integer.valueOf(((ArrayList) obj3).size()), Integer.valueOf(((HashSet) obj2).size()), (TL_stories.TL_premium_boostsStatus) obj);
+                ((ne9) obj5).dismiss();
+                uv7.f(ilc.t0).k(uv7.X2, (TL_stories.TL_premium_myBoosts) obj4, Integer.valueOf(((ArrayList) obj3).size()), Integer.valueOf(((HashSet) obj2).size()), (TL_stories.TL_premium_boostsStatus) obj);
                 break;
             case 20:
-                naa naaVar = (naa) obj5;
+                paa paaVar = (paa) obj5;
                 String[] strArr = (String[]) obj4;
                 String str5 = (String) obj3;
                 LinkedHashSet linkedHashSet = (LinkedHashSet) obj2;
                 Runnable runnable3 = (Runnable) obj;
-                int i3 = naaVar.W;
+                int i3 = paaVar.W;
                 if (ConnectionsManager.getInstance(i3).getConnectionState() != 3) {
                     runnable3.run();
                     break;
                 } else {
-                    qy6.d0(i3).c2(true, strArr.length != 0 ? strArr[0] : "", str5, new yt7((Object) naaVar, (Object) linkedHashSet, (Object) runnable3, (byte) 8), false);
+                    sy6.d0(i3).c2(true, strArr.length != 0 ? strArr[0] : "", str5, new au7((Object) paaVar, (Object) linkedHashSet, (Object) runnable3, (byte) 8), false);
                     break;
                 }
             case 21:
-                naa naaVar2 = (naa) obj5;
+                paa paaVar2 = (paa) obj5;
                 String str6 = (String) obj3;
                 ArrayList arrayList5 = (ArrayList) obj4;
                 HashMap hashMap = (HashMap) obj2;
                 Runnable runnable4 = (Runnable) obj;
-                int i4 = naaVar2.W;
-                if (naaVar2.a0 != 4) {
+                int i4 = paaVar2.W;
+                if (paaVar2.a0 != 4) {
                     runnable4.run();
                     break;
                 } else {
                     ArrayList arrayList6 = new ArrayList(0);
                     LongSparseArray longSparseArray = new LongSparseArray(0);
-                    HashMap hashMap2 = qy6.d0(i4).e0;
+                    HashMap hashMap2 = sy6.d0(i4).e0;
                     if (str6.length() <= 14) {
                         int length = str6.length();
                         int i5 = 0;
@@ -397,47 +397,47 @@ public final /* synthetic */ class tv0 implements zmc {
                         }
                     }
                     if (hashMap2 != null && !hashMap2.isEmpty() && str6.length() > 1) {
-                        qy6.d0(i4).W(naa.c2, str6, false, new mu((Object) hashMap2, (Object) hashMap, (Object) arrayList5, (Object) runnable4, (byte) 20), false);
+                        sy6.d0(i4).W(paa.c2, str6, false, new mu((Object) hashMap2, (Object) hashMap, (Object) arrayList5, (Object) runnable4, (byte) 20), false);
                         break;
                     }
                 }
                 break;
             case 22:
-                ((rsa) obj5).D0((HashSet) obj4, (TL_stories.StoryItem) obj3, (t06) obj2, (wfb) obj);
+                ((tsa) obj5).D0((HashSet) obj4, (TL_stories.StoryItem) obj3, (v06) obj2, (yfb) obj);
                 break;
             case 23:
-                ((t3d) obj5).c0((String) obj3, (c) obj4, (e) obj2, (String) obj);
+                ((v3d) obj5).c0((String) obj3, (c) obj4, (e) obj2, (String) obj);
                 break;
             case 24:
                 c cVar2 = (c) obj4;
                 cVar2.z((String) obj3, new tv0(obj5, obj, obj2, (Object) cVar2, (byte) 25));
                 break;
             default:
-                z3d z3dVar = (z3d) obj5;
-                zmc zmcVar2 = (zmc) obj4;
-                q95 q95Var = (q95) obj3;
+                b4d b4dVar = (b4d) obj5;
+                cnc cncVar2 = (cnc) obj4;
+                s95 s95Var = (s95) obj3;
                 c cVar3 = (c) obj2;
-                s85 s85Var2 = (s85) obj;
-                if (s85Var2 == null) {
-                    zmcVar2.a("ADDRESS_NO_INFO");
+                u85 u85Var2 = (u85) obj;
+                if (u85Var2 == null) {
+                    cncVar2.a("ADDRESS_NO_INFO");
                     break;
                 } else {
-                    byte[] bArr = s85Var2.c;
+                    byte[] bArr = u85Var2.c;
                     boolean z2 = false;
                     if (bArr == null) {
-                        byte[][] n = q95Var.n();
+                        byte[][] n = s95Var.n();
                         if (n.length <= 0) {
-                            zmcVar2.a("STORAGE_NO_PUBLIC_KEY");
+                            cncVar2.a("STORAGE_NO_PUBLIC_KEY");
                             break;
                         } else {
                             bArr = n[0];
                         }
                     }
-                    if (q95Var.f(bArr)) {
-                        q95.i.execute(new yg2(q95Var, q95Var.l(), bArr != null ? q95.p(bArr) : "", z2, new yt7(z3dVar, zmcVar2, cVar3, q95Var)));
+                    if (s95Var.f(bArr)) {
+                        s95.i.execute(new yg2(s95Var, s95Var.l(), bArr != null ? s95.p(bArr) : "", z2, new au7(b4dVar, cncVar2, cVar3, s95Var)));
                         break;
                     } else {
-                        zmcVar2.a("STORAGE_OLD_PUBLIC_KEY");
+                        cncVar2.a("STORAGE_OLD_PUBLIC_KEY");
                         break;
                     }
                 }

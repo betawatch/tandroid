@@ -4,7 +4,7 @@ import android.content.DialogInterface;
 import java.util.Arrays;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vv0 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -54,7 +54,7 @@ public final /* synthetic */ class vv0 implements DialogInterface.OnDismissListe
                     vy0Var.dismiss();
                     vy0VarArr[0] = null;
                 }
-                bz7.a = null;
+                dz7.a = null;
                 vy0 vy0Var2 = vy0VarArr2[0];
                 if (vy0Var2 != null) {
                     vy0Var2.dismiss();
@@ -63,26 +63,26 @@ public final /* synthetic */ class vv0 implements DialogInterface.OnDismissListe
                 }
                 break;
             case 2:
-                zmc zmcVar = (zmc) obj3;
+                cnc cncVar = (cnc) obj3;
                 boolean[] zArr2 = (boolean[]) obj2;
-                smc smcVar = (smc) obj;
-                if (zmcVar != null && !zArr[0]) {
-                    zmcVar.a(Boolean.FALSE);
+                vmc vmcVar = (vmc) obj;
+                if (cncVar != null && !zArr[0]) {
+                    cncVar.a(Boolean.FALSE);
                     if (!zArr2[0]) {
-                        smcVar.a("cancelled", 0L);
+                        vmcVar.a("cancelled", 0L);
                         zArr2[0] = true;
                         break;
                     }
                 }
                 break;
             default:
-                zmc zmcVar2 = (zmc) obj3;
+                cnc cncVar2 = (cnc) obj3;
                 boolean[] zArr3 = (boolean[]) obj2;
-                zmc zmcVar3 = (zmc) obj;
-                if (zmcVar2 != null && !zArr[0]) {
-                    zmcVar2.a(Boolean.FALSE);
-                    if (!zArr3[0] && zmcVar3 != null) {
-                        zmcVar3.a("cancelled");
+                cnc cncVar3 = (cnc) obj;
+                if (cncVar2 != null && !zArr[0]) {
+                    cncVar2.a(Boolean.FALSE);
+                    if (!zArr3[0] && cncVar3 != null) {
+                        cncVar3.a("cancelled");
                         zArr3[0] = true;
                         break;
                     }
@@ -91,9 +91,9 @@ public final /* synthetic */ class vv0 implements DialogInterface.OnDismissListe
         }
     }
 
-    public /* synthetic */ vv0(e7b e7bVar, zmc zmcVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
+    public /* synthetic */ vv0(g7b g7bVar, cnc cncVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
         this.a = b;
-        this.c = zmcVar;
+        this.c = cncVar;
         this.b = zArr;
         this.d = zArr2;
         this.e = obj;

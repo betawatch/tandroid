@@ -1,45 +1,91 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class y2a extends a3a {
-    public final /* synthetic */ TLRPC.User b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class y2a extends Drawable {
+    public final RectF a = new RectF();
+    public final Paint b;
+    public final TextPaint c;
+    public int d;
+    public String e;
+    public final int f;
+    public int g;
+    public final short h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y2a(String str, TLRPC.User user) {
-        super(str);
-        this.b = user;
+    public y2a(int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.g = uv7.d4;
+        this.h = (short) 255;
+        this.f = i;
+        ss9.o(textPaint, bm.M(11.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(bm.M(1.0f));
+        this.e = i != 0 ? i != 2 ? ki6.M0(2131750802, null) : ki6.M0(2131744906, null) : ki6.M0(2131745502, null);
+        this.d = (int) Math.ceil(textPaint.measureText(r4));
     }
 
-    @Override // a3a
-    public final String b() {
-        return tlc.r(this.b);
-    }
-
-    @Override // a3a
-    public final void c(e eVar) {
-        TLRPC.User user = this.b;
-        if (user.id != glc.h(glc.t0).e()) {
-            eVar.presentFragment(ProfileActivity.b3(user.id));
+    public final void a() {
+        int i = this.f;
+        String M0 = i != 0 ? i != 2 ? ki6.M0(2131750802, null) : ki6.M0(2131744906, null) : ki6.M0(2131745502, null);
+        if (M0.equals(this.e)) {
             return;
         }
-        Bundle bundle = new Bundle();
-        bundle.putLong("user_id", user.id);
-        bundle.putBoolean("my_profile", true);
-        eVar.presentFragment(new ProfileActivity(bundle, null));
+        this.e = M0;
+        this.d = (int) Math.ceil(this.c.measureText(M0));
     }
 
-    @Override // a3a
-    public final void d(ImageReceiver imageReceiver) {
-        ad0 ad0Var = new ad0((ayb) null);
-        TLRPC.User user = this.b;
-        ad0Var.q(user);
-        imageReceiver.U(user, ad0Var, null);
+    public final void b(int i) {
+        this.c.setColor(i);
+        this.b.setColor(i);
+        this.g = Color.alpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.a;
+        rectF.set(bounds);
+        canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), this.b);
+        canvas.drawText(this.e, rectF.left + bm.M(5.0f), rectF.top + bm.M(12.0f), this.c);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(16.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(10.0f) + this.d;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.h != i) {
+            int i2 = (int) ((i / 255.0f) * this.g);
+            this.b.setAlpha(i2);
+            this.c.setAlpha(i2);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

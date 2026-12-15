@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class x1f {
-    public final hcf a;
-    public final m1f b;
-    public final p0f c;
+public final class x1f implements iz7 {
+    public static final x1f a = new x1f();
 
-    public /* synthetic */ x1f(byd bydVar) {
-        this.a = (hcf) bydVar.b;
-        this.b = (m1f) bydVar.c;
-        this.c = (p0f) bydVar.d;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)));
+    }
+
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

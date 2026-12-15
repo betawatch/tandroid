@@ -8,14 +8,14 @@ import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ez3 extends fu3 {
     public int N;
     public int O;
     public ArrayList P;
     public final ArrayList Q = new ArrayList();
-    public final boolean R = ze6.e(8200);
+    public final boolean R = bf6.e(8200);
     public final /* synthetic */ gz3 S;
 
     public ez3(gz3 gz3Var) {
@@ -126,9 +126,9 @@ public final class ez3 extends fu3 {
                 this.S.invalidate();
                 return;
             }
-            vt5 vt5Var = ((fz3) arrayList.get(i)).n[this.L];
-            if (vt5Var != null) {
-                vt5Var.c();
+            xt5 xt5Var = ((fz3) arrayList.get(i)).n[this.L];
+            if (xt5Var != null) {
+                xt5Var.c();
             }
             i++;
         }
@@ -151,7 +151,7 @@ public final class ez3 extends fu3 {
         for (int i2 = 0; i2 < this.P.size(); i2++) {
             fz3 fz3Var = (fz3) this.P.get(i2);
             fz3Var.getClass();
-            vt5[] vt5VarArr = fz3Var.n;
+            xt5[] xt5VarArr = fz3Var.n;
             qm qmVar = fz3Var.d;
             ImageReceiver imageReceiver = qmVar != null ? qmVar.k : fz3Var.f;
             if (imageReceiver != null) {
@@ -161,8 +161,8 @@ public final class ez3 extends fu3 {
                     qmVar2.setColorFilter(this.S.q3);
                 }
                 int i3 = this.L;
-                vt5 Q = imageReceiver.Q(vt5VarArr[i3], i3);
-                vt5VarArr[i3] = Q;
+                xt5 Q = imageReceiver.Q(xt5VarArr[i3], i3);
+                xt5VarArr[i3] = Q;
                 Q.c = j;
                 fz3Var.r = imageReceiver;
                 if (imageReceiver.y() != null) {
@@ -173,7 +173,7 @@ public final class ez3 extends fu3 {
                 }
                 Rect rect = bm.Q;
                 rect.set(fz3Var.getPaddingLeft(), fz3Var.getPaddingTop(), fz3Var.getWidth() - fz3Var.getPaddingRight(), fz3Var.getHeight() - fz3Var.getPaddingBottom());
-                eb9 y = imageReceiver.y();
+                gb9 y = imageReceiver.y();
                 if (y == null || (i = y.c) == 0) {
                     fn m = imageReceiver.m();
                     if (m == null || m.getIntrinsicHeight() == 0) {
@@ -196,7 +196,7 @@ public final class ez3 extends fu3 {
                                 rect.bottom = (int) (rect.centerY() + width2);
                             }
                             rect.offset((fz3Var.getLeft() + ((int) fz3Var.getTranslationX())) - this.O, 0);
-                            vt5VarArr[i3].d(rect);
+                            xt5VarArr[i3].d(rect);
                             arrayList.add(fz3Var);
                         }
                     } else {
@@ -212,7 +212,7 @@ public final class ez3 extends fu3 {
                 if (intrinsicWidth >= 1.0f) {
                 }
                 rect.offset((fz3Var.getLeft() + ((int) fz3Var.getTranslationX())) - this.O, 0);
-                vt5VarArr[i3].d(rect);
+                xt5VarArr[i3].d(rect);
                 arrayList.add(fz3Var);
             }
         }

@@ -16,9 +16,9 @@ import android.view.ViewConfiguration;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class c44 extends eg9 {
+public final class c44 extends gg9 {
     public boolean g3;
     public final SparseArray h3;
     public final ArrayList i3;
@@ -80,7 +80,7 @@ public final class c44 extends eg9 {
         p54Var.e2 = bn.update(i, this, bnVarArr, (LongSparseArray<qm>) p54Var.e2);
     }
 
-    @Override // eg9
+    @Override // gg9
     public final void P0(Canvas canvas, RectF rectF, long j) {
         SparseArray sparseArray;
         ArrayList arrayList;
@@ -130,7 +130,7 @@ public final class c44 extends eg9 {
                 }
                 if (z2 && childAt != null && RecyclerView.T(childAt) == p54Var.t2 - i4) {
                     z = z2;
-                    float interpolation = f73.g.getInterpolation(o4f.a((SystemClock.elapsedRealtime() - p54Var.v2) / 140.0f, f, 1.0f));
+                    float interpolation = f73.g.getInterpolation(q4f.a((SystemClock.elapsedRealtime() - p54Var.v2) / 140.0f, f, 1.0f));
                     if (interpolation >= 1.0f || (Build.VERSION.SDK_INT >= 30 && canvas2.quickReject(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom()))) {
                         i = i5;
                     } else {
@@ -216,7 +216,7 @@ public final class c44 extends eg9 {
         canvas.restore();
     }
 
-    @Override // eg9, android.view.ViewGroup, android.view.View
+    @Override // gg9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         SparseArray sparseArray;
         ArrayList arrayList;
@@ -258,7 +258,7 @@ public final class c44 extends eg9 {
                     arrayList4.add((y44) childAt);
                 }
                 if (z && childAt != null && RecyclerView.T(childAt) == p54Var.t2 - 1) {
-                    float interpolation = f73.g.getInterpolation(o4f.a((SystemClock.elapsedRealtime() - p54Var.v2) / 140.0f, 0.0f, 1.0f));
+                    float interpolation = f73.g.getInterpolation(q4f.a((SystemClock.elapsedRealtime() - p54Var.v2) / 140.0f, 0.0f, 1.0f));
                     if (interpolation < 1.0f) {
                         float f = 1.0f - interpolation;
                         canvas.saveLayerAlpha(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom(), (int) (255.0f * f), 31);
@@ -334,7 +334,7 @@ public final class c44 extends eg9 {
         arrayList5.clear();
     }
 
-    @Override // eg9, android.view.ViewGroup, android.view.View
+    @Override // gg9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         boolean z = motionEvent.getActionMasked() == 5 || motionEvent.getActionMasked() == 0;
         boolean z2 = motionEvent.getActionMasked() == 6 || motionEvent.getActionMasked() == 1;
@@ -410,13 +410,13 @@ public final class c44 extends eg9 {
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         I1();
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         ArrayList arrayList;
         super.onDetachedFromWindow();
@@ -444,7 +444,7 @@ public final class c44 extends eg9 {
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         p54 p54Var = this.p3;
         if (p54Var.f) {
@@ -453,7 +453,7 @@ public final class c44 extends eg9 {
         return super.onInterceptTouchEvent(motionEvent) || iz2.e().h(motionEvent, this, p54Var.h2, this.o2);
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         p54 p54Var = this.p3;
         if (p54Var.e0 && p54Var.d0) {
@@ -467,7 +467,7 @@ public final class c44 extends eg9 {
         I1();
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         this.g3 = true;
         int size = View.MeasureSpec.getSize(i);
@@ -482,7 +482,7 @@ public final class c44 extends eg9 {
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         p54 p54Var = this.p3;
         int[] iArr = p54Var.E1;
@@ -558,7 +558,7 @@ public final class c44 extends eg9 {
         return super.onTouchEvent(motionEvent);
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public final void requestLayout() {
         if (this.g3) {
             return;

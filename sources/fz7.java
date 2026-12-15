@@ -1,86 +1,159 @@
 // default package
 
-import java.lang.reflect.Modifier;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class fz7 {
-    public static final Logger a = Logger.getLogger(fz7.class.getName());
-    public static final HashMap b = new HashMap();
+public final class fz7 {
+    public transient Object[] a;
+    public transient int[] b;
+    public transient int c;
+    public transient int[] d;
+    public transient long[] e;
+    public transient float f;
+    public transient int g;
 
-    static {
-        HashSet hashSet = new HashSet();
-        hashSet.add(sc3.class);
-        hashSet.add(w0a.class);
-        hashSet.add(bh0.class);
-        hashSet.add(ra4.class);
-        hashSet.add(ez7.class);
-        hashSet.add(v39.class);
-        hashSet.add(h50.class);
-        hashSet.add(sa4.class);
-        hashSet.add(bw3.class);
-        hashSet.add(jc3.class);
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            Class cls = (Class) it.next();
-            nh3 nh3Var = (nh3) cls.getAnnotation(nh3.class);
-            int[] tags = nh3Var.tags();
-            int objectTypeIndication = nh3Var.objectTypeIndication();
-            Map map = (Map) b.get(Integer.valueOf(objectTypeIndication));
-            if (map == null) {
-                map = new HashMap();
-            }
-            for (int i : tags) {
-                map.put(Integer.valueOf(i), cls);
-            }
-            b.put(Integer.valueOf(objectTypeIndication), map);
+    public final void a(int i) {
+        if (i > this.e.length) {
+            f(i);
+        }
+        if (i >= this.g) {
+            g(Math.max(2, Integer.highestOneBit(i - 1) << 1));
         }
     }
 
-    public static bh0 a(int i, ByteBuffer byteBuffer) {
-        bh0 zjcVar;
-        int i2 = i1f.i(byteBuffer);
-        Integer valueOf = Integer.valueOf(i);
-        HashMap hashMap = b;
-        Map map = (Map) hashMap.get(valueOf);
-        if (map == null) {
-            map = (Map) hashMap.get(-1);
+    public final int b(Object obj) {
+        int c = c(obj);
+        if (c == -1) {
+            return 0;
         }
-        Class cls = (Class) map.get(Integer.valueOf(i2));
-        Logger logger = a;
-        if (cls == null || cls.isInterface() || Modifier.isAbstract(cls.getModifiers())) {
-            logger.warning("No ObjectDescriptor found for objectTypeIndication " + Integer.toHexString(i) + " and tag " + Integer.toHexString(i2) + " found: " + cls);
-            zjcVar = new zjc();
+        return this.b[c];
+    }
+
+    public final int c(Object obj) {
+        int b = qze.b(obj);
+        int i = this.d[(r1.length - 1) & b];
+        while (i != -1) {
+            long j = this.e[i];
+            if (((int) (j >>> 32)) == b && k6f.a(obj, this.a[i])) {
+                return i;
+            }
+            i = (int) j;
+        }
+        return -1;
+    }
+
+    public final void d(int i) {
+        o7f.e("Initial capacity must be non-negative", i >= 0);
+        int max = Math.max(i, 2);
+        int highestOneBit = Integer.highestOneBit(max);
+        if (max > ((int) (1.0d * highestOneBit)) && (highestOneBit = highestOneBit << 1) <= 0) {
+            highestOneBit = TLObject.FLAG_30;
+        }
+        int[] iArr = new int[highestOneBit];
+        Arrays.fill(iArr, -1);
+        this.d = iArr;
+        this.f = 1.0f;
+        this.a = new Object[i];
+        this.b = new int[i];
+        long[] jArr = new long[i];
+        Arrays.fill(jArr, -1L);
+        this.e = jArr;
+        this.g = Math.max(1, (int) (highestOneBit * 1.0f));
+    }
+
+    public final void e(int i, Object obj) {
+        long j;
+        if (i <= 0) {
+            ji6.j(ss9.j(i, "count must be positive but was: "));
+            return;
+        }
+        long[] jArr = this.e;
+        Object[] objArr = this.a;
+        int[] iArr = this.b;
+        int b = qze.b(obj);
+        int[] iArr2 = this.d;
+        int length = (iArr2.length - 1) & b;
+        int i2 = this.c;
+        int i3 = iArr2[length];
+        if (i3 == -1) {
+            iArr2[length] = i2;
+            j = 4294967295L;
         } else {
-            try {
-                zjcVar = (bh0) cls.newInstance();
-            } catch (Exception e) {
-                logger.log(Level.SEVERE, "Couldn't instantiate BaseDescriptor class " + cls + " for objectTypeIndication " + i + " and tag " + i2, (Throwable) e);
-                trb.c(e);
-                return null;
+            while (true) {
+                long j2 = jArr[i3];
+                j = 4294967295L;
+                if (((int) (j2 >>> 32)) == b && k6f.a(obj, objArr[i3])) {
+                    int i4 = iArr[i3];
+                    iArr[i3] = i;
+                    return;
+                } else {
+                    int i5 = (int) j2;
+                    if (i5 == -1) {
+                        jArr[i3] = (j2 & (-4294967296L)) | (i2 & 4294967295L);
+                        break;
+                    }
+                    i3 = i5;
+                }
             }
         }
-        zjcVar.a = i2;
-        int a2 = i1f.a(byteBuffer.get());
-        zjcVar.b = a2 & sv7.K1;
-        int i3 = 1;
-        while ((a2 >>> 7) == 1) {
-            a2 = i1f.a(byteBuffer.get());
-            i3++;
-            zjcVar.b = (zjcVar.b << 7) | (a2 & sv7.K1);
+        int i6 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        if (i2 == Integer.MAX_VALUE) {
+            vrb.b("Cannot contain more than Integer.MAX_VALUE elements!");
+            return;
         }
-        zjcVar.c = i3;
-        ByteBuffer slice = byteBuffer.slice();
-        slice.limit(zjcVar.b);
-        zjcVar.b(slice);
-        byteBuffer.position(byteBuffer.position() + zjcVar.b);
-        return zjcVar;
+        int i7 = i2 + 1;
+        int length2 = this.e.length;
+        if (i7 > length2) {
+            int max = Math.max(1, length2 >>> 1) + length2;
+            if (max >= 0) {
+                i6 = max;
+            }
+            if (i6 != length2) {
+                f(i6);
+            }
+        }
+        this.e[i2] = (b << 32) | j;
+        this.a[i2] = obj;
+        this.b[i2] = i;
+        this.c = i7;
+        if (i2 >= this.g) {
+            g(this.d.length << 1);
+        }
+    }
+
+    public final void f(int i) {
+        this.a = Arrays.copyOf(this.a, i);
+        this.b = Arrays.copyOf(this.b, i);
+        long[] jArr = this.e;
+        int length = jArr.length;
+        long[] copyOf = Arrays.copyOf(jArr, i);
+        if (i > length) {
+            Arrays.fill(copyOf, length, i, -1L);
+        }
+        this.e = copyOf;
+    }
+
+    public final void g(int i) {
+        if (this.d.length >= 1073741824) {
+            this.g = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            return;
+        }
+        int i2 = ((int) (i * this.f)) + 1;
+        int[] iArr = new int[i];
+        Arrays.fill(iArr, -1);
+        long[] jArr = this.e;
+        int i3 = i - 1;
+        for (int i4 = 0; i4 < this.c; i4++) {
+            int i5 = (int) (jArr[i4] >>> 32);
+            int i6 = i5 & i3;
+            int i7 = iArr[i6];
+            iArr[i6] = i4;
+            jArr[i4] = (i5 << 32) | (i7 & 4294967295L);
+        }
+        this.g = i2;
+        this.d = iArr;
     }
 }

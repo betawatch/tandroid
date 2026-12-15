@@ -2,42 +2,23 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.cast.MediaInfo;
 import java.util.Arrays;
-import org.json.JSONObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class qz6 extends c4 {
-    public final MediaInfo a;
-    public final j07 b;
-    public final Boolean c;
-    public final long d;
-    public final double e;
-    public final long[] f;
-    public String h;
-    public final JSONObject n;
-    public final String r;
-    public final String s;
-    public final String w;
-    public final String x;
-    public final long y;
-    public static final cl6 E = new cl6("MediaLoadRequestData", null);
-    public static final Parcelable.Creator<qz6> CREATOR = new bwd(9);
+    public final long a;
+    public final long b;
+    public final boolean c;
+    public final boolean d;
+    public static final el6 e = new el6("MediaLiveSeekableRange", null);
+    public static final Parcelable.Creator<qz6> CREATOR = new dwd((byte) 1);
 
-    public qz6(MediaInfo mediaInfo, j07 j07Var, Boolean bool, long j, double d, long[] jArr, JSONObject jSONObject, String str, String str2, String str3, String str4, long j2) {
-        this.a = mediaInfo;
-        this.b = j07Var;
-        this.c = bool;
-        this.d = j;
-        this.e = d;
-        this.f = jArr;
-        this.n = jSONObject;
-        this.r = str;
-        this.s = str2;
-        this.w = str3;
-        this.x = str4;
-        this.y = j2;
+    public qz6(long j, long j2, boolean z, boolean z2) {
+        this.a = Math.max(j, 0L);
+        this.b = Math.max(j2, 0L);
+        this.c = z;
+        this.d = z2;
     }
 
     public final boolean equals(Object obj) {
@@ -48,33 +29,24 @@ public final class qz6 extends c4 {
             return false;
         }
         qz6 qz6Var = (qz6) obj;
-        return n36.a(this.n, qz6Var.n) && j6f.a(this.a, qz6Var.a) && j6f.a(this.b, qz6Var.b) && j6f.a(this.c, qz6Var.c) && this.d == qz6Var.d && this.e == qz6Var.e && Arrays.equals(this.f, qz6Var.f) && j6f.a(this.r, qz6Var.r) && j6f.a(this.s, qz6Var.s) && j6f.a(this.w, qz6Var.w) && j6f.a(this.x, qz6Var.x) && this.y == qz6Var.y;
+        return this.a == qz6Var.a && this.b == qz6Var.b && this.c == qz6Var.c && this.d == qz6Var.d;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Long.valueOf(this.d), Double.valueOf(this.e), this.f, String.valueOf(this.n), this.r, this.s, this.w, this.x, Long.valueOf(this.y)});
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        JSONObject jSONObject = this.n;
-        this.h = jSONObject == null ? null : jSONObject.toString();
-        int r = o9f.r(parcel, 20293);
-        o9f.k(parcel, 2, this.a, i);
-        o9f.k(parcel, 3, this.b, i);
-        o9f.a(parcel, 4, this.c);
-        o9f.q(parcel, 5, 8);
-        parcel.writeLong(this.d);
-        o9f.q(parcel, 6, 8);
-        parcel.writeDouble(this.e);
-        o9f.j(parcel, 7, this.f);
-        o9f.l(parcel, 8, this.h);
-        o9f.l(parcel, 9, this.r);
-        o9f.l(parcel, 10, this.s);
-        o9f.l(parcel, 11, this.w);
-        o9f.l(parcel, 12, this.x);
-        o9f.q(parcel, 13, 8);
-        parcel.writeLong(this.y);
-        o9f.s(parcel, r);
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        q9f.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        q9f.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        q9f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        q9f.s(parcel, r);
     }
 }

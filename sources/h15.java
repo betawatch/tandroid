@@ -1,110 +1,37 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.view.MotionEvent;
 import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class h15 extends FrameLayout {
-    public final /* synthetic */ byte a = 0;
-    public float b;
-    public final KeyEvent.Callback c;
-
-    public h15(Context context, LinearLayout linearLayout) {
-        super(context);
-        this.b = 1.0f;
-        this.c = linearLayout;
-        addView(linearLayout);
-    }
-
-    public final void a(float f) {
-        this.b = f;
-        setAlpha(Math.max(0.0f, Math.min(1.0f, (Math.max(0.0f, Math.min(1.0f, f)) - 0.15f) / 0.7f)));
-        requestLayout();
-        invalidate();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 0:
-                float f = this.b;
-                if (f >= 1.0f) {
-                    return super.drawChild(canvas, view, j);
-                }
-                float max = Math.max(0.01f, f);
-                canvas.save();
-                canvas.scale(max, max, view.getLeft(), getHeight() / 2.0f);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                super.onAttachedToWindow();
-                e41.a(((ccb) this.c).c, new dz(this, (byte) 21));
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                super.onDetachedFromWindow();
-                e41.h(((ccb) this.c).c);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                int round = Math.round(bm.M(4.0f) * this.b);
-                LinearLayout linearLayout = (LinearLayout) this.c;
-                linearLayout.layout(round, 0, linearLayout.getMeasuredWidth() + round, linearLayout.getMeasuredHeight());
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                ((LinearLayout) this.c).measure(0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
-                setMeasuredDimension(Math.round((bm.M(4.0f) + r3.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
+public final class h15 extends LinearLayout implements zxb {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ l15 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h15(ccb ccbVar, Context context, float f) {
+    public h15(l15 l15Var, Context context, int i) {
         super(context);
-        this.c = ccbVar;
-        this.b = f;
+        this.b = l15Var;
+        this.a = i;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() != 0 || bze.a(this, motionEvent, this.a)) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override // zxb
+    public final void updateColors() {
+        this.b.a();
+    }
+
+    @Override // zxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,64 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class bjd extends z55 {
-    public final pub F;
+public final class bjd implements kf8 {
+    public final /* synthetic */ BasePendingResult a;
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ lf8 c;
 
-    public bjd(Context context, Looper looper, hh4 hh4Var, pub pubVar, g65 g65Var, h65 h65Var) {
-        super(sv7.s4, hh4Var, g65Var, h65Var, context, looper);
-        this.F = pubVar;
+    public bjd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, lf8 lf8Var) {
+        this.a = basePendingResult;
+        this.b = taskCompletionSource;
+        this.c = lf8Var;
     }
 
-    @Override // rh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    @Override // kf8
+    public final void a(Status status) {
+        if (!status.b()) {
+            this.b.setException(d2e.a(status));
+            return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
-        return queryLocalInterface instanceof sid ? (sid) queryLocalInterface : new sid(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
-    }
-
-    @Override // rh0
-    public final yb4[] f() {
-        return utd.c;
-    }
-
-    @Override // rh0
-    public final Bundle h() {
-        pub pubVar = this.F;
-        pubVar.getClass();
-        Bundle bundle = new Bundle();
-        String str = pubVar.a;
-        if (str != null) {
-            bundle.putString("api", str);
+        BasePendingResult basePendingResult = this.a;
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        n7f.j("Result has already been consumed.", !basePendingResult.j);
+        try {
+            if (!basePendingResult.d.await(0L, timeUnit)) {
+                basePendingResult.e(Status.n);
+            }
+        } catch (InterruptedException unused) {
+            basePendingResult.e(Status.f);
         }
-        return bundle;
-    }
-
-    @Override // rh0
-    public final int i() {
-        return 203400000;
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.service.START";
-    }
-
-    @Override // rh0
-    public final boolean p() {
-        return true;
+        n7f.j("Result is not ready.", basePendingResult.g());
+        this.b.setResult(this.c.w(basePendingResult.j()));
     }
 }

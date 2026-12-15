@@ -9,12 +9,12 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class n42 extends FrameLayout {
     public final mf0 a;
     public final og0 b;
-    public final wva c;
+    public final yva c;
     public final yi2 d;
     public final ad0 e;
     public TLRPC.User f;
@@ -25,37 +25,37 @@ public final class n42 extends FrameLayout {
     public String w;
     public boolean x;
 
-    public n42(Context context, ayb aybVar) {
+    public n42(Context context, cyb cybVar) {
         super(context);
-        this.e = new ad0(aybVar);
+        this.e = new ad0(cybVar);
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
         mf0Var.setRoundRadius(bm.M(23.0f));
-        boolean z = ii6.a0;
-        addView(mf0Var, j3f.d(46, 46.0f, (z ? 5 : 3) | 48, z ? 0.0f : 14.0f, 9.0f, z ? 14.0f : 0.0f, 0.0f));
+        boolean z = ki6.a0;
+        addView(mf0Var, l3f.d(46, 46.0f, (z ? 5 : 3) | 48, z ? 0.0f : 14.0f, 9.0f, z ? 14.0f : 0.0f, 0.0f));
         og0 og0Var = new og0(context, (byte) 1);
         this.b = og0Var;
-        sv7.i(og0Var);
-        gzb.W(og0Var, eyb.d5, aybVar);
+        uv7.i(og0Var);
+        izb.W(og0Var, gyb.d5, cybVar);
         og0Var.setTypeface(bm.o());
         og0Var.setTextSize(16);
-        og0Var.setGravity((ii6.a0 ? 5 : 3) | 48);
-        boolean z2 = ii6.a0;
-        addView(og0Var, j3f.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 28.0f : 72.0f, 12.0f, z2 ? 72.0f : 28.0f, 0.0f));
-        wva wvaVar = new wva(context);
-        this.c = wvaVar;
-        wvaVar.setTextSize(13);
-        gzb.W(wvaVar, eyb.k5, aybVar);
-        wvaVar.setGravity((ii6.a0 ? 5 : 3) | 48);
-        boolean z3 = ii6.a0;
-        addView(wvaVar, j3f.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 28.0f : 72.0f, 36.0f, z3 ? 72.0f : 28.0f, 0.0f));
-        yi2 yi2Var = new yi2(21, aybVar, context);
+        og0Var.setGravity((ki6.a0 ? 5 : 3) | 48);
+        boolean z2 = ki6.a0;
+        addView(og0Var, l3f.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 28.0f : 72.0f, 12.0f, z2 ? 72.0f : 28.0f, 0.0f));
+        yva yvaVar = new yva(context);
+        this.c = yvaVar;
+        yvaVar.setTextSize(13);
+        izb.W(yvaVar, gyb.k5, cybVar);
+        yvaVar.setGravity((ki6.a0 ? 5 : 3) | 48);
+        boolean z3 = ki6.a0;
+        addView(yvaVar, l3f.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 28.0f : 72.0f, 36.0f, z3 ? 72.0f : 28.0f, 0.0f));
+        yi2 yi2Var = new yi2(21, cybVar, context);
         this.d = yi2Var;
-        yi2Var.b(-1, eyb.X5, eyb.e7);
+        yi2Var.b(-1, gyb.X5, gyb.e7);
         yi2Var.setDrawUnchecked(false);
         yi2Var.setDrawBackgroundAsArc(3);
-        boolean z4 = ii6.a0;
-        addView(yi2Var, j3f.d(24, 24.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 44.0f, 37.0f, z4 ? 44.0f : 0.0f, 0.0f));
+        boolean z4 = ki6.a0;
+        addView(yi2Var, l3f.d(24, 24.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 44.0f, 37.0f, z4 ? 44.0f : 0.0f, 0.0f));
     }
 
     public final void a(TLRPC.User user, CharSequence charSequence, m42 m42Var, boolean z) {
@@ -92,7 +92,7 @@ public final class n42 extends FrameLayout {
                 og0Var.l(charSequence3, false);
             } else {
                 TLRPC.User user3 = this.f;
-                og0Var.l(user3 != null ? tlc.r(user3) : "", false);
+                og0Var.l(user3 != null ? wlc.r(user3) : "", false);
             }
             setStatus(this.r);
             TLRPC.User user4 = this.f;
@@ -113,7 +113,7 @@ public final class n42 extends FrameLayout {
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         if (this.x) {
-            canvas.drawLine(ii6.a0 ? 0.0f : bm.M(70.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ii6.a0 ? bm.M(70.0f) : 0), getMeasuredHeight() - 1, eyb.h0);
+            canvas.drawLine(ki6.a0 ? 0.0f : bm.M(70.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? bm.M(70.0f) : 0), getMeasuredHeight() - 1, gyb.h0);
         }
     }
 
@@ -136,7 +136,7 @@ public final class n42 extends FrameLayout {
         TLRPC.User user = this.f;
         if (user != null) {
             if (TextUtils.isEmpty(user.phone)) {
-                this.c.l(ii6.M0(2131747474, null), false);
+                this.c.l(ki6.M0(2131747474, null), false);
             } else if (this.s != this.f && (str = this.w) != null) {
                 this.c.l(str, false);
             } else {

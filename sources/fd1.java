@@ -33,22 +33,22 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.z;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fd1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
 
-    public /* synthetic */ fd1(q43 q43Var, Context context, ivb ivbVar) {
+    public /* synthetic */ fd1(q43 q43Var, Context context, kvb kvbVar) {
         this.a = (byte) 27;
         this.b = context;
-        this.c = ivbVar;
+        this.c = kvbVar;
     }
 
     /* JADX WARN: Type inference failed for: r10v0 */
     /* JADX WARN: Type inference failed for: r10v10 */
-    /* JADX WARN: Type inference failed for: r10v5, types: [ayb, czb] */
+    /* JADX WARN: Type inference failed for: r10v5, types: [cyb, ezb] */
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
         int b;
@@ -67,23 +67,23 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
             case 0:
                 hd1 hd1Var = (hd1) obj2;
                 z zVar = (z) obj;
-                t06 t06Var = hd1Var.X0;
-                if (t06Var != null && t06Var.G()) {
+                v06 v06Var = hd1Var.X0;
+                if (v06Var != null && v06Var.G()) {
                     hd1Var.X0.v();
                     hd1Var.X0 = null;
                     return;
                 }
                 hd1Var.d1.f(true);
-                t06 I = t06.I(zVar, new s83(), hd1Var.V0);
+                v06 I = v06.I(zVar, new s83(), hd1Var.V0);
                 hd1Var.X0 = I;
                 I.s = (short) 0;
-                I.p(13, bm.M(200.0f), ii6.M0(2131743691, null));
+                I.p(13, bm.M(200.0f), ki6.M0(2131743691, null));
                 hd1Var.X0.k();
                 int[] iArr = hd1Var.c1;
                 int length = iArr.length;
                 for (int i2 = 0; i2 < length; i2++) {
                     int i3 = iArr[i2];
-                    hd1Var.X0.b(0, i3 == 0 ? ii6.M0(2131743692, null) : i3 == Integer.MAX_VALUE ? ii6.M0(2131743690, null) : ii6.G(i3, "Seconds", new Object[0]), new be(hd1Var, i3, b3), false);
+                    hd1Var.X0.b(0, i3 == 0 ? ki6.M0(2131743692, null) : i3 == Integer.MAX_VALUE ? ki6.M0(2131743690, null) : ki6.G(i3, "Seconds", new Object[0]), new be(hd1Var, i3, b3), false);
                     if (hd1Var.b1 == i3) {
                         hd1Var.X0.O();
                     }
@@ -102,16 +102,16 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
             case 2:
                 e10 e10Var = (e10) obj2;
                 Runnable runnable = (Runnable) obj;
-                lva lvaVar = (lva) e10Var.d;
-                if (lvaVar.I) {
+                nva nvaVar = (nva) e10Var.d;
+                if (nvaVar.I) {
                     e10Var.w = runnable;
-                    lvaVar.a(true);
+                    nvaVar.a(true);
                     return;
                 }
                 return;
             case 3:
                 vk1 vk1Var = (vk1) obj2;
-                tbb tbbVar = (tbb) obj;
+                vbb vbbVar = (vbb) obj;
                 o61 o61Var = vk1Var.A0;
                 if (!view.isEnabled() || o61Var.R) {
                     return;
@@ -123,7 +123,7 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
                     twoStepVerificationActivity.Z = (byte) 1;
                     twoStepVerificationActivity.b0 = bk1Var;
                     o61Var.setLoading(true);
-                    twoStepVerificationActivity.y0(new ck1(vk1Var, tbbVar, twoStepVerificationActivity, b4));
+                    twoStepVerificationActivity.y0(new ck1(vk1Var, vbbVar, twoStepVerificationActivity, b4));
                     return;
                 }
                 return;
@@ -134,7 +134,7 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
                 ((gw1) obj2).H9((String) obj);
                 return;
             case 6:
-                ((gw1) obj2).I9((t06) obj);
+                ((gw1) obj2).I9((v06) obj);
                 return;
             case 7:
                 dj2 dj2Var = (dj2) obj2;
@@ -144,19 +144,19 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
                 return;
             case 8:
                 gw1 gw1Var = (gw1) obj2;
-                qy6 mediaDataController = gw1Var.getMediaDataController();
-                TLRPC.Document F0 = ((bb7) obj).F0();
+                sy6 mediaDataController = gw1Var.getMediaDataController();
+                TLRPC.Document F0 = ((db7) obj).F0();
                 if (F0 == null) {
                     mediaDataController.getClass();
                 } else {
                     if (mediaDataController.A0.c(F0.id) == null) {
-                        if (F0.size > mj7.s1(mediaDataController.currentAccount).n4.a1.f()) {
-                            sv7.e().k(sv7.U4, 4, ii6.a0("TooLargeError", null, 2131743599, new Object[0]), ii6.a0("ErrorRingtoneSizeTooBig", null, 2131751061, Integer.valueOf(mj7.s1(glc.t0).n4.a1.f() / 1024)));
+                        if (F0.size > oj7.s1(mediaDataController.currentAccount).n4.a1.f()) {
+                            uv7.e().k(uv7.U4, 4, ki6.a0("TooLargeError", null, 2131743599, new Object[0]), ki6.a0("ErrorRingtoneSizeTooBig", null, 2131751061, Integer.valueOf(oj7.s1(ilc.t0).n4.a1.f() / 1024)));
                         } else {
                             for (int i4 = 0; i4 < F0.attributes.size(); i4++) {
                                 TLRPC.DocumentAttribute documentAttribute = F0.attributes.get(i4);
-                                if ((documentAttribute instanceof TLRPC.TL_documentAttributeAudio) && documentAttribute.duration > mj7.s1(mediaDataController.currentAccount).n4.b1.f()) {
-                                    sv7.e().k(sv7.U4, 4, ii6.a0("TooLongError", null, 2131743598, new Object[0]), ii6.a0("ErrorRingtoneDurationTooLong", null, 2131751063, Integer.valueOf(mj7.s1(glc.t0).n4.b1.f())));
+                                if ((documentAttribute instanceof TLRPC.TL_documentAttributeAudio) && documentAttribute.duration > oj7.s1(mediaDataController.currentAccount).n4.b1.f()) {
+                                    uv7.e().k(uv7.U4, 4, ki6.a0("TooLongError", null, 2131743598, new Object[0]), ki6.a0("ErrorRingtoneDurationTooLong", null, 2131751063, Integer.valueOf(oj7.s1(ilc.t0).n4.b1.f())));
                                 }
                             }
                             TL_account.saveRingtone saveringtone = new TL_account.saveRingtone();
@@ -187,24 +187,24 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
             case 10:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
                 int i6 = ChatActivityEnterView.U7;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, (ayb) obj, chatActivityEnterView.getContext());
-                String M0 = ii6.M0(2131754021, null);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, (cyb) obj, chatActivityEnterView.getContext());
+                String M0 = ki6.M0(2131754021, null);
                 de deVar = alertDialog$Builder.a;
                 deVar.S = M0;
-                deVar.U = ii6.M0(2131754022, null);
-                alertDialog$Builder.g(ii6.M0(2131752564, null), null);
-                alertDialog$Builder.j(ii6.M0(2131751557, null), new mx1(chatActivityEnterView));
+                deVar.U = ki6.M0(2131754022, null);
+                alertDialog$Builder.g(ki6.M0(2131752564, null), null);
+                alertDialog$Builder.j(ki6.M0(2131751557, null), new mx1(chatActivityEnterView));
                 alertDialog$Builder.c(-1);
                 alertDialog$Builder.o();
                 return;
             case 11:
-                ((i62) obj2).l0((ayb) obj);
+                ((i62) obj2).l0((cyb) obj);
                 return;
             case 12:
                 v82 v82Var = (v82) ((t82) obj2).e;
-                uyb uybVar = v82Var.L;
-                View H = uybVar.H((s82) obj);
-                fh9 V = H == null ? null : uybVar.V(H);
+                wyb wybVar = v82Var.L;
+                View H = wybVar.H((s82) obj);
+                hh9 V = H == null ? null : wybVar.V(H);
                 if (V == null || (b = V.b() - v82Var.F0) < 0 || b >= v82Var.W.length) {
                     return;
                 }
@@ -212,10 +212,10 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
                 return;
             case 13:
                 aa2 aa2Var = (aa2) obj2;
-                ayb aybVar = (ayb) obj;
+                cyb cybVar = (cyb) obj;
                 gw1 gw1Var2 = aa2Var.H;
                 if (aa2Var.U) {
-                    gw1Var2.showDialog(dk.S(aa2Var.getContext(), gw1Var2.h, aybVar).a);
+                    gw1Var2.showDialog(dk.S(aa2Var.getContext(), gw1Var2.h, cybVar).a);
                     return;
                 }
                 w92 w92Var = aa2Var.e;
@@ -226,12 +226,12 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
                             return;
                         }
                         if (gw1Var2.D2 == null) {
-                            vm5 w4 = gw1Var2.w4(310.0f, 1, -1, false);
+                            xm5 w4 = gw1Var2.w4(310.0f, 1, -1, false);
                             gw1Var2.D2 = w4;
                             w4.d = 4000L;
                         }
                         int i7 = gw1Var2.s8.ttl_period;
-                        gw1Var2.D2.u(ii6.a0("AutoDeleteSetInfo", null, 2131753830, i7 > 86400 ? ii6.G(i7 / 86400, "Days", new Object[0]) : i7 >= 3600 ? ii6.G(i7 / 3600, "Hours", new Object[0]) : i7 >= 60 ? ii6.G(i7 / 60, "Minutes", new Object[0]) : ii6.G(i7, "Seconds", new Object[0])));
+                        gw1Var2.D2.u(ki6.a0("AutoDeleteSetInfo", null, 2131753830, i7 > 86400 ? ki6.G(i7 / 86400, "Days", new Object[0]) : i7 >= 3600 ? ki6.G(i7 / 3600, "Hours", new Object[0]) : i7 >= 60 ? ki6.G(i7 / 60, "Minutes", new Object[0]) : ki6.G(i7, "Seconds", new Object[0])));
                         gw1Var2.D2.y(gw1Var2.p1.getTimeItem(), true);
                         return;
                     }
@@ -269,33 +269,33 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
             case 15:
                 fb2 fb2Var = (fb2) obj2;
                 Context context = (Context) obj;
-                ckd ckdVar = new ckd(context, (ayb) null);
-                Object obj3 = ckdVar.a;
+                ekd ekdVar = new ekd(context, (cyb) null);
+                Object obj3 = ekdVar.a;
                 ((vy0) obj3).t0 = false;
-                LinearLayout i9 = qs9.i(context, 1);
-                wl5 wl5Var = new wl5(context, eyb.h5, 23, 15, false, null);
-                wl5Var.setHeight(47);
-                wl5Var.setText(ii6.M0(2131752192, "ChatHistory"));
-                i9.addView(wl5Var);
+                LinearLayout i9 = ss9.i(context, 1);
+                yl5 yl5Var = new yl5(context, gyb.h5, 23, 15, false, null);
+                yl5Var.setHeight(47);
+                yl5Var.setText(ki6.M0(2131752192, "ChatHistory"));
+                i9.addView(yl5Var);
                 LinearLayout linearLayout = new LinearLayout(context);
                 linearLayout.setOrientation(1);
-                i9.addView(linearLayout, j3f.o(-1, -2));
-                kb9[] kb9VarArr = new kb9[2];
+                i9.addView(linearLayout, l3f.o(-1, -2));
+                mb9[] mb9VarArr = new mb9[2];
                 int i10 = 0;
                 while (i10 < i) {
-                    kb9 kb9Var = new kb9(context, true);
-                    kb9VarArr[i10] = kb9Var;
-                    kb9Var.setTag(Integer.valueOf(i10));
-                    gzb.R(kb9VarArr[i10], eyb.K0(false), r10, gzb.M(eyb.c6), r10);
+                    mb9 mb9Var = new mb9(context, true);
+                    mb9VarArr[i10] = mb9Var;
+                    mb9Var.setTag(Integer.valueOf(i10));
+                    izb.R(mb9VarArr[i10], gyb.K0(false), r10, izb.M(gyb.c6), r10);
                     if (i10 == 0) {
-                        kb9VarArr[i10].b(ii6.M0(2131752187, "ChatHistoryVisible"), ii6.M0(2131752186, "ChatHistoryVisibleInfo"), true, !fb2Var.K0);
+                        mb9VarArr[i10].b(ki6.M0(2131752187, "ChatHistoryVisible"), ki6.M0(2131752186, "ChatHistoryVisibleInfo"), true, !fb2Var.K0);
                     } else if (bf2.T(fb2Var.x0)) {
-                        kb9VarArr[i10].b(ii6.M0(2131752191, "ChatHistoryHidden"), ii6.M0(2131752190, "ChatHistoryHiddenInfo"), false, fb2Var.K0);
+                        mb9VarArr[i10].b(ki6.M0(2131752191, "ChatHistoryHidden"), ki6.M0(2131752190, "ChatHistoryHiddenInfo"), false, fb2Var.K0);
                     } else {
-                        kb9VarArr[i10].b(ii6.M0(2131752191, "ChatHistoryHidden"), ii6.M0(2131752189, "ChatHistoryHiddenInfo2"), false, fb2Var.K0);
+                        mb9VarArr[i10].b(ki6.M0(2131752191, "ChatHistoryHidden"), ki6.M0(2131752189, "ChatHistoryHiddenInfo2"), false, fb2Var.K0);
                     }
-                    linearLayout.addView(kb9VarArr[i10], j3f.o(-1, -2));
-                    kb9VarArr[i10].setOnClickListener(new c0(fb2Var, kb9VarArr, ckdVar, (byte) 22));
+                    linearLayout.addView(mb9VarArr[i10], l3f.o(-1, -2));
+                    mb9VarArr[i10].setOnClickListener(new c0(fb2Var, mb9VarArr, ekdVar, (byte) 22));
                     i10++;
                     i = 2;
                     r10 = 0;
@@ -324,7 +324,7 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
                 }
                 return;
             case 19:
-                ((xf2) obj2).i0((ckd) obj, view);
+                ((xf2) obj2).i0((ekd) obj, view);
                 return;
             case 20:
                 vg2 vg2Var = (vg2) obj2;
@@ -347,7 +347,7 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
                 }
                 o61Var2.setLoading(true);
                 TL_account.updateConnectedBot updateconnectedbot = new TL_account.updateConnectedBot();
-                updateconnectedbot.bot = mj7.s1(ni2Var.a).o1(tL_connectedBot.bot_id);
+                updateconnectedbot.bot = oj7.s1(ni2Var.a).o1(tL_connectedBot.bot_id);
                 updateconnectedbot.recipients = d61Var.b();
                 ConnectionsManager.getInstance(ni2Var.a).sendRequest(updateconnectedbot, new oo0((Object) ni2Var, (Object) tL_connectedBot, (Object) d61Var.c(), (byte) 19));
                 return;
@@ -369,10 +369,10 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
                 oy oyVar2 = fp2Var.n1;
                 switch (oyVar2.a) {
                     case 6:
-                        view2 = (zk8) oyVar2.d;
+                        view2 = (bl8) oyVar2.d;
                         break;
                     default:
-                        view2 = (blb) oyVar2.d;
+                        view2 = (dlb) oyVar2.d;
                         break;
                 }
                 Bitmap K3 = bm.K3(view2);
@@ -382,14 +382,14 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
                 oy oyVar3 = fp2Var.n1;
                 switch (oyVar3.a) {
                     case 6:
-                        d56 d56Var = ((zk8) oyVar3.d).x0;
-                        Matrix matrix = d56Var.getMatrix();
+                        f56 f56Var = ((bl8) oyVar3.d).x0;
+                        Matrix matrix = f56Var.getMatrix();
                         canvas.save();
-                        canvas.translate(d56Var.getX(), d56Var.getY());
+                        canvas.translate(f56Var.getX(), f56Var.getY());
                         canvas.concat(matrix);
-                        float width = d56Var.getWidth();
+                        float width = f56Var.getWidth();
                         Bitmap bitmap = (Bitmap) oyVar3.c;
-                        canvas.scale(width / bitmap.getWidth(), d56Var.getHeight() / bitmap.getHeight(), 0.0f, 0.0f);
+                        canvas.scale(width / bitmap.getWidth(), f56Var.getHeight() / bitmap.getHeight(), 0.0f, 0.0f);
                         canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
                         canvas.restore();
                         canvas.drawBitmap(K3, 0.0f, 0.0f, (Paint) null);
@@ -398,19 +398,19 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
                         oy oyVar4 = fp2Var.n1;
                         switch (oyVar4.a) {
                             case 6:
-                                frameLayout = ((zk8) oyVar4.d).F0;
+                                frameLayout = ((bl8) oyVar4.d).F0;
                                 break;
                             default:
-                                frameLayout = ((blb) oyVar4.d).w0;
+                                frameLayout = ((dlb) oyVar4.d).w0;
                                 break;
                         }
-                        frameLayout.addView(uo2Var, j3f.c(-1.0f, -1));
+                        frameLayout.addView(uo2Var, l3f.c(-1.0f, -1));
                         oy oyVar5 = fp2Var.n1;
                         Objects.requireNonNull(oyVar5);
                         uo2Var.setColorListener(new dx(oyVar5, (byte) 7));
                         ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
                         duration.setInterpolator(f73.f);
-                        duration.addUpdateListener(new tf6(uo2Var, (byte) 21));
+                        duration.addUpdateListener(new vf6(uo2Var, (byte) 21));
                         duration.start();
                         oy oyVar6 = fp2Var.n1;
                         switch (oyVar6.a) {
@@ -424,12 +424,12 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
                         fp2Var.dismiss();
                         return;
                     default:
-                        m58 m58Var = ((blb) oyVar3.d).p0;
-                        Matrix matrix2 = m58Var.getMatrix();
+                        o58 o58Var = ((dlb) oyVar3.d).p0;
+                        Matrix matrix2 = o58Var.getMatrix();
                         canvas.save();
-                        canvas.translate(m58Var.getX(), m58Var.getY());
+                        canvas.translate(o58Var.getX(), o58Var.getY());
                         canvas.concat(matrix2);
-                        m58Var.getWidth();
+                        o58Var.getWidth();
                         throw null;
                 }
             case 23:
@@ -438,7 +438,7 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
                 return;
             case 24:
                 tw2 tw2Var = (tw2) obj2;
-                tw2Var.showDialog((vy0) dk.l(tw2Var.getParentActivity(), ii6.a0(null, null, 2131743234, tlc.l((TLRPC.User) obj)), ii6.M0(2131743235, null), null, new ah2(tw2Var, (byte) 28), null, false, false, tw2Var.r).a);
+                tw2Var.showDialog((vy0) dk.l(tw2Var.getParentActivity(), ki6.a0(null, null, 2131743234, wlc.l((TLRPC.User) obj)), ki6.M0(2131743235, null), null, new ah2(tw2Var, (byte) 28), null, false, false, tw2Var.r).a);
                 return;
             case 25:
                 ArrayList arrayList = (ArrayList) obj;
@@ -460,7 +460,7 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
                         }
                         gz2Var2.v(obj5, iz2Var.b0, false, 0, 0);
                     } else if (((Integer) arrayList.get(intValue)).intValue() == 1) {
-                        qy6 d0 = qy6.d0(iz2Var.r);
+                        sy6 d0 = sy6.d0(iz2Var.r);
                         TLRPC.Document document3 = iz2Var.W;
                         int size = d0.j0.size();
                         int i11 = 0;
@@ -485,11 +485,11 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
                         }
                         tL_messages_saveGif.unsave = true;
                         d0.getConnectionsManager().sendRequest(tL_messages_saveGif, new oz3(d0, tL_messages_saveGif, (byte) 24));
-                        d0.getMessagesStorage().a.b(new sv6(d0, document3, b4));
+                        d0.getMessagesStorage().a.b(new uv6(d0, document3, b4));
                         iz2Var.l.O();
                     } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
-                        qy6.d0(iz2Var.r).c(iz2Var.W, (int) (System.currentTimeMillis() / 1000), true);
-                        mj7.s1(iz2Var.r).F4("gif", iz2Var.W);
+                        sy6.d0(iz2Var.r).c(iz2Var.W, (int) (System.currentTimeMillis() / 1000), true);
+                        oj7.s1(iz2Var.r).F4("gif", iz2Var.W);
                         iz2Var.l.O();
                     } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
                         TLRPC.Document document4 = iz2Var.W;
@@ -511,14 +511,14 @@ public final /* synthetic */ class fd1 implements View.OnClickListener {
                 return;
             case 26:
                 r43 r43Var = (r43) obj2;
-                r43Var.Q1 = mj7.s1(r43Var.a).j1(bb7.C1((TLRPC.Peer) obj));
+                r43Var.Q1 = oj7.s1(r43Var.a).j1(db7.C1((TLRPC.Peer) obj));
                 r43Var.dismiss();
                 return;
             case 27:
                 Context context3 = (Context) obj2;
-                bm.g(((ivb) obj).a.getText().toString());
+                bm.g(((kvb) obj).a.getText().toString());
                 if (bm.F3()) {
-                    Toast.makeText(context3, ii6.M0(2131743750, null), 0).show();
+                    Toast.makeText(context3, ki6.M0(2131743750, null), 0).show();
                     return;
                 }
                 return;

@@ -1,213 +1,430 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.util.SparseIntArray;
+import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ds8 extends e {
-    public final long a;
-    public swa b;
-    public ac6 c;
-    public yjc d;
-    public fva e;
-    public final boolean f;
-    public final long h;
-    public boolean n;
-    public long r;
-    public ya2 s;
-    public boolean w;
+public final class ds8 extends FrameLayout {
+    public boolean E;
+    public float F;
+    public ValueAnimator G;
+    public int H;
+    public final qo I;
+    public final cyb J;
+    public int K;
+    public bs8 L;
+    public final Rect M;
+    public boolean N;
+    public float O;
+    public float P;
+    public Runnable Q;
+    public boolean R;
+    public final SparseIntArray a;
+    public float b;
+    public float c;
+    public final xl4 d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public final Paint n;
+    public final Paint r;
+    public int s;
+    private Path w;
+    public final RectF x;
+    public final ArrayList y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ds8(long j) {
-        super(null);
-        TLRPC.Chat chat = null;
-        this.w = true;
-        this.a = j;
-        TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(j));
-        if (M0 != null && M0.linked_monoforum_id != 0) {
-            chat = getMessagesController().M0(Long.valueOf(M0.linked_monoforum_id));
-        }
-        long j2 = chat != null ? chat.send_paid_messages_stars : 0L;
-        boolean z = M0 != null && M0.broadcast_messages_allowed;
-        this.f = z;
-        long k = Utilities.k(z ? j2 : getMessagesController().n4.c.f(), getMessagesController().n4.Q1.f(), 0L);
-        this.h = k;
-        this.n = z;
-        this.r = k;
+    public ds8(Context context, cyb cybVar) {
+        super(context);
+        this.a = new SparseIntArray();
+        this.c = -1.0f;
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Paint();
+        this.s = 0;
+        this.w = new Path();
+        this.x = new RectF();
+        this.y = new ArrayList();
+        this.H = -1;
+        this.I = new qo((int[]) null);
+        this.K = -1;
+        this.M = new Rect();
+        this.J = cybVar;
+        this.d = new xl4(context, new t32(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 2));
+        paint.setColor(-16777216);
     }
 
-    public final void a0(boolean z) {
-        boolean c0;
-        if (this.e == null || this.w == (c0 = c0())) {
+    public final void a(float f, float f2) {
+        ValueAnimator duration = ValueAnimator.ofFloat(this.b, f).setDuration((long) (Math.max(0.5f, Math.abs(this.b - f) - Math.min(0.2f, f2)) * 300.0f));
+        duration.setInterpolator(f73.f);
+        this.I.d();
+        duration.addUpdateListener(new as8(this, (byte) 0));
+        duration.addListener(new v7(this, f, (byte) 4));
+        duration.start();
+    }
+
+    @Override // android.view.ViewGroup
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        super.addView(view, i, layoutParams);
+        c(true);
+    }
+
+    public final void b(boolean z) {
+        if (this.f) {
             return;
         }
-        this.w = c0;
-        this.e.a(c0, z);
-    }
-
-    public final String b0() {
-        return ii6.a0(null, null, 2131746717, fc.K0(getMessagesController().n4.R1.f()), String.valueOf(((int) (((this.r * (r0 / 1000.0f)) / 1000.0d) * getMessagesController().n4.B3.i)) / 100.0d));
-    }
-
-    public final boolean c0() {
-        return (this.r == this.h && this.n == this.f) ? false : true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ii6.M0(2131746738, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new oy5(this, (byte) 25));
-        this.e = this.simpleActionBar.C(1, ii6.M0(2131745586, null), null, null);
-        a0(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        gzb.h(eyb.U6, null, frameLayout);
-        FrameLayout frameLayout2 = (FrameLayout) this.fragmentView;
-        swa swaVar = new swa(context, this.resourceProvider);
-        this.b = swaVar;
-        int i = eyb.X5;
-        gzb.h(i, getResourceProvider(), swaVar);
-        ac6 ac6Var = new ac6(context, this, null, true, true);
-        this.c = ac6Var;
-        ac6Var.setPadding(bm.M(16.0f), bm.M(12.0f), bm.M(16.0f), 0);
-        gzb.h(i, getResourceProvider(), this.c);
-        this.c.b(true);
-        this.c.e(0, null, false);
-        byte b = 2;
-        yjc yjcVar = new yjc(context, this.currentAccount, this.classGuid, false, new gr8(this, b), new cs8(this, b), null, this.resourceProvider);
-        this.d = yjcVar;
-        yjcVar.y1();
-        frameLayout2.addView(this.d, j3f.e(-1, -1, 51));
-        return this.fragmentView;
-    }
-
-    public final /* synthetic */ void d0(TLRPC.TL_error tL_error, TLObject tLObject, TL_stars.updatePaidMessagesPrice updatepaidmessagesprice) {
-        if (tL_error != null) {
-            this.e.b(false);
-            m41.e0(tL_error);
-            return;
-        }
-        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-        getMessagesController().d4(updates.chats, false);
-        getMessagesController().Z3(updates, false);
-        if (this.isFinished || this.finishing) {
-            return;
-        }
-        ya2 ya2Var = this.s;
-        if (ya2Var != null) {
-            ya2Var.run(updatepaidmessagesprice.suggestions_allowed ? updatepaidmessagesprice.send_paid_messages_stars : -1L);
-        }
-        finishFragment();
-    }
-
-    public final void e0() {
-        if (this.e.y.f) {
-            return;
-        }
-        if (!c0()) {
-            finishFragment();
-            return;
-        }
-        this.e.b(true);
-        TL_stars.updatePaidMessagesPrice updatepaidmessagesprice = new TL_stars.updatePaidMessagesPrice();
-        mj7 messagesController = getMessagesController();
-        long j = this.a;
-        updatepaidmessagesprice.channel = messagesController.h1(j);
-        boolean z = this.n;
-        updatepaidmessagesprice.send_paid_messages_stars = z ? this.r : 0L;
-        updatepaidmessagesprice.suggestions_allowed = z;
-        getConnectionsManager().sendRequest(updatepaidmessagesprice, new ds7(this, updatepaidmessagesprice, (byte) 9));
-        TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(j));
-        if (M0 != null) {
-            boolean z2 = this.n;
-            int i = M0.flags2;
-            if (z2) {
-                M0.flags2 = i | 65536;
-                M0.broadcast_messages_allowed = true;
-            } else {
-                M0.flags2 = i & (-65537);
-                M0.broadcast_messages_allowed = false;
-            }
-            getMessagesController().b4(M0, true);
-            TLRPC.Chat M02 = getMessagesController().M0(Long.valueOf(M0.linked_monoforum_id));
-            if (M02 != null) {
-                boolean z3 = this.n;
-                int i2 = M02.flags2;
-                if (z3) {
-                    M02.flags2 = i2 | TLObject.FLAG_14;
-                    M02.send_paid_messages_stars = this.r;
-                } else {
-                    M02.flags2 = i2 & (-16385);
-                    M02.send_paid_messages_stars = 0L;
-                }
-                getMessagesController().b4(M02, true);
-            }
-        }
-        ya2 ya2Var = this.s;
-        if (ya2Var != null) {
-            ya2Var.run(this.n ? this.r : -1L);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final eg9 getListViewForSimpleGlass() {
-        return this.d;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return !c0();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onBackPressed(boolean z) {
-        if (!c0()) {
-            return super.onBackPressed(z);
-        }
-        byte b = 0;
         if (z) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ii6.M0(2131743393, null);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = M0;
-            deVar.U = ii6.M0(2131748181, null);
-            alertDialog$Builder.j(ii6.M0(2131754201, null), new cs8(this, b));
-            alertDialog$Builder.g(ii6.M0(2131751365, null), new cs8(this, (byte) 1));
-            showDialog(deVar);
+            a(0.0f, 0.0f);
+            return;
+        }
+        this.H = -1;
+        this.b = 0.0f;
+        c(true);
+    }
+
+    public final void c(boolean z) {
+        float f;
+        float f2;
+        if (this.O != this.c || this.P != this.b) {
+            ArrayList arrayList = this.y;
+            if (!arrayList.isEmpty()) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((cs8) arrayList.get(i)).a(this.c, this.b);
+                }
+            }
+            this.O = this.c;
+            this.P = this.b;
+        }
+        View childAt = getChildAt(0);
+        int i2 = this.H;
+        View childAt2 = (i2 < 0 || i2 >= getChildCount()) ? null : getChildAt(this.H);
+        childAt.setTranslationX((-this.b) * getWidth() * 0.5f);
+        float f3 = ((1.0f - this.b) * 0.05f) + 0.95f;
+        childAt.setScaleX(f3);
+        childAt.setScaleY(f3);
+        if (childAt2 != null) {
+            childAt2.setTranslationX((1.0f - this.b) * getWidth());
+        }
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt3 = getChildAt(i3);
+            if (i3 == 0) {
+                if (this.b == 1.0f && childAt3.getVisibility() != 4) {
+                    childAt3.setVisibility(4);
+                }
+                if (this.b != 1.0f && childAt3.getVisibility() != 0) {
+                    childAt3.setVisibility(0);
+                }
+            } else if (i3 == this.H) {
+                if (this.b == 0.0f && childAt3.getVisibility() != 4) {
+                    childAt3.setVisibility(4);
+                }
+                if (this.b != 0.0f && childAt3.getVisibility() != 0) {
+                    childAt3.setVisibility(0);
+                }
+            } else {
+                childAt3.setVisibility(4);
+            }
+        }
+        float measuredWidth = childAt.getMeasuredWidth();
+        float measuredHeight = childAt.getMeasuredHeight();
+        if (childAt2 != null) {
+            f = childAt2.getMeasuredWidth();
+            f2 = this.F;
+            if (f2 == 0.0f) {
+                f2 = childAt2.getMeasuredHeight();
+            }
+        } else {
+            f = 0.0f;
+            f2 = 0.0f;
+        }
+        if (childAt.getMeasuredWidth() == 0 || childAt.getMeasuredHeight() == 0) {
+            return;
+        }
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) getParent();
+        float f4 = this.b;
+        float f5 = ((f - measuredWidth) * f4) + measuredWidth;
+        float z2 = jo4.z(f2, measuredHeight, f4, measuredHeight) + actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingBottom() + actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingTop();
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a = false;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleX((f5 + (actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingRight() + actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingLeft())) / actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth());
+        if (z) {
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleY(Math.min(1.0f, z2 / actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight()));
+        }
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a = true;
+        for (int i4 = 0; i4 < getChildCount(); i4++) {
+            View childAt4 = getChildAt(i4);
+            childAt4.setPivotX(0.0f);
+            childAt4.setPivotY(0.0f);
+        }
+        invalidate();
+    }
+
+    public final boolean d(View view, MotionEvent motionEvent) {
+        Rect rect = this.M;
+        view.getHitRect(rect);
+        if (rect.contains((int) motionEvent.getX(), (int) motionEvent.getY()) && (view.canScrollHorizontally(-1) || (view instanceof y7))) {
+            return true;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                if (d(viewGroup.getChildAt(i), motionEvent)) {
+                    return true;
+                }
+            }
         }
         return false;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        tjc tjcVar;
-        super.onFragmentCreate();
-        yjc yjcVar = this.d;
-        if (yjcVar == null || (tjcVar = yjcVar.h3) == null) {
-            return true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (getChildCount() != 0) {
+            View childAt = getChildAt(0);
+            float top = childAt.getTop();
+            float measuredWidth = childAt.getMeasuredWidth();
+            float measuredHeight = childAt.getMeasuredHeight();
+            int i = this.H;
+            if (i != -1 && i < getChildCount()) {
+                View childAt2 = getChildAt(this.H);
+                float top2 = childAt2.getTop();
+                float measuredWidth2 = childAt2.getMeasuredWidth();
+                float f = this.F;
+                if (f == 0.0f) {
+                    f = childAt2.getMeasuredHeight();
+                }
+                if (childAt.getMeasuredWidth() != 0 && childAt.getMeasuredHeight() != 0 && childAt2.getMeasuredWidth() != 0 && childAt2.getMeasuredHeight() != 0) {
+                    top = bm.U1(top, top2, this.b);
+                    measuredWidth = bm.U1(measuredWidth, measuredWidth2, this.b);
+                    measuredHeight = bm.U1(measuredHeight, f, this.b);
+                }
+            }
+            int save = canvas.save();
+            this.w.rewind();
+            int M = bm.M(12.0f);
+            boolean z = this.R;
+            RectF rectF = this.x;
+            if (z) {
+                rectF.set(getWidth() - measuredWidth, top, getWidth(), measuredHeight + top);
+            } else {
+                rectF.set(0.0f, top, measuredWidth, measuredHeight + top);
+            }
+            float f2 = M;
+            this.w.addRoundRect(rectF, f2, f2, Path.Direction.CW);
+            canvas.clipPath(this.w);
+            super.dispatchDraw(canvas);
+            canvas.restoreToCount(save);
+            if (this.L == null || this.K == rectF.height()) {
+                return;
+            }
+            bs8 bs8Var = this.L;
+            int height = (int) rectF.height();
+            this.K = height;
+            e[] eVarArr = (e[]) ((ow2) bs8Var).b;
+            e eVar = eVarArr[0];
+            if (eVar == null || eVar.getFragmentView() == null || !eVarArr[0].isInPreviewMode()) {
+                return;
+            }
+            ViewGroup.LayoutParams layoutParams = eVarArr[0].getFragmentView().getLayoutParams();
+            if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
+                ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin = bm.M(48.0f) + height;
+                eVarArr[0].getFragmentView().setLayoutParams(layoutParams);
+            }
         }
-        tjcVar.O(false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int action = motionEvent.getAction() & uv7.d4;
+        if (this.f) {
+            z = true;
+        } else if (((GestureDetector) this.d.b).onTouchEvent(motionEvent) || !(action == 1 || action == 3)) {
+            z = this.e;
+        } else {
+            if (this.e) {
+                this.e = false;
+                this.h = false;
+                a(this.b >= 0.5f ? 1.0f : 0.0f, 0.0f);
+            } else if (this.h) {
+                this.e = false;
+                this.h = false;
+            }
+            z = false;
+        }
+        if (!z) {
+            int actionMasked = motionEvent.getActionMasked();
+            RectF rectF = this.x;
+            if (rectF != null) {
+                rectF.contains(motionEvent.getX(), motionEvent.getY());
+            }
+            if (actionMasked == 0 && !rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                callOnClick();
+                return true;
+            }
+            int i = this.H;
+            if (i < 0 || i >= getChildCount()) {
+                return super.dispatchTouchEvent(motionEvent);
+            }
+            View childAt = getChildAt(0);
+            View childAt2 = getChildAt(this.H);
+            if (this.b > 0.5f) {
+                childAt = childAt2;
+            }
+            if (!childAt.dispatchTouchEvent(motionEvent) && actionMasked != 0 && !onTouchEvent(motionEvent)) {
+                return false;
+            }
+        }
         return true;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        Canvas canvas2;
+        int indexOfChild = indexOfChild(view);
+        if (this.N) {
+            float f = this.b * 2.0f;
+            float min = indexOfChild == 0 ? 1.0f - Math.min(1.0f, f) : Math.max(0.0f, f - 1.0f);
+            if (min <= 0.0f) {
+                return false;
+            }
+            if (min >= 1.0f) {
+                return super.drawChild(canvas, view, j);
+            }
+            int saveLayerAlpha = canvas.saveLayerAlpha(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight(), (int) (min * 255.0f));
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restoreToCount(saveLayerAlpha);
+            return drawChild;
+        }
+        int save = canvas.save();
+        if (indexOfChild != 0) {
+            int i = this.s;
+            Paint paint = this.r;
+            if (i == 0) {
+                paint.setColor(gyb.u0(gyb.A8, this.J));
+            } else {
+                paint.setColor(i);
+            }
+            canvas.drawRect(view.getX(), 0.0f, view.getMeasuredWidth() + view.getX(), getMeasuredHeight(), paint);
+        }
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        if (indexOfChild == 0) {
+            int i2 = (int) (this.b * 64.0f);
+            Paint paint2 = this.n;
+            paint2.setAlpha(i2);
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint2);
+        } else {
+            canvas2 = canvas;
+        }
+        canvas2.restoreToCount(save);
+        return drawChild2;
+    }
+
+    public final void e(int i) {
+        if (this.f) {
+            return;
+        }
+        this.H = i;
+        this.F = this.a.get(i);
+        a(1.0f, 0.0f);
+    }
+
+    public final void f(int i, int i2, boolean z) {
+        this.a.put(i, i2);
+        int i3 = this.H;
+        if (i != i3 || i3 < 0 || i3 >= getChildCount()) {
+            return;
+        }
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.G = null;
+        }
+        if (!z) {
+            this.F = i2;
+            c(true);
+            return;
+        }
+        View childAt = getChildAt(this.H);
+        float f = this.F;
+        if (f == 0.0f) {
+            f = childAt.getMeasuredHeight();
+        }
+        ValueAnimator duration = ValueAnimator.ofFloat(f, i2).setDuration(240L);
+        duration.setInterpolator(ew3.e);
+        duration.addUpdateListener(new as8(this, (byte) 1));
+        this.f = true;
+        duration.addListener(new e48(this, (byte) 24));
+        duration.start();
+        this.G = duration;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if ((childAt.getLayoutParams() instanceof FrameLayout.LayoutParams) && ((FrameLayout.LayoutParams) childAt.getLayoutParams()).gravity == 80) {
+                if (this.R) {
+                    int i6 = i3 - i;
+                    int i7 = i4 - i2;
+                    childAt.layout(i6 - childAt.getMeasuredWidth(), i7 - childAt.getMeasuredHeight(), i6, i7);
+                } else {
+                    int i8 = i4 - i2;
+                    childAt.layout(0, i8 - childAt.getMeasuredHeight(), childAt.getMeasuredWidth(), i8);
+                }
+            } else if (this.R) {
+                int i9 = i3 - i;
+                childAt.layout(i9 - childAt.getMeasuredWidth(), 0, i9, childAt.getMeasuredHeight());
+            } else {
+                childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        c(true);
+    }
+
+    public void setForegroundColor(int i) {
+        this.s = i;
+    }
+
+    public void setForegroundOnGlass(boolean z) {
+        if (this.N != z) {
+            this.N = z;
+            invalidate();
+        }
+    }
+
+    public void setOnForegroundOpenFinished(Runnable runnable) {
+        this.Q = runnable;
+    }
+
+    public void setOnHeightUpdateListener(bs8 bs8Var) {
+        this.L = bs8Var;
+    }
+
+    public void setStickToRight(boolean z) {
+        this.R = z;
+    }
+
+    public void setSwipeBackDisallowed(boolean z) {
+        this.E = z;
     }
 }

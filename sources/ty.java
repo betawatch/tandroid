@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ty implements t59 {
+public final class ty implements v59 {
     public final byte a;
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -12,7 +12,7 @@ public final class ty implements t59 {
 
     @Override // java.lang.annotation.Annotation
     public final Class annotationType() {
-        return t59.class;
+        return v59.class;
     }
 
     @Override // java.lang.annotation.Annotation
@@ -20,30 +20,30 @@ public final class ty implements t59 {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof t59)) {
+        if (!(obj instanceof v59)) {
             return false;
         }
-        t59 t59Var = (t59) obj;
-        return this.a == t59Var.tag() && s59.a.equals(t59Var.intEncoding());
+        v59 v59Var = (v59) obj;
+        return this.a == v59Var.tag() && u59.a.equals(v59Var.intEncoding());
     }
 
     @Override // java.lang.annotation.Annotation
     public final int hashCode() {
-        return (this.a ^ 14552422) + (s59.a.hashCode() ^ 2041407134);
+        return (this.a ^ 14552422) + (u59.a.hashCode() ^ 2041407134);
     }
 
-    @Override // t59
-    public final s59 intEncoding() {
-        return s59.a;
+    @Override // v59
+    public final u59 intEncoding() {
+        return u59.a;
     }
 
-    @Override // t59
+    @Override // v59
     public final int tag() {
         return this.a;
     }
 
     @Override // java.lang.annotation.Annotation
     public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + s59.a + ')';
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + u59.a + ')';
     }
 }

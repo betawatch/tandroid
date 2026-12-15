@@ -1,38 +1,112 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public enum ux8 {
-    d(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "MESSAGE"),
-    e(R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24, "NOTIFICATION_MUTE"),
-    f(R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24, "NOTIFICATION_UNMUTE"),
-    h(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "DISCUSS"),
-    n(R.drawable.gift, R.drawable.input_gift_s, "GIFT"),
-    r(R.drawable.action_share, R.drawable.msg_share, "SHARE"),
-    s(R.drawable.filled_profile_call_24, R.drawable.outline_profile_call_24, "CALL"),
-    w(R.drawable.filled_profile_video_24, R.drawable.outline_profile_video_24, "VIDEO"),
-    x(R.drawable.filled_profile_member_24, R.drawable.outline_profile_member_24, "JOIN"),
-    y(R.drawable.report, R.drawable.msg_report, "REPORT"),
-    E(R.drawable.leave, R.drawable.leave, "LEAVE"),
-    F(R.drawable.live_stream, R.drawable.live_stream, "VOICE_CHAT"),
-    G(R.drawable.live_stream, R.drawable.live_stream, "STREAM"),
-    H(R.drawable.filled_profile_story, R.drawable.outline_profile_story, "STORY"),
-    I(R.drawable.filled_profile_stop_24, R.drawable.outline_profile_stop_24, "STOP"),
-    J(R.drawable.filled_profile_photo, R.drawable.outline_profile_photo, "SET_PHOTO"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF16(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_USERNAME"),
-    K(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_INFO"),
-    L(R.drawable.filled_profile_settings, R.drawable.outline_profile_settings, "SETTINGS");
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class ux8 {
+    public final String a;
+    public final JSONObject b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final ArrayList h;
+    public final ArrayList i;
 
-    public final int a;
-    public final int b;
-    public final int c;
+    public ux8(String str) {
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject;
+        String optString = jSONObject.optString("productId");
+        this.c = optString;
+        String optString2 = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
+        this.d = optString2;
+        if (TextUtils.isEmpty(optString)) {
+            ji6.j("Product id cannot be empty.");
+            throw null;
+        }
+        if (TextUtils.isEmpty(optString2)) {
+            ji6.j("Product type cannot be empty.");
+            throw null;
+        }
+        this.e = jSONObject.optString("title");
+        jSONObject.optString("name");
+        jSONObject.optString("description");
+        jSONObject.optString("packageDisplayName");
+        jSONObject.optString("iconUrl");
+        this.f = jSONObject.optString("skuDetailsToken");
+        this.g = jSONObject.optString("serializedDocid");
+        JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
+        if (optJSONArray != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                arrayList.add(new tx8(optJSONArray.getJSONObject(i)));
+            }
+            this.h = arrayList;
+        } else {
+            this.h = (optString2.equals("subs") || optString2.equals("play_pass_subs")) ? new ArrayList() : null;
+        }
+        JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
+        JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
+        ArrayList arrayList2 = new ArrayList();
+        if (optJSONArray2 != null) {
+            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                arrayList2.add(new rx8(optJSONArray2.getJSONObject(i2)));
+            }
+            this.i = arrayList2;
+            return;
+        }
+        if (optJSONObject == null) {
+            this.i = null;
+        } else {
+            arrayList2.add(new rx8(optJSONObject));
+            this.i = arrayList2;
+        }
+    }
 
-    ux8(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+    public final rx8 a() {
+        ArrayList arrayList = this.i;
+        if (arrayList == null || arrayList.isEmpty()) {
+            return null;
+        }
+        return (rx8) arrayList.get(0);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof ux8) {
+            return TextUtils.equals(this.a, ((ux8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        String obj = this.b.toString();
+        String valueOf = String.valueOf(this.h);
+        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
+        g37.u(sb, this.a, "', parsedJson=", obj, ", productId='");
+        sb.append(this.c);
+        sb.append("', productType='");
+        sb.append(this.d);
+        sb.append("', title='");
+        sb.append(this.e);
+        sb.append("', productDetailsToken='");
+        sb.append(this.f);
+        sb.append("', subscriptionOfferDetails=");
+        sb.append(valueOf);
+        sb.append("}");
+        return sb.toString();
     }
 }

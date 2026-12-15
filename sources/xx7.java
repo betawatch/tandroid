@@ -1,23 +1,146 @@
 // default package
 
-import android.widget.ImageView;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class xx7 extends yub {
-    public ImageView b0;
+public final class xx7 implements re2 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ fy7 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ArrayList f;
+    public final /* synthetic */ NotificationsCustomSettingsActivity h;
 
-    @Override // yub, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int M = ii6.a0 ? bm.M(17.0f) : (i3 - i) - bm.M(41.0f);
-        int E = dt8.E(24.0f, i4 - i2, 2);
-        this.b0.layout(M, E, bm.M(24.0f) + M, bm.M(24.0f) + E);
+    public xx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, long j, boolean z, fy7 fy7Var, boolean z2, int i, ArrayList arrayList) {
+        this.h = notificationsCustomSettingsActivity;
+        this.a = j;
+        this.b = z;
+        this.c = fy7Var;
+        this.d = z2;
+        this.e = i;
+        this.f = arrayList;
     }
 
-    @Override // yub, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.b0.measure(i, i2);
+    public final void a() {
+        eva evaVar;
+        int indexOf;
+        if (this.d) {
+            return;
+        }
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
+        ArrayList arrayList = notificationsCustomSettingsActivity.x;
+        fy7 fy7Var = this.c;
+        ArrayList arrayList2 = this.f;
+        if (arrayList2 != arrayList && (indexOf = arrayList.indexOf(fy7Var)) >= 0) {
+            notificationsCustomSettingsActivity.x.remove(indexOf);
+            notificationsCustomSettingsActivity.y.remove(Long.valueOf(fy7Var.d));
+        }
+        arrayList2.remove(fy7Var);
+        if (arrayList2 == notificationsCustomSettingsActivity.x) {
+            notificationsCustomSettingsActivity.r0(true);
+            notificationsCustomSettingsActivity.f0();
+        } else {
+            notificationsCustomSettingsActivity.r0(true);
+            notificationsCustomSettingsActivity.d.g(this.e);
+        }
+        evaVar = ((e) notificationsCustomSettingsActivity).simpleActionBar;
+        evaVar.x(true);
+    }
+
+    public final void b() {
+        eva evaVar;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
+        if (notificationsCustomSettingsActivity.getMessagesController().p2(this.a, 0L, null) != this.b) {
+            a();
+            return;
+        }
+        SharedPreferences notificationsSettings = notificationsCustomSettingsActivity.getNotificationsSettings();
+        StringBuilder sb = new StringBuilder("custom_");
+        fy7 fy7Var = this.c;
+        sb.append(fy7Var.d);
+        fy7Var.b = notificationsSettings.getBoolean(sb.toString(), false);
+        int i = notificationsSettings.getInt("notify2_" + fy7Var.d, 0);
+        fy7Var.c = i;
+        if (i != 0) {
+            int i2 = notificationsSettings.getInt("notifyuntil_" + fy7Var.d, -1);
+            if (i2 != -1) {
+                fy7Var.a = i2;
+            }
+        }
+        if (this.d) {
+            notificationsCustomSettingsActivity.x.add(fy7Var);
+            notificationsCustomSettingsActivity.y.put(Long.valueOf(fy7Var.d), fy7Var);
+            notificationsCustomSettingsActivity.r0(true);
+        } else {
+            notificationsCustomSettingsActivity.a.getAdapter().g(this.e);
+        }
+        evaVar = ((e) notificationsCustomSettingsActivity).simpleActionBar;
+        evaVar.x(true);
+    }
+
+    @Override // re2
+    public final void k() {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
+        notificationsCustomSettingsActivity.getNotificationsController().G(this.a, 0L, !notificationsCustomSettingsActivity.getMessagesController().p2(this.a, 0L, null));
+        m41.A(notificationsCustomSettingsActivity, notificationsCustomSettingsActivity.getMessagesController().p2(this.a, 0L, null), null).j();
+        b();
+    }
+
+    @Override // re2
+    public final void l() {
+        long j = this.a;
+        if (j != 0) {
+            h49 h49Var = new h49(g37.k(j, "dialog_id"), null);
+            h49Var.s = new xl4(this, (byte) 23);
+            this.h.presentFragment(h49Var);
+        }
+    }
+
+    @Override // re2
+    public final void p() {
+        int i;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
+        notificationsCustomSettingsActivity.getClass();
+        String p = sx7.p(this.a, 0L, false);
+        i = ((e) notificationsCustomSettingsActivity).currentAccount;
+        SharedPreferences sharedPreferences = oj7.s1(i).Z3;
+        boolean z = sharedPreferences.getBoolean("sound_enabled_" + p, true);
+        boolean z2 = !z;
+        sharedPreferences.edit().putBoolean("sound_enabled_" + p, z2).apply();
+        if (m41.a(notificationsCustomSettingsActivity)) {
+            m41.S(z ? 1 : 0, notificationsCustomSettingsActivity.getResourceProvider(), notificationsCustomSettingsActivity).j();
+        }
+    }
+
+    @Override // re2
+    public final void t(int i) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
+        if (i == 0) {
+            if (notificationsCustomSettingsActivity.getMessagesController().p2(this.a, 0L, null)) {
+                k();
+            }
+            if (m41.a(notificationsCustomSettingsActivity)) {
+                m41.z(notificationsCustomSettingsActivity, 4, i, notificationsCustomSettingsActivity.getResourceProvider()).j();
+            }
+        } else {
+            notificationsCustomSettingsActivity.getNotificationsController().H(this.a, i, 0L);
+            if (m41.a(notificationsCustomSettingsActivity)) {
+                m41.z(notificationsCustomSettingsActivity, 5, i, notificationsCustomSettingsActivity.getResourceProvider()).j();
+            }
+        }
+        b();
+    }
+
+    @Override // re2
+    public final void dismiss() {
+    }
+
+    @Override // re2
+    public final void j() {
     }
 }

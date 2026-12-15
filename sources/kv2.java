@@ -2,25 +2,25 @@
 
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class kv2 {
     public final Object a;
     public final e01 b;
-    public oia d;
-    public uo8 e;
+    public qia d;
+    public wo8 e;
     public boolean f;
-    public j2c h;
-    public ncc i;
+    public l2c h;
+    public pcc i;
     public final ArrayDeque c = new ArrayDeque();
-    public uo8 g = uo8.b;
+    public wo8 g = wo8.b;
 
-    public kv2(Object obj, e01 e01Var, oia oiaVar, uo8 uo8Var, j2c j2cVar, ncc nccVar) {
+    public kv2(Object obj, e01 e01Var, qia qiaVar, wo8 wo8Var, l2c l2cVar, pcc pccVar) {
         this.a = obj;
         this.b = e01Var;
-        this.d = oiaVar;
-        this.e = uo8Var;
-        this.h = j2cVar;
-        this.i = nccVar;
+        this.d = qiaVar;
+        this.e = wo8Var;
+        this.h = l2cVar;
+        this.i = pccVar;
     }
 }

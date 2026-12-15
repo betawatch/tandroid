@@ -11,77 +11,172 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class jbc extends yjc {
+public final class jbc extends akc {
     public final lp3 o3;
     public final gn p3;
-    public Drawable q3;
-    public int r3;
+    public final gn q3;
+    public final RectF r3;
     public final Paint s3;
+    public final gn t3;
+    public Drawable u3;
+    public int v3;
+    public final Paint w3;
+    public final /* synthetic */ vbc x3;
 
-    public jbc(Activity activity, int i, gbc gbcVar, abc abcVar, abc abcVar2, ayb aybVar) {
-        super(activity, i, 0, false, gbcVar, abcVar, abcVar2, aybVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jbc(vbc vbcVar, Activity activity, int i, ibc ibcVar, cbc cbcVar, cbc cbcVar2, cyb cybVar) {
+        super(activity, i, 0, false, ibcVar, cbcVar, cbcVar2, cybVar);
+        this.x3 = vbcVar;
         this.o3 = new lp3((byte) 8);
-        this.p3 = new gn(320L, this, f73.h);
+        f73 f73Var = f73.h;
+        this.p3 = new gn(320L, this, f73Var);
+        this.q3 = new gn(320L, this, f73Var);
+        this.r3 = new RectF();
         this.s3 = new Paint(1);
+        this.t3 = new gn(420L, this, f73Var);
+        this.w3 = new Paint(1);
     }
 
-    @Override // yjc, eg9, android.view.ViewGroup, android.view.View
+    @Override // gg9
+    public final Integer c1(int i) {
+        return 0;
+    }
+
+    @Override // akc, gg9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         Canvas canvas2;
-        float d = this.p3.d(canScrollVertically(-1));
-        if (d > 0.0f) {
+        float f;
+        float f2;
+        float f3;
+        int i;
+        boolean z;
+        float d = this.p3.d(canScrollHorizontally(-1));
+        float d2 = this.q3.d(canScrollHorizontally(1));
+        int i2 = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        boolean z2 = i2 > 0 || d2 > 0.0f;
+        if (z2) {
             canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), sv7.d4, 31);
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), uv7.d4, 31);
         } else {
             canvas2 = canvas;
         }
-        float height = getHeight();
-        float f = 0.0f;
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof sbc) {
-                sbc sbcVar = (sbc) childAt;
-                if (sbcVar.F) {
-                    if (height > sbcVar.getY()) {
-                        height = sbcVar.getY();
-                        RecyclerView.T(sbcVar);
+        float width = getWidth();
+        float f4 = 0.0f;
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt instanceof qbc) {
+                qbc qbcVar = (qbc) childAt;
+                if (qbcVar.s) {
+                    if (width > qbcVar.getX()) {
+                        width = qbcVar.getX();
+                        RecyclerView.T(qbcVar);
                     }
-                    if (f < sbcVar.getY() + sbcVar.getHeight()) {
-                        f = sbcVar.getY() + sbcVar.getHeight();
-                        RecyclerView.T(sbcVar);
+                    if (f4 < qbcVar.getX() + qbcVar.getWidth()) {
+                        f4 = qbcVar.getX() + qbcVar.getWidth();
+                        RecyclerView.T(qbcVar);
                     }
                 }
             }
         }
-        if (f > height) {
-            int i2 = eyb.m9;
-            ayb aybVar = this.o2;
-            int u0 = eyb.u0(i2, aybVar);
-            Paint paint = this.s3;
-            paint.setColor(u0);
+        cyb cybVar = this.o2;
+        if (f4 > width) {
+            int p1 = gyb.p1(0.06f, gyb.u0(gyb.A6, cybVar));
+            Paint paint = this.w3;
+            paint.setColor(p1);
             RectF rectF = bm.P;
-            rectF.set((getWidth() - bm.M(56.0f)) / 2.0f, height, (bm.M(56.0f) + getWidth()) / 2.0f, f);
-            canvas2.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paint);
-            if (this.q3 == null) {
-                this.q3 = getContext().getResources().getDrawable(R.drawable.msg_limit_pin).mutate();
+            f2 = 14.0f;
+            f = 1.0f;
+            rectF.set(width + bm.M(1.0f), (getHeight() - bm.M(28.0f)) / 2.0f, f4 - bm.M(1.0f), (bm.M(28.0f) + getHeight()) / 2.0f);
+            canvas2.drawRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), paint);
+            if (this.u3 == null) {
+                this.u3 = getContext().getResources().getDrawable(R.drawable.msg_limit_pin).mutate();
             }
-            int u02 = eyb.u0(eyb.V8, aybVar);
-            if (this.r3 != u02) {
-                Drawable drawable = this.q3;
-                this.r3 = u02;
-                drawable.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
+            int u0 = gyb.u0(gyb.V8, cybVar);
+            if (this.v3 != u0) {
+                Drawable drawable = this.u3;
+                this.v3 = u0;
+                drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
             }
-            this.q3.setBounds((int) (rectF.left + bm.M(4.0f)), (int) (rectF.top + bm.M(2.66f)), (int) (rectF.left + bm.M(13.66f)), (int) (rectF.top + bm.M(12.32f)));
-            this.q3.draw(canvas2);
+            this.u3.setBounds((int) (bm.M(-17.0f) + f4), (int) (rectF.top + bm.M(10.0f)), (int) (f4 + bm.M(-7.0f)), (int) (rectF.top + bm.M(20.0f)));
+            this.u3.draw(canvas2);
+        } else {
+            f = 1.0f;
+            f2 = 14.0f;
         }
-        super.dispatchDraw(canvas2);
-        if (d > 0.0f) {
+        super.dispatchDraw(canvas);
+        vbc vbcVar = this.x3;
+        long j = vbcVar.L;
+        long j2 = vbcVar.f0;
+        gn gnVar = this.t3;
+        if (j != j2) {
+            vbcVar.M = j;
+            gnVar.e(true, 0.0f);
+        }
+        vbcVar.L = vbcVar.f0;
+        qbc qbcVar2 = null;
+        qbc qbcVar3 = null;
+        int i4 = 0;
+        while (i4 < getChildCount()) {
+            View childAt2 = getChildAt(i4);
+            if (childAt2 instanceof qbc) {
+                qbc qbcVar4 = (qbc) childAt2;
+                if (!qbcVar4.y) {
+                    i = i2;
+                    if (qbcVar4.getTopicId() == vbcVar.f0) {
+                        qbcVar2 = qbcVar4;
+                    }
+                    z = z2;
+                    if (qbcVar4.getTopicId() == vbcVar.M) {
+                        qbcVar3 = qbcVar4;
+                    }
+                    i4++;
+                    i2 = i;
+                    z2 = z;
+                }
+            }
+            i = i2;
+            z = z2;
+            i4++;
+            i2 = i;
+            z2 = z;
+        }
+        int i5 = i2;
+        boolean z3 = z2;
+        if (qbcVar2 != null) {
+            float x = qbcVar2.getX() + bm.M(f);
+            float y = qbcVar2.getY() + bm.M(4.0f);
+            float x2 = (qbcVar2.getX() + qbcVar2.getWidth()) - bm.M(f);
+            float y2 = (qbcVar2.getY() + getHeight()) - bm.M(4.0f);
+            RectF rectF2 = this.r3;
+            rectF2.set(x, y, x2, y2);
+            if (qbcVar3 != null) {
+                RectF rectF3 = bm.P;
+                rectF3.set(qbcVar3.getX() + bm.M(f), qbcVar3.getY() + bm.M(4.0f), (qbcVar3.getX() + qbcVar3.getWidth()) - bm.M(f), (qbcVar3.getY() + getHeight()) - bm.M(4.0f));
+                bm.Y1(gnVar.e(false, f), rectF3, rectF2, rectF2);
+            }
+            int o = hp2.o(gyb.u0(gyb.xi, cybVar), 31);
+            Paint paint2 = this.s3;
+            paint2.setColor(o);
+            canvas2.drawRoundRect(rectF2, bm.M(f2), bm.M(f2), paint2);
+        }
+        if (z3) {
             canvas2.save();
-            RectF rectF2 = bm.P;
-            rectF2.set(0.0f, 0.0f, getWidth(), bm.M(12.0f));
-            this.o3.q(canvas2, rectF2, 1, d);
+            lp3 lp3Var = this.o3;
+            if (i5 > 0) {
+                RectF rectF4 = bm.P;
+                f3 = 0.0f;
+                rectF4.set(0.0f, 0.0f, bm.M(12.0f), getHeight());
+                lp3Var.q(canvas2, rectF4, 0, d);
+            } else {
+                f3 = 0.0f;
+            }
+            if (d2 > f3) {
+                RectF rectF5 = bm.P;
+                rectF5.set(getWidth() - bm.M(12.0f), f3, getWidth(), getHeight());
+                lp3Var.q(canvas2, rectF5, 2, d2);
+            }
             canvas2.restore();
             canvas2.restore();
         }

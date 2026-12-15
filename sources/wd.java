@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class wd extends FrameLayout {
     public int a;
@@ -13,7 +13,7 @@ public final class wd extends FrameLayout {
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         if (this.b > 0.0f && Color.alpha(this.a) > 0) {
-            canvas.drawColor(eyb.p1(this.b, this.a));
+            canvas.drawColor(gyb.p1(this.b, this.a));
         }
         super.dispatchDraw(canvas);
     }

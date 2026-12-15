@@ -6,9 +6,9 @@ import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class zd implements ayb {
+public final class zd implements cyb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -17,7 +17,7 @@ public final class zd implements ayb {
         this.b = obj;
     }
 
-    @Override // ayb
+    @Override // cyb
     public final boolean a() {
         byte b = this.a;
         Object obj = this.b;
@@ -26,56 +26,56 @@ public final class zd implements ayb {
             case 1:
             case 2:
             default:
-                return eyb.I.o();
+                return gyb.I.o();
             case 3:
-                return ((yc8) obj).T;
+                return ((ad8) obj).T;
             case 4:
-                return ((u0c) obj).f.a.a();
+                return ((w0c) obj).f.a.a();
         }
     }
 
-    @Override // ayb
+    @Override // cyb
     public final ColorFilter b() {
         byte b = this.a;
-        return eyb.p3;
+        return gyb.p3;
     }
 
-    @Override // ayb
+    @Override // cyb
     public final Paint c(String str) {
         switch (this.a) {
             case 0:
             case 1:
             case 2:
             default:
-                return eyb.U0(str);
+                return gyb.U0(str);
             case 3:
-                return eyb.U0(str);
+                return gyb.U0(str);
             case 4:
-                return ((u0c) this.b).f.a.c(str);
+                return ((w0c) this.b).f.a.c(str);
         }
     }
 
-    @Override // ayb
-    public final wha d() {
+    @Override // cyb
+    public final yha d() {
         switch (this.a) {
             case 4:
-                a0c a0cVar = ((u0c) this.b).f.a;
-                if (a0cVar == null) {
+                c0c c0cVar = ((w0c) this.b).f.a;
+                if (c0cVar == null) {
                     break;
                 } else {
                     break;
                 }
         }
-        return eyb.X;
+        return gyb.X;
     }
 
-    @Override // ayb
+    @Override // cyb
     public final boolean e() {
         byte b = this.a;
-        return hoa.C0;
+        return joa.C0;
     }
 
-    @Override // ayb
+    @Override // cyb
     public final int f(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -89,13 +89,13 @@ public final class zd implements ayb {
             case 3:
                 return i(i);
             case 4:
-                return ((u0c) obj).f.a.i(i);
+                return ((w0c) obj).f.a.i(i);
             default:
-                return ((tjc) obj).I(i);
+                return ((vjc) obj).I(i);
         }
     }
 
-    @Override // ayb
+    @Override // cyb
     public final boolean g() {
         switch (this.a) {
             case 0:
@@ -104,13 +104,13 @@ public final class zd implements ayb {
             case 3:
                 return false;
             case 4:
-                return ((u0c) this.b).f.a.g();
+                return ((w0c) this.b).f.a.g();
             default:
                 return false;
         }
     }
 
-    @Override // ayb
+    @Override // cyb
     public final Drawable getDrawable(String str) {
         byte b = this.a;
         Object obj = this.b;
@@ -120,43 +120,43 @@ public final class zd implements ayb {
             case 2:
                 return null;
             case 3:
-                yc8 yc8Var = (yc8) obj;
+                ad8 ad8Var = (ad8) obj;
                 if (str.equals("drawableMsgIn")) {
-                    return yc8Var.x;
+                    return ad8Var.x;
                 }
                 if (str.equals("drawableMsgInSelected")) {
-                    return yc8Var.y;
+                    return ad8Var.y;
                 }
-                ayb aybVar = yc8Var.s;
-                return aybVar != null ? aybVar.getDrawable(str) : eyb.P0(str);
+                cyb cybVar = ad8Var.s;
+                return cybVar != null ? cybVar.getDrawable(str) : gyb.P0(str);
             case 4:
-                y0c y0cVar = ((u0c) obj).f;
+                a1c a1cVar = ((w0c) obj).f;
                 if (str.equals("drawableMsgOut")) {
-                    return y0cVar.T;
+                    return a1cVar.T;
                 }
                 if (str.equals("drawableMsgOutSelected")) {
-                    return y0cVar.U;
+                    return a1cVar.U;
                 }
                 if (str.equals("drawableMsgOutMedia")) {
-                    return y0cVar.V;
+                    return a1cVar.V;
                 }
                 if (str.equals("drawableMsgOutMediaSelected")) {
-                    return y0cVar.W;
+                    return a1cVar.W;
                 }
-                a0c a0cVar = y0cVar.a;
-                return a0cVar != null ? a0cVar.getDrawable(str) : eyb.P0(str);
+                c0c c0cVar = a1cVar.a;
+                return c0cVar != null ? c0cVar.getDrawable(str) : gyb.P0(str);
             default:
                 return null;
         }
     }
 
-    @Override // ayb
-    public final ayb h() {
+    @Override // cyb
+    public final cyb h() {
         byte b = this.a;
         return this;
     }
 
-    @Override // ayb
+    @Override // cyb
     public final int i(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -168,27 +168,27 @@ public final class zd implements ayb {
             case 2:
                 return ((gw1) obj).getThemedColor(i);
             case 3:
-                yc8 yc8Var = (yc8) obj;
-                SparseIntArray sparseIntArray = yc8Var.w;
+                ad8 ad8Var = (ad8) obj;
+                SparseIntArray sparseIntArray = ad8Var.w;
                 int indexOfKey = sparseIntArray.indexOfKey(i);
                 if (indexOfKey >= 0) {
                     return sparseIntArray.valueAt(indexOfKey);
                 }
-                ayb aybVar = yc8Var.s;
-                return aybVar != null ? aybVar.i(i) : eyb.v0(null, i, false);
+                cyb cybVar = ad8Var.s;
+                return cybVar != null ? cybVar.i(i) : gyb.v0(null, i, false);
             case 4:
-                return ((u0c) obj).f.a.i(i);
+                return ((w0c) obj).f.a.i(i);
             default:
-                return ((tjc) obj).I(i);
+                return ((vjc) obj).I(i);
         }
     }
 
-    @Override // ayb
+    @Override // cyb
     public final void j(int i, int i2) {
         byte b = this.a;
     }
 
-    @Override // ayb
+    @Override // cyb
     public final int k(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -202,9 +202,9 @@ public final class zd implements ayb {
             case 3:
                 return i(i);
             case 4:
-                return ((u0c) obj).f.a.k(i);
+                return ((w0c) obj).f.a.k(i);
             default:
-                return ((tjc) obj).I(i);
+                return ((vjc) obj).I(i);
         }
     }
 

@@ -1,23 +1,36 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class hz9 implements j0a {
-    public final /* synthetic */ jz9 a;
+public final /* synthetic */ class hz9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ Runnable c;
 
-    public hz9(jz9 jz9Var) {
-        this.a = jz9Var;
+    public /* synthetic */ hz9(int[] iArr, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = iArr;
+        this.c = runnable;
     }
 
-    @Override // j0a
-    public final void onRejoinRequested() {
-        bm.f3(new jv9(this, (byte) 6));
-    }
-
-    @Override // j0a
-    public final void onStreamChannels(ArrayList arrayList) {
-        bm.f3(new uy9(this, arrayList, (byte) 4));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        Runnable runnable = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new hz9(iArr, runnable, b2));
+                break;
+            default:
+                int i = iArr[0] - 1;
+                iArr[0] = i;
+                if (i == 0 && runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+        }
     }
 }

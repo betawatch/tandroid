@@ -1,49 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class urb implements eua, qb4 {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_stories;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class urb implements Vector.TLDeserializer {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yrb b;
 
-    public /* synthetic */ urb(yrb yrbVar, byte b) {
+    public /* synthetic */ urb(byte b) {
         this.a = b;
-        this.b = yrbVar;
     }
 
-    @Override // qb4
-    public final void E(float f, int i) {
-        byte b = this.a;
-    }
-
-    @Override // eua
-    public final int b() {
-        return this.b.b0;
-    }
-
-    @Override // qb4
-    public final void u(int i, float f, float f2, rb4 rb4Var) {
-        byte b = this.a;
-        yrb yrbVar = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TL_phone.TL_groupCallStreamChannel.TLdeserialize(inputSerializedData, i, z);
             case 1:
-                yrbVar.I0();
-                break;
+                return TL_stars.TL_starsGiftOption.TLdeserialize(inputSerializedData, i, z);
             case 2:
-                yrbVar.I0();
-                break;
+                return TL_stars.TL_starsGiveawayOption.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TL_stars.TL_starsTopupOption.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TL_stars.SavedStarGift.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TL_stars.TL_payments_starGiftOnchainOfferTxMessage.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TL_stars.StarsSubscription.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TL_stars.StarsTransaction.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TL_stars.TL_AuctionBidLevel.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TL_stars.StarGiftAuctionRound.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TL_stars.TL_starGiftCollection.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TL_stars.StarGiftAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TL_stars.StarsAmount.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TL_stars.StarGift.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TL_stars.TL_starsGiveawayWinnersOption.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TLRPC.MessageMedia.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TL_stars.starGiftAttributeCounter.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TL_stars.StarGiftUpgradePrice.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TL_stats.BroadcastRevenueTransaction.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TL_stats.PostInteractionCounters.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TL_stats.TL_statsGroupTopPoster.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TL_stats.TL_statsGroupTopAdmin.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TL_stats.TL_statsGroupTopInviter.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TL_stats.PublicForward.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TL_stories.TL_storyAlbum.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TL_stories.TL_foundStory.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TL_stories.StoryItem.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_stories.Boost.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_stories.PrepaidGiveaway.TLdeserialize(inputSerializedData, i, z);
             default:
-                yrbVar.X.setAlpha(f);
-                break;
+                return TL_stories.TL_myBoost.TLdeserialize(inputSerializedData, i, z);
         }
-    }
-
-    private final void a(float f, int i) {
-    }
-
-    private final void c(float f, int i) {
-    }
-
-    private final void d(float f, int i) {
     }
 }

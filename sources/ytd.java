@@ -1,15 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public abstract class ytd {
-    public static final yb4 a;
-    public static final yb4[] b;
+import java.util.Iterator;
+import java.util.Map;
 
-    static {
-        yb4 yb4Var = new yb4("auth_api_credentials_begin_sign_in", 9L);
-        yb4 yb4Var2 = new yb4("auth_api_credentials_sign_out", 2L);
-        a = yb4Var2;
-        b = new yb4[]{yb4Var, yb4Var2, new yb4("auth_api_credentials_authorize", 1L), new yb4("auth_api_credentials_revoke_access", 1L), new yb4("auth_api_credentials_save_password", 4L), new yb4("auth_api_credentials_get_sign_in_intent", 6L), new yb4("auth_api_credentials_save_account_linking_token", 3L), new yb4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class ytd extends tqd {
+    public final transient cnd h;
+    public final transient Object[] n;
+    public final transient boolean r;
+
+    public ytd(cnd cndVar, Object[] objArr) {
+        super((byte) 0);
+        this.h = cndVar;
+        this.n = objArr;
+        this.r = true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // vod
+    public final int h(Object[] objArr) {
+        ypd ypdVar = this.f;
+        if (ypdVar == null) {
+            ypdVar = new ttd(this);
+            this.f = ypdVar;
+        }
+        return ypdVar.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        ypd ypdVar = this.f;
+        if (ypdVar == null) {
+            ypdVar = new ttd(this);
+            this.f = ypdVar;
+        }
+        return ypdVar.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

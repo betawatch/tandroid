@@ -1,26 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class v0a extends rz2 {
-    public aia a;
-    public kq7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ aia d;
-    public int e;
+public final class v0a {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final int b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v0a(aia aiaVar, rz2 rz2Var) {
-        super(rz2Var);
-        this.d = aiaVar;
+    static {
+        String str = smc.a;
+        c = "0";
+        d = "1";
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.a0(this);
+    public v0a(String str, int i) {
+        this.a = str;
+        this.b = i;
     }
 }

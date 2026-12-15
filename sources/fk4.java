@@ -7,9 +7,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class fk4 extends w06 {
+public final class fk4 extends y06 {
     public final /* synthetic */ byte e;
     public final Runnable f;
     public final /* synthetic */ Object g;
@@ -20,19 +20,19 @@ public final class fk4 extends w06 {
         this.f = new wy3(this, (byte) 25);
     }
 
-    @Override // w06
-    public final void a(RecyclerView recyclerView, fh9 fh9Var) {
+    @Override // y06
+    public final void a(RecyclerView recyclerView, hh9 hh9Var) {
         switch (this.e) {
             case 0:
-                super.a(recyclerView, fh9Var);
-                View view = fh9Var.a;
+                super.a(recyclerView, hh9Var);
+                View view = hh9Var.a;
                 view.setPressed(false);
                 view.setBackground(null);
                 view.setTag(R.id.dragging, null);
                 break;
             default:
-                super.a(recyclerView, fh9Var);
-                View view2 = fh9Var.a;
+                super.a(recyclerView, hh9Var);
+                View view2 = hh9Var.a;
                 view2.setPressed(false);
                 view2.setTag(R.id.dragging, null);
                 if (view2 instanceof el4) {
@@ -43,18 +43,18 @@ public final class fk4 extends w06 {
         }
     }
 
-    @Override // w06
-    public final int f(RecyclerView recyclerView, fh9 fh9Var) {
+    @Override // y06
+    public final int f(RecyclerView recyclerView, hh9 hh9Var) {
         switch (this.e) {
             case 0:
                 gk4 gk4Var = (gk4) this.g;
-                return (!mj7.s1(glc.t0).N3() || (gk4Var.n && !(fh9Var.b() == 0 && ((ck4) gk4Var.h.get(0)).e && !glc.h(glc.t0).p()))) ? w06.m(12, 0) : w06.m(0, 0);
+                return (!oj7.s1(ilc.t0).N3() || (gk4Var.n && !(hh9Var.b() == 0 && ((ck4) gk4Var.h.get(0)).e && !ilc.h(ilc.t0).p()))) ? y06.m(12, 0) : y06.m(0, 0);
             default:
-                return fh9Var.f != 2 ? w06.m(0, 0) : w06.m(3, 0);
+                return hh9Var.f != 2 ? y06.m(0, 0) : y06.m(3, 0);
         }
     }
 
-    @Override // w06
+    @Override // y06
     public final boolean l() {
         switch (this.e) {
             case 0:
@@ -64,31 +64,31 @@ public final class fk4 extends w06 {
         }
     }
 
-    @Override // w06
-    public final boolean o(RecyclerView recyclerView, fh9 fh9Var, fh9 fh9Var2) {
-        ri7 ri7Var;
-        ri7 ri7Var2;
+    @Override // y06
+    public final boolean o(RecyclerView recyclerView, hh9 hh9Var, hh9 hh9Var2) {
+        ti7 ti7Var;
+        ti7 ti7Var2;
         byte b = this.e;
         Object obj = this.g;
         switch (b) {
             case 0:
-                if (!mj7.s1(glc.t0).N3() || ((fh9Var.b() != 0 && fh9Var2.b() != 0) || glc.h(glc.t0).p())) {
+                if (!oj7.s1(ilc.t0).N3() || ((hh9Var.b() != 0 && hh9Var2.b() != 0) || ilc.h(ilc.t0).p())) {
                     t82 t82Var = ((gk4) obj).J;
-                    int b2 = fh9Var.b();
-                    int b3 = fh9Var2.b();
+                    int b2 = hh9Var.b();
+                    int b3 = hh9Var2.b();
                     gk4 gk4Var = (gk4) t82Var.e;
                     ArrayList arrayList = gk4Var.h;
                     SparseIntArray sparseIntArray = gk4Var.m0;
                     int size = arrayList.size();
                     if (b2 >= 0 && b3 >= 0 && b2 < size && b3 < size) {
-                        ArrayList T0 = mj7.s1(glc.t0).T0();
-                        ri7 ri7Var3 = (ri7) T0.get(b2);
-                        ri7 ri7Var4 = (ri7) T0.get(b3);
-                        int i = ri7Var3.f;
-                        ri7Var3.f = ri7Var4.f;
-                        ri7Var4.f = i;
-                        T0.set(b2, ri7Var4);
-                        T0.set(b3, ri7Var3);
+                        ArrayList T0 = oj7.s1(ilc.t0).T0();
+                        ti7 ti7Var3 = (ti7) T0.get(b2);
+                        ti7 ti7Var4 = (ti7) T0.get(b3);
+                        int i = ti7Var3.f;
+                        ti7Var3.f = ti7Var4.f;
+                        ti7Var4.f = i;
+                        T0.set(b2, ti7Var4);
+                        T0.set(b3, ti7Var3);
                         ck4 ck4Var = (ck4) arrayList.get(b2);
                         ck4 ck4Var2 = (ck4) arrayList.get(b3);
                         int i2 = ck4Var.a;
@@ -125,20 +125,20 @@ public final class fk4 extends w06 {
                 }
                 break;
             default:
-                if (fh9Var.f == fh9Var2.f) {
+                if (hh9Var.f == hh9Var2.f) {
                     il4 il4Var = ((FiltersSetupActivity) obj).b;
-                    int b4 = fh9Var.b();
-                    int b5 = fh9Var2.b();
+                    int b4 = hh9Var.b();
+                    int b5 = hh9Var2.b();
                     FiltersSetupActivity filtersSetupActivity = il4Var.e;
                     int i6 = filtersSetupActivity.r;
                     ArrayList arrayList2 = filtersSetupActivity.n;
                     if (b4 >= i6 && b5 >= i6) {
                         gl4 gl4Var = (gl4) arrayList2.get(b4);
                         gl4 gl4Var2 = (gl4) arrayList2.get(b5);
-                        if (gl4Var != null && gl4Var2 != null && (ri7Var = gl4Var.d) != null && (ri7Var2 = gl4Var2.d) != null) {
-                            int i7 = ri7Var.f;
-                            ri7Var.f = ri7Var2.f;
-                            ri7Var2.f = i7;
+                        if (gl4Var != null && gl4Var2 != null && (ti7Var = gl4Var.d) != null && (ti7Var2 = gl4Var2.d) != null) {
+                            int i7 = ti7Var.f;
+                            ti7Var.f = ti7Var2.f;
+                            ti7Var2.f = i7;
                             ArrayList arrayList3 = filtersSetupActivity.getMessagesController().I0;
                             try {
                                 arrayList3.set(b4 - filtersSetupActivity.r, gl4Var2.d);
@@ -156,19 +156,19 @@ public final class fk4 extends w06 {
         return true;
     }
 
-    @Override // w06
-    public final void p(RecyclerView recyclerView, fh9 fh9Var, fh9 fh9Var2, int i, int i2, int i3) {
+    @Override // y06
+    public final void p(RecyclerView recyclerView, hh9 hh9Var, hh9 hh9Var2, int i, int i2, int i3) {
         switch (this.e) {
             case 1:
                 break;
             default:
-                super.p(recyclerView, fh9Var, fh9Var2, i, i2, i3);
+                super.p(recyclerView, hh9Var, hh9Var2, i, i2, i3);
                 break;
         }
     }
 
-    @Override // w06
-    public final void q(fh9 fh9Var, int i) {
+    @Override // y06
+    public final void q(hh9 hh9Var, int i) {
         byte b = this.e;
         Object obj = this.g;
         Runnable runnable = this.f;
@@ -178,14 +178,14 @@ public final class fk4 extends w06 {
                 gk4 gk4Var = (gk4) obj;
                 if (i != 0) {
                     gk4Var.G.O0(false);
-                    fh9Var.a.setPressed(true);
-                    gzb.h(gk4Var.d0, gk4Var.a, fh9Var.a);
+                    hh9Var.a.setPressed(true);
+                    izb.h(gk4Var.d0, gk4Var.a, hh9Var.a);
                 } else {
                     bm.r(wy3Var);
                     bm.g3(wy3Var, 320L);
                 }
-                if (fh9Var != null) {
-                    fh9Var.a.setTag(R.id.dragging, i == 2 ? Boolean.TRUE : null);
+                if (hh9Var != null) {
+                    hh9Var.a.setTag(R.id.dragging, i == 2 ? Boolean.TRUE : null);
                     break;
                 }
                 break;
@@ -193,13 +193,13 @@ public final class fk4 extends w06 {
                 ll4 ll4Var = (ll4) runnable;
                 if (i != 0) {
                     ((FiltersSetupActivity) obj).a.O0(false);
-                    fh9Var.a.setPressed(true);
+                    hh9Var.a.setPressed(true);
                 } else {
                     bm.r(ll4Var);
                     bm.g3(ll4Var, 320L);
                 }
-                if (fh9Var != null) {
-                    View view = fh9Var.a;
+                if (hh9Var != null) {
+                    View view = hh9Var.a;
                     view.setTag(R.id.dragging, i == 2 ? Boolean.TRUE : null);
                     if (view instanceof el4) {
                         ((el4) view).setDragging(i == 2);
@@ -210,8 +210,8 @@ public final class fk4 extends w06 {
         }
     }
 
-    @Override // w06
-    public final void r(fh9 fh9Var) {
+    @Override // y06
+    public final void r(hh9 hh9Var) {
         byte b = this.e;
     }
 
@@ -221,12 +221,12 @@ public final class fk4 extends w06 {
         this.f = new ll4(this, (byte) 0);
     }
 
-    private final void v(fh9 fh9Var) {
+    private final void v(hh9 hh9Var) {
     }
 
-    private final void w(fh9 fh9Var) {
+    private final void w(hh9 hh9Var) {
     }
 
-    private final void u(RecyclerView recyclerView, fh9 fh9Var, fh9 fh9Var2, int i, int i2, int i3) {
+    private final void u(RecyclerView recyclerView, hh9 hh9Var, hh9 hh9Var2, int i, int i2, int i3) {
     }
 }

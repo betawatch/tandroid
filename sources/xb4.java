@@ -11,7 +11,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class xb4 implements Application.ActivityLifecycleCallbacks {
     public final ArrayDeque a = new ArrayDeque(10);
@@ -42,7 +42,7 @@ public final class xb4 implements Application.ActivityLifecycleCallbacks {
             if (bundle != null) {
                 if ("1".equals(bundle.getString("google.c.a.tc"))) {
                     if (jm4.c().b(lk.class) != null) {
-                        pfc.e();
+                        rfc.e();
                         return;
                     } else {
                         if (Log.isLoggable("FirebaseMessaging", 3)) {
@@ -54,7 +54,7 @@ public final class xb4 implements Application.ActivityLifecycleCallbacks {
                     Log.d("FirebaseMessaging", "Received event with track-conversion=false. Do not set user property");
                 }
             }
-            d5f.c("_no", bundle);
+            f5f.c("_no", bundle);
         }
     }
 

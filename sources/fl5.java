@@ -1,52 +1,52 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fl5 implements xmc, ymc {
-    public final /* synthetic */ gl5 a;
+public final class fl5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ gl5 c;
 
-    public /* synthetic */ fl5(gl5 gl5Var) {
-        this.a = gl5Var;
+    public /* synthetic */ fl5(gl5 gl5Var, boolean z, byte b) {
+        this.a = b;
+        this.c = gl5Var;
+        this.b = z;
     }
 
-    @Override // ymc
-    public final Boolean i(iic iicVar, View view, Integer num, Float f, Float f2) {
-        int i = iicVar.d;
-        boolean z = false;
-        if (i != 0) {
-            gl5 gl5Var = this.a;
-            String str = (String) gl5Var.c.get(i - 1);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gl5Var.b, gl5Var.getContext());
-            String M0 = ii6.M0(2131752013, null);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = M0;
-            deVar.U = ii6.a0(null, null, 2131752011, str);
-            alertDialog$Builder.j(ii6.M0(2131752014, null), new v64(gl5Var, str, (byte) 9));
-            alertDialog$Builder.g(ii6.M0(2131752564, null), null);
-            deVar.show();
-            z = true;
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // xmc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        int i = ((iic) obj).d;
-        gl5 gl5Var = this.a;
-        if (i == 0) {
-            nl5 a = nl5.a(gl5Var.a);
-            a.f.clear();
-            a.d();
-            gl5Var.f.O(true);
-            return;
-        }
-        zmc zmcVar = gl5Var.h;
-        if (zmcVar != null) {
-            zmcVar.a((String) gl5Var.c.get(i - 1));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        ow1 ow1Var;
+        cv cvVar;
+        byte b = this.a;
+        boolean z = this.b;
+        gl5 gl5Var = this.c;
+        switch (b) {
+            case 0:
+                f = z ? 1.0f : 0.0f;
+                gl5Var.x = f;
+                gl5Var.e.setTranslationY(f * bm.M(48.0f));
+                gl5Var.e.setPadding(0, 0, 0, (int) (gl5Var.x * bm.M(48.0f)));
+                break;
+            default:
+                f = z ? 1.0f : 0.0f;
+                gl5Var.F = f;
+                gl5Var.n.setScaleX(bm.U1(0.95f, 1.0f, f));
+                gl5Var.n.setScaleY(bm.U1(0.95f, 1.0f, gl5Var.F));
+                ss1 ss1Var = gl5Var.f;
+                if (ss1Var != null && (ow1Var = ss1Var.a) != null && (cvVar = ow1Var.a4) != null) {
+                    cvVar.setScaleX(bm.U1(1.0f, 0.95f, gl5Var.F));
+                    gl5Var.f.a.a4.setScaleY(bm.U1(1.0f, 0.95f, gl5Var.F));
+                }
+                gl5Var.h.setAlpha(gl5Var.F);
+                if (!z) {
+                    gl5Var.h.setVisibility(8);
+                    break;
+                }
+                break;
         }
     }
 }

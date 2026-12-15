@@ -1,113 +1,128 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
+import android.content.Context;
+import android.content.Intent;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class tvc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ tvc(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public /* synthetic */ tvc(Intent intent, TL_phone.PhoneCall phoneCall, Context context, int i, long j, boolean z) {
+        this.e = intent;
+        this.f = phoneCall;
+        this.h = context;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
+        xbd xbdVar;
+        TLRPC.User user;
+        switch (this.a) {
             case 0:
-                voIPService.lambda$endConnectionServiceCall$124();
-                break;
-            case 1:
-                voIPService.lambda$playStartRecordSound$117();
-                break;
-            case 2:
-                voIPService.lambda$playAllowTalkSound$118();
-                break;
-            case 3:
-                voIPService.lambda$getConnectionAndStartCall$103();
-                break;
-            case 4:
-                voIPService.lambda$callFailed$112();
-                break;
-            case 5:
-                voIPService.lambda$callFailed$113();
-                break;
-            case 6:
-                voIPService.lambda$callEnded$120();
-                break;
-            case 7:
-                voIPService.lambda$callEnded$121();
-                break;
-            case 8:
-                voIPService.lambda$callEnded$122();
-                break;
-            case 9:
-                voIPService.lambda$callEnded$123();
-                break;
-            case 10:
-                voIPService.lambda$onCallUpdated$19();
-                break;
-            case 11:
-                voIPService.lambda$onCallUpdated$20();
-                break;
-            case 12:
-                voIPService.lambda$setMicMute$0();
-                break;
-            case 13:
-                voIPService.lambda$onCallUpdated$21();
-                break;
-            case 14:
-                voIPService.lambda$switchToSpeaker$89();
-                break;
-            case 15:
-                voIPService.lambda$convertToConferenceCall$33();
-                break;
-            case 16:
-                voIPService.updateBroadcastVideoRequests();
-                break;
-            case 17:
-                voIPService.lambda$initiateActualEncryptedCall$81();
-                break;
-            case 18:
-                voIPService.lambda$loadResources$106();
-                break;
-            case 19:
-                voIPService.lambda$setupCaptureDevice$14();
-                break;
-            case 20:
-                voIPService.lambda$startOutgoingCall$8();
-                break;
-            case 21:
-                voIPService.lambda$onStartCommand$2();
-                break;
-            case 22:
-                voIPService.lambda$onStartCommand$3();
-                break;
-            case 23:
-                voIPService.lambda$createFirstGroupInstance$69();
-                break;
-            case 24:
-                voIPService.lambda$declineIncomingCall$101();
-                break;
-            case 25:
-                voIPService.callFailed();
-                break;
-            case 26:
-                voIPService.lambda$startGroupCheckShortpoll$68();
-                break;
-            case 27:
-                voIPService.lambda$onDestroy$96();
-                break;
-            case 28:
-                voIPService.lambda$startConnectingSound$86();
+                VoIPPreNotificationService.lambda$show$1((Intent) this.e, (TL_phone.PhoneCall) this.f, (Context) this.h, this.b, this.c, this.d);
                 break;
             default:
-                voIPService.lambda$onGroupCallUpdated$16();
+                z zVar = (z) this.e;
+                int i = this.b;
+                long j = this.c;
+                JSONObject jSONObject = (JSONObject) this.f;
+                String str = (String) this.h;
+                boolean z = this.d;
+                if (!zVar.A && (xbdVar = zVar.R) != null) {
+                    if (i != 19) {
+                        cff cffVar = xbdVar.d;
+                        if (cffVar == null) {
+                            xbdVar.b(3, null, j);
+                            break;
+                        } else {
+                            cffVar.getClass();
+                            obd g = rbd.g(xbdVar);
+                            if (g != null && g.i && (!z || rbd.G(g))) {
+                                TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();
+                                tL_widgetQueryTypeData.with_wallet = z;
+                                rbd.x(g, xbdVar, j, tL_widgetQueryTypeData, str.getBytes(StandardCharsets.UTF_8));
+                                break;
+                            } else {
+                                xbdVar.b(3, null, j);
+                                break;
+                            }
+                        }
+                    } else if (xbdVar.d == null) {
+                        xbdVar.b(3, null, j);
+                        break;
+                    } else {
+                        obd g2 = rbd.g(xbdVar);
+                        if (g2 != null) {
+                            long j2 = g2.n;
+                            if (j2 != 0) {
+                                user = oj7.s1(g2.b).X1(Long.valueOf(j2));
+                                e S = LaunchActivity.S();
+                                if (g2 != null || !rbd.G(g2) || user == null || !user.bot) {
+                                    xbdVar.b(5, null, j);
+                                    break;
+                                } else if (S != null && S.getContext() != null) {
+                                    byte[] bytes = jSONObject.optString("data").getBytes(StandardCharsets.UTF_8);
+                                    Context context = S.getContext();
+                                    int i2 = g2.b;
+                                    cyb resourceProvider = S.getResourceProvider();
+                                    nbd nbdVar = new nbd(g2, xbdVar, j, bytes);
+                                    ArrayList arrayList = xb5.a;
+                                    ub5 ub5Var = new ub5(new boolean[]{false}, nbdVar);
+                                    c D = c.D(i2);
+                                    boolean[] zArr = {false};
+                                    pu puVar = new pu((Object) zArr, (Object) context, i2, (Object) user, (Object) jSONObject, (Object) resourceProvider, (Object) ub5Var, (byte) 7);
+                                    if (!D.P()) {
+                                        xb5.a.add(puVar);
+                                        D.E0(puVar);
+                                        bm.g3(new pj4((Object) puVar, (Object) zArr, (Object) ub5Var, (byte) 17), 10000L);
+                                        break;
+                                    } else {
+                                        puVar.run();
+                                        break;
+                                    }
+                                } else {
+                                    xbdVar.b(3, null, j);
+                                    break;
+                                }
+                            }
+                        }
+                        user = null;
+                        e S2 = LaunchActivity.S();
+                        if (g2 != null) {
+                        }
+                        xbdVar.b(5, null, j);
+                    }
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ tvc(z zVar, int i, long j, JSONObject jSONObject, String str, boolean z) {
+        this.e = zVar;
+        this.b = i;
+        this.c = j;
+        this.f = jSONObject;
+        this.h = str;
+        this.d = z;
     }
 }

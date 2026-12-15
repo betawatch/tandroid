@@ -1,58 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class qld extends c4 {
-    public static final Parcelable.Creator<qld> CREATOR = new okd(12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+public final class qld extends ur2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ wr2 h;
 
-    public qld(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qld(wr2 wr2Var, byte b) {
+        super(wr2Var, (byte) 0);
+        this.f = b;
+        this.h = wr2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof qld) {
-            qld qldVar = (qld) obj;
-            if (this.a == qldVar.a && this.b == qldVar.b && this.c == qldVar.c && this.d == qldVar.d) {
-                return true;
-            }
+    @Override // ur2
+    public final Object b(int i) {
+        byte b = this.f;
+        wr2 wr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = wr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new hnd(wr2Var, i);
+            default:
+                Object[] objArr2 = wr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder n = zu2.n("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        n.append(this.d);
-        n.append(" system time ms: ");
-        n.append(this.c);
-        return n.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        o9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        o9f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        o9f.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        o9f.s(parcel, r);
     }
 }

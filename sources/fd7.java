@@ -1,94 +1,95 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class fd7 implements f3a {
+    public final cz4 a;
+    public final dkc b;
+    public final va4 c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fd7 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ md7 b;
-
-    public /* synthetic */ fd7(md7 md7Var, byte b) {
-        this.a = b;
-        this.b = md7Var;
+    public fd7(dkc dkcVar, va4 va4Var, cz4 cz4Var) {
+        this.b = dkcVar;
+        va4Var.getClass();
+        this.c = va4Var;
+        this.a = cz4Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final md7 md7Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 0;
-                bm.f3(new Runnable() { // from class: ed7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        md7 md7Var2 = md7Var;
-                        switch (b3) {
-                            case 0:
-                                md7Var2.h0(tLObject2, tL_error2);
-                                break;
-                            case 1:
-                                md7Var2.f0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                md7Var2.g0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                final byte b3 = 1;
-                bm.f3(new Runnable() { // from class: ed7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        md7 md7Var2 = md7Var;
-                        switch (b32) {
-                            case 0:
-                                md7Var2.h0(tLObject2, tL_error2);
-                                break;
-                            case 1:
-                                md7Var2.f0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                md7Var2.g0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b4 = 2;
-                bm.f3(new Runnable() { // from class: ed7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        md7 md7Var2 = md7Var;
-                        switch (b32) {
-                            case 0:
-                                md7Var2.h0(tLObject2, tL_error2);
-                                break;
-                            case 1:
-                                md7Var2.f0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                md7Var2.g0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
+    @Override // f3a
+    public final cz4 a() {
+        cz4 cz4Var = this.a;
+        return ft8.B(cz4Var) ? cz4Var.i() : ((az4) cz4Var.c(5)).b();
+    }
+
+    @Override // f3a
+    public final void b(Object obj, Object obj2) {
+        i3a.k(this.b, obj, obj2);
+    }
+
+    @Override // f3a
+    public final void c(Object obj) {
+        this.b.getClass();
+        ckc ckcVar = ((cz4) obj).unknownFields;
+        if (ckcVar.e) {
+            ckcVar.e = false;
         }
+        this.c.getClass();
+        zu2.t(obj);
+        throw null;
+    }
+
+    @Override // f3a
+    public final boolean d(Object obj) {
+        this.c.getClass();
+        zu2.t(obj);
+        throw null;
+    }
+
+    @Override // f3a
+    public final boolean e(cz4 cz4Var, cz4 cz4Var2) {
+        this.b.getClass();
+        return cz4Var.unknownFields.equals(cz4Var2.unknownFields);
+    }
+
+    @Override // f3a
+    public final int f(cz4 cz4Var) {
+        this.b.getClass();
+        return cz4Var.unknownFields.hashCode();
+    }
+
+    @Override // f3a
+    public final int g(cz4 cz4Var) {
+        this.b.getClass();
+        ckc ckcVar = cz4Var.unknownFields;
+        int i = ckcVar.d;
+        if (i != -1) {
+            return i;
+        }
+        int i2 = 0;
+        for (int i3 = 0; i3 < ckcVar.a; i3++) {
+            int i4 = ckcVar.b[i3] >>> 3;
+            z61 z61Var = (z61) ckcVar.c[i3];
+            int h = jn2.h(i4) + jn2.g(2) + (jn2.g(1) << 1);
+            int g = jn2.g(3);
+            int size = z61Var.size();
+            i2 += jn2.h(size) + size + g + h;
+        }
+        ckcVar.d = i2;
+        return i2;
+    }
+
+    @Override // f3a
+    public final void h(Object obj, lg0 lg0Var, ua4 ua4Var) {
+        this.b.getClass();
+        dkc.a(obj);
+        this.c.getClass();
+        obj.getClass();
+        throw new ClassCastException();
+    }
+
+    @Override // f3a
+    public final void i(Object obj, aj9 aj9Var) {
+        this.c.getClass();
+        zu2.t(obj);
+        throw null;
     }
 }

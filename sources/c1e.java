@@ -1,16 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.io.Serializable;
+
 /* loaded from: classes.dex */
-public abstract class c1e {
-    public static void a(int i, int i2, int i3) {
-        if (i < 0 || i2 > i3) {
-            hi6.h(i3, zu2.n("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
-        } else {
-            if (i <= i2) {
-                return;
-            }
-            hi6.j(o40.i(i, i2, "fromIndex: ", " > toIndex: "));
-        }
+public enum c1e {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(atd.class, atd.c),
+    s(Integer.class, null),
+    w(Object.class, null);
+
+    public final Class a;
+
+    c1e(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

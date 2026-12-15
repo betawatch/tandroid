@@ -3,15 +3,15 @@
 import android.app.Activity;
 import android.content.Context;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ag1 extends eg1 {
     public final /* synthetic */ byte K = 0;
-    public final /* synthetic */ dg9 L;
+    public final /* synthetic */ fg9 L;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ag1(bg1 bg1Var, Activity activity, ayb aybVar) {
-        super(activity, aybVar);
+    public ag1(bg1 bg1Var, Activity activity, cyb cybVar) {
+        super(activity, cybVar);
         this.L = bg1Var;
         this.a = true;
     }
@@ -19,12 +19,12 @@ public final class ag1 extends eg1 {
     @Override // eg1
     public final String getUsernameEditable() {
         byte b = this.K;
-        dg9 dg9Var = this.L;
+        fg9 fg9Var = this.L;
         switch (b) {
             case 0:
-                return ((bg1) dg9Var).c.r;
+                return ((bg1) fg9Var).c.r;
             default:
-                n7 n7Var = ((sb2) dg9Var).c.j3.b;
+                n7 n7Var = ((sb2) fg9Var).c.j3.b;
                 if (n7Var == null) {
                     return null;
                 }
@@ -33,8 +33,8 @@ public final class ag1 extends eg1 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ag1(sb2 sb2Var, Context context, ayb aybVar) {
-        super(context, aybVar);
+    public ag1(sb2 sb2Var, Context context, cyb cybVar) {
+        super(context, cybVar);
         this.L = sb2Var;
     }
 }

@@ -1,18 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public interface oae {
-    Object a();
+public final class oae implements iz7 {
+    public static final oae a = new oae();
 
-    void b(Object obj);
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, oqd oqdVar);
-
-    void d(pyd pydVar, pyd pydVar2);
-
-    int e(pyd pydVar);
-
-    boolean f(pyd pydVar, pyd pydVar2);
-
-    boolean g(Object obj);
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

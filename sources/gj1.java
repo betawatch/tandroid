@@ -11,49 +11,49 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class gj1 extends FrameLayout implements xxb {
+public final class gj1 extends FrameLayout implements zxb {
     public final int a;
-    public final ayb b;
+    public final cyb b;
     public final ArrayList c;
-    public final uyb d;
+    public final wyb d;
     public final ro4 e;
     public boolean f;
     public final ej1 h;
     public boolean n;
-    public zmc r;
+    public cnc r;
     public String s;
     public TLRPC.WallPaper w;
     public final HashMap x;
     public final HashMap y;
 
-    public gj1(int i, ayb aybVar, Activity activity) {
+    public gj1(int i, cyb cybVar, Activity activity) {
         super(activity);
         this.c = new ArrayList();
         this.x = new HashMap();
         this.y = new HashMap();
         this.a = i;
-        this.b = aybVar;
-        ro4 ro4Var = new ro4(getContext(), aybVar);
+        this.b = cybVar;
+        ro4 ro4Var = new ro4(getContext(), cybVar);
         this.e = ro4Var;
         ro4Var.setViewType(14);
         ro4Var.setVisibility(0);
-        addView(ro4Var, j3f.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
-        uyb uybVar = new uyb(activity, aybVar, (byte) 2);
-        this.d = uybVar;
-        uybVar.setClipToPadding(false);
-        uybVar.setPadding(bm.M(16.0f), bm.M(13.0f), bm.M(16.0f), bm.M(6.0f));
+        addView(ro4Var, l3f.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
+        wyb wybVar = new wyb(activity, cybVar, (byte) 2);
+        this.d = wybVar;
+        wybVar.setClipToPadding(false);
+        wybVar.setPadding(bm.M(16.0f), bm.M(13.0f), bm.M(16.0f), bm.M(6.0f));
         getContext();
-        ob6 ob6Var = new ob6();
-        ob6Var.i1(0);
-        uybVar.setLayoutManager(ob6Var);
-        uybVar.setAlpha(0.0f);
-        ej1 ej1Var = new ej1(this, i, aybVar);
+        qb6 qb6Var = new qb6();
+        qb6Var.i1(0);
+        wybVar.setLayoutManager(qb6Var);
+        wybVar.setAlpha(0.0f);
+        ej1 ej1Var = new ej1(this, i, cybVar);
         this.h = ej1Var;
-        uybVar.setAdapter(ej1Var);
-        addView(uybVar, j3f.c(130.0f, -1));
-        uybVar.setOnItemClickListener(new u(this, (byte) 8));
+        wybVar.setAdapter(ej1Var);
+        addView(wybVar, l3f.c(130.0f, -1));
+        wybVar.setOnItemClickListener(new u(this, (byte) 8));
         hh2 e = hh2.e(i);
         e.k(true);
         e.k(false);
@@ -89,14 +89,14 @@ public final class gj1 extends FrameLayout implements xxb {
             }
             i2++;
         }
-        uyb uybVar = this.d;
-        if (i >= 0 && !z && (uybVar.getLayoutManager() instanceof ob6)) {
-            ((ob6) uybVar.getLayoutManager()).g1(i, (bm.q.x - bm.M(83.0f)) / 2);
+        wyb wybVar = this.d;
+        if (i >= 0 && !z && (wybVar.getLayoutManager() instanceof qb6)) {
+            ((qb6) wybVar.getLayoutManager()).g1(i, (bm.q.x - bm.M(83.0f)) / 2);
         }
-        for (int i3 = 0; i3 < uybVar.getChildCount(); i3++) {
-            View childAt = uybVar.getChildAt(i3);
-            if ((childAt instanceof j1c) && (T = RecyclerView.T(childAt)) >= 0 && T < arrayList.size()) {
-                ((j1c) childAt).h(((ug2) arrayList.get(T)).d, true);
+        for (int i3 = 0; i3 < wybVar.getChildCount(); i3++) {
+            View childAt = wybVar.getChildAt(i3);
+            if ((childAt instanceof l1c) && (T = RecyclerView.T(childAt)) >= 0 && T < arrayList.size()) {
+                ((l1c) childAt).h(((ug2) arrayList.get(T)).d, true);
             }
         }
     }
@@ -118,8 +118,8 @@ public final class gj1 extends FrameLayout implements xxb {
         }
     }
 
-    public void setOnEmoticonSelected(zmc zmcVar) {
-        this.r = zmcVar;
+    public void setOnEmoticonSelected(cnc cncVar) {
+        this.r = cncVar;
     }
 
     public void setWithRemovedStub(boolean z) {
@@ -130,11 +130,11 @@ public final class gj1 extends FrameLayout implements xxb {
     /* JADX WARN: Type inference failed for: r0v3, types: [int] */
     /* JADX WARN: Type inference failed for: r0v6 */
     /* JADX WARN: Type inference failed for: r0v7 */
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         ej1 ej1Var;
-        ayb aybVar = this.b;
-        ?? a = aybVar != null ? aybVar.a() : eyb.I.o();
+        cyb cybVar = this.b;
+        ?? a = cybVar != null ? cybVar.a() : gyb.I.o();
         byte b = 0;
         int i = 0;
         boolean z = false;
@@ -150,9 +150,9 @@ public final class gj1 extends FrameLayout implements xxb {
             }
             i++;
         }
-        uyb uybVar = this.d;
-        if (uybVar != null) {
-            bm.e0(uybVar, new cj1(this, b));
+        wyb wybVar = this.d;
+        if (wybVar != null) {
+            bm.e0(wybVar, new cj1(this, b));
             if (!z || (ej1Var = this.h) == null) {
                 return;
             }
@@ -160,7 +160,7 @@ public final class gj1 extends FrameLayout implements xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

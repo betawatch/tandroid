@@ -1,18 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public abstract class m1c {
-    public static final ThreadLocal a = new ThreadLocal();
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-    public static y74 a() {
-        ThreadLocal threadLocal = a;
-        y74 y74Var = (y74) threadLocal.get();
-        if (y74Var != null) {
-            return y74Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class m1c extends FrameLayout {
+    public TextView a;
+    public ImageView b;
+    public boolean c;
+
+    public final void a(String str, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.setVisibility(z ? 0 : 4);
+        this.c = z2;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c) {
+            canvas.drawLine(ki6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, gyb.h0);
         }
-        am0 am0Var = new am0(Thread.currentThread());
-        threadLocal.set(am0Var);
-        return am0Var;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f) + (this.c ? 1 : 0), TLObject.FLAG_30));
+    }
+
+    public void setTypeChecked(boolean z) {
+        this.b.setVisibility(z ? 0 : 4);
     }
 }

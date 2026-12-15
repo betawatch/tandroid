@@ -1,15 +1,16 @@
 // default package
 
-import android.view.MotionEvent;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class xzb extends ve3 {
+    public final /* synthetic */ a1c F;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class xzb extends vwa {
-    @Override // vwa, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getParent() != null) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public xzb(a1c a1cVar) {
+        this.F = a1cVar;
+    }
+
+    @Override // ve3
+    public final void P(hh9 hh9Var) {
+        this.F.w0.m1();
     }
 }

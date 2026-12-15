@@ -1,31 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class h8b extends ClickableSpan {
-    public final /* synthetic */ vy0[] a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ boolean c;
+public final /* synthetic */ class h8b implements jua {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j75 b;
 
-    public h8b(vy0[] vy0VarArr, Context context, boolean z) {
-        this.a = vy0VarArr;
-        this.b = context;
-        this.c = z;
+    public /* synthetic */ h8b(j75 j75Var, byte b) {
+        this.a = b;
+        this.b = j75Var;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        v11.u(this.b, ii6.M0(this.c ? 2131744487 : 2131744484, null));
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    @Override // jua
+    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+        byte b = this.a;
+        j75 j75Var = this.b;
+        switch (b) {
+            case 0:
+                gg9 gg9Var = (gg9) recyclerView;
+                em0.a(gg9Var, canvas, rectF, gg9Var, j75Var);
+                break;
+            default:
+                gg9 gg9Var2 = (gg9) recyclerView;
+                em0.a(gg9Var2, canvas, rectF, gg9Var2, j75Var);
+                break;
+        }
     }
 }

@@ -1,19 +1,19 @@
 // default package
 
-import android.view.View;
-import android.view.ViewParent;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class f2e {
-    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
-        if (inputConnection == null || editorInfo.hintText != null) {
-            return;
+public final class f2e implements iz7 {
+    public static final f2e a = new f2e();
+
+    static {
+        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)));
+    }
+
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
-        }
+        throw null;
     }
 }

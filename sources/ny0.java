@@ -14,7 +14,7 @@ import j$.util.Objects;
 import org.telegram.ui.Components.FragmentContextView;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ny0 extends TextView {
     public final /* synthetic */ byte a;
@@ -60,10 +60,10 @@ public final class ny0 extends TextView {
                 break;
             case 6:
                 super.draw(canvas);
-                fka fkaVar = (fka) this.b;
-                tf1 tf1Var = fkaVar.c;
+                hka hkaVar = (hka) this.b;
+                tf1 tf1Var = hkaVar.c;
                 if (tf1Var.g <= 1.0f) {
-                    SessionsActivity sessionsActivity = fkaVar.f;
+                    SessionsActivity sessionsActivity = hkaVar.f;
                     if (sessionsActivity.W && sessionsActivity.X) {
                         RectF rectF2 = bm.P;
                         rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
@@ -85,7 +85,7 @@ public final class ny0 extends TextView {
         switch (this.a) {
             case 5:
                 super.onAttachedToWindow();
-                sv7.e().b((dy2) this.b, sv7.n4);
+                uv7.e().b((dy2) this.b, uv7.n4);
                 break;
             default:
                 super.onAttachedToWindow();
@@ -98,7 +98,7 @@ public final class ny0 extends TextView {
         switch (this.a) {
             case 5:
                 super.onDetachedFromWindow();
-                sv7.e().n((dy2) this.b, sv7.n4);
+                uv7.e().n((dy2) this.b, uv7.n4);
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -133,11 +133,11 @@ public final class ny0 extends TextView {
                 canvas.drawRoundRect(rectF2, bm.M(4.0f), bm.M(4.0f), paint);
                 break;
             case 10:
-                w1d w1dVar = (w1d) this.b;
-                float e = w1dVar.h0.e(false, w1dVar.f0);
+                y1d y1dVar = (y1d) this.b;
+                float e = y1dVar.h0.e(false, y1dVar.f0);
                 TextPaint paint2 = getPaint();
                 Objects.requireNonNull(paint2);
-                w1dVar.c(e, new rd1(paint2, (byte) 2), new iwc(this, canvas, (byte) 12));
+                y1dVar.c(e, new rd1(paint2, (byte) 2), new kwc(this, canvas, (byte) 12));
                 break;
             default:
                 super.onDraw(canvas);
@@ -151,7 +151,7 @@ public final class ny0 extends TextView {
             case 9:
                 super.onLayout(z, i, i2, i3, i4);
                 if (z) {
-                    ((yuc) this.b).y();
+                    ((avc) this.b).y();
                     break;
                 }
                 break;
@@ -191,18 +191,18 @@ public final class ny0 extends TextView {
                 break;
             case 8:
                 super.onMeasure(i, i2);
-                if (ii6.a0) {
-                    ((wdc) this.b).b.setPivotX(getMeasuredWidth());
+                if (ki6.a0) {
+                    ((ydc) this.b).b.setPivotX(getMeasuredWidth());
                     break;
                 }
                 break;
             case 11:
                 super.onMeasure(i, i2);
-                setMeasuredDimension(getMeasuredWidth(), Math.round(getMeasuredHeight() * ((v4d) this.b).Y));
+                setMeasuredDimension(getMeasuredWidth(), Math.round(getMeasuredHeight() * ((x4d) this.b).Y));
                 break;
             case 12:
                 super.onMeasure(i, i2);
-                ((l8d) this.b).c.setPivotY(getMeasuredHeight() / 2.0f);
+                ((n8d) this.b).c.setPivotY(getMeasuredHeight() / 2.0f);
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -227,7 +227,7 @@ public final class ny0 extends TextView {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         switch (this.a) {
             case 4:
-                if (Math.abs(((wg5) this.b).O.getAlpha() - 1.0f) <= 0.001f) {
+                if (Math.abs(((yg5) this.b).O.getAlpha() - 1.0f) <= 0.001f) {
                     break;
                 }
                 break;

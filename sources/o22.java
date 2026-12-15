@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class o22 {
     public final /* synthetic */ byte a;
@@ -23,16 +23,16 @@ public final /* synthetic */ class o22 {
                 p22Var.g(canvas, rectF);
                 break;
             case 1:
-                eg9 eg9Var = (eg9) p22Var.y;
-                int width = eg9Var.getWidth();
-                int height = eg9Var.getHeight();
-                if ((eg9Var.getParent() instanceof ViewGroup) && ((ViewGroup) eg9Var.getParent()).getClipChildren()) {
+                gg9 gg9Var = (gg9) p22Var.y;
+                int width = gg9Var.getWidth();
+                int height = gg9Var.getHeight();
+                if ((gg9Var.getParent() instanceof ViewGroup) && ((ViewGroup) gg9Var.getParent()).getClipChildren()) {
                     canvas.clipRect(0, 0, width, height);
                 }
-                if (eg9Var.getClipToPadding()) {
-                    canvas.clipRect(eg9Var.getPaddingLeft(), eg9Var.getPaddingTop(), width - eg9Var.getPaddingRight(), height - eg9Var.getPaddingBottom());
+                if (gg9Var.getClipToPadding()) {
+                    canvas.clipRect(gg9Var.getPaddingLeft(), gg9Var.getPaddingTop(), width - gg9Var.getPaddingRight(), height - gg9Var.getPaddingBottom());
                 }
-                eg9Var.e(canvas, rectF);
+                gg9Var.e(canvas, rectF);
                 break;
             default:
                 p22Var.f(canvas, rectF);

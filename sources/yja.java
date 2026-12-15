@@ -1,38 +1,31 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yja implements vd {
+public final /* synthetic */ class yja implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ SessionsActivity b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ yja(SessionsActivity sessionsActivity, byte b) {
+    public /* synthetic */ yja(SessionsActivity sessionsActivity, boolean z, byte b) {
         this.a = b;
         this.b = sessionsActivity;
+        this.c = z;
     }
 
-    @Override // vd
-    public final void o(de deVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
+        boolean z = this.c;
         SessionsActivity sessionsActivity = this.b;
         switch (b) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    sessionsActivity.getParentActivity().startActivity(intent);
-                    break;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
+                sessionsActivity.q0(z);
+                break;
             default:
-                sessionsActivity.k0();
+                sessionsActivity.q0(z);
                 break;
         }
     }

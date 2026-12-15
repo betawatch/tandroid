@@ -3,7 +3,7 @@
 import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class q93 extends b2 {
     public final /* synthetic */ byte f;
@@ -20,8 +20,8 @@ public final class q93 extends b2 {
             case 1:
                 writableByteChannel.write(d());
                 ByteBuffer allocate = ByteBuffer.allocate(8);
-                j1f.f(0, allocate);
-                j1f.e(0, allocate);
+                l1f.f(0, allocate);
+                l1f.e(0, allocate);
                 allocate.putInt(this.b.size());
                 writableByteChannel.write((ByteBuffer) allocate.rewind());
                 c(writableByteChannel);

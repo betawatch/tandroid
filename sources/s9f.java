@@ -1,41 +1,19 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class s9f {
-    public static m2a a(Bundle bundle, Bundle bundle2) {
-        if (bundle == null) {
-            if (bundle2 == null) {
-                return new m2a();
-            }
-            HashMap hashMap = new HashMap();
-            for (String str : bundle2.keySet()) {
-                str.getClass();
-                hashMap.put(str, bundle2.get(str));
-            }
-            return new m2a(hashMap);
+public final class s9f implements iz7 {
+    public static final s9f a = new s9f();
+
+    static {
+        n4c.y(n4c.p(byd.class, new wvd(1)));
+    }
+
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        ClassLoader classLoader = m2a.class.getClassLoader();
-        classLoader.getClass();
-        bundle.setClassLoader(classLoader);
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("keys");
-        ArrayList parcelableArrayList2 = bundle.getParcelableArrayList("values");
-        if (parcelableArrayList == null || parcelableArrayList2 == null || parcelableArrayList.size() != parcelableArrayList2.size()) {
-            trb.b("Invalid bundle passed as restored state");
-            return null;
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        int size = parcelableArrayList.size();
-        for (int i = 0; i < size; i++) {
-            Object obj = parcelableArrayList.get(i);
-            obj.getClass();
-            linkedHashMap.put((String) obj, parcelableArrayList2.get(i));
-        }
-        return new m2a(linkedHashMap);
+        throw null;
     }
 }

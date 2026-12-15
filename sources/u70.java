@@ -2,9 +2,9 @@
 
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class u70 implements gz7 {
+public final class u70 implements iz7 {
     public static final u70 a = new u70();
     public static final se4 b = se4.c("timestamp");
     public static final se4 c = se4.c(TeXSymbolParser.TYPE_ATTR);
@@ -16,13 +16,13 @@ public final class u70 implements gz7 {
     @Override // m64
     public final void a(Object obj, Object obj2) {
         o23 o23Var = (o23) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.g(b, ((ca0) o23Var).a);
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.g(b, ((ca0) o23Var).a);
         ca0 ca0Var = (ca0) o23Var;
-        hz7Var.a(c, ca0Var.b);
-        hz7Var.a(d, ca0Var.c);
-        hz7Var.a(e, ca0Var.d);
-        hz7Var.a(f, ca0Var.e);
-        hz7Var.a(g, ca0Var.f);
+        jz7Var.a(c, ca0Var.b);
+        jz7Var.a(d, ca0Var.c);
+        jz7Var.a(e, ca0Var.d);
+        jz7Var.a(f, ca0Var.e);
+        jz7Var.a(g, ca0Var.f);
     }
 }

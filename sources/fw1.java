@@ -3,9 +3,9 @@
 import android.app.Activity;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class fw1 extends wva {
+public final class fw1 extends yva {
     public boolean O0;
     public final /* synthetic */ gw1 P0;
 
@@ -16,7 +16,7 @@ public final class fw1 extends wva {
         this.O0 = true;
     }
 
-    @Override // wva
+    @Override // yva
     public final void d(int i) {
         super.d(i);
         if (this.O0 && getVisibility() == 0) {

@@ -1,31 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class sn9 extends hic {
-    public static final /* synthetic */ int b = 0;
+public final class sn9 implements TextWatcher {
+    public final /* synthetic */ tn9 a;
 
-    static {
-        hic.h(new sn9());
+    public sn9(tn9 tn9Var) {
+        this.a = tn9Var;
     }
 
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        ((tn9) view).h((wl0) iicVar.H, (er9) iicVar.I);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        tn9 tn9Var = this.a;
+        if (tn9Var.Z1 != null) {
+            tn9Var.Z1 = null;
+            tn9Var.W1.i(ki6.M0(2131754044, null), true, true);
+            vjc vjcVar = tn9Var.Q1;
+            if (vjcVar != null) {
+                vjcVar.O(true);
+            }
+        }
+        tn9Var.T0();
     }
 
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        tn9 tn9Var = new tn9(i, aybVar, context);
-        tn9Var.setBackground(new rp9(eyb.u0(eyb.X5, aybVar)));
-        return tn9Var;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    @Override // hic
-    public final boolean f() {
-        return false;
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

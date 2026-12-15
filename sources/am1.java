@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public class am1 {
     public long[] a;
@@ -86,7 +86,7 @@ public class am1 {
                 Matcher matcher = compile.matcher(optJSONObject.getString(zl1Var2.c));
                 if (matcher.matches()) {
                     if (!TextUtils.isEmpty(matcher.group(1))) {
-                        zl1Var2.g = rbf.d("statisticChartLine_" + matcher.group(1).toLowerCase());
+                        zl1Var2.g = tbf.d("statisticChartLine_" + matcher.group(1).toLowerCase());
                     }
                     int parseColor = Color.parseColor(matcher.group(2));
                     zl1Var2.h = parseColor;

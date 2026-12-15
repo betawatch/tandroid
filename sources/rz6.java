@@ -1,66 +1,24 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class rz6 {
-    public CharSequence A;
-    public CharSequence B;
-    public CharSequence C;
-    public Integer D;
-    public Integer E;
-    public CharSequence F;
-    public CharSequence G;
-    public CharSequence H;
-    public Integer I;
-    public Bundle J;
-    public zu5 K;
-    public CharSequence a;
-    public CharSequence b;
-    public CharSequence c;
-    public CharSequence d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public Long h;
-    public vb9 i;
-    public vb9 j;
-    public byte[] k;
-    public u41 l;
-    public Integer m;
-    public Uri n;
-    public Integer o;
-    public Integer p;
-    public Integer q;
-    public Boolean r;
-    public Boolean s;
-    public Integer t;
-    public Integer u;
-    public Integer v;
-    public Integer w;
-    public Integer x;
-    public Integer y;
-    public CharSequence z;
+    public final byte a;
+    public final int b;
+    public final is4 c;
+    public final int d;
+    public final Object e;
+    public final long f;
+    public final long g;
 
-    public rz6() {
-        xu5 xu5Var = zu5.b;
-        this.K = ji9.e;
-    }
-
-    public final void a(int i, byte[] bArr) {
-        if (this.k == null || i == 3 || !Objects.equals(this.m, 3)) {
-            this.k = (byte[]) bArr.clone();
-            this.l = null;
-            this.m = Integer.valueOf(i);
-        }
-    }
-
-    public final void b(byte[] bArr, Integer num) {
-        this.k = bArr == null ? null : (byte[]) bArr.clone();
-        this.l = null;
-        this.m = num;
+    /* JADX WARN: Multi-variable type inference failed */
+    public rz6(int i, int i2, is4 is4Var, int i3, Object obj, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = is4Var;
+        this.d = i3;
+        this.e = obj;
+        this.f = j;
+        this.g = j2;
     }
 }

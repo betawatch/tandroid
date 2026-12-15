@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class al0 implements Cloneable {
     public static final int[] c = new int[0];
@@ -22,7 +22,7 @@ public final class al0 implements Cloneable {
 
     public final void b(int i, int i2) {
         if (i2 < 0 || i2 > 32) {
-            hi6.j("Num bits must be between 0 and 32");
+            ji6.j("Num bits must be between 0 and 32");
             return;
         }
         int i3 = this.b;

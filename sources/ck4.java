@@ -4,7 +4,7 @@ import android.text.SpannableStringBuilder;
 import android.text.TextPaint;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ck4 {
     public int a;
@@ -28,7 +28,7 @@ public final class ck4 {
         int i2;
         CharSequence charSequence = this.b;
         gk4 gk4Var = this.h;
-        int ceil = (int) Math.ceil(vm5.h(charSequence, gk4Var.b));
+        int ceil = (int) Math.ceil(xm5.h(charSequence, gk4Var.b));
         this.c = ceil;
         int i3 = 0;
         if (z) {
@@ -62,7 +62,7 @@ public final class ck4 {
         this.b = spannableStringBuilder;
         CharSequence m = ry3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0);
         this.b = m;
-        this.b = bb7.E5(m, null, textPaint.getFontMetricsInt(), false);
+        this.b = db7.E5(m, null, textPaint.getFontMetricsInt(), false);
         this.g = false;
     }
 }

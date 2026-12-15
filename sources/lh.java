@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lh implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -51,7 +51,7 @@ public final /* synthetic */ class lh implements View.OnClickListener {
                     vy0Var.y0.setDuration(vy0Var.W == 4 ? 330L : 180L);
                     vy0Var.y0.setInterpolator(f73.g);
                     vy0Var.y0.addListener(new eo(vy0Var, intValue, b3));
-                    sv7.e().k(101, 512);
+                    uv7.e().k(101, 512);
                     vy0Var.y0.start();
                     if (vy0Var.W == 4 && (num = vy0Var.X) != null) {
                         int currentTextColor = ((py0) arrayList.get(num.intValue())).getTextView().getCurrentTextColor();

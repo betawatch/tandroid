@@ -4,7 +4,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 final class zzui {
     public static final /* synthetic */ int zza = 0;
@@ -157,7 +157,7 @@ final class zzui {
         }
         int zzA = zzqv.zzA(i2);
         int zza2 = ((zztd) obj).zza();
-        return eaf.a(zza2, zza2, zzA);
+        return gaf.a(zza2, zza2, zzA);
     }
 
     public static int zzi(List list) {

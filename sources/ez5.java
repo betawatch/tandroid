@@ -1,30 +1,54 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ez5 implements RequestDelegate {
+public final /* synthetic */ class ez5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gz5 b;
+    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ fg9 h;
 
-    public /* synthetic */ ez5(gz5 gz5Var, byte b) {
+    public /* synthetic */ ez5(fg9 fg9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
         this.a = b;
-        this.b = gz5Var;
+        this.h = fg9Var;
+        this.b = user;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        int i;
+        cyb cybVar;
         byte b = this.a;
-        gz5 gz5Var = this.b;
+        fg9 fg9Var = this.h;
         switch (b) {
             case 0:
-                bm.f3(new pj4(gz5Var, tL_error, tLObject, (byte) 28));
+                oz5 oz5Var = ((jz5) fg9Var).c;
+                ztb.b(oz5Var.getContext(), oz5Var.a, -oz5Var.W1, this.b, this.c, this.d, this.e, this.f, oz5Var.H0);
+                break;
+            case 1:
+                ProfileActivity profileActivity = ((b19) fg9Var).f;
+                Activity parentActivity = profileActivity.getParentActivity();
+                i = ((e) profileActivity).currentAccount;
+                long a = profileActivity.a();
+                cybVar = ((e) profileActivity).resourceProvider;
+                ztb.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, cybVar);
                 break;
             default:
-                bm.f3(new sj5(gz5Var, tL_error, (byte) 15));
+                tsa tsaVar = ((fra) fg9Var).f;
+                ztb.b(tsaVar.getContext(), tsaVar.y1.getCurrentAccount(), tsaVar.m1, this.b, this.c, this.d, this.e, this.f, tsaVar.I1);
                 break;
         }
     }

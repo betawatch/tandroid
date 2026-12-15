@@ -7,7 +7,7 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class xt2 extends ny3 {
     public static final Paint i = new Paint(2);
@@ -28,7 +28,7 @@ public final class xt2 extends ny3 {
                 i2 = paint.getAlpha();
                 paint.setAlpha((int) (i2 * f));
             } else {
-                i2 = sv7.d4;
+                i2 = uv7.d4;
             }
             canvas.drawBitmap(bitmap, (Rect) null, rect, paint);
             if (f < 1.0f) {

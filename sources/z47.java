@@ -1,39 +1,42 @@
 // default package
 
+import android.os.Build;
 import android.text.TextUtils;
-import j$.util.Objects;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public class z47 {
-    public final String a;
-    public final int b;
-    public final int c;
+public final class z47 {
+    public d57 a;
 
     public z47(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+        if (str == null) {
+            bbd.f("package shouldn't be null");
+            throw null;
+        }
+        if (TextUtils.isEmpty(str)) {
+            ji6.j("packageName should be nonempty");
+            throw null;
+        }
+        if (Build.VERSION.SDK_INT < 28) {
+            this.a = new d57(str, i, i2);
+            return;
+        }
+        c57 c57Var = new c57(str, i, i2);
+        t95.b(i, i2, str);
+        this.a = c57Var;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof z47)) {
-            return false;
+        if (obj instanceof z47) {
+            return this.a.equals(((z47) obj).a);
         }
-        z47 z47Var = (z47) obj;
-        int i = z47Var.c;
-        String str = z47Var.a;
-        int i2 = z47Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
+        return false;
     }
 
     public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+        return this.a.hashCode();
     }
 }

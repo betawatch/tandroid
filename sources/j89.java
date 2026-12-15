@@ -1,328 +1,406 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.SweepGradient;
-import android.os.Build;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class j89 {
-    public static Bitmap a;
-    public static BitmapShader b;
-    public static final Paint c = new Paint(2);
-    public static final Paint d = new Paint(3);
-    public static final RectF e = new RectF();
-    public static final Matrix f = new Matrix();
-    public static final HashMap g = new HashMap();
-    public static final SweepGradient[] h = new SweepGradient[4];
-    public static int i = -1;
-    public static final Paint j = new Paint(2);
-    public static final Rect k = new Rect();
-    public static final RectF l = new RectF();
-    public static final int[] m = new int[4];
-    public static final int[] n = new int[4];
-    public static final float[] o = new float[4];
-    public static final float[] p = new float[4];
+public abstract class j89 extends FrameLayout implements qv7 {
+    public static final long[] L = {5449505950283078474L, 5420315771991497307L, 5373141891321699086L, 5373026167722876724L, 5435957248314579621L, 5440354006335495210L, 5436040291507247633L, 5445284980978621387L, 5442983582882601962L, 5409008750893734809L, 5371017798065592581L, 5472030678633684592L, 5467583879948803288L, 5471952986970267163L, 5415696465945173620L, 5397915559037785261L, 5283020991981693429L, 5283051451889756068L, 5282816560128336499L, 5465449362807070392L, 5470012829983580233L};
+    public static final PorterDuffColorFilter M = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
+    public TLRPC.TL_messages_stickerSet E;
+    public boolean F;
+    public boolean G;
+    public final HashSet H;
+    public final HashSet I;
+    public ArrayList J;
+    public boolean K;
+    public final int a;
+    public final v89 b;
+    public final e89 c;
+    public final dc5 d;
+    public final c89 e;
+    public final n27 f;
+    public final i89 h;
+    public final ArrayList n;
+    public int r;
+    public int s;
+    public boolean w;
+    public final boolean x;
+    public int y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r12v8 */
-    /* JADX WARN: Type inference failed for: r13v15 */
-    /* JADX WARN: Type inference failed for: r13v2 */
-    /* JADX WARN: Type inference failed for: r13v3 */
-    /* JADX WARN: Type inference failed for: r15v0 */
-    /* JADX WARN: Type inference failed for: r15v1 */
-    /* JADX WARN: Type inference failed for: r15v4 */
-    /* JADX WARN: Type inference failed for: r21v7 */
-    /* JADX WARN: Type inference failed for: r21v8 */
-    /* JADX WARN: Type inference failed for: r22v1 */
-    /* JADX WARN: Type inference failed for: r22v2 */
-    /* JADX WARN: Type inference failed for: r22v3 */
-    /* JADX WARN: Type inference failed for: r33v2 */
-    /* JADX WARN: Type inference failed for: r33v3 */
-    /* JADX WARN: Type inference failed for: r33v4 */
-    public static boolean a(float f2, float f3, int i2, Canvas canvas, RectF rectF) {
-        float f4;
-        float f5;
-        float f6;
-        ?? r33;
-        ?? r22;
-        float f7;
-        float f8;
+    public j89(Activity activity, int i, v89 v89Var) {
+        super(activity);
+        w89 w89Var = (w89) this;
+        c89 c89Var = new c89(w89Var);
+        this.e = c89Var;
+        this.n = new ArrayList();
+        this.r = 7;
+        this.y = -1711276033;
+        this.H = new HashSet();
+        this.I = new HashSet();
+        this.a = i;
+        this.b = v89Var;
+        this.x = ilc.h(i).p();
+        e89 e89Var = new e89(activity, null);
+        this.c = e89Var;
+        dc5 dc5Var = new dc5(this.r);
+        this.d = dc5Var;
+        dc5Var.O = new is1(w89Var, (byte) 13);
+        e89Var.setLayoutManager(dc5Var);
+        n27 n27Var = new n27(e89Var, dc5Var);
+        this.f = n27Var;
+        n27Var.i = new cz3(w89Var, (byte) 2);
+        e89Var.setAdapter(c89Var);
+        e89Var.setSelectorDrawableColor(0);
+        e89Var.setOnItemClickListener(new al4(v89Var, (byte) 29));
+        e89Var.setItemAnimator(null);
+        e89Var.setOverScrollMode(2);
+        e89Var.setVerticalScrollBarEnabled(false);
+        e89Var.setClipToPadding(false);
+        e89Var.k(new cp7(w89Var, (byte) 10));
+        addView(e89Var, l3f.c(-1.0f, -1));
+        i89 i89Var = new i89(w89Var, activity);
+        this.h = i89Var;
+        addView(i89Var, l3f.e(-1, 36, 48));
+        e();
+    }
+
+    public static void b(Canvas canvas, Drawable drawable) {
+        boolean d = d(drawable);
+        if (d) {
+            drawable.setColorFilter(M);
+        }
+        drawable.draw(canvas);
+        if (d) {
+            drawable.setColorFilter(null);
+        }
+    }
+
+    public static boolean d(Drawable drawable) {
+        return (drawable instanceof qm) && db7.D4(((qm) drawable).e);
+    }
+
+    public final ArrayList a() {
+        if (this.J == null) {
+            this.J = new ArrayList();
+            for (String str : oj7.s1(this.a).a4.getString("qrAppliedEmoji", "").split(",")) {
+                try {
+                    if (!str.isEmpty()) {
+                        this.J.add(Long.valueOf(Long.parseLong(str)));
+                    }
+                } catch (NumberFormatException unused) {
+                }
+            }
+        }
+        return this.J;
+    }
+
+    public final int c() {
+        int T;
+        e89 e89Var = this.c;
+        int paddingTop = e89Var.getPaddingTop();
+        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        int i2 = -1;
+        for (int i3 = 0; i3 < e89Var.getChildCount(); i3++) {
+            View childAt = e89Var.getChildAt(i3);
+            this.d.getClass();
+            int y = sg9.y(childAt);
+            if (y >= paddingTop && y < i && (T = RecyclerView.T(childAt)) != -1) {
+                i2 = T;
+                i = y;
+            }
+        }
+        if (i2 != -1) {
+            return i2;
+        }
+        return 0;
+    }
+
+    @Override // qv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == uv7.z0 && objArr.length > 0) {
+            Object obj = objArr[0];
+            if ((obj instanceof Integer) && ((Integer) obj).intValue() != 5) {
+                return;
+            }
+        }
+        e();
+    }
+
+    public final void e() {
+        String str;
+        String str2;
+        long j;
         long j2;
-        if (Build.VERSION.SDK_INT < 29) {
-            return false;
+        ArrayList<TLRPC.TL_stickerPack> arrayList;
+        ArrayList<Long> arrayList2;
+        ArrayList<TLRPC.Document> arrayList3;
+        int i;
+        ArrayList arrayList4;
+        int i2;
+        TLRPC.Document document;
+        ArrayList<TLRPC.Document> arrayList5;
+        int i3 = this.a;
+        sy6 d0 = sy6.d0(i3);
+        ArrayList<g89> arrayList6 = this.n;
+        arrayList6.clear();
+        ArrayList arrayList7 = new ArrayList();
+        ArrayList t0 = d0.t0(5);
+        int size = t0.size();
+        int i4 = 0;
+        while (true) {
+            str = "application/x-tgsticker";
+            if (i4 >= size) {
+                break;
+            }
+            Object obj = t0.get(i4);
+            i4++;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+            if (tL_messages_stickerSet != null && tL_messages_stickerSet.set != null && tL_messages_stickerSet.documents != null) {
+                ArrayList arrayList8 = new ArrayList();
+                ArrayList<TLRPC.Document> arrayList9 = tL_messages_stickerSet.documents;
+                int size2 = arrayList9.size();
+                int i5 = 0;
+                while (i5 < size2) {
+                    TLRPC.Document document2 = arrayList9.get(i5);
+                    i5++;
+                    TLRPC.Document document3 = document2;
+                    if (document3 != null && "application/x-tgsticker".equals(document3.mime_type)) {
+                        arrayList8.add(document3);
+                    }
+                }
+                if (!arrayList8.isEmpty()) {
+                    arrayList7.add(new g89(2, tL_messages_stickerSet.set.title, arrayList8));
+                }
+            }
         }
-        float f9 = 0.004f;
-        boolean z = true;
-        if (f3 <= 0.004f) {
-            return true;
+        if (this.E == null && !this.F) {
+            this.F = true;
+            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+            tL_inputStickerSetShortName.short_name = "RestrictedEmoji";
+            TLRPC.TL_messages_stickerSet m0 = sy6.d0(i3).m0(tL_inputStickerSetShortName, null, false, true, new ob7(this, (byte) 22));
+            if (m0 != null && (arrayList5 = m0.documents) != null && !arrayList5.isEmpty()) {
+                this.E = m0;
+            }
         }
-        int i3 = i;
-        SweepGradient[] sweepGradientArr = h;
-        float[][] fArr = nsd.a;
-        int i4 = 4;
-        HashMap hashMap = g;
-        if (i3 != 1) {
-            i = 1;
-            hashMap.clear();
-            int i5 = 0;
-            while (i5 < i4) {
-                float[] fArr2 = fArr[i5];
-                float f10 = f9;
-                int[] iArr = new int[73];
-                float[] fArr3 = new float[73];
+        ArrayList arrayList10 = new ArrayList(21);
+        HashSet hashSet = this.I;
+        hashSet.clear();
+        if (this.E != null || this.G) {
+            HashMap hashMap = new HashMap();
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = this.E;
+            if (tL_messages_stickerSet2 != null && (arrayList3 = tL_messages_stickerSet2.documents) != null) {
+                int size3 = arrayList3.size();
                 int i6 = 0;
-                for (int i7 = 73; i6 < i7; i7 = 73) {
-                    boolean z2 = z;
-                    SweepGradient[] sweepGradientArr2 = sweepGradientArr;
-                    double radians = Math.toRadians(i6 * 5);
-                    int i8 = i4;
-                    HashMap hashMap2 = hashMap;
-                    float pow = (float) Math.pow(Math.abs(Math.cos(radians)), fArr2[6]);
-                    float f11 = (((float) Math.sin(radians)) < 0.0f ? fArr2[11] : fArr2[12]) / 100.0f;
-                    iArr[i6] = ((int) ((Math.max(0.0f, Math.min(1.0f, (((fArr2[5] / 100.0f) - f11) * pow) + f11)) * 255.0f) + 0.5f)) << 24;
-                    fArr3[i6] = i6 / 72.0f;
+                while (i6 < size3) {
+                    TLRPC.Document document4 = arrayList3.get(i6);
                     i6++;
-                    z = z2;
-                    sweepGradientArr = sweepGradientArr2;
-                    i4 = i8;
-                    hashMap = hashMap2;
-                }
-                sweepGradientArr[i5] = new SweepGradient(0.0f, 0.0f, iArr, fArr3);
-                i5++;
-                f9 = f10;
-                z = z;
-            }
-        }
-        float f12 = f9;
-        boolean z3 = z;
-        SweepGradient[] sweepGradientArr3 = sweepGradientArr;
-        int i9 = i4;
-        HashMap hashMap3 = hashMap;
-        float[] fArr4 = fArr[i2];
-        float O = bm.O(fArr4[8]);
-        float f13 = rectF.left + O;
-        float f14 = rectF.top + O;
-        float f15 = rectF.right - O;
-        float f16 = rectF.bottom - O;
-        float f17 = f15 - f13;
-        float f18 = f16 - f14;
-        if (f17 >= 1.0f) {
-            if (f18 < 1.0f) {
-                return z3;
-            }
-            float min = Math.min(Math.max(0.0f, f2 - O), Math.min(f17, f18) / 2.0f);
-            float O2 = bm.O(fArr4[i9]);
-            float max = Math.max(bm.O(fArr4[0]), bm.O(fArr4[2]));
-            int ceil = ((int) Math.ceil(O2)) + 2;
-            int ceil2 = ((int) Math.ceil(max + min)) + 1;
-            int round = Math.round(f17);
-            int round2 = Math.round(f18);
-            int i10 = (ceil2 << 1) + 2;
-            ?? r13 = round >= i10 ? z3 ? 1 : 0 : false;
-            ?? r15 = round2 >= i10 ? z3 ? 1 : 0 : false;
-            if (r13 != false) {
-                round = i10;
-            }
-            if (r15 != false) {
-                round2 = i10;
-            }
-            ?? r12 = r15;
-            long round3 = (((i2 << 56) ^ (Math.round(4.0f * min) << 32)) ^ (round << 16)) ^ round2;
-            Bitmap bitmap = (Bitmap) hashMap3.get(Long.valueOf(round3));
-            if (bitmap == null) {
-                float[] fArr5 = fArr[i2];
-                int i11 = ceil << 1;
-                f4 = f13;
-                bitmap = Bitmap.createBitmap(round + i11, i11 + round2, Bitmap.Config.ARGB_8888);
-                Canvas canvas2 = new Canvas(bitmap);
-                f5 = f14;
-                float f19 = ceil;
-                RectF rectF2 = new RectF(f19, f19, round + ceil, round2 + ceil);
-                float O3 = bm.O(fArr5[i9]);
-                if (O3 > 0.05f) {
-                    Matrix matrix = new Matrix();
-                    f6 = f15;
-                    matrix.setScale(rectF2.width() / Math.max(1.0f, rectF2.height()), 1.0f);
-                    matrix.postTranslate(rectF2.centerX(), rectF2.centerY());
-                    SweepGradient sweepGradient = sweepGradientArr3[i2];
-                    sweepGradient.setLocalMatrix(matrix);
-                    Paint paint = new Paint(z3 ? 1 : 0);
-                    paint.setStyle(Paint.Style.STROKE);
-                    paint.setStrokeWidth(O3);
-                    paint.setShader(sweepGradient);
-                    RectF rectF3 = new RectF(rectF2);
-                    float f20 = (-O3) / 2.0f;
-                    rectF3.inset(f20, f20);
-                    float f21 = (O3 / 2.0f) + min;
-                    canvas2.drawRoundRect(rectF3, f21, f21, paint);
-                } else {
-                    f6 = f15;
-                }
-                Paint paint2 = new Paint(1);
-                paint2.setColor(-1);
-                Path path = new Path();
-                Path path2 = new Path();
-                RectF rectF4 = new RectF();
-                r33 = r12;
-                r22 = r13;
-                int i12 = 0;
-                while (i12 < 2) {
-                    if (i12 == 0) {
-                        float O4 = bm.O(fArr5[0]);
-                        f8 = fArr5[1];
-                        f7 = O4;
-                    } else {
-                        f7 = -bm.O(fArr5[2]);
-                        f8 = fArr5[3];
+                    TLRPC.Document document5 = document4;
+                    String str3 = str;
+                    if (document5 != null) {
+                        hashMap.put(Long.valueOf(document5.id), document5);
                     }
-                    int i13 = i12;
-                    float f22 = f8 / 100.0f;
-                    if (f22 <= f12 || Math.abs(f7) < 0.1f) {
-                        j2 = round3;
-                    } else {
-                        path.rewind();
-                        j2 = round3;
-                        Path.Direction direction = Path.Direction.CW;
-                        path.addRoundRect(rectF2, min, min, direction);
-                        rectF4.set(rectF2);
-                        rectF4.offset(0.0f, f7);
-                        path2.rewind();
-                        path2.addRoundRect(rectF4, min, min, direction);
-                        canvas2.save();
-                        fz.f(canvas2, path2);
-                        paint2.setAlpha(Math.round(Math.min(1.0f, f22) * 255.0f));
-                        canvas2.drawPath(path, paint2);
-                        canvas2.restore();
+                    str = str3;
+                }
+            }
+            str2 = str;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = this.E;
+            if (tL_messages_stickerSet3 != null && (arrayList = tL_messages_stickerSet3.packs) != null) {
+                int size4 = arrayList.size();
+                int i7 = 0;
+                while (i7 < size4) {
+                    TLRPC.TL_stickerPack tL_stickerPack = arrayList.get(i7);
+                    i7++;
+                    TLRPC.TL_stickerPack tL_stickerPack2 = tL_stickerPack;
+                    if (tL_stickerPack2 != null) {
+                        j = 0;
+                        String str4 = tL_stickerPack2.emoticon;
+                        if (str4 != null && str4.replace("️", "").equals("❄") && (arrayList2 = tL_stickerPack2.documents) != null && !arrayList2.isEmpty()) {
+                            j2 = tL_stickerPack2.documents.get(0).longValue();
+                            break;
+                        }
                     }
-                    i12 = i13 + 1;
-                    round3 = j2;
                 }
-                bitmap.prepareToDraw();
-                hashMap3.put(Long.valueOf(round3), bitmap);
-            } else {
-                f4 = f13;
-                f5 = f14;
-                f6 = f15;
-                r33 = r12;
-                r22 = r13;
             }
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            int i14 = r22 != false ? 3 : 1;
-            int i15 = r33 != false ? 3 : 1;
-            int[] iArr2 = m;
-            iArr2[0] = 0;
-            float f23 = ceil;
-            float[] fArr6 = o;
-            fArr6[0] = f4 - f23;
-            if (r22 != false) {
-                iArr2[1] = ceil + ceil2;
-                iArr2[2] = (width - ceil) - ceil2;
-                float f24 = ceil2;
-                fArr6[1] = f4 + f24;
-                fArr6[2] = f6 - f24;
-            }
-            iArr2[i14] = width;
-            fArr6[i14] = f6 + f23;
-            int[] iArr3 = n;
-            iArr3[0] = 0;
-            float[] fArr7 = p;
-            fArr7[0] = f5 - f23;
-            if (r33 != false) {
-                iArr3[1] = ceil + ceil2;
-                iArr3[2] = (height - ceil) - ceil2;
-                float f25 = ceil2;
-                fArr7[1] = f5 + f25;
-                fArr7[2] = f16 - f25;
-            }
-            iArr3[i15] = height;
-            fArr7[i15] = f16 + f23;
-            int min2 = (int) (Math.min(1.0f, f3) * 255.0f);
-            Paint paint3 = j;
-            paint3.setAlpha(min2);
-            int i16 = 0;
-            while (i16 < i15) {
-                int i17 = 0;
-                while (i17 < i14) {
-                    int i18 = iArr2[i17];
-                    int i19 = iArr3[i16];
-                    int i20 = i17 + 1;
-                    int i21 = iArr2[i20];
-                    int i22 = i16 + 1;
-                    int i23 = iArr3[i22];
-                    int i24 = i16;
-                    Rect rect = k;
-                    rect.set(i18, i19, i21, i23);
-                    float f26 = fArr6[i17];
-                    float f27 = fArr7[i24];
-                    float f28 = fArr6[i20];
-                    float f29 = fArr7[i22];
-                    RectF rectF5 = l;
-                    rectF5.set(f26, f27, f28, f29);
-                    canvas.drawBitmap(bitmap, rect, rectF5, paint3);
-                    i17 = i20;
-                    i16 = i24;
+            j = 0;
+            j2 = 0;
+            int i8 = 0;
+            while (i8 < 21) {
+                long j3 = (i8 == 4 && j2 != j && hashMap.containsKey(Long.valueOf(j2))) ? j2 : L[i8];
+                TLRPC.Document document6 = (TLRPC.Document) hashMap.get(Long.valueOf(j3));
+                if (document6 == null) {
+                    document6 = qm.e(i3, j3);
                 }
-                i16++;
+                if (document6 != null) {
+                    arrayList10.add(document6);
+                    hashSet.add(Long.valueOf(document6.id));
+                } else if (this.H.add(Long.valueOf(j3))) {
+                    qm.g(i3).b(j3, new ta7(this, (byte) 1));
+                }
+                i8++;
+            }
+        } else {
+            for (int i9 = 0; i9 < 21; i9++) {
+                arrayList10.add(new TLRPC.TL_documentEmpty());
+            }
+            str2 = "application/x-tgsticker";
+        }
+        if (!arrayList10.isEmpty()) {
+            arrayList6.add(new g89(0, ki6.M0(2131746139, null), arrayList10));
+        }
+        ArrayList arrayList11 = new ArrayList();
+        HashSet hashSet2 = new HashSet();
+        int i10 = this.r * 3;
+        ArrayList a = a();
+        int i11 = 0;
+        while (i11 < a.size() && arrayList11.size() < i10) {
+            long longValue = ((Long) a.get(i11)).longValue();
+            int size5 = arrayList10.size();
+            int i12 = 0;
+            while (true) {
+                if (i12 >= size5) {
+                    arrayList4 = a;
+                    i2 = i11;
+                    document = null;
+                    break;
+                }
+                Object obj2 = arrayList10.get(i12);
+                i12++;
+                document = (TLRPC.Document) obj2;
+                arrayList4 = a;
+                i2 = i11;
+                if (document.id == longValue) {
+                    break;
+                }
+                a = arrayList4;
+                i11 = i2;
+            }
+            if (document == null) {
+                document = qm.e(i3, longValue);
+            }
+            if (document != null && str2.equals(document.mime_type) && hashSet2.add(Long.valueOf(document.id))) {
+                arrayList11.add(document);
+            }
+            i11 = i2 + 1;
+            a = arrayList4;
+        }
+        int i13 = 0;
+        while (true) {
+            ArrayList arrayList12 = ry3.i;
+            if (i13 >= arrayList12.size() || arrayList11.size() >= i10) {
+                break;
+            }
+            String str5 = (String) arrayList12.get(i13);
+            if (str5 != null && str5.startsWith("animated_")) {
+                try {
+                    TLRPC.Document e = qm.e(i3, Long.parseLong(str5.substring(9)));
+                    if ((e != null && str2.equals(e.mime_type)) && hashSet2.add(Long.valueOf(e.id))) {
+                        arrayList11.add(e);
+                    }
+                } catch (NumberFormatException unused) {
+                }
+            }
+            i13++;
+        }
+        if (arrayList11.isEmpty()) {
+            i = 1;
+        } else {
+            i = 1;
+            arrayList6.add(new g89(1, ki6.M0(2131746003, null), arrayList11));
+        }
+        arrayList6.addAll(arrayList7);
+        int size6 = arrayList6.size();
+        int i14 = 0;
+        int i15 = 0;
+        while (i14 < size6) {
+            g89 g89Var = arrayList6.get(i14);
+            i14++;
+            g89 g89Var2 = g89Var;
+            g89Var2.d = i15;
+            i15 += g89Var2.c.size() + (g89Var2.b != null ? i : 0);
+        }
+        this.s = i15;
+        this.e.f();
+        i89 i89Var = this.h;
+        i89Var.setSections(arrayList6);
+        i89Var.a(f(c()), false);
+    }
+
+    public final int f(int i) {
+        ArrayList arrayList = this.n;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (((g89) arrayList.get(size)).d <= i) {
+                return size;
             }
         }
-        return true;
+        return 0;
     }
 
-    public static void b(Canvas canvas, RectF rectF, float f2) {
-        float f3 = rectF.left;
-        float f4 = rectF.top;
-        float f5 = rectF.right;
-        float min = Math.min(rectF.height(), bm.M(40.0f)) + f4;
-        RectF rectF2 = e;
-        rectF2.set(f3, f4, f5, min);
-        int max = (int) (Math.max(0.0f, Math.min(1.0f, f2)) * 255.0f * 0.3125f);
-        Paint paint = c;
-        paint.setAlpha(max);
-        canvas.drawBitmap(d(), (Rect) null, rectF2, paint);
+    public e89 getGrid() {
+        return this.c;
     }
 
-    public static void c(Canvas canvas, RectF rectF, float f2, float f3) {
-        Bitmap d2 = d();
-        BitmapShader bitmapShader = b;
-        Paint paint = d;
-        if (bitmapShader == null) {
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            BitmapShader bitmapShader2 = new BitmapShader(d2, tileMode, tileMode);
-            b = bitmapShader2;
-            paint.setShader(bitmapShader2);
-        }
-        float width = rectF.width() / d2.getWidth();
-        float min = Math.min(rectF.height(), bm.M(40.0f)) / d2.getHeight();
-        Matrix matrix = f;
-        matrix.setScale(width, min);
-        matrix.postTranslate(rectF.left, rectF.top);
-        b.setLocalMatrix(matrix);
-        paint.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, f3)) * 255.0f * 0.3125f));
-        canvas.drawRoundRect(rectF, f2, f2, paint);
+    public i89 getTabs() {
+        return this.h;
     }
 
-    public static Bitmap d() {
-        Bitmap bitmap = a;
-        if (bitmap != null) {
-            return bitmap;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = this.a;
+        uv7.f(i).b(this, uv7.z0);
+        uv7.f(i).b(this, uv7.D0);
+        e();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.a;
+        uv7.f(i).n(this, uv7.z0);
+        uv7.f(i).n(this, uv7.D0);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        e89 e89Var = this.c;
+        int max = Math.max(5, ((i - e89Var.getPaddingLeft()) - e89Var.getPaddingRight()) / bm.M(46.0f));
+        if (max != this.r) {
+            this.r = max;
+            this.d.x1(max);
+            post(new z79(this));
         }
-        int[] iArr = new int[64];
-        for (int i2 = 0; i2 < 64; i2++) {
-            iArr[i2] = (((int) (((1.0f - ((i2 + 0.5f) / 64.0f)) * 64.0f) + 0.5f)) << 24) | 16777215;
+    }
+
+    public void setHeaderColor(int i) {
+        if (this.y == i) {
+            return;
         }
-        Bitmap createBitmap = Bitmap.createBitmap(iArr, 1, 64, Bitmap.Config.ARGB_8888);
-        a = createBitmap;
-        return createBitmap;
+        this.y = i;
+        int i2 = 0;
+        while (true) {
+            e89 e89Var = this.c;
+            if (i2 >= e89Var.getChildCount()) {
+                return;
+            }
+            View childAt = e89Var.getChildAt(i2);
+            if (childAt instanceof f89) {
+                ((f89) childAt).a.setTextColor(i);
+            }
+            i2++;
+        }
     }
 }

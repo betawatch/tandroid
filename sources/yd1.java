@@ -9,25 +9,25 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class yd1 extends yvb {
+public final class yd1 extends awb {
     public final ArrayList D0;
-    public shb E0;
+    public uhb E0;
     public boolean F0;
     public boolean G0;
     public boolean H0;
     public int I0;
     public wd1 J0;
     public vd1 K0;
-    public zmc L0;
-    public zmc M0;
+    public cnc L0;
+    public cnc M0;
     public final p1 N0;
     public xd1 O0;
     public float P0;
 
-    public yd1(Context context, PointF pointF, int i, nqb nqbVar) {
-        super(context, pointF, i, "", nqbVar, 3);
+    public yd1(Context context, PointF pointF, int i, pqb pqbVar) {
+        super(context, pointF, i, "", pqbVar, 3);
         this.D0 = new ArrayList();
         this.N0 = new p1(this, (byte) 15);
         this.P0 = -1.0f;
@@ -49,11 +49,11 @@ public final class yd1 extends yvb {
         return (this.I0 - getEditText().getPaddingLeft()) - getEditText().getPaddingRight();
     }
 
-    public ArrayList<shb> getSegments() {
+    public ArrayList<uhb> getSegments() {
         return this.D0;
     }
 
-    @Override // yvb
+    @Override // awb
     public float getSelectionWidth() {
         float f = this.P0;
         return f >= 0.0f ? f : super.getSelectionWidth();
@@ -73,33 +73,33 @@ public final class yd1 extends yvb {
         super.onDetachedFromWindow();
     }
 
-    @Override // yvb
+    @Override // awb
     public final void q() {
         if (!this.G0) {
             this.G0 = true;
             getEditText().setSpokenWords(null);
-            zmc zmcVar = this.L0;
-            if (zmcVar != null) {
-                zmcVar.a(Boolean.TRUE);
+            cnc cncVar = this.L0;
+            if (cncVar != null) {
+                cncVar.a(Boolean.TRUE);
             }
         }
         super.q();
     }
 
-    @Override // yvb
+    @Override // awb
     public final void r() {
         super.r();
         if (this.G0) {
             this.G0 = false;
-            zmc zmcVar = this.L0;
-            if (zmcVar != null) {
-                zmcVar.a(Boolean.FALSE);
+            cnc cncVar = this.L0;
+            if (cncVar != null) {
+                cncVar.a(Boolean.FALSE);
             }
             z();
         }
     }
 
-    @Override // yvb
+    @Override // awb
     public final void s() {
         super.s();
         if (getEditText() != null) {
@@ -107,7 +107,7 @@ public final class yd1 extends yvb {
         }
     }
 
-    @Override // yvb
+    @Override // awb
     public void setBaseFontSize(int i) {
         super.setBaseFontSize(i);
         v(getEditText(), getType());
@@ -121,18 +121,18 @@ public final class yd1 extends yvb {
         t();
     }
 
-    @Override // yvb
+    @Override // awb
     public void setMaxWidth(int i) {
         this.I0 = i;
         super.setMaxWidth(i);
     }
 
-    public void setOnEditing(zmc zmcVar) {
-        this.L0 = zmcVar;
+    public void setOnEditing(cnc cncVar) {
+        this.L0 = cncVar;
     }
 
-    public void setOnSeek(zmc zmcVar) {
-        this.M0 = zmcVar;
+    public void setOnSeek(cnc cncVar) {
+        this.M0 = cncVar;
     }
 
     public void setPendingProvider(vd1 vd1Var) {
@@ -147,14 +147,14 @@ public final class yd1 extends yvb {
         this.O0 = xd1Var;
     }
 
-    public void setSegments(ArrayList<shb> arrayList) {
-        ArrayList<shb> arrayList2 = this.D0;
+    public void setSegments(ArrayList<uhb> arrayList) {
+        ArrayList<uhb> arrayList2 = this.D0;
         if (arrayList != arrayList2) {
             arrayList2.clear();
             arrayList2.addAll(arrayList);
         }
-        shb shbVar = this.E0;
-        if (shbVar != null && !arrayList2.contains(shbVar) && !this.G0) {
+        uhb uhbVar = this.E0;
+        if (uhbVar != null && !arrayList2.contains(uhbVar) && !this.G0) {
             this.E0 = null;
         }
         z();
@@ -168,7 +168,7 @@ public final class yd1 extends yvb {
         m();
     }
 
-    @Override // yvb
+    @Override // awb
     public final void t() {
         nx3 editText = getEditText();
         if (editText == null) {
@@ -183,40 +183,40 @@ public final class yd1 extends yvb {
     }
 
     public final void u(long j, long j2, String str, int[] iArr) {
-        shb shbVar = new shb();
-        shbVar.a = j;
-        shbVar.b = j2;
-        shbVar.c = str;
-        shbVar.d = iArr;
-        shbVar.e = true;
-        this.D0.add(shbVar);
+        uhb uhbVar = new uhb();
+        uhbVar.a = j;
+        uhbVar.b = j2;
+        uhbVar.c = str;
+        uhbVar.d = iArr;
+        uhbVar.e = true;
+        this.D0.add(uhbVar);
     }
 
-    public final shb w(int i) {
+    public final uhb w(int i) {
         int i2;
-        shb shbVar = this.E0;
+        uhb uhbVar = this.E0;
         ArrayList arrayList = this.D0;
-        int indexOf = shbVar == null ? -1 : arrayList.indexOf(shbVar);
+        int indexOf = uhbVar == null ? -1 : arrayList.indexOf(uhbVar);
         if (indexOf < 0 || (i2 = indexOf + i) < 0 || i2 >= arrayList.size()) {
             return null;
         }
-        shb shbVar2 = (shb) arrayList.get(i2);
+        uhb uhbVar2 = (uhb) arrayList.get(i2);
         xd1 xd1Var = this.O0;
         if (xd1Var != null) {
-            long T = ((td1) ((ckd) xd1Var).a).a.T();
-            long K = ((td1) ((ckd) this.O0).a).a.K();
-            if (shbVar2.b <= T) {
+            long T = ((td1) ((ekd) xd1Var).a).a.T();
+            long K = ((td1) ((ekd) this.O0).a).a.K();
+            if (uhbVar2.b <= T) {
                 return null;
             }
-            if (K > T && shbVar2.a >= K) {
+            if (K > T && uhbVar2.a >= K) {
                 return null;
             }
         }
-        return shbVar2;
+        return uhbVar2;
     }
 
     public final CharSequence x(int i) {
-        shb w = this.G0 ? w(i) : null;
+        uhb w = this.G0 ? w(i) : null;
         if (w == null) {
             return null;
         }
@@ -260,53 +260,53 @@ public final class yd1 extends yvb {
         float scaleX = yd1Var.getScaleX();
         int i6 = 0;
         while (i6 < arrayList2.size()) {
-            shb shbVar = (shb) arrayList2.get(i6);
-            CharSequence charSequence = shbVar.c;
+            uhb uhbVar = (uhb) arrayList2.get(i6);
+            CharSequence charSequence = uhbVar.c;
             String charSequence2 = charSequence == null ? "" : charSequence.toString();
             if (charSequence2.trim().isEmpty()) {
                 f = width;
             } else {
                 f = width;
-                if (shbVar.b > shbVar.a) {
+                if (uhbVar.b > uhbVar.a) {
                     nx3Var.setText(charSequence2);
                     int i7 = yd1Var.I0;
                     nx3Var.measure(i7 > 0 ? View.MeasureSpec.makeMeasureSpec(i7, TLObject.FLAG_31) : i4, i4);
                     int measuredWidth = nx3Var.getMeasuredWidth() + 1;
                     int measuredHeight = nx3Var.getMeasuredHeight();
                     if (measuredWidth > 0 && measuredHeight > 0) {
-                        xoc xocVar = new xoc();
-                        xocVar.a = (byte) 11;
+                        zoc zocVar = new zoc();
+                        zocVar.a = (byte) 11;
                         f2 = f4;
                         f3 = height;
-                        xocVar.V = shbVar.a;
-                        xocVar.W = shbVar.b;
-                        int[] iArr = shbVar.d;
-                        xocVar.X = iArr == null ? null : (int[]) iArr.clone();
-                        xocVar.j = charSequence2;
-                        xocVar.b = (byte) yd1Var.getType();
-                        xocVar.l = yd1Var.getSwatch().a;
-                        xocVar.m = yd1Var.getTextSize();
-                        xocVar.n = yd1Var.getTypeface();
-                        xocVar.p = yd1Var.getAlign();
-                        xocVar.q = measuredWidth;
-                        xocVar.r = measuredHeight;
+                        zocVar.V = uhbVar.a;
+                        zocVar.W = uhbVar.b;
+                        int[] iArr = uhbVar.d;
+                        zocVar.X = iArr == null ? null : (int[]) iArr.clone();
+                        zocVar.j = charSequence2;
+                        zocVar.b = (byte) yd1Var.getType();
+                        zocVar.l = yd1Var.getSwatch().a;
+                        zocVar.m = yd1Var.getTextSize();
+                        zocVar.n = yd1Var.getTypeface();
+                        zocVar.p = yd1Var.getAlign();
+                        zocVar.q = measuredWidth;
+                        zocVar.r = measuredHeight;
                         float f5 = measuredWidth;
                         float f6 = f5 * scaleX;
                         float f7 = i3;
-                        xocVar.f = f6 / f7;
+                        zocVar.f = f6 / f7;
                         float f8 = measuredHeight;
                         float f9 = f8 * scaleX;
                         float f10 = i2;
-                        xocVar.g = f9 / f10;
-                        xocVar.c = (f - (f6 / f2)) / f7;
-                        xocVar.d = (f3 - (f9 / f2)) / f10;
-                        xocVar.e = (float) ((-yd1Var.getRotation()) * 0.017453292519943295d);
-                        xocVar.y = f / f7;
-                        xocVar.z = f3 / f10;
-                        xocVar.w = f5 / f7;
-                        xocVar.x = f8 / f10;
-                        xocVar.v = scaleX;
-                        arrayList.add(xocVar);
+                        zocVar.g = f9 / f10;
+                        zocVar.c = (f - (f6 / f2)) / f7;
+                        zocVar.d = (f3 - (f9 / f2)) / f10;
+                        zocVar.e = (float) ((-yd1Var.getRotation()) * 0.017453292519943295d);
+                        zocVar.y = f / f7;
+                        zocVar.z = f3 / f10;
+                        zocVar.w = f5 / f7;
+                        zocVar.x = f8 / f10;
+                        zocVar.v = scaleX;
+                        arrayList.add(zocVar);
                         i6++;
                         yd1Var = this;
                         i3 = i;
@@ -331,7 +331,7 @@ public final class yd1 extends yvb {
 
     public final void z() {
         wd1 wd1Var;
-        shb shbVar;
+        uhb uhbVar;
         CharSequence charSequence;
         boolean z;
         if (this.G0 || (wd1Var = this.J0) == null || this.s) {
@@ -342,11 +342,11 @@ public final class yd1 extends yvb {
         while (true) {
             ArrayList arrayList = this.D0;
             if (i >= arrayList.size()) {
-                shbVar = null;
+                uhbVar = null;
                 break;
             }
-            shbVar = (shb) arrayList.get(i);
-            if (j >= shbVar.a && j < shbVar.b) {
+            uhbVar = (uhb) arrayList.get(i);
+            if (j >= uhbVar.a && j < uhbVar.b) {
                 break;
             } else {
                 i++;
@@ -354,10 +354,10 @@ public final class yd1 extends yvb {
         }
         vd1 vd1Var = this.K0;
         if (vd1Var != null) {
-            if (shbVar == null) {
-                vhb vhbVar = (vhb) ((mh0) vd1Var).b;
-                if (vhbVar.y && !vhbVar.h && !vhbVar.k(vhb.b(j))) {
-                    vhbVar.m();
+            if (uhbVar == null) {
+                xhb xhbVar = (xhb) ((mh0) vd1Var).b;
+                if (xhbVar.y && !xhbVar.h && !xhbVar.k(xhb.b(j))) {
+                    xhbVar.m();
                     z = true;
                     setLoading(z);
                 }
@@ -365,16 +365,16 @@ public final class yd1 extends yvb {
             z = false;
             setLoading(z);
         }
-        if (shbVar == null || (charSequence = shbVar.c) == null) {
+        if (uhbVar == null || (charSequence = uhbVar.c) == null) {
             charSequence = "";
         }
-        if (shbVar != this.E0 || !TextUtils.equals(charSequence, getText())) {
-            this.E0 = shbVar;
+        if (uhbVar != this.E0 || !TextUtils.equals(charSequence, getText())) {
+            this.E0 = uhbVar;
             this.H0 = true;
             setText(charSequence);
             this.H0 = false;
         }
-        getEditText().setSpokenWords(shbVar != null ? shbVar.d : null);
+        getEditText().setSpokenWords(uhbVar != null ? uhbVar.d : null);
         getEditText().B(j);
     }
 }

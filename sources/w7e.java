@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class w7e implements gz7 {
-    public static final w7e a = new w7e();
-
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)));
+public abstract class w7e {
+    public static void a(Object obj, Object obj2) {
+        if (obj == null) {
+            throw new NullPointerException("null key in entry: null=" + obj2);
+        }
+        if (obj2 != null) {
+            return;
+        }
+        throw new NullPointerException("null value in entry: " + obj + "=null");
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b(int i, String str) {
+        if (i >= 0) {
+            return;
         }
-        throw null;
+        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

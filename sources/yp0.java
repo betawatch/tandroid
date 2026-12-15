@@ -12,15 +12,15 @@ import android.graphics.drawable.Drawable;
 import android.text.Layout;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class yp0 extends Drawable {
     public final RectF a = new RectF();
     public final int b;
-    public final ayb c;
-    public final yha d;
-    public final vub e;
-    public final vub f;
+    public final cyb c;
+    public final aia d;
+    public final xub e;
+    public final xub f;
     public final Drawable g;
     public final Drawable h;
     public int i;
@@ -28,24 +28,24 @@ public final class yp0 extends Drawable {
     public final Paint k;
     public int l;
 
-    public yp0(Context context, int i, ayb aybVar, yha yhaVar) {
+    public yp0(Context context, int i, cyb cybVar, aia aiaVar) {
         Paint paint = new Paint(1);
         this.k = paint;
         this.b = i;
-        this.c = aybVar;
-        this.d = yhaVar;
-        vub vubVar = new vub(ii6.M0(2131753055, null), 14.0f, bm.o());
-        this.e = vubVar;
+        this.c = cybVar;
+        this.d = aiaVar;
+        xub xubVar = new xub(ki6.M0(2131753055, null), 14.0f, bm.o());
+        this.e = xubVar;
         Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        vubVar.a();
-        vub vubVar2 = new vub("", 13.0f, null);
-        this.f = vubVar2;
-        vubVar2.l(4);
-        vubVar2.a();
+        xubVar.a();
+        xub xubVar2 = new xub("", 13.0f, null);
+        this.f = xubVar2;
+        xubVar2.l(4);
+        xubVar2.a();
         this.g = context.getResources().getDrawable(R.drawable.filled_topic_new_24).mutate();
         Drawable e = o40.e(context, R.drawable.arrow_more);
         this.h = e;
-        e.setAlpha(sv7.i2);
+        e.setAlpha(uv7.i2);
         paint.setColor(-16777216);
         paint.setAlpha(30);
     }
@@ -54,10 +54,10 @@ public final class yp0 extends Drawable {
     public final void draw(Canvas canvas) {
         int i;
         int i2;
-        ayb aybVar = this.c;
-        if (eyb.g1(aybVar)) {
-            int u0 = eyb.u0(eyb.za, aybVar);
-            i = eyb.u0(eyb.Aa, aybVar);
+        cyb cybVar = this.c;
+        if (gyb.g1(cybVar)) {
+            int u0 = gyb.u0(gyb.za, cybVar);
+            i = gyb.u0(gyb.Aa, cybVar);
             i2 = u0;
         } else {
             i = -1;
@@ -88,14 +88,14 @@ public final class yp0 extends Drawable {
         canvas.translate(0.0f, bm.M(70.0f));
         canvas.translate(0.0f, bm.M(14.0f));
         float centerX2 = rectF.centerX();
-        vub vubVar = this.e;
-        this.e.c(centerX2 - (vubVar.j() / 2.0f), vubVar.h() / 2.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, vubVar.h());
+        xub xubVar = this.e;
+        this.e.c(centerX2 - (xubVar.j() / 2.0f), xubVar.h() / 2.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, xubVar.h());
         canvas.translate(0.0f, bm.M(4.0f));
         float centerX3 = rectF.centerX();
-        vub vubVar2 = this.f;
-        this.f.c(centerX3 - (vubVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, vubVar2.h());
+        xub xubVar2 = this.f;
+        this.f.c(centerX3 - (xubVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, xubVar2.h());
         canvas.translate(0.0f, bm.M(2.0f));
         drawable.setBounds((int) (rectF.centerX() - bm.M(10.0f)), 0, (int) (rectF.centerX() + bm.M(10.0f)), bm.M(20.0f));
         drawable.draw(canvas);

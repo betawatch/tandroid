@@ -3,9 +3,9 @@
 import android.util.SparseIntArray;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public class pa4 extends bc5 {
+public class pa4 extends dc5 {
     public final boolean Q;
     public final SparseIntArray R;
     public final SparseIntArray S;
@@ -21,34 +21,34 @@ public class pa4 extends bc5 {
         this.Q = z;
     }
 
-    public static iwa A1(iwa iwaVar) {
-        if (iwaVar == null) {
+    public static kwa A1(kwa kwaVar) {
+        if (kwaVar == null) {
             return null;
         }
-        float f = iwaVar.a;
+        float f = kwaVar.a;
         float f2 = 100.0f;
         if (f == 0.0f) {
-            iwaVar.a = 100.0f;
+            kwaVar.a = 100.0f;
             f = 100.0f;
         }
-        float f3 = iwaVar.b;
+        float f3 = kwaVar.b;
         if (f3 == 0.0f) {
-            iwaVar.b = 100.0f;
+            kwaVar.b = 100.0f;
         } else {
             f2 = f3;
         }
         float f4 = f / f2;
         if (f4 <= 4.0f && f4 >= 0.2f) {
-            return iwaVar;
+            return kwaVar;
         }
         float max = Math.max(f, f2);
-        iwaVar.a = max;
-        iwaVar.b = max;
-        return iwaVar;
+        kwaVar.a = max;
+        kwaVar.b = max;
+        return kwaVar;
     }
 
-    public iwa B1(int i) {
-        return new iwa(100.0f, 100.0f);
+    public kwa B1(int i) {
+        return new kwa(100.0f, 100.0f);
     }
 
     public final boolean C1(int i) {
@@ -56,17 +56,17 @@ public class pa4 extends bc5 {
         return this.S.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID) != Integer.MAX_VALUE;
     }
 
-    @Override // bc5, qg9
-    public final int H(yj2 yj2Var, ch9 ch9Var) {
-        return ch9Var.b();
+    @Override // dc5, sg9
+    public final int H(yj2 yj2Var, eh9 eh9Var) {
+        return eh9Var.b();
     }
 
-    @Override // bc5, qg9
-    public final int u(yj2 yj2Var, ch9 ch9Var) {
+    @Override // dc5, sg9
+    public final int u(yj2 yj2Var, eh9 eh9Var) {
         return 1;
     }
 
-    @Override // bc5, ob6, qg9
+    @Override // dc5, qb6, sg9
     public final boolean x0() {
         return false;
     }
@@ -105,7 +105,7 @@ public class pa4 extends bc5 {
         int i6 = 0;
         int i7 = i3;
         while (i5 < i4) {
-            iwa A1 = i5 < z3 ? A1(B1(i5)) : null;
+            kwa A1 = i5 < z3 ? A1(B1(i5)) : null;
             if (A1 == null) {
                 z = i6 != 0 ? true : z2;
                 i = M;

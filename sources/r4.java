@@ -13,7 +13,7 @@ import java.util.Collections;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class r4 {
     public static final View.AccessibilityDelegate c = new View.AccessibilityDelegate();
@@ -25,10 +25,10 @@ public class r4 {
         this.b = new q4(this);
     }
 
-    public yi9 a(View view) {
+    public aj9 a(View view) {
         AccessibilityNodeProvider accessibilityNodeProvider = this.a.getAccessibilityNodeProvider(view);
         if (accessibilityNodeProvider != null) {
-            return new yi9(accessibilityNodeProvider);
+            return new aj9(accessibilityNodeProvider);
         }
         return null;
     }
@@ -70,11 +70,11 @@ public class r4 {
                             Log.e("A11yActionCompat", "Failed to execute command with argument class ViewCommandArgument: ".concat(cls.getName()), e);
                         }
                     }
-                    ct7 ct7Var = (ct7) v64Var.b;
-                    ki7 ki7Var = (ki7) v64Var.c;
-                    if (!ct7Var.y) {
-                        ct7Var.setRefreshing(true);
-                        ki7Var.run();
+                    et7 et7Var = (et7) v64Var.b;
+                    mi7 mi7Var = (mi7) v64Var.c;
+                    if (!et7Var.y) {
+                        et7Var.setRefreshing(true);
+                        mi7Var.run();
                     }
                     z = true;
                 }

@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class y54 implements List, Serializable, RandomAccess {
     public static final y54 a = new y54();
@@ -78,7 +78,7 @@ public final class y54 implements List, Serializable, RandomAccess {
         if (i == 0) {
             return x54.a;
         }
-        wu3.g(qs9.j(i, "Index: "));
+        wu3.g(ss9.j(i, "Index: "));
         return null;
     }
 

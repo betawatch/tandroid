@@ -9,15 +9,15 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class sd4 extends hic {
+public final class sd4 extends jic {
     static {
-        hic.h(new sd4());
+        jic.h(new sd4());
     }
 
-    public static iic i(td4 td4Var) {
-        iic M = iic.M(sd4.class);
+    public static kic i(td4 td4Var) {
+        kic M = kic.M(sd4.class);
         M.H = td4Var;
         StringBuilder sb = new StringBuilder(td4Var.b);
         sb.append('|');
@@ -55,11 +55,11 @@ public final class sd4 extends hic {
         return M;
     }
 
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+    @Override // jic
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
         Boolean bool;
         vd4 vd4Var = (vd4) view;
-        td4 td4Var = (td4) iicVar.H;
+        td4 td4Var = (td4) kicVar.H;
         View view2 = vd4.P;
         td4 td4Var2 = vd4Var.L;
         byte b = 0;
@@ -226,22 +226,22 @@ public final class sd4 extends hic {
         vd4Var.J.start();
     }
 
-    @Override // hic
-    public final boolean c(iic iicVar, iic iicVar2) {
-        return TextUtils.equals((String) iicVar.I, (String) iicVar2.I);
+    @Override // jic
+    public final boolean c(kic kicVar, kic kicVar2) {
+        return TextUtils.equals((String) kicVar.I, (String) kicVar2.I);
     }
 
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new vd4(i, aybVar, context);
+    @Override // jic
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        return new vd4(i, cybVar, context);
     }
 
-    @Override // hic
-    public final boolean e(iic iicVar, iic iicVar2) {
-        return ((td4) iicVar.H).a.equals(((td4) iicVar2.H).a);
+    @Override // jic
+    public final boolean e(kic kicVar, kic kicVar2) {
+        return ((td4) kicVar.H).a.equals(((td4) kicVar2.H).a);
     }
 
-    @Override // hic
+    @Override // jic
     public final boolean f() {
         return false;
     }

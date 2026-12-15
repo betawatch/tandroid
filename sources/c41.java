@@ -8,10 +8,10 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class c41 extends y21 implements xxb {
-    public final ayb a;
+public final class c41 extends y21 implements zxb {
+    public final cyb a;
     public Runnable b;
     public Runnable c;
     public e41 d;
@@ -20,40 +20,40 @@ public final class c41 extends y21 implements xxb {
     public final Drawable h;
     public final Drawable n;
 
-    public c41(ayb aybVar, Context context, boolean z, boolean z2) {
+    public c41(cyb cybVar, Context context, boolean z, boolean z2) {
         super(context);
         float f;
-        this.a = aybVar;
-        int i = eyb.pj;
-        int i2 = aybVar != null ? aybVar.i(i) : eyb.v0(null, i, false);
+        this.a = cybVar;
+        int i = gyb.pj;
+        int i2 = cybVar != null ? cybVar.i(i) : gyb.v0(null, i, false);
         if (z) {
             TextView textView = new TextView(context);
             this.e = textView;
-            textView.setBackground(eyb.c0((i2 & 16777215) | 419430400, 7, -1));
+            textView.setBackground(gyb.c0((i2 & 16777215) | 419430400, 7, -1));
             this.h = textView.getBackground();
             zu2.r(textView, 1, 14.0f);
-            dt8.y(textView, i, aybVar, null, 2131743443);
+            ft8.y(textView, i, cybVar, null, 2131743443);
             textView.setGravity(16);
             float f2 = z2 ? 34.0f : 12.0f;
-            if (ii6.a0) {
+            if (ki6.a0) {
                 f = 12.0f;
             } else {
                 f = f2;
                 f2 = 12.0f;
             }
-            ydf.a(textView, f, 8.0f, f2, 8.0f);
-            addView(textView, j3f.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
+            aef.a(textView, f, 8.0f, f2, 8.0f);
+            addView(textView, l3f.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
         }
         if (z2) {
             ImageView imageView = new ImageView(getContext());
             imageView.setImageResource(R.drawable.chats_undo);
-            gzb.s(imageView, i, aybVar, PorterDuff.Mode.MULTIPLY);
+            izb.s(imageView, i, cybVar, PorterDuff.Mode.MULTIPLY);
             if (!z) {
-                imageView.setBackground(eyb.c0((i2 & 16777215) | 419430400, 1, -1));
+                imageView.setBackground(gyb.c0((i2 & 16777215) | 419430400, 1, -1));
                 this.n = imageView.getBackground();
             }
-            ydf.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
-            addView(imageView, j3f.h(56.0f, 48.0f, 16));
+            aef.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
+            addView(imageView, l3f.h(56.0f, 48.0f, 16));
         }
         setOnClickListener(new k1(this, (byte) 25));
     }
@@ -94,31 +94,31 @@ public final class c41 extends y21 implements xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         Drawable drawable;
         try {
-            int i = eyb.pj;
-            ayb aybVar = this.a;
-            int i2 = ((aybVar != null ? aybVar.i(i) : eyb.v0(null, i, false)) & 16777215) | 419430400;
+            int i = gyb.pj;
+            cyb cybVar = this.a;
+            int i2 = ((cybVar != null ? cybVar.i(i) : gyb.v0(null, i, false)) & 16777215) | 419430400;
             TextView textView = this.e;
             if (textView != null && (drawable = this.h) != null && textView.getBackground() == drawable) {
-                eyb.F1(drawable, i2, true);
+                gyb.F1(drawable, i2, true);
             }
             Drawable drawable2 = this.n;
             if (drawable2 != null) {
-                eyb.F1(drawable2, i2, true);
+                gyb.F1(drawable2, i2, true);
             }
         } catch (Exception e) {
             cg4.g(e, true);
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public c41(ayb aybVar, Context context, boolean z) {
-        this(aybVar, context, z, !z);
+    public c41(cyb cybVar, Context context, boolean z) {
+        this(cybVar, context, z, !z);
     }
 }

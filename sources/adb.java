@@ -1,45 +1,95 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class adb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jdb b;
+public final class adb extends mf0 implements qv7 {
+    public final int H;
+    public int I;
+    public String J;
 
-    public /* synthetic */ adb(jdb jdbVar, byte b) {
-        this.a = b;
-        this.b = jdbVar;
+    public adb(Context context, int i) {
+        super(context);
+        this.J = "tg_placeholders_android";
+        this.H = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jdb jdbVar = this.b;
-        switch (b) {
-            case 0:
-                nxb nxbVar = jdbVar.T;
-                if (nxbVar != null) {
-                    jdbVar.T = null;
-                    jdbVar.removeView(nxbVar);
-                    break;
+    @Override // qv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == uv7.A0) {
+            if (this.J.equals((String) objArr[0])) {
+                v();
+            }
+        }
+    }
+
+    @Override // mf0, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v();
+        uv7.f(this.H).b(this, uv7.A0);
+    }
+
+    @Override // mf0, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        uv7.f(this.H).n(this, uv7.A0);
+    }
+
+    public void setStickerNum(int i) {
+        if (this.I != i) {
+            this.I = i;
+            v();
+        }
+    }
+
+    public void setStickerPackName(String str) {
+        this.J = str;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0033  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0041  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0056  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void v() {
+        TLRPC.Document document;
+        nqb d;
+        int i = this.H;
+        TLRPC.TL_messages_stickerSet q0 = sy6.d0(i).q0(this.J);
+        if (q0 == null) {
+            q0 = sy6.d0(i).o0(this.J);
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
+        if (tL_messages_stickerSet != null) {
+            int size = tL_messages_stickerSet.documents.size();
+            int i2 = this.I;
+            if (size > i2) {
+                document = tL_messages_stickerSet.documents.get(i2);
+                d = document != null ? ls3.d(document.thumbs, gyb.W6, 0.2f, false) : null;
+                if (d != null) {
+                    d.e = 512;
+                    d.f = 512;
                 }
-                break;
-            default:
-                hdb hdbVar = jdbVar.a0;
-                if (hdbVar != null) {
-                    if (hdbVar.r != null) {
-                        MediaController.y().c(jdbVar.a0.r);
-                        xf4.H(jdbVar.a).b(jdbVar.a0.b, false);
-                        jdbVar.a0.getClass();
-                    }
-                    jdbVar.a0.a();
-                    jdbVar.a0 = null;
+                if (document == null) {
+                    o(vt5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
+                    return;
+                } else {
+                    this.a.f();
+                    sy6.d0(i).e1(this.J, false, tL_messages_stickerSet == null);
+                    return;
                 }
-                jdbVar.e0.a();
-                jdbVar.e0 = null;
-                break;
+            }
+        }
+        document = null;
+        d = document != null ? ls3.d(document.thumbs, gyb.W6, 0.2f, false) : null;
+        if (d != null) {
+        }
+        if (document == null) {
         }
     }
 }

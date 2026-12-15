@@ -1,41 +1,40 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import android.util.TypedValue;
-import android.view.ViewConfiguration;
-import java.lang.reflect.Method;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class urc {
-    public static final Method a;
+public final class urc {
+    public static final ArrayList d = new ArrayList();
+    public WeakHashMap a;
+    public SparseArray b;
+    public WeakReference c;
 
-    static {
-        if (Build.VERSION.SDK_INT == 25) {
-            try {
-                a = ViewConfiguration.class.getDeclaredMethod("getScaledScrollFactor", null);
-            } catch (Exception unused) {
-                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
+    public final View a(View view) {
+        int size;
+        WeakHashMap weakHashMap = this.a;
+        if (weakHashMap != null && weakHashMap.containsKey(view)) {
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
+                    View a = a(viewGroup.getChildAt(childCount));
+                    if (a != null) {
+                        return a;
+                    }
+                }
+            }
+            ArrayList arrayList = (ArrayList) view.getTag(R.id.tag_unhandled_key_listeners);
+            if (arrayList != null && arrayList.size() - 1 >= 0) {
+                arrayList.get(size).getClass();
+                rfc.e();
             }
         }
-    }
-
-    public static float a(ViewConfiguration viewConfiguration, Context context) {
-        Method method;
-        if (Build.VERSION.SDK_INT >= 25 && (method = a) != null) {
-            try {
-                return ((Integer) method.invoke(viewConfiguration, null)).intValue();
-            } catch (Exception unused) {
-                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
-            }
-        }
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(R.attr.listPreferredItemHeight, typedValue, true)) {
-            return typedValue.getDimension(context.getResources().getDisplayMetrics());
-        }
-        return 0.0f;
+        return null;
     }
 }

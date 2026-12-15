@@ -8,7 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class xt4 implements LayoutInflater.Factory2 {
     public final iu4 a;
@@ -28,7 +28,7 @@ public final class xt4 implements LayoutInflater.Factory2 {
         }
         if ("fragment".equals(str)) {
             String attributeValue = attributeSet.getAttributeValue(null, "class");
-            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, xa9.a);
+            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, za9.a);
             if (attributeValue == null) {
                 attributeValue = obtainStyledAttributes.getString(0);
             }
@@ -99,7 +99,7 @@ public final class xt4 implements LayoutInflater.Factory2 {
                     C.W = viewGroup;
                     g.j();
                     g.i();
-                    trb.b(jo4.x("Fragment ", attributeValue, " did not create a view."));
+                    vrb.b(jo4.x("Fragment ", attributeValue, " did not create a view."));
                     return null;
                 }
             }

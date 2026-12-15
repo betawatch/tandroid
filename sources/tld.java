@@ -1,26 +1,12 @@
 // default package
 
-import android.content.Intent;
-import android.os.Bundle;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tld implements Continuation, gdc, ruf {
-    public static final /* synthetic */ tld a = new tld();
+public final class tld {
+    public static final el6 b = new el6("DiscoveryManager", null);
+    public final nod a;
 
-    @Override // gdc
-    public final Object apply(Object obj) {
-        return ((l4f) obj).a();
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final /* synthetic */ Object then(Task task) {
-        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
-        if (intent != null) {
-            return new gm2(intent);
-        }
-        return null;
+    public tld(nod nodVar) {
+        this.a = nodVar;
     }
 }

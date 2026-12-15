@@ -2,7 +2,7 @@
 
 import android.os.Parcel;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class oj0 {
     public byte a;
@@ -14,25 +14,25 @@ public final class oj0 {
         this.b = obj;
     }
 
-    public final String a(zmf zmfVar) {
-        fyd fydVar = (fyd) this.b;
+    public final String a(bnf bnfVar) {
+        hyd hydVar = (hyd) this.b;
         byte b = this.a;
         try {
-            if (fydVar.E == null) {
+            if (hydVar.E == null) {
                 throw null;
             }
-            vpd vpdVar = fydVar.E;
-            String packageName = fydVar.C.getPackageName();
+            xpd xpdVar = hydVar.E;
+            String packageName = hydVar.C.getPackageName();
             String str = b != 2 ? b != 3 ? b != 4 ? b != 5 ? b != 6 ? "QUERY_PRODUCT_DETAILS_ASYNC" : "START_CONNECTION" : "IS_FEATURE_SUPPORTED" : "CONSUME_ASYNC" : "ACKNOWLEDGE_PURCHASE" : "LAUNCH_BILLING_FLOW";
-            oxd oxdVar = new oxd(zmfVar);
-            zod zodVar = (zod) vpdVar;
-            Parcel X = zodVar.X();
+            qxd qxdVar = new qxd(bnfVar);
+            bpd bpdVar = (bpd) xpdVar;
+            Parcel X = bpdVar.X();
             X.writeString(packageName);
             X.writeString(str);
-            int i = xod.a;
-            X.writeStrongBinder(oxdVar);
+            int i = zod.a;
+            X.writeStrongBinder(qxdVar);
             try {
-                zodVar.b.transact(1, X, null, 1);
+                bpdVar.b.transact(1, X, null, 1);
                 X.recycle();
                 return "billingOverrideService.getBillingOverride";
             } catch (Throwable th) {
@@ -40,9 +40,9 @@ public final class oj0 {
                 throw th;
             }
         } catch (Exception e) {
-            fydVar.F(95, 28, kzd.p);
-            qwd.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            zmfVar.a(0);
+            hydVar.F(95, 28, mzd.p);
+            swd.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
+            bnfVar.a(0);
             return "billingOverrideService.getBillingOverride";
         }
     }

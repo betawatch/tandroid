@@ -10,7 +10,7 @@ import android.graphics.Shader;
 import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class zo2 extends View {
     public final Paint a;
@@ -39,15 +39,15 @@ public final class zo2 extends View {
         if (b != 1) {
             int i = fp2Var.l1;
             if (b != 2) {
-                argb = Color.argb(sv7.d4, 0, Color.green(i), Color.blue(fp2Var.l1));
-                argb2 = Color.argb(sv7.d4, sv7.d4, Color.green(fp2Var.l1), Color.blue(fp2Var.l1));
+                argb = Color.argb(uv7.d4, 0, Color.green(i), Color.blue(fp2Var.l1));
+                argb2 = Color.argb(uv7.d4, uv7.d4, Color.green(fp2Var.l1), Color.blue(fp2Var.l1));
             } else {
-                argb = Color.argb(sv7.d4, Color.red(i), Color.green(fp2Var.l1), 0);
-                argb2 = Color.argb(sv7.d4, Color.red(fp2Var.l1), Color.green(fp2Var.l1), sv7.d4);
+                argb = Color.argb(uv7.d4, Color.red(i), Color.green(fp2Var.l1), 0);
+                argb2 = Color.argb(uv7.d4, Color.red(fp2Var.l1), Color.green(fp2Var.l1), uv7.d4);
             }
         } else {
-            argb = Color.argb(sv7.d4, Color.red(fp2Var.l1), 0, Color.blue(fp2Var.l1));
-            argb2 = Color.argb(sv7.d4, Color.red(fp2Var.l1), sv7.d4, Color.blue(fp2Var.l1));
+            argb = Color.argb(uv7.d4, Color.red(fp2Var.l1), 0, Color.blue(fp2Var.l1));
+            argb2 = Color.argb(uv7.d4, Color.red(fp2Var.l1), uv7.d4, Color.blue(fp2Var.l1));
         }
         this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
     }
@@ -55,14 +55,14 @@ public final class zo2 extends View {
     public final void b(float f) {
         int argb;
         float M = bm.M(6.0f);
-        float a = o4f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        float a = q4f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
         byte b = this.c;
         fp2 fp2Var = this.e;
         if (b != 1) {
             int i = fp2Var.l1;
-            argb = b != 2 ? Color.argb(sv7.d4, (int) (a * 255.0f), Color.green(i), Color.blue(fp2Var.l1)) : Color.argb(sv7.d4, Color.red(i), Color.green(fp2Var.l1), (int) (a * 255.0f));
+            argb = b != 2 ? Color.argb(uv7.d4, (int) (a * 255.0f), Color.green(i), Color.blue(fp2Var.l1)) : Color.argb(uv7.d4, Color.red(i), Color.green(fp2Var.l1), (int) (a * 255.0f));
         } else {
-            argb = Color.argb(sv7.d4, Color.red(fp2Var.l1), (int) (a * 255.0f), Color.blue(fp2Var.l1));
+            argb = Color.argb(uv7.d4, Color.red(fp2Var.l1), (int) (a * 255.0f), Color.blue(fp2Var.l1));
         }
         fp2Var.z0(hp2.o(argb, Color.alpha(fp2Var.l1)), 4);
         invalidate();
@@ -91,7 +91,7 @@ public final class zo2 extends View {
         float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
         float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
         canvas.drawCircle(max, height, M2, paint);
-        t38.H1(max, height, strokeWidth, this.d, canvas);
+        v38.H1(max, height, strokeWidth, this.d, canvas);
     }
 
     @Override // android.view.View

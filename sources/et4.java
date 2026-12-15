@@ -21,9 +21,9 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class et4 implements ComponentCallbacks, View.OnCreateContextMenuListener, y96, dsc, zk5, t2a {
+public abstract class et4 implements ComponentCallbacks, View.OnCreateContextMenuListener, aa6, fsc, bl5, v2a {
     public static final Object k0 = new Object();
     public boolean E;
     public boolean F;
@@ -50,11 +50,11 @@ public abstract class et4 implements ComponentCallbacks, View.OnCreateContextMen
     public SparseArray c;
     public String c0;
     public Bundle d;
-    public p96 d0;
-    public aa6 e0;
+    public r96 d0;
+    public ca6 e0;
     public Bundle f;
-    public final dq7 f0;
-    public u2a g0;
+    public final fq7 f0;
+    public w2a g0;
     public et4 h;
     public oy h0;
     public final ArrayList i0;
@@ -73,8 +73,8 @@ public abstract class et4 implements ComponentCallbacks, View.OnCreateContextMen
 
     public et4() {
         new ex3(this, (byte) 8);
-        this.d0 = p96.e;
-        this.f0 = new dq7();
+        this.d0 = r96.e;
+        this.f0 = new fq7();
         this.i0 = new ArrayList();
         this.j0 = new bt4(this);
         r();
@@ -95,7 +95,7 @@ public abstract class et4 implements ComponentCallbacks, View.OnCreateContextMen
     public LayoutInflater D(Bundle bundle) {
         gt4 gt4Var = this.L;
         if (gt4Var == null) {
-            trb.b("onGetLayoutInflater() cannot be executed until the Fragment is attached to the FragmentManager.");
+            vrb.b("onGetLayoutInflater() cannot be executed until the Fragment is attached to the FragmentManager.");
             return null;
         }
         ht4 ht4Var = gt4Var.e;
@@ -159,23 +159,23 @@ public abstract class et4 implements ComponentCallbacks, View.OnCreateContextMen
         iu4 iu4Var = this.K;
         if (iu4Var != null) {
             if (iu4Var == null ? false : iu4Var.P()) {
-                trb.b("Fragment already added and state has been saved");
+                vrb.b("Fragment already added and state has been saved");
                 return;
             }
         }
         this.f = bundle;
     }
 
-    @Override // zk5
-    public final bsc c() {
+    @Override // bl5
+    public final dsc c() {
         Application application = null;
         if (this.K == null) {
-            trb.b("Can't access ViewModels from detached fragment");
+            vrb.b("Can't access ViewModels from detached fragment");
             return null;
         }
-        u2a u2aVar = this.g0;
-        if (u2aVar != null) {
-            return u2aVar;
+        w2a w2aVar = this.g0;
+        if (w2aVar != null) {
+            return w2aVar;
         }
         Context applicationContext = K().getApplicationContext();
         while (true) {
@@ -191,13 +191,13 @@ public abstract class et4 implements ComponentCallbacks, View.OnCreateContextMen
         if (application == null && iu4.K(3)) {
             Log.d("FragmentManager", "Could not find Application instance from Context " + K().getApplicationContext() + ", you will need CreationExtras to use AndroidViewModel with the default ViewModelProvider.Factory");
         }
-        u2a u2aVar2 = new u2a(application, this, this.f);
-        this.g0 = u2aVar2;
-        return u2aVar2;
+        w2a w2aVar2 = new w2a(application, this, this.f);
+        this.g0 = w2aVar2;
+        return w2aVar2;
     }
 
-    @Override // zk5
-    public final bq7 d() {
+    @Override // bl5
+    public final dq7 d() {
         Application application;
         Context applicationContext = K().getApplicationContext();
         while (true) {
@@ -214,18 +214,18 @@ public abstract class et4 implements ComponentCallbacks, View.OnCreateContextMen
         if (application == null && iu4.K(3)) {
             Log.d("FragmentManager", "Could not find Application instance from Context " + K().getApplicationContext() + ", you will not be able to use AndroidViewModel with the default ViewModelProvider.Factory");
         }
-        bq7 bq7Var = new bq7();
-        LinkedHashMap linkedHashMap = (LinkedHashMap) bq7Var.a;
+        dq7 dq7Var = new dq7();
+        LinkedHashMap linkedHashMap = (LinkedHashMap) dq7Var.a;
         if (application != null) {
-            linkedHashMap.put(asc.I, application);
+            linkedHashMap.put(csc.I, application);
         }
-        linkedHashMap.put(osd.a, this);
-        linkedHashMap.put(osd.b, this);
+        linkedHashMap.put(qsd.a, this);
+        linkedHashMap.put(qsd.b, this);
         Bundle bundle = this.f;
         if (bundle != null) {
-            linkedHashMap.put(osd.c, bundle);
+            linkedHashMap.put(qsd.c, bundle);
         }
-        return bq7Var;
+        return dq7Var;
     }
 
     public final Activity e() {
@@ -236,32 +236,32 @@ public abstract class et4 implements ComponentCallbacks, View.OnCreateContextMen
         return this == obj;
     }
 
-    @Override // dsc
-    public final csc f() {
+    @Override // fsc
+    public final esc f() {
         if (this.K == null) {
-            trb.b("Can't access ViewModels from detached fragment");
+            vrb.b("Can't access ViewModels from detached fragment");
             return null;
         }
         if (o() == 1) {
-            trb.b("Calling getViewModelStore() before a Fragment reaches onCreate() when using setMaxLifecycle(INITIALIZED) is not supported");
+            vrb.b("Calling getViewModelStore() before a Fragment reaches onCreate() when using setMaxLifecycle(INITIALIZED) is not supported");
             return null;
         }
         HashMap hashMap = this.K.O.d;
-        csc cscVar = (csc) hashMap.get(this.e);
-        if (cscVar != null) {
-            return cscVar;
+        esc escVar = (esc) hashMap.get(this.e);
+        if (escVar != null) {
+            return escVar;
         }
-        csc cscVar2 = new csc();
-        hashMap.put(this.e, cscVar2);
-        return cscVar2;
+        esc escVar2 = new esc();
+        hashMap.put(this.e, escVar2);
+        return escVar2;
     }
 
-    @Override // t2a
+    @Override // v2a
     public final op g() {
         return (op) this.h0.d;
     }
 
-    public oye h() {
+    public qye h() {
         return new oi3(this);
     }
 
@@ -427,8 +427,8 @@ public abstract class et4 implements ComponentCallbacks, View.OnCreateContextMen
         return null;
     }
 
-    @Override // y96
-    public final aa6 m() {
+    @Override // aa6
+    public final ca6 m() {
         return this.e0;
     }
 
@@ -441,8 +441,8 @@ public abstract class et4 implements ComponentCallbacks, View.OnCreateContextMen
     }
 
     public final int o() {
-        p96 p96Var = this.d0;
-        return (p96Var == p96.b || this.N == null) ? p96Var.ordinal() : Math.min(p96Var.ordinal(), this.N.o());
+        r96 r96Var = this.d0;
+        return (r96Var == r96.b || this.N == null) ? r96Var.ordinal() : Math.min(r96Var.ordinal(), this.N.o());
     }
 
     @Override // android.content.ComponentCallbacks
@@ -479,7 +479,7 @@ public abstract class et4 implements ComponentCallbacks, View.OnCreateContextMen
     }
 
     public final void r() {
-        this.e0 = new aa6(this);
+        this.e0 = new ca6(this);
         this.h0 = new oy(this);
         this.g0 = null;
         ArrayList arrayList = this.i0;
@@ -535,7 +535,7 @@ public abstract class et4 implements ComponentCallbacks, View.OnCreateContextMen
         if (i == -1) {
             gt4Var.b.startActivity(intent, null);
         } else {
-            trb.b("Starting activity with a requestCode requires a FragmentActivity host");
+            vrb.b("Starting activity with a requestCode requires a FragmentActivity host");
         }
     }
 

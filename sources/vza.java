@@ -1,70 +1,81 @@
 // default package
 
-import android.animation.TimeAnimator;
-import android.animation.ValueAnimator;
+import android.graphics.Color;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class vza extends TimeAnimator {
-    public int a;
-    public int b;
-    public ValueAnimator.AnimatorUpdateListener c;
-    public Float d;
-    public float[] e;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class vza {
+    public final String a;
+    public final int b;
+    public final Integer c;
+    public final Integer d;
+    public final float e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public final int j;
 
-    @Override // android.animation.ValueAnimator
-    public final void addUpdateListener(ValueAnimator.AnimatorUpdateListener animatorUpdateListener) {
-        this.c = animatorUpdateListener;
+    public vza(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = num;
+        this.d = num2;
+        this.e = f;
+        this.f = z;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
+        this.j = i2;
     }
 
-    @Override // android.animation.ValueAnimator, android.animation.Animator
-    public final void end() {
-        this.c = null;
-        super.end();
-    }
-
-    @Override // android.animation.ValueAnimator
-    public final Object getAnimatedValue() {
-        return this.d;
-    }
-
-    @Override // android.animation.ValueAnimator
-    public final void setFloatValues(float[] fArr) {
-        super.setFloatValues(fArr);
-        this.e = fArr;
-    }
-
-    @Override // android.animation.TimeAnimator, android.animation.ValueAnimator, android.animation.Animator
-    public final void start() {
-        setTimeListener(new TimeAnimator.TimeListener() { // from class: uza
-            @Override // android.animation.TimeAnimator.TimeListener
-            public final void onTimeUpdate(TimeAnimator timeAnimator, long j, long j2) {
-                int i;
-                vza vzaVar = vza.this;
-                int i2 = vzaVar.a;
-                if (i2 <= 0 || (i = vzaVar.b) <= 0) {
-                    vzaVar.end();
-                    return;
-                }
-                int i3 = i2 - 1;
-                vzaVar.a = i3;
-                if (vzaVar.c != null) {
-                    float[] fArr = vzaVar.e;
-                    if (fArr == null || fArr.length != 2) {
-                        vzaVar.end();
-                        return;
-                    }
-                    float interpolation = vzaVar.getInterpolator().getInterpolation(1.0f - (i3 / i));
-                    float[] fArr2 = vzaVar.e;
-                    float f = fArr2[0];
-                    vzaVar.d = Float.valueOf(((fArr2[1] - f) * interpolation) + f);
-                    vzaVar.c.onAnimationUpdate(vzaVar);
-                }
+    public static int a(String str) {
+        boolean z;
+        try {
+            int parseInt = Integer.parseInt(str.trim());
+            switch (parseInt) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                    z = true;
+                    break;
+                default:
+                    z = false;
+                    break;
             }
-        });
-        int duration = (int) (getDuration() / bm.t);
-        this.a = duration;
-        this.b = duration;
-        super.start();
+            if (z) {
+                return parseInt;
+            }
+        } catch (NumberFormatException unused) {
+        }
+        ds1.t("Ignoring unknown alignment: ", str, "SsaStyle");
+        return -1;
+    }
+
+    public static boolean b(String str) {
+        try {
+            int parseInt = Integer.parseInt(str);
+            return parseInt == 1 || parseInt == -1;
+        } catch (NumberFormatException e) {
+            nqd.g("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
+            return false;
+        }
+    }
+
+    public static Integer c(String str) {
+        try {
+            long parseLong = str.startsWith("&H") ? Long.parseLong(str.substring(2), 16) : Long.parseLong(str);
+            o7f.f(parseLong <= 4294967295L);
+            return Integer.valueOf(Color.argb(j1f.b(((parseLong >> 24) & 255) ^ 255), j1f.b(parseLong & 255), j1f.b((parseLong >> 8) & 255), j1f.b((parseLong >> 16) & 255)));
+        } catch (IllegalArgumentException e) {
+            nqd.g("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
+            return null;
+        }
     }
 }

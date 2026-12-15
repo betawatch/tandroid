@@ -1,31 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.window.OnBackInvokedCallback;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class d08 implements gc1 {
-    public final au4 a;
-    public final /* synthetic */ e08 b;
+public final class d08 {
+    public static final d08 a = new d08();
 
-    public d08(e08 e08Var, au4 au4Var) {
-        this.b = e08Var;
-        this.a = au4Var;
-    }
-
-    @Override // gc1
-    public final void cancel() {
-        e08 e08Var = this.b;
-        kt ktVar = e08Var.b;
-        au4 au4Var = this.a;
-        ktVar.remove(au4Var);
-        if (ey5.a(e08Var.c, au4Var)) {
-            au4Var.a();
-            e08Var.c = null;
-        }
-        au4Var.b.remove(this);
-        rv4 rv4Var = au4Var.c;
-        if (rv4Var != null) {
-            rv4Var.invoke();
-        }
-        au4Var.c = null;
+    public final OnBackInvokedCallback a(vv4 vv4Var, vv4 vv4Var2, tv4 tv4Var, tv4 tv4Var2) {
+        vv4Var.getClass();
+        vv4Var2.getClass();
+        tv4Var.getClass();
+        tv4Var2.getClass();
+        return new c08(vv4Var, vv4Var2, tv4Var, tv4Var2);
     }
 }

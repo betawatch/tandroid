@@ -4,7 +4,7 @@ import android.util.DisplayMetrics;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class hp4 extends GestureDetector.SimpleOnGestureListener {
     public float a;
@@ -28,15 +28,15 @@ public final class hp4 extends GestureDetector.SimpleOnGestureListener {
         if (!jp4Var.f || jp4Var.n) {
             return false;
         }
-        oza ozaVar = jp4Var.c.m;
-        if ((f / 7.0f) + ((float) ozaVar.i) >= jp4Var.getWidth() / 2.0f) {
+        qza qzaVar = jp4Var.c.m;
+        if ((f / 7.0f) + ((float) qzaVar.i) >= jp4Var.getWidth() / 2.0f) {
             displayMetrics = jp4Var.getResources().getDisplayMetrics();
             f3 = 2.1474836E9f;
         } else {
             displayMetrics = jp4Var.getResources().getDisplayMetrics();
             f3 = -2.1474836E9f;
         }
-        ozaVar.i = jp4.a(displayMetrics, f3);
+        qzaVar.i = jp4.a(displayMetrics, f3);
         jp4Var.d.m.i = jp4.b(jp4Var.getResources().getDisplayMetrics(), (f2 / 10.0f) + ((float) jp4Var.d.m.i));
         jp4Var.c.h();
         jp4Var.d.h();

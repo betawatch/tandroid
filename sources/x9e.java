@@ -1,35 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class x9e extends sae {
-    public final int d;
+public final class x9e implements iz7 {
+    public static final x9e a = new x9e();
 
-    public x9e(int i, byte[] bArr) {
-        super(bArr);
-        sae.k(0, i, bArr.length);
-        this.d = i;
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
     }
 
-    @Override // sae
-    public final byte h(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[i];
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(qs9.j(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // sae
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override // sae
-    public final int j() {
-        return this.d;
+        throw null;
     }
 }

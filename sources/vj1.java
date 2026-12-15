@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class vj1 implements uw4 {
+public final class vj1 implements ww4 {
     public final d03 a;
     public final int b;
     public final g21 c;
@@ -21,8 +21,8 @@ public final class vj1 implements uw4 {
     }
 
     public final Object a(lq4 lq4Var, qz2 qz2Var) {
-        Object b = xpe.b(new tj1(lq4Var, this, null, (byte) 0), qz2Var);
-        return b == m03.a ? b : ojc.a;
+        Object b = zpe.b(new tj1(lq4Var, this, null, (byte) 0), qz2Var);
+        return b == m03.a ? b : qjc.a;
     }
 
     public final String b() {
@@ -51,31 +51,31 @@ public final class vj1 implements uw4 {
             case 1:
                 int i = this.b;
                 m03 m03Var = m03.a;
-                ojc ojcVar = ojc.a;
+                qjc qjcVar = qjc.a;
                 if (i == -3) {
                     d03 context = qz2Var.getContext();
                     Boolean bool = Boolean.FALSE;
                     jp2 jp2Var = new jp2((byte) 2);
                     d03 d03Var = this.a;
-                    d03 plus = !((Boolean) d03Var.fold(bool, jp2Var)).booleanValue() ? context.plus(d03Var) : fpe.a(context, d03Var, false);
-                    if (ey5.a(plus, context)) {
+                    d03 plus = !((Boolean) d03Var.fold(bool, jp2Var)).booleanValue() ? context.plus(d03Var) : hpe.a(context, d03Var, false);
+                    if (gy5.a(plus, context)) {
                         a = ((kq4) this.e).g(lq4Var, qz2Var);
                         if (a != m03Var) {
-                            a = ojcVar;
+                            a = qjcVar;
                         }
                         if (a != m03Var) {
-                            return ojcVar;
+                            return qjcVar;
                         }
                     } else {
                         bm2 bm2Var = bm2.b;
-                        if (ey5.a(plus.get(bm2Var), context.get(bm2Var))) {
+                        if (gy5.a(plus.get(bm2Var), context.get(bm2Var))) {
                             d03 context2 = qz2Var.getContext();
-                            if (!(lq4Var instanceof eha)) {
+                            if (!(lq4Var instanceof gha)) {
                                 lq4Var = new xq4(lq4Var, context2);
                             }
-                            a = w6e.a(plus, lq4Var, gtd.b(plus), new uj1(this, null, (byte) 1), qz2Var);
+                            a = y6e.a(plus, lq4Var, itd.b(plus), new uj1(this, null, (byte) 1), qz2Var);
                             if (a != m03Var) {
-                                return ojcVar;
+                                return qjcVar;
                             }
                         }
                     }
@@ -83,7 +83,7 @@ public final class vj1 implements uw4 {
                 }
                 a = a(lq4Var, qz2Var);
                 if (a != m03Var) {
-                    return ojcVar;
+                    return qjcVar;
                 }
                 return a;
             default:
@@ -91,7 +91,7 @@ public final class vj1 implements uw4 {
         }
     }
 
-    @Override // uw4
+    @Override // ww4
     public final kq4 m(int i, g21 g21Var) {
         g21 g21Var2;
         d03 d03Var = this.a;

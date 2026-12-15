@@ -1,38 +1,27 @@
 // default package
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class rja {
-    public static final String b;
-    public static final String c;
-    public final sja a;
+    public static final rja a;
+    public static final rja b;
+    public static final /* synthetic */ rja[] c;
 
     static {
-        mz6.a("media3.session");
-        String str = pmc.a;
-        b = "0";
-        c = "1";
+        rja rjaVar = new rja("CRASHLYTICS", 0);
+        a = rjaVar;
+        rja rjaVar2 = new rja("PERFORMANCE", 1);
+        b = rjaVar2;
+        c = new rja[]{rjaVar, rjaVar2, new rja("MATT_SAYS_HI", 2)};
     }
 
-    public rja(int i, String str, x57 x57Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new sja(i, str, x57Var, bundle, token);
+    public static rja valueOf(String str) {
+        return (rja) Enum.valueOf(rja.class, str);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof rja) {
-            return this.a.equals(((rja) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    public static rja[] values() {
+        return (rja[]) c.clone();
     }
 }

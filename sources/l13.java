@@ -22,7 +22,7 @@ import java.util.WeakHashMap;
 import java.util.function.Consumer;
 import org.telegram.messenger.FilesMigrationService;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class l13 implements Consumer {
     public final /* synthetic */ byte a;
@@ -39,7 +39,7 @@ public final /* synthetic */ class l13 implements Consumer {
     /* renamed from: accept */
     public final void x(Object obj) {
         int i;
-        c89 c89Var;
+        e89 e89Var;
         float f;
         float f2;
         float[] fArr;
@@ -78,17 +78,17 @@ public final /* synthetic */ class l13 implements Consumer {
                 }
                 break;
             case 2:
-                w89 w89Var = (w89) obj3;
-                c89 c89Var2 = (c89) obj2;
+                y89 y89Var = (y89) obj3;
+                e89 e89Var2 = (e89) obj2;
                 Canvas canvas = (Canvas) obj;
-                o14 o14Var = w89Var.y;
+                o14 o14Var = y89Var.y;
                 RectF rectF = o14Var.N;
                 WeakHashMap weakHashMap = o14Var.O;
                 Paint paint = o14Var.c;
                 long currentTimeMillis = System.currentTimeMillis() - o14.g0;
-                while (i2 < c89Var2.getChildCount()) {
-                    View childAt = c89Var2.getChildAt(i2);
-                    if ((childAt instanceof b89) && childAt.getVisibility() == 0) {
+                while (i2 < e89Var2.getChildCount()) {
+                    View childAt = e89Var2.getChildAt(i2);
+                    if ((childAt instanceof d89) && childAt.getVisibility() == 0) {
                         if (weakHashMap.containsKey(childAt)) {
                             f = 10.0f;
                             f2 = 2.5f;
@@ -101,7 +101,7 @@ public final /* synthetic */ class l13 implements Consumer {
                             f = 10.0f;
                             childAt.setBackground(new RippleDrawable(ColorStateList.valueOf(788529151), null, new InsetDrawable((Drawable) gradientDrawable, (int) bm.O(2.5f))));
                         }
-                        String key = ((b89) childAt).getKey();
+                        String key = ((d89) childAt).getKey();
                         if (key != null && (fArr = (float[]) o14Var.n.get(key)) != null) {
                             float b2 = o14.b(fArr, currentTimeMillis);
                             if (b2 > 0.004f) {
@@ -111,7 +111,7 @@ public final /* synthetic */ class l13 implements Consumer {
                                 float height = childAt.getHeight();
                                 i = i2;
                                 float O = (int) bm.O(f2);
-                                c89Var = c89Var2;
+                                e89Var = e89Var2;
                                 rectF.set(translationX + O, translationY + O, (translationX + width) - O, (translationY + height) - O);
                                 if (!childAt.isPressed()) {
                                     paint.setColor(788529151);
@@ -119,23 +119,23 @@ public final /* synthetic */ class l13 implements Consumer {
                                     canvas.drawRoundRect(rectF, bm.M(f), bm.M(f), paint);
                                 }
                                 i2 = i + 1;
-                                c89Var2 = c89Var;
+                                e89Var2 = e89Var;
                             }
                         }
                     }
                     i = i2;
-                    c89Var = c89Var2;
+                    e89Var = e89Var2;
                     i2 = i + 1;
-                    c89Var2 = c89Var;
+                    e89Var2 = e89Var;
                 }
-                if (!w89Var.d.J.isEmpty()) {
-                    w89Var.y.invalidate();
+                if (!y89Var.d.J.isEmpty()) {
+                    y89Var.y.invalidate();
                     break;
                 }
                 break;
             default:
                 String str = (String) obj2;
-                w23 w23Var = ((mja) obj3).b;
+                w23 w23Var = ((oja) obj3).b;
                 t90 t90Var = new t90(new u90(((Integer) obj).intValue()));
                 try {
                     w23.g.getClass();

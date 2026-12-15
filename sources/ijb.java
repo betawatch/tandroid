@@ -1,109 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class ijb extends FrameLayout {
-    public final gn a;
-    public float b;
-    private final Path c;
-    public final /* synthetic */ bkb d;
+public final class ijb extends fg9 {
+    public final /* synthetic */ jjb c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ijb(bkb bkbVar, Context context) {
-        super(context);
-        this.d = bkbVar;
-        this.a = new gn(250L, this, f73.h);
-        this.c = new Path();
+    public ijb(jjb jjbVar) {
+        this.c = jjbVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float paddingTop;
-        float y;
-        bkb bkbVar = this.d;
-        View[] viewPages = bkbVar.h1.getViewPages();
-        float f = 0.0f;
-        this.b = 0.0f;
-        int i = 0;
-        while (i < viewPages.length) {
-            View view = viewPages[i];
-            if (view != null) {
-                vjb vjbVar = (vjb) view;
-                float i2 = Utilities.i(1.0f - Math.abs(vjbVar.getTranslationX() / vjbVar.getMeasuredWidth()), 1.0f, f);
-                float f2 = this.b;
-                eg9 eg9Var = vjbVar.f;
-                FrameLayout frameLayout = vjbVar.e;
-                ob6 ob6Var = vjbVar.h;
-                float f3 = (ob6Var.t || vjbVar.a == 0) ? bm.q.y : f;
-                for (int i3 = 0; i3 < eg9Var.getChildCount(); i3++) {
-                    View childAt = eg9Var.getChildAt(i3);
-                    if (!ob6Var.t) {
-                        if (vjbVar.a != 0) {
-                            if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 33) {
-                                paddingTop = childAt.getBottom() + frameLayout.getPaddingTop();
-                                y = childAt.getTranslationY();
-                            } else if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 35) {
-                                paddingTop = frameLayout.getPaddingTop();
-                                y = childAt.getY();
-                            }
-                            f3 = y + paddingTop;
-                            break;
-                        }
-                        if (!(childAt instanceof ujb)) {
-                            f3 = Math.min(childAt.getY() + frameLayout.getPaddingTop(), f3);
-                        }
-                    } else {
-                        float y2 = childAt.getY() + frameLayout.getPaddingTop();
-                        float alpha = childAt.getAlpha();
-                        if (y2 < f3) {
-                            f3 = bm.U1(f3, y2, alpha);
-                        }
-                    }
-                }
-                this.b = (f3 * i2) + f2;
-                if (vjbVar.getVisibility() == 0) {
-                    vjbVar.k();
+    @Override // fg9
+    public final boolean D(hh9 hh9Var) {
+        return hh9Var.f == 2;
+    }
+
+    @Override // lg9
+    public final int b() {
+        return this.c.i1.size() + 2;
+    }
+
+    @Override // lg9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        return i == 1 ? 1 : 2;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
+    @Override // lg9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(hh9 hh9Var, int i) {
+        boolean z;
+        jjb jjbVar = this.c;
+        int i2 = jjbVar.h1;
+        if (hh9Var.f == 2) {
+            ckb ckbVar = (ckb) hh9Var.a;
+            ckbVar.d(true, true);
+            TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) jjbVar.i1.get(i - 2);
+            boolean z2 = inputPeer instanceof TLRPC.TL_inputPeerSelf;
+            if (z2) {
+                ckbVar.setUser(ilc.h(i2).f());
+            } else if (inputPeer instanceof TLRPC.TL_inputPeerUser) {
+                ckbVar.setUser(oj7.s1(i2).X1(Long.valueOf(inputPeer.user_id)));
+            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
+                ckbVar.a(0, oj7.s1(i2).M0(Long.valueOf(inputPeer.chat_id)));
+            } else if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
+                ckbVar.a(0, oj7.s1(i2).M0(Long.valueOf(inputPeer.channel_id)));
+            }
+            ckbVar.f.setVisibility(8);
+            ckbVar.h.setVisibility(0);
+            TLRPC.InputPeer inputPeer2 = jjbVar.j1;
+            if (inputPeer2 != null || i != 2) {
+                if ((inputPeer2 instanceof TLRPC.TL_inputPeerSelf ? ilc.h(jjbVar.h1).e() : si3.m(inputPeer2)) != (z2 ? ilc.h(jjbVar.h1).e() : si3.m(inputPeer))) {
+                    z = false;
+                    ckbVar.c(z, false);
+                    ckbVar.setDivider(i != b() - 1);
                 }
             }
-            i++;
-            f = 0.0f;
+            z = true;
+            ckbVar.c(z, false);
+            ckbVar.setDivider(i != b() - 1);
         }
-        float e = this.a.e(false, this.b <= ((float) bm.m) ? 1.0f : 0.0f);
-        float max = Math.max(bm.m, this.b) - (bm.m * e);
-        this.b = max;
-        RectF rectF = bm.P;
-        rectF.set(bkbVar.s0, max, getWidth() - bkbVar.s0, bm.M(8.0f) + getHeight());
-        float X1 = bm.X1(e, bm.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, X1, X1, bkbVar.H1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, X1, X1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // lg9
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        View view;
+        jjb jjbVar = this.c;
+        if (i == 0 || i == 1) {
+            view = new View(jjbVar.getContext());
+            view.setLayoutParams(new tg9(-1, i == 0 ? (bm.q.y + bm.m) - bm.M(306.0f) : bm.M(54.0f)));
+        } else {
+            view = new ckb(jjbVar.getContext(), jjbVar.H0);
         }
-        this.d.dismiss();
-        return true;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+        return new qf9(view);
     }
 }

@@ -3,11 +3,11 @@
 import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class gl4 extends na {
     public CharSequence c;
-    public ri7 d;
+    public ti7 d;
     public TLRPC.TL_dialogFilterSuggested e;
 
     public final boolean equals(Object obj) {
@@ -28,13 +28,13 @@ public final class gl4 extends na {
         }
         int i3 = this.a;
         if (i3 == 2) {
-            ri7 ri7Var = this.d;
-            boolean z = ri7Var == null;
-            ri7 ri7Var2 = gl4Var.d;
-            if (z != (ri7Var2 == null)) {
+            ti7 ti7Var = this.d;
+            boolean z = ti7Var == null;
+            ti7 ti7Var2 = gl4Var.d;
+            if (z != (ti7Var2 == null)) {
                 return false;
             }
-            if (ri7Var != null && ri7Var.a != ri7Var2.a) {
+            if (ti7Var != null && ti7Var.a != ti7Var2.a) {
                 return false;
             }
         }

@@ -1,93 +1,55 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
+import android.app.Dialog;
+import android.content.res.Configuration;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class j17 {
-    public final Bundle a;
+public class j17 extends pi3 {
+    public boolean B0 = false;
+    public dq C0;
+    public j27 D0;
 
-    public j17(Bundle bundle) {
-        this.a = bundle;
+    public j17() {
+        this.r0 = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
+        }
     }
 
-    public final HashSet a() {
-        Bundle bundle = this.a;
-        return !bundle.containsKey("allowedPackages") ? new HashSet() : new HashSet(bundle.getStringArrayList("allowedPackages"));
+    @Override // pi3, et4
+    public final void I() {
+        super.I();
+        dq dqVar = this.C0;
+        if (dqVar == null || this.B0) {
+            return;
+        }
+        ((i17) dqVar).i(false);
     }
 
-    public final ArrayList b() {
-        Bundle bundle = this.a;
-        return !bundle.containsKey("controlFilters") ? new ArrayList() : new ArrayList(bundle.getParcelableArrayList("controlFilters"));
+    @Override // pi3
+    public final Dialog P() {
+        if (this.B0) {
+            d27 d27Var = new d27(n());
+            this.C0 = d27Var;
+            d27Var.i(this.D0);
+        } else {
+            this.C0 = new i17(n());
+        }
+        return this.C0;
     }
 
-    public final ArrayList c() {
-        Bundle bundle = this.a;
-        return !bundle.containsKey("groupMemberIds") ? new ArrayList() : new ArrayList(bundle.getStringArrayList("groupMemberIds"));
-    }
-
-    public final String d() {
-        return this.a.getString("id");
-    }
-
-    public final boolean e() {
-        return (TextUtils.isEmpty(d()) || TextUtils.isEmpty(this.a.getString("name")) || b().contains(null)) ? false : true;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MediaRouteDescriptor{ id=");
-        sb.append(d());
-        sb.append(", groupMemberIds=");
-        sb.append(c());
-        sb.append(", name=");
-        Bundle bundle = this.a;
-        sb.append(bundle.getString("name"));
-        sb.append(", description=");
-        sb.append(bundle.getString("status"));
-        sb.append(", iconUri=");
-        String string = bundle.getString("iconUri");
-        sb.append(string == null ? null : Uri.parse(string));
-        sb.append(", isEnabled=");
-        sb.append(bundle.getBoolean("enabled", true));
-        sb.append(", isSystemRoute=");
-        sb.append(bundle.getBoolean("isSystemRoute", false));
-        sb.append(", connectionState=");
-        sb.append(bundle.getInt("connectionState", 0));
-        sb.append(", controlFilters=");
-        sb.append(Arrays.toString(b().toArray()));
-        sb.append(", playbackType=");
-        sb.append(bundle.getInt("playbackType", 1));
-        sb.append(", playbackStream=");
-        sb.append(bundle.getInt("playbackStream", -1));
-        sb.append(", deviceType=");
-        sb.append(bundle.getInt("deviceType"));
-        sb.append(", volume=");
-        sb.append(bundle.getInt("volume"));
-        sb.append(", volumeMax=");
-        sb.append(bundle.getInt("volumeMax"));
-        sb.append(", volumeHandling=");
-        sb.append(bundle.getInt("volumeHandling", 0));
-        sb.append(", presentationDisplayId=");
-        sb.append(bundle.getInt("presentationDisplayId", -1));
-        sb.append(", extras=");
-        sb.append(bundle.getBundle("extras"));
-        sb.append(", isValid=");
-        sb.append(e());
-        sb.append(", minClientVersion=");
-        sb.append(bundle.getInt("minClientVersion", 1));
-        sb.append(", maxClientVersion=");
-        sb.append(bundle.getInt("maxClientVersion", ConnectionsManager.DEFAULT_DATACENTER_ID));
-        sb.append(", isVisibilityPublic=");
-        sb.append(bundle.getBoolean("isVisibilityPublic", true));
-        sb.append(", allowedPackages=");
-        sb.append(Arrays.toString(a().toArray()));
-        sb.append(" }");
-        return sb.toString();
+    @Override // et4, android.content.ComponentCallbacks
+    public final void onConfigurationChanged(Configuration configuration) {
+        this.V = true;
+        dq dqVar = this.C0;
+        if (dqVar != null) {
+            if (this.B0) {
+                ((d27) dqVar).j();
+            } else {
+                ((i17) dqVar).s();
+            }
+        }
     }
 }

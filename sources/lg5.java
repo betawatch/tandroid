@@ -1,89 +1,39 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.messenger.voip.GroupCallMessage;
 import org.telegram.messenger.voip.GroupCallMessagesController;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lg5 implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
+public final /* synthetic */ class lg5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ GroupCallMessagesController b;
     public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ GroupCallMessage d;
 
-    public /* synthetic */ lg5(t4b t4bVar, TLRPC.TL_inputInvoiceStarGiftTransfer tL_inputInvoiceStarGiftTransfer, long j, long j2, zmc zmcVar) {
-        this.d = t4bVar;
-        this.e = tL_inputInvoiceStarGiftTransfer;
-        this.b = j;
-        this.c = j2;
-        this.f = zmcVar;
+    public /* synthetic */ lg5(GroupCallMessagesController groupCallMessagesController, long j, GroupCallMessage groupCallMessage, byte b) {
+        this.a = b;
+        this.b = groupCallMessagesController;
+        this.c = j;
+        this.d = groupCallMessage;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        GroupCallMessage groupCallMessage = this.d;
+        long j = this.c;
+        GroupCallMessagesController groupCallMessagesController = this.b;
         switch (b) {
             case 0:
-                ((GroupCallMessagesController) obj3).lambda$sendCallMessage$6((kg5) obj2, (GroupCallMessage) obj, this.b, this.c, tLObject, tL_error);
+                groupCallMessagesController.lambda$processUpdate$0(j, groupCallMessage);
+                break;
+            case 1:
+                groupCallMessagesController.lambda$processUpdate$1(j, groupCallMessage);
                 break;
             default:
-                final t4b t4bVar = (t4b) obj3;
-                final TLRPC.TL_inputInvoiceStarGiftTransfer tL_inputInvoiceStarGiftTransfer = (TLRPC.TL_inputInvoiceStarGiftTransfer) obj2;
-                final zmc zmcVar = (zmc) obj;
-                final long j = this.b;
-                final long j2 = this.c;
-                bm.f3(new Runnable() { // from class: w1b
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        TLObject tLObject2 = tLObject;
-                        boolean z = tLObject2 instanceof TLRPC.PaymentForm;
-                        t4b t4bVar2 = t4b.this;
-                        zmc zmcVar2 = zmcVar;
-                        if (!z) {
-                            TLRPC.TL_error tL_error2 = tL_error;
-                            zmcVar2.a(tL_error2);
-                            e41 Z = t4bVar2.j().Z(tL_error2);
-                            Z.u = true;
-                            Z.j();
-                            return;
-                        }
-                        TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
-                        int i = 0;
-                        mj7.s1(t4bVar2.a).k4(paymentForm.users, false);
-                        TL_stars.TL_payments_sendStarsForm tL_payments_sendStarsForm = new TL_stars.TL_payments_sendStarsForm();
-                        tL_payments_sendStarsForm.form_id = paymentForm.form_id;
-                        tL_payments_sendStarsForm.invoice = tL_inputInvoiceStarGiftTransfer;
-                        ArrayList<TLRPC.TL_labeledPrice> arrayList = paymentForm.invoice.prices;
-                        int size = arrayList.size();
-                        long j3 = 0;
-                        while (i < size) {
-                            TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
-                            i++;
-                            j3 += tL_labeledPrice.amount;
-                        }
-                        ConnectionsManager.getInstance(t4bVar2.a).sendRequest(tL_payments_sendStarsForm, new g1b(t4bVar2, j, j2, zmcVar2, j3));
-                    }
-                });
+                groupCallMessagesController.lambda$processUpdate$2(j, groupCallMessage);
                 break;
         }
-    }
-
-    public /* synthetic */ lg5(GroupCallMessagesController groupCallMessagesController, kg5 kg5Var, GroupCallMessage groupCallMessage, long j, long j2) {
-        this.d = groupCallMessagesController;
-        this.e = kg5Var;
-        this.f = groupCallMessage;
-        this.b = j;
-        this.c = j2;
     }
 }

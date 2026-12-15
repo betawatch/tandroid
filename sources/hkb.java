@@ -1,435 +1,159 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class hkb implements zmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xlb b;
+public final class hkb extends yib {
+    public final ae9 J;
+    public final gkb K;
+    public final uc9 L;
+    public final ImageReceiver M;
+    public final gn N;
+    public final io O;
+    public boolean P;
 
-    public /* synthetic */ hkb(xlb xlbVar, byte b) {
-        this.a = b;
-        this.b = xlbVar;
+    public hkb(Context context, ajb ajbVar, TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction, vy3 vy3Var) {
+        super(context, ajbVar, tL_mediaAreaSuggestedReaction);
+        TLRPC.TL_availableReaction tL_availableReaction;
+        ArrayList arrayList;
+        gkb gkbVar = new gkb(this);
+        this.K = gkbVar;
+        uc9 uc9Var = new uc9(this);
+        this.L = uc9Var;
+        this.M = new ImageReceiver(this);
+        this.N = new gn(this);
+        this.O = new io(false, false, false);
+        ae9 d = ae9.d(tL_mediaAreaSuggestedReaction.reaction);
+        this.J = d;
+        if (tL_mediaAreaSuggestedReaction.flipped) {
+            gkbVar.b(true, false);
+        }
+        gkbVar.c(getScaleX());
+        uc9Var.e(d);
+        vy3Var.getClass();
+        String str = d.f;
+        str = str == null ? db7.U(qm.e(vy3Var.b, d.g)) : str;
+        if (str != null && (arrayList = (ArrayList) vy3Var.e.get(str)) != null && !arrayList.isEmpty()) {
+            int min = Math.min(1, arrayList.size());
+            for (int i = 0; i < min; i++) {
+                vy3Var.m((TLRPC.Document) arrayList.get(i));
+            }
+        }
+        if (this.J.f != null && (tL_availableReaction = (TLRPC.TL_availableReaction) sy6.d0(ilc.t0).r.get(this.J.f)) != null) {
+            this.M.d0(vt5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", null, "webp", tL_availableReaction, 1);
+        }
+        io ioVar = this.O;
+        ioVar.b = 17;
+        ioVar.x(bm.q1("fonts/rcondensedbold.ttf"));
+        this.O.w(bm.M(18.0f));
+        this.O.N = bm.q.x;
+        if (tL_mediaAreaSuggestedReaction.dark) {
+            this.K.a();
+            this.O.u(-1);
+        }
     }
 
-    @Override // zmc
-    public final void a(Object obj) {
-        boolean z;
-        u2c u2cVar;
-        tkb tkbVar;
-        byte b = this.a;
-        int i = 0;
-        xlb xlbVar = this.b;
-        switch (b) {
-            case 0:
-                po4 po4Var = xlbVar.s;
-                float floatValue = ((Float) obj).floatValue();
-                po4Var.o = floatValue;
-                po4Var.n = po4.f(floatValue);
-                po4Var.g();
-                break;
-            case 1:
-                po4 po4Var2 = xlbVar.s;
-                po4Var2.p = ((Float) obj).floatValue();
-                po4Var2.i();
-                break;
-            case 2:
-                Bitmap bitmap = (Bitmap) obj;
-                gib gibVar = xlbVar.L1;
-                if (gibVar != null) {
-                    bm.z2(gibVar.g0);
-                    xlbVar.L1.g0 = bitmap;
-                    bkb bkbVar = xlbVar.r0;
-                    if (bkbVar != null) {
-                        bkbVar.J0(bitmap);
-                        break;
+    @Override // yib
+    public final void a(Canvas canvas) {
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        gkb gkbVar = this.K;
+        gkbVar.setBounds(0, 0, measuredWidth, measuredHeight);
+        gkbVar.draw(canvas);
+        float measuredWidth2 = ((int) (getMeasuredWidth() * 0.61f)) / 2.0f;
+        float centerX = gkbVar.getBounds().centerX() - measuredWidth2;
+        float centerY = gkbVar.getBounds().centerY() - measuredWidth2;
+        float centerX2 = gkbVar.getBounds().centerX() + measuredWidth2;
+        float centerY2 = gkbVar.getBounds().centerY() + measuredWidth2;
+        float height = (gkbVar.getBounds().height() * 0.427f) + gkbVar.getBounds().top;
+        float f = height - measuredWidth2;
+        float f2 = height + measuredWidth2;
+        float e = this.N.e(false, this.P ? 1.0f : 0.0f);
+        Rect rect = bm.Q;
+        rect.set((int) centerX, (int) bm.U1(centerY, f, e), (int) centerX2, (int) bm.U1(centerY2, f2, e));
+        int i = gkbVar.a == 1 ? -1 : -16777216;
+        uc9 uc9Var = this.L;
+        uc9Var.d(i);
+        uc9Var.c(rect);
+        uc9Var.a(canvas);
+        float height2 = (gkbVar.getBounds().height() * 0.839f) + gkbVar.getBounds().top;
+        io ioVar = this.O;
+        ioVar.setBounds(gkbVar.getBounds().left, (int) (height2 - bm.M(10.0f)), gkbVar.getBounds().right, (int) (bm.M(10.0f) + height2));
+        canvas.save();
+        canvas.scale(e, e, gkbVar.getBounds().centerX(), height2);
+        ioVar.draw(canvas);
+        canvas.restore();
+    }
+
+    public final void c(TL_stories.StoryViews storyViews, boolean z) {
+        gn gnVar = this.N;
+        if (storyViews != null) {
+            for (int i = 0; i < storyViews.reactions.size(); i++) {
+                if (de9.c(storyViews.reactions.get(i).reaction, this.J)) {
+                    boolean z2 = z && this.P;
+                    this.P = storyViews.reactions.get(i).count > 0;
+                    this.O.t(bm.p0(storyViews.reactions.get(i).count, 0), z2, true);
+                    if (z) {
+                        return;
                     }
+                    gnVar.e(true, this.P ? 1.0f : 0.0f);
+                    return;
                 }
-                break;
-            case 3:
-                gib gibVar2 = (gib) obj;
-                xlbVar.W(gibVar2, false);
-                int i2 = xlbVar.c;
-                cgb O1 = mj7.s1(i2).O1();
-                uo6 uo6Var = O1.e;
-                int i3 = O1.a;
-                ArrayList arrayList = O1.h;
-                ArrayList arrayList2 = O1.g;
-                bgb bgbVar = new bgb(O1, gibVar2);
-                boolean z2 = gibVar2.g;
-                long j = bgbVar.K;
-                if (z2) {
-                    HashMap hashMap = (HashMap) uo6Var.f(j);
-                    if (hashMap == null) {
-                        hashMap = new HashMap();
-                        uo6Var.k(j, hashMap);
-                    }
-                    hashMap.put(Integer.valueOf(gibVar2.f), bgbVar);
-                } else {
-                    O1.c(j, bgbVar, O1.b, false);
-                }
-                O1.c(j, bgbVar, O1.c, true);
-                if (j != glc.h(i3).n) {
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= arrayList2.size()) {
-                            z = false;
-                        } else if (si3.n(((TL_stories.PeerStories) arrayList2.get(i4)).peer) == j) {
-                            arrayList2.add(0, (TL_stories.PeerStories) arrayList2.remove(i4));
-                            z = true;
-                        } else {
-                            i4++;
-                        }
-                    }
-                    if (!z) {
-                        int i5 = 0;
-                        while (true) {
-                            if (i5 < arrayList.size()) {
-                                if (si3.n(((TL_stories.PeerStories) arrayList.get(i5)).peer) == j) {
-                                    arrayList.add(0, (TL_stories.PeerStories) arrayList.remove(i5));
-                                    z = true;
-                                } else {
-                                    i5++;
-                                }
-                            }
-                        }
-                    }
-                    if (!z) {
-                        TL_stories.TL_peerStories tL_peerStories = new TL_stories.TL_peerStories();
-                        tL_peerStories.peer = mj7.s1(i3).y1(j);
-                        O1.d0(j, tL_peerStories);
-                        arrayList2.add(0, tL_peerStories);
-                        O1.Q(j);
-                    }
-                }
-                bgbVar.d();
-                sv7.f(i3).k(sv7.A5, new Object[0]);
-                if (gibVar2.c && !gibVar2.g) {
-                    mj7.s1(i2).O1().w.b(gibVar2);
-                }
-                if (gibVar2.e1 != 0) {
-                    ConnectionsManager.getInstance(gibVar2.a).cancelRequest(gibVar2.e1, true);
-                    break;
-                }
-                break;
-            case 4:
-                r79 r79Var = (r79) obj;
-                if (xlbVar.D0 != null) {
-                    xlbVar.E0.setLink(r79Var == null ? null : r79Var.a);
-                    llb llbVar = xlbVar.B0;
-                    if (llbVar != null) {
-                        llbVar.c.b(xlbVar.E0.E ? (r79) xlbVar.D0.d : null);
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                Integer num = (Integer) obj;
-                gib gibVar3 = xlbVar.L1;
-                if (gibVar3 != null) {
-                    gibVar3.I0 = num.intValue();
-                    mj7.e1().edit().putInt("story_period", num.intValue()).apply();
-                    break;
-                }
-                break;
-            case 6:
-                s83 s83Var = xlbVar.a;
-                int intValue = ((Integer) obj).intValue() / 3600;
-                w21 w21Var = new x21(xlbVar.b, new zz((byte) 15)).a;
-                WindowManager.LayoutParams layout = w21Var.getLayout();
-                if (layout != null) {
-                    layout.height = -2;
-                    layout.width = xlbVar.r.getWidth();
-                    layout.y = (int) (xlbVar.r.getY() + bm.M(56.0f));
-                    x21 x21Var = w21Var.a;
-                    x21Var.getWindow().setAttributes(x21Var.b);
-                }
-                w21Var.setTouchable(true);
-                new m41(w21Var, s83Var).G(R.raw.fire_on, 3, bm.Q2(ii6.G(intValue, "StoryPeriodPremium", new Object[0]), eyb.Rc, 0, new rkb(xlbVar, (byte) 1), s83Var)).k(true);
-                break;
-            case 7:
-                Boolean bool = (Boolean) obj;
-                if (bool.booleanValue() && (u2cVar = xlbVar.a1) != null && u2cVar.Q) {
-                    u2cVar.Q = false;
-                    if (u2cVar.F && u2cVar.h == null) {
-                        u2cVar.H = true;
-                        o2c o2cVar = u2cVar.a;
-                        if (o2cVar != null) {
-                            o2cVar.Q(true);
-                        }
-                    }
-                }
-                xlbVar.Y0.x(2, bool.booleanValue());
-                xlbVar.Z0.clearAnimation();
-                dt8.t(xlbVar.Z0.animate(), bool.booleanValue() ? 0.0f : 1.0f, 120L);
-                e41 e41Var = e41.x;
-                if (e41Var != null && e41Var.a == 2) {
-                    e41Var.l();
-                    break;
-                }
-                break;
-            case 8:
-                xlbVar.j();
-                xlbVar.k();
-                xlbVar.g((Runnable) obj);
-                break;
-            case 9:
-                mn2 mn2Var = (mn2) obj;
-                llb llbVar2 = xlbVar.B0;
-                xlbVar.A0 = mn2Var;
-                llbVar2.o(mn2Var);
-                xlbVar.J0.setSelected(mn2Var);
-                clb clbVar = xlbVar.C0;
-                if (clbVar != null) {
-                    clbVar.recordHevc = !xlbVar.B0.i();
-                }
-                xlbVar.H0.setDrawable(new nn2(mn2Var, false));
-                xlbVar.c0(xlbVar.I0, xlbVar.J0.e, true);
-                xlbVar.P0.e(true, xlbVar.B0.i() ? xlbVar.B0.getFilledProgress() : 0.0f);
-                iy4 iy4Var = xlbVar.N0;
-                if (iy4Var != null) {
-                    iy4Var.setMultipleOnClick(xlbVar.B0.i());
-                    xlbVar.N0.setMaxCount(Math.min(10, mn2.b() - xlbVar.B0.getFilledCount()));
-                    break;
-                }
-                break;
-            case 10:
-                xlbVar.P = true;
-                xlbVar.p(true);
-                bm.g3(new so0((zmc) obj, (byte) 13), 210L);
-                break;
-            case 11:
-                Integer num2 = (Integer) obj;
-                if (!xlbVar.Q1 && !xlbVar.R1) {
-                    int intValue2 = num2.intValue();
-                    xlbVar.P1 = intValue2;
-                    xlbVar.p0.a(intValue2 == -1, true);
-                    xlbVar.i0(xlbVar.P1 == 1 && !xlbVar.J0.e, true);
-                    xlbVar.R0.a(num2.intValue());
-                    we9 we9Var = xlbVar.P0;
-                    boolean z3 = num2.intValue() == 1;
-                    we9Var.o0 = -1.0f;
-                    we9Var.p0 = z3;
-                    we9Var.invalidate();
-                    if (num2.intValue() == -1) {
-                        clb clbVar2 = xlbVar.C0;
-                        if (clbVar2 != null && clbVar2.isDual()) {
-                            xlbVar.C0.toggleDual();
-                        }
-                        vm5 vm5Var = xlbVar.m1;
-                        if (vm5Var != null) {
-                            vm5Var.f(true);
-                        }
-                        vm5 vm5Var2 = xlbVar.n1;
-                        if (vm5Var2 != null) {
-                            vm5Var2.f(true);
-                        }
-                        vm5 vm5Var3 = xlbVar.X0;
-                        if (vm5Var3 != null) {
-                            vm5Var3.f(true);
-                        }
-                        xlbVar.B0.o(null);
-                        xlbVar.B0.b();
-                        xlbVar.J0.setSelected((mn2) null);
-                        clb clbVar3 = xlbVar.C0;
-                        if (clbVar3 != null) {
-                            clbVar3.recordHevc = !xlbVar.B0.i();
-                        }
-                    }
-                    xlbVar.J0.a(false, true);
-                    xlbVar.m0(true);
-                    break;
-                }
-                break;
-            case 12:
-                Float f = (Float) obj;
-                we9 we9Var2 = xlbVar.P0;
-                we9Var2.o0 = f.floatValue();
-                we9Var2.invalidate();
-                xlbVar.P0.setVisibility(f.floatValue() <= -1.0f ? 8 : 0);
-                xlbVar.P0.setAlpha(Utilities.l(f.floatValue() + 1.0f));
-                xlbVar.Q0.setVisibility(f.floatValue() < 0.0f ? 0 : 8);
-                xlbVar.Q0.setAlpha(bm.A1(f.floatValue(), 0.0f, -1.0f));
-                xlbVar.Q0.setScaleX(bm.U1(0.8f, 1.0f, bm.A1(f.floatValue(), 0.0f, -1.0f)));
-                xlbVar.Q0.setScaleY(bm.U1(0.8f, 1.0f, bm.A1(f.floatValue(), 0.0f, -1.0f)));
-                xlbVar.Q0.setTranslationY(bm.X1(bm.A1(f.floatValue(), 0.0f, -1.0f), bm.M(12.0f), 0));
-                if (f.floatValue() < 0.0f) {
-                    xlbVar.d(false);
-                    break;
-                }
-                break;
-            case 13:
-                Integer num3 = (Integer) obj;
-                if (xlbVar.L1 != null) {
-                    nlb nlbVar = xlbVar.d1;
-                    if (!nlbVar.O1) {
-                        nlbVar.clearFocus();
-                        if (num3.intValue() != 5) {
-                            if (num3.intValue() != 0) {
-                                if (num3.intValue() != 1) {
-                                    if (num3.intValue() != 2) {
-                                        if (num3.intValue() != 4) {
-                                            if (num3.intValue() == 3) {
-                                                xlbVar.l0(3, false, true);
-                                                break;
-                                            }
-                                        } else {
-                                            xlbVar.l0(1, false, true);
-                                            break;
-                                        }
-                                    } else {
-                                        xlbVar.t();
-                                        xlbVar.G();
-                                        blb blbVar = xlbVar.w1;
-                                        if (blbVar != null) {
-                                            blbVar.L0(1);
-                                            blbVar.t0();
-                                            break;
-                                        }
-                                    }
-                                } else {
-                                    xlbVar.l0(0, false, true);
-                                    blb blbVar2 = xlbVar.w1;
-                                    if (blbVar2 != null) {
-                                        blbVar2.L0(2);
-                                        blbVar2.Q1 = true;
-                                        blbVar2.f0(true);
-                                        xlbVar.w1.n0 = true;
-                                        break;
-                                    }
-                                }
-                            } else {
-                                xlbVar.l0(0, false, true);
-                                blb blbVar3 = xlbVar.w1;
-                                if (blbVar3 != null) {
-                                    blbVar3.n0 = false;
-                                    blbVar3.L0(0);
-                                    blbVar3.x0(null, true);
-                                    break;
-                                }
-                            }
-                        } else {
-                            xlbVar.X();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 14:
-                FrameLayout frameLayout = xlbVar.Z0;
-                if (frameLayout != null) {
-                    frameLayout.setTranslationY(xlbVar.h0 == 2 ? bm.M(68.0f) : bm.M(64.0f) + (-(bm.M(12.0f) + xlbVar.d1.getEditTextHeight())));
-                }
-                tkb tkbVar2 = xlbVar.e1;
-                if (tkbVar2 != null) {
-                    int i6 = -(bm.M(24.0f) + xlbVar.d1.getEditTextHeight());
-                    tkbVar2.setTranslationY(i6 - (xlbVar.a1 == null ? 0 : r1.getContentHeight() - bm.M(5.0f)));
-                }
-                e41 e41Var2 = e41.x;
-                if (e41Var2 != null && e41Var2.a == 2) {
-                    e41Var2.l();
-                }
-                if (xlbVar.d1.p0 && (tkbVar = xlbVar.e1) != null) {
-                    tkbVar.d(false, true);
-                    break;
-                }
-                break;
-            case 15:
-                zjb zjbVar = (zjb) obj;
-                gib gibVar4 = xlbVar.L1;
-                if (gibVar4 != null) {
-                    gibVar4.E0 = zjbVar;
-                }
-                ArrayList arrayList3 = xlbVar.I1;
-                if (arrayList3 != null) {
-                    int size = arrayList3.size();
-                    while (i < size) {
-                        Object obj2 = arrayList3.get(i);
-                        i++;
-                        ((gib) obj2).E0 = zjbVar;
-                    }
-                    break;
-                }
-                break;
-            case 16:
-                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
-                gib gibVar5 = xlbVar.L1;
-                if (gibVar5 != null) {
-                    if (inputPeer == null) {
-                        inputPeer = new TLRPC.TL_inputPeerSelf();
-                    }
-                    gibVar5.v0 = inputPeer;
-                    ArrayList arrayList4 = xlbVar.I1;
-                    if (arrayList4 != null) {
-                        int size2 = arrayList4.size();
-                        while (i < size2) {
-                            Object obj3 = arrayList4.get(i);
-                            i++;
-                            ((gib) obj3).v0 = xlbVar.L1.v0;
-                        }
-                        break;
-                    }
-                }
-                break;
-            case 17:
-                HashSet hashSet = (HashSet) obj;
-                gib gibVar6 = xlbVar.L1;
-                if (gibVar6 != null) {
-                    gibVar6.w0 = hashSet;
-                    ArrayList arrayList5 = xlbVar.I1;
-                    if (arrayList5 != null) {
-                        int size3 = arrayList5.size();
-                        while (i < size3) {
-                            Object obj4 = arrayList5.get(i);
-                            i++;
-                            ((gib) obj4).w0 = hashSet;
-                        }
-                        break;
-                    }
-                }
-                break;
-            case 18:
-                Bitmap bitmap2 = (Bitmap) obj;
-                gib gibVar7 = xlbVar.L1;
-                if (gibVar7 != null) {
-                    Bitmap bitmap3 = gibVar7.g0;
-                    if (bitmap3 != null) {
-                        bitmap3.recycle();
-                    }
-                    xlbVar.L1.g0 = bitmap2;
-                    bkb bkbVar2 = xlbVar.r0;
-                    if (bkbVar2 != null) {
-                        bkbVar2.J0(bitmap2);
-                        break;
-                    }
-                }
-                break;
-            case 19:
-                xlbVar.z0 = (zjb) obj;
-                break;
-            case 20:
-                TLRPC.InputPeer inputPeer2 = (TLRPC.InputPeer) obj;
-                hba hbaVar = xlbVar.p0;
-                xlbVar.y0 = inputPeer2;
-                hbaVar.set(inputPeer2);
-                break;
-            default:
-                TLRPC.InputPeer inputPeer3 = (TLRPC.InputPeer) obj;
-                hba hbaVar2 = xlbVar.p0;
-                xlbVar.y0 = inputPeer3;
-                hbaVar2.set(inputPeer3);
-                break;
+            }
+        }
+        this.P = false;
+        invalidate();
+        if (z) {
+            return;
+        }
+        gnVar.e(true, this.P ? 1.0f : 0.0f);
+    }
+
+    public qm getAnimatedEmojiDrawable() {
+        return this.L.b;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        if (getParent() instanceof View) {
+            ((View) getParent()).invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.L.b(true);
+        this.M.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.L.b(false);
+        this.M.K();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.O.w(Math.min(bm.M(18.0f), getMeasuredHeight() * 0.156f));
+    }
+
+    @Override // android.view.View
+    public void setScaleX(float f) {
+        if (getScaleX() != f) {
+            this.K.c(f);
+            super.setScaleX(f);
         }
     }
 }

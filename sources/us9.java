@@ -1,39 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class us9 extends hic {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class us9 implements au5 {
+    public final /* synthetic */ vs9 a;
 
-    static {
-        hic.h(new us9());
+    public us9(vs9 vs9Var) {
+        this.a = vs9Var;
     }
 
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        vs9 vs9Var = (vs9) view;
-        vs9Var.set((TL_iv.RichMessage) iicVar.H);
-        vs9Var.setTranslationLoading(iicVar.e);
+    @Override // au5
+    public final void q(ImageReceiver imageReceiver) {
+        vs9 vs9Var = this.a;
+        vs9Var.n(vs9Var.T, true);
     }
 
-    @Override // hic
-    public final boolean c(iic iicVar, iic iicVar2) {
-        return iicVar.d == iicVar2.d && iicVar.H == iicVar2.H && iicVar.e == iicVar2.e;
+    @Override // au5
+    public final void x(int i, Drawable drawable) {
     }
 
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        vs9 vs9Var = new vs9(i, aybVar, context);
-        vs9Var.setPadding(bm.M(20.0f), 0, bm.M(20.0f), bm.M(16.0f));
-        return vs9Var;
-    }
-
-    @Override // hic
-    public final boolean e(iic iicVar, iic iicVar2) {
-        return iicVar.d == iicVar2.d;
+    @Override // au5
+    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

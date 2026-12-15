@@ -8,25 +8,25 @@ import org.telegram.messenger.a;
 import org.telegram.ui.j;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class nv implements j9d {
+public final class nv implements l9d {
     public final /* synthetic */ j a;
 
     public nv(j jVar) {
         this.a = jVar;
     }
 
-    @Override // j9d
+    @Override // l9d
     public final TextureView b(View view, boolean z, float f, int i, boolean z2) {
         j jVar = this.a;
         o oVar = jVar.y;
         if (z) {
-            oVar.S.addView(oVar.R, j3f.c(-1.0f, -1));
+            oVar.S.addView(oVar.R, l3f.c(-1.0f, -1));
             oVar.S.setVisibility(0);
             oVar.S.a(f, i);
             oVar.G0 = jVar.b;
-            oVar.Q.addView(view, j3f.c(-1.0f, -1));
+            oVar.Q.addView(view, l3f.c(-1.0f, -1));
             oVar.Q.setVisibility(0);
         } else {
             oVar.S.removeView(oVar.R);
@@ -37,12 +37,12 @@ public final class nv implements j9d {
         return oVar.R;
     }
 
-    @Override // j9d
+    @Override // l9d
     public final void d(float f) {
         this.a.y.S.a(f, 0);
     }
 
-    @Override // j9d
+    @Override // l9d
     public final void e() {
         this.a.a.setVisibility(0);
         this.a.b.setVisibility(4);
@@ -53,16 +53,16 @@ public final class nv implements j9d {
         jVar.a.loadUrl(jVar.w.url, hashMap);
     }
 
-    @Override // j9d
+    @Override // l9d
     public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
         return null;
     }
 
-    @Override // j9d
-    public final void g(m9d m9dVar, boolean z) {
+    @Override // l9d
+    public final void g(o9d o9dVar, boolean z) {
         o oVar = this.a.y;
         if (!z) {
-            if (oVar.F0 == m9dVar) {
+            if (oVar.F0 == o9dVar) {
                 oVar.F0 = null;
             }
             try {
@@ -73,13 +73,13 @@ public final class nv implements j9d {
                 return;
             }
         }
-        m9d m9dVar2 = oVar.F0;
-        if (m9dVar2 != null && m9dVar2 != m9dVar) {
-            m9dVar2.a.f0();
-            m9dVar2.n();
-            m9dVar2.g0.d(true, true);
+        o9d o9dVar2 = oVar.F0;
+        if (o9dVar2 != null && o9dVar2 != o9dVar) {
+            o9dVar2.a.f0();
+            o9dVar2.n();
+            o9dVar2.g0.d(true, true);
         }
-        oVar.F0 = m9dVar;
+        oVar.F0 = o9dVar;
         try {
             oVar.M.getWindow().addFlags(128);
         } catch (Exception e2) {
@@ -87,21 +87,21 @@ public final class nv implements j9d {
         }
     }
 
-    @Override // j9d
+    @Override // l9d
     public final ViewGroup h() {
         return null;
     }
 
-    @Override // j9d
+    @Override // l9d
     public final boolean i() {
         return false;
     }
 
-    @Override // j9d
+    @Override // l9d
     public final void c() {
     }
 
-    @Override // j9d
-    public final void a(boolean z, f9d f9dVar, float f, boolean z2) {
+    @Override // l9d
+    public final void a(boolean z, h9d h9dVar, float f, boolean z2) {
     }
 }

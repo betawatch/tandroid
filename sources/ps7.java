@@ -1,29 +1,96 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ps7 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class ps7 implements cnc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nt7 b;
+    public final /* synthetic */ pt7 b;
 
-    public /* synthetic */ ps7(nt7 nt7Var, byte b) {
+    public /* synthetic */ ps7(pt7 pt7Var, byte b) {
         this.a = b;
-        this.b = nt7Var;
+        this.b = pt7Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // cnc
+    public final void a(Object obj) {
+        kt7 kt7Var;
         byte b = this.a;
-        nt7 nt7Var = this.b;
+        byte b2 = 3;
+        pt7 pt7Var = this.b;
         switch (b) {
             case 0:
-                nt7Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nt7Var.f2();
+                if (((Boolean) obj).booleanValue() && !pt7Var.h) {
+                    bm.g3(new os7(pt7Var, b2), 420L);
+                    break;
+                }
+                break;
+            case 1:
+                if (((Boolean) obj).booleanValue() && !pt7Var.h) {
+                    bm.g3(new os7(pt7Var, b2), 420L);
+                    pt7Var.t1(1, true);
+                    break;
+                }
+                break;
+            case 2:
+                Integer num = (Integer) obj;
+                num.getClass();
+                HashSet hashSet = pt7Var.d;
+                if (!pt7Var.f) {
+                    if (!hashSet.remove(num)) {
+                        hashSet.add(num);
+                    }
+                    pt7Var.Z1(pt7Var.b[0]);
+                    pt7Var.a2(true);
+                    break;
+                }
+                break;
+            case 3:
+                pt7Var.p1((String) obj);
+                break;
+            case 4:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+                if (tL_error != null && "HIDDEN_CHANNELS_LIMIT".equals(tL_error.text) && !pt7Var.h) {
+                    zu2.u(null, 2131747948, m41.b0(pt7Var), R.raw.error, 36);
+                    break;
+                }
+                break;
+            case 5:
+                pt7Var.getClass();
+                Integer z = Utilities.z((String) obj);
+                HashSet hashSet2 = pt7Var.j0;
+                if (!hashSet2.remove(z)) {
+                    hashSet2.add(z);
+                }
+                pt7Var.Z1(pt7Var.b[1]);
+                pt7Var.a2(true);
+                break;
+            case 6:
+                TLRPC.Message message = (TLRPC.Message) obj;
+                if (!pt7Var.h && (kt7Var = pt7Var.b[0].g) != null) {
+                    for (int i = 0; i < kt7Var.getChildCount(); i++) {
+                        View childAt = kt7Var.getChildAt(i);
+                        if (childAt instanceof fd4) {
+                            fd4 fd4Var = (fd4) childAt;
+                            if (fd4Var.getMessage() != null && fd4Var.getMessage().k == message) {
+                                fd4Var.D(true);
+                            }
+                        }
+                    }
+                    break;
+                }
                 break;
             default:
-                nt7Var.q1();
+                HashSet hashSet3 = pt7Var.r0;
+                hashSet3.clear();
+                hashSet3.addAll((HashSet) obj);
+                pt7Var.Z1(pt7Var.b[0]);
+                pt7Var.a2(true);
                 break;
         }
     }

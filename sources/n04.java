@@ -7,18 +7,18 @@ import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.InputConnectionWrapper;
 import android.widget.EditText;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class n04 extends InputConnectionWrapper {
     public final EditText a;
-    public final am5 b;
+    public final cm5 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public n04(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
         super(inputConnection, false);
-        am5 am5Var = new am5((byte) 19);
+        cm5 cm5Var = new cm5((byte) 19);
         this.a = editText;
-        this.b = am5Var;
+        this.b = cm5Var;
         if (i04.j != null) {
             i04 a = i04.a();
             if (a.b() != 1 || editorInfo == null) {
@@ -30,9 +30,9 @@ public final class n04 extends InputConnectionWrapper {
             nk nkVar = a.e;
             nkVar.getClass();
             Bundle bundle = editorInfo.extras;
-            pm7 pm7Var = (pm7) ((q9d) nkVar.c).a;
-            int a2 = pm7Var.a(4);
-            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", a2 != 0 ? pm7Var.b.getInt(a2 + pm7Var.a) : 0);
+            rm7 rm7Var = (rm7) ((s9d) nkVar.c).a;
+            int a2 = rm7Var.a(4);
+            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", a2 != 0 ? rm7Var.b.getInt(a2 + rm7Var.a) : 0);
             editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", false);
         }
     }

@@ -10,9 +10,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class x20 extends eg9 {
+public final class x20 extends gg9 {
     public final /* synthetic */ byte g3 = 1;
     public boolean h3;
     public final /* synthetic */ Object i3;
@@ -52,7 +52,7 @@ public final class x20 extends eg9 {
         int i5;
         float height;
         float f6;
-        ic5 ic5Var;
+        kc5 kc5Var;
         float f7;
         float f8;
         int i6;
@@ -70,9 +70,9 @@ public final class x20 extends eg9 {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.i3;
         float[] fArr2 = chatAttachAlertPhotoLayout.c1;
         float[] fArr3 = chatAttachAlertPhotoLayout.d1;
-        gc5 gc5Var = chatAttachAlertPhotoLayout.a1;
-        gc5Var.j();
-        ic5 ic5Var2 = gc5Var.c;
+        ic5 ic5Var = chatAttachAlertPhotoLayout.a1;
+        ic5Var.j();
+        kc5 kc5Var2 = ic5Var.c;
         int i12 = 0;
         while (true) {
             int i13 = 1;
@@ -81,18 +81,18 @@ public final class x20 extends eg9 {
             }
             int i14 = 1;
             while (i14 <= 3) {
-                float f12 = i14 != i13 ? i14 != 2 ? i14 != 3 ? 0.0f : ic5Var2.z : 1.0f - ic5Var2.z : 1.0f;
+                float f12 = i14 != i13 ? i14 != 2 ? i14 != 3 ? 0.0f : kc5Var2.z : 1.0f - kc5Var2.z : 1.0f;
                 if (f12 > 0.0f) {
-                    ic5 ic5Var3 = gc5Var.c;
+                    kc5 kc5Var3 = ic5Var.c;
                     boolean z2 = 0;
-                    if (ic5Var3.f && ic5Var3.d(i12, -1) == i14 && ic5Var3.k(i12, -1, fArr2)) {
+                    if (kc5Var3.f && kc5Var3.d(i12, -1) == i14 && kc5Var3.k(i12, -1, fArr2)) {
                         f = fArr2[0];
                         f3 = fArr2[i13];
                         c = 2;
-                        float f13 = ic5Var3.w;
+                        float f13 = kc5Var3.w;
                         f2 = f + f13;
                         i3 = i13;
-                        f4 = (f13 * 2.0f) + ic5Var3.x + f3;
+                        f4 = (f13 * 2.0f) + kc5Var3.x + f3;
                     } else {
                         c = 2;
                         i3 = i13;
@@ -114,7 +114,7 @@ public final class x20 extends eg9 {
                         float f16 = f12;
                         int i16 = childCount2;
                         int c1 = chatAttachAlertPhotoLayout.c1(getChildAt(i15));
-                        if (c1 == Integer.MIN_VALUE || c1 == -1 || ic5Var3.d(i12, c1) != i14 || !ic5Var3.k(i12, c1, fArr2)) {
+                        if (c1 == Integer.MIN_VALUE || c1 == -1 || kc5Var3.d(i12, c1) != i14 || !kc5Var3.k(i12, c1, fArr2)) {
                             i11 = i14;
                             f10 = f15;
                         } else {
@@ -126,10 +126,10 @@ public final class x20 extends eg9 {
                                 i11 = i14;
                             } else {
                                 i11 = i14;
-                                f11 = fArr2[0] + ic5Var3.w;
+                                f11 = fArr2[0] + kc5Var3.w;
                             }
                             f10 = Math.max(f15, f11);
-                            f4 = Math.max(f4, fArr2[i3] + (i17 != 0 ? r6.getHeight() : ic5Var3.w));
+                            f4 = Math.max(f4, fArr2[i3] + (i17 != 0 ? r6.getHeight() : kc5Var3.w));
                         }
                         f15 = f10;
                         i15++;
@@ -157,8 +157,8 @@ public final class x20 extends eg9 {
                             f5 = 0.0f;
                             i5 = i;
                         }
-                        ic5 ic5Var4 = gc5Var.c;
-                        float f19 = ic5Var4.w;
+                        kc5 kc5Var4 = ic5Var.c;
+                        float f19 = kc5Var4.w;
                         if (rectF != null) {
                             float f20 = rectF.top;
                             height = rectF.bottom;
@@ -168,17 +168,17 @@ public final class x20 extends eg9 {
                             f6 = f5;
                         }
                         float f21 = height;
-                        float e = ic5Var4.e();
-                        int[] iArr = ic5Var4.d;
-                        int i18 = ic5Var4.r;
-                        float g = ic5.g(iArr[i18], iArr[i18 + 1], ic5Var4.z) + e;
-                        if (ic5Var4.f && ic5Var4.d(i12, -1) == i5 && ic5Var4.k(i12, -1, fArr2)) {
-                            float f22 = ic5Var4.x + (ic5Var4.w * 2.0f);
+                        float e = kc5Var4.e();
+                        int[] iArr = kc5Var4.d;
+                        int i18 = kc5Var4.r;
+                        float g = kc5.g(iArr[i18], iArr[i18 + 1], kc5Var4.z) + e;
+                        if (kc5Var4.f && kc5Var4.d(i12, -1) == i5 && kc5Var4.k(i12, -1, fArr2)) {
+                            float f22 = kc5Var4.x + (kc5Var4.w * 2.0f);
                             float f23 = fArr2[i3];
                             if (f23 < f21 && f23 + f22 > f6) {
                                 i6 = i5;
                                 f7 = e;
-                                ic5Var = ic5Var4;
+                                kc5Var = kc5Var4;
                                 f8 = g;
                                 chatAttachAlertPhotoLayout.f0.k(canvas, fArr2[0], f23, f19, f22, rectF != null ? i3 : 0);
                                 canvas2 = canvas;
@@ -194,10 +194,10 @@ public final class x20 extends eg9 {
                                         z = z2;
                                         i10 = i6;
                                     } else {
-                                        ic5 ic5Var5 = ic5Var;
+                                        kc5 kc5Var5 = kc5Var;
                                         i8 = childCount;
                                         int i19 = i6;
-                                        if (ic5Var5.d(i12, c12) == i19 && ic5Var5.k(i12, c12, fArr2)) {
+                                        if (kc5Var5.d(i12, c12) == i19 && kc5Var5.k(i12, c12, fArr2)) {
                                             float f24 = fArr2[z2];
                                             i10 = i19;
                                             float f25 = fArr2[1];
@@ -213,7 +213,7 @@ public final class x20 extends eg9 {
                                                 if (f25 <= f21) {
                                                     float f28 = f25 + f9;
                                                     if (f28 >= f6 && min2 > max) {
-                                                        ic5Var = ic5Var5;
+                                                        kc5Var = kc5Var5;
                                                         float width = f9 / childAt.getWidth();
                                                         canvas2.clipRect(max, f25, min2, f28);
                                                         canvas2.translate(f24, f25);
@@ -221,7 +221,7 @@ public final class x20 extends eg9 {
                                                         canvas2.translate(-childAt.getLeft(), -childAt.getTop());
                                                     }
                                                 }
-                                                ic5Var = ic5Var5;
+                                                kc5Var = kc5Var5;
                                                 z = z2;
                                                 canvas2.restore();
                                             } else if (f25 > f21 || childAt.getHeight() + f25 < f6) {
@@ -229,7 +229,7 @@ public final class x20 extends eg9 {
                                             } else {
                                                 canvas2.translate(0.0f, f25 - childAt.getTop());
                                                 f9 = f19;
-                                                ic5Var = ic5Var5;
+                                                kc5Var = kc5Var5;
                                             }
                                             this.h3 = true;
                                             drawChild(canvas2, childAt, j);
@@ -241,7 +241,7 @@ public final class x20 extends eg9 {
                                             i9 = i7;
                                         }
                                         f9 = f19;
-                                        ic5Var = ic5Var5;
+                                        kc5Var = kc5Var5;
                                         z = z2;
                                     }
                                     z2 = z;
@@ -257,7 +257,7 @@ public final class x20 extends eg9 {
                                 canvas2.restoreToCount(saveCount);
                             }
                         }
-                        ic5Var = ic5Var4;
+                        kc5Var = kc5Var4;
                         f7 = e;
                         f8 = g;
                         i6 = i5;
@@ -284,7 +284,7 @@ public final class x20 extends eg9 {
         }
     }
 
-    @Override // eg9
+    @Override // gg9
     public final boolean K0(float f) {
         switch (this.g3) {
             case 0:
@@ -295,7 +295,7 @@ public final class x20 extends eg9 {
         }
     }
 
-    @Override // eg9
+    @Override // gg9
     public final void P0(Canvas canvas, RectF rectF, long j) {
         switch (this.g3) {
             case 1:
@@ -305,8 +305,8 @@ public final class x20 extends eg9 {
                     int itemDecorationCount = getItemDecorationCount();
                     for (int i = 0; i < itemDecorationCount; i++) {
                         Object a0 = a0(i);
-                        if (a0 instanceof ip5) {
-                            ((ip5) a0).e(canvas, rectF);
+                        if (a0 instanceof kp5) {
+                            ((kp5) a0).e(canvas, rectF);
                         }
                     }
                     G1(canvas, rectF, j);
@@ -321,26 +321,26 @@ public final class x20 extends eg9 {
         }
     }
 
-    @Override // eg9, ip5
-    public final void a(vob vobVar, RectF rectF) {
+    @Override // gg9, kp5
+    public final void a(xob xobVar, RectF rectF) {
         switch (this.g3) {
             case 1:
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.i3;
                 boolean z = ChatAttachAlertPhotoLayout.W1;
                 if (!chatAttachAlertPhotoLayout.D0()) {
-                    super.a(vobVar, rectF);
+                    super.a(xobVar, rectF);
                     break;
                 } else {
-                    vobVar.b = true;
+                    xobVar.b = true;
                     break;
                 }
             default:
-                super.a(vobVar, rectF);
+                super.a(xobVar, rectF);
                 break;
         }
     }
 
-    @Override // eg9, android.view.ViewGroup, android.view.View
+    @Override // gg9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         switch (this.g3) {
             case 1:
@@ -358,14 +358,14 @@ public final class x20 extends eg9 {
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.g3) {
             case 1:
                 if (!this.h3) {
                     ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.i3;
                     boolean z = ChatAttachAlertPhotoLayout.W1;
-                    if (chatAttachAlertPhotoLayout.D0() && (view.getLayoutParams() instanceof rg9)) {
+                    if (chatAttachAlertPhotoLayout.D0() && (view.getLayoutParams() instanceof tg9)) {
                     }
                 }
                 break;
@@ -373,7 +373,7 @@ public final class x20 extends eg9 {
         return super.drawChild(canvas, view, j);
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         switch (this.g3) {
             case 1:
@@ -385,7 +385,7 @@ public final class x20 extends eg9 {
         return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         byte b = this.g3;
         Object obj = this.i3;
@@ -414,15 +414,15 @@ public final class x20 extends eg9 {
             default:
                 super.onLayout(z, i, i2, i3, i4);
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                gc5 gc5Var = chatAttachAlertPhotoLayout.a1;
-                if (gc5Var != null) {
-                    gc5Var.h = false;
-                    if (gc5Var.e == 3) {
-                        gc5Var.e = (byte) 0;
-                        gc5Var.i();
-                        ckd ckdVar = gc5Var.b;
-                        int i6 = gc5Var.j;
-                        ckdVar.L2(i6, i6 != gc5Var.f);
+                ic5 ic5Var = chatAttachAlertPhotoLayout.a1;
+                if (ic5Var != null) {
+                    ic5Var.h = false;
+                    if (ic5Var.e == 3) {
+                        ic5Var.e = (byte) 0;
+                        ic5Var.i();
+                        ekd ekdVar = ic5Var.b;
+                        int i6 = ic5Var.j;
+                        ekdVar.L2(i6, i6 != ic5Var.f);
                     }
                 }
                 chatAttachAlertPhotoLayout.X0();
@@ -431,7 +431,7 @@ public final class x20 extends eg9 {
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         switch (this.g3) {
             case 1:
@@ -443,7 +443,7 @@ public final class x20 extends eg9 {
         return super.onTouchEvent(motionEvent);
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public final void requestLayout() {
         switch (this.g3) {
             case 0:
@@ -459,8 +459,8 @@ public final class x20 extends eg9 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x20(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, ayb aybVar) {
-        super(context, aybVar);
+    public x20(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, cyb cybVar) {
+        super(context, cybVar);
         this.i3 = chatAttachAlertPhotoLayout;
     }
 }

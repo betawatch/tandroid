@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class f91 extends foa {
+public final class f91 extends hoa {
     public final /* synthetic */ a91 m0;
     public final /* synthetic */ g91 n0;
 
@@ -15,7 +15,7 @@ public final class f91 extends foa {
         this.m0 = a91Var;
     }
 
-    @Override // foa
+    @Override // hoa
     public final void a() {
         j91 j91Var = this.n0.n;
         a91 a91Var = this.m0;

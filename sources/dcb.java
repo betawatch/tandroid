@@ -1,32 +1,26 @@
 // default package
 
-import j$.util.Objects;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class dcb {
-    public final String a;
-    public final String b;
-    public final ecb c;
+public final class dcb extends BasePendingResult {
+    public final /* synthetic */ byte o;
 
-    public dcb(String str, String str2, ecb ecbVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = ecbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ dcb(rhd rhdVar, byte b) {
+        super(rhdVar);
+        this.o = b;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final /* synthetic */ gn9 d(Status status) {
+        switch (this.o) {
+            case 0:
+                return status;
+            default:
+                return new tsd(status, (byte) 0);
         }
-        if (!(obj instanceof dcb)) {
-            return false;
-        }
-        dcb dcbVar = (dcb) obj;
-        return this.a.equals(dcbVar.a) && this.b.equals(dcbVar.b) && this.c.equals(dcbVar.c);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
     }
 }

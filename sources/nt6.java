@@ -1,17 +1,32 @@
 // default package
 
-import android.media.MediaCodecInfo;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public interface nt6 {
-    boolean U();
+public final class nt6 {
+    public final String a;
+    public final boolean b;
+    public final boolean c;
 
-    MediaCodecInfo d(int i);
+    public nt6(String str, boolean z, boolean z2) {
+        this.a = str;
+        this.b = z;
+        this.c = z2;
+    }
 
-    boolean i(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || obj.getClass() != nt6.class) {
+            return false;
+        }
+        nt6 nt6Var = (nt6) obj;
+        return TextUtils.equals(this.a, nt6Var.a) && this.b == nt6Var.b && this.c == nt6Var.c;
+    }
 
-    boolean k(String str, MediaCodecInfo.CodecCapabilities codecCapabilities);
-
-    int l();
+    public final int hashCode() {
+        return ((zu2.h(31, 31, this.a) + (this.b ? 1231 : 1237)) * 31) + (this.c ? 1231 : 1237);
+    }
 }

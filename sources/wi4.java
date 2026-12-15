@@ -11,7 +11,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class wi4 extends FrameLayout {
     public final TextView a;
@@ -24,10 +24,10 @@ public final class wi4 extends FrameLayout {
         int i2;
         TextView textView = new TextView(context);
         this.a = textView;
-        gzb.X(textView, eyb.k6, null);
+        izb.X(textView, gyb.k6, null);
         zu2.p(16.0f, 1, 2131751672, textView, null);
-        textView.setGravity(ii6.a0 ? 5 : 3);
-        if (ii6.a0) {
+        textView.setGravity(ki6.a0 ? 5 : 3);
+        if (ki6.a0) {
             i2 = 16;
             i = 0;
         } else {
@@ -35,20 +35,20 @@ public final class wi4 extends FrameLayout {
             i2 = 0;
         }
         textView.setPadding(i2, 0, i, 0);
-        boolean z = ii6.a0;
-        addView(textView, j3f.d(-1, -2.0f, 23, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
+        boolean z = ki6.a0;
+        addView(textView, l3f.d(-1, -2.0f, 23, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         Drawable drawable = context.getResources().getDrawable(R.drawable.poll_add_circle);
         Drawable drawable2 = context.getResources().getDrawable(R.drawable.poll_add_plus);
-        int i3 = eyb.xi;
+        int i3 = gyb.xi;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        gzb.x(this, drawable, i3, null, mode);
-        gzb.x(this, drawable2, eyb.e7, null, mode);
+        izb.x(this, drawable, i3, null, mode);
+        izb.x(this, drawable2, gyb.e7, null, mode);
         imageView.setImageDrawable(new lp2(drawable, drawable2));
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        boolean z2 = ii6.a0;
-        addView(imageView, j3f.d(32, 32.0f, (z2 ? 5 : 3) | 16, z2 ? 0.0f : 16.0f, 0.0f, z2 ? 16.0f : 0.0f, 0.0f));
+        boolean z2 = ki6.a0;
+        addView(imageView, l3f.d(32, 32.0f, (z2 ? 5 : 3) | 16, z2 ? 0.0f : 16.0f, 0.0f, z2 ? 16.0f : 0.0f, 0.0f));
     }
 
     @Override // android.view.View
@@ -56,7 +56,7 @@ public final class wi4 extends FrameLayout {
         super.onDraw(canvas);
         if (this.c) {
             TextView textView = this.a;
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), eyb.h0);
+            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), gyb.h0);
         }
     }
 

@@ -1,71 +1,64 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ar8 implements View.OnClickListener {
-    public final /* synthetic */ mc7 a;
-    public final /* synthetic */ gw1 b;
-    public final /* synthetic */ eg9 c;
-    public final /* synthetic */ LinearLayout d;
-    public final /* synthetic */ t06 e;
-    public final /* synthetic */ t06 f;
-    public final /* synthetic */ er8 h;
+public final /* synthetic */ class ar8 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ gr8 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ TLRPC.PollAnswer d;
+    public final /* synthetic */ e e;
+    public final /* synthetic */ ArrayList f;
 
-    public ar8(er8 er8Var, mc7 mc7Var, gw1 gw1Var, eg9 eg9Var, LinearLayout linearLayout, t06 t06Var, t06 t06Var2) {
-        this.h = er8Var;
-        this.a = mc7Var;
-        this.b = gw1Var;
-        this.c = eg9Var;
-        this.d = linearLayout;
-        this.e = t06Var;
-        this.f = t06Var2;
+    public /* synthetic */ ar8(gr8 gr8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
+        this.b = gr8Var;
+        this.c = z;
+        this.d = pollAnswer;
+        this.e = eVar;
+        this.f = arrayList;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        mc7 mc7Var = this.a;
-        ArrayList arrayList = mc7Var.b;
-        ArrayList arrayList2 = mc7Var.c;
-        if (arrayList2.isEmpty()) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.f;
+        e eVar = this.e;
+        TLRPC.PollAnswer pollAnswer = this.d;
+        boolean z = this.c;
+        gr8 gr8Var = this.b;
+        switch (b) {
+            case 0:
+                if (z) {
+                    arrayList.remove(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(gr8Var.I, arrayList, null);
+                } else {
+                    eVar.getSendMessagesHelper().v0(gr8Var.I, null, null);
+                }
+                gr8Var.b(true);
+                break;
+            default:
+                if (z) {
+                    arrayList.add(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(gr8Var.I, arrayList, null);
+                } else {
+                    ArrayList arrayList2 = new ArrayList(1);
+                    arrayList2.add(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(gr8Var.I, arrayList2, null);
+                }
+                gr8Var.b(true);
+                break;
         }
-        int size = arrayList2.size();
-        er8 er8Var = this.h;
-        gw1 gw1Var = this.b;
-        if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-            TLObject tLObject = (TLObject) arrayList2.get(0);
-            if (tLObject == null) {
-                return;
-            }
-            Bundle bundle = new Bundle();
-            if (tLObject instanceof TLRPC.User) {
-                bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-            } else if (tLObject instanceof TLRPC.Chat) {
-                bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-            }
-            gw1Var.presentFragment(new ProfileActivity(bundle, null));
-            er8Var.b(false);
-            return;
-        }
-        if (hoa.Y0 > 0 && gw1Var.m1.getKeyboardHeight() < bm.M(20.0f)) {
-            e41 t = new m41(x21.a(er8Var.getContext()), er8Var.b).t(bm.V2(ii6.M0(2131748206, null)), null);
-            gw1Var.C1 = t;
-            t.j = 4000;
-            t.j();
-            hoa.O(hoa.Y0 - 1);
-        }
-        eg9 eg9Var = this.c;
-        eg9Var.requestLayout();
-        this.d.requestLayout();
-        eg9Var.getAdapter().f();
-        this.e.N(this.f);
+    }
+
+    public /* synthetic */ ar8(gr8 gr8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
+        this.b = gr8Var;
+        this.c = z;
+        this.e = eVar;
+        this.f = arrayList;
+        this.d = pollAnswer;
     }
 }

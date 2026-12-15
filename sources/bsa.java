@@ -1,38 +1,42 @@
 // default package
 
 import android.content.Context;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class bsa extends ki3 {
-    public final /* synthetic */ csa a5;
+public final class bsa extends yd2 {
+    public final /* synthetic */ byte je = 1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bsa(csa csaVar, Context context, int i, ayb aybVar) {
-        super(null, context, true, i, aybVar);
-        this.a5 = csaVar;
+    public /* synthetic */ bsa(Context context, int i) {
+        super(context, i);
     }
 
-    @Override // ki3
-    public final boolean X() {
+    @Override // yd2
+    public final int getParentWidth() {
+        int i;
+        int M;
+        switch (this.je) {
+            case 1:
+                if (getMeasuredWidth() != 0) {
+                    i = getMeasuredWidth();
+                    M = bm.M(24.0f);
+                } else {
+                    i = bm.q.x;
+                    M = bm.M(24.0f);
+                }
+                return i - M;
+            default:
+                return super.getParentWidth();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean isPressed() {
+        byte b = this.je;
         return false;
     }
 
-    @Override // ki3
-    public final boolean getIsPinned() {
-        csa csaVar = this.a5;
-        ArrayList arrayList = csaVar.f;
-        upa upaVar = csaVar.s;
-        if (upaVar == null || upaVar.getAdapter() != csaVar) {
-            return false;
-        }
-        csaVar.s.getClass();
-        int T = RecyclerView.T(this);
-        if (T < 0 || T >= arrayList.size()) {
-            return false;
-        }
-        return ((k2a) arrayList.get(T)).b;
+    public /* synthetic */ bsa(Context context, int i, boolean z, y37 y37Var, cyb cybVar) {
+        super(context, i, z, y37Var, cybVar);
     }
 }

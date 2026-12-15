@@ -17,7 +17,7 @@ import org.telegram.utils.recorder.audio.b;
 import org.telegram.utils.recorder.audio.c;
 import org.telegram.utils.recorder.audio.d;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class q40 {
     public static final bm2 H = new bm2((byte) 14);
@@ -33,7 +33,7 @@ public final class q40 {
     public final short c;
     public final m40 d;
     public final boolean e;
-    public final v37 f;
+    public final x37 f;
     public final vj2 g;
     public final x30 h;
     public d n;
@@ -73,7 +73,7 @@ public final class q40 {
         m40 m40Var = (m40) k40Var.d;
         this.d = m40Var;
         this.e = k40Var.a;
-        this.f = (v37) k40Var.e;
+        this.f = (x37) k40Var.e;
         this.g = (vj2) k40Var.f;
         x30 x30Var = new x30((l40) k40Var.g);
         this.h = x30Var;
@@ -106,9 +106,9 @@ public final class q40 {
                             if (n < j || n >= q40Var.s) {
                                 q40Var.A.k1(j);
                             }
-                            v37 v37Var = q40Var.f;
+                            x37 x37Var = q40Var.f;
                             q40Var.k();
-                            v37Var.getClass();
+                            x37Var.getClass();
                             q40Var.i.postDelayed(q40Var.E, 32L);
                             break;
                         }
@@ -145,9 +145,9 @@ public final class q40 {
                             if (n < j || n >= q40Var.s) {
                                 q40Var.A.k1(j);
                             }
-                            v37 v37Var = q40Var.f;
+                            x37 x37Var = q40Var.f;
                             q40Var.k();
-                            v37Var.getClass();
+                            x37Var.getClass();
                             q40Var.i.postDelayed(q40Var.E, 32L);
                             break;
                         }
@@ -162,7 +162,7 @@ public final class q40 {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             return;
         }
-        trb.b("AudioRecordingSession must be used on the main thread");
+        vrb.b("AudioRecordingSession must be used on the main thread");
     }
 
     public static long t(long j) {
@@ -231,7 +231,7 @@ public final class q40 {
             this.k.execute(new c40(this, n40Var, f, (byte) 1));
         }
         x30 x30Var = this.h;
-        StringBuilder o = dt8.o(j, "output generation started: id=", ", file=");
+        StringBuilder o = ft8.o(j, "output generation started: id=", ", file=");
         o.append(f.getName());
         x30Var.b(o.toString());
         return n40Var;
@@ -274,10 +274,10 @@ public final class q40 {
         if (n40Var != null) {
             this.k.execute(new f40(this, n40Var, exc));
         }
-        MediaController mediaController = ((du6) this.f.b).a;
+        MediaController mediaController = ((fu6) this.f.b).a;
         ConcurrentHashMap concurrentHashMap = MediaController.K1;
         cg4.e("AudioRecorderV2 failed", exc);
-        sv7.f(mediaController.g1).k(sv7.o2, Integer.valueOf(mediaController.f1));
+        uv7.f(mediaController.g1).k(uv7.o2, Integer.valueOf(mediaController.f1));
         mediaController.t(false);
         d dVar = this.n;
         if (dVar != null) {
@@ -368,8 +368,8 @@ public final class q40 {
             return;
         }
         this.h.b("recording rejected as too short: durationMs=" + k);
-        MediaController mediaController = ((du6) this.f.b).a;
-        sv7.f(mediaController.g1).k(sv7.u2, Integer.valueOf(mediaController.f1), Boolean.FALSE, Integer.valueOf((int) k));
+        MediaController mediaController = ((fu6) this.f.b).a;
+        uv7.f(mediaController.g1).k(uv7.u2, Integer.valueOf(mediaController.f1), Boolean.FALSE, Integer.valueOf((int) k));
         mediaController.t(false);
         l(2);
         u(10);
@@ -405,7 +405,7 @@ public final class q40 {
             return;
         }
         this.y = true;
-        StringBuilder p = dt8.p("session summary: terminal=", str, ", durationMs=");
+        StringBuilder p = ft8.p("session summary: terminal=", str, ", durationMs=");
         p.append(t(this.p + this.q));
         p.append(", generations=");
         p.append(this.t - 1);
@@ -413,33 +413,33 @@ public final class q40 {
     }
 
     public final void n() {
-        v37 v37Var = this.f;
+        x37 x37Var = this.f;
         p40 e = e();
-        v37Var.getClass();
+        x37Var.getClass();
         int i = e.a;
-        b40 b40Var = (b40) v37Var.c;
+        b40 b40Var = (b40) x37Var.c;
         int i2 = b40Var.f;
         b40Var.f = i;
         b40Var.g = i == 2 || i == 3 || i == 6;
         if (i == 3) {
-            if (!((b40) v37Var.c).h) {
+            if (!((b40) x37Var.c).h) {
                 if (i2 == 2) {
-                    MediaController mediaController = ((du6) v37Var.b).a;
+                    MediaController mediaController = ((fu6) x37Var.b).a;
                     if (!mediaController.z1) {
-                        sv7.f(mediaController.g1).k(sv7.n2, Integer.valueOf(mediaController.f1), Boolean.TRUE);
+                        uv7.f(mediaController.g1).k(uv7.n2, Integer.valueOf(mediaController.f1), Boolean.TRUE);
                     }
                 } else if (i2 == 6) {
-                    MediaController mediaController2 = ((du6) v37Var.b).a;
+                    MediaController mediaController2 = ((fu6) x37Var.b).a;
                     mediaController2.W(true);
-                    sv7.f(mediaController2.g1).k(sv7.r2, new Object[0]);
+                    uv7.f(mediaController2.g1).k(uv7.r2, new Object[0]);
                 }
             }
-            b40 b40Var2 = (b40) v37Var.c;
+            b40 b40Var2 = (b40) x37Var.c;
             if (b40Var2.h && (i == 3 || i == 5)) {
                 b40Var2.h = false;
                 b40Var2.b.i();
             }
-            b40 b40Var3 = (b40) v37Var.c;
+            b40 b40Var3 = (b40) x37Var.c;
             if (!b40Var3.j || b40Var3.h) {
                 return;
             }

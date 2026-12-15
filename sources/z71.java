@@ -12,15 +12,15 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class z71 extends FrameLayout implements xxb {
+public final class z71 extends FrameLayout implements zxb {
     public float[] E;
     public final /* synthetic */ l81 F;
     public final jo a;
     public final TextView[] b;
     public final RectF c;
-    public final oh6 d;
+    public final qh6 d;
     public Float e;
     public Float f;
     public final gn h;
@@ -37,7 +37,7 @@ public final class z71 extends FrameLayout implements xxb {
         this.F = l81Var;
         this.b = new TextView[3];
         this.c = new RectF();
-        this.d = new oh6();
+        this.d = new qh6();
         f73 f73Var = f73.h;
         this.h = new gn(450L, this, f73Var);
         this.n = new gn(450L, this, f73Var);
@@ -50,10 +50,10 @@ public final class z71 extends FrameLayout implements xxb {
         joVar.b(0.35f, 350L, f73Var);
         joVar.setTypeface(bm.o());
         joVar.setTextSize(bm.M(20.0f));
-        joVar.setText(ii6.M0(2131744376, null));
+        joVar.setText(ki6.M0(2131744376, null));
         joVar.setGravity(17);
-        gzb.U(joVar, eyb.A6, null);
-        addView(joVar, j3f.e(-2, 26, 49));
+        izb.U(joVar, gyb.A6, null);
+        addView(joVar, l3f.e(-2, 26, 49));
         int i = 0;
         while (i < 3) {
             this.b[i] = new TextView(context);
@@ -61,21 +61,21 @@ public final class z71 extends FrameLayout implements xxb {
             this.b[i].setGravity(17);
             this.b[i].setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
             if (i == 0) {
-                this.b[i].setText(ii6.M0(2131744375, null));
+                this.b[i].setText(ki6.M0(2131744375, null));
             } else if (i == 1) {
                 this.b[i].setAlpha(0.0f);
-                this.b[i].setText(ii6.M0(2131744373, null));
+                this.b[i].setText(ki6.M0(2131744373, null));
                 this.b[i].setVisibility(4);
             } else if (i == 2) {
-                this.b[i].setText(ii6.M0(2131744381, null));
+                this.b[i].setText(ki6.M0(2131744381, null));
                 this.b[i].setAlpha(0.0f);
                 this.b[i].setVisibility(4);
             }
-            gzb.X(this.b[i], eyb.v6, null);
-            addView(this.b[i], j3f.d(-2, -2.0f, 17, 0.0f, i == 2 ? 12.0f : -6.0f, 0.0f, 0.0f));
+            izb.X(this.b[i], gyb.v6, null);
+            addView(this.b[i], l3f.d(-2, -2.0f, 17, 0.0f, i == 2 ? 12.0f : -6.0f, 0.0f, 0.0f));
             i++;
         }
-        this.d.g(eyb.v0(null, eyb.t8, false), eyb.p1(0.2f, eyb.v0(null, eyb.v6, false)));
+        this.d.g(gyb.v0(null, gyb.t8, false), gyb.p1(0.2f, gyb.v0(null, gyb.v6, false)));
         this.d.k(4.0f);
         this.d.setCallback(this);
     }
@@ -104,19 +104,19 @@ public final class z71 extends FrameLayout implements xxb {
         canvas.drawPath(this.y, paint);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.t8));
+        hashSet.add(Integer.valueOf(gyb.t8));
     }
 
     public final void b(float f, float f2, boolean z) {
-        this.a.setText(z ? ii6.M0(2131744376, null) : ii6.M0(2131744382, null));
+        this.a.setText(z ? ki6.M0(2131744376, null) : ki6.M0(2131744382, null));
         if (z) {
             TextView[] textViewArr = this.b;
             if (f < 0.01f) {
-                textViewArr[1].setText(ii6.a0(null, null, 2131744372, l81.m0(f)));
+                textViewArr[1].setText(ki6.a0(null, null, 2131744372, l81.m0(f)));
             } else {
-                textViewArr[1].setText(ii6.a0(null, null, 2131744373, l81.m0(f)));
+                textViewArr[1].setText(ki6.a0(null, null, 2131744373, l81.m0(f)));
             }
             c(1);
         } else {
@@ -216,8 +216,8 @@ public final class z71 extends FrameLayout implements xxb {
         float e2 = gnVar.e(false, floatValue);
         Float f2 = this.f;
         float e3 = this.n.e(false, f2 == null ? 0.0f : f2.floatValue());
-        int i2 = eyb.t8;
-        int v0 = eyb.v0(null, i2, false);
+        int i2 = gyb.t8;
+        int v0 = gyb.v0(null, i2, false);
         Paint paint = this.s;
         paint.setColor(v0);
         paint.setAlpha((int) (paint.getAlpha() * alpha));
@@ -231,12 +231,12 @@ public final class z71 extends FrameLayout implements xxb {
             rectF = rectF3;
             a(bm.M(bm.X1(e, 1, 2)), bm.M(2.0f), canvas, paint, rectF2);
         }
-        oh6 oh6Var = this.d;
-        oh6Var.f(rectF);
-        oh6Var.setAlpha((int) (255.0f * alpha * e));
-        oh6Var.draw(canvas);
-        int i3 = eyb.b7;
-        int f4 = hp2.f(0.75f, eyb.v0(null, i3, false), eyb.v0(null, i2, false));
+        qh6 qh6Var = this.d;
+        qh6Var.f(rectF);
+        qh6Var.setAlpha((int) (255.0f * alpha * e));
+        qh6Var.draw(canvas);
+        int i3 = gyb.b7;
+        int f4 = hp2.f(0.75f, gyb.v0(null, i3, false), gyb.v0(null, i2, false));
         Paint paint2 = this.x;
         paint2.setColor(f4);
         paint2.setAlpha((int) (paint2.getAlpha() * alpha));
@@ -247,7 +247,7 @@ public final class z71 extends FrameLayout implements xxb {
         } else {
             i = i3;
         }
-        int v02 = eyb.v0(null, i, false);
+        int v02 = gyb.v0(null, i, false);
         Paint paint3 = this.w;
         paint3.setColor(v02);
         paint3.setAlpha((int) (paint3.getAlpha() * alpha));
@@ -280,12 +280,12 @@ public final class z71 extends FrameLayout implements xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         try {
-            oh6 oh6Var = this.d;
-            if (oh6Var != null) {
-                oh6Var.g(eyb.v0(null, eyb.t8, false), eyb.p1(0.2f, eyb.v0(null, eyb.v6, false)));
+            qh6 qh6Var = this.d;
+            if (qh6Var != null) {
+                qh6Var.g(gyb.v0(null, gyb.t8, false), gyb.p1(0.2f, gyb.v0(null, gyb.v6, false)));
                 invalidate();
             }
         } catch (Exception e) {

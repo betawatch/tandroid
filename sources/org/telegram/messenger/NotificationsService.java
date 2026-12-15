@@ -4,7 +4,7 @@ import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class NotificationsService extends Service {
     @Override // android.app.Service
@@ -21,7 +21,7 @@ public class NotificationsService extends Service {
     @Override // android.app.Service
     public final void onDestroy() {
         super.onDestroy();
-        if (mj7.f1().getBoolean("pushService", true)) {
+        if (oj7.f1().getBoolean("pushService", true)) {
             Intent intent = new Intent("org.telegram.start");
             intent.setPackage(getPackageName());
             sendBroadcast(intent);

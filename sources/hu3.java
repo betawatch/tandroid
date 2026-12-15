@@ -8,7 +8,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class hu3 implements Comparator, Parcelable {
     public static final Parcelable.Creator<hu3> CREATOR = new p41(15);
@@ -20,7 +20,7 @@ public final class hu3 implements Comparator, Parcelable {
     public hu3(Parcel parcel) {
         this.c = parcel.readString();
         gu3[] gu3VarArr = (gu3[]) parcel.createTypedArray(gu3.CREATOR);
-        String str = pmc.a;
+        String str = smc.a;
         this.a = gu3VarArr;
         this.d = gu3VarArr.length;
     }

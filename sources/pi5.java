@@ -1,48 +1,26 @@
 // default package
 
-import android.view.View;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pi5 implements qu4, vd, wz7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cj5 b;
+public final class pi5 extends eb6 {
+    public final /* synthetic */ qi5 O2;
 
-    public /* synthetic */ pi5(cj5 cj5Var, byte b) {
-        this.a = b;
-        this.b = cj5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pi5(qi5 qi5Var, qi5 qi5Var2, Activity activity, int i, int i2, cyb cybVar) {
+        super(i, i2, cybVar, activity, qi5Var2);
+        this.O2 = qi5Var;
     }
 
-    @Override // qu4
-    public final void a(int i) {
-        this.b.b.a(Math.min(i, r1.d0));
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        super.dismiss();
+        this.O2.C0 = false;
     }
 
-    @Override // vd
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        cj5 cj5Var = this.b;
-        switch (b) {
-            case 1:
-                cj5Var.t0();
-                break;
-            default:
-                cj5Var.finishFragment();
-                break;
-        }
-    }
-
-    @Override // wz7
-    public final pdd r1(View view, pdd pddVar) {
-        int i = bm.I0(pddVar, false).d;
-        cj5 cj5Var = this.b;
-        cj5Var.n0 = i;
-        p91 p91Var = cj5Var.G;
-        if (p91Var != null) {
-            p91Var.setPadding(0, 0, 0, i);
-        }
-        cj5Var.m0();
-        cj5Var.k0();
-        return pdd.b;
+    @Override // vy0
+    public final void i0() {
+        this.O2.C0 = false;
     }
 }

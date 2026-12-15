@@ -2,9 +2,9 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class pp2 extends hs5 {
+public final class pp2 extends js5 {
     public final String b;
     public final String c;
     public final String d;
@@ -33,7 +33,7 @@ public final class pp2 extends hs5 {
         return h + (str != null ? str.hashCode() : 0);
     }
 
-    @Override // hs5
+    @Override // js5
     public final String toString() {
         return this.a + ": language=" + this.b + ", description=" + this.c + ", text=" + this.d;
     }

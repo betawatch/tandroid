@@ -1,85 +1,58 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class gjb extends dg9 {
-    public final /* synthetic */ hjb c;
+public final class gjb extends FrameLayout {
+    public final Paint a;
+    public final gn b;
+    public final /* synthetic */ cyb c;
+    public final /* synthetic */ jjb d;
 
-    public gjb(hjb hjbVar) {
-        this.c = hjbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gjb(jjb jjbVar, Context context, cyb cybVar) {
+        super(context);
+        this.d = jjbVar;
+        this.c = cybVar;
+        this.a = new Paint(1);
+        this.b = new gn(this, 0L, 350L, f73.h);
     }
 
-    @Override // dg9
-    public final boolean D(fh9 fh9Var) {
-        return fh9Var.f == 2;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int u0 = gyb.u0(gyb.b5, this.c);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        jjb jjbVar = this.d;
+        float max = Math.max(0.0f, jjbVar.y0());
+        boolean z = max < ((float) bm.m);
+        gn gnVar = this.b;
+        float U1 = bm.U1(max, 0.0f, gnVar.d(z));
+        RectF rectF = bm.P;
+        rectF.set(jjbVar.s0, U1, getWidth() - jjbVar.s0, bm.M(14.0f) + getHeight());
+        float M = (1.0f - gnVar.c) * bm.M(14.0f);
+        canvas.drawRoundRect(rectF, M, M, paint);
+        jjbVar.m1.setTranslationY(Math.max(bm.M(8.0f) + bm.m, bm.M(14.0f) + U1));
+        canvas.save();
+        canvas.clipRect(jjbVar.s0, bm.M(14.0f) + bm.m, getWidth() - jjbVar.s0, getHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // jg9
-    public final int b() {
-        return this.c.i1.size() + 2;
-    }
-
-    @Override // jg9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float y = motionEvent.getY();
+        jjb jjbVar = this.d;
+        if (y >= jjbVar.y0()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        return i == 1 ? 1 : 2;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
-    @Override // jg9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(fh9 fh9Var, int i) {
-        boolean z;
-        hjb hjbVar = this.c;
-        int i2 = hjbVar.h1;
-        if (fh9Var.f == 2) {
-            akb akbVar = (akb) fh9Var.a;
-            akbVar.d(true, true);
-            TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) hjbVar.i1.get(i - 2);
-            boolean z2 = inputPeer instanceof TLRPC.TL_inputPeerSelf;
-            if (z2) {
-                akbVar.setUser(glc.h(i2).f());
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerUser) {
-                akbVar.setUser(mj7.s1(i2).X1(Long.valueOf(inputPeer.user_id)));
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
-                akbVar.a(0, mj7.s1(i2).M0(Long.valueOf(inputPeer.chat_id)));
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
-                akbVar.a(0, mj7.s1(i2).M0(Long.valueOf(inputPeer.channel_id)));
-            }
-            akbVar.f.setVisibility(8);
-            akbVar.h.setVisibility(0);
-            TLRPC.InputPeer inputPeer2 = hjbVar.j1;
-            if (inputPeer2 != null || i != 2) {
-                if ((inputPeer2 instanceof TLRPC.TL_inputPeerSelf ? glc.h(hjbVar.h1).e() : si3.m(inputPeer2)) != (z2 ? glc.h(hjbVar.h1).e() : si3.m(inputPeer))) {
-                    z = false;
-                    akbVar.c(z, false);
-                    akbVar.setDivider(i != b() - 1);
-                }
-            }
-            z = true;
-            akbVar.c(z, false);
-            akbVar.setDivider(i != b() - 1);
-        }
-    }
-
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        View view;
-        hjb hjbVar = this.c;
-        if (i == 0 || i == 1) {
-            view = new View(hjbVar.getContext());
-            view.setLayoutParams(new rg9(-1, i == 0 ? (bm.q.y + bm.m) - bm.M(306.0f) : bm.M(54.0f)));
-        } else {
-            view = new akb(hjbVar.getContext(), hjbVar.H0);
-        }
-        return new of9(view);
+        jjbVar.dismiss();
+        return true;
     }
 }

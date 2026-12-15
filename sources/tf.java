@@ -18,7 +18,7 @@ import org.telegram.tgnet.Vector;
 import org.telegram.ui.DataSettingsActivity;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class tf implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -50,21 +50,21 @@ public final /* synthetic */ class tf implements RequestDelegate {
             case 0:
                 k5 k5Var = (k5) obj;
                 if (tLObject instanceof TLRPC.Updates) {
-                    mj7.s1(k5Var.a).Z3((TLRPC.Updates) tLObject, false);
+                    oj7.s1(k5Var.a).Z3((TLRPC.Updates) tLObject, false);
                     return;
                 }
                 return;
             case 1:
-                bm.f3(new jy6((gt) obj, tL_error, tLObject, b6));
+                bm.f3(new ly6((gt) obj, tL_error, tLObject, b6));
                 return;
             case 2:
-                bm.f3(new jy6(obj, (Object) tL_error, (Object) tLObject, (byte) 14));
+                bm.f3(new ly6(obj, (Object) tL_error, (Object) tLObject, (byte) 14));
                 return;
             case 3:
                 bm.f3(new d40((zk0) obj, tLObject, b3));
                 return;
             case 4:
-                qba qbaVar = (qba) obj;
+                sba sbaVar = (sba) obj;
                 if (tLObject != null) {
                     TLRPC.TL_help_countriesList tL_help_countriesList = (TLRPC.TL_help_countriesList) tLObject;
                     HashMap hashMap = new HashMap();
@@ -87,7 +87,7 @@ public final /* synthetic */ class tf implements RequestDelegate {
                         }
                     }
                     if (Build.VERSION.SDK_INT >= 24) {
-                        Collator collator = Collator.getInstance(ii6.D0().y != null ? ii6.D0().y : Locale.getDefault());
+                        Collator collator = Collator.getInstance(ki6.D0().y != null ? ki6.D0().y : Locale.getDefault());
                         Objects.requireNonNull(collator);
                         waVar = new to0(collator, (byte) 0);
                     } else {
@@ -98,7 +98,7 @@ public final /* synthetic */ class tf implements RequestDelegate {
                     while (it.hasNext()) {
                         Collections.sort((List) it.next(), new uo0(waVar, (byte) 0));
                     }
-                    bm.f3(new jy6((Object) qbaVar, (Object) hashMap, (Object) arrayList, (byte) 20));
+                    bm.f3(new ly6((Object) sbaVar, (Object) hashMap, (Object) arrayList, (byte) 20));
                     return;
                 }
                 return;
@@ -117,7 +117,7 @@ public final /* synthetic */ class tf implements RequestDelegate {
                         }
                         if (!tL_help_country2.hidden || equalsIgnoreCase) {
                             if (equalsIgnoreCase) {
-                                String M0 = ii6.M0(2131750475, null);
+                                String M0 = ki6.M0(2131750475, null);
                                 tL_help_country2.default_name = M0;
                                 tL_help_country2.name = M0;
                             }
@@ -132,7 +132,7 @@ public final /* synthetic */ class tf implements RequestDelegate {
                         }
                     }
                     if (Build.VERSION.SDK_INT >= 24) {
-                        Collator collator2 = Collator.getInstance(ii6.D0().y != null ? ii6.D0().y : Locale.getDefault());
+                        Collator collator2 = Collator.getInstance(ki6.D0().y != null ? ki6.D0().y : Locale.getDefault());
                         Objects.requireNonNull(collator2);
                         waVar2 = new to0(collator2, (byte) 0);
                     } else {
@@ -143,7 +143,7 @@ public final /* synthetic */ class tf implements RequestDelegate {
                     while (it2.hasNext()) {
                         Collections.sort((List) it2.next(), new uo0(waVar2, (byte) 1));
                     }
-                    bm.f3(new jy6((Object) ah2Var, (Object) hashMap2, (Object) arrayList2, (byte) 22));
+                    bm.f3(new ly6((Object) ah2Var, (Object) hashMap2, (Object) arrayList2, (byte) 22));
                     return;
                 }
                 return;
@@ -202,9 +202,9 @@ public final /* synthetic */ class tf implements RequestDelegate {
                 bm.f3(new vj3((en3) obj, tLObject, (byte) 6));
                 return;
             case 19:
-                d6a d6aVar = (d6a) obj;
-                d6aVar.getClass();
-                bm.f3(new vj3(d6aVar, tLObject, b3));
+                f6a f6aVar = (f6a) obj;
+                f6aVar.getClass();
+                bm.f3(new vj3(f6aVar, tLObject, b3));
                 return;
             case 20:
                 CountDownLatch countDownLatch = (CountDownLatch) obj;
@@ -230,7 +230,7 @@ public final /* synthetic */ class tf implements RequestDelegate {
                     DictationAsr.g0();
                     DictationAsr.p();
                 } else {
-                    qs9.r(tL_error != null ? tL_error.text : null, new StringBuilder("Dictation: speech models: list failed: "));
+                    ss9.r(tL_error != null ? tL_error.text : null, new StringBuilder("Dictation: speech models: list failed: "));
                 }
                 synchronized (oq3.class) {
                     oq3.c = null;
@@ -342,7 +342,7 @@ public final /* synthetic */ class tf implements RequestDelegate {
                 }
                 return;
             default:
-                bm.f3(new xv2((smc) obj, tLObject, tL_error, (byte) 1));
+                bm.f3(new xv2((vmc) obj, tLObject, tL_error, (byte) 1));
                 return;
         }
     }

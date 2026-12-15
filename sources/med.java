@@ -1,43 +1,78 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class med {
-    public static final med c;
-    public static final med d;
-    public static final med e;
-    public static final med f;
-    public static final /* synthetic */ med[] h;
-    public static final /* synthetic */ j74 n;
-    public final char a;
-    public final char b;
+public abstract class med extends st2 {
+    public final bi0 k;
 
-    static {
-        med medVar = new med("OBJ", 0, '{', '}');
-        c = medVar;
-        med medVar2 = new med("LIST", 1, '[', ']');
-        d = medVar2;
-        med medVar3 = new med("MAP", 2, '{', '}');
-        e = medVar3;
-        med medVar4 = new med("POLY_OBJ", 3, '[', ']');
-        f = medVar4;
-        med[] medVarArr = {medVar, medVar2, medVar3, medVar4};
-        h = medVarArr;
-        n = new j74(medVarArr);
+    public med(bi0 bi0Var) {
+        this.k = bi0Var;
     }
 
-    public med(String str, int i, char c2, char c3) {
-        this.a = c2;
-        this.b = c3;
+    public void A(l2c l2cVar) {
+        n(new zo6(l2cVar, (byte) 0));
     }
 
-    public static med valueOf(String str) {
-        return (med) Enum.valueOf(med.class, str);
+    public void B() {
+        y(null, this.k);
     }
 
-    public static med[] values() {
-        return (med[]) h.clone();
+    @Override // bi0
+    public boolean a(nz6 nz6Var) {
+        return this.k.a(nz6Var);
+    }
+
+    @Override // bi0
+    public l2c h() {
+        return this.k.h();
+    }
+
+    @Override // bi0
+    public final nz6 i() {
+        return this.k.i();
+    }
+
+    @Override // bi0
+    public boolean j() {
+        return this.k.j();
+    }
+
+    @Override // bi0
+    public final void m(fdc fdcVar) {
+        this.j = smc.q(null);
+        B();
+    }
+
+    @Override // bi0
+    public void t(nz6 nz6Var) {
+        this.k.t(nz6Var);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // st2
+    public final c67 u(Integer num, c67 c67Var) {
+        return z(c67Var);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // st2
+    public final long v(long j, Integer num) {
+        return j;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // st2
+    public final int w(int i, Integer num) {
+        return i;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // st2
+    public final void x(Integer num, bi0 bi0Var, l2c l2cVar) {
+        A(l2cVar);
+    }
+
+    public c67 z(c67 c67Var) {
+        return c67Var;
     }
 }

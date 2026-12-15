@@ -1,45 +1,60 @@
 // default package
 
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.Build;
-import android.util.Log;
-import java.util.concurrent.TimeUnit;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class yac extends BroadcastReceiver {
-    public zac a;
-    public final /* synthetic */ zac b;
+public final /* synthetic */ class yac implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public yac(zac zacVar, zac zacVar2) {
-        this.b = zacVar;
-        this.a = zacVar2;
+    public /* synthetic */ yac(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+        this.g = obj6;
     }
 
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
-        }
-        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
-    }
-
-    @Override // android.content.BroadcastReceiver
-    public final synchronized void onReceive(Context context, Intent intent) {
-        zac zacVar = this.a;
-        if (zacVar == null) {
-            return;
-        }
-        if (zacVar.d()) {
-            if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-            }
-            zac zacVar2 = this.a;
-            zacVar2.d.e.schedule(zacVar2, 0L, TimeUnit.SECONDS);
-            context.unregisterReceiver(this);
-            this.a = null;
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        xac xacVar;
+        Void lambda$emulateSendNFT$23;
+        switch (this.a) {
+            case 0:
+                Context context = (Context) this.b;
+                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
+                mm7 mm7Var = (mm7) this.d;
+                jm4 jm4Var = (jm4) this.e;
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
+                sm4 sm4Var = (sm4) this.g;
+                synchronized (xac.class) {
+                    WeakReference weakReference = xac.d;
+                    xacVar = weakReference != null ? (xac) weakReference.get() : null;
+                    if (xacVar == null) {
+                        xac xacVar2 = new xac(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
+                        xacVar2.b();
+                        xac.d = new WeakReference(xacVar2);
+                        xacVar = xacVar2;
+                    }
+                }
+                return new zac(mm7Var, xacVar, new en9(jm4Var, firebaseMessaging, sm4Var), context, scheduledThreadPoolExecutor);
+            default:
+                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (vmc) this.g);
+                return lambda$emulateSendNFT$23;
         }
     }
 }

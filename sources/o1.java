@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.ui.Components.FragmentContextView;
 import org.telegram.ui.ExternalActionActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class o1 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -72,13 +72,13 @@ public final /* synthetic */ class o1 implements DialogInterface.OnDismissListen
             case 11:
                 sj1 sj1Var = (sj1) obj;
                 boolean g = sj1Var.w.g();
-                eb9 eb9Var = sj1Var.K;
+                gb9 gb9Var = sj1Var.K;
                 if (!g) {
-                    eb9Var.L(86);
+                    gb9Var.L(86);
                     sj1Var.h.d();
                     break;
                 } else {
-                    eb9Var.J(0, false, false);
+                    gb9Var.J(0, false, false);
                     break;
                 }
             case 12:
@@ -121,13 +121,13 @@ public final /* synthetic */ class o1 implements DialogInterface.OnDismissListen
             case 18:
                 fb2 fb2Var = (fb2) obj;
                 boolean g2 = fb2Var.s.g();
-                eb9 eb9Var2 = fb2Var.S0;
+                gb9 gb9Var2 = fb2Var.S0;
                 if (!g2) {
-                    eb9Var2.L(86);
+                    gb9Var2.L(86);
                     fb2Var.c0.e.d();
                     break;
                 } else {
-                    eb9Var2.J(0, false, false);
+                    gb9Var2.J(0, false, false);
                     break;
                 }
             case 19:
@@ -149,64 +149,64 @@ public final /* synthetic */ class o1 implements DialogInterface.OnDismissListen
                 ((FragmentContextView) obj).c(false);
                 break;
             case 23:
-                tb5 tb5Var = (tb5) obj;
-                if (!tb5Var.e) {
-                    tb5Var.e = true;
-                    f33 f33Var = tb5Var.h;
+                wb5 wb5Var = (wb5) obj;
+                if (!wb5Var.e) {
+                    wb5Var.e = true;
+                    f33 f33Var = wb5Var.h;
                     if (f33Var != null) {
                         f33Var.run();
                     }
-                    if (!tb5Var.f) {
-                        tb5Var.f = true;
-                        tb5Var.b.c();
+                    if (!wb5Var.f) {
+                        wb5Var.f = true;
+                        wb5Var.b.c();
                         break;
                     }
                 }
                 break;
             case 24:
-                hj5 hj5Var = (hj5) obj;
-                boolean g3 = hj5Var.M.g();
-                eb9 eb9Var3 = hj5Var.Q;
+                jj5 jj5Var = (jj5) obj;
+                boolean g3 = jj5Var.M.g();
+                gb9 gb9Var3 = jj5Var.Q;
                 if (!g3) {
-                    eb9Var3.L(86);
-                    hj5Var.f.d();
+                    gb9Var3.L(86);
+                    jj5Var.f.d();
                     break;
                 } else {
-                    eb9Var3.J(0, false, false);
+                    gb9Var3.J(0, false, false);
                     break;
                 }
             case 25:
-                cb6 cb6Var = (cb6) obj;
-                cb6Var.W1 = false;
-                cb6Var.o2.e0 = true;
-                cb6Var.v2.invalidate();
-                cb6Var.o2.invalidate();
+                eb6 eb6Var = (eb6) obj;
+                eb6Var.W1 = false;
+                eb6Var.o2.e0 = true;
+                eb6Var.v2.invalidate();
+                eb6Var.o2.invalidate();
                 break;
             case 26:
-                ym6 ym6Var = (ym6) obj;
-                eb9 eb9Var4 = ym6Var.K;
-                boolean g4 = ym6Var.N.g();
-                oj1 oj1Var = ym6Var.n;
+                an6 an6Var = (an6) obj;
+                gb9 gb9Var4 = an6Var.K;
+                boolean g4 = an6Var.N.g();
+                oj1 oj1Var = an6Var.n;
                 if (!g4) {
-                    oj1Var.setAnimation(eb9Var4);
-                    eb9Var4.L(86);
-                    oj1Var.setOnAnimationEndListener(new ml6(ym6Var, (byte) 2));
+                    oj1Var.setAnimation(gb9Var4);
+                    gb9Var4.L(86);
+                    oj1Var.setOnAnimationEndListener(new ol6(an6Var, (byte) 2));
                     oj1Var.d();
                     break;
                 } else {
-                    oj1Var.setAnimation(eb9Var4);
-                    eb9Var4.J(0, false, false);
-                    ym6Var.M = true;
+                    oj1Var.setAnimation(gb9Var4);
+                    gb9Var4.J(0, false, false);
+                    an6Var.M = true;
                     break;
                 }
             case 27:
-                ((k77) obj).s = null;
+                ((m77) obj).s = null;
                 break;
             case 28:
                 ((vy0) obj).dismiss();
                 break;
             default:
-                ((y8b) obj).run();
+                ((g8b) obj).run();
                 break;
         }
     }

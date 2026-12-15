@@ -80,62 +80,62 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, aj7, i7a, tpc, mg8, lk9 {
+public final class lp3 implements b69, ILocationServiceProvider, uw5, xw4, jm1, cj7, k7a, vpc, og8, nk9 {
     public final /* synthetic */ byte a;
     public Object b;
     public Object c;
     public Object d;
 
-    public lp3(wl4 wl4Var, hoc hocVar, wm7 wm7Var) {
-        gn7 gn7Var;
+    public lp3(wl4 wl4Var, koc kocVar, ym7 ym7Var) {
+        in7 in7Var;
         int i;
         int i2;
         this.a = (byte) 23;
         this.d = wl4Var;
         this.b = new ArrayList();
-        wm7 wm7Var2 = wm7Var;
+        ym7 ym7Var2 = ym7Var;
         int i3 = 0;
         int i4 = 0;
         while (true) {
-            gn7Var = gn7.n;
-            if (wm7Var2 == null) {
+            in7Var = in7.n;
+            if (ym7Var2 == null) {
                 break;
             }
-            int i5 = wm7Var2.c;
-            int i6 = i3 + wm7Var2.d;
-            wm7 wm7Var3 = wm7Var2.e;
+            int i5 = ym7Var2.c;
+            int i6 = i3 + ym7Var2.d;
+            ym7 ym7Var3 = ym7Var2.e;
             int i7 = i4;
-            gn7 gn7Var2 = wm7Var2.a;
-            boolean z = (gn7Var2 == gn7.h && wm7Var3 == null && i5 != 0) || !(wm7Var3 == null || i5 == wm7Var3.c);
+            in7 in7Var2 = ym7Var2.a;
+            boolean z = (in7Var2 == in7.h && ym7Var3 == null && i5 != 0) || !(ym7Var3 == null || i5 == ym7Var3.c);
             i = z ? 1 : i7;
-            if (wm7Var3 == null || wm7Var3.a != gn7Var2 || z) {
-                ((ArrayList) this.b).add(0, new xm7(this, gn7Var2, wm7Var2.b, i5, i6));
+            if (ym7Var3 == null || ym7Var3.a != in7Var2 || z) {
+                ((ArrayList) this.b).add(0, new zm7(this, in7Var2, ym7Var2.b, i5, i6));
                 i2 = 0;
             } else {
                 i2 = i6;
             }
             if (z) {
-                ((ArrayList) this.b).add(0, new xm7(this, gn7Var, wm7Var2.b, wm7Var2.c, 0));
+                ((ArrayList) this.b).add(0, new zm7(this, in7Var, ym7Var2.b, ym7Var2.c, 0));
             }
             i4 = i;
-            wm7Var2 = wm7Var3;
+            ym7Var2 = ym7Var3;
             i3 = i2;
         }
         int i8 = i4;
         boolean z2 = wl4Var.a;
         r74 r74Var = (r74) wl4Var.d;
         if (z2) {
-            xm7 xm7Var = (xm7) ((ArrayList) this.b).get(0);
-            if (xm7Var != null && xm7Var.a != gn7Var && i8 != 0) {
-                ((ArrayList) this.b).add(0, new xm7(this, gn7Var, 0, 0, 0));
+            zm7 zm7Var = (zm7) ((ArrayList) this.b).get(0);
+            if (zm7Var != null && zm7Var.a != in7Var && i8 != 0) {
+                ((ArrayList) this.b).add(0, new zm7(this, in7Var, 0, 0, 0));
             }
-            ((ArrayList) this.b).add(((xm7) ((ArrayList) this.b).get(0)).a == gn7Var ? 1 : 0, new xm7(this, gn7.s, 0, 0, 0));
+            ((ArrayList) this.b).add(((zm7) ((ArrayList) this.b).get(0)).a == in7Var ? 1 : 0, new zm7(this, in7.s, 0, 0, 0));
         }
-        int i9 = hocVar.a;
+        int i9 = kocVar.a;
         int i10 = 26;
-        int F = dt8.F(i9 <= 9 ? 1 : i9 <= 26 ? 2 : 3);
+        int F = ft8.F(i9 <= 9 ? 1 : i9 <= 26 ? 2 : 3);
         if (F == 0) {
             i10 = 9;
         } else if (F != 1) {
@@ -144,14 +144,14 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         } else {
             i = 10;
         }
-        int w = w(hocVar);
-        while (i9 < i10 && !l64.d(w, hoc.c(i9), r74Var)) {
+        int w = w(kocVar);
+        while (i9 < i10 && !l64.d(w, koc.c(i9), r74Var)) {
             i9++;
         }
-        while (i9 > i && l64.d(w, hoc.c(i9 - 1), r74Var)) {
+        while (i9 > i && l64.d(w, koc.c(i9 - 1), r74Var)) {
             i9--;
         }
-        this.c = hoc.c(i9);
+        this.c = koc.c(i9);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -280,14 +280,14 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
                 if (str6.contains("#") || str6.contains("*")) {
                     sb2.append(str6);
                 } else {
-                    sb2.append(wf8.g().f(str6));
+                    sb2.append(yf8.g().f(str6));
                 }
             }
             for (int i4 = i2; i4 < ((ArrayList) lp3Var.b).size(); i4++) {
                 if (sb2.length() > 0) {
                     sb2.append('\n');
                 }
-                sb2.append(wf8.g().f((String) ((ArrayList) lp3Var.b).get(i4)));
+                sb2.append(yf8.g().f((String) ((ArrayList) lp3Var.b).get(i4)));
             }
             if (!TextUtils.isEmpty((String) lp3Var.c)) {
                 if (sb2.length() > 0) {
@@ -330,7 +330,7 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
 
     public final String A() {
         if (!y()) {
-            h95.p();
+            j95.p();
             return null;
         }
         String str = (String) this.c;
@@ -349,8 +349,8 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         String str = cc0Var.a;
         adler32.update(str.getBytes(Charset.forName("UTF-8")));
         ByteBuffer allocate = ByteBuffer.allocate(4);
-        nv8 nv8Var = cc0Var.c;
-        adler32.update(allocate.putInt(ov8.a(nv8Var)).array());
+        pv8 pv8Var = cc0Var.c;
+        adler32.update(allocate.putInt(qv8.a(pv8Var)).array());
         byte[] bArr = cc0Var.b;
         if (bArr != null) {
             adler32.update(bArr);
@@ -366,36 +366,36 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
                 int i2 = next.getExtras().getInt("attemptNumber");
                 if (next.getId() == value) {
                     if (i2 >= i) {
-                        b4f.a(cc0Var, "JobInfoScheduler", "Upload for context %s is already scheduled. Returning...");
+                        d4f.a(cc0Var, "JobInfoScheduler", "Upload for context %s is already scheduled. Returning...");
                         return;
                     }
                 }
             }
         }
-        Cursor rawQuery = ((b1a) this.c).a().rawQuery("SELECT next_request_ms FROM transport_contexts WHERE backend_name = ? and priority = ?", new String[]{str, String.valueOf(ov8.a(nv8Var))});
+        Cursor rawQuery = ((d1a) this.c).a().rawQuery("SELECT next_request_ms FROM transport_contexts WHERE backend_name = ? and priority = ?", new String[]{str, String.valueOf(qv8.a(pv8Var))});
         try {
             Long valueOf = rawQuery.moveToNext() ? Long.valueOf(rawQuery.getLong(0)) : 0L;
             rawQuery.close();
             long longValue = valueOf.longValue();
             JobInfo.Builder builder = new JobInfo.Builder(value, componentName);
-            builder.setMinimumLatency(ub0Var.a(nv8Var, longValue, i));
-            Set set = ((vb0) ub0Var.b.get(nv8Var)).c;
+            builder.setMinimumLatency(ub0Var.a(pv8Var, longValue, i));
+            Set set = ((vb0) ub0Var.b.get(pv8Var)).c;
             Long l = valueOf;
-            if (set.contains(c3a.a)) {
+            if (set.contains(e3a.a)) {
                 builder.setRequiredNetworkType(2);
             } else {
                 builder.setRequiredNetworkType(1);
             }
-            if (set.contains(c3a.c)) {
+            if (set.contains(e3a.c)) {
                 builder.setRequiresCharging(true);
             }
-            if (set.contains(c3a.b)) {
+            if (set.contains(e3a.b)) {
                 builder.setRequiresDeviceIdle(true);
             }
             PersistableBundle persistableBundle = new PersistableBundle();
             persistableBundle.putInt("attemptNumber", i);
             persistableBundle.putString("backendName", str);
-            persistableBundle.putInt("priority", ov8.a(nv8Var));
+            persistableBundle.putInt("priority", qv8.a(pv8Var));
             if (bArr != null) {
                 c = 0;
                 persistableBundle.putString("extras", Base64.encodeToString(bArr, 0));
@@ -404,7 +404,7 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
             }
             builder.setExtras(persistableBundle);
             Integer valueOf2 = Integer.valueOf(value);
-            Long valueOf3 = Long.valueOf(ub0Var.a(nv8Var, longValue, i));
+            Long valueOf3 = Long.valueOf(ub0Var.a(pv8Var, longValue, i));
             Integer valueOf4 = Integer.valueOf(i);
             Object[] objArr = new Object[5];
             objArr[c] = cc0Var;
@@ -412,7 +412,7 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
             objArr[2] = valueOf3;
             objArr[3] = l;
             objArr[4] = valueOf4;
-            String c2 = b4f.c("JobInfoScheduler");
+            String c2 = d4f.c("JobInfoScheduler");
             if (Log.isLoggable(c2, 3)) {
                 Log.d(c2, String.format("Scheduling upload for context %s with jobId=%d in %dms(Backend next call timestamp %d). Attempt %d", objArr));
             }
@@ -423,23 +423,23 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         }
     }
 
-    @Override // aj7
+    @Override // cj7
     public final void a() {
         ((lr1) this.b).c(false);
         ((e) this.c).presentFragment(new gw1((Bundle) this.d));
     }
 
-    @Override // i7a
-    public final void b(t68 t68Var) {
+    @Override // k7a
+    public final void b(v68 v68Var) {
         long d;
-        ((e3c) this.c).getClass();
-        String str = pmc.a;
-        e3c e3cVar = (e3c) this.c;
-        synchronized (e3cVar) {
-            long j = e3cVar.c;
-            d = j != -9223372036854775807L ? j + e3cVar.b : e3cVar.d();
+        ((g3c) this.c).getClass();
+        String str = smc.a;
+        g3c g3cVar = (g3c) this.c;
+        synchronized (g3cVar) {
+            long j = g3cVar.c;
+            d = j != -9223372036854775807L ? j + g3cVar.b : g3cVar.d();
         }
-        long e = ((e3c) this.c).e();
+        long e = ((g3c) this.c).e();
         if (d == -9223372036854775807L || e == -9223372036854775807L) {
             return;
         }
@@ -449,34 +449,34 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
             a.x = e;
             is4 is4Var2 = new is4(a);
             this.b = is4Var2;
-            ((fcc) this.d).g(is4Var2);
+            ((hcc) this.d).g(is4Var2);
         }
-        int a2 = t68Var.a();
-        ((fcc) this.d).e(a2, t68Var);
-        ((fcc) this.d).a(d, 1, a2, 0, null);
+        int a2 = v68Var.a();
+        ((hcc) this.d).e(a2, v68Var);
+        ((hcc) this.d).a(d, 1, a2, 0, null);
     }
 
-    @Override // i7a
-    public final void c(e3c e3cVar, eb4 eb4Var, vgc vgcVar) {
-        this.c = e3cVar;
-        vgcVar.a();
-        vgcVar.b();
-        fcc m0 = eb4Var.m0(vgcVar.d, 5);
+    @Override // k7a
+    public final void c(g3c g3cVar, eb4 eb4Var, xgc xgcVar) {
+        this.c = g3cVar;
+        xgcVar.a();
+        xgcVar.b();
+        hcc m0 = eb4Var.m0(xgcVar.d, 5);
         this.d = m0;
         m0.g((is4) this.b);
     }
 
     @Override // org.telegram.messenger.ILocationServiceProvider
-    public final void checkLocationSettings(aq5 aq5Var, fw2 fw2Var) {
+    public final void checkLocationSettings(cq5 cq5Var, fw2 fw2Var) {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(((p65) aq5Var).a);
+        arrayList.add(((r65) cq5Var).a);
         qe4 qe4Var = (qe4) this.c;
-        hk6 hk6Var = new hk6(arrayList, false, false);
+        jk6 jk6Var = new jk6(arrayList, false, false);
         qe4Var.getClass();
-        aub b = bub.b();
-        b.a = new cjd((Object) hk6Var, (byte) 4);
+        dub b = eub.b();
+        b.a = new ejd((Object) jk6Var, (byte) 4);
         b.d = (char) 2426;
-        qe4Var.e(0, b.a()).addOnCompleteListener(new m65(fw2Var, (byte) 1));
+        qe4Var.e(0, b.a()).addOnCompleteListener(new o65(fw2Var, (byte) 1));
     }
 
     @Override // org.telegram.messenger.ILocationServiceProvider
@@ -484,44 +484,44 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         return b.b.hasServices();
     }
 
-    @Override // lk9
+    @Override // nk9
     public final void d() {
-        zmc zmcVar;
+        cnc cncVar;
         boolean[] zArr = (boolean[]) this.b;
         byte b = 1;
-        if (!zArr[0] && (zmcVar = (zmc) this.c) != null) {
+        if (!zArr[0] && (cncVar = (cnc) this.c) != null) {
             zArr[0] = true;
-            zmcVar.a(Boolean.TRUE);
+            cncVar.a(Boolean.TRUE);
         }
         bm.g3(new i((m41) this.d, b), 200L);
     }
 
-    @Override // sw5
+    @Override // uw5
     public final Uri e() {
         return (Uri) this.b;
     }
 
-    @Override // mg8
+    @Override // og8
     public final void f(ArrayList arrayList) {
-        String str = !arrayList.isEmpty() ? ((qga) arrayList.get(0)).c : null;
+        String str = !arrayList.isEmpty() ? ((sga) arrayList.get(0)).c : null;
         if (str == null) {
             return;
         }
-        Utilities.e.b(new gy8((Object) str, this.b, this.c, this.d, (byte) 8));
+        Utilities.e.b(new iy8((Object) str, this.b, this.c, this.d, (byte) 8));
     }
 
-    @Override // a69
+    @Override // c69
     public final Object get() {
-        Context context = (Context) ((yw5) this.b).a;
-        d03 d03Var = (d03) ((yw5) this.c).a;
-        via viaVar = (via) ((z59) this.d).get();
+        Context context = (Context) ((ax5) this.b).a;
+        d03 d03Var = (d03) ((ax5) this.c).a;
+        xia xiaVar = (xia) ((b69) this.d).get();
         context.getClass();
         d03Var.getClass();
-        viaVar.getClass();
-        return in4.a(viaVar, new lx8((Object) new a2((Object) viaVar, (byte) 4), (byte) 7), xpe.a(d03Var), new hn4(context, (byte) 1));
+        xiaVar.getClass();
+        return in4.a(xiaVar, new nx8((Object) new a2((Object) xiaVar, (byte) 4), (byte) 7), zpe.a(d03Var), new hn4(context, (byte) 1));
     }
 
-    @Override // sw5
+    @Override // uw5
     public final ClipDescription getDescription() {
         return (ClipDescription) this.c;
     }
@@ -530,69 +530,69 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
     public final void getLastLocation(fw2 fw2Var) {
         qe4 qe4Var = (qe4) this.b;
         qe4Var.getClass();
-        aub b = bub.b();
-        b.a = wle.d;
+        dub b = eub.b();
+        b.a = yle.d;
         b.d = (char) 2414;
-        qe4Var.e(0, b.a()).addOnCompleteListener(new m65(fw2Var, (byte) 0));
+        qe4Var.e(0, b.a()).addOnCompleteListener(new o65(fw2Var, (byte) 0));
     }
 
-    @Override // sw5
+    @Override // uw5
     public final Uri i() {
         return (Uri) this.d;
     }
 
     @Override // org.telegram.messenger.ILocationServiceProvider
     public final void init(Context context) {
-        ap apVar = gk6.a;
+        ap apVar = ik6.a;
         ap apVar2 = qe4.r;
-        c65 c65Var = c65.c;
+        e65 e65Var = e65.c;
         wo woVar = xo.g;
-        this.b = new qe4(context, apVar2, woVar, c65Var);
-        this.c = new qe4(context, apVar2, woVar, c65Var);
+        this.b = new qe4(context, apVar2, woVar, e65Var);
+        this.c = new qe4(context, apVar2, woVar, e65Var);
     }
 
-    @Override // sw5
+    @Override // uw5
     public final Object j() {
         return null;
     }
 
-    @Override // vw4
+    @Override // xw4
     public final void l(Throwable th) {
-        v47 v47Var = (v47) this.d;
-        pt ptVar = v47Var.h;
-        w47 w47Var = (w47) this.b;
-        v47Var.i.remove(w47Var);
+        x47 x47Var = (x47) this.d;
+        pt ptVar = x47Var.h;
+        y47 y47Var = (y47) this.b;
+        x47Var.i.remove(y47Var);
     }
 
-    @Override // aj7
+    @Override // cj7
     public final void m(boolean z) {
         ((lr1) this.b).c(false);
         ((e) this.c).presentFragment(new gw1((Bundle) this.d));
     }
 
     public final void o() {
-        w37 w37Var = (w37) this.b;
-        if (w37Var != null) {
-            int i = ((w55) this.d).n.d;
-            j37 j37Var = (j37) w37Var.b;
-            j37Var.getClass();
+        y37 y37Var = (y37) this.b;
+        if (y37Var != null) {
+            int i = ((y55) this.d).n.d;
+            l37 l37Var = (l37) y37Var.b;
+            l37Var.getClass();
             AudioAttributes.Builder builder = new AudioAttributes.Builder();
             builder.setLegacyStreamType(i);
-            j37Var.a.setPlaybackToLocal(builder.build());
+            l37Var.a.setPlaybackToLocal(builder.build());
             this.c = null;
         }
     }
 
     @Override // org.telegram.messenger.ILocationServiceProvider
-    public final aq5 onCreateLocationRequest() {
-        LocationRequest locationRequest = new LocationRequest(sv7.m1, 3600000L, 600000L, 0L, Long.MAX_VALUE, Long.MAX_VALUE, ConnectionsManager.DEFAULT_DATACENTER_ID, 0.0f, true, 3600000L, 0, 0, null, false, new WorkSource(), null);
-        p65 p65Var = new p65();
-        p65Var.a = locationRequest;
-        return p65Var;
+    public final cq5 onCreateLocationRequest() {
+        LocationRequest locationRequest = new LocationRequest(uv7.m1, 3600000L, 600000L, 0L, Long.MAX_VALUE, Long.MAX_VALUE, ConnectionsManager.DEFAULT_DATACENTER_ID, 0.0f, true, 3600000L, 0, 0, null, false, new WorkSource(), null);
+        r65 r65Var = new r65();
+        r65Var.a = locationRequest;
+        return r65Var;
     }
 
     @Override // org.telegram.messenger.ILocationServiceProvider
-    public final bq5 onCreateLocationServicesAPI(Context context, xp5 xp5Var, final yp5 yp5Var) {
+    public final dq5 onCreateLocationServicesAPI(Context context, zp5 zp5Var, final aq5 aq5Var) {
         List list;
         Context context2 = a.b;
         HashSet hashSet = new HashSet();
@@ -600,16 +600,16 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         boolean z = false;
         pt ptVar = new pt(0);
         pt ptVar2 = new pt(0);
-        Object obj = e65.d;
-        by5 by5Var = fid.a;
+        Object obj = g65.d;
+        dy5 dy5Var = hid.a;
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         Looper mainLooper = context2.getMainLooper();
         String packageName = context2.getPackageName();
         String name = context2.getClass().getName();
-        ap apVar = gk6.a;
-        l7f.i(apVar, "Api must not be null");
-        bq5 bq5Var = null;
+        ap apVar = ik6.a;
+        n7f.i(apVar, "Api must not be null");
+        dq5 dq5Var = null;
         ptVar2.put(apVar, null);
         switch (apVar.a.a) {
             case 9:
@@ -621,29 +621,29 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         }
         hashSet2.addAll(list);
         hashSet.addAll(list);
-        arrayList.add(new o65(xp5Var));
-        arrayList2.add(new h65() { // from class: l65
-            @Override // h65
+        arrayList.add(new q65(zp5Var));
+        arrayList2.add(new j65() { // from class: n65
+            @Override // j65
             public final void onConnectionFailed(mv2 mv2Var) {
-                ck6 ck6Var = (ck6) yp5.this;
-                if (ck6Var.M) {
+                ek6 ek6Var = (ek6) aq5.this;
+                if (ek6Var.M) {
                     return;
                 }
-                ck6Var.L = Boolean.FALSE;
-                if (ck6Var.E) {
-                    ck6Var.E = false;
-                    ck6Var.p();
+                ek6Var.L = Boolean.FALSE;
+                if (ek6Var.E) {
+                    ek6Var.E = false;
+                    ek6Var.p();
                 }
             }
         });
         boolean z2 = true;
-        l7f.a("must call addApi() to add at least one API", !ptVar2.isEmpty());
-        lua luaVar = lua.a;
-        ap apVar2 = fid.b;
+        n7f.a("must call addApi() to add at least one API", !ptVar2.isEmpty());
+        nua nuaVar = nua.a;
+        ap apVar2 = hid.b;
         if (ptVar2.containsKey(apVar2)) {
-            luaVar = (lua) ptVar2.get(apVar2);
+            nuaVar = (nua) ptVar2.get(apVar2);
         }
-        hh4 hh4Var = new hh4(hashSet, ptVar, packageName, name, luaVar);
+        hh4 hh4Var = new hh4(hashSet, ptVar, packageName, name, nuaVar);
         Map map = (Map) hh4Var.d;
         pt ptVar3 = new pt(0);
         pt ptVar4 = new pt(0);
@@ -657,45 +657,45 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
                 pt ptVar5 = ptVar3;
                 pt ptVar6 = ptVar4;
                 ap apVar4 = apVar3;
-                bq5 bq5Var2 = bq5Var;
+                dq5 dq5Var2 = dq5Var;
                 Looper looper = mainLooper;
                 if (apVar4 != null) {
                     boolean equals = hashSet.equals(hashSet2);
                     String str = apVar4.c;
                     if (!equals) {
-                        trb.b(jo4.x("Must not set scopes in GoogleApiClient.Builder when using ", str, ". Set account in GoogleSignInOptions.Builder instead."));
-                        return bq5Var2;
+                        vrb.b(jo4.x("Must not set scopes in GoogleApiClient.Builder when using ", str, ". Set account in GoogleSignInOptions.Builder instead."));
+                        return dq5Var2;
                     }
                 }
-                ehd ehdVar = new ehd(context2, new ReentrantLock(), looper, hh4Var2, ptVar5, arrayList, arrayList2, ptVar6, ehd.i(ptVar6.values(), true), arrayList3);
-                Set set = i65.a;
+                ghd ghdVar = new ghd(context2, new ReentrantLock(), looper, hh4Var2, ptVar5, arrayList, arrayList2, ptVar6, ghd.i(ptVar6.values(), true), arrayList3);
+                Set set = k65.a;
                 synchronized (set) {
-                    set.add(ehdVar);
+                    set.add(ghdVar);
                 }
                 yl4 yl4Var = new yl4((byte) 6, false);
-                yl4Var.b = ehdVar;
+                yl4Var.b = ghdVar;
                 return yl4Var;
             }
-            bq5 bq5Var3 = bq5Var;
+            dq5 dq5Var3 = dq5Var;
             ap apVar5 = (ap) mtVar.next();
             Object obj2 = ptVar2.get(apVar5);
             boolean z3 = map.get(apVar5) != null ? z2 : z;
             ptVar3.put(apVar5, Boolean.valueOf(z3));
             pt ptVar7 = ptVar4;
-            ajd ajdVar = new ajd(apVar5, z3);
-            arrayList3.add(ajdVar);
+            cjd cjdVar = new cjd(apVar5, z3);
+            arrayList3.add(cjdVar);
             Map map2 = map;
             hh4 hh4Var3 = hh4Var;
             Looper looper2 = mainLooper;
             ap apVar6 = apVar3;
             pt ptVar8 = ptVar3;
             pt ptVar9 = ptVar2;
-            z55 a = apVar5.a.a(context2, looper2, hh4Var3, obj2, ajdVar, ajdVar);
+            b65 a = apVar5.a.a(context2, looper2, hh4Var3, obj2, cjdVar, cjdVar);
             ptVar7.put(apVar5.b, a);
-            z55 z55Var = a;
-            z55Var.getClass();
-            if (!(z55Var instanceof tjd)) {
-                bq5Var = bq5Var3;
+            b65 b65Var = a;
+            b65Var.getClass();
+            if (!(b65Var instanceof vjd)) {
+                dq5Var = dq5Var3;
                 mainLooper = looper2;
                 hh4Var = hh4Var3;
                 ptVar4 = ptVar7;
@@ -708,8 +708,8 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
                 if (apVar6 != null) {
                     String str2 = apVar5.c;
                     String str3 = apVar6.c;
-                    trb.b(e37.o(str2, " cannot be used with ", str3, new StringBuilder(str2.length() + 21 + str3.length())));
-                    return bq5Var3;
+                    vrb.b(g37.o(str2, " cannot be used with ", str3, new StringBuilder(str2.length() + 21 + str3.length())));
+                    return dq5Var3;
                 }
                 mainLooper = looper2;
                 hh4Var = hh4Var3;
@@ -719,150 +719,150 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
                 ptVar3 = ptVar8;
                 z = false;
                 z2 = true;
-                bq5Var = bq5Var3;
+                dq5Var = dq5Var3;
             }
             ptVar2 = ptVar9;
         }
     }
 
-    @Override // tpc
-    public final void onError(vpc vpcVar, Exception exc) {
-        gkb gkbVar = ((kv8) this.d).O;
-        if (gkbVar != null) {
-            gkbVar.run();
+    @Override // vpc
+    public final void onError(xpc xpcVar, Exception exc) {
+        ikb ikbVar = ((mv8) this.d).O;
+        if (ikbVar != null) {
+            ikbVar.run();
         }
     }
 
-    @Override // tpc
+    @Override // vpc
     public final void onRenderedFirstFrame() {
-        gib gibVar = (gib) this.b;
+        iib iibVar = (iib) this.b;
         Runnable[] runnableArr = (Runnable[]) this.c;
-        kv8 kv8Var = (kv8) this.d;
-        v10 v10Var = kv8Var.I;
+        mv8 mv8Var = (mv8) this.d;
+        v10 v10Var = mv8Var.I;
         if (v10Var != null && v10Var.g) {
-            int i = kv8Var.f;
-            int i2 = kv8Var.h;
+            int i = mv8Var.f;
+            int i2 = mv8Var.h;
             v10Var.d = true;
             v10Var.e = i;
             v10Var.f = i2;
-            hy4 hy4Var = (hy4) v10Var.c;
-            if (hy4Var != null) {
-                hy4Var.a(Integer.valueOf(i), Integer.valueOf(v10Var.f));
+            jy4 jy4Var = (jy4) v10Var.c;
+            if (jy4Var != null) {
+                jy4Var.a(Integer.valueOf(i), Integer.valueOf(v10Var.f));
             }
         }
         Runnable runnable = runnableArr[0];
         if (runnable == null) {
-            voc vocVar = kv8Var.n;
-            if (vocVar != null) {
+            xoc xocVar = mv8Var.n;
+            if (xocVar != null) {
                 if (v10Var == null || !v10Var.g) {
-                    vocVar.animate().alpha(1.0f).setDuration(180L).withEndAction(new fl8((Object) this, (Object) gibVar, (byte) 11)).start();
+                    xocVar.animate().alpha(1.0f).setDuration(180L).withEndAction(new hl8((Object) this, (Object) iibVar, (byte) 11)).start();
                     return;
                 }
                 return;
             }
             return;
         }
-        kv8Var.post(runnable);
+        mv8Var.post(runnable);
         runnableArr[0] = null;
-        Bitmap bitmap = kv8Var.a;
+        Bitmap bitmap = mv8Var.a;
         if (bitmap != null) {
             bitmap.recycle();
-            if (gibVar.M0 == kv8Var.a) {
-                gibVar.M0 = null;
+            if (iibVar.M0 == mv8Var.a) {
+                iibVar.M0 = null;
             }
-            kv8Var.a = null;
-            kv8Var.invalidate();
+            mv8Var.a = null;
+            mv8Var.invalidate();
         }
     }
 
-    @Override // tpc
+    @Override // vpc
     public final void onStateChanged(boolean z, int i) {
-        kv8 kv8Var = (kv8) this.d;
-        vpc vpcVar = kv8Var.e;
-        if (vpcVar == null) {
+        mv8 mv8Var = (mv8) this.d;
+        xpc xpcVar = mv8Var.e;
+        if (xpcVar == null) {
             return;
         }
-        boolean c0 = vpcVar.c0();
-        iv8 iv8Var = kv8Var.L;
+        boolean c0 = xpcVar.c0();
+        kv8 kv8Var = mv8Var.L;
         if (c0) {
-            bm.f3(iv8Var);
+            bm.f3(kv8Var);
         } else {
-            bm.r(iv8Var);
+            bm.r(kv8Var);
         }
     }
 
-    @Override // vw4
+    @Override // xw4
     public final void onSuccess(Object obj) {
-        z27 z27Var = (z27) obj;
-        List list = (List) ((v47) this.d).i.remove((w47) this.b);
-        if (((v47) this.d).j.i() || z27Var == null) {
+        b37 b37Var = (b37) obj;
+        List list = (List) ((x47) this.d).i.remove((y47) this.b);
+        if (((x47) this.d).j.i() || b37Var == null) {
             return;
         }
-        w37 w37Var = ((v47) this.d).g;
-        b37 b37Var = (b37) this.c;
-        w37Var.d(b37Var.a, b37Var, z27Var.a, z27Var.b);
-        e47 e47Var = ((v47) this.d).j;
-        b37 b37Var2 = (b37) this.c;
-        if (!e47Var.x || !e47.j(b37Var2)) {
-            e47Var.e.getClass();
+        y37 y37Var = ((x47) this.d).g;
+        d37 d37Var = (d37) this.c;
+        y37Var.d(d37Var.a, d37Var, b37Var.a, b37Var.b);
+        g47 g47Var = ((x47) this.d).j;
+        d37 d37Var2 = (d37) this.c;
+        if (!g47Var.x || !g47.j(d37Var2)) {
+            g47Var.e.getClass();
         }
-        v47 v47Var = (v47) this.d;
-        d1 d1Var = v47Var.m;
-        b37 b37Var3 = (b37) this.c;
-        long j = v47Var.t;
-        d1Var.removeMessages(1001, b37Var3);
-        d1Var.sendMessageDelayed(d1Var.obtainMessage(1001, b37Var3), j);
+        x47 x47Var = (x47) this.d;
+        d1 d1Var = x47Var.m;
+        d37 d37Var3 = (d37) this.c;
+        long j = x47Var.t;
+        d1Var.removeMessages(1001, d37Var3);
+        d1Var.sendMessageDelayed(d1Var.obtainMessage(1001, d37Var3), j);
         if (list != null) {
             Iterator it = list.iterator();
             while (it.hasNext()) {
                 try {
-                    ((u47) it.next()).a((b37) this.c);
+                    ((w47) it.next()).a((d37) this.c);
                 } catch (RemoteException e) {
-                    lqd.g("MediaSessionLegacyStub", "Exception in " + ((b37) this.c), e);
+                    nqd.g("MediaSessionLegacyStub", "Exception in " + ((d37) this.c), e);
                 }
             }
         }
     }
 
-    @Override // tpc
+    @Override // vpc
     public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
         return false;
     }
 
-    @Override // tpc
+    @Override // vpc
     public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        ((kv8) this.d).h();
+        ((mv8) this.d).h();
     }
 
-    @Override // tpc
+    @Override // vpc
     public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        kv8 kv8Var = (kv8) this.d;
-        gib gibVar = (gib) this.b;
-        if (gibVar != null) {
-            fib V = kv8Var.e.V(gibVar.d1);
-            gibVar.d1 = V;
-            voc vocVar = kv8Var.n;
-            if (vocVar != null) {
-                vocVar.setHDRInfo(V);
+        mv8 mv8Var = (mv8) this.d;
+        iib iibVar = (iib) this.b;
+        if (iibVar != null) {
+            hib V = mv8Var.e.V(iibVar.d1);
+            iibVar.d1 = V;
+            xoc xocVar = mv8Var.n;
+            if (xocVar != null) {
+                xocVar.setHDRInfo(V);
             }
         }
         int i4 = (int) (i * f);
-        kv8Var.f = i4;
+        mv8Var.f = i4;
         int i5 = (int) (i2 * f);
-        kv8Var.h = i5;
-        if (gibVar != null && (gibVar.k0 != i4 || gibVar.l0 != i5)) {
-            gibVar.k0 = i4;
-            gibVar.l0 = i5;
-            gibVar.z();
+        mv8Var.h = i5;
+        if (iibVar != null && (iibVar.k0 != i4 || iibVar.l0 != i5)) {
+            iibVar.k0 = i4;
+            iibVar.l0 = i5;
+            iibVar.z();
         }
-        kv8Var.a();
-        voc vocVar2 = kv8Var.n;
-        if (vocVar2 != null) {
-            int i6 = kv8Var.f;
-            int i7 = kv8Var.h;
-            vocVar2.d = i6;
-            vocVar2.e = i7;
-            sj4 sj4Var = vocVar2.b;
+        mv8Var.a();
+        xoc xocVar2 = mv8Var.n;
+        if (xocVar2 != null) {
+            int i6 = mv8Var.f;
+            int i7 = mv8Var.h;
+            xocVar2.d = i6;
+            xocVar2.e = i7;
+            sj4 sj4Var = xocVar2.b;
             if (sj4Var != null) {
                 sj4Var.postRunnable(new oj4(sj4Var, i6, i7, (byte) 0));
             }
@@ -906,9 +906,9 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         canvas.drawRect(rectF, paintArr[i]);
     }
 
-    public final zo5 r() {
+    public final bp5 r() {
         HttpsURLConnection httpsURLConnection;
-        w37.w();
+        y37.w();
         InputStream inputStream = null;
         String sb = null;
         inputStream = null;
@@ -958,7 +958,7 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
                     inputStream2.close();
                 }
                 httpsURLConnection.disconnect();
-                return new zo5(responseCode, sb);
+                return new bp5(responseCode, sb);
             } catch (Throwable th2) {
                 th = th2;
             }
@@ -969,30 +969,30 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
     }
 
     @Override // org.telegram.messenger.ILocationServiceProvider
-    public final synchronized void removeLocationUpdates(zp5 zp5Var) {
-        n65 n65Var = (n65) ((HashMap) this.d).remove(zp5Var);
-        if (n65Var != null) {
+    public final synchronized void removeLocationUpdates(bq5 bq5Var) {
+        p65 p65Var = (p65) ((HashMap) this.d).remove(bq5Var);
+        if (p65Var != null) {
             qe4 qe4Var = (qe4) this.b;
             qe4Var.getClass();
-            String simpleName = n65.class.getSimpleName();
-            l7f.g(simpleName, "Listener type must not be empty");
-            qe4Var.c(new pe6(n65Var, simpleName), 2418).continueWith(nr3.c, in7.e);
+            String simpleName = p65.class.getSimpleName();
+            n7f.g(simpleName, "Listener type must not be empty");
+            qe4Var.c(new re6(p65Var, simpleName), 2418).continueWith(nr3.c, kn7.e);
         }
     }
 
     @Override // org.telegram.messenger.ILocationServiceProvider
-    public final synchronized void requestLocationUpdates(aq5 aq5Var, zp5 zp5Var) {
-        n65 n65Var = (n65) ((HashMap) this.d).remove(zp5Var);
-        if (n65Var != null) {
+    public final synchronized void requestLocationUpdates(cq5 cq5Var, bq5 bq5Var) {
+        p65 p65Var = (p65) ((HashMap) this.d).remove(bq5Var);
+        if (p65Var != null) {
             qe4 qe4Var = (qe4) this.b;
             qe4Var.getClass();
-            String simpleName = n65.class.getSimpleName();
-            l7f.g(simpleName, "Listener type must not be empty");
-            qe4Var.c(new pe6(n65Var, simpleName), 2418).continueWith(nr3.c, in7.e);
+            String simpleName = p65.class.getSimpleName();
+            n7f.g(simpleName, "Listener type must not be empty");
+            qe4Var.c(new re6(p65Var, simpleName), 2418).continueWith(nr3.c, kn7.e);
         }
-        n65 n65Var2 = new n65(zp5Var);
-        ((HashMap) this.d).put(zp5Var, n65Var2);
-        ((qe4) this.b).j(((p65) aq5Var).a, n65Var2, Looper.getMainLooper());
+        p65 p65Var2 = new p65(bq5Var);
+        ((HashMap) this.d).put(bq5Var, p65Var2);
+        ((qe4) this.b).j(((r65) cq5Var).a, p65Var2, Looper.getMainLooper());
     }
 
     public final String s() {
@@ -1001,11 +1001,11 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         return indexOf < 0 ? str : str.substring(0, indexOf);
     }
 
-    public final qp5 t(rp5 rp5Var) {
+    public final sp5 t(tp5 tp5Var) {
         InputStream inputStream;
-        int i = rp5Var.c;
-        InputStream inputStream2 = (pb9) this.b;
-        if (rp5Var.d) {
+        int i = tp5Var.c;
+        InputStream inputStream2 = (rb9) this.b;
+        if (tp5Var.d) {
             yl4 yl4Var = (yl4) this.d;
             byte[] bArr = new byte[i];
             int i2 = 0;
@@ -1029,16 +1029,16 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
             inputStream2 = new ByteArrayInputStream(bArr, 0, i3);
             i = i3;
         }
-        if (rp5Var.f) {
-            throw new op5("Frame encryption is not supported");
+        if (tp5Var.f) {
+            throw new qp5("Frame encryption is not supported");
         }
-        if (rp5Var.e) {
-            i = rp5Var.g;
+        if (tp5Var.e) {
+            i = tp5Var.g;
             inputStream = new InflaterInputStream(inputStream2);
         } else {
             inputStream = inputStream2;
         }
-        return new qp5(inputStream, rp5Var.b, i, (tp5) this.c, rp5Var);
+        return new sp5(inputStream, tp5Var.b, i, (vp5) this.c, tp5Var);
     }
 
     public final String toString() {
@@ -1048,10 +1048,10 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
                 return ((jp3) this.b).a + ":" + ((String) this.c);
             case 11:
                 StringBuilder sb = new StringBuilder("id3v2tag[pos=");
-                pb9 pb9Var = (pb9) this.b;
-                sb.append(pb9Var.b);
+                rb9 rb9Var = (rb9) this.b;
+                sb.append(rb9Var.b);
                 sb.append(", ");
-                sb.append(pb9Var.e());
+                sb.append(rb9Var.e());
                 sb.append(" left]");
                 return sb.toString();
             case 14:
@@ -1060,16 +1060,16 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
                 StringBuilder sb2 = new StringBuilder();
                 ArrayList arrayList = (ArrayList) this.b;
                 int size = arrayList.size();
-                xm7 xm7Var = null;
+                zm7 zm7Var = null;
                 while (i < size) {
                     Object obj = arrayList.get(i);
                     i++;
-                    xm7 xm7Var2 = (xm7) obj;
-                    if (xm7Var != null) {
+                    zm7 zm7Var2 = (zm7) obj;
+                    if (zm7Var != null) {
                         sb2.append(",");
                     }
-                    sb2.append(xm7Var2.toString());
-                    xm7Var = xm7Var2;
+                    sb2.append(zm7Var2.toString());
+                    zm7Var = zm7Var2;
                 }
                 return sb2.toString();
             case 24:
@@ -1132,7 +1132,7 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         return paintArr[i];
     }
 
-    public final int w(hoc hocVar) {
+    public final int w(koc kocVar) {
         ArrayList arrayList = (ArrayList) this.b;
         int size = arrayList.size();
         int i = 0;
@@ -1140,17 +1140,17 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
-            xm7 xm7Var = (xm7) obj;
-            int i3 = xm7Var.d;
-            gn7 gn7Var = xm7Var.a;
-            int a = gn7Var.a(hocVar);
+            zm7 zm7Var = (zm7) obj;
+            int i3 = zm7Var.d;
+            in7 in7Var = zm7Var.a;
+            int a = in7Var.a(kocVar);
             int i4 = a + 4;
-            int ordinal = gn7Var.ordinal();
+            int ordinal = in7Var.ordinal();
             if (ordinal != 1) {
                 if (ordinal == 2) {
                     i4 = ((i3 / 2) * 11) + i4 + (i3 % 2 != 1 ? 0 : 6);
                 } else if (ordinal == 4) {
-                    i4 += xm7Var.a() << 3;
+                    i4 += zm7Var.a() << 3;
                 } else if (ordinal == 5) {
                     i4 = a + 12;
                 } else if (ordinal == 6) {
@@ -1173,8 +1173,8 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean x() {
-        qs5 qs5Var;
-        if (((uz6) this.d).a("gcm.n.noui")) {
+        ss5 ss5Var;
+        if (((wz6) this.d).a("gcm.n.noui")) {
             return true;
         }
         FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.c;
@@ -1196,59 +1196,59 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
                 }
             }
         }
-        String e = ((uz6) this.d).e("gcm.n.image");
+        String e = ((wz6) this.d).e("gcm.n.image");
         if (!TextUtils.isEmpty(e)) {
             try {
-                qs5Var = new qs5(new URL(e));
+                ss5Var = new ss5(new URL(e));
             } catch (MalformedURLException unused) {
                 Log.w("FirebaseMessaging", "Not downloading image, bad URL: " + e);
             }
-            if (qs5Var != null) {
+            if (ss5Var != null) {
                 ExecutorService executorService = (ExecutorService) this.b;
                 TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-                qs5Var.b = executorService.submit(new sj5(qs5Var, taskCompletionSource, (byte) 6));
-                qs5Var.c = taskCompletionSource.getTask();
+                ss5Var.b = executorService.submit(new uj5(ss5Var, taskCompletionSource, (byte) 6));
+                ss5Var.c = taskCompletionSource.getTask();
             }
-            v37 a = rp2.a((FirebaseMessagingService) this.c, (uz6) this.d);
-            fw7 fw7Var = (fw7) a.b;
-            if (qs5Var != null) {
+            x37 a = rp2.a((FirebaseMessagingService) this.c, (wz6) this.d);
+            hw7 hw7Var = (hw7) a.b;
+            if (ss5Var != null) {
                 try {
-                    Task task = qs5Var.c;
-                    l7f.h(task);
+                    Task task = ss5Var.c;
+                    n7f.h(task);
                     Bitmap bitmap = (Bitmap) Tasks.await(task, 5L, TimeUnit.SECONDS);
-                    fw7Var.g(bitmap);
-                    zv7 zv7Var = new zv7();
-                    zv7Var.e = bitmap == null ? null : IconCompat.c(bitmap);
-                    zv7Var.f = null;
-                    zv7Var.g = true;
-                    fw7Var.i(zv7Var);
+                    hw7Var.g(bitmap);
+                    bw7 bw7Var = new bw7();
+                    bw7Var.e = bitmap == null ? null : IconCompat.c(bitmap);
+                    bw7Var.f = null;
+                    bw7Var.g = true;
+                    hw7Var.i(bw7Var);
                 } catch (InterruptedException unused2) {
                     Log.w("FirebaseMessaging", "Interrupted while downloading image, showing notification without it");
-                    qs5Var.close();
+                    ss5Var.close();
                     Thread.currentThread().interrupt();
                 } catch (ExecutionException e2) {
                     Log.w("FirebaseMessaging", "Failed to download image: " + e2.getCause());
                 } catch (TimeoutException unused3) {
                     Log.w("FirebaseMessaging", "Failed to download image in time, showing notification without it");
-                    qs5Var.close();
+                    ss5Var.close();
                 }
             }
             if (Log.isLoggable("FirebaseMessaging", 3)) {
                 Log.d("FirebaseMessaging", "Showing notification");
             }
-            ((NotificationManager) ((FirebaseMessagingService) this.c).getSystemService("notification")).notify((String) a.c, 0, ((fw7) a.b).b());
+            ((NotificationManager) ((FirebaseMessagingService) this.c).getSystemService("notification")).notify((String) a.c, 0, ((hw7) a.b).b());
             return true;
         }
-        qs5Var = null;
-        if (qs5Var != null) {
+        ss5Var = null;
+        if (ss5Var != null) {
         }
-        v37 a2 = rp2.a((FirebaseMessagingService) this.c, (uz6) this.d);
-        fw7 fw7Var2 = (fw7) a2.b;
-        if (qs5Var != null) {
+        x37 a2 = rp2.a((FirebaseMessagingService) this.c, (wz6) this.d);
+        hw7 hw7Var2 = (hw7) a2.b;
+        if (ss5Var != null) {
         }
         if (Log.isLoggable("FirebaseMessaging", 3)) {
         }
-        ((NotificationManager) ((FirebaseMessagingService) this.c).getSystemService("notification")).notify((String) a2.c, 0, ((fw7) a2.b).b());
+        ((NotificationManager) ((FirebaseMessagingService) this.c).getSystemService("notification")).notify((String) a2.c, 0, ((hw7) a2.b).b());
         return true;
     }
 
@@ -1279,35 +1279,35 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         ((HashMap) this.d).put(str, str2);
     }
 
-    @Override // mg8
+    @Override // og8
     public final void N() {
     }
 
-    @Override // lk9
+    @Override // nk9
     public final void g() {
     }
 
-    @Override // sw5
+    @Override // uw5
     public final void h() {
     }
 
-    @Override // lk9
+    @Override // nk9
     public final void k() {
     }
 
-    @Override // sw5
+    @Override // uw5
     public final void n() {
     }
 
-    @Override // tpc
+    @Override // vpc
     public final void onSeekFinished(ok okVar) {
     }
 
-    @Override // tpc
+    @Override // vpc
     public final void onSeekStarted(ok okVar) {
     }
 
-    @Override // tpc
+    @Override // vpc
     public final void onRenderedFirstFrame(ok okVar) {
     }
 
@@ -1354,12 +1354,12 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         }
     }
 
-    public lp3(InputStream inputStream, long j, int i, tp5 tp5Var) {
+    public lp3(InputStream inputStream, long j, int i, vp5 vp5Var) {
         this.a = (byte) 11;
-        pb9 pb9Var = new pb9(inputStream, j, i);
-        this.b = pb9Var;
-        this.d = new yl4((Object) pb9Var, (byte) 9);
-        this.c = tp5Var;
+        rb9 rb9Var = new rb9(inputStream, j, i);
+        this.b = rb9Var;
+        this.d = new yl4((Object) rb9Var, (byte) 9);
+        this.c = vp5Var;
     }
 
     public lp3(String str, HashMap hashMap) {
@@ -1369,11 +1369,11 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         this.d = new HashMap();
     }
 
-    public lp3(FirebaseMessagingService firebaseMessagingService, uz6 uz6Var, ExecutorService executorService) {
+    public lp3(FirebaseMessagingService firebaseMessagingService, wz6 wz6Var, ExecutorService executorService) {
         this.a = (byte) 1;
         this.b = executorService;
         this.c = firebaseMessagingService;
-        this.d = uz6Var;
+        this.d = wz6Var;
     }
 
     public lp3(Runnable runnable) {
@@ -1388,8 +1388,8 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         switch (b) {
             case 25:
                 hs4 hs4Var = new hs4();
-                hs4Var.r = um7.n("video/mp2t");
-                hs4Var.s = um7.n(str);
+                hs4Var.r = wm7.n("video/mp2t");
+                hs4Var.s = wm7.n(str);
                 this.b = new is4(hs4Var);
                 break;
             default:
@@ -1426,10 +1426,10 @@ public final class lp3 implements z59, ILocationServiceProvider, sw5, vw4, jm1, 
         this.a = b;
     }
 
-    public lp3(v47 v47Var, w47 w47Var, t47 t47Var, b37 b37Var) {
+    public lp3(x47 x47Var, y47 y47Var, v47 v47Var, d37 d37Var) {
         this.a = (byte) 18;
-        this.d = v47Var;
-        this.b = w47Var;
-        this.c = b37Var;
+        this.d = x47Var;
+        this.b = y47Var;
+        this.c = d37Var;
     }
 }

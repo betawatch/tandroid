@@ -3,32 +3,32 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class dc extends hic {
+public final class dc extends jic {
     static {
-        hic.h(new dc());
+        jic.h(new dc());
     }
 
-    public static iic i(int i, String str, String str2) {
-        iic M = iic.M(dc.class);
+    public static kic i(int i, String str, String str2) {
+        kic M = kic.M(dc.class);
         M.k = i;
         M.m = str;
         M.n = str2;
         return M;
     }
 
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        ((ec) view).a(iicVar.k, iicVar.m, iicVar.n);
+    @Override // jic
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        ((ec) view).a(kicVar.k, kicVar.m, kicVar.n);
     }
 
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new ec(aybVar, context, false);
+    @Override // jic
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        return new ec(cybVar, context, false);
     }
 
-    @Override // hic
+    @Override // jic
     public final boolean f() {
         return false;
     }

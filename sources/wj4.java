@@ -3,16 +3,16 @@
 import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wj4 implements tf9, uf9 {
+public final /* synthetic */ class wj4 implements vf9, wf9 {
     public final /* synthetic */ gk4 a;
 
     public /* synthetic */ wj4(gk4 gk4Var) {
         this.a = gk4Var;
     }
 
-    @Override // uf9
+    @Override // wf9
     public final boolean c(int i, View view) {
         gk4 gk4Var = this.a;
         if (!gk4Var.K.b() || gk4Var.n || !gk4Var.K.f((ek4) view)) {
@@ -22,7 +22,7 @@ public final /* synthetic */ class wj4 implements tf9, uf9 {
         return true;
     }
 
-    @Override // tf9
+    @Override // vf9
     public final void g(float f, float f2, int i, View view) {
         bk4 bk4Var;
         gk4 gk4Var = this.a;
@@ -49,12 +49,12 @@ public final /* synthetic */ class wj4 implements tf9, uf9 {
         }
     }
 
-    @Override // tf9
+    @Override // vf9
     public final boolean z(View view) {
         return false;
     }
 
-    @Override // tf9
+    @Override // vf9
     public final void l(View view, float f, float f2) {
     }
 }

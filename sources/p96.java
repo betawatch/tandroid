@@ -1,36 +1,40 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class p96 {
-    public static final p96 a;
-    public static final p96 b;
-    public static final p96 c;
-    public static final p96 d;
-    public static final p96 e;
-    public static final /* synthetic */ p96[] f;
+public abstract /* synthetic */ class p96 {
+    public static final /* synthetic */ int[] a;
 
     static {
-        p96 p96Var = new p96("DESTROYED", 0);
-        a = p96Var;
-        p96 p96Var2 = new p96("INITIALIZED", 1);
-        b = p96Var2;
-        p96 p96Var3 = new p96("CREATED", 2);
-        c = p96Var3;
-        p96 p96Var4 = new p96("STARTED", 3);
-        d = p96Var4;
-        p96 p96Var5 = new p96("RESUMED", 4);
-        e = p96Var5;
-        f = new p96[]{p96Var, p96Var2, p96Var3, p96Var4, p96Var5};
-    }
-
-    public static p96 valueOf(String str) {
-        return (p96) Enum.valueOf(p96.class, str);
-    }
-
-    public static p96[] values() {
-        return (p96[]) f.clone();
+        int[] iArr = new int[q96.values().length];
+        try {
+            iArr[q96.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[q96.ON_STOP.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[q96.ON_START.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[q96.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[q96.ON_RESUME.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[q96.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[q96.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

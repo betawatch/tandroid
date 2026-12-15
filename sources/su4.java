@@ -10,13 +10,13 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class su4 extends ViewGroup {
     public AnimatorSet a;
     public boolean b;
     public final ArrayList c;
-    public jj5 d;
+    public lj5 d;
     public final ArrayList e;
     public int f;
     public int h;
@@ -65,7 +65,7 @@ public final class su4 extends ViewGroup {
                 break;
             }
             View childAt = getChildAt(i3);
-            if (childAt instanceof jj5) {
+            if (childAt instanceof lj5) {
                 childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30));
                 ArrayList arrayList2 = this.e;
                 boolean contains = arrayList2.contains(childAt);
@@ -74,12 +74,12 @@ public final class su4 extends ViewGroup {
                 } else {
                     b2 = b3;
                     if (childAt.getMeasuredWidth() + i4 > M) {
-                        M2 = qs9.v(8.0f, childAt.getMeasuredHeight(), M2);
+                        M2 = ss9.v(8.0f, childAt.getMeasuredHeight(), M2);
                         i4 = b2;
                     }
                 }
                 if (childAt.getMeasuredWidth() + i5 > M) {
-                    M3 = qs9.v(8.0f, childAt.getMeasuredHeight(), M3);
+                    M3 = ss9.v(8.0f, childAt.getMeasuredHeight(), M3);
                     i5 = b2;
                 }
                 int M4 = bm.M(13.0f) + i4;
@@ -108,9 +108,9 @@ public final class su4 extends ViewGroup {
                     }
                 }
                 if (!contains) {
-                    i4 = qs9.v(9.0f, childAt.getMeasuredWidth(), i4);
+                    i4 = ss9.v(9.0f, childAt.getMeasuredWidth(), i4);
                 }
-                i5 = qs9.v(9.0f, childAt.getMeasuredWidth(), i5);
+                i5 = ss9.v(9.0f, childAt.getMeasuredWidth(), i5);
             } else {
                 b2 = b3;
             }
@@ -122,7 +122,7 @@ public final class su4 extends ViewGroup {
             E = bm.M(372.0f) / 3;
         } else {
             Point point = bm.q;
-            E = dt8.E(158.0f, Math.min(point.x, point.y), 3);
+            E = ft8.E(158.0f, Math.min(point.x, point.y), 3);
         }
         if (M - i4 < E) {
             M2 += bm.M(40.0f);
@@ -142,7 +142,7 @@ public final class su4 extends ViewGroup {
                 this.a.playTogether(arrayList);
                 b = b4;
                 this.a.addListener(new ru4(this, b));
-                this.f = sv7.f(tu4Var.a).p(null, this.f, true);
+                this.f = uv7.f(tu4Var.a).p(null, this.f, true);
                 this.a.start();
                 this.b = true;
             } else {

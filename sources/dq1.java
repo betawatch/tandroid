@@ -6,9 +6,9 @@ import android.view.View;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dq1 implements wm8, wz7, vd, yb2 {
+public final /* synthetic */ class dq1 implements ym8, yz7, vd, yb2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ gw1 b;
 
@@ -31,7 +31,7 @@ public final /* synthetic */ class dq1 implements wm8, wz7, vd, yb2 {
         }
     }
 
-    @Override // wm8
+    @Override // ym8
     public final void b(float[] fArr) {
         gw1 gw1Var = this.b;
         fArr[1] = gw1Var.A0.getBottom() - gw1Var.db;
@@ -54,16 +54,16 @@ public final /* synthetic */ class dq1 implements wm8, wz7, vd, yb2 {
                     return;
                 }
             default:
-                gw1Var.presentFragment(new vhc(6, null));
+                gw1Var.presentFragment(new xhc(6, null));
                 break;
         }
     }
 
-    @Override // wz7
-    public final pdd r1(View view, pdd pddVar) {
+    @Override // yz7
+    public final rdd r1(View view, rdd rddVar) {
         gw1 gw1Var = this.b;
-        pdd P6 = gw1Var.P6(pddVar);
-        vw5 I0 = bm.I0(P6, false);
+        rdd P6 = gw1Var.P6(rddVar);
+        xw5 I0 = bm.I0(P6, false);
         int i = I0.a;
         int i2 = I0.c;
         if (gw1Var.Ob != i || gw1Var.Pb != i2) {
@@ -86,8 +86,8 @@ public final /* synthetic */ class dq1 implements wm8, wz7, vd, yb2 {
         }
         rs1 rs1Var = gw1Var.F1;
         if (rs1Var != null) {
-            trc.b(rs1Var, P6);
+            vrc.b(rs1Var, P6);
         }
-        return pdd.b;
+        return rdd.b;
     }
 }

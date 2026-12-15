@@ -16,7 +16,7 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.Random;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class oc {
     public float[] D;
@@ -69,7 +69,7 @@ public final class oc {
         float[] fArr = {-1.0f, 1.0f, -0.6f, 0.7f, -0.85f};
         for (int i = 0; i < 5; i++) {
             this.L[i] = random.nextFloat() * 2.0f;
-            this.M[i] = dt8.e(random, 0.55f, 0.75f);
+            this.M[i] = ft8.e(random, 0.55f, 0.75f);
             this.N[i] = fArr[i] * bm.M(random.nextInt(5) + 9);
             this.O[i] = bm.M((random.nextFloat() * 1.4f) + 1.6f);
             this.P[i] = bm.M(random.nextInt(6) + 6);
@@ -152,7 +152,7 @@ public final class oc {
             float f9 = 1.0f;
             if (this.H != height) {
                 this.H = height;
-                Path d3 = x6f.d("M6.232,35.046C22.115,28.147 32.706,23.599 38.006,21.401C53.136,15.126 56.28,14.036 58.329,14C58.78,13.992 59.788,14.104 60.441,14.632C60.992,15.078 61.143,15.68 61.216,16.103C61.289,16.526 61.379,17.489 61.307,18.241C60.487,26.831 56.939,47.675 55.134,57.295C54.371,61.366 52.867,62.731 51.411,62.865C48.247,63.155 45.844,60.78 42.78,58.777C37.985,55.643 35.276,53.692 30.621,50.634C25.242,47.1 28.729,45.157 31.795,41.983C32.597,41.152 46.537,28.51 46.807,27.363C46.841,27.22 46.872,26.685 46.554,26.403C46.235,26.12 45.765,26.217 45.426,26.294C44.945,26.402 37.284,31.451 22.444,41.438C20.27,42.927 18.3,43.652 16.536,43.614C14.591,43.572 10.849,42.518 8.067,41.616C4.655,40.51 2.448,39.938 2.684,38.06C2.807,37.082 3.99,36.077 6.232,35.046Z");
+                Path d3 = z6f.d("M6.232,35.046C22.115,28.147 32.706,23.599 38.006,21.401C53.136,15.126 56.28,14.036 58.329,14C58.78,13.992 59.788,14.104 60.441,14.632C60.992,15.078 61.143,15.68 61.216,16.103C61.289,16.526 61.379,17.489 61.307,18.241C60.487,26.831 56.939,47.675 55.134,57.295C54.371,61.366 52.867,62.731 51.411,62.865C48.247,63.155 45.844,60.78 42.78,58.777C37.985,55.643 35.276,53.692 30.621,50.634C25.242,47.1 28.729,45.157 31.795,41.983C32.597,41.152 46.537,28.51 46.807,27.363C46.841,27.22 46.872,26.685 46.554,26.403C46.235,26.12 45.765,26.217 45.426,26.294C44.945,26.402 37.284,31.451 22.444,41.438C20.27,42.927 18.3,43.652 16.536,43.614C14.591,43.572 10.849,42.518 8.067,41.616C4.655,40.51 2.448,39.938 2.684,38.06C2.807,37.082 3.99,36.077 6.232,35.046Z");
                 f4 = 0.0f;
                 Matrix matrix = new Matrix();
                 matrix.setTranslate(-36.0f, -36.0f);
@@ -164,9 +164,9 @@ public final class oc {
                 Region region = new Region(i7, i7, i8, i8);
                 Region region2 = new Region();
                 region2.setPath(d3, region);
-                this.D = new float[sv7.y2];
-                this.E = new float[sv7.y2];
-                this.F = new float[sv7.y2];
+                this.D = new float[uv7.y2];
+                this.E = new float[uv7.y2];
+                this.F = new float[uv7.y2];
                 this.G = 0;
                 float f10 = height * 0.09f;
                 float f11 = 0.2f * height;
@@ -320,7 +320,7 @@ public final class oc {
                     jArr = jArr3;
                     Random random = this.C;
                     if (i18 < 0) {
-                        this.I = j2 + 200 + random.nextInt(sv7.W4);
+                        this.I = j2 + 200 + random.nextInt(uv7.W4);
                         iArr = iArr2;
                         f = height;
                         fArr3 = fArr9;
@@ -337,7 +337,7 @@ public final class oc {
                                 } else {
                                     float f24 = f9;
                                     float interpolation = f73.j.getInterpolation(Math.min(f24, (f24 - f23) / 0.4f)) * f73.g.getInterpolation(Math.min(f24, f23 / 0.3f));
-                                    float f25 = l4c.f(interpolation, 0.75f, 0.25f, fArr4[i4] * f5);
+                                    float f25 = n4c.f(interpolation, 0.75f, 0.25f, fArr4[i4] * f5);
                                     paint.setAlpha((int) (f5 * 255.0f * interpolation));
                                     canvas.save();
                                     canvas.translate(f3 + fArr3[i4], fArr2[i4] + centerY);
@@ -412,11 +412,11 @@ public final class oc {
                             this.K = f27;
                         }
                         if (i17 == 0) {
-                            nextInt = random.nextInt(sv7.Y3);
-                            i5 = sv7.d3;
+                            nextInt = random.nextInt(uv7.Y3);
+                            i5 = uv7.d3;
                         } else {
                             nextInt = random.nextInt(600);
-                            i5 = sv7.W4;
+                            i5 = uv7.W4;
                         }
                         this.I = j2 + nextInt + i5;
                         Paint paint2 = this.h;
@@ -474,11 +474,11 @@ public final class oc {
             double radians = Math.toRadians(sin);
             float cos2 = ((float) Math.cos(radians)) * M2;
             float sin2 = ((float) Math.sin(radians)) * M2;
-            int argb = Color.argb((int) (f2 * 110.0f), sv7.d3, sv7.T3, sv7.d4);
+            int argb = Color.argb((int) (f2 * 110.0f), uv7.d3, uv7.T3, uv7.d4);
             Paint paint4 = this.l;
             paint4.setColor(argb);
             canvas.drawCircle(cos2, sin2, bm.M(3.6f), paint4);
-            paint4.setColor(Color.argb(i22, sv7.d4, sv7.d4, sv7.d4));
+            paint4.setColor(Color.argb(i22, uv7.d4, uv7.d4, uv7.d4));
             canvas.drawCircle(cos2, sin2, bm.M(1.7f), paint4);
             canvas.restore();
         }
@@ -529,7 +529,7 @@ public final class oc {
                 f2 = f6;
                 f3 = f7;
             } else {
-                float f12 = l4c.f(f9, 0.3f, f6, this.O[i2]);
+                float f12 = n4c.f(f9, 0.3f, f6, this.O[i2]);
                 float f13 = this.P[i2];
                 int i3 = 0;
                 while (i3 < 4) {
@@ -542,7 +542,7 @@ public final class oc {
                     float max = Math.max(bm.M(0.5f), f12 * 0.55f * f17);
                     Paint paint2 = this.m;
                     paint2.setStrokeWidth(max);
-                    paint2.setColor(Color.argb((int) (sin * f18 * 0.55f * f17 * f17), sv7.d4, sv7.d4, sv7.d4));
+                    paint2.setColor(Color.argb((int) (sin * f18 * 0.55f * f17 * f17), uv7.d4, uv7.d4, uv7.d4));
                     float f19 = f13 * (-0.848f);
                     float f20 = f13 * 0.53f;
                     canvas.drawLine(f10 - (f19 * f14), f11 - (f14 * f20), f10 - (f19 * f15), f11 - (f20 * f15), paint2);

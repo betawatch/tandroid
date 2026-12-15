@@ -1,25 +1,76 @@
 // default package
 
 import android.app.Notification;
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class cw7 {
-    public static Notification.BubbleMetadata a(dw7 dw7Var) {
-        if (dw7Var == null) {
-            return null;
+public final class cw7 extends qw7 {
+    public final /* synthetic */ byte e;
+    public Object f;
+
+    public cw7(byte b) {
+        this.e = b;
+        switch (b) {
+            case 1:
+                this.f = new ArrayList();
+                break;
         }
-        PendingIntent pendingIntent = dw7Var.a;
-        IconCompat iconCompat = dw7Var.b;
-        iconCompat.getClass();
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder(pendingIntent, v0f.a(iconCompat, null));
-        builder.setDeleteIntent(null).setAutoExpandBubble((dw7Var.d & 1) != 0).setSuppressNotification((dw7Var.d & 2) != 0);
-        int i = dw7Var.c;
-        if (i != 0) {
-            builder.setDesiredHeight(i);
+    }
+
+    @Override // qw7
+    public final void b(z41 z41Var) {
+        switch (this.e) {
+            case 0:
+                Notification.BigTextStyle bigText = new Notification.BigTextStyle((Notification.Builder) z41Var.c).setBigContentTitle(this.b).bigText((CharSequence) this.f);
+                if (this.d) {
+                    bigText.setSummaryText(this.c);
+                    break;
+                }
+                break;
+            default:
+                Notification.InboxStyle bigContentTitle = new Notification.InboxStyle((Notification.Builder) z41Var.c).setBigContentTitle(this.b);
+                if (this.d) {
+                    bigContentTitle.setSummaryText(this.c);
+                }
+                ArrayList arrayList = (ArrayList) this.f;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    bigContentTitle.addLine((CharSequence) obj);
+                }
+                break;
         }
-        return builder.build();
+    }
+
+    @Override // qw7
+    public final String c() {
+        switch (this.e) {
+            case 0:
+                return "androidx.core.app.NotificationCompat$BigTextStyle";
+            default:
+                return "androidx.core.app.NotificationCompat$InboxStyle";
+        }
+    }
+
+    public final void d(String str) {
+        if (str != null) {
+            ((ArrayList) this.f).add(hw7.c(str));
+        }
+    }
+
+    public final void e(String str) {
+        this.f = hw7.c(str);
+    }
+
+    public final void f(String str) {
+        this.b = hw7.c(str);
+    }
+
+    public final void g(String str) {
+        this.c = hw7.c(str);
+        this.d = true;
     }
 }

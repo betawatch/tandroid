@@ -5,7 +5,7 @@ import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class a01 {
     public long a;
@@ -48,7 +48,7 @@ public final class a01 {
         jj2 jj2Var;
         long j6;
         RandomAccessFile randomAccessFile;
-        ji9 ji9Var;
+        li9 li9Var;
         int i;
         int i2;
         long length = file.length();
@@ -121,16 +121,16 @@ public final class a01 {
                 randomAccessFile2.close();
                 if (str != 0) {
                     try {
-                        jj2Var = ptd.a(str);
-                    } catch (NumberFormatException | XmlPullParserException | w68 unused) {
-                        lqd.f("MotionPhotoXmpParser", "Ignoring unexpected XMP metadata");
+                        jj2Var = rtd.a(str);
+                    } catch (NumberFormatException | XmlPullParserException | y68 unused) {
+                        nqd.f("MotionPhotoXmpParser", "Ignoring unexpected XMP metadata");
                     }
                     if (j5 <= j4 && jj2Var != 0) {
-                        ji9Var = (ji9) jj2Var.c;
-                        for (i = 0; i < ji9Var.d; i++) {
-                            zn7 zn7Var = (zn7) ji9Var.get(i);
-                            if ("MotionPhoto".equalsIgnoreCase(zn7Var.b)) {
-                                long j10 = zn7Var.c;
+                        li9Var = (li9) jj2Var.c;
+                        for (i = 0; i < li9Var.d; i++) {
+                            bo7 bo7Var = (bo7) li9Var.get(i);
+                            if ("MotionPhoto".equalsIgnoreCase(bo7Var.b)) {
+                                long j10 = bo7Var.c;
                                 if (j10 > j4 && j10 < length) {
                                     j5 = length - j10;
                                 }
@@ -159,8 +159,8 @@ public final class a01 {
                 }
                 jj2Var = a01Var;
                 if (j5 <= j4) {
-                    ji9Var = (ji9) jj2Var.c;
-                    while (i < ji9Var.d) {
+                    li9Var = (li9) jj2Var.c;
+                    while (i < li9Var.d) {
                     }
                 }
                 if (j5 > j4) {

@@ -1,39 +1,26 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class xpa extends pg9 {
-    public final /* synthetic */ rpa a;
+public final class xpa extends dc5 {
+    public final /* synthetic */ tsa Q;
 
-    public xpa(rpa rpaVar) {
-        this.a = rpaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xpa(tsa tsaVar) {
+        super(3);
+        this.Q = tsaVar;
     }
 
-    @Override // pg9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ch9 ch9Var) {
-        if (!(view instanceof usa)) {
-            rect.left = 0;
-            rect.top = 0;
-            rect.bottom = 0;
-            rect.right = 0;
-            return;
+    @Override // dc5, qb6, sg9
+    public final int n0(int i, yj2 yj2Var, eh9 eh9Var) {
+        if (this.Q.r1) {
+            i = 0;
         }
-        usa usaVar = (usa) view;
-        rpa rpaVar = this.a;
-        rpaVar.n.getClass();
-        int T = RecyclerView.T(usaVar);
-        int i = rpaVar.r.J;
-        usaVar.b0 = T < i;
-        int i2 = T % i;
-        usaVar.W = i2 == 0;
-        usaVar.a0 = i2 == i - 1;
-        rect.left = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        rect.right = 0;
+        return super.n0(i, yj2Var, eh9Var);
+    }
+
+    @Override // dc5, qb6, sg9
+    public final boolean x0() {
+        return false;
     }
 }

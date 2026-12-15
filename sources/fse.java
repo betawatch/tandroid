@@ -1,91 +1,70 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Base64;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class fse {
-    public static void a(ArrayList arrayList) {
-        HashMap hashMap = new HashMap(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            qs2 qs2Var = (qs2) obj;
-            m83 m83Var = new m83(qs2Var);
-            for (n99 n99Var : qs2Var.b) {
-                boolean z = qs2Var.e;
-                n83 n83Var = new n83(n99Var, z);
-                if (!hashMap.containsKey(n83Var)) {
-                    hashMap.put(n83Var, new HashSet());
+public final class fse extends c4 {
+    public static final Parcelable.Creator<fse> CREATOR = new lxe((byte) 4);
+    public final boolean a;
+    public final kqe b;
+
+    public fse(boolean z, kqe kqeVar) {
+        this.a = z;
+        this.b = kqeVar;
+    }
+
+    public final JSONObject b() {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            if (this.a) {
+                jSONObject.put("enabled", true);
+            }
+            kqe kqeVar = this.b;
+            byte[] p = kqeVar == null ? null : kqeVar.p();
+            if (p != null) {
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
+                if (p.length == 64) {
+                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
                 }
-                Set set = (Set) hashMap.get(n83Var);
-                if (!set.isEmpty() && !z) {
-                    throw new IllegalArgumentException("Multiple components provide " + n99Var + ".");
-                }
-                set.add(m83Var);
+                jSONObject.put("results", jSONObject2);
             }
+            return jSONObject;
+        } catch (JSONException e) {
+            rfc.h("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
+            return null;
         }
-        Iterator it = hashMap.values().iterator();
-        while (it.hasNext()) {
-            for (m83 m83Var2 : (Set) it.next()) {
-                for (lh3 lh3Var : m83Var2.a.c) {
-                    if (lh3Var.c == 0) {
-                        Set<m83> set2 = (Set) hashMap.get(new n83(lh3Var.a, lh3Var.b == 2));
-                        if (set2 != null) {
-                            for (m83 m83Var3 : set2) {
-                                m83Var2.b.add(m83Var3);
-                                m83Var3.c.add(m83Var2);
-                            }
-                        }
-                    }
-                }
-            }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof fse)) {
+            return false;
         }
-        HashSet hashSet = new HashSet();
-        Iterator it2 = hashMap.values().iterator();
-        while (it2.hasNext()) {
-            hashSet.addAll((Set) it2.next());
-        }
-        HashSet hashSet2 = new HashSet();
-        Iterator it3 = hashSet.iterator();
-        while (it3.hasNext()) {
-            m83 m83Var4 = (m83) it3.next();
-            if (m83Var4.c.isEmpty()) {
-                hashSet2.add(m83Var4);
-            }
-        }
-        while (!hashSet2.isEmpty()) {
-            m83 m83Var5 = (m83) hashSet2.iterator().next();
-            hashSet2.remove(m83Var5);
-            i++;
-            Iterator it4 = m83Var5.b.iterator();
-            while (it4.hasNext()) {
-                m83 m83Var6 = (m83) it4.next();
-                m83Var6.c.remove(m83Var5);
-                if (m83Var6.c.isEmpty()) {
-                    hashSet2.add(m83Var6);
-                }
-            }
-        }
-        if (i == arrayList.size()) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        Iterator it5 = hashSet.iterator();
-        while (it5.hasNext()) {
-            m83 m83Var7 = (m83) it5.next();
-            if (!m83Var7.c.isEmpty() && !m83Var7.b.isEmpty()) {
-                arrayList2.add(m83Var7.a);
-            }
-        }
-        throw new mh3("Dependency cycle detected: " + Arrays.toString(arrayList2.toArray()));
+        fse fseVar = (fse) obj;
+        return this.a == fseVar.a && l6f.a(this.b, fseVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+    }
+
+    public final String toString() {
+        return jo4.x("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        kqe kqeVar = this.b;
+        q9f.c(parcel, 2, kqeVar == null ? null : kqeVar.p());
+        q9f.s(parcel, r);
     }
 }

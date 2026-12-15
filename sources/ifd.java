@@ -1,43 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class ifd implements mfd {
-    public static final Object c = new Object();
-    public volatile jfd a;
-    public volatile Object b;
+import j$.util.Objects;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static ifd b(jfd jfdVar) {
-        if (jfdVar instanceof ifd) {
-            return (ifd) jfdVar;
-        }
-        ifd ifdVar = new ifd();
-        ifdVar.b = c;
-        ifdVar.a = jfdVar;
-        return ifdVar;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class ifd extends hfd {
+    public static final ifd s = new ifd(new Object[0]);
+    public final transient Object[] r;
+
+    public ifd(Object[] objArr) {
+        super((byte) 0);
+        this.r = objArr;
     }
 
-    @Override // nfd
-    public final Object a() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 != obj3) {
-            return obj2;
-        }
-        synchronized (this) {
-            obj = this.b;
-            if (obj == obj3) {
-                obj = this.a.a();
-                Object obj4 = this.b;
-                if (obj4 != obj3 && obj4 != obj) {
-                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                }
-                this.b = obj;
-                this.a = null;
-            }
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        yef.a(i, 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
         return obj;
+    }
+
+    @Override // hfd, efd
+    public final int h(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
+
+    @Override // efd
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return 0;
     }
 }

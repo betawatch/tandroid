@@ -1,131 +1,53 @@
 // default package
 
-import android.os.Build;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.WorkSource;
-import com.google.android.gms.location.LocationRequest;
-import java.util.ArrayList;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class d4e extends c4 {
-    public static final Parcelable.Creator<d4e> CREATOR = new bwd((byte) 28);
-    public final LocationRequest a;
+public final class d4e extends ConnectivityManager.NetworkCallback {
+    public final /* synthetic */ k4e a;
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x006e  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0075  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x008a  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00c2  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00b2  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x006a  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public d4e(LocationRequest locationRequest, ArrayList arrayList, boolean z, boolean z2, String str, boolean z3, boolean z4, String str2, long j) {
-        v2e v2eVar;
-        long j2;
-        int i = locationRequest.a;
-        long j3 = locationRequest.b;
-        long j4 = locationRequest.c;
-        long j5 = locationRequest.d;
-        long j6 = locationRequest.e;
-        int i2 = locationRequest.f;
-        float f = locationRequest.h;
-        boolean z5 = locationRequest.n;
-        long j7 = locationRequest.r;
-        boolean z6 = z5;
-        int i3 = locationRequest.s;
-        int i4 = locationRequest.w;
-        String str3 = locationRequest.x;
-        boolean z7 = locationRequest.y;
-        WorkSource workSource = locationRequest.E;
-        v2e v2eVar2 = locationRequest.F;
-        if (arrayList == null) {
-            v2eVar = v2eVar2;
-        } else {
-            if (!arrayList.isEmpty()) {
-                workSource = new WorkSource();
-                v2eVar = v2eVar2;
-                j2 = j6;
-                int i5 = 0;
-                for (int size = arrayList.size(); i5 < size; size = size) {
-                    Object obj = arrayList.get(i5);
-                    i5++;
-                    pl2 pl2Var = (pl2) obj;
-                    ied.a(workSource, pl2Var.a, pl2Var.b);
-                }
-                boolean z8 = true;
-                i3 = z ? 1 : i3;
-                i4 = z2 ? 2 : i4;
-                if (str == null) {
-                    if (Build.VERSION.SDK_INT < 30) {
-                        str3 = str;
-                    }
-                } else if (str2 != null && Build.VERSION.SDK_INT < 30) {
-                    str3 = str2;
-                }
-                z7 = z3 ? true : z7;
-                z6 = z4 ? true : z6;
-                if (j != Long.MAX_VALUE) {
-                    if (j != -1 && j < 0) {
-                        z8 = false;
-                    }
-                    l7f.a("maxUpdateAgeMillis must be greater than or equal to 0, or IMPLICIT_MAX_UPDATE_AGE", z8);
-                    j7 = j;
-                }
-                if (j4 != -1) {
-                    j4 = j3;
-                } else if (i != 105) {
-                    j4 = Math.min(j4, j3);
-                }
-                this.a = new LocationRequest(i, j3, j4, Math.max(j5, j3), Long.MAX_VALUE, j2, i2, f, z6, j7 == -1 ? j3 : j7, i3, i4, str3, z7, new WorkSource(workSource), v2eVar);
+    public d4e(k4e k4eVar) {
+        this.a = k4eVar;
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
+        this.a.a(network, linkProperties);
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onLost(Network network) {
+        k4e k4eVar = this.a;
+        synchronized (k4eVar.h) {
+            if (k4eVar.d == null || k4eVar.e == null) {
+                return;
             }
-            v2eVar = v2eVar2;
-            workSource = null;
+            k4e.j.b("the network is lost", new Object[0]);
+            if (k4eVar.e.remove(network)) {
+                k4eVar.d.remove(network);
+            }
+            k4eVar.b();
         }
-        j2 = j6;
-        boolean z82 = true;
-        if (z) {
-        }
-        if (z2) {
-        }
-        if (str == null) {
-        }
-        if (z3) {
-        }
-        if (z4) {
-        }
-        if (j != Long.MAX_VALUE) {
-        }
-        if (j4 != -1) {
-        }
-        this.a = new LocationRequest(i, j3, j4, Math.max(j5, j3), Long.MAX_VALUE, j2, i2, f, z6, j7 == -1 ? j3 : j7, i3, i4, str3, z7, new WorkSource(workSource), v2eVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof d4e) {
-            return j6f.a(this.a, ((d4e) obj).a);
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onUnavailable() {
+        k4e k4eVar = this.a;
+        synchronized (k4eVar.h) {
+            if (k4eVar.d == null || k4eVar.e == null) {
+                return;
+            }
+            k4e.j.b("all networks are unavailable.", new Object[0]);
+            k4eVar.d.clear();
+            k4eVar.e.clear();
+            k4eVar.b();
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.k(parcel, 1, this.a, i);
-        o9f.s(parcel, r);
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onAvailable(Network network) {
     }
 }

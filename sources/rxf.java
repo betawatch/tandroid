@@ -1,33 +1,17 @@
 // default package
 
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class rxf extends bvf {
-    public final /* synthetic */ xkd h;
+public final class rxf {
+    public final Integer a;
+    public final long b = System.currentTimeMillis();
+    public final Boolean c;
+    public long d;
+    public final byte e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rxf(xkd xkdVar) {
-        super((byte) 3);
-        this.h = xkdVar;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ Object get(int i) {
-        xkd xkdVar = this.h;
-        ljf.a(i, xkdVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = xkdVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public rxf(mn8 mn8Var) {
+        this.e = mn8Var.a;
+        this.a = (Integer) mn8Var.b;
+        this.c = (Boolean) mn8Var.c;
     }
 }

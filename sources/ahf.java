@@ -1,33 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class ahf {
-    public gzd a(m4e m4eVar) {
-        return (gzd) lzd.d.getAndSet(m4eVar, gzd.d);
-    }
-
-    public ozd b(m4e m4eVar) {
-        return (ozd) lzd.c.getAndSet(m4eVar, ozd.c);
-    }
-
-    public void c(ozd ozdVar, ozd ozdVar2) {
-        lzd.b.lazySet(ozdVar, ozdVar2);
-    }
-
-    public void d(ozd ozdVar, Thread thread) {
-        lzd.a.lazySet(ozdVar, thread);
-    }
-
-    public boolean e(m4e m4eVar, gzd gzdVar, gzd gzdVar2) {
-        return bhf.a(lzd.d, m4eVar, gzdVar, gzdVar2);
-    }
-
-    public boolean f(uzd uzdVar, Object obj, Object obj2) {
-        return bhf.a(lzd.e, uzdVar, obj, obj2);
-    }
-
-    public boolean g(uzd uzdVar, ozd ozdVar, ozd ozdVar2) {
-        return bhf.a(lzd.c, uzdVar, ozdVar, ozdVar2);
+    public static boolean a(oka okaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof uud) {
+            collection = ((uud) collection).zza();
+        }
+        boolean z = false;
+        if (!(collection instanceof Set) || collection.size() <= okaVar.size()) {
+            Iterator it = collection.iterator();
+            while (it.hasNext()) {
+                z |= okaVar.remove(it.next());
+            }
+            return z;
+        }
+        Iterator<E> it2 = okaVar.iterator();
+        while (it2.hasNext()) {
+            if (collection.contains(it2.next())) {
+                it2.remove();
+                z = true;
+            }
+        }
+        return z;
     }
 }

@@ -1,132 +1,90 @@
 // default package
 
-import j$.util.SortedSet;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.NavigableSet;
+import java.security.AccessController;
+import java.security.PrivilegedActionException;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class pzd extends gyd implements NavigableSet, Iterable, SortedSet {
-    public final transient Comparator s;
-    public transient pzd w;
+public final class pzd extends chf {
+    public static final Unsafe a;
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
 
-    public pzd(Comparator comparator) {
-        super((byte) 4);
-        this.s = comparator;
-    }
-
-    public static s1e E(Comparator comparator) {
-        if (w0e.b == comparator) {
-            return s1e.y;
+    static {
+        Unsafe unsafe;
+        try {
+            try {
+                unsafe = Unsafe.getUnsafe();
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 2));
+            }
+            try {
+                c = unsafe.objectFieldOffset(wzd.class.getDeclaredField("c"));
+                b = unsafe.objectFieldOffset(wzd.class.getDeclaredField("b"));
+                d = unsafe.objectFieldOffset(wzd.class.getDeclaredField("a"));
+                e = unsafe.objectFieldOffset(qzd.class.getDeclaredField("a"));
+                f = unsafe.objectFieldOffset(qzd.class.getDeclaredField("b"));
+                a = unsafe;
+            } catch (NoSuchFieldException e2) {
+                vrb.c(e2);
+            }
+        } catch (PrivilegedActionException e3) {
+            rfc.h("Could not initialize intrinsics", e3.getCause());
         }
-        wvd wvdVar = qxd.n;
-        return new s1e(i1e.w, comparator);
     }
 
-    @Override // java.util.NavigableSet
-    /* renamed from: C, reason: merged with bridge method [inline-methods] */
-    public final pzd descendingSet() {
-        pzd pzdVar = this.w;
-        if (pzdVar == null) {
-            s1e s1eVar = (s1e) this;
-            Comparator reverseOrder = Collections.reverseOrder(s1eVar.s);
-            pzdVar = s1eVar.isEmpty() ? E(reverseOrder) : new s1e(s1eVar.x.y(), reverseOrder);
-            this.w = pzdVar;
-            pzdVar.w = this;
-        }
-        return pzdVar;
+    @Override // chf
+    public final izd a(o4e o4eVar) {
+        izd izdVar;
+        izd izdVar2 = izd.d;
+        do {
+            izdVar = o4eVar.b;
+            if (izdVar2 == izdVar) {
+                break;
+            }
+        } while (!e(o4eVar, izdVar, izdVar2));
+        return izdVar;
     }
 
-    @Override // java.util.NavigableSet
-    /* renamed from: D, reason: merged with bridge method [inline-methods] */
-    public final s1e subSet(Object obj, boolean z, Object obj2, boolean z2) {
-        obj.getClass();
-        obj2.getClass();
-        if (this.s.compare(obj, obj2) > 0) {
-            jd8.h();
-            return null;
-        }
-        s1e s1eVar = (s1e) this;
-        s1e H = s1eVar.H(s1eVar.G(obj, z), s1eVar.x.size());
-        return H.H(0, H.F(obj2, z2));
+    @Override // chf
+    public final qzd b(o4e o4eVar) {
+        qzd qzdVar;
+        qzd qzdVar2 = qzd.c;
+        do {
+            qzdVar = o4eVar.c;
+            if (qzdVar2 == qzdVar) {
+                break;
+            }
+        } while (!g(o4eVar, qzdVar, qzdVar2));
+        return qzdVar;
     }
 
-    public final void addFirst(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // chf
+    public final void c(qzd qzdVar, qzd qzdVar2) {
+        a.putObject(qzdVar, f, qzdVar2);
     }
 
-    public final void addLast(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // chf
+    public final void d(qzd qzdVar, Thread thread) {
+        a.putObject(qzdVar, e, thread);
     }
 
-    @Override // java.util.SortedSet
-    public final Comparator comparator() {
-        return this.s;
+    @Override // chf
+    public final boolean e(o4e o4eVar, izd izdVar, izd izdVar2) {
+        return fhf.a(a, o4eVar, b, izdVar, izdVar2);
     }
 
-    @Override // java.util.SortedSet
-    public abstract Object first();
-
-    public final Object getFirst() {
-        return first();
+    @Override // chf
+    public final boolean f(wzd wzdVar, Object obj, Object obj2) {
+        return fhf.a(a, wzdVar, d, obj, obj2);
     }
 
-    public final Object getLast() {
-        return last();
-    }
-
-    @Override // java.util.NavigableSet, java.util.SortedSet
-    public final java.util.SortedSet headSet(Object obj) {
-        obj.getClass();
-        s1e s1eVar = (s1e) this;
-        return s1eVar.H(0, s1eVar.F(obj, false));
-    }
-
-    @Override // java.util.SortedSet
-    public abstract Object last();
-
-    @Override // java.util.NavigableSet
-    public final Object pollFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.NavigableSet
-    public final Object pollLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.NavigableSet, java.util.SortedSet
-    public final /* bridge */ /* synthetic */ java.util.SortedSet subSet(Object obj, Object obj2) {
-        return subSet(obj, true, obj2, false);
-    }
-
-    @Override // java.util.NavigableSet, java.util.SortedSet
-    public final java.util.SortedSet tailSet(Object obj) {
-        obj.getClass();
-        s1e s1eVar = (s1e) this;
-        return s1eVar.H(s1eVar.G(obj, true), s1eVar.x.size());
-    }
-
-    @Override // java.util.NavigableSet
-    public final NavigableSet headSet(Object obj, boolean z) {
-        obj.getClass();
-        s1e s1eVar = (s1e) this;
-        return s1eVar.H(0, s1eVar.F(obj, z));
-    }
-
-    @Override // java.util.NavigableSet
-    public final NavigableSet tailSet(Object obj, boolean z) {
-        obj.getClass();
-        s1e s1eVar = (s1e) this;
-        return s1eVar.H(s1eVar.G(obj, z), s1eVar.x.size());
+    @Override // chf
+    public final boolean g(wzd wzdVar, qzd qzdVar, qzd qzdVar2) {
+        return fhf.a(a, wzdVar, c, qzdVar, qzdVar2);
     }
 }

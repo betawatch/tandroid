@@ -1,118 +1,85 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o66 implements Runnable {
-    public final /* synthetic */ byte a = 1;
+public final /* synthetic */ class o66 implements RequestDelegate {
+    public final /* synthetic */ byte a;
     public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ TLRPC.TL_error f;
-    public final /* synthetic */ a86 h;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ d86 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object i;
 
-    public /* synthetic */ o66(LaunchActivity launchActivity, TLObject tLObject, int i, String str, TLRPC.TL_error tL_error, a86 a86Var) {
+    public /* synthetic */ o66(LaunchActivity launchActivity, d86 d86Var, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, String str3) {
+        this.a = (byte) 0;
         this.b = launchActivity;
-        this.c = tLObject;
-        this.d = i;
-        this.e = str;
-        this.f = tL_error;
-        this.h = a86Var;
+        this.d = d86Var;
+        this.c = i;
+        this.i = authorizationform;
+        this.e = getauthorizationform;
+        this.f = str;
+        this.g = str2;
+        this.h = str3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        m41 b0;
-        int i;
-        int i2;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        a86 a86Var = this.h;
-        TLRPC.TL_error tL_error = this.f;
-        String str = this.e;
-        TLObject tLObject = this.c;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        Object obj5 = this.i;
         switch (b) {
             case 0:
-                String str2 = LaunchActivity.D1;
-                if (tL_error != null) {
-                    e S = LaunchActivity.S();
-                    if (S != null) {
-                        if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
-                            b0 = m41.b0(S);
-                            i = R.raw.fire_on;
-                            i2 = 2131743438;
-                        } else {
-                            b0 = m41.b0(S);
-                            i = R.raw.error;
-                            i2 = 2131743439;
-                        }
-                        zu2.u(null, i2, b0, i, 36);
-                    }
-                } else if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
-                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    LaunchActivity launchActivity = this.b;
-                    mj7.s1(launchActivity.P).k4(tL_payments_uniqueStarGift.users, false);
-                    mj7.s1(launchActivity.P).d4(tL_payments_uniqueStarGift.chats, false);
-                    e S2 = LaunchActivity.S();
-                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
-                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                        t4b t4bVar = new t4b(launchActivity, this.d, 0L, null, null);
-                        t4bVar.i2(str, (TL_stars.TL_starGiftUnique) starGift, null);
-                        if (S2 == null) {
-                            t4bVar.show();
-                        } else if (S2.getLastStoryViewer() == null || !S2.getLastStoryViewer().K0) {
-                            S2.showDialog(t4bVar);
-                        } else {
-                            S2.getLastStoryViewer().t(t4bVar);
-                        }
-                    }
-                }
-                try {
-                    a86Var.run();
-                    break;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
+                String str = LaunchActivity.D1;
+                bm.f3(new gz1(this.b, this.d, tLObject, this.c, (TL_account.authorizationForm) obj5, (TL_account.getAuthorizationForm) obj4, (String) obj3, (String) obj2, (String) obj, (byte) 2));
                 break;
-            default:
-                String str3 = LaunchActivity.D1;
-                boolean z = tLObject instanceof TLRPC.User;
-                LaunchActivity launchActivity2 = this.b;
-                if (z) {
-                    TLRPC.User user = (TLRPC.User) tLObject;
-                    mj7.s1(this.d).j4(user, false, false);
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", user.id);
-                    launchActivity2.t0(new gw1(bundle));
-                } else {
-                    StringBuilder p = dt8.p("cant import contact token. token=", str, " err=");
-                    p.append(tL_error == null ? null : tL_error.text);
-                    cg4.d(p.toString());
-                    l4c.x(null, 2131747780, m41.b0((e) o40.h(1, launchActivity2.e0)), null);
-                }
-                try {
-                    a86Var.run();
+            case 1:
+                int[] iArr = (int[]) obj5;
+                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj4;
+                String str2 = (String) obj3;
+                String str3 = (String) obj2;
+                String str4 = (String) obj;
+                String str5 = LaunchActivity.D1;
+                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
+                LaunchActivity launchActivity = this.b;
+                d86 d86Var = this.d;
+                if (authorizationform == null) {
+                    bm.f3(new uz5(launchActivity, d86Var, tL_error, (byte) 3));
                     break;
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
+                } else {
+                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                    int i = this.c;
+                    iArr[0] = ConnectionsManager.getInstance(i).sendRequest(getpassword, new o66(launchActivity, d86Var, i, authorizationform, getauthorizationform, str2, str3, str4));
+                    break;
                 }
+            default:
+                String str6 = LaunchActivity.D1;
+                bm.f3(new gz1(this.b, tLObject, (int[]) obj5, this.c, this.d, (Integer) obj4, (Integer) obj3, (Long) obj2, (Integer) obj, (byte) 3));
+                break;
         }
     }
 
-    public /* synthetic */ o66(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, String str, a86 a86Var) {
+    public /* synthetic */ o66(LaunchActivity launchActivity, int[] iArr, int i, d86 d86Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
         this.b = launchActivity;
-        this.f = tL_error;
-        this.c = tLObject;
-        this.d = i;
-        this.e = str;
-        this.h = a86Var;
+        this.i = iArr;
+        this.c = i;
+        this.d = d86Var;
+        this.e = obj;
+        this.f = obj2;
+        this.g = obj3;
+        this.h = obj4;
     }
 }

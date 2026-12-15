@@ -1,34 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.content.Intent;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ugd extends ihd {
-    public final /* synthetic */ byte b = 0;
-    public final /* synthetic */ Object c;
+public final class ugd extends c4 implements gn9 {
+    public static final Parcelable.Creator<ugd> CREATOR = new vgd((byte) 2);
+    public final int a;
+    public final int b;
+    public final Intent c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ugd(vgd vgdVar, vgd vgdVar2) {
-        super(vgdVar2);
-        this.c = vgdVar;
+    public ugd(int i, int i2, Intent intent) {
+        this.a = i;
+        this.b = i2;
+        this.c = intent;
     }
 
-    @Override // ihd
-    public final void a() {
-        byte b = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ((vgd) obj).J0(1);
-                break;
-            default:
-                ((ph0) obj).a(new mv2(16, null, null));
-                break;
-        }
+    @Override // gn9
+    public final Status a() {
+        return this.b == 0 ? Status.e : Status.r;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ugd(ygd ygdVar, hhd hhdVar, ph0 ph0Var) {
-        super(hhdVar);
-        this.c = ph0Var;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        q9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        q9f.k(parcel, 3, this.c, i);
+        q9f.s(parcel, r);
     }
 }

@@ -1,36 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.util.AbstractMap;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ttd extends ltd {
-    public final d79 a;
+public final class ttd extends ypd {
+    public final /* synthetic */ ytd h;
 
-    public ttd(d79 d79Var) {
-        this.a = d79Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ttd(ytd ytdVar) {
+        super((byte) 0);
+        this.h = ytdVar;
     }
 
-    @Override // ltd
-    public final Object a() {
-        return this.a;
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        ytd ytdVar = this.h;
+        zif.a(i, ytdVar.r ? 1 : 0);
+        Object[] objArr = ytdVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    @Override // ltd
-    public final boolean b() {
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ttd) {
-            return this.a.equals(((ttd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + 1502476572;
-    }
-
-    public final String toString() {
-        return jo4.x("Optional.of(", this.a.toString(), ")");
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

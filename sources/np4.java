@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.view.MotionEvent;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class np4 extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -24,8 +24,8 @@ public final class np4 extends FrameLayout {
             case 0:
                 super.dispatchDraw(canvas);
                 up4 up4Var = this.b;
-                b8a b8aVar = up4Var.J;
-                if (b8aVar != null && b8aVar.a()) {
+                d8a d8aVar = up4Var.J;
+                if (d8aVar != null && d8aVar.a()) {
                     up4Var.J.setBounds(getLeft(), getTop(), getRight(), getBottom());
                     up4Var.J.draw(canvas);
                     break;
@@ -53,7 +53,7 @@ public final class np4 extends FrameLayout {
                 float[] fArr = up4Var.S;
                 lp4 lp4Var = up4Var.T;
                 boolean z2 = up4Var.d;
-                en8 en8Var = up4Var.b;
+                gn8 gn8Var = up4Var.b;
                 if (up4Var.N || up4Var.O || up4Var.P) {
                     return false;
                 }
@@ -66,16 +66,16 @@ public final class np4 extends FrameLayout {
                         bm.g3(lp4Var, 500L);
                     } else {
                         up4Var.R = false;
-                        en8Var.P0();
+                        gn8Var.P0();
                         bm.r(lp4Var);
                     }
                 }
                 if (actionMasked == 1 || actionMasked == 3 || actionMasked == 6) {
                     up4Var.R = false;
-                    en8Var.P0();
+                    gn8Var.P0();
                     bm.r(lp4Var);
-                } else if (actionMasked == 2 && en8Var.U()) {
-                    en8Var.W0(motionEvent.getX());
+                } else if (actionMasked == 2 && gn8Var.U()) {
+                    gn8Var.W0(motionEvent.getX());
                 }
                 if (up4Var.w != null) {
                     MotionEvent obtain = MotionEvent.obtain(motionEvent);
@@ -107,18 +107,18 @@ public final class np4 extends FrameLayout {
                                 up4Var.j.animate().alpha(1.0f).setDuration(150L).start();
                             }
                         }
-                        nza nzaVar = up4Var.G;
-                        if (!nzaVar.f) {
-                            nzaVar.b = up4Var.E;
-                            nzaVar.c = true;
-                            nzaVar.m.i = up4.p(r1, up4Var.A);
+                        pza pzaVar = up4Var.G;
+                        if (!pzaVar.f) {
+                            pzaVar.b = up4Var.E;
+                            pzaVar.c = true;
+                            pzaVar.m.i = up4.p(r1, up4Var.A);
                             up4Var.G.h();
                         }
-                        nza nzaVar2 = up4Var.H;
-                        if (!nzaVar2.f) {
-                            nzaVar2.b = up4Var.F;
-                            nzaVar2.c = true;
-                            nzaVar2.m.i = up4.e(r1, up4Var.B);
+                        pza pzaVar2 = up4Var.H;
+                        if (!pzaVar2.f) {
+                            pzaVar2.b = up4Var.F;
+                            pzaVar2.c = true;
+                            pzaVar2.m.i = up4.e(r1, up4Var.B);
                             up4Var.H.h();
                         }
                     }
@@ -137,10 +137,10 @@ public final class np4 extends FrameLayout {
         switch (this.a) {
             case 0:
                 up4 up4Var = this.b;
-                cpc cpcVar = up4Var.I;
-                if (cpcVar.j) {
-                    cpcVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    cpcVar.draw(canvas);
+                epc epcVar = up4Var.I;
+                if (epcVar.j) {
+                    epcVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    epcVar.draw(canvas);
                 }
                 canvas.save();
                 canvas.translate(getLeft(), getTop());

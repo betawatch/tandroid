@@ -1,57 +1,33 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class god extends mnd {
-    public final transient and r;
-    public final transient Object[] s;
-    public final transient int w;
+public final class god extends ur2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ wr2 h;
 
-    public god(and andVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = andVar;
-        this.s = objArr;
-        this.w = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ god(wr2 wr2Var, byte b) {
+        super(wr2Var, (char) 0);
+        this.f = b;
+        this.h = wr2Var;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
-            }
+    @Override // ur2
+    public final Object b(int i) {
+        byte b = this.f;
+        wr2 wr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = wr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new gpd(wr2Var, i);
+            default:
+                Object[] objArr2 = wr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        mmd mmdVar = this.n;
-        if (mmdVar == null) {
-            mmdVar = new cod(this);
-            this.n = mmdVar;
-        }
-        return mmdVar.listIterator(0);
-    }
-
-    @Override // cfd
-    public final int p(Object[] objArr) {
-        mmd mmdVar = this.n;
-        if (mmdVar == null) {
-            mmdVar = new cod(this);
-            this.n = mmdVar;
-        }
-        return mmdVar.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.w;
     }
 }

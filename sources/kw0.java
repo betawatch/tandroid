@@ -8,7 +8,7 @@ import android.view.View;
 import android.webkit.PermissionRequest;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kw0 implements fw2 {
     public final /* synthetic */ byte a;
@@ -65,18 +65,18 @@ public final /* synthetic */ class kw0 implements fw2 {
                 Path path = (Path) obj3;
                 float[] fArr = (float[]) obj2;
                 Canvas canvas = (Canvas) obj;
-                ku8 ku8Var = ((nu8) obj4).e;
-                View pressedChildView = ku8Var.getPressedChildView();
-                int b3 = pressedChildView == null ? -1 : ku8Var.V(pressedChildView).b();
+                mu8 mu8Var = ((pu8) obj4).e;
+                View pressedChildView = mu8Var.getPressedChildView();
+                int b3 = pressedChildView == null ? -1 : mu8Var.V(pressedChildView).b();
                 path.rewind();
-                Rect selectorRect = ku8Var.getSelectorRect();
+                Rect selectorRect = mu8Var.getSelectorRect();
                 RectF rectF = bm.P;
                 rectF.set(selectorRect.left, selectorRect.top, selectorRect.right, selectorRect.bottom);
                 Arrays.fill(fArr, 0.0f);
                 if (b3 == 0) {
                     Arrays.fill(fArr, 0, 4, bm.M(12.0f));
                 }
-                if (b3 == ku8Var.getAdapter().b() - 1) {
+                if (b3 == mu8Var.getAdapter().b() - 1) {
                     Arrays.fill(fArr, 4, 8, bm.M(12.0f));
                 }
                 path.addRoundRect(rectF, fArr, Path.Direction.CW);

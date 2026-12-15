@@ -2,7 +2,7 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dg1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -26,9 +26,9 @@ public final /* synthetic */ class dg1 implements ValueAnimator.AnimatorUpdateLi
                 break;
             default:
                 eg1Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int i = eyb.t6;
-                ayb aybVar = eg1Var.b;
-                int f = hp2.f(eg1Var.F, eyb.u0(i, aybVar), eyb.u0(eyb.h6, aybVar));
+                int i = gyb.t6;
+                cyb cybVar = eg1Var.b;
+                int f = hp2.f(eg1Var.F, gyb.u0(i, cybVar), gyb.u0(gyb.h6, cybVar));
                 eg1Var.e.b(f);
                 eg1Var.f.setTextColor(f);
                 break;

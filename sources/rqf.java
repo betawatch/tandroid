@@ -1,13 +1,13 @@
 // default package
 
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class rqf {
-    public static final /* synthetic */ int a = 0;
+public final class rqf {
+    public final glf a;
+    public final isf b;
 
-    static {
-        Logger.getLogger(rqf.class.getName());
+    public /* synthetic */ rqf(hza hzaVar) {
+        this.a = (glf) hzaVar.b;
+        this.b = (isf) hzaVar.c;
     }
 }

@@ -1,26 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class es8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hs8 b;
+import android.view.View;
+import java.io.Serializable;
 
-    public /* synthetic */ es8(hs8 hs8Var, byte b) {
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class es8 implements vd, anc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fs8 b;
+
+    public /* synthetic */ es8(fs8 fs8Var, byte b) {
         this.a = b;
-        this.b = hs8Var;
+        this.b = fs8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // anc
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        if (((kic) obj).d == 1) {
+            evb evbVar = (evb) view;
+            boolean z = !evbVar.e.h;
+            fs8 fs8Var = this.b;
+            fs8Var.n = z;
+            evbVar.setChecked(z);
+            fs8Var.d.h3.O(true);
+            fs8Var.a0(true);
+        }
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
         byte b = this.a;
-        hs8 hs8Var = this.b;
+        fs8 fs8Var = this.b;
         switch (b) {
             case 0:
-                hs8Var.a(true);
+                fs8Var.e0();
                 break;
             default:
-                hs8Var.d();
+                fs8Var.finishFragment();
                 break;
         }
     }

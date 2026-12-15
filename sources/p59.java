@@ -1,21 +1,21 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class p59 {
-    public static final x59 a;
+public final class p59 extends q59 implements v36, jw4 {
+    public final void c() {
+        ((p59) getReflected()).c();
+    }
 
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(p59.class, s80.a);
-        hashMap2.remove(p59.class);
-        hashMap.put(fm7.class, r80.a);
-        hashMap2.remove(fm7.class);
-        hashMap.put(em7.class, q80.a);
-        hashMap2.remove(em7.class);
-        a = new x59(new HashMap(hashMap), new HashMap(hashMap2));
+    @Override // gb1
+    public final s36 computeReflected() {
+        uh9.a.getClass();
+        return this;
+    }
+
+    @Override // jw4
+    public final Object invoke(Object obj, Object obj2) {
+        c();
+        throw null;
     }
 }

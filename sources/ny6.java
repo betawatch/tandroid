@@ -1,9 +1,15 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public interface ny6 {
-    void i(String str, ArrayList arrayList);
+public final class ny6 {
+    public String a;
+    public long b;
+    public boolean c;
+    public float d = 0.0f;
+    public float e = 1.0f;
+
+    public final String toString() {
+        return "@" + this.a + "\n0\n0\n" + this.b + "\n" + (this.c ? 1 : 0) + ";" + this.d + ";" + this.e + "\n0";
+    }
 }

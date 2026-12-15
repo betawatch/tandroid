@@ -1,33 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class nbd {
-    public final ArrayList a = new ArrayList();
+public final class nbd implements vb5 {
+    public final /* synthetic */ obd a;
+    public final /* synthetic */ xbd b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ byte[] d;
 
-    public final synchronized boolean a(int i, int i2, boolean z) {
-        int i3 = 0;
-        while (true) {
-            if (i3 >= this.a.size()) {
-                break;
-            }
-            int[] iArr = (int[]) this.a.get(i3);
-            if (iArr[0] != i) {
-                i3++;
-            } else {
-                if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
-                    return false;
-                }
-                this.a.remove(i3);
-            }
-        }
-        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
-        while (this.a.size() > 4) {
-            ArrayList arrayList = this.a;
-            arrayList.remove(arrayList.size() - 1);
-        }
-        return true;
+    public nbd(obd obdVar, xbd xbdVar, long j, byte[] bArr) {
+        this.a = obdVar;
+        this.b = xbdVar;
+        this.c = j;
+        this.d = bArr;
+    }
+
+    @Override // vb5
+    public final void a() {
+        this.b.b(5, null, this.c);
+    }
+
+    @Override // vb5
+    public final void b() {
+        this.b.b(3, null, this.c);
     }
 }

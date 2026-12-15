@@ -1,19 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class oc8 extends caa {
-    public final /* synthetic */ rc8 e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oc8(rc8 rc8Var, nc8 nc8Var) {
-        super(nc8Var);
-        this.e = rc8Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class oc8 extends f1c {
+    public final /* synthetic */ byte K = 1;
+
+    public /* synthetic */ oc8(Context context, ir5 ir5Var, int i) {
+        super(context, ir5Var, i);
     }
 
-    @Override // caa, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.p0 = null;
+    public final /* synthetic */ void c(Canvas canvas) {
+        super.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.K) {
+            case 0:
+                if (!canvas.isHardwareAccelerated()) {
+                    lsc.a(canvas, this, new ob7(this, (byte) 12));
+                    break;
+                } else {
+                    super.draw(canvas);
+                    break;
+                }
+            default:
+                super.draw(canvas);
+                break;
+        }
+    }
+
+    @Override // f1c, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.K) {
+            case 1:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    public /* synthetic */ oc8(Context context, ir5 ir5Var, int i, long j, cyb cybVar) {
+        super(context, ir5Var, i, j, cybVar);
     }
 }

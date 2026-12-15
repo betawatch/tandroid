@@ -1,29 +1,6 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class uid extends c4 {
-    public static final Parcelable.Creator<uid> CREATOR = new tgd((byte) 12);
-    public final int a;
-    public final mv2 b;
-    public final fjd c;
-
-    public uid(int i, mv2 mv2Var, fjd fjdVar) {
-        this.a = i;
-        this.b = mv2Var;
-        this.c = fjdVar;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        o9f.k(parcel, 2, this.b, i);
-        o9f.k(parcel, 3, this.c, i);
-        o9f.s(parcel, r);
-    }
+public final class uid extends yed {
 }

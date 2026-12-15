@@ -6,7 +6,7 @@ import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class n92 implements v22 {
     public final /* synthetic */ b32 a;
@@ -19,35 +19,35 @@ public final class n92 implements v22 {
 
     @Override // v22
     public final void A(p1 p1Var) {
-        sv7.f(this.b.J).d(p1Var);
+        uv7.f(this.b.J).d(p1Var);
     }
 
     @Override // v22
     public final void C1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        kr9 kr9Var = this.b.K;
+        mr9 mr9Var = this.b.K;
         b32 b32Var = this.a;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
         if (i == 7 || i == 8) {
             HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
             ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            wl0 wl0Var = kr9Var.k4;
-            kr9Var.k4 = null;
+            wl0 wl0Var = mr9Var.k4;
+            mr9Var.k4 = null;
             int i4 = 0;
             while (true) {
                 if (i4 >= selectedPhotosOrder.size()) {
                     break;
                 }
                 Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (!(obj instanceof uu6)) {
+                if (!(obj instanceof wu6)) {
                     i4++;
                 } else if (wl0Var != null) {
-                    kr9Var.W1(wl0Var, (uu6) obj);
+                    mr9Var.W1(wl0Var, (wu6) obj);
                 } else {
-                    kr9Var.h2((uu6) obj);
+                    mr9Var.h2((wu6) obj);
                 }
             }
         }
-        kr9Var.k4 = null;
+        mr9Var.k4 = null;
         b32Var.W(true);
     }
 

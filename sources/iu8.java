@@ -1,38 +1,32 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class iu8 extends naa {
-    public final /* synthetic */ ch7 f2;
-    public final /* synthetic */ caa[] g2;
-    public final /* synthetic */ PremiumPreviewFragment h2;
+public final /* synthetic */ class iu8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PremiumPreviewFragment b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iu8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, ayb aybVar, int i2, ch7 ch7Var, caa[] caaVarArr) {
-        super(premiumPreviewFragment2, activity, true, num, i, true, aybVar, i2);
-        this.h2 = premiumPreviewFragment;
-        this.f2 = ch7Var;
-        this.g2 = caaVarArr;
+    public /* synthetic */ iu8(PremiumPreviewFragment premiumPreviewFragment, byte b) {
+        this.a = b;
+        this.b = premiumPreviewFragment;
     }
 
-    @Override // naa
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override // naa
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.f2.a(l, num);
-        caa caaVar = this.g2[0];
-        if (caaVar != null) {
-            this.h2.v0 = null;
-            caaVar.dismiss();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PremiumPreviewFragment premiumPreviewFragment = this.b;
+        switch (b) {
+            case 0:
+                premiumPreviewFragment.a.postOnAnimation(new iu8(premiumPreviewFragment, (byte) 2));
+                break;
+            case 1:
+                premiumPreviewFragment.getMediaDataController().U0(false);
+                break;
+            default:
+                premiumPreviewFragment.o0();
+                break;
         }
     }
 }

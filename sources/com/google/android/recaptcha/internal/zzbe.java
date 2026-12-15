@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.play.core.integrity.StandardIntegrityException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-final class zzbe extends dqb implements hw4 {
+final class zzbe extends fqb implements jw4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzbo zzc;
@@ -20,46 +20,46 @@ final class zzbe extends dqb implements hw4 {
         return new zzbe(this.zzc, qz2Var);
     }
 
-    @Override // hw4
+    @Override // jw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbe) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
+        return ((zzbe) create((l03) obj, (qz2) obj2)).invokeSuspend(qjc.a);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r9v29, types: [java.lang.Object, ojc] */
+    /* JADX WARN: Type inference failed for: r9v29, types: [java.lang.Object, qjc] */
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
         zzcd zzcdVar;
-        ph9 ph9Var;
+        rh9 rh9Var;
         try {
             if (this.zzb != 0) {
-                ph9Var = (ph9) this.zza;
-                c9f.b(obj);
+                rh9Var = (rh9) this.zza;
+                e9f.b(obj);
             } else {
-                c9f.b(obj);
-                ph9Var = new ph9();
-                zzbd zzbdVar = new zzbd(this.zzc, ph9Var, null);
-                this.zza = ph9Var;
+                e9f.b(obj);
+                rh9Var = new rh9();
+                zzbd zzbdVar = new zzbd(this.zzc, rh9Var, null);
+                this.zza = rh9Var;
                 this.zzb = 1;
-                Object a = sbf.a(60000L, zzbdVar, this);
+                Object a = ubf.a(60000L, zzbdVar, this);
                 m03 m03Var = m03.a;
                 if (a == m03Var) {
                     return m03Var;
                 }
             }
-            this = ojc.a;
+            this = qjc.a;
             return this;
         } catch (Exception e) {
             zzbo zzboVar = this.zzc;
             fs2 zzf = zzboVar.zzf();
-            Throwable th = (Throwable) ph9Var.a;
+            Throwable th = (Throwable) rh9Var.a;
             if (th == null) {
                 th = e;
             }
             ((gs2) zzf).P(th);
             zzboVar.zzc = zzbp.zza;
             zzce zzceVar = zzce.zzb;
-            Throwable th2 = (Throwable) ph9Var.a;
+            Throwable th2 = (Throwable) rh9Var.a;
             if (th2 == null) {
                 th2 = e;
             }

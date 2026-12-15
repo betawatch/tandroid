@@ -8,17 +8,17 @@ import android.widget.ImageView;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class c30 extends so {
     public final /* synthetic */ byte b;
     public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c30(e6d e6dVar) {
+    public c30(g6d g6dVar) {
         super("progress", (byte) 0);
         this.b = (byte) 5;
-        this.c = e6dVar;
+        this.c = g6dVar;
     }
 
     @Override // so
@@ -30,7 +30,7 @@ public final class c30 extends so {
                 a aVar = (a) obj;
                 p30 p30Var = (p30) obj2;
                 p30Var.G2 = f;
-                wva titleTextView = aVar.getTitleTextView();
+                yva titleTextView = aVar.getTitleTextView();
                 ImageView backButton = aVar.getBackButton();
                 float f2 = 1.0f - f;
                 titleTextView.setTranslationX(bm.M(-52.0f) * f2);
@@ -66,8 +66,8 @@ public final class c30 extends so {
                 gk4 gk4Var = (gk4) obj2;
                 gk4Var.y0 = f;
                 int i = gk4Var.W;
-                ayb aybVar = gk4Var.a;
-                gk4Var.V.setColor(hp2.f(f, eyb.u0(i, aybVar), eyb.u0(gk4Var.e0, aybVar)));
+                cyb cybVar = gk4Var.a;
+                gk4Var.V.setColor(hp2.f(f, gyb.u0(i, cybVar), gyb.u0(gk4Var.e0, cybVar)));
                 cv cvVar = gk4Var.G;
                 cvVar.m1();
                 cvVar.invalidate();
@@ -75,25 +75,25 @@ public final class c30 extends so {
                 break;
             case 4:
                 ((View) obj).setAlpha(f);
-                bh8 bh8Var = ((PhotoViewer) obj2).D1;
-                if (bh8Var != null) {
-                    bh8Var.setVideoThumbFlashAlpha(f);
+                dh8 dh8Var = ((PhotoViewer) obj2).D1;
+                if (dh8Var != null) {
+                    dh8Var.setVideoThumbFlashAlpha(f);
                     break;
                 }
                 break;
             case 5:
-                e6d e6dVar = (e6d) obj2;
-                e6dVar.E = f;
-                e6dVar.invalidate();
+                g6d g6dVar = (g6d) obj2;
+                g6dVar.E = f;
+                g6dVar.invalidate();
                 break;
             default:
-                sed sedVar = (sed) obj2;
-                sedVar.F = f;
-                red redVar = sedVar.M;
-                if (redVar != null) {
-                    redVar.b(f);
+                ued uedVar = (ued) obj2;
+                uedVar.F = f;
+                ted tedVar = uedVar.M;
+                if (tedVar != null) {
+                    tedVar.b(f);
                 }
-                sedVar.invalidate();
+                uedVar.invalidate();
                 break;
         }
     }
@@ -114,9 +114,9 @@ public final class c30 extends so {
             case 4:
                 return Float.valueOf(((View) obj).getAlpha());
             case 5:
-                return Float.valueOf(((e6d) obj2).E);
+                return Float.valueOf(((g6d) obj2).E);
             default:
-                return Float.valueOf(((sed) obj2).F);
+                return Float.valueOf(((ued) obj2).F);
         }
     }
 
@@ -128,10 +128,10 @@ public final class c30 extends so {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c30(sed sedVar) {
+    public c30(ued uedVar) {
         super("clipProgress", (byte) 0);
         this.b = (byte) 6;
-        this.c = sedVar;
+        this.c = uedVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

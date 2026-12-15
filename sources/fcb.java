@@ -1,23 +1,18 @@
 // default package
 
-import android.net.Uri;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class fcb {
-    public final int a;
-    public final long b;
-    public final Uri c;
-    public final zu5 d;
-    public final zu5 e;
+    public final String a;
+    public final String b;
+    public final gcb c;
 
-    public fcb(int i, long j, Uri uri, ji9 ji9Var, ji9 ji9Var2) {
-        this.a = i;
-        this.b = j;
-        this.c = uri;
-        this.d = zu5.q(ji9Var);
-        this.e = zu5.q(ji9Var2);
+    public fcb(String str, String str2, gcb gcbVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = gcbVar;
     }
 
     public final boolean equals(Object obj) {
@@ -28,10 +23,10 @@ public final class fcb {
             return false;
         }
         fcb fcbVar = (fcb) obj;
-        return this.a == fcbVar.a && this.b == fcbVar.b && Objects.equals(this.c, fcbVar.c) && Objects.equals(this.d, fcbVar.d) && Objects.equals(this.e, fcbVar.e);
+        return this.a.equals(fcbVar.a) && this.b.equals(fcbVar.b) && this.c.equals(fcbVar.c);
     }
 
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

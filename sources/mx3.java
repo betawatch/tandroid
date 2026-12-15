@@ -19,9 +19,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public class mx3 extends FrameLayout implements ov7, mwa {
+public class mx3 extends FrameLayout implements qv7, owa {
     public boolean E;
     public boolean F;
     public boolean G;
@@ -30,7 +30,7 @@ public class mx3 extends FrameLayout implements ov7, mwa {
     public final boolean J;
     public boolean K;
     public final int L;
-    public final ayb M;
+    public final cyb M;
     public boolean N;
     public boolean O;
     public final ex3 P;
@@ -45,11 +45,11 @@ public class mx3 extends FrameLayout implements ov7, mwa {
     public boolean a0;
     public final m51 b;
     public boolean b0;
-    public final yj9 c;
+    public final ak9 c;
     public int c0;
     public gx3 d;
     public boolean e;
-    public nwa f;
+    public pwa f;
     public final e h;
     public boolean n;
     public int r;
@@ -58,39 +58,39 @@ public class mx3 extends FrameLayout implements ov7, mwa {
     public int x;
     public boolean y;
 
-    public mx3(Context context, nwa nwaVar, e eVar, int i, boolean z, ayb aybVar) {
+    public mx3(Context context, pwa pwaVar, e eVar, int i, boolean z, cyb cybVar) {
         super(context);
         this.F = true;
         this.P = new ex3(this, (byte) 0);
         this.W = new xf3(this, (byte) 21);
         this.c0 = 2;
         this.J = z;
-        this.M = aybVar;
+        this.M = cybVar;
         this.L = i;
         this.h = eVar;
-        this.f = nwaVar;
-        nwaVar.r.add(this);
-        fx3 fx3Var = new fx3(this, context, aybVar, i);
+        this.f = pwaVar;
+        pwaVar.r.add(this);
+        fx3 fx3Var = new fx3(this, context, cybVar, i);
         this.a = fx3Var;
         fx3Var.setImeOptions(TLObject.FLAG_28);
         fx3Var.setInputType(fx3Var.getInputType() | TLObject.FLAG_14);
         fx3Var.setFocusable(fx3Var.isEnabled());
         fx3Var.setCursorSize(bm.M(20.0f));
         fx3Var.setCursorWidth(1.5f);
-        int i2 = eyb.A6;
-        gzb.l(fx3Var, 30, i2, aybVar);
+        int i2 = gyb.A6;
+        izb.l(fx3Var, 30, i2, cybVar);
         if (i == 0) {
             fx3Var.setTextSize(1, 18.0f);
             fx3Var.setMaxLines(4);
-            fx3Var.setGravity((ii6.a0 ? 5 : 3) | 16);
+            fx3Var.setGravity((ki6.a0 ? 5 : 3) | 16);
             fx3Var.setBackground(null);
-            gzb.F(fx3Var, eyb.e6, eyb.f6, eyb.j7, aybVar);
-            gzb.D(fx3Var, eyb.B6, aybVar);
-            gzb.X(fx3Var, i2, aybVar);
-            gzb.l(fx3Var, 36, eyb.gg, aybVar);
-            fx3Var.setPadding(ii6.a0 ? bm.M(40.0f) : 0, 0, ii6.a0 ? 0 : bm.M(40.0f), bm.M(11.0f));
-            boolean z2 = ii6.a0;
-            addView(fx3Var, j3f.d(-1, -2.0f, 19, z2 ? 11.0f : 0.0f, 1.0f, z2 ? 0.0f : 11.0f, 0.0f));
+            izb.F(fx3Var, gyb.e6, gyb.f6, gyb.j7, cybVar);
+            izb.D(fx3Var, gyb.B6, cybVar);
+            izb.X(fx3Var, i2, cybVar);
+            izb.l(fx3Var, 36, gyb.gg, cybVar);
+            fx3Var.setPadding(ki6.a0 ? bm.M(40.0f) : 0, 0, ki6.a0 ? 0 : bm.M(40.0f), bm.M(11.0f));
+            boolean z2 = ki6.a0;
+            addView(fx3Var, l3f.d(-1, -2.0f, 19, z2 ? 11.0f : 0.0f, 1.0f, z2 ? 0.0f : 11.0f, 0.0f));
         } else if (i == 2 || i == 3) {
             fx3Var.setTextSize(1, 16.0f);
             fx3Var.setMaxLines(8);
@@ -109,60 +109,60 @@ public class mx3 extends FrameLayout implements ov7, mwa {
             fx3Var.setTextIsSelectable(true);
             setClipChildren(false);
             setClipToPadding(false);
-            addView(fx3Var, j3f.d(-1, -1.0f, 19, 40.0f, 0.0f, 24.0f, 0.0f));
+            addView(fx3Var, l3f.d(-1, -1.0f, 19, 40.0f, 0.0f, 24.0f, 0.0f));
         } else if (i == 4) {
             fx3Var.setTextSize(1, 18.0f);
             fx3Var.setMaxLines(4);
             fx3Var.setGravity(19);
-            gzb.D(fx3Var, eyb.n5, aybVar);
-            gzb.X(fx3Var, eyb.d5, aybVar);
+            izb.D(fx3Var, gyb.n5, cybVar);
+            izb.X(fx3Var, gyb.d5, cybVar);
             fx3Var.setBackground(null);
             fx3Var.setPadding(0, bm.M(11.0f), 0, bm.M(12.0f));
-            addView(fx3Var, j3f.d(-1, -1.0f, 19, 14.0f, 0.0f, 48.0f, 0.0f));
+            addView(fx3Var, l3f.d(-1, -1.0f, 19, 14.0f, 0.0f, 48.0f, 0.0f));
         } else {
             fx3Var.setTextSize(1, 18.0f);
             fx3Var.setMaxLines(4);
             fx3Var.setGravity(19);
-            gzb.D(fx3Var, eyb.n5, aybVar);
-            gzb.X(fx3Var, eyb.d5, aybVar);
+            izb.D(fx3Var, gyb.n5, cybVar);
+            izb.X(fx3Var, gyb.d5, cybVar);
             fx3Var.setBackground(null);
             fx3Var.setPadding(0, bm.M(11.0f), 0, bm.M(12.0f));
-            addView(fx3Var, j3f.d(-1, -1.0f, 19, 48.0f, 0.0f, 0.0f, 0.0f));
+            addView(fx3Var, l3f.d(-1, -1.0f, 19, 48.0f, 0.0f, 0.0f, 0.0f));
         }
         m51 m51Var = new m51(this, context);
         this.b = m51Var;
         m51Var.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        yj9 yj9Var = new yj9(context);
-        this.c = yj9Var;
-        m51Var.setImageDrawable(yj9Var);
+        ak9 ak9Var = new ak9(context);
+        this.c = ak9Var;
+        m51Var.setImageDrawable(ak9Var);
         if (i == 0) {
-            gzb.x(this, yj9Var, eyb.Ie, aybVar, PorterDuff.Mode.MULTIPLY);
-            yj9Var.a(R.drawable.smiles_tab_smiles, false);
-            addView(m51Var, j3f.d(48, 48.0f, (ii6.a0 ? 3 : 5) | 16, 0.0f, 0.0f, 0.0f, 5.0f));
+            izb.x(this, ak9Var, gyb.Ie, cybVar, PorterDuff.Mode.MULTIPLY);
+            ak9Var.a(R.drawable.smiles_tab_smiles, false);
+            addView(m51Var, l3f.d(48, 48.0f, (ki6.a0 ? 3 : 5) | 16, 0.0f, 0.0f, 0.0f, 5.0f));
         } else if (i == 2 || i == 3) {
-            yj9Var.setColorFilter(new PorterDuffColorFilter(-1929379841, PorterDuff.Mode.MULTIPLY));
-            yj9Var.a(R.drawable.input_smile, false);
-            addView(m51Var, j3f.d(40, 40.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
+            ak9Var.setColorFilter(new PorterDuffColorFilter(-1929379841, PorterDuff.Mode.MULTIPLY));
+            ak9Var.a(R.drawable.input_smile, false);
+            addView(m51Var, l3f.d(40, 40.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
         } else if (i == 4) {
-            gzb.x(this, yj9Var, eyb.Ie, aybVar, PorterDuff.Mode.MULTIPLY);
-            yj9Var.a(R.drawable.input_smile, false);
-            addView(m51Var, j3f.d(48, 48.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
+            izb.x(this, ak9Var, gyb.Ie, cybVar, PorterDuff.Mode.MULTIPLY);
+            ak9Var.a(R.drawable.input_smile, false);
+            addView(m51Var, l3f.d(48, 48.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
         } else if (i == 5) {
-            gzb.x(this, yj9Var, eyb.Z6, aybVar, PorterDuff.Mode.MULTIPLY);
-            yj9Var.a(R.drawable.input_smile, false);
-            addView(m51Var, j3f.d(48, 48.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
+            izb.x(this, ak9Var, gyb.Z6, cybVar, PorterDuff.Mode.MULTIPLY);
+            ak9Var.a(R.drawable.input_smile, false);
+            addView(m51Var, l3f.d(48, 48.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
         } else {
-            gzb.x(this, yj9Var, eyb.Ie, aybVar, PorterDuff.Mode.MULTIPLY);
-            yj9Var.a(R.drawable.input_smile, false);
-            addView(m51Var, j3f.d(48, 48.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
+            izb.x(this, ak9Var, gyb.Ie, cybVar, PorterDuff.Mode.MULTIPLY);
+            ak9Var.a(R.drawable.input_smile, false);
+            addView(m51Var, l3f.d(48, 48.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
         }
-        int i3 = eyb.c6;
-        xv9 c0 = eyb.c0(eyb.u0(i3, aybVar), 1, -1);
-        czb M = gzb.M(i3);
+        int i3 = gyb.c6;
+        zv9 c0 = gyb.c0(gyb.u0(i3, cybVar), 1, -1);
+        ezb M = izb.M(i3);
         m51Var.setBackground(c0);
-        gzb.j(m51Var, c0, null, M, aybVar);
-        m51Var.setOnClickListener(new c0(this, nwaVar, aybVar, (byte) 28));
-        m51Var.setContentDescription(ii6.M0(2131751155, null));
+        izb.j(m51Var, c0, null, M, cybVar);
+        m51Var.setOnClickListener(new c0(this, pwaVar, cybVar, (byte) 28));
+        m51Var.setContentDescription(ki6.M0(2131751155, null));
     }
 
     public final void A(int i, int i2) {
@@ -173,14 +173,14 @@ public class mx3 extends FrameLayout implements ov7, mwa {
     /* JADX WARN: Type inference failed for: r5v5, types: [dx3] */
     public final void B(int i) {
         int i2;
-        yj9 yj9Var = this.c;
+        ak9 ak9Var = this.c;
         if (i != 1) {
             d();
             if (this.b != null) {
                 if (this.L == 0) {
-                    yj9Var.a(R.drawable.smiles_tab_smiles, true);
+                    ak9Var.a(R.drawable.smiles_tab_smiles, true);
                 } else {
-                    yj9Var.a(R.drawable.input_smile, true);
+                    ak9Var.a(R.drawable.input_smile, true);
                 }
             }
             if (this.d != null) {
@@ -191,13 +191,13 @@ public class mx3 extends FrameLayout implements ov7, mwa {
                     this.V = 0.0f;
                 }
             }
-            nwa nwaVar = this.f;
-            if (nwaVar != null) {
+            pwa pwaVar = this.f;
+            if (pwaVar != null) {
                 if (i == 0) {
                     this.x = 0;
                     this.V = 0.0f;
                 }
-                nwaVar.requestLayout();
+                pwaVar.requestLayout();
                 y();
                 return;
             }
@@ -214,13 +214,13 @@ public class mx3 extends FrameLayout implements ov7, mwa {
         gx3 gx3Var2 = this.d;
         lx3 lx3Var = this.Q;
         if (lx3Var != null) {
-            i2 = ((ckd) lx3Var).I2(this.y);
+            i2 = ((ekd) lx3Var).I2(this.y);
         } else {
             if (this.r <= 0) {
                 if (bm.R1()) {
                     this.r = bm.M(150.0f);
                 } else {
-                    this.r = mj7.d1().getInt("kbd_height", bm.M(200.0f));
+                    this.r = oj7.d1().getInt("kbd_height", bm.M(200.0f));
                 }
             }
             int i3 = this.s;
@@ -229,7 +229,7 @@ public class mx3 extends FrameLayout implements ov7, mwa {
                     i3 = bm.M(150.0f);
                     this.s = i3;
                 } else {
-                    i3 = mj7.d1().getInt("kbd_height_land3", bm.M(200.0f));
+                    i3 = oj7.d1().getInt("kbd_height_land3", bm.M(200.0f));
                     this.s = i3;
                 }
             }
@@ -292,11 +292,11 @@ public class mx3 extends FrameLayout implements ov7, mwa {
             d();
             l();
         }
-        nwa nwaVar2 = this.f;
-        if (nwaVar2 != null) {
+        pwa pwaVar2 = this.f;
+        if (pwaVar2 != null) {
             this.x = i2;
-            nwaVar2.requestLayout();
-            yj9Var.a(R.drawable.input_keyboard, true);
+            pwaVar2.requestLayout();
+            ak9Var.a(R.drawable.input_keyboard, true);
             y();
         }
         r();
@@ -312,7 +312,7 @@ public class mx3 extends FrameLayout implements ov7, mwa {
         }
     }
 
-    @Override // mwa
+    @Override // owa
     public final void M(int i, boolean z) {
         boolean z2;
         int i2;
@@ -320,17 +320,17 @@ public class mx3 extends FrameLayout implements ov7, mwa {
         if (this.Q == null && i > bm.M(50.0f) && ((this.w || (i3 = this.L) == 2 || i3 == 3) && !bm.E && !bm.R1())) {
             if (z) {
                 this.s = i;
-                mj7.d1().edit().putInt("kbd_height_land3", this.s).commit();
+                oj7.d1().edit().putInt("kbd_height_land3", this.s).commit();
             } else {
                 this.r = i;
-                mj7.d1().edit().putInt("kbd_height", this.r).commit();
+                oj7.d1().edit().putInt("kbd_height", this.r).commit();
             }
         }
         boolean z3 = false;
         if (this.e) {
             lx3 lx3Var = this.Q;
             if (lx3Var != null) {
-                i2 = ((ckd) lx3Var).I2(this.y);
+                i2 = ((ekd) lx3Var).I2(this.y);
             } else {
                 i2 = (z ? this.s : this.r) + (this.K ? bm.n : 0);
                 if (this.y) {
@@ -343,10 +343,10 @@ public class mx3 extends FrameLayout implements ov7, mwa {
                 layoutParams.width = i4;
                 layoutParams.height = i2;
                 this.d.setLayoutParams(layoutParams);
-                nwa nwaVar = this.f;
-                if (nwaVar != null) {
+                pwa pwaVar = this.f;
+                if (pwaVar != null) {
                     this.x = layoutParams.height;
-                    nwaVar.requestLayout();
+                    pwaVar.requestLayout();
                     y();
                     if (this.b0 != this.y) {
                         r();
@@ -396,7 +396,7 @@ public class mx3 extends FrameLayout implements ov7, mwa {
     }
 
     public boolean b() {
-        return this instanceof be5;
+        return this instanceof de5;
     }
 
     public final void d() {
@@ -410,9 +410,9 @@ public class mx3 extends FrameLayout implements ov7, mwa {
         }
     }
 
-    @Override // ov7
+    @Override // qv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.n4) {
+        if (i == uv7.n4) {
             gx3 gx3Var = this.d;
             if (gx3Var != null) {
                 gx3Var.Q.m1();
@@ -437,7 +437,7 @@ public class mx3 extends FrameLayout implements ov7, mwa {
 
     public void g() {
         gx3 gx3Var = this.d;
-        if (gx3Var != null && gx3Var.d1 != glc.t0) {
+        if (gx3Var != null && gx3Var.d1 != ilc.t0) {
             this.f.removeView(gx3Var);
             gx3Var = null;
             this.d = null;
@@ -484,7 +484,7 @@ public class mx3 extends FrameLayout implements ov7, mwa {
     public int getKeyboardHeight() {
         lx3 lx3Var = this.Q;
         if (lx3Var != null) {
-            return ((ckd) lx3Var).I2(this.y);
+            return ((ekd) lx3Var).I2(this.y);
         }
         Point point = bm.q;
         int i = (point.x > point.y ? this.s : this.r) + (this.K ? bm.n : 0);
@@ -521,7 +521,7 @@ public class mx3 extends FrameLayout implements ov7, mwa {
         lx3 lx3Var = this.Q;
         fx3 fx3Var = this.a;
         if (lx3Var != null) {
-            ((b32) ((ckd) lx3Var).a).j(fx3Var);
+            ((b32) ((ekd) lx3Var).a).j(fx3Var);
         } else {
             bm.w1(fx3Var);
         }
@@ -573,7 +573,7 @@ public class mx3 extends FrameLayout implements ov7, mwa {
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        sv7.e().b(this, sv7.n4);
+        uv7.e().b(this, uv7.n4);
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -581,7 +581,7 @@ public class mx3 extends FrameLayout implements ov7, mwa {
         super.onDetachedFromWindow();
         d();
         e();
-        sv7.e().n(this, sv7.n4);
+        uv7.e().n(this, uv7.n4);
     }
 
     public final int p() {
@@ -594,9 +594,9 @@ public class mx3 extends FrameLayout implements ov7, mwa {
         if (gx3Var != null) {
             gx3Var.A();
         }
-        nwa nwaVar = this.f;
-        if (nwaVar != null) {
-            nwaVar.r.remove(this);
+        pwa pwaVar = this.f;
+        if (pwaVar != null) {
+            pwaVar.r.remove(this);
         }
     }
 
@@ -611,9 +611,9 @@ public class mx3 extends FrameLayout implements ov7, mwa {
             }
             if (this.x != 0 && !(z2 = this.w) && z2 != z3 && !this.e) {
                 this.x = 0;
-                nwa nwaVar = this.f;
-                if (nwaVar != null) {
-                    nwaVar.requestLayout();
+                pwa pwaVar = this.f;
+                if (pwaVar != null) {
+                    pwaVar.requestLayout();
                 }
             }
             if (this.w) {
@@ -640,7 +640,7 @@ public class mx3 extends FrameLayout implements ov7, mwa {
         this.b.setVisibility(z ? 0 : 8);
         int M = bm.M(this.L == 0 ? 11.0f : 8.0f);
         if (z) {
-            fx3Var.setPadding(ii6.a0 ? bm.M(40.0f) : 0, 0, ii6.a0 ? 0 : bm.M(40.0f), M);
+            fx3Var.setPadding(ki6.a0 ? bm.M(40.0f) : 0, 0, ki6.a0 ? 0 : bm.M(40.0f), M);
         } else {
             fx3Var.setPadding(0, 0, 0, M);
         }
@@ -671,13 +671,13 @@ public class mx3 extends FrameLayout implements ov7, mwa {
         this.a.setSelection(i);
     }
 
-    public void setSizeNotifierLayout(nwa nwaVar) {
-        nwa nwaVar2 = this.f;
-        if (nwaVar2 != null) {
-            nwaVar2.r.remove(this);
+    public void setSizeNotifierLayout(pwa pwaVar) {
+        pwa pwaVar2 = this.f;
+        if (pwaVar2 != null) {
+            pwaVar2.r.remove(this);
         }
-        this.f = nwaVar;
-        nwaVar.r.add(this);
+        this.f = pwaVar;
+        pwaVar.r.add(this);
     }
 
     public void setSuggestionsEnabled(boolean z) {
@@ -706,7 +706,7 @@ public class mx3 extends FrameLayout implements ov7, mwa {
             fx3Var.requestFocus();
             lx3 lx3Var = this.Q;
             if (lx3Var != null) {
-                ((b32) ((ckd) lx3Var).a).w(fx3Var);
+                ((b32) ((ekd) lx3Var).a).w(fx3Var);
             } else {
                 bm.H3(fx3Var);
             }
@@ -737,7 +737,7 @@ public class mx3 extends FrameLayout implements ov7, mwa {
         fx3Var.requestFocus();
         lx3 lx3Var = this.Q;
         if (lx3Var != null) {
-            ((b32) ((ckd) lx3Var).a).w(fx3Var);
+            ((b32) ((ekd) lx3Var).a).w(fx3Var);
         } else {
             bm.H3(fx3Var);
         }
@@ -756,7 +756,7 @@ public class mx3 extends FrameLayout implements ov7, mwa {
             bm.g3(ex3Var, 100L);
             return;
         }
-        if (fx3Var.isFocused() && ((b32) ((ckd) this.Q).a).G) {
+        if (fx3Var.isFocused() && ((b32) ((ekd) this.Q).a).G) {
             z = true;
         }
         this.w = z;

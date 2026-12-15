@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class ei0 implements gp8 {
+public abstract class ei0 implements ip8 {
     public boolean E;
     public boolean F;
-    public a67 H;
+    public c67 H;
     public hg3 J;
     public final byte b;
-    public qj9 d;
+    public sj9 d;
     public int e;
-    public dp8 f;
-    public arb h;
+    public fp8 f;
+    public crb h;
     public byte n;
-    public y1a r;
+    public a2a r;
     public is4[] s;
     public long w;
     public long x;
     public final Object a = new Object();
     public final rq4 c = new rq4((byte) 2);
     public long y = Long.MIN_VALUE;
-    public j2c G = j2c.a;
+    public l2c G = l2c.a;
     public long I = -9223372036854775807L;
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -30,9 +30,9 @@ public abstract class ei0 implements gp8 {
 
     public final int A(rq4 rq4Var, nc3 nc3Var, int i) {
         boolean z = (i & 1) != 0;
-        y1a y1aVar = this.r;
-        y1aVar.getClass();
-        int t = y1aVar.t(rq4Var, nc3Var, i);
+        a2a a2aVar = this.r;
+        a2aVar.getClass();
+        int t = a2aVar.t(rq4Var, nc3Var, i);
         if (t == -4) {
             if (nc3Var.isEndOfStream()) {
                 if (!z) {
@@ -61,17 +61,17 @@ public abstract class ei0 implements gp8 {
 
     public abstract void B(long j, long j2);
 
-    public final void C(is4[] is4VarArr, y1a y1aVar, long j, long j2, a67 a67Var) {
-        m7f.p(!this.E);
-        this.r = y1aVar;
-        this.H = a67Var;
+    public final void C(is4[] is4VarArr, a2a a2aVar, long j, long j2, c67 c67Var) {
+        o7f.p(!this.E);
+        this.r = a2aVar;
+        this.H = c67Var;
         J();
         if (this.y == Long.MIN_VALUE) {
             this.y = j;
         }
         this.s = is4VarArr;
         this.w = j2;
-        y(is4VarArr, j, j2, a67Var);
+        y(is4VarArr, j, j2, c67Var);
     }
 
     public final void D(long j, boolean z, boolean z2) {
@@ -85,13 +85,13 @@ public abstract class ei0 implements gp8 {
     }
 
     public final int F(long j) {
-        y1a y1aVar = this.r;
-        y1aVar.getClass();
-        return y1aVar.o(j - this.w);
+        a2a a2aVar = this.r;
+        a2aVar.getClass();
+        return a2aVar.o(j - this.w);
     }
 
     public int G(is4 is4Var) {
-        return "application/x-camera-motion".equals(is4Var.t) ? e37.a(4, 0, 0, 0) : e37.a(0, 0, 0, 0);
+        return "application/x-camera-motion".equals(is4Var.t) ? g37.a(4, 0, 0, 0) : g37.a(0, 0, 0, 0);
     }
 
     public int H() {
@@ -103,23 +103,23 @@ public abstract class ei0 implements gp8 {
     }
 
     public final void J() {
-        a67 a67Var;
-        if (this.G.p() || (a67Var = this.H) == null) {
+        c67 c67Var;
+        if (this.G.p() || (c67Var = this.H) == null) {
             this.I = -9223372036854775807L;
             return;
         }
-        int b = this.G.b(a67Var.a);
+        int b = this.G.b(c67Var.a);
         if (b == -1) {
             this.I = -9223372036854775807L;
             return;
         }
-        this.I = this.G.f(b, new g2c(), false).d;
-        int i = a67Var.b;
+        this.I = this.G.f(b, new i2c(), false).d;
+        int i = c67Var.b;
         if (i != -1) {
-            this.I = ha.c.a(i).e[a67Var.c];
+            this.I = ha.c.a(i).e[c67Var.c];
             return;
         }
-        int i2 = a67Var.e;
+        int i2 = c67Var.e;
         if (i2 != -1) {
             ha.c.a(i2).getClass();
             this.I = 0L;
@@ -154,7 +154,7 @@ public abstract class ei0 implements gp8 {
         return 10000L;
     }
 
-    public at6 k() {
+    public ct6 k() {
         return null;
     }
 
@@ -178,9 +178,9 @@ public abstract class ei0 implements gp8 {
         if (m()) {
             return this.E;
         }
-        y1a y1aVar = this.r;
-        y1aVar.getClass();
-        return y1aVar.j();
+        a2a a2aVar = this.r;
+        a2aVar.getClass();
+        return a2aVar.j();
     }
 
     public abstract void q();
@@ -218,13 +218,13 @@ public abstract class ei0 implements gp8 {
     public void E(float f, float f2) {
     }
 
-    @Override // gp8
+    @Override // ip8
     public void d(int i, Object obj) {
     }
 
     public void r(boolean z, boolean z2) {
     }
 
-    public void y(is4[] is4VarArr, long j, long j2, a67 a67Var) {
+    public void y(is4[] is4VarArr, long j, long j2, c67 c67Var) {
     }
 }

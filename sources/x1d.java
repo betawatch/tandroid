@@ -1,28 +1,7 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Collection;
-import java.util.WeakHashMap;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class x1d implements Runnable {
-    public final /* synthetic */ y1d a;
-
-    public x1d(y1d y1dVar) {
-        this.a = y1dVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        y1d y1dVar = this.a;
-        WeakHashMap weakHashMap = y1dVar.e;
-        Collection.-EL.removeIf(weakHashMap.entrySet(), new bi((byte) 3, uptimeMillis));
-        if (weakHashMap.isEmpty()) {
-            y1dVar.a();
-        } else {
-            y1dVar.d.postDelayed(this, 250L);
-        }
-    }
+public interface x1d {
+    void d(float f, float f2, int i);
 }

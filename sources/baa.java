@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class baa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ caa b;
+    public final /* synthetic */ a00 b;
 
-    public /* synthetic */ baa(caa caaVar, byte b) {
+    public /* synthetic */ baa(a00 a00Var, byte b) {
         this.a = b;
-        this.b = caaVar;
+        this.b = a00Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        caa caaVar = this.b;
+        a00 a00Var = this.b;
         switch (b) {
             case 0:
-                caaVar.dismiss();
+                bm.H3(((f9a) a00Var.g2).h);
                 break;
             default:
-                caaVar.b();
+                a00Var.requestFocus();
                 break;
         }
     }

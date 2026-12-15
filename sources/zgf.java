@@ -1,102 +1,44 @@
 // default package
 
 import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class zgf {
-    public static Context a;
-    public static b9e b;
+public final class zgf {
+    public static evf j;
+    public static final uxf k;
+    public final String a;
+    public final String b;
+    public final qgf c;
+    public final ysa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
 
-    public static b9e a(Context context) {
-        b9e b9eVar;
-        l7f.h(context);
-        Log.d("zgf", "preferredRenderer: null");
-        b9e b9eVar2 = b;
-        if (b9eVar2 != null) {
-            return b9eVar2;
-        }
-        int i = y65.e;
-        int c = y65.c(context, 13400000);
-        if (c != 0) {
-            throw new x65(c);
-        }
-        Log.i("zgf", "Making Creator dynamically");
-        ClassLoader classLoader = b(context).getClassLoader();
-        try {
-            l7f.h(classLoader);
-            Class<?> loadClass = classLoader.loadClass("com.google.android.gms.maps.internal.CreatorImpl");
-            try {
-                try {
-                    IBinder iBinder = (IBinder) loadClass.newInstance();
-                    if (iBinder == null) {
-                        b9eVar = null;
-                    } else {
-                        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICreator");
-                        b9eVar = queryLocalInterface instanceof b9e ? (b9e) queryLocalInterface : new b9e(iBinder, "com.google.android.gms.maps.internal.ICreator", (byte) 6);
-                    }
-                    b = b9eVar;
-                    try {
-                        Context b2 = b(context);
-                        b2.getClass();
-                        iz7 iz7Var = new iz7(b2.getResources());
-                        Parcel R = b9eVar.R();
-                        lwd.c(R, iz7Var);
-                        R.writeInt(12451000);
-                        b9eVar.V(R, 6);
-                        return b;
-                    } catch (RemoteException e) {
-                        zad.g(e);
-                        return null;
-                    }
-                } catch (InstantiationException unused) {
-                    throw new IllegalStateException("Unable to instantiate the dynamic class ".concat(loadClass.getName()));
-                }
-            } catch (IllegalAccessException unused2) {
-                throw new IllegalStateException("Unable to call the default constructor of ".concat(loadClass.getName()));
-            }
-        } catch (ClassNotFoundException unused3) {
-            trb.b("Unable to find dynamic class com.google.android.gms.maps.internal.CreatorImpl");
-            return null;
-        }
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new uxf(objArr);
     }
 
-    public static Context b(Context context) {
-        Context context2;
-        Context context3 = a;
-        if (context3 != null) {
-            return context3;
-        }
-        context.getApplicationContext();
-        try {
-            context2 = wv3.c(context, wv3.b, "com.google.android.gms.maps_dynamite").a;
-        } catch (Exception e) {
-            try {
-                if ("com.google.android.gms.maps_dynamite".equals("com.google.android.gms.maps_dynamite")) {
-                    Log.e("zgf", "Failed to load maps module, use pre-Chimera", e);
-                    int i = y65.e;
-                    context2 = context.createPackageContext("com.google.android.gms", 3);
-                } else {
-                    try {
-                        Log.d("zgf", "Attempting to load maps_dynamite again.");
-                        context2 = wv3.c(context, wv3.b, "com.google.android.gms.maps_dynamite").a;
-                    } catch (Exception e2) {
-                        Log.e("zgf", "Failed to load maps module, use pre-Chimera", e2);
-                        int i2 = y65.e;
-                        context2 = context.createPackageContext("com.google.android.gms", 3);
-                    }
-                }
-            } catch (PackageManager.NameNotFoundException unused) {
-                context2 = null;
-            }
-        }
-        a = context2;
-        return context2;
+    public zgf(Context context, ysa ysaVar, qgf qgfVar) {
+        this.a = context.getPackageName();
+        this.b = tp2.a(context);
+        this.d = ysaVar;
+        this.c = qgfVar;
+        cif.M3();
+        this.g = "vision-common";
+        aj9.O();
+        this.e = aj9.T(new ln7(this, (byte) 6));
+        aj9.O();
+        ysaVar.getClass();
+        this.f = aj9.T(new cdf(ysaVar, (byte) 1));
+        uxf uxfVar = k;
+        this.h = uxfVar.containsKey("vision-common") ? wv3.d(context, (String) uxfVar.get("vision-common"), false) : -1;
     }
 }

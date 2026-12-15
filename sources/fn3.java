@@ -7,9 +7,9 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public class fn3 extends tjc {
+public class fn3 extends vjc {
     public final int Q;
     public final int R;
     public final boolean S;
@@ -32,8 +32,8 @@ public class fn3 extends tjc {
     public boolean j0;
     public final bi3 k0;
 
-    public fn3(eg9 eg9Var, Context context, int i, int i2, boolean z, ayb aybVar) {
-        super(eg9Var, context, i, 0, true, null, aybVar);
+    public fn3(gg9 gg9Var, Context context, int i, int i2, boolean z, cyb cybVar) {
+        super(gg9Var, context, i, 0, true, null, cybVar);
         this.U = new ArrayList();
         this.V = new ArrayList();
         this.W = new ArrayList();
@@ -45,19 +45,19 @@ public class fn3 extends tjc {
         this.R = i2;
         this.S = z;
         this.T = new en3(i, new an3(this, (byte) 1));
-        this.Z = bm.G2(bm.Q2(ii6.M0(2131754162, null), -1, 0, new qf0(this, aybVar, context), null), true);
+        this.Z = bm.G2(bm.Q2(ki6.M0(2131754162, null), -1, 0, new qf0(this, cybVar, context), null), true);
         O(false);
-        qy6.d0(i).P0(true);
+        sy6.d0(i).P0(true);
     }
 
     public final void W() {
         boolean isEmpty = TextUtils.isEmpty(this.h0);
-        eg9 eg9Var = this.d;
+        gg9 gg9Var = this.d;
         if (isEmpty) {
             if (!this.j0) {
-                if (eg9Var != null) {
-                    for (int i = 0; i < eg9Var.getChildCount(); i++) {
-                        if (!(eg9Var.getChildAt(i) instanceof ro4)) {
+                if (gg9Var != null) {
+                    for (int i = 0; i < gg9Var.getChildCount(); i++) {
+                        if (!(gg9Var.getChildAt(i) instanceof ro4)) {
                         }
                     }
                 }
@@ -65,13 +65,13 @@ public class fn3 extends tjc {
             this.T.a();
             break;
         }
-        if (this.e0 && !this.c0 && eg9Var != null) {
+        if (this.e0 && !this.c0 && gg9Var != null) {
             int i2 = 0;
             while (true) {
-                if (i2 >= eg9Var.getChildCount()) {
+                if (i2 >= gg9Var.getChildCount()) {
                     break;
                 }
-                if (!(eg9Var.getChildAt(i2) instanceof ro4)) {
+                if (!(gg9Var.getChildAt(i2) instanceof ro4)) {
                     i2++;
                 } else if (this.e0 && !this.c0 && !TextUtils.isEmpty(this.h0)) {
                     X(true);
@@ -106,13 +106,13 @@ public class fn3 extends tjc {
         if (z) {
             ArrayList arrayList = this.W;
             if (!arrayList.isEmpty()) {
-                bb7 bb7Var = (bb7) o40.h(1, arrayList);
+                db7 db7Var = (db7) o40.h(1, arrayList);
                 tL_messages_searchGlobal.offset_rate = this.f0;
-                tL_messages_searchGlobal.offset_id = bb7Var.f1();
-                if (bb7Var.k.peer_id == null) {
+                tL_messages_searchGlobal.offset_id = db7Var.f1();
+                if (db7Var.k.peer_id == null) {
                     tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
                 } else {
-                    tL_messages_searchGlobal.offset_peer = mj7.s1(i3).m1(bb7Var.k.peer_id);
+                    tL_messages_searchGlobal.offset_peer = oj7.s1(i3).m1(db7Var.k.peer_id);
                 }
                 bm.g3(new wt1(this, i, tL_messages_searchGlobal, z, (byte) 3), !z ? 800L : 0L);
                 if (z) {

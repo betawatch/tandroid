@@ -3,45 +3,45 @@
 import android.content.Context;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class f62 extends qj6 {
+public final class f62 extends sj6 {
     public final /* synthetic */ byte E = 0;
-    public final /* synthetic */ ov7 F;
+    public final /* synthetic */ qv7 F;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f62(oj6 oj6Var, Context context, ayb aybVar, boolean z) {
-        super(aybVar, context, false, z);
-        this.F = oj6Var;
+    public f62(qj6 qj6Var, Context context, cyb cybVar, boolean z) {
+        super(cybVar, context, false, z);
+        this.F = qj6Var;
     }
 
-    @Override // jg9
+    @Override // lg9
     public final void f() {
         byte b = this.E;
-        ov7 ov7Var = this.F;
+        qv7 qv7Var = this.F;
         switch (b) {
             case 0:
-                i62 i62Var = (i62) ov7Var;
+                i62 i62Var = (i62) qv7Var;
                 f62 f62Var = i62Var.i0;
-                jva jvaVar = i62Var.N;
-                if (jvaVar != null) {
-                    jvaVar.setShowSearchProgress(f62Var.w);
+                lva lvaVar = i62Var.N;
+                if (lvaVar != null) {
+                    lvaVar.setShowSearchProgress(f62Var.w);
                 }
                 TextView textView = i62Var.M;
                 if (textView != null) {
-                    textView.setText(ii6.a0(null, null, 2131747811, f62Var.h));
+                    textView.setText(ki6.a0(null, null, 2131747811, f62Var.h));
                 }
                 super.f();
                 break;
             default:
-                oj6 oj6Var = (oj6) ov7Var;
-                jva jvaVar2 = oj6Var.r;
-                if (jvaVar2 != null) {
-                    jvaVar2.setShowSearchProgress(oj6Var.T.w);
+                qj6 qj6Var = (qj6) qv7Var;
+                lva lvaVar2 = qj6Var.r;
+                if (lvaVar2 != null) {
+                    lvaVar2.setShowSearchProgress(qj6Var.T.w);
                 }
-                TextView textView2 = oj6Var.n;
+                TextView textView2 = qj6Var.n;
                 if (textView2 != null) {
-                    textView2.setText(ii6.a0(null, null, 2131747811, oj6Var.T.h));
+                    textView2.setText(ki6.a0(null, null, 2131747811, qj6Var.T.h));
                 }
                 super.f();
                 break;
@@ -49,8 +49,8 @@ public final class f62 extends qj6 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f62(i62 i62Var, Context context, ayb aybVar, boolean z) {
-        super(aybVar, context, z, false);
+    public f62(i62 i62Var, Context context, cyb cybVar, boolean z) {
+        super(cybVar, context, z, false);
         this.F = i62Var;
     }
 }

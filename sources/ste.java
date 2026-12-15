@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ste implements gz7 {
-    public static final ste a = new ste();
+public abstract class ste {
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
 
-    static {
-        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = a;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+            a = bool;
         }
-        throw null;
+        if (bool.booleanValue() && Build.VERSION.SDK_INT < 24) {
+            return true;
+        }
+        Boolean bool2 = b;
+        if (bool2 == null) {
+            bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
+            b = bool2;
+        }
+        if (bool2.booleanValue()) {
+            return !i7f.a() || Build.VERSION.SDK_INT >= 30;
+        }
+        return false;
     }
 }

@@ -17,7 +17,7 @@ import android.view.ViewGroup;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public class CropAreaView extends ViewGroup {
     public RectF E;
@@ -287,7 +287,7 @@ public class CropAreaView extends ViewGroup {
         if (this.n0 == null) {
             TextPaint textPaint = new TextPaint();
             this.n0 = textPaint;
-            textPaint.setColor(hp2.o(-1, sv7.E1));
+            textPaint.setColor(hp2.o(-1, uv7.E1));
             this.n0.setTextSize(bm.M(13.0f));
             this.n0.setTextAlign(Paint.Align.CENTER);
         }
@@ -669,7 +669,7 @@ public class CropAreaView extends ViewGroup {
                 this.F = x;
                 this.G = y;
                 boolean z = Math.abs(f3) > Math.abs(f4);
-                switch (dt8.F(this.s0)) {
+                switch (ft8.F(this.s0)) {
                     case 1:
                         rectF.left += f3;
                         rectF.top += f4;

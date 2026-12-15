@@ -1,57 +1,46 @@
 // default package
 
-import java.util.Iterator;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class sx5 implements Iterable {
-    public static final sx5 d = new sx5(1, 0, 1);
-    public final int a;
-    public final int b;
-    public final int c;
+public abstract /* synthetic */ class sx5 {
+    public static final /* synthetic */ int[] a;
 
-    public sx5(int i, int i2, int i3) {
-        if (i3 == 0) {
-            hi6.j("Step must be non-zero.");
-            throw null;
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        if (i3 == Integer.MIN_VALUE) {
-            hi6.j("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
-            throw null;
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        this.a = i;
-        this.b = c8f.a(i, i2, i3);
-        this.c = i3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof sx5)) {
-            return false;
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-        if (isEmpty() && ((sx5) obj).isEmpty()) {
-            return true;
+        try {
+            a[RoundingMode.UP.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
         }
-        sx5 sx5Var = (sx5) obj;
-        return this.a == sx5Var.a && this.b == sx5Var.b;
-    }
-
-    public final int hashCode() {
-        if (isEmpty()) {
-            return -1;
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
         }
-        return (this.a * 31) + this.b;
-    }
-
-    public final boolean isEmpty() {
-        return this.a > this.b;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new rx5(this.a, this.b, this.c);
-    }
-
-    public final String toString() {
-        return this.a + ".." + this.b;
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
     }
 }

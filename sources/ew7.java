@@ -1,27 +1,25 @@
 // default package
 
-import android.media.AudioAttributes;
+import android.app.Notification;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class ew7 {
-    public static AudioAttributes a(AudioAttributes.Builder builder) {
+    public static Notification.BubbleMetadata a(fw7 fw7Var) {
+        if (fw7Var == null) {
+            return null;
+        }
+        PendingIntent pendingIntent = fw7Var.a;
+        IconCompat iconCompat = fw7Var.b;
+        iconCompat.getClass();
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder(pendingIntent, x0f.a(iconCompat, null));
+        builder.setDeleteIntent(null).setAutoExpandBubble((fw7Var.d & 1) != 0).setSuppressNotification((fw7Var.d & 2) != 0);
+        int i = fw7Var.c;
+        if (i != 0) {
+            builder.setDesiredHeight(i);
+        }
         return builder.build();
-    }
-
-    public static AudioAttributes.Builder b() {
-        return new AudioAttributes.Builder();
-    }
-
-    public static AudioAttributes.Builder c(AudioAttributes.Builder builder, int i) {
-        return builder.setContentType(i);
-    }
-
-    public static AudioAttributes.Builder d(AudioAttributes.Builder builder, int i) {
-        return builder.setLegacyStreamType(i);
-    }
-
-    public static AudioAttributes.Builder e(AudioAttributes.Builder builder, int i) {
-        return builder.setUsage(i);
     }
 }

@@ -1,64 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.content.res.XmlResourceParser;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.util.Log;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class pm9 {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ pm9(byte b) {
-        this.a = b;
-    }
-
-    public final Drawable a(Context context, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
-        switch (this.a) {
-            case 0:
-                String classAttribute = attributeSet.getClassAttribute();
-                if (classAttribute != null) {
+public final class pm9 extends b4 {
+    public final boolean m(qe6 qe6Var) {
+        v3 v3Var;
+        Object obj = this.a;
+        if (obj == null) {
+            if (qe6Var.isDone()) {
+                if (b4.f.b(this, null, b4.h(qe6Var))) {
+                    b4.e(this);
+                    return true;
+                }
+                return false;
+            }
+            y3 y3Var = new y3(this, qe6Var);
+            if (b4.f.b(this, null, y3Var)) {
+                try {
+                    qe6Var.b(y3Var, or3.a);
+                    return true;
+                } catch (Throwable th) {
                     try {
-                        Drawable drawable = (Drawable) pm9.class.getClassLoader().loadClass(classAttribute).asSubclass(Drawable.class).getDeclaredConstructor(null).newInstance(null);
-                        es2.c(drawable, context.getResources(), xmlResourceParser, attributeSet, theme);
-                        break;
-                    } catch (Exception e) {
-                        Log.e("DrawableDelegate", "Exception while inflating <drawable>", e);
-                        return null;
+                        v3Var = new v3(th);
+                    } catch (Throwable unused) {
+                        v3Var = v3.b;
                     }
+                    b4.f.b(this, y3Var, v3Var);
+                    return true;
                 }
-                break;
-            case 1:
-                try {
-                    break;
-                } catch (Exception e2) {
-                    Log.e("AsldcInflateDelegate", "Exception while inflating <animated-selector>", e2);
-                    return null;
-                }
-            case 2:
-                try {
-                    Resources resources = context.getResources();
-                    no noVar = new no(context);
-                    noVar.inflate(resources, xmlResourceParser, attributeSet, theme);
-                    break;
-                } catch (Exception e3) {
-                    Log.e("AvdcInflateDelegate", "Exception while inflating <animated-vector>", e3);
-                    return null;
-                }
-            default:
-                try {
-                    Resources resources2 = context.getResources();
-                    boc bocVar = new boc();
-                    bocVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
-                    break;
-                } catch (Exception e4) {
-                    Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
-                    return null;
-                }
+            }
+            obj = this.a;
         }
-        return null;
+        if (obj instanceof u3) {
+            qe6Var.cancel(((u3) obj).a);
+        }
+        return false;
     }
 }

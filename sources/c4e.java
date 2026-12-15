@@ -1,23 +1,13 @@
 // default package
 
-import java.nio.charset.Charset;
+import java.util.concurrent.TimeoutException;
 
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class c4e {
-    public static final myd b = new myd((byte) 1);
-    public final q4e a;
-
-    public c4e() {
-        i6e i6eVar;
-        try {
-            i6eVar = (i6e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            i6eVar = b;
-        }
-        i6e[] i6eVarArr = {myd.b, i6eVar};
-        q4e q4eVar = new q4e();
-        q4eVar.a = i6eVarArr;
-        Charset charset = yyd.a;
-        this.a = q4eVar;
+public final class c4e extends TimeoutException {
+    @Override // java.lang.Throwable
+    public final synchronized Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
     }
 }

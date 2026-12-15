@@ -13,13 +13,13 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class qy1 extends bha {
+public final class qy1 extends dha {
     public final /* synthetic */ ChatActivityEnterView I;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qy1(ChatActivityEnterView chatActivityEnterView, final Context context, final gw1 gw1Var, mj7 mj7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final cf cfVar, ayb aybVar) {
+    public qy1(ChatActivityEnterView chatActivityEnterView, final Context context, final gw1 gw1Var, oj7 oj7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final cf cfVar, cyb cybVar) {
         super(context);
         this.I = chatActivityEnterView;
         this.b = true;
@@ -31,42 +31,42 @@ public final class qy1 extends bha {
         this.H = new ArrayList();
         this.s = peer;
         this.t = tL_channels_sendAsPeers;
-        t86 t86Var = new t86((byte) 22, context, this);
-        this.u = t86Var;
-        t86Var.setLayoutParams(j3f.c(-2.0f, -2));
-        setContentView(t86Var);
+        v86 v86Var = new v86((byte) 22, context, this);
+        this.u = v86Var;
+        v86Var.setLayoutParams(l3f.c(-2.0f, -2));
+        setContentView(v86Var);
         setWidth(-2);
         setHeight(-2);
         setBackgroundDrawable(null);
         Drawable mutate = context.getDrawable(R.drawable.popup_fixed_alert4).mutate();
-        gzb.x(t86Var, mutate, eyb.A8, aybVar, PorterDuff.Mode.MULTIPLY);
-        t86Var.setBackground(mutate);
+        izb.x(v86Var, mutate, gyb.A8, cybVar, PorterDuff.Mode.MULTIPLY);
+        v86Var.setBackground(mutate);
         Rect rect = new Rect();
         mutate.getPadding(rect);
-        t86Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        v86Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
         int width = (int) ((gw1Var == null ? bm.q.x : gw1Var.m1.getWidth()) * 0.75f);
-        vga vgaVar = new vga(context, width, bm.M(450.0f));
-        this.p = vgaVar;
-        vgaVar.setOrientation(1);
+        xga xgaVar = new xga(context, width, bm.M(450.0f));
+        this.p = xgaVar;
+        xgaVar.setOrientation(1);
         TextView textView = new TextView(context);
         this.q = textView;
-        gzb.X(textView, eyb.g5, aybVar);
+        izb.X(textView, gyb.g5, cybVar);
         textView.setTextSize(1, 16.0f);
-        textView.setText(ii6.M0(2131745234, null));
+        textView.setText(ki6.M0(2131745234, null));
         textView.setTypeface(bm.o(), 1);
         int M = bm.M(18.0f);
         textView.setPadding(M, bm.M(12.0f), M, bm.M(12.0f));
-        vgaVar.addView(textView);
+        xgaVar.addView(textView);
         FrameLayout frameLayout = new FrameLayout(context);
         final ArrayList<TLRPC.TL_sendAsPeer> arrayList = tL_channels_sendAsPeers.peers;
-        eg9 eg9Var = new eg9(context, null);
-        this.w = eg9Var;
-        ob6 ob6Var = new ob6();
-        this.x = ob6Var;
-        eg9Var.setLayoutManager(ob6Var);
-        eg9Var.setAdapter(new wga(aybVar, arrayList, mj7Var, width, peer));
-        eg9Var.k(new xga(this));
-        eg9Var.setOnItemClickListener(new sf9(arrayList, context, gw1Var, z, cfVar) { // from class: uga
+        gg9 gg9Var = new gg9(context, null);
+        this.w = gg9Var;
+        qb6 qb6Var = new qb6();
+        this.x = qb6Var;
+        gg9Var.setLayoutManager(qb6Var);
+        gg9Var.setAdapter(new yga(cybVar, arrayList, oj7Var, width, peer));
+        gg9Var.k(new zga(this));
+        gg9Var.setOnItemClickListener(new uf9(arrayList, context, gw1Var, z, cfVar) { // from class: wga
             public final /* synthetic */ List b;
             public final /* synthetic */ Context c;
             public final /* synthetic */ gw1 d;
@@ -76,25 +76,25 @@ public final class qy1 extends bha {
                 this.e = cfVar;
             }
 
-            @Override // sf9
+            @Override // uf9
             public final void c(int i, View view) {
                 qy1.this.k(this.b, this.c, this.d, this.e, view, i);
             }
         });
-        eg9Var.setOverScrollMode(2);
-        frameLayout.addView(eg9Var);
+        gg9Var.setOverScrollMode(2);
+        frameLayout.addView(gg9Var);
         View view = new View(context);
         this.v = view;
         Drawable drawable = context.getDrawable(R.drawable.header_shadow);
-        drawable.setAlpha(sv7.i2);
+        drawable.setAlpha(uv7.i2);
         view.setBackground(drawable);
         view.setAlpha(0.0f);
-        frameLayout.addView(view, j3f.c(4.0f, -1));
-        vgaVar.addView(frameLayout, j3f.c(-2.0f, -1));
-        t86Var.addView(vgaVar);
+        frameLayout.addView(view, l3f.c(4.0f, -1));
+        xgaVar.addView(frameLayout, l3f.c(-2.0f, -1));
+        v86Var.addView(xgaVar);
     }
 
-    @Override // bha, o8, android.widget.PopupWindow
+    @Override // dha, o8, android.widget.PopupWindow
     public final void dismiss() {
         ArrayList arrayList = this.A;
         ChatActivityEnterView chatActivityEnterView = this.I;
@@ -105,7 +105,7 @@ public final class qy1 extends bha {
         chatActivityEnterView.r0 = null;
         int i = 0;
         if (!this.r) {
-            l(new nza[0]);
+            l(new pza[0]);
             chatActivityEnterView.q0.a(true, true, 0.0f);
             return;
         }
@@ -113,7 +113,7 @@ public final class qy1 extends bha {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((nza) obj).d();
+            ((pza) obj).d();
         }
         arrayList.clear();
         super.dismiss();

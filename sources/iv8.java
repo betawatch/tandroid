@@ -1,123 +1,115 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class iv8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kv8 b;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.SpannableString;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ iv8(kv8 kv8Var, byte b) {
-        this.a = b;
-        this.b = kv8Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final class iv8 extends FrameLayout {
+    public final int a;
+    public int b;
+    public final p91 c;
+    public final FrameLayout d;
+    public final hhb e;
+    public boolean f;
+    public boolean h;
+
+    public iv8(Activity activity, int i, s83 s83Var) {
+        super(activity);
+        this.b = 1;
+        this.f = false;
+        this.h = false;
+        this.a = i;
+        TLRPC.User f = ilc.h(i).f();
+        p91 p91Var = new p91(this, getContext());
+        this.c = p91Var;
+        ef8 ef8Var = new ef8(getContext(), null);
+        vc0 vc0Var = ef8Var.a;
+        vc0Var.getAvatarDrawable().q(f);
+        vc0Var.g(f, vc0Var.getAvatarDrawable());
+        String r = wlc.r(f);
+        og0 og0Var = ef8Var.b;
+        og0Var.l(ry3.m(r, og0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
+        ef8Var.b(ki6.M0(2131745637, null), false);
+        p91Var.addView(ef8Var, l3f.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_close_white).mutate());
+        imageView.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
+        p91Var.addView(imageView, l3f.d(40, 40.0f, 53, 12.0f, 15.0f, 12.0f, 0.0f));
+        addView(p91Var, l3f.c(-2.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.d = frameLayout;
+        hhb hhbVar = new hhb(getContext(), s83Var);
+        this.e = hhbVar;
+        hhbVar.s0 = true;
+        hhbVar.setTranslationY(bm.M(8.0f));
+        frameLayout.addView(hhbVar, l3f.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
+        ImageView imageView2 = new ImageView(activity);
+        imageView2.setImageResource(R.drawable.msg_share);
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout.addView(imageView2, l3f.d(28, 28.0f, 85, 0.0f, 0.0f, 12.0f, 16.0f));
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        frameLayout2.setBackground(gyb.Y(bm.M(22.0f), hp2.o(-16777216, uv7.G1)));
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 18.0f);
+        textView.setTextColor(1694498815);
+        textView.setText(ki6.M0(2131745895, null));
+        frameLayout2.addView(textView, l3f.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
+        ImageView imageView3 = new ImageView(activity);
+        imageView3.setImageResource(R.drawable.input_attach);
+        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout2.addView(imageView3, l3f.d(28, 28.0f, 21, 0.0f, 0.0f, 9.0f, 0.0f));
+        frameLayout.addView(frameLayout2, l3f.d(-1, 44.0f, 87, 9.0f, 8.0f, 55.0f, 8.0f));
+        addView(frameLayout, l3f.c(-1.0f, -1));
+        p91Var.setAlpha(0.0f);
+        frameLayout.setAlpha(0.0f);
+        setImportantForAccessibility(4);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        kv8 kv8Var = this.b;
-        switch (b) {
-            case 0:
-                kv8Var.r();
-                break;
-            case 1:
-                kv8Var.m(0L);
-                break;
-            case 2:
-                iv8 iv8Var = kv8Var.L;
-                vpc vpcVar = kv8Var.e;
-                if (vpcVar != null && kv8Var.G != null) {
-                    long S = vpcVar.S();
-                    if (kv8Var.getDuration() > 1) {
-                        float duration = S / kv8Var.getDuration();
-                        if (!kv8Var.G.n1) {
-                            gib gibVar = kv8Var.d;
-                            if ((duration < gibVar.Z || duration > gibVar.a0) && System.currentTimeMillis() - kv8Var.K > 500) {
-                                kv8Var.K = System.currentTimeMillis();
-                                vpc vpcVar2 = kv8Var.e;
-                                S = (long) (kv8Var.d.Z * kv8Var.getDuration());
-                                vpcVar2.p0(S, false);
-                                kv8Var.w(true);
-                                kv8Var.y(true);
-                                kv8Var.G.setProgress(kv8Var.e.S());
-                            }
-                        }
-                        kv8Var.w(S < kv8Var.J);
-                        kv8Var.y(S < kv8Var.J);
-                        kv8Var.G.setProgress(kv8Var.e.S());
-                    } else {
-                        kv8Var.G.setProgress(kv8Var.e.S());
-                    }
-                    if (kv8Var.e.c0()) {
-                        bm.r(iv8Var);
-                        bm.g3(iv8Var, (long) (1000.0f / bm.r));
-                    }
-                    kv8Var.J = S;
-                    break;
-                }
-                break;
-            case 3:
-                iv8 iv8Var2 = kv8Var.M;
-                if (kv8Var.E != null && kv8Var.e == null && kv8Var.y == null && kv8Var.G != null && !kv8Var.i()) {
-                    long S2 = kv8Var.E.S();
-                    gib gibVar2 = kv8Var.d;
-                    if (gibVar2 != null) {
-                        float f = S2;
-                        float f2 = gibVar2.E;
-                        float f3 = gibVar2.C;
-                        if ((f < f2 * f3 || f > gibVar2.F * f3) && System.currentTimeMillis() - kv8Var.K > 500) {
-                            kv8Var.K = System.currentTimeMillis();
-                            vpc vpcVar3 = kv8Var.E;
-                            S2 = (long) (kv8Var.d.E * r3.C);
-                            vpcVar3.p0(S2, false);
-                        }
-                    }
-                    kv8Var.G.setProgress(S2);
-                    if (kv8Var.E.c0()) {
-                        bm.r(iv8Var2);
-                        bm.g3(iv8Var2, (long) (1000.0f / bm.r));
-                        break;
-                    }
-                }
-                break;
-            case 4:
-                iv8 iv8Var3 = kv8Var.N;
-                if (kv8Var.y != null && kv8Var.e == null && !kv8Var.i() && kv8Var.G != null) {
-                    long S3 = kv8Var.y.S();
-                    gib gibVar3 = kv8Var.d;
-                    if (gibVar3 != null) {
-                        float f4 = S3;
-                        float f5 = gibVar3.s0;
-                        float f6 = gibVar3.q0;
-                        if ((f4 < f5 * f6 || f4 > gibVar3.t0 * f6) && System.currentTimeMillis() - kv8Var.K > 500) {
-                            kv8Var.K = System.currentTimeMillis();
-                            vpc vpcVar4 = kv8Var.y;
-                            S3 = (long) (kv8Var.d.s0 * r4.q0);
-                            vpcVar4.p0(S3, false);
-                            kv8Var.w(true);
-                        }
-                    }
-                    kv8Var.G.setProgress(S3);
-                    if (kv8Var.y.c0()) {
-                        bm.r(iv8Var3);
-                        bm.g3(iv8Var3, (long) (1000.0f / bm.r));
-                        break;
-                    }
-                }
-                break;
-            default:
-                voc vocVar = kv8Var.n;
-                if (vocVar != null) {
-                    sj4 sj4Var = vocVar.b;
-                    if (sj4Var != null) {
-                        sj4Var.postRunnable(new qj4(sj4Var, b2));
-                    }
-                    vocVar.a = null;
-                    kv8Var.removeView(kv8Var.n);
-                    kv8Var.n = null;
-                    break;
-                }
-                break;
+    public final void a(boolean z, boolean z2, FrameLayout frameLayout) {
+        View view;
+        if (z) {
+            if (this.f == z2) {
+                return;
+            }
+            this.f = z2;
+            view = this.c;
+        } else {
+            if (this.h == z2) {
+                return;
+            }
+            this.h = z2;
+            view = this.d;
         }
+        view.clearAnimation();
+        view.animate().alpha(z2 ? z ? 0.5f : 0.2f : 0.0f).start();
+        if (frameLayout != null) {
+            frameLayout.clearAnimation();
+            frameLayout.animate().alpha(z2 ? 0.0f : 1.0f).start();
+        }
+    }
+
+    public final void b(CharSequence charSequence) {
+        this.e.b0.b(bn.cloneSpans(new SpannableString(charSequence)), null, null, false, false);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

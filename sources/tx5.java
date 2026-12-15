@@ -1,23 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class tx5 implements u36 {
-    public static final tx5 a = new tx5();
-    public static final mv8 b = new mv8("kotlin.Int", lv8.d);
+public final class tx5 implements Iterator {
+    public final int a;
+    public final int b;
+    public boolean c;
+    public int d;
 
-    @Override // u36
-    public final void b(k40 k40Var, Object obj) {
-        k40Var.d(((Number) obj).intValue());
+    public tx5(int i, int i2, int i3) {
+        this.a = i3;
+        this.b = i2;
+        boolean z = false;
+        if (i3 <= 0 ? i >= i2 : i <= i2) {
+            z = true;
+        }
+        this.c = z;
+        this.d = z ? i : i2;
     }
 
-    @Override // u36
-    public final Object c(awf awfVar) {
-        return Integer.valueOf(awfVar.c());
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.c;
     }
 
-    @Override // u36
-    public final pha d() {
-        return b;
+    @Override // java.util.Iterator
+    public final /* bridge */ /* synthetic */ Object next() {
+        return Integer.valueOf(nextInt());
+    }
+
+    public final int nextInt() {
+        int i = this.d;
+        if (i != this.b) {
+            this.d = this.a + i;
+            return i;
+        }
+        if (this.c) {
+            this.c = false;
+            return i;
+        }
+        j95.p();
+        return 0;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

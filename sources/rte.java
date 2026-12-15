@@ -1,18 +1,107 @@
 // default package
 
-import android.os.Build;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class rte {
-    public static boolean a(int i) {
-        if (i == 8 || i == 7) {
+public final class rte extends mve {
+    public final k1e a;
+    public final int b;
+
+    public rte(k1e k1eVar) {
+        k1eVar.getClass();
+        this.a = k1eVar;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            k1e k1eVar2 = this.a;
+            if (i >= k1eVar2.s) {
+                break;
+            }
+            int a = ((mve) k1eVar2.get(i)).a();
+            if (i2 < a) {
+                i2 = a;
+            }
+            i++;
+        }
+        int i3 = i2 + 1;
+        this.b = i3;
+        if (i3 > 8) {
+            throw new in2("Exceeded cutoff limit for max depth of cbor value");
+        }
+    }
+
+    @Override // mve
+    public final int a() {
+        return this.b;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        k1e k1eVar = this.a;
+        int i = k1eVar.s;
+        mve mveVar = (mve) obj;
+        int zza = mveVar.zza();
+        int c = mve.c(Byte.MIN_VALUE);
+        if (c != zza) {
+            return c - mveVar.zza();
+        }
+        k1e k1eVar2 = ((rte) mveVar).a;
+        int i2 = k1eVar2.s;
+        if (i != i2) {
+            return i - i2;
+        }
+        for (int i3 = 0; i3 < i; i3++) {
+            int compareTo = ((mve) k1eVar.get(i3)).compareTo((mve) k1eVar2.get(i3));
+            if (compareTo != 0) {
+                return compareTo;
+            }
+        }
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 < 31 || !(i == 26 || i == 27)) {
-            return i2 >= 33 && i == 30;
+        if (obj == null || rte.class != obj.getClass()) {
+            return false;
         }
-        return true;
+        return this.a.equals(((rte) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(mve.c(Byte.MIN_VALUE)), this.a});
+    }
+
+    public final String toString() {
+        k1e k1eVar = this.a;
+        if (k1eVar.isEmpty()) {
+            return "[]";
+        }
+        ArrayList arrayList = new ArrayList();
+        int i = k1eVar.s;
+        for (int i2 = 0; i2 < i; i2++) {
+            arrayList.add(((mve) k1eVar.get(i2)).toString().replace("\n", "\n  "));
+        }
+        StringBuilder sb = new StringBuilder("[\n  ");
+        Iterator it = arrayList.iterator();
+        try {
+            if (it.hasNext()) {
+                sb.append(fsd.a(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) ",\n  ");
+                    sb.append(fsd.a(it.next()));
+                }
+            }
+            sb.append("\n]");
+            return sb.toString();
+        } catch (IOException e) {
+            l57.a(e);
+            return null;
+        }
     }
 }

@@ -20,7 +20,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class rc2 extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -30,19 +30,19 @@ public final class rc2 extends FrameLayout {
     public Object e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rc2(o26 o26Var, Context context, boolean z) {
+    public rc2(q26 q26Var, Context context, boolean z) {
         super(context);
         this.a = (byte) 2;
-        this.e = o26Var;
+        this.e = q26Var;
         this.b = new TextView[2];
         this.c = !z;
         setBackground(null);
         View view = new View(context);
         this.d = view;
         if (!z) {
-            view.setBackground(wxb.f(eyb.xi, 4.0f));
+            view.setBackground(yxb.f(gyb.xi, 4.0f));
         }
-        addView(view, j3f.d(-1, -1.0f, 0, 16.0f, z ? 0.0f : 16.0f, 16.0f, 16.0f));
+        addView(view, l3f.d(-1, -1.0f, 0, 16.0f, z ? 0.0f : 16.0f, 16.0f, 16.0f));
         for (int i = 0; i < 2; i++) {
             ((TextView[]) this.b)[i] = new TextView(context);
             ((TextView[]) this.b)[i].setFocusable(false);
@@ -54,15 +54,15 @@ public final class rc2 extends FrameLayout {
             boolean z2 = this.c;
             TextView[] textViewArr = (TextView[]) this.b;
             if (z2) {
-                gzb.X(textViewArr[i], eyb.Bi, null);
+                izb.X(textViewArr[i], gyb.Bi, null);
                 ((TextView[]) this.b)[i].setTypeface(bm.o());
             } else {
-                gzb.X(textViewArr[i], eyb.xi, null);
+                izb.X(textViewArr[i], gyb.xi, null);
             }
             ((TextView[]) this.b)[i].setImportantForAccessibility(2);
             ((TextView[]) this.b)[i].setTextSize(1, 14.0f);
             ((TextView[]) this.b)[i].setPadding(0, 0, 0, this.c ? 0 : bm.M(13.0f));
-            addView(((TextView[]) this.b)[i], j3f.d(-2, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
+            addView(((TextView[]) this.b)[i], l3f.d(-2, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
             if (i == 1) {
                 ((TextView[]) this.b)[i].setAlpha(0.0f);
             }
@@ -76,14 +76,14 @@ public final class rc2 extends FrameLayout {
             return;
         }
         textViewArr[1].setText(str);
-        ((o26) this.e).w1 = true;
+        ((q26) this.e).w1 = true;
         AnimatorSet animatorSet = new AnimatorSet();
         animatorSet.setDuration(180L);
         animatorSet.setInterpolator(f73.g);
         Property property = View.ALPHA;
         Property property2 = View.TRANSLATION_Y;
         animatorSet.playTogether(ObjectAnimator.ofFloat(textViewArr[0], (Property<TextView, Float>) property, 1.0f, 0.0f), ObjectAnimator.ofFloat(textViewArr[0], (Property<TextView, Float>) property2, 0.0f, -bm.M(10.0f)), ObjectAnimator.ofFloat(textViewArr[1], (Property<TextView, Float>) property, 0.0f, 1.0f), ObjectAnimator.ofFloat(textViewArr[1], (Property<TextView, Float>) property2, bm.M(10.0f), 0.0f));
-        animatorSet.addListener(new qx4((Object) this, (byte) 15));
+        animatorSet.addListener(new sx4((Object) this, (byte) 15));
         animatorSet.start();
     }
 
@@ -98,10 +98,10 @@ public final class rc2 extends FrameLayout {
     public final void dispatchDraw(Canvas canvas) {
         switch (this.a) {
             case 4:
-                q1d q1dVar = (q1d) this.e;
-                m1d m1dVar = q1dVar.b;
-                if (m1dVar != null) {
-                    m1dVar.e(canvas, (float[]) q1dVar.h.b);
+                s1d s1dVar = (s1d) this.e;
+                o1d o1dVar = s1dVar.b;
+                if (o1dVar != null) {
+                    o1dVar.e(canvas, (float[]) s1dVar.h.b);
                 }
                 if (this.c) {
                     int save = canvas.save();
@@ -139,41 +139,41 @@ public final class rc2 extends FrameLayout {
         switch (this.a) {
             case 0:
                 TextPaint textPaint = (TextPaint) this.e;
-                int v0 = eyb.v0(null, eyb.G6, false);
+                int v0 = gyb.v0(null, gyb.G6, false);
                 int red = Color.red(v0);
                 int green = Color.green(v0);
                 int blue = Color.blue(v0);
                 qc2 qc2Var = (qc2) this.d;
-                qc2Var.b(eyb.v0(null, eyb.a7, false), eyb.v0(null, eyb.b7, false));
+                qc2Var.b(gyb.v0(null, gyb.a7, false), gyb.v0(null, gyb.b7, false));
                 RectF rectF = (RectF) this.b;
                 rectF.set(bm.M(1.0f), bm.M(1.0f), getMeasuredWidth() - bm.M(1.0f), bm.M(73.0f));
-                eyb.V1.setColor(Color.argb((int) (qc2Var.getProgress() * 43.0f), red, green, blue));
-                canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), eyb.V1);
+                gyb.V1.setColor(Color.argb((int) (qc2Var.getProgress() * 43.0f), red, green, blue));
+                canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), gyb.V1);
                 rectF.set(0.0f, 0.0f, getMeasuredWidth(), bm.M(74.0f));
-                eyb.q0.setColor(Color.argb((int) ((1.0f - qc2Var.getProgress()) * 31.0f), red, green, blue));
-                canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), eyb.q0);
+                gyb.q0.setColor(Color.argb((int) ((1.0f - qc2Var.getProgress()) * 31.0f), red, green, blue));
+                canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), gyb.q0);
                 boolean z2 = this.c;
-                String M0 = ii6.M0(z2 ? 2131752182 : 2131752183, null);
+                String M0 = ki6.M0(z2 ? 2131752182 : 2131752183, null);
                 int ceil = (int) Math.ceil(textPaint.measureText(M0));
-                textPaint.setColor(eyb.v0(null, eyb.A6, false));
+                textPaint.setColor(gyb.v0(null, gyb.A6, false));
                 canvas.drawText(M0, (getMeasuredWidth() - ceil) / 2, bm.M(96.0f), textPaint);
                 int i3 = 0;
                 while (i3 < i2) {
                     int M = bm.M(i3 == 0 ? 21.0f : 53.0f);
-                    eyb.q0.setColor(Color.argb(i3 == 0 ? 204 : 90, red, green, blue));
-                    canvas.drawCircle(bm.M(22.0f), M, bm.M(11.0f), eyb.q0);
+                    gyb.q0.setColor(Color.argb(i3 == 0 ? 204 : 90, red, green, blue));
+                    canvas.drawCircle(bm.M(22.0f), M, bm.M(11.0f), gyb.q0);
                     int i4 = r8;
                     while (true) {
                         if (i4 < (z2 ? 3 : 2)) {
-                            eyb.q0.setColor(Color.argb(i4 == 0 ? 204 : 90, red, green, blue));
+                            gyb.q0.setColor(Color.argb(i4 == 0 ? 204 : 90, red, green, blue));
                             if (z2) {
                                 float f2 = i4 * 7;
                                 rectF.set(bm.M(41.0f), M - bm.M(8.3f - f2), getMeasuredWidth() - bm.M(i4 != 0 ? 48.0f : 72.0f), M - bm.M(5.3f - f2));
-                                canvas.drawRoundRect(rectF, bm.O(1.5f), bm.O(1.5f), eyb.q0);
+                                canvas.drawRoundRect(rectF, bm.O(1.5f), bm.O(1.5f), gyb.q0);
                             } else {
                                 int i5 = i4 * 10;
                                 rectF.set(bm.M(41.0f), M - bm.M(7 - i5), getMeasuredWidth() - bm.M(i4 != 0 ? 48.0f : 72.0f), M - bm.M(3 - i5));
-                                canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), eyb.q0);
+                                canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), gyb.q0);
                             }
                             i4++;
                         }
@@ -207,19 +207,19 @@ public final class rc2 extends FrameLayout {
                         bl4Var.q0.setBounds(0, i8, getMeasuredWidth(), getMeasuredHeight());
                         bl4Var.q0.draw(canvas);
                         if (f != 1.0f) {
-                            eyb.q0.setColor(eyb.v0(null, eyb.b5, false));
+                            gyb.q0.setColor(gyb.v0(null, gyb.b5, false));
                             rectF2.set(bl4Var.s0, bl4Var.r0 + i8, getMeasuredWidth() - bl4Var.s0, bm.M(24.0f) + bl4Var.r0 + i8);
-                            canvas.drawRoundRect(rectF2, bm.M(12.0f) * f, bm.M(12.0f) * f, eyb.q0);
+                            canvas.drawRoundRect(rectF2, bm.M(12.0f) * f, bm.M(12.0f) * f, gyb.q0);
                         }
                         if (i > 0) {
-                            eyb.q0.setColor(eyb.v0(null, eyb.b5, false));
-                            canvas.drawRect(bl4Var.s0, bm.m - i, getMeasuredWidth() - bl4Var.s0, bm.m, eyb.q0);
+                            gyb.q0.setColor(gyb.v0(null, gyb.b5, false));
+                            canvas.drawRect(bl4Var.s0, bm.m - i, getMeasuredWidth() - bl4Var.s0, bm.m, gyb.q0);
                         }
                         z = i <= bm.m / 2;
                         bool = (Boolean) this.d;
                         if (bool != null || bool.booleanValue() != z) {
-                            boolean z3 = bm.B(eyb.u0(eyb.b5, bl4Var.H0)) <= 0.721f;
-                            r8 = bm.B(eyb.s(eyb.u0(eyb.m8, bl4Var.H0), 855638016)) > 0.721f ? 1 : 0;
+                            boolean z3 = bm.B(gyb.u0(gyb.b5, bl4Var.H0)) <= 0.721f;
+                            r8 = bm.B(gyb.s(gyb.u0(gyb.m8, bl4Var.H0), 855638016)) > 0.721f ? 1 : 0;
                             this.d = Boolean.valueOf(z);
                             boolean z4 = z3;
                             if (!z) {
@@ -244,9 +244,9 @@ public final class rc2 extends FrameLayout {
                 bool = (Boolean) this.d;
                 if (bool != null) {
                 }
-                if (bm.B(eyb.u0(eyb.b5, bl4Var.H0)) <= 0.721f) {
+                if (bm.B(gyb.u0(gyb.b5, bl4Var.H0)) <= 0.721f) {
                 }
-                if (bm.B(eyb.s(eyb.u0(eyb.m8, bl4Var.H0), 855638016)) > 0.721f) {
+                if (bm.B(gyb.s(gyb.u0(gyb.m8, bl4Var.H0), 855638016)) > 0.721f) {
                 }
                 this.d = Boolean.valueOf(z);
                 boolean z42 = z3;
@@ -267,7 +267,7 @@ public final class rc2 extends FrameLayout {
                 accessibilityNodeInfo.setClassName(RadioButton.class.getName());
                 accessibilityNodeInfo.setChecked(((qc2) this.d).f);
                 accessibilityNodeInfo.setCheckable(true);
-                accessibilityNodeInfo.setContentDescription(ii6.M0(this.c ? 2131752182 : 2131752183, null));
+                accessibilityNodeInfo.setContentDescription(ki6.M0(this.c ? 2131752182 : 2131752183, null));
                 break;
             case 1:
             default:
@@ -353,9 +353,9 @@ public final class rc2 extends FrameLayout {
         switch (this.a) {
             case 4:
                 super.onSizeChanged(i, i2, i3, i4);
-                q1d q1dVar = (q1d) this.e;
-                q1dVar.j0 = -1;
-                q1dVar.b(q1dVar.d0, q1dVar.g0);
+                s1d s1dVar = (s1d) this.e;
+                s1dVar.j0 = -1;
+                s1dVar.b(s1dVar.d0, s1dVar.g0);
                 break;
             default:
                 super.onSizeChanged(i, i2, i3, i4);
@@ -410,21 +410,21 @@ public final class rc2 extends FrameLayout {
                 textView.setTextSize(1, 14.0f);
                 textView.setTextColor(-1);
                 textView.setGravity(17);
-                textView.setBackground(eyb.c0(-12763843, 0, -1));
+                textView.setBackground(gyb.c0(-12763843, 0, -1));
                 textView.setPadding(bm.M(20.0f), 0, bm.M(20.0f), 0);
-                textView.setText(ii6.M0(2131752564, null).toUpperCase());
+                textView.setText(ki6.M0(2131752564, null).toUpperCase());
                 textView.setTypeface(bm.o());
-                addView(textView, j3f.e(-2, -1, 51));
+                addView(textView, l3f.e(-2, -1, 51));
                 TextView textView2 = new TextView(context);
                 this.b = textView2;
                 textView2.setTextSize(1, 14.0f);
                 textView2.setTextColor(-1);
                 textView2.setGravity(17);
-                textView2.setBackgroundDrawable(eyb.c0(-12763843, 0, -1));
+                textView2.setBackgroundDrawable(gyb.c0(-12763843, 0, -1));
                 textView2.setPadding(bm.M(20.0f), 0, bm.M(20.0f), 0);
-                textView2.setText(ii6.M0(2131745274, null).toUpperCase());
+                textView2.setText(ki6.M0(2131745274, null).toUpperCase());
                 textView2.setTypeface(bm.o());
-                addView(textView2, j3f.e(-2, -1, 53));
+                addView(textView2, l3f.e(-2, -1, 53));
                 TextView textView3 = new TextView(context);
                 this.e = textView3;
                 textView3.setTypeface(bm.o());
@@ -434,7 +434,7 @@ public final class rc2 extends FrameLayout {
                 textView3.setBackgroundResource(R.drawable.photobadge);
                 textView3.setMinWidth(bm.M(23.0f));
                 textView3.setPadding(bm.M(8.0f), 0, bm.M(8.0f), bm.M(1.0f));
-                addView(textView3, j3f.d(-2, 23.0f, 53, 0.0f, 0.0f, 7.0f, 0.0f));
+                addView(textView3, l3f.d(-2, 23.0f, 53, 0.0f, 0.0f, 7.0f, 0.0f));
                 break;
             default:
                 break;
@@ -442,10 +442,10 @@ public final class rc2 extends FrameLayout {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rc2(q1d q1dVar, Context context) {
+    public rc2(s1d s1dVar, Context context) {
         super(context);
         this.a = (byte) 4;
-        this.e = q1dVar;
+        this.e = s1dVar;
         this.d = new Matrix();
         this.b = new float[8];
         setClipChildren(false);

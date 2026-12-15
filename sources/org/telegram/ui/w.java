@@ -3,7 +3,7 @@ package org.telegram.ui;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class w extends AnimatorListenerAdapter {
     public final /* synthetic */ x a;
@@ -19,15 +19,15 @@ public final class w extends AnimatorListenerAdapter {
         PhotoViewer photoViewer = xVar.c;
         photoViewer.m4 = (byte) 0;
         photoViewer.H0();
-        photoViewer.M0.setAlpha(sv7.d4);
+        photoViewer.M0.setAlpha(uv7.d4);
         photoViewer.f0.invalidate();
         photoViewer.Q0.setTranslationY(0.0f);
         if (photoViewer.s4) {
             photoViewer.G0(xVar.b.intValue());
         }
-        yl8 yl8Var = xVar.a;
-        if (yl8Var != null) {
-            yl8Var.e();
+        am8 am8Var = xVar.a;
+        if (am8Var != null) {
+            am8Var.e();
         }
     }
 }

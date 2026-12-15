@@ -1,13 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class j6a {
-    public final byte a;
-    public byte b;
+import org.telegram.ui.Components.NumberTextView;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public j6a(int i) {
-        this.a = i;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final class j6a extends NumberTextView {
+    public static final /* synthetic */ int x = 0;
+    public int w;
+
+    @Override // org.telegram.ui.Components.NumberTextView
+    public final void setTextColor(int i) {
+        super.setTextColor(i);
+        this.w = i;
     }
 }

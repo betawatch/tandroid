@@ -1,80 +1,77 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class hba extends d6 {
+    public final /* synthetic */ t7 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ iba c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class hba extends FrameLayout {
-    public final int a;
-    public final ad0 b;
-    public final mf0 c;
-    public final TextView d;
-    public ViewPropertyAnimator e;
-
-    public hba(Activity activity, int i) {
-        super(activity);
-        this.a = i;
-        this.b = new ad0((ayb) null);
-        mf0 mf0Var = new mf0(activity);
-        this.c = mf0Var;
-        mf0Var.setRoundRadius(bm.M(15.0f));
-        addView(mf0Var, j3f.d(30, 30.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTextColor(-1);
-        textView.setTypeface(bm.o());
-        textView.setSingleLine();
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, j3f.d(-1, -2.0f, 51, 53.0f, 11.33f, 12.0f, 0.0f));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextSize(1, 12.0f);
-        textView2.setTextColor(eyb.p1(0.85f, -1));
-        addView(textView2, j3f.d(-1, -2.0f, 51, 53.0f, 29.33f, 12.0f, 0.0f));
-        textView2.setText(bm.I2(ii6.M0(2131748525, null), false, bm.M(2.6666667f), bm.M(0.33f), 1.0f, R.drawable.msg_mini_forumarrow));
-        set(null);
+    public hba(iba ibaVar, t7 t7Var, long j) {
+        this.c = ibaVar;
+        this.a = t7Var;
+        this.b = j;
     }
 
-    public final void a(boolean z, boolean z2) {
-        ViewPropertyAnimator viewPropertyAnimator = this.e;
-        if (viewPropertyAnimator != null) {
-            viewPropertyAnimator.cancel();
-            this.e = null;
-        }
-        if (!z2) {
-            setVisibility(z ? 0 : 8);
-            setAlpha(z ? 1.0f : 0.0f);
-        } else {
-            setVisibility(0);
-            ViewPropertyAnimator duration = animate().alpha(z ? 1.0f : 0.0f).setInterpolator(f73.h).withEndAction(new ic8((byte) 11, (Object) this, z)).setDuration(320L);
-            this.e = duration;
-            duration.start();
-        }
-    }
-
-    public void set(TLRPC.InputPeer inputPeer) {
-        int i = this.a;
-        long e = inputPeer == null ? glc.h(i).e() : si3.m(inputPeer);
-        TextView textView = this.d;
-        mf0 mf0Var = this.c;
-        ad0 ad0Var = this.b;
-        if (e >= 0) {
-            TLRPC.User X1 = mj7.s1(i).X1(Long.valueOf(e));
-            ad0Var.q(X1);
-            mf0Var.g(X1, ad0Var);
-            textView.setText(tlc.r(X1));
+    @Override // d6
+    public final void b(int i) {
+        c8 c8Var;
+        c8 c8Var2;
+        iba ibaVar = this.c;
+        x6b x6bVar = ibaVar.P1;
+        if (i != 1) {
+            if (i == -1) {
+                ibaVar.dismiss();
+                return;
+            }
             return;
         }
-        TLRPC.Chat M0 = mj7.s1(i).M0(Long.valueOf(-e));
-        ad0Var.p(M0);
-        mf0Var.g(M0, ad0Var);
-        textView.setText(M0 == null ? "" : M0.title);
+        v06 v06Var = ibaVar.U1;
+        if (v06Var != null) {
+            v06Var.v();
+        }
+        v06 I = v06.I(ibaVar.c, ibaVar.H0, this.a);
+        ibaVar.U1 = I;
+        long e = ilc.h(ibaVar.a).e();
+        long j = this.b;
+        boolean w = j == e ? true : j >= 0 ? false : bf2.w(5, oj7.s1(ibaVar.a).M0(Long.valueOf(-j)));
+        c8 c8Var3 = new c8(0, I.d, I.e, false, false);
+        I.c(c8Var3);
+        I.k();
+        c8 g = I.g();
+        g.setText(ki6.M0(2131750144, null));
+        c8 g2 = I.g();
+        g2.setText(ki6.M0(2131750148, null));
+        c8 g3 = I.g();
+        g3.setText(ki6.M0(2131750143, null));
+        c8 g4 = I.g();
+        g4.setText(ki6.M0(2131750145, null));
+        if (w) {
+            I.k();
+            c8 g5 = I.g();
+            g5.setText(ki6.M0(2131750150, null));
+            c8 g6 = I.g();
+            g6.setText(ki6.M0(2131750149, null));
+            c8Var2 = g6;
+            c8Var = g5;
+        } else {
+            c8Var = null;
+            c8Var2 = null;
+        }
+        gba gbaVar = new gba(this, c8Var3, g, g2, g3, g4, w, c8Var, c8Var2);
+        gbaVar.run();
+        c8Var3.setOnClickListener(new ny8(this, gbaVar, (byte) 11));
+        m39.l(g, x6bVar, gbaVar, 1);
+        m39.l(g2, x6bVar, gbaVar, 2);
+        m39.l(g3, x6bVar, gbaVar, 4);
+        m39.l(g4, x6bVar, gbaVar, 8);
+        if (w) {
+            m39.l(c8Var, x6bVar, gbaVar, 256);
+            m39.l(c8Var2, x6bVar, gbaVar, 512);
+        }
+        I.q0 = true;
+        I.Q = false;
+        I.s = (short) 0;
+        I.c0();
     }
 }

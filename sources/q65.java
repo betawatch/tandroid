@@ -1,11 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class q65 implements cq5 {
-    public final el0 a;
+import android.os.Bundle;
+import org.telegram.messenger.a;
 
-    public q65(el0 el0Var) {
-        this.a = el0Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class q65 implements i65 {
+    public final /* synthetic */ zp5 a;
+
+    public q65(zp5 zp5Var) {
+        this.a = zp5Var;
+    }
+
+    @Override // i65
+    public final void onConnected(Bundle bundle) {
+        ek6 ek6Var = (ek6) this.a;
+        ek6Var.M = true;
+        try {
+            ((lp3) a.i()).checkLocationSettings(ek6Var.O, new xj6(ek6Var, (byte) 1));
+        } catch (Throwable th) {
+            cg4.g(th, true);
+        }
+    }
+
+    @Override // i65
+    public final void onConnectionSuspended(int i) {
+        this.a.getClass();
     }
 }

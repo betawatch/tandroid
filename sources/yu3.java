@@ -4,14 +4,14 @@ import j$.util.Objects;
 import java.math.RoundingMode;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class yu3 implements cy3 {
-    public final t68 a;
+    public final v68 a;
     public final String c;
     public final int d;
     public String e;
-    public fcc f;
+    public hcc f;
     public int h;
     public int i;
     public int j;
@@ -31,21 +31,21 @@ public final class yu3 implements cy3 {
     public int q = -1;
 
     public yu3(String str, int i, int i2) {
-        this.a = new t68(new byte[i2]);
+        this.a = new v68(new byte[i2]);
         this.c = str;
         this.d = i;
     }
 
-    public final boolean a(t68 t68Var, byte[] bArr, int i) {
-        int min = Math.min(t68Var.a(), i - this.h);
-        t68Var.k(this.h, min, bArr);
+    public final boolean a(v68 v68Var, byte[] bArr, int i) {
+        int min = Math.min(v68Var.a(), i - this.h);
+        v68Var.k(this.h, min, bArr);
         int i2 = this.h + min;
         this.h = i2;
         return i2 == i;
     }
 
     @Override // cy3
-    public final void b(t68 t68Var) {
+    public final void b(v68 v68Var) {
         char c;
         char c2;
         int i;
@@ -57,19 +57,19 @@ public final class yu3 implements cy3 {
         int i4;
         int i5;
         this.f.getClass();
-        while (t68Var.a() > 0) {
+        while (v68Var.a() > 0) {
             byte b3 = this.g;
             long j2 = -9223372036854775807L;
-            t68 t68Var2 = this.a;
+            v68 v68Var2 = this.a;
             switch (b3) {
                 case 0:
                     while (true) {
-                        if (t68Var.a() > 0) {
+                        if (v68Var.a() > 0) {
                             int i6 = this.j << 8;
                             this.j = i6;
-                            int A = i6 | t68Var.A();
+                            int A = i6 | v68Var.A();
                             this.j = A;
-                            int b4 = ted.b(A);
+                            int b4 = ved.b(A);
                             this.o = b4;
                             if (b4 != 0) {
                                 c(this.j);
@@ -100,27 +100,27 @@ public final class yu3 implements cy3 {
                     }
                     break;
                 case 1:
-                    if (!a(t68Var, t68Var2.a, 18)) {
+                    if (!a(v68Var, v68Var2.a, 18)) {
                         break;
                     } else {
                         this.u = true;
-                        byte[] bArr = t68Var2.a;
+                        byte[] bArr = v68Var2.a;
                         if (this.l == null) {
                             String str = this.e;
-                            nf1 c3 = ted.c(bArr);
+                            nf1 c3 = ved.c(bArr);
                             c3.n(60);
-                            int i8 = ted.a[c3.f(6)];
-                            int i9 = ted.b[c3.f(4)];
+                            int i8 = ved.a[c3.f(6)];
+                            int i9 = ved.b[c3.f(4)];
                             c2 = 7;
                             int f = c3.f(5);
                             c = 5;
-                            int i10 = f >= 29 ? -1 : (ted.c[f] * 1000) / 2;
+                            int i10 = f >= 29 ? -1 : (ved.c[f] * 1000) / 2;
                             c3.n(10);
                             int i11 = i8 + (c3.f(2) > 0 ? 1 : 0);
                             hs4 hs4Var = new hs4();
                             hs4Var.a = str;
-                            hs4Var.r = um7.n("video/mp2t");
-                            hs4Var.s = um7.n("audio/vnd.dts");
+                            hs4Var.r = wm7.n("video/mp2t");
+                            hs4Var.s = wm7.n("audio/vnd.dts");
                             hs4Var.i = i10;
                             hs4Var.M = i11;
                             hs4Var.O = i9;
@@ -133,7 +133,7 @@ public final class yu3 implements cy3 {
                             c = 5;
                             c2 = 7;
                         }
-                        this.m = ted.a(bArr);
+                        this.m = ved.a(bArr);
                         byte b5 = bArr[0];
                         if (b5 != -2) {
                             if (b5 == -1) {
@@ -147,9 +147,9 @@ public final class yu3 implements cy3 {
                                 b2 = bArr[6];
                             }
                             i2 = b2 & 60;
-                            this.k = h1f.b(pmc.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
-                            t68Var2.N(0);
-                            this.f.e(18, t68Var2);
+                            this.k = j1f.b(smc.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
+                            v68Var2.N(0);
+                            this.f.e(18, v68Var2);
                             this.g = (byte) 6;
                             break;
                         } else {
@@ -157,14 +157,14 @@ public final class yu3 implements cy3 {
                             b = bArr[4];
                         }
                         i2 = b & 252;
-                        this.k = h1f.b(pmc.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
-                        t68Var2.N(0);
-                        this.f.e(18, t68Var2);
+                        this.k = j1f.b(smc.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
+                        v68Var2.N(0);
+                        this.f.e(18, v68Var2);
                         this.g = (byte) 6;
                     }
                 case 2:
-                    if (a(t68Var, t68Var2.a, 7)) {
-                        nf1 c4 = ted.c(t68Var2.a);
+                    if (a(v68Var, v68Var2.a, 7)) {
+                        nf1 c4 = ved.c(v68Var2.a);
                         c4.n(42);
                         this.p = c4.f(c4.e() ? 12 : 8) + 1;
                         this.g = (byte) 3;
@@ -173,32 +173,32 @@ public final class yu3 implements cy3 {
                         break;
                     }
                 case 3:
-                    if (a(t68Var, t68Var2.a, this.p)) {
-                        zu3 f2 = ted.f(t68Var2.a);
+                    if (a(v68Var, v68Var2.a, this.p)) {
+                        zu3 f2 = ved.f(v68Var2.a);
                         i(f2);
                         this.m = f2.d;
                         long j3 = f2.e;
                         if (j3 != -9223372036854775807L) {
                             this.k = j3;
                         }
-                        t68Var2.N(0);
-                        this.f.e(this.p, t68Var2);
+                        v68Var2.N(0);
+                        this.f.e(this.p, v68Var2);
                         this.g = (byte) 6;
                         break;
                     } else {
                         break;
                     }
                 case 4:
-                    if (a(t68Var, t68Var2.a, 6)) {
-                        nf1 c5 = ted.c(t68Var2.a);
+                    if (a(v68Var, v68Var2.a, 6)) {
+                        nf1 c5 = ved.c(v68Var2.a);
                         c5.n(32);
-                        int g = ted.g(c5, ted.i) + 1;
+                        int g = ved.g(c5, ved.i) + 1;
                         this.q = g;
                         int i12 = this.h;
                         if (i12 > g) {
                             int i13 = i12 - g;
                             this.h = i12 - i13;
-                            t68Var.N(t68Var.b - i13);
+                            v68Var.N(v68Var.b - i13);
                         }
                         this.g = (byte) 5;
                         break;
@@ -206,33 +206,33 @@ public final class yu3 implements cy3 {
                         break;
                     }
                 case 5:
-                    if (a(t68Var, t68Var2.a, this.q)) {
-                        byte[] bArr2 = t68Var2.a;
-                        nf1 c6 = ted.c(bArr2);
+                    if (a(v68Var, v68Var2.a, this.q)) {
+                        byte[] bArr2 = v68Var2.a;
+                        nf1 c6 = ved.c(bArr2);
                         int i14 = c6.f(32) == 1078008818 ? 1 : 0;
-                        int g2 = ted.g(c6, ted.e);
+                        int g2 = ved.g(c6, ved.e);
                         int i15 = g2 + 1;
                         if (i14 == 0) {
                             j = -9223372036854775807L;
                             i3 = -2147483647;
                         } else {
                             if (!c6.e()) {
-                                throw w68.d("Only supports full channel mask-based audio presentation");
+                                throw y68.d("Only supports full channel mask-based audio presentation");
                             }
                             j = -9223372036854775807L;
                             int i16 = g2 - 1;
                             int i17 = ((bArr2[i16] << 8) & 65535) | (bArr2[g2] & 255);
-                            String str2 = pmc.a;
+                            String str2 = smc.a;
                             int i18 = 65535;
                             for (int i19 = 0; i19 < i16; i19++) {
                                 byte b6 = bArr2[i19];
-                                int i20 = (((i18 >> 12) & sv7.d4) ^ ((b6 & 255) >> 4)) & sv7.d4;
-                                int[] iArr = pmc.k;
+                                int i20 = (((i18 >> 12) & uv7.d4) ^ ((b6 & 255) >> 4)) & uv7.d4;
+                                int[] iArr = smc.k;
                                 int i21 = (((i18 << 4) & 65535) ^ iArr[i20]) & 65535;
-                                i18 = (((i21 << 4) & 65535) ^ iArr[(((i21 >> 12) & sv7.d4) ^ (b6 & 15)) & sv7.d4]) & 65535;
+                                i18 = (((i21 << 4) & 65535) ^ iArr[(((i21 >> 12) & uv7.d4) ^ (b6 & 15)) & uv7.d4]) & 65535;
                             }
                             if (i17 != i18) {
-                                throw w68.a("CRC check failed", null);
+                                throw y68.a("CRC check failed", null);
                             }
                             int f3 = c6.f(2);
                             if (f3 == 0) {
@@ -241,7 +241,7 @@ public final class yu3 implements cy3 {
                                 i4 = 480;
                             } else {
                                 if (f3 != 2) {
-                                    throw w68.a("Unsupported base duration index in DTS UHD header: " + f3, null);
+                                    throw y68.a("Unsupported base duration index in DTS UHD header: " + f3, null);
                                 }
                                 i4 = 384;
                             }
@@ -253,7 +253,7 @@ public final class yu3 implements cy3 {
                                 i5 = 44100;
                             } else {
                                 if (f5 != 2) {
-                                    throw w68.a("Unsupported clock rate index in DTS UHD header: " + f5, null);
+                                    throw y68.a("Unsupported clock rate index in DTS UHD header: " + f5, null);
                                 }
                                 i5 = 48000;
                             }
@@ -261,18 +261,18 @@ public final class yu3 implements cy3 {
                                 c6.n(36);
                             }
                             i3 = (1 << c6.f(2)) * i5;
-                            j2 = pmc.b0(f4, 1000000L, i5, RoundingMode.DOWN);
+                            j2 = smc.b0(f4, 1000000L, i5, RoundingMode.DOWN);
                         }
                         int i22 = i3;
                         int i23 = 0;
                         for (int i24 = 0; i24 < i14; i24++) {
-                            i23 += ted.g(c6, ted.f);
+                            i23 += ved.g(c6, ved.f);
                         }
                         AtomicInteger atomicInteger = this.b;
                         if (i14 != 0) {
-                            atomicInteger.set(ted.g(c6, ted.g));
+                            atomicInteger.set(ved.g(c6, ved.g));
                         }
-                        int g3 = i23 + (atomicInteger.get() != 0 ? ted.g(c6, ted.h) : 0) + i15;
+                        int g3 = i23 + (atomicInteger.get() != 0 ? ved.g(c6, ved.h) : 0) + i15;
                         zu3 zu3Var = new zu3("audio/vnd.dts.uhd;profile=p2", 2, i22, g3, j2);
                         if (this.o == 3) {
                             i(zu3Var);
@@ -282,16 +282,16 @@ public final class yu3 implements cy3 {
                             j2 = 0;
                         }
                         this.k = j2;
-                        t68Var2.N(0);
-                        this.f.e(this.q, t68Var2);
+                        v68Var2.N(0);
+                        this.f.e(this.q, v68Var2);
                         this.g = (byte) 6;
                         break;
                     } else {
                         continue;
                     }
                 case 6:
-                    int min = Math.min(t68Var.a(), this.m - this.h);
-                    this.f.e(min, t68Var);
+                    int min = Math.min(v68Var.a(), this.m - this.h);
+                    this.f.e(min, v68Var);
                     int i25 = this.h + min;
                     this.h = i25;
                     int i26 = this.m;
@@ -304,7 +304,7 @@ public final class yu3 implements cy3 {
                         this.g = (byte) 7;
                         break;
                     } else {
-                        m7f.p(this.s != -9223372036854775807L);
+                        o7f.p(this.s != -9223372036854775807L);
                         int i27 = this.m;
                         int i28 = this.o;
                         int i29 = i27 + (i28 == 2 ? this.n : 0);
@@ -323,15 +323,15 @@ public final class yu3 implements cy3 {
                         break;
                     }
                 case 7:
-                    while (t68Var.a() > 0 && this.h < 4) {
+                    while (v68Var.a() > 0 && this.h < 4) {
                         int i30 = this.i << 8;
                         this.i = i30;
-                        this.i = i30 | t68Var.A();
+                        this.i = i30 | v68Var.A();
                         this.h++;
                     }
                     if (this.h != 4) {
                         break;
-                    } else if (ted.b(this.i) == 2) {
+                    } else if (ved.b(this.i) == 2) {
                         c(this.i);
                         this.o = 2;
                         this.i = 0;
@@ -339,13 +339,13 @@ public final class yu3 implements cy3 {
                         break;
                     } else {
                         if (this.r) {
-                            fcc fccVar = this.f;
+                            hcc hccVar = this.f;
                             is4 is4Var = this.l;
                             is4Var.getClass();
-                            fccVar.g(is4Var);
+                            hccVar.g(is4Var);
                             this.r = false;
                         }
-                        m7f.p(this.s != -9223372036854775807L);
+                        o7f.p(this.s != -9223372036854775807L);
                         long j6 = this.s;
                         this.f.a(j6, 1, this.n, 0, null);
                         this.s += this.k;
@@ -360,7 +360,7 @@ public final class yu3 implements cy3 {
                         int i31 = this.i;
                         this.j = i31;
                         this.i = 0;
-                        int b7 = ted.b(i31);
+                        int b7 = ved.b(i31);
                         this.o = b7;
                         if (b7 != 3 && b7 != 4) {
                             if (b7 == 1) {
@@ -381,7 +381,7 @@ public final class yu3 implements cy3 {
                         }
                     }
                 default:
-                    trb.a();
+                    vrb.a();
                     return;
             }
         }
@@ -389,10 +389,10 @@ public final class yu3 implements cy3 {
 
     public final void c(int i) {
         byte[] bArr = this.a.a;
-        bArr[0] = (byte) ((i >> 24) & sv7.d4);
-        bArr[1] = (byte) ((i >> 16) & sv7.d4);
-        bArr[2] = (byte) ((i >> 8) & sv7.d4);
-        bArr[3] = (byte) (i & sv7.d4);
+        bArr[0] = (byte) ((i >> 24) & uv7.d4);
+        bArr[1] = (byte) ((i >> 16) & uv7.d4);
+        bArr[2] = (byte) ((i >> 8) & uv7.d4);
+        bArr[3] = (byte) (i & uv7.d4);
         this.h = 4;
     }
 
@@ -415,10 +415,10 @@ public final class yu3 implements cy3 {
         if (this.g == 7) {
             this.f.getClass();
             if (this.r) {
-                fcc fccVar = this.f;
+                hcc hccVar = this.f;
                 is4 is4Var = this.l;
                 is4Var.getClass();
-                fccVar.g(is4Var);
+                hccVar.g(is4Var);
                 this.r = false;
             }
             long j = this.s;
@@ -447,12 +447,12 @@ public final class yu3 implements cy3 {
     }
 
     @Override // cy3
-    public final void h(eb4 eb4Var, vgc vgcVar) {
-        vgcVar.a();
-        vgcVar.b();
-        this.e = vgcVar.e;
-        vgcVar.b();
-        this.f = eb4Var.m0(vgcVar.d, 1);
+    public final void h(eb4 eb4Var, xgc xgcVar) {
+        xgcVar.a();
+        xgcVar.b();
+        this.e = xgcVar.e;
+        xgcVar.b();
+        this.f = eb4Var.m0(xgcVar.d, 1);
     }
 
     public final void i(zu3 zu3Var) {
@@ -473,8 +473,8 @@ public final class yu3 implements cy3 {
         is4 is4Var3 = this.l;
         hs4 hs4Var = is4Var3 == null ? new hs4() : is4Var3.a();
         hs4Var.a = this.e;
-        hs4Var.r = um7.n("video/mp2t");
-        hs4Var.s = um7.n(str);
+        hs4Var.r = wm7.n("video/mp2t");
+        hs4Var.s = wm7.n(str);
         hs4Var.M = i2;
         hs4Var.O = i;
         hs4Var.d = this.c;

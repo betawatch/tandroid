@@ -1,45 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public abstract class ktd {
-    public static final byte[] a = {0, 0, 0, 0, 16, 0, Byte.MIN_VALUE, 0, 0, -86, 0, 56, -101, 113};
-    public static final byte[] b = {0, 0, 33, 7, -45, 17, -122, 68, -56, -63, -54, 0, 0, 0};
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.util.Iterator;
 
-    public static boolean a(yd3 yd3Var) {
-        t68 t68Var = new t68(8);
-        int i = j7d.a(yd3Var, t68Var).a;
-        if (i != 1380533830 && i != 1380333108) {
-            return false;
-        }
-        yd3Var.f(t68Var.a, 0, 4, false);
-        t68Var.N(0);
-        int m = t68Var.m();
-        if (m == 1463899717) {
-            return true;
-        }
-        lqd.c("WavHeaderReader", "Unsupported form type: " + m);
-        return false;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class ktd extends BasePendingResult {
+    public ejd o;
+    public final boolean p;
+    public final /* synthetic */ xi9 q;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ktd(xi9 xi9Var, boolean z) {
+        super(null);
+        this.q = xi9Var;
+        this.p = z;
     }
 
-    public static j7d b(int i, yd3 yd3Var, t68 t68Var) {
-        j7d a2 = j7d.a(yd3Var, t68Var);
-        while (true) {
-            int i2 = a2.a;
-            if (i2 == i) {
-                return a2;
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final /* synthetic */ gn9 d(Status status) {
+        return new tsd(status, (byte) 1);
+    }
+
+    public abstract void n();
+
+    public final dpd o() {
+        ejd ejdVar = this.o;
+        if (ejdVar != null) {
+            return ejdVar;
+        }
+        ejd ejdVar2 = new ejd((Object) this, (byte) 3);
+        this.o = ejdVar2;
+        return ejdVar2;
+    }
+
+    public final void p() {
+        if (!this.p) {
+            Iterator it = this.q.h.iterator();
+            if (it.hasNext()) {
+                throw g37.l(it);
             }
-            dt8.q(i2, "Ignoring unknown WAV chunk: ", "WavHeaderReader");
-            long j = a2.b;
-            long j2 = 8 + j;
-            if (j % 2 != 0) {
-                j2 = 9 + j;
+            Iterator it2 = this.q.i.iterator();
+            while (it2.hasNext()) {
+                ((wi9) it2.next()).f();
             }
-            if (j2 > 2147483647L) {
-                throw w68.d("Chunk is too large (~2GB+) to skip; id: " + i2);
+        }
+        try {
+            synchronized (this.q.a) {
+                n();
             }
-            yd3Var.l((int) j2, false);
-            a2 = j7d.a(yd3Var, t68Var);
+        } catch (jod unused) {
+            a(new tsd(new Status(2100, null, null, null), (byte) 1));
         }
     }
 }

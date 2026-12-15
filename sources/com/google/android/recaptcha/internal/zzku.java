@@ -5,7 +5,7 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class zzku {
     private List zza = y54.a;
@@ -26,7 +26,7 @@ public final class zzku {
         }
         Iterator it = arrayList.iterator();
         if (!it.hasNext()) {
-            pfc.g("Empty collection can't be reduced.");
+            rfc.g("Empty collection can't be reduced.");
             return 0L;
         }
         Object next = it.next();

@@ -17,7 +17,7 @@ import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ig1 extends e {
     public static final Paint I = new Paint(1);
@@ -27,8 +27,8 @@ public final class ig1 extends e {
     public eg1 F;
     public hg1 G;
     public gg1 H;
-    public fva a;
-    public eg9 b;
+    public hva a;
+    public gg9 b;
     public bg1 c;
     public boolean d;
     public int e;
@@ -55,10 +55,10 @@ public final class ig1 extends e {
     @Override // org.telegram.ui.ActionBar.e
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(eyb.n8));
-        hashSet.add(Integer.valueOf(eyb.u8));
-        hashSet.add(Integer.valueOf(eyb.p8));
-        hashSet.add(Integer.valueOf(eyb.X5));
+        hashSet.add(Integer.valueOf(gyb.n8));
+        hashSet.add(Integer.valueOf(gyb.u8));
+        hashSet.add(Integer.valueOf(gyb.p8));
+        hashSet.add(Integer.valueOf(gyb.X5));
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -66,10 +66,10 @@ public final class ig1 extends e {
         String str;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ii6.M0(2131743232, null));
+        this.simpleActionBar.setTitle(ki6.M0(2131743232, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 20));
-        this.a = this.simpleActionBar.C(1, ii6.M0(2131745586, null), null, null);
-        TLRPC.User X1 = mj7.s1(this.currentAccount).X1(Long.valueOf(g0()));
+        this.a = this.simpleActionBar.C(1, ki6.M0(2131745586, null), null, null);
+        TLRPC.User X1 = oj7.s1(this.currentAccount).X1(Long.valueOf(g0()));
         if (X1 == null) {
             X1 = f0();
         }
@@ -112,18 +112,18 @@ public final class ig1 extends e {
             }
         }
         this.fragmentView = new FrameLayout(context);
-        eg9 eg9Var = new eg9(context, null);
-        this.b = eg9Var;
-        eg9Var.y1();
-        this.b.setLayoutManager(new ob6());
-        eg9 eg9Var2 = this.b;
+        gg9 gg9Var = new gg9(context, null);
+        this.b = gg9Var;
+        gg9Var.y1();
+        this.b.setLayoutManager(new qb6());
+        gg9 gg9Var2 = this.b;
         bg1 bg1Var = new bg1(this);
         this.c = bg1Var;
-        eg9Var2.setAdapter(bg1Var);
-        gzb.J(this.b, eyb.c6, getResourceProvider());
+        gg9Var2.setAdapter(bg1Var);
+        izb.J(this.b, gyb.c6, getResourceProvider());
         this.b.setSectionsDrawBackground(true);
-        new z06(new z20(this, (byte) 2)).h(this.b);
-        ((FrameLayout) this.fragmentView).addView(this.b, j3f.c(-1.0f, -1));
+        new b16(new z20(this, (byte) 2)).h(this.b);
+        ((FrameLayout) this.fragmentView).addView(this.b, l3f.c(-1.0f, -1));
         this.fragmentView.setOnTouchListener(new s8((byte) 21));
         this.b.setOnItemClickListener(new zf1(this));
         bm.g3(new ct0(this, (byte) 25), 40L);
@@ -156,11 +156,11 @@ public final class ig1 extends e {
             if (str.startsWith("_") || str.endsWith("_")) {
                 gg1 gg1Var2 = this.H;
                 if (gg1Var2 != null) {
-                    gg1Var2.setText(ii6.M0(2131743214, null));
+                    gg1Var2.setText(ki6.M0(2131743214, null));
                     gg1 gg1Var3 = this.H;
-                    int i2 = eyb.j7;
+                    int i2 = gyb.j7;
                     gg1Var3.setTag(Integer.valueOf(i2));
-                    gzb.X(this.H, i2, null);
+                    izb.X(this.H, i2, null);
                     hg1 hg1Var2 = this.G;
                     if (hg1Var2 != null) {
                         int i3 = hg1.f;
@@ -174,11 +174,11 @@ public final class ig1 extends e {
                     if (i4 == 0 && charAt >= '0' && charAt <= '9') {
                         gg1 gg1Var4 = this.H;
                         if (gg1Var4 != null) {
-                            gg1Var4.setText(ii6.M0(2131743210, null));
+                            gg1Var4.setText(ki6.M0(2131743210, null));
                             gg1 gg1Var5 = this.H;
-                            int i5 = eyb.j7;
+                            int i5 = gyb.j7;
                             gg1Var5.setTag(Integer.valueOf(i5));
-                            gzb.X(this.H, i5, null);
+                            izb.X(this.H, i5, null);
                             hg1 hg1Var3 = this.G;
                             if (hg1Var3 != null) {
                                 int i6 = hg1.f;
@@ -189,11 +189,11 @@ public final class ig1 extends e {
                     } else if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != '_'))) {
                         gg1 gg1Var6 = this.H;
                         if (gg1Var6 != null) {
-                            gg1Var6.setText(ii6.M0(2131743214, null));
+                            gg1Var6.setText(ki6.M0(2131743214, null));
                             gg1 gg1Var7 = this.H;
-                            int i7 = eyb.j7;
+                            int i7 = gyb.j7;
                             gg1Var7.setTag(Integer.valueOf(i7));
-                            gzb.X(this.H, i7, null);
+                            izb.X(this.H, i7, null);
                             hg1 hg1Var4 = this.G;
                             if (hg1Var4 != null) {
                                 int i8 = hg1.f;
@@ -209,11 +209,11 @@ public final class ig1 extends e {
         if (str == null || str.length() < 4) {
             gg1 gg1Var8 = this.H;
             if (gg1Var8 != null) {
-                gg1Var8.setText(ii6.M0(2131743212, null));
+                gg1Var8.setText(ki6.M0(2131743212, null));
                 gg1 gg1Var9 = this.H;
-                int i9 = eyb.j7;
+                int i9 = gyb.j7;
                 gg1Var9.setTag(Integer.valueOf(i9));
-                gzb.X(this.H, i9, null);
+                izb.X(this.H, i9, null);
                 hg1 hg1Var5 = this.G;
                 if (hg1Var5 != null) {
                     int i10 = hg1.f;
@@ -230,11 +230,11 @@ public final class ig1 extends e {
                 gg1 gg1Var10 = this.H;
                 if (equals) {
                     if (gg1Var10 != null) {
-                        gg1Var10.setText(ii6.a0("UsernameAvailable", null, 2131743225, str));
+                        gg1Var10.setText(ki6.a0("UsernameAvailable", null, 2131743225, str));
                         gg1 gg1Var11 = this.H;
-                        int i11 = eyb.q6;
+                        int i11 = gyb.q6;
                         gg1Var11.setTag(Integer.valueOf(i11));
-                        gzb.X(this.H, i11, null);
+                        izb.X(this.H, i11, null);
                         hg1 hg1Var6 = this.G;
                         if (hg1Var6 != null) {
                             int i12 = hg1.f;
@@ -244,11 +244,11 @@ public final class ig1 extends e {
                     return true;
                 }
                 if (gg1Var10 != null) {
-                    gg1Var10.setText(ii6.M0(2131743224, null));
+                    gg1Var10.setText(ki6.M0(2131743224, null));
                     gg1 gg1Var12 = this.H;
-                    int i13 = eyb.z6;
+                    int i13 = gyb.z6;
                     gg1Var12.setTag(Integer.valueOf(i13));
-                    gzb.X(this.H, i13, null);
+                    izb.X(this.H, i13, null);
                     hg1 hg1Var7 = this.G;
                     if (hg1Var7 != null) {
                         int i14 = hg1.f;
@@ -263,11 +263,11 @@ public final class ig1 extends e {
             }
             gg1 gg1Var13 = this.H;
             if (gg1Var13 != null) {
-                gg1Var13.setText(ii6.M0(2131743213, null));
+                gg1Var13.setText(ki6.M0(2131743213, null));
                 gg1 gg1Var14 = this.H;
-                int i15 = eyb.j7;
+                int i15 = gyb.j7;
                 gg1Var14.setTag(Integer.valueOf(i15));
-                gzb.X(this.H, i15, null);
+                izb.X(this.H, i15, null);
                 hg1 hg1Var8 = this.G;
                 if (hg1Var8 != null) {
                     int i16 = hg1.f;
@@ -296,16 +296,16 @@ public final class ig1 extends e {
     public final TLRPC.User f0() {
         long j = this.y;
         int i = this.currentAccount;
-        return j != 0 ? mj7.s1(i).X1(Long.valueOf(j)) : glc.h(i).f();
+        return j != 0 ? oj7.s1(i).X1(Long.valueOf(j)) : ilc.h(i).f();
     }
 
     public final long g0() {
         long j = this.y;
-        return j != 0 ? j : glc.h(this.currentAccount).e();
+        return j != 0 ? j : ilc.h(this.currentAccount).e();
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final eg9 getListViewForSimpleGlass() {
+    public final gg9 getListViewForSimpleGlass() {
         return this.b;
     }
 
@@ -337,9 +337,9 @@ public final class ig1 extends e {
         }
         ArrayList arrayList = new ArrayList();
         arrayList.add(user);
-        mj7.s1(this.currentAccount).k4(arrayList, false);
-        am7.a0(this.currentAccount).q1(arrayList, null, false, true);
-        glc.h(this.currentAccount).u(true);
+        oj7.s1(this.currentAccount).k4(arrayList, false);
+        cm7.a0(this.currentAccount).q1(arrayList, null, false, true);
+        ilc.h(this.currentAccount).u(true);
         finishFragment();
     }
 
@@ -370,7 +370,7 @@ public final class ig1 extends e {
         if (getParentActivity() == null || f0 == null) {
             return;
         }
-        String p = tlc.p(f0);
+        String p = wlc.p(f0);
         if (p == null) {
             p = "";
         }
@@ -381,8 +381,8 @@ public final class ig1 extends e {
         de deVar = new de(3, null, getParentActivity());
         TL_account.updateUsername updateusername = new TL_account.updateUsername();
         updateusername.username = this.r;
-        sv7 f = sv7.f(this.currentAccount);
-        int i = mj7.w5;
+        uv7 f = uv7.f(this.currentAccount);
+        int i = oj7.w5;
         f.k(2, 1);
         int sendRequest = ConnectionsManager.getInstance(this.currentAccount).sendRequest(updateusername, new oo0((Object) this, (Object) deVar, (Object) updateusername, (byte) 10), 2);
         ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(sendRequest, this.classGuid);
@@ -428,7 +428,7 @@ public final class ig1 extends e {
                 reorderusernames = reorderusernames2;
             } else {
                 TL_bots.reorderUsernames reorderusernames3 = new TL_bots.reorderUsernames();
-                reorderusernames3.bot = mj7.s1(this.currentAccount).o1(j);
+                reorderusernames3.bot = oj7.s1(this.currentAccount).o1(j);
                 reorderusernames3.order = arrayList3;
                 reorderusernames = reorderusernames3;
             }
@@ -436,9 +436,9 @@ public final class ig1 extends e {
             ArrayList<TLRPC.TL_username> arrayList4 = new ArrayList<>();
             arrayList4.addAll(arrayList);
             arrayList4.addAll(arrayList2);
-            TLRPC.User X1 = mj7.s1(this.currentAccount).X1(Long.valueOf(g0()));
+            TLRPC.User X1 = oj7.s1(this.currentAccount).X1(Long.valueOf(g0()));
             X1.usernames = arrayList4;
-            mj7.s1(this.currentAccount).j4(X1, false, true);
+            oj7.s1(this.currentAccount).j4(X1, false, true);
         }
     }
 
@@ -448,8 +448,8 @@ public final class ig1 extends e {
         }
         for (int i = 0; i < this.b.getChildCount(); i++) {
             View childAt = this.b.getChildAt(i);
-            if ((childAt instanceof wl5) && i == 0) {
-                bm.E3(((wl5) childAt).getTextView());
+            if ((childAt instanceof yl5) && i == 0) {
+                bm.E3(((yl5) childAt).getTextView());
             } else if (childAt instanceof hg1) {
                 bm.E3(childAt);
             } else if (childAt instanceof cg1) {
@@ -555,7 +555,7 @@ public final class ig1 extends e {
     @Override // org.telegram.ui.ActionBar.e
     public final void onResume() {
         super.onResume();
-        if (mj7.e1().getBoolean("view_animations", true)) {
+        if (oj7.e1().getBoolean("view_animations", true)) {
             return;
         }
         e0(false);

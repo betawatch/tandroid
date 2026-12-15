@@ -12,7 +12,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ox1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -69,14 +69,14 @@ public final /* synthetic */ class ox1 implements Runnable {
                 chatActivityEnterView.requestLayout();
                 break;
             case 1:
-                vf5 vf5Var = (vf5) obj;
+                xf5 xf5Var = (xf5) obj;
                 VoIPService sharedInstance = VoIPService.getSharedInstance();
                 if (sharedInstance != null) {
                     sharedInstance.setAudioOutput(b4);
-                    vf5Var.j5 = Integer.valueOf(b4);
+                    xf5Var.j5 = Integer.valueOf(b4);
                 }
-                m41 m41Var = new m41(vf5Var.E, new r83());
-                Resources resources = vf5Var.getContext().getResources();
+                m41 m41Var = new m41(xf5Var.E, new r83());
+                Resources resources = xf5Var.getContext().getResources();
                 if (b4 == 2) {
                     i = R.drawable.msg_voice_bluetooth;
                 } else if (b4 == 0) {
@@ -85,14 +85,14 @@ public final /* synthetic */ class ox1 implements Runnable {
                     VoIPService sharedInstance2 = VoIPService.getSharedInstance();
                     i = (sharedInstance2 == null || !sharedInstance2.isHeadsetPlugged()) ? R.drawable.msg_voice_phone : R.drawable.msg_voice_headphones;
                 }
-                m41Var.M(resources.getDrawable(i).mutate(), vf5.S0(b4)).k(vf5Var.a1());
+                m41Var.M(resources.getDrawable(i).mutate(), xf5.S0(b4)).k(xf5Var.a1());
                 break;
             case 2:
                 LaunchActivity launchActivity = (LaunchActivity) obj;
                 String str = LaunchActivity.D1;
-                if (glc.h(launchActivity.P).o()) {
+                if (ilc.h(launchActivity.P).o()) {
                     try {
-                        SharedPreferences e1 = mj7.e1();
+                        SharedPreferences e1 = oj7.e1();
                         if ((((b4 == 2 || b4 == 1) && Math.abs(launchActivity.y1 - System.currentTimeMillis()) > 240000) || Math.abs(e1.getLong("last_space_check", 0L) - System.currentTimeMillis()) >= 259200000) && (A = xf4.A(4)) != null) {
                             StatFs statFs = new StatFs(A.getAbsolutePath());
                             long availableBlocksLong = statFs.getAvailableBlocksLong() * statFs.getBlockSizeLong();
@@ -101,7 +101,7 @@ public final /* synthetic */ class ox1 implements Runnable {
                             } else if (availableBlocksLong < 52428800) {
                             }
                             e1.edit().putLong("last_space_check", System.currentTimeMillis()).commit();
-                            bm.f3(new l66(launchActivity, b2));
+                            bm.f3(new n66(launchActivity, b2));
                             break;
                         }
                     } catch (Throwable unused) {
@@ -110,21 +110,21 @@ public final /* synthetic */ class ox1 implements Runnable {
                 }
                 break;
             case 3:
-                oj6 oj6Var = (oj6) obj;
-                oj6Var.V.g1(0, -bm.M(b4));
-                oj6Var.O0(false);
+                qj6 qj6Var = (qj6) obj;
+                qj6Var.V.g1(0, -bm.M(b4));
+                qj6Var.O0(false);
                 break;
             case 4:
-                qy6 qy6Var = (qy6) obj;
+                sy6 sy6Var = (sy6) obj;
                 try {
-                    SQLiteCursor queryFinalized = qy6Var.getMessagesStorage().b.queryFinalized("SELECT data FROM emoji_statuses WHERE type = " + ((int) b4) + " LIMIT 1", new Object[0]);
+                    SQLiteCursor queryFinalized = sy6Var.getMessagesStorage().b.queryFinalized("SELECT data FROM emoji_statuses WHERE type = " + ((int) b4) + " LIMIT 1", new Object[0]);
                     if (!queryFinalized.next() || queryFinalized.getColumnCount() <= 0 || queryFinalized.isNull(0) || (byteBufferValue = queryFinalized.byteBufferValue(0)) == null) {
                         z = false;
                     } else {
                         TL_account.EmojiStatuses TLdeserialize = TL_account.EmojiStatuses.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
                         if (TLdeserialize instanceof TL_account.TL_emojiStatuses) {
-                            qy6Var.E0[b4] = TLdeserialize.hash;
-                            qy6Var.F0[b4] = TLdeserialize.statuses;
+                            sy6Var.E0[b4] = TLdeserialize.hash;
+                            sy6Var.F0[b4] = TLdeserialize.statuses;
                             z = true;
                         } else {
                             z = false;
@@ -134,8 +134,8 @@ public final /* synthetic */ class ox1 implements Runnable {
                         } catch (Exception e) {
                             e = e;
                             cg4.g(e, true);
-                            qy6Var.H0[b4] = true;
-                            qy6Var.I0[b4] = false;
+                            sy6Var.H0[b4] = true;
+                            sy6Var.I0[b4] = false;
                             if (!z) {
                             }
                         }
@@ -145,21 +145,21 @@ public final /* synthetic */ class ox1 implements Runnable {
                     e = e2;
                     z = false;
                 }
-                qy6Var.H0[b4] = true;
-                qy6Var.I0[b4] = false;
+                sy6Var.H0[b4] = true;
+                sy6Var.I0[b4] = false;
                 if (!z) {
-                    bm.f3(new pv6(qy6Var, b3));
+                    bm.f3(new rv6(sy6Var, b3));
                     break;
                 } else {
-                    qy6Var.N(b4, false);
+                    sy6Var.N(b4, false);
                     break;
                 }
                 break;
             default:
-                mya myaVar = (mya) obj;
-                za zaVar = myaVar.a;
+                oya oyaVar = (oya) obj;
+                za zaVar = oyaVar.a;
                 if (zaVar != null) {
-                    zaVar.j1(new wc3(myaVar, b4));
+                    zaVar.j1(new wc3(oyaVar, b4));
                     break;
                 }
                 break;

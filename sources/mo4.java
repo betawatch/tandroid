@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import org.telegram.ui.Components.Crop.CropAreaView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class mo4 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -25,8 +25,8 @@ public final class mo4 extends AnimatorListenerAdapter {
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        m38 m38Var;
-        g5b g5bVar;
+        o38 o38Var;
+        i5b i5bVar;
         byte b = this.a;
         Runnable runnable = this.c;
         float f = this.b;
@@ -42,21 +42,21 @@ public final class mo4 extends AnimatorListenerAdapter {
                 }
                 break;
             case 1:
-                if5 if5Var = (if5) obj;
-                if5Var.h = f;
-                if5Var.a.invalidate();
-                hf5 hf5Var = (hf5) runnable;
-                if (hf5Var != null) {
-                    hf5Var.run();
+                kf5 kf5Var = (kf5) obj;
+                kf5Var.h = f;
+                kf5Var.a.invalidate();
+                jf5 jf5Var = (jf5) runnable;
+                if (jf5Var != null) {
+                    jf5Var.run();
                     break;
                 }
                 break;
             case 2:
-                o38 o38Var = (o38) obj;
-                o38Var.n = f;
-                o38Var.invalidate();
-                if (animator == o38Var.r && (m38Var = (m38) runnable) != null) {
-                    m38Var.run();
+                q38 q38Var = (q38) obj;
+                q38Var.n = f;
+                q38Var.invalidate();
+                if (animator == q38Var.r && (o38Var = (o38) runnable) != null) {
+                    o38Var.run();
                     break;
                 }
                 break;
@@ -79,26 +79,26 @@ public final class mo4 extends AnimatorListenerAdapter {
                 cropAreaView.invalidate();
                 photoViewer.D1.c.setRotated(false);
                 if (Math.abs(f) > 0.0f) {
-                    bh8 bh8Var = photoViewer.D1;
-                    o63 o63Var = bh8Var.c;
+                    dh8 dh8Var = photoViewer.D1;
+                    o63 o63Var = dh8Var.c;
                     if (o63Var != null) {
                         o63Var.b(0.0f);
                         o63Var.setRotated(false);
                     }
-                    boolean m = bh8Var.b.m(f);
+                    boolean m = dh8Var.b.m(f);
                     ImageView imageView = photoViewer.c1;
                     if (m) {
-                        gzb.s(imageView, eyb.ig, photoViewer.w2, PorterDuff.Mode.MULTIPLY);
+                        izb.s(imageView, gyb.ig, photoViewer.w2, PorterDuff.Mode.MULTIPLY);
                     } else {
                         imageView.setColorFilter((ColorFilter) null);
                     }
                 }
-                lu6 lu6Var = photoViewer.W4.c;
-                if (lu6Var != null) {
-                    lu6Var.b = 0.0f;
-                    lu6Var.a = 0.0f;
-                    lu6Var.f = 1.0f;
-                    lu6Var.e = 1.0f;
+                nu6 nu6Var = photoViewer.W4.c;
+                if (nu6Var != null) {
+                    nu6Var.b = 0.0f;
+                    nu6Var.a = 0.0f;
+                    nu6Var.f = 1.0f;
+                    nu6Var.e = 1.0f;
                 }
                 if (runnable != null) {
                     runnable.run();
@@ -106,33 +106,33 @@ public final class mo4 extends AnimatorListenerAdapter {
                 }
                 break;
             case 4:
-                h5b h5bVar = (h5b) obj;
-                h5bVar.E = f;
-                h5bVar.invalidate();
-                if (animator == h5bVar.F && (g5bVar = (g5b) runnable) != null) {
-                    g5bVar.run();
+                j5b j5bVar = (j5b) obj;
+                j5bVar.E = f;
+                j5bVar.invalidate();
+                if (animator == j5bVar.F && (i5bVar = (i5b) runnable) != null) {
+                    i5bVar.run();
                     break;
                 }
                 break;
             default:
-                xlb xlbVar = (xlb) obj;
-                xlbVar.M = null;
-                xlbVar.J = f;
-                xlbVar.i();
-                xlbVar.r.invalidate();
-                xlbVar.n.invalidate();
+                zlb zlbVar = (zlb) obj;
+                zlbVar.M = null;
+                zlbVar.J = f;
+                zlbVar.i();
+                zlbVar.r.invalidate();
+                zlbVar.n.invalidate();
                 runnable.run();
-                xlbVar.Q.e();
-                sv7.e().k(sv7.m1, 512);
-                sv7.e().o();
-                xlbVar.m();
-                Runnable runnable2 = xlbVar.R;
+                zlbVar.Q.e();
+                uv7.e().k(uv7.m1, 512);
+                uv7.e().o();
+                zlbVar.m();
+                Runnable runnable2 = zlbVar.R;
                 if (runnable2 != null) {
                     runnable2.run();
-                    xlbVar.R = null;
+                    zlbVar.R = null;
                 }
-                xlbVar.r.invalidate();
-                xlbVar.i0.invalidate();
+                zlbVar.r.invalidate();
+                zlbVar.i0.invalidate();
                 break;
         }
     }

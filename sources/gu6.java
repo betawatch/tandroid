@@ -1,29 +1,23 @@
 // default package
 
-import org.telegram.messenger.a;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gu6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ float c;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class gu6 implements Runnable {
+    public final /* synthetic */ MediaController a;
 
-    public /* synthetic */ gu6(String str, float f, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = f;
+    public gu6(MediaController mediaController) {
+        this.a = mediaController;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
-            case 0:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                break;
-            default:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                break;
+        MediaController mediaController = this.a;
+        db7 db7Var = mediaController.v0;
+        if (db7Var == null) {
+            return;
         }
+        xf4.H(db7Var.K1).d0(mediaController.v0.F0(), true, false);
     }
 }

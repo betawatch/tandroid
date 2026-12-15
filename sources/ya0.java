@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ya0 {
     public final Integer a;
     public final Object b;
-    public final nv8 c;
+    public final pv8 c;
     public final sb0 d;
 
-    public ya0(Integer num, Object obj, nv8 nv8Var, sb0 sb0Var) {
+    public ya0(Integer num, Object obj, pv8 pv8Var, sb0 sb0Var) {
         this.a = num;
         if (obj == null) {
-            zad.f("Null payload");
+            bbd.f("Null payload");
             throw null;
         }
         this.b = obj;
-        this.c = nv8Var;
+        this.c = pv8Var;
         this.d = sb0Var;
     }
 
     public static ya0 a(Object obj) {
-        return new ya0(null, obj, nv8.a, null);
+        return new ya0(null, obj, pv8.a, null);
     }
 
     public final boolean equals(Object obj) {

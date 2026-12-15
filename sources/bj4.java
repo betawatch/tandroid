@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class bj4 extends jo {
     public final Paint s;
@@ -23,7 +23,7 @@ public final class bj4 extends jo {
         cj4 cj4Var = this.w;
         int a = cj4Var.x.a(cj4Var.w, false);
         setTextColor(a);
-        int p1 = eyb.p1(eyb.I.o() ? 0.2f : 0.1f, a);
+        int p1 = gyb.p1(gyb.I.o() ? 0.2f : 0.1f, a);
         Paint paint = this.s;
         paint.setColor(p1);
         RectF rectF = bm.P;

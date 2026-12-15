@@ -1,132 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class ywe {
-    public static boolean a(t68 t68Var, eo4 eo4Var, int i, e31 e31Var) {
-        long C = t68Var.C();
-        long j = C >>> 16;
-        if (j != i) {
-            return false;
-        }
-        boolean z = (j & 1) == 1;
-        int i2 = (int) ((C >> 12) & 15);
-        int i3 = (int) ((C >> 8) & 15);
-        int i4 = (int) ((C >> 4) & 15);
-        int i5 = (int) ((C >> 1) & 7);
-        boolean z2 = (C & 1) == 1;
-        if (i4 <= 7) {
-            if (i4 != eo4Var.g - 1) {
-                return false;
-            }
-        } else if (i4 > 10 || eo4Var.g != 2) {
-            return false;
-        }
-        if ((i5 != 0 && i5 != eo4Var.i) || z2) {
-            return false;
-        }
-        try {
-            long I = t68Var.I();
-            if (!z) {
-                I *= eo4Var.b;
-            }
-            long j2 = eo4Var.j;
-            if (j2 != 0 && I > j2) {
-                return false;
-            }
-            e31Var.a = I;
-            int b = b(i2, t68Var);
-            long j3 = eo4Var.j;
-            boolean z3 = j3 == 0 || I + ((long) b) >= j3;
-            if (b == -1) {
-                return false;
-            }
-            if ((!z3 && b < eo4Var.a) || b > eo4Var.b) {
-                return false;
-            }
-            int i6 = eo4Var.e;
-            if (i3 != 0) {
-                if (i3 <= 11) {
-                    if (i3 != eo4Var.f) {
-                        return false;
-                    }
-                } else if (i3 != 12) {
-                    if (i3 > 14) {
-                        return false;
-                    }
-                    int H = t68Var.H();
-                    if (i3 == 14) {
-                        H *= 10;
-                    }
-                    if (H != i6) {
-                        return false;
-                    }
-                } else if (t68Var.A() * 1000 != i6) {
-                    return false;
-                }
-            }
-            int A = t68Var.A();
-            int i7 = t68Var.b;
-            byte[] bArr = t68Var.a;
-            int i8 = i7 - 1;
-            int i9 = 0;
-            for (int i10 = t68Var.b; i10 < i8; i10++) {
-                i9 = pmc.l[i9 ^ (bArr[i10] & 255)];
-            }
-            String str = pmc.a;
-            if (A != i9) {
-                return false;
-            }
-            if (t68Var.a() != 0) {
-                int j4 = t68Var.j();
-                if ((j4 & 128) != 0) {
-                    return false;
-                }
-                int i11 = (j4 & sv7.J1) >> 1;
-                if ((i11 >= 2 && i11 <= 7) || (i11 >= 13 && i11 <= 31)) {
-                    lqd.e("FlacFrameReader", "Ignoring frame where first subframe has a reserved type: " + i11);
-                    return false;
-                }
-            }
-            return true;
-        } catch (NumberFormatException unused) {
-            return false;
-        }
+public final class ywe implements iz7 {
+    public static final ywe a = new ywe();
+
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)));
     }
 
-    public static int b(int i, t68 t68Var) {
-        int i2;
-        int i3;
-        int A;
-        switch (i) {
-            case 1:
-                return sv7.V2;
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-                i2 = i - 2;
-                i3 = 576;
-                return i3 << i2;
-            case 6:
-                A = t68Var.A();
-                return A + 1;
-            case 7:
-                A = t68Var.H();
-                return A + 1;
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-                i2 = i - 8;
-                i3 = 256;
-                return i3 << i2;
-            default:
-                return -1;
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

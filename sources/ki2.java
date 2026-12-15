@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ki2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -35,7 +35,7 @@ public final /* synthetic */ class ki2 implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        bb7 messageObject;
+        db7 messageObject;
         TL_wallet.walletTransaction wallettransaction;
         ki2 ki2Var;
         byte b = this.a;
@@ -69,11 +69,11 @@ public final /* synthetic */ class ki2 implements Runnable {
                                                 wallettransaction.comment_encrypted = tL_messageActionGramTransfer.comment_encrypted;
                                                 wallettransaction.comment_encrypted_preparing = tL_messageActionGramTransfer.comment_encrypted_preparing;
                                                 wallettransaction.amount = tL_messageActionGramTransfer.amount;
-                                                if (TextUtils.isEmpty(tL_messageActionGramTransfer.onramp_provider_name) || !tlc.C(bb7.B0(messageObject.k))) {
+                                                if (TextUtils.isEmpty(tL_messageActionGramTransfer.onramp_provider_name) || !wlc.C(db7.B0(messageObject.k))) {
                                                     TL_wallet.walletTransactionPeerUser wallettransactionpeeruser = new TL_wallet.walletTransactionPeerUser();
                                                     wallettransaction.peer = wallettransactionpeeruser;
                                                     wallettransactionpeeruser.address = tL_messageActionGramTransfer.peer_address;
-                                                    wallettransactionpeeruser.user_id = bb7.B0(messageObject.k);
+                                                    wallettransactionpeeruser.user_id = db7.B0(messageObject.k);
                                                 } else {
                                                     TL_wallet.walletTransactionPeerOnramp wallettransactionpeeronramp = new TL_wallet.walletTransactionPeerOnramp();
                                                     wallettransactionpeeronramp.provider_name = tL_messageActionGramTransfer.onramp_provider_name;
@@ -85,65 +85,65 @@ public final /* synthetic */ class ki2 implements Runnable {
                                             }
                                         }
                                         ki2Var = new ki2(li2Var, b2);
-                                        if (!messageObject.Q3() || !mj7.s1(li2Var.getCurrentAccount()).x3.contains("WALLET_FIRST_INCOMING_TRANSFER")) {
-                                            k1d.M0(li2Var.getContext(), li2Var.getCurrentAccount(), wallettransaction, null, null, null, ki2Var, li2Var.getResourcesProvider());
+                                        if (!messageObject.Q3() || !oj7.s1(li2Var.getCurrentAccount()).x3.contains("WALLET_FIRST_INCOMING_TRANSFER")) {
+                                            m1d.M0(li2Var.getContext(), li2Var.getCurrentAccount(), wallettransaction, null, null, null, ki2Var, li2Var.getResourcesProvider());
                                             break;
                                         } else {
-                                            mj7.s1(li2Var.getCurrentAccount()).w4(0L, "WALLET_FIRST_INCOMING_TRANSFER");
+                                            oj7.s1(li2Var.getCurrentAccount()).w4(0L, "WALLET_FIRST_INCOMING_TRANSFER");
                                             Context context = li2Var.getContext();
                                             int currentAccount = li2Var.getCurrentAccount();
-                                            ayb resourcesProvider = li2Var.getResourcesProvider();
-                                            vy0 g = qs9.g(1, resourcesProvider, context, false);
+                                            cyb resourcesProvider = li2Var.getResourcesProvider();
+                                            vy0 g = ss9.g(1, resourcesProvider, context, false);
                                             FrameLayout frameLayout = new FrameLayout(context);
                                             int M = bm.M(16.0f);
-                                            int i2 = eyb.b5;
-                                            Drawable Y = eyb.Y(M, eyb.u0(i2, resourcesProvider));
-                                            czb M2 = gzb.M(i2);
+                                            int i2 = gyb.b5;
+                                            Drawable Y = gyb.Y(M, gyb.u0(i2, resourcesProvider));
+                                            ezb M2 = izb.M(i2);
                                             frameLayout.setBackground(Y);
-                                            gzb.j(frameLayout, Y, M2, null, resourcesProvider);
+                                            izb.j(frameLayout, Y, M2, null, resourcesProvider);
                                             frameLayout.setPadding(bm.M(36.0f), 0, bm.M(36.0f), bm.M(14.0f));
                                             LinearLayout linearLayout = new LinearLayout(context);
                                             linearLayout.setOrientation(1);
                                             linearLayout.setGravity(1);
-                                            frameLayout.addView(linearLayout, j3f.c(-2.0f, -1));
-                                            linearLayout.addView(new q2d(sv7.E1, context, false), j3f.t(sv7.E1, sv7.E1, 1, 0, 0, 0, -8));
+                                            frameLayout.addView(linearLayout, l3f.c(-2.0f, -1));
+                                            linearLayout.addView(new t2d(uv7.E1, context, false), l3f.t(uv7.E1, uv7.E1, 1, 0, 0, 0, -8));
                                             TextView textView = new TextView(context);
-                                            textView.setText(ii6.M0(2131742668, null));
-                                            gzb.X(textView, eyb.d5, resourcesProvider);
+                                            textView.setText(ki6.M0(2131742668, null));
+                                            izb.X(textView, gyb.d5, resourcesProvider);
                                             textView.setTextSize(1, 17.0f);
                                             textView.setTypeface(bm.q1("fonts/rmedium.ttf"));
                                             textView.setGravity(17);
-                                            TextView m = dt8.m(linearLayout, textView, j3f.t(-1, -2, 1, 0, 0, 0, 6), context);
+                                            TextView m = ft8.m(linearLayout, textView, l3f.t(-1, -2, 1, 0, 0, 0, 6), context);
                                             TL_wallet.walletTransaction wallettransaction2 = wallettransaction;
-                                            double d = mj7.s1(currentAccount).n4.k.i;
-                                            m.setText((d <= 0.0d || Double.isNaN(d) || Double.isInfinite(d)) ? ii6.M0(2131742667, null) : ii6.a0(null, null, 2131742666, c.w(1000000000L, false), String.format(ii6.D0().y, "%.2f", Double.valueOf(d))));
-                                            gzb.X(m, eyb.l5, resourcesProvider);
+                                            double d = oj7.s1(currentAccount).n4.k.i;
+                                            m.setText((d <= 0.0d || Double.isNaN(d) || Double.isInfinite(d)) ? ki6.M0(2131742667, null) : ki6.a0(null, null, 2131742666, c.w(1000000000L, false), String.format(ki6.D0().y, "%.2f", Double.valueOf(d))));
+                                            izb.X(m, gyb.l5, resourcesProvider);
                                             m.setTextSize(1, 14.0f);
                                             m.setGravity(17);
                                             m.setLineSpacing(bm.M(1.0f), 1.0f);
-                                            linearLayout.addView(m, j3f.t(-1, -2, 1, 0, 0, 0, 24));
-                                            d1d d1dVar = new d1d(context, resourcesProvider);
-                                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ii6.M0(2131742665, null));
+                                            linearLayout.addView(m, l3f.t(-1, -2, 1, 0, 0, 0, 24));
+                                            f1d f1dVar = new f1d(context, resourcesProvider);
+                                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ki6.M0(2131742665, null));
                                             ip2 ip2Var = new ip2(R.drawable.mini_attach, 2);
                                             ip2Var.c(bm.M(14.0f));
                                             int indexOf = spannableStringBuilder.toString().indexOf("📎");
                                             spannableStringBuilder.setSpan(ip2Var, indexOf, indexOf + 2, 33);
                                             int indexOf2 = spannableStringBuilder.toString().indexOf("→");
                                             spannableStringBuilder.setSpan(new ip2(R.drawable.wallet_intro_arrow, 2), indexOf2, indexOf2 + 1, 33);
-                                            d1dVar.setPadding(bm.M(0.0f), bm.M(8.0f), bm.M(0.0f), bm.M(8.0f));
-                                            d1dVar.a(R.drawable.wallet_intro_telegram, ii6.M0(2131742555, null), spannableStringBuilder);
-                                            ImageView imageView = d1dVar.b;
-                                            int i3 = eyb.h6;
+                                            f1dVar.setPadding(bm.M(0.0f), bm.M(8.0f), bm.M(0.0f), bm.M(8.0f));
+                                            f1dVar.a(R.drawable.wallet_intro_telegram, ki6.M0(2131742555, null), spannableStringBuilder);
+                                            ImageView imageView = f1dVar.b;
+                                            int i3 = gyb.h6;
                                             PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-                                            gzb.s(imageView, i3, resourcesProvider, mode);
-                                            linearLayout.addView(d1dVar, j3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-                                            d1d d1dVar2 = new d1d(context, resourcesProvider);
-                                            d1dVar2.setPadding(bm.M(0.0f), bm.M(8.0f), bm.M(0.0f), bm.M(8.0f));
-                                            d1dVar2.a(R.drawable.wallet_intro_trade, ii6.M0(2131742459, null), ii6.M0(2131742663, null));
-                                            gzb.s(d1dVar2.b, i3, resourcesProvider, mode);
-                                            linearLayout.addView(d1dVar2, j3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-                                            d1d d1dVar3 = new d1d(context, resourcesProvider);
-                                            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ii6.M0(2131742664, null));
+                                            izb.s(imageView, i3, resourcesProvider, mode);
+                                            linearLayout.addView(f1dVar, l3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+                                            f1d f1dVar2 = new f1d(context, resourcesProvider);
+                                            f1dVar2.setPadding(bm.M(0.0f), bm.M(8.0f), bm.M(0.0f), bm.M(8.0f));
+                                            f1dVar2.a(R.drawable.wallet_intro_trade, ki6.M0(2131742459, null), ki6.M0(2131742663, null));
+                                            izb.s(f1dVar2.b, i3, resourcesProvider, mode);
+                                            linearLayout.addView(f1dVar2, l3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+                                            f1d f1dVar3 = new f1d(context, resourcesProvider);
+                                            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ki6.M0(2131742664, null));
                                             ip2 ip2Var2 = new ip2(R.drawable.wallet_intro_chats, 2);
                                             int indexOf3 = spannableStringBuilder2.toString().indexOf("💬");
                                             spannableStringBuilder2.setSpan(ip2Var2, indexOf3, indexOf3 + 2, 33);
@@ -155,14 +155,14 @@ public final /* synthetic */ class ki2 implements Runnable {
                                                 spannableStringBuilder2.setSpan(new ip2(R.drawable.wallet_intro_arrow, 2), indexOf5, i4, 33);
                                                 indexOf5 = TextUtils.indexOf(spannableStringBuilder2, "→", i4);
                                             }
-                                            d1dVar3.setPadding(bm.M(0.0f), bm.M(8.0f), bm.M(0.0f), bm.M(8.0f));
-                                            d1dVar3.a(R.drawable.wallet_intro_store, ii6.M0(2131742479, null), spannableStringBuilder2);
-                                            gzb.s(d1dVar3.b, eyb.h6, resourcesProvider, PorterDuff.Mode.SRC_IN);
-                                            linearLayout.addView(d1dVar3, j3f.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
-                                            o61 i5 = l4c.i(24, resourcesProvider, context, true);
-                                            i5.setText(ii6.M0(2131742653, null));
-                                            linearLayout.addView(i5, j3f.t(-1, 48, 1, 0, 0, 0, 0));
-                                            t9f.b(i5, 0.02f, 1.1f);
+                                            f1dVar3.setPadding(bm.M(0.0f), bm.M(8.0f), bm.M(0.0f), bm.M(8.0f));
+                                            f1dVar3.a(R.drawable.wallet_intro_store, ki6.M0(2131742479, null), spannableStringBuilder2);
+                                            izb.s(f1dVar3.b, gyb.h6, resourcesProvider, PorterDuff.Mode.SRC_IN);
+                                            linearLayout.addView(f1dVar3, l3f.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
+                                            o61 i5 = n4c.i(24, resourcesProvider, context, true);
+                                            i5.setText(ki6.M0(2131742653, null));
+                                            linearLayout.addView(i5, l3f.t(-1, 48, 1, 0, 0, 0, 0));
+                                            v9f.b(i5, 0.02f, 1.1f);
                                             g.N = frameLayout;
                                             vy0[] vy0VarArr = {g};
                                             vy0VarArr[0].n0(true);
@@ -192,7 +192,7 @@ public final /* synthetic */ class ki2 implements Runnable {
                                         ki2Var = new ki2(li2Var, b2);
                                         if (!messageObject.Q3()) {
                                         }
-                                        k1d.M0(li2Var.getContext(), li2Var.getCurrentAccount(), wallettransaction, null, null, null, ki2Var, li2Var.getResourcesProvider());
+                                        m1d.M0(li2Var.getContext(), li2Var.getCurrentAccount(), wallettransaction, null, null, null, ki2Var, li2Var.getResourcesProvider());
                                     }
                                 }
                             }
@@ -204,7 +204,7 @@ public final /* synthetic */ class ki2 implements Runnable {
                     ki2Var = new ki2(li2Var, b2);
                     if (!messageObject.Q3()) {
                     }
-                    k1d.M0(li2Var.getContext(), li2Var.getCurrentAccount(), wallettransaction, null, null, null, ki2Var, li2Var.getResourcesProvider());
+                    m1d.M0(li2Var.getContext(), li2Var.getCurrentAccount(), wallettransaction, null, null, null, ki2Var, li2Var.getResourcesProvider());
                 }
                 break;
             case 1:
@@ -213,7 +213,7 @@ public final /* synthetic */ class ki2 implements Runnable {
                     v = LaunchActivity.S();
                 }
                 if (v != null) {
-                    v.presentFragment(new k1d());
+                    v.presentFragment(new m1d());
                     break;
                 }
                 break;

@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class e14 extends FrameLayout {
     public final /* synthetic */ m14 E;
@@ -88,10 +88,10 @@ public final class e14 extends FrameLayout {
         nk2 nk2Var = m14Var.v1;
         ex exVar = m14Var.m1;
         if (this.d) {
-            int u0 = eyb.u0(eyb.b5, m14Var.H0);
+            int u0 = gyb.u0(gyb.b5, m14Var.H0);
             Paint paint = this.a;
             paint.setColor(u0);
-            eyb.m(paint);
+            gyb.m(paint);
             this.b.reset();
             float y0 = m14Var.y0();
             float d = this.s.d(y0 <= ((float) m14Var.b.getPaddingTop()));
@@ -134,12 +134,12 @@ public final class e14 extends FrameLayout {
                 this.c = Boolean.valueOf(z);
                 m14Var.E0(z);
             }
-            eyb.q0.setColor(eyb.u0(eyb.rj, m14Var.H0));
-            eyb.q0.setAlpha((int) (o4f.a(U1 / bm.M(f), 0.0f, 1.0f) * eyb.q0.getAlpha()));
+            gyb.q0.setColor(gyb.u0(gyb.rj, m14Var.H0));
+            gyb.q0.setAlpha((int) (q4f.a(U1 / bm.M(f), 0.0f, 1.0f) * gyb.q0.getAlpha()));
             int M4 = bm.M(36.0f);
             float M5 = U1 + bm.M(10.0f);
             rectF.set((getMeasuredWidth() - M4) / 2, M5, (getMeasuredWidth() + M4) / 2, bm.M(4.0f) + M5);
-            canvas2.drawRoundRect(rectF, bm.M(f2), bm.M(f2), eyb.q0);
+            canvas2.drawRoundRect(rectF, bm.M(f2), bm.M(f2), gyb.q0);
             m14Var.o1.setVisibility((exVar.canScrollVertically(1) || m14Var.r1.getVisibility() == 0) ? 0 : 4);
             if (exVar != null) {
                 canvas2.save();
@@ -179,7 +179,7 @@ public final class e14 extends FrameLayout {
                             f3 = f8;
                             qm qmVar = (qm) m14Var.h1.get(bnVar.getDocumentId());
                             if (qmVar != null) {
-                                int u02 = eyb.u0(eyb.A6, m14Var.H0);
+                                int u02 = gyb.u0(gyb.A6, m14Var.H0);
                                 if (u02 != m14Var.K1 || (porterDuffColorFilter = m14Var.J1) == null) {
                                     m14Var.K1 = u02;
                                     f4 = f9;

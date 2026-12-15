@@ -1,39 +1,23 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zx7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ay7 b;
-    public final /* synthetic */ String c;
+public final class zx7 extends avb {
+    public ImageView b0;
 
-    public /* synthetic */ zx7(ay7 ay7Var, String str, byte b) {
-        this.a = b;
-        this.b = ay7Var;
-        this.c = str;
+    @Override // avb, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int M = ki6.a0 ? bm.M(17.0f) : (i3 - i) - bm.M(41.0f);
+        int E = ft8.E(24.0f, i4 - i2, 2);
+        this.b0.layout(M, E, bm.M(24.0f) + M, bm.M(24.0f) + E);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ay7 ay7Var = this.b;
-                String str = this.c;
-                ay7Var.getClass();
-                bm.f3(new zx7(ay7Var, str, r1));
-                break;
-            default:
-                ay7 ay7Var2 = this.b;
-                String str2 = this.c;
-                q4a q4aVar = ay7Var2.h;
-                int i = ay7Var2.n.s;
-                q4aVar.g(str2, true, (i == 1 || i == 3) ? (byte) 0 : (byte) 1, true, false, 0L, false, 0, 0);
-                Utilities.g.b(new gj7(ay7Var2, str2, new ArrayList(ay7Var2.n.x), (byte) 19));
-                break;
-        }
+    @Override // avb, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.b0.measure(i, i2);
     }
 }

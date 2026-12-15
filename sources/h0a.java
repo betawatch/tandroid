@@ -1,500 +1,90 @@
 // default package
 
-import android.app.Activity;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.os.SystemClock;
-import android.view.View;
-import java.util.ArrayList;
+import java.nio.ByteBuffer;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import org.webrtc.JavaI420Buffer;
 import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class h0a implements en8, ov7 {
-    public static h0a w;
-    public hn8 a;
-    public TLRPC.GroupCallParticipant c;
-    public boolean d;
-    public fn8 e;
-    public g0a f;
-    public f0a h;
-    public final int r;
-    public long s;
-    public final e0a b = new e0a(this);
-    public final hd7 n = new hd7(this, (byte) 23);
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final class h0a {
+    public final ImageReceiver a;
+    public VideoFrame b;
 
-    public h0a(int i) {
-        this.r = i;
-        sv7.f(i).a(this, sv7.x2);
-        sv7.f(i).a(this, sv7.C2);
-    }
-
-    public static ze2 b() {
-        TLRPC.GroupCall groupCall;
+    public h0a() {
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.a = imageReceiver;
         VoIPService sharedInstance = VoIPService.getSharedInstance();
-        ze2 ze2Var = sharedInstance != null ? sharedInstance.groupCall : null;
-        if (sharedInstance == null || ze2Var == null || (groupCall = ze2Var.b) == null || !groupCall.rtmp_stream || sharedInstance.isHangingUp()) {
-            return null;
+        TLRPC.Chat chat = sharedInstance != null ? sharedInstance.getChat() : null;
+        ad0 ad0Var = new ad0((cyb) null);
+        if (chat != null) {
+            sharedInstance.getAccount();
+            ad0Var.p(chat);
+            imageReceiver.d = sharedInstance.getAccount();
         }
-        return ze2Var;
-    }
-
-    public static boolean c() {
-        hn8 hn8Var;
-        h0a h0aVar = w;
-        return (h0aVar == null || (hn8Var = h0aVar.a) == null || !hn8Var.g()) ? false : true;
-    }
-
-    public static void d(Activity activity) {
-        in8 i;
-        if (b() != null) {
-            h0a h0aVar = w;
-            if (h0aVar == null) {
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                h0a h0aVar2 = new h0a(sharedInstance != null ? sharedInstance.getAccount() : glc.t0);
-                w = h0aVar2;
-                h0aVar = h0aVar2;
-            }
-            hn8 hn8Var = h0aVar.a;
-            if (hn8Var == null || !hn8Var.f()) {
-                h0aVar.a = bf3.c().k(h0aVar);
-            }
-            hn8 hn8Var2 = h0aVar.a;
-            if (hn8Var2.c != 0 || (i = hn8Var2.i(activity, null, true)) == null) {
-                return;
-            }
-            fn8 fn8Var = new fn8(i);
-            h0aVar.e = fn8Var;
-            h0aVar.b.a = fn8Var;
-            h0aVar.a();
-            h0aVar.s = SystemClock.elapsedRealtime();
-            hd7 hd7Var = h0aVar.n;
-            bm.r(hd7Var);
-            bm.g3(hd7Var, 700L);
-            vf5 vf5Var = vf5.o5;
-            if (vf5Var != null) {
-                vf5Var.dismiss();
-            }
-            d0a d0aVar = d0a.Q0;
-            if (d0aVar != null) {
-                d0aVar.dismiss();
-            }
-            bm.f3(new ln6((byte) 22));
-        }
-    }
-
-    public static void h(boolean z) {
-        vf5 vf5Var = vf5.o5;
-        if (vf5Var != null && vf5Var.getWindow() != null) {
-            vf5Var.getWindow().getDecorView().setVisibility(z ? 4 : 0);
-        }
-        d0a d0aVar = d0a.Q0;
-        if (d0aVar == null || d0aVar.getWindow() == null) {
-            return;
-        }
-        d0aVar.getWindow().getDecorView().setVisibility(z ? 4 : 0);
-    }
-
-    public static void i() {
-        ze2 b = b();
-        h0a h0aVar = w;
-        if (b != null) {
-            if (h0aVar == null) {
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                h0aVar = new h0a(sharedInstance != null ? sharedInstance.getAccount() : glc.t0);
-                w = h0aVar;
-            }
-            hn8 hn8Var = h0aVar.a;
-            if (hn8Var == null || !hn8Var.f()) {
-                h0aVar.a = bf3.c().k(h0aVar);
-            }
-            w.a();
-            w.a.e();
-            return;
-        }
-        if (h0aVar != null) {
-            w = null;
-            int i = h0aVar.r;
-            sv7.f(i).n(h0aVar, sv7.x2);
-            sv7.f(i).n(h0aVar, sv7.C2);
-            hn8 hn8Var2 = h0aVar.a;
-            if (hn8Var2 != null) {
-                h0aVar.a = null;
-                hn8Var2.h();
-            }
-            h0aVar.e();
-        }
-    }
-
-    @Override // en8
-    public final void A0(View view) {
-        h(true);
-    }
-
-    @Override // en8
-    public final boolean C2() {
-        return false;
-    }
-
-    @Override // en8
-    public final View E0() {
-        return null;
-    }
-
-    @Override // en8
-    public final boolean F() {
-        return false;
-    }
-
-    @Override // en8
-    public final boolean J0() {
-        return d0a.Q0 != null && vf5.p5;
-    }
-
-    @Override // en8
-    public final void K0(in8 in8Var) {
-        fn8 fn8Var = new fn8(in8Var);
-        this.e = fn8Var;
-        this.b.a = fn8Var;
+        imageReceiver.q0(60);
+        imageReceiver.h1 = new wn9(this, (byte) 13);
+        imageReceiver.I();
+        imageReceiver.d0(chat != null ? vt5.a(1, chat) : null, "100_100", ad0Var, null, chat, 0);
         a();
-        this.s = SystemClock.elapsedRealtime();
-        hd7 hd7Var = this.n;
-        bm.r(hd7Var);
-        bm.g3(hd7Var, 700L);
-    }
-
-    @Override // en8
-    public final void K1(View view) {
-        g0a g0aVar = (g0a) view;
-        this.f = g0aVar;
-        if (!g0aVar.b) {
-            g0aVar.b = true;
-            bm.g3(g0aVar.e, 500L);
-        }
-        g0aVar.a();
-        this.b.b = this.f.a.d;
-        a();
-    }
-
-    @Override // en8
-    public final int L0() {
-        return 0;
-    }
-
-    @Override // en8
-    public final void O1() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        LaunchActivity launchActivity = LaunchActivity.I1;
-        if (sharedInstance == null || launchActivity == null || b() == null) {
-            hn8 hn8Var = this.a;
-            if (hn8Var != null) {
-                hn8Var.b();
-                return;
-            }
-            return;
-        }
-        if (vf5.o5 == null && d0a.Q0 == null) {
-            vf5.N0(launchActivity, k5.a(sharedInstance.getAccount()), null, null, false, null);
-        }
-        if (this.a != null) {
-            fn8 fn8Var = this.e;
-            this.e = null;
-            this.b.a = null;
-            this.a.a(new uo9(this, fn8Var, (byte) 3));
-            bm.f3(new ln6((byte) 22));
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0029 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x002c A[RETURN] */
-    @Override // en8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int R1() {
-        float f;
-        if (this.b.d > 0) {
-            return this.b.d;
-        }
-        ze2 b = b();
-        if (b != null) {
-            ArrayList arrayList = b.f;
-            if (!arrayList.isEmpty()) {
-                f = ((af2) arrayList.get(0)).c;
-                return f <= 0.0f ? 1000 : 9;
-            }
-        }
-        f = 0.0f;
-        if (f <= 0.0f) {
-        }
-    }
-
-    @Override // en8
-    public final boolean S() {
-        return true;
-    }
-
-    @Override // en8
-    public final boolean T(boolean z, float f, b8a b8aVar) {
-        return false;
-    }
-
-    @Override // en8
-    public final boolean U() {
-        return false;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0029  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0031 A[RETURN] */
-    @Override // en8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int U0() {
-        float f;
-        if (this.b.c > 0) {
-            return this.b.c;
-        }
-        ze2 b = b();
-        if (b != null) {
-            ArrayList arrayList = b.f;
-            if (!arrayList.isEmpty()) {
-                f = ((af2) arrayList.get(0)).c;
-                if (f <= 0.0f) {
-                    return Math.round(f * 1000.0f);
-                }
-                return 16;
-            }
-        }
-        f = 0.0f;
-        if (f <= 0.0f) {
-        }
-    }
-
-    @Override // en8
-    public final float Z1() {
-        return 0.0f;
     }
 
     public final void a() {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        ze2 b = b();
-        boolean z = false;
-        if (!((this.b.a == null && this.b.b == null) ? false : true) || b == null || b.f.isEmpty()) {
-            groupCallParticipant = null;
-        } else {
-            af2 af2Var = (af2) b.f.get(0);
-            groupCallParticipant = af2Var.a;
-            z = af2Var.b;
-        }
-        TLRPC.GroupCallParticipant groupCallParticipant2 = this.c;
-        if (groupCallParticipant == groupCallParticipant2 && z == this.d) {
-            return;
-        }
-        if (groupCallParticipant2 != null) {
-            VoIPService sharedInstance2 = VoIPService.getSharedInstance();
-            if (sharedInstance2 != null) {
-                sharedInstance2.removeExtraRemoteSink(this.c, this.d, this.b);
-            }
-            this.c = null;
-        }
-        if (groupCallParticipant == null || sharedInstance == null || !sharedInstance.addExtraRemoteSink(groupCallParticipant, z, this.b)) {
-            return;
-        }
-        this.c = groupCallParticipant;
-        this.d = z;
-        StringBuilder sb = new StringBuilder("bound ");
-        sb.append(z ? groupCallParticipant.presentationEndpoint : groupCallParticipant.videoEndpoint);
-        String sb2 = sb.toString();
-        if (o21.a) {
-            cg4.b("rtmp pip: ".concat(sb2));
-        }
-    }
-
-    @Override // en8
-    public final boolean d1() {
-        return b() != null;
-    }
-
-    @Override // ov7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.x2 || i == sv7.C2) {
-            a();
-            g0a g0aVar = this.f;
-            if (g0aVar != null) {
-                g0aVar.a();
+        ByteBuffer byteBuffer;
+        Bitmap createBitmap = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.drawColor(-14999773);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(260.0f, 120.0f, 120.0f, 120.0f);
+        imageReceiver.h(canvas, null);
+        int width = createBitmap.getWidth();
+        int height = createBitmap.getHeight();
+        int[] iArr = new int[width * height];
+        createBitmap.getPixels(iArr, 0, width, 0, 0, width, height);
+        JavaI420Buffer allocate = JavaI420Buffer.allocate(width, height);
+        ByteBuffer dataY = allocate.getDataY();
+        ByteBuffer dataU = allocate.getDataU();
+        ByteBuffer dataV = allocate.getDataV();
+        int strideY = allocate.getStrideY();
+        int strideU = allocate.getStrideU();
+        int strideV = allocate.getStrideV();
+        for (int i = 0; i < height; i++) {
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = iArr[(i * width) + i2];
+                Bitmap bitmap = createBitmap;
+                int i4 = (i3 >> 16) & uv7.d4;
+                int i5 = (i3 >> 8) & uv7.d4;
+                int i6 = i3 & uv7.d4;
+                int[] iArr2 = iArr;
+                int i7 = width;
+                dataY.put((i * strideY) + i2, (byte) (((((i6 * 25) + ((i5 * uv7.M1) + (i4 * 66))) + 128) >> 8) + 16));
+                if ((i & 1) == 0 && (i2 & 1) == 0) {
+                    int i8 = i >> 1;
+                    int i9 = i2 >> 1;
+                    byteBuffer = dataY;
+                    dataU.put((i8 * strideU) + i9, (byte) (((((i6 * uv7.w1) + ((i4 * (-38)) - (i5 * 74))) + 128) >> 8) + 128));
+                    dataV.put((i8 * strideV) + i9, (byte) ((((((i4 * uv7.w1) - (i5 * 94)) - (i6 * 18)) + 128) >> 8) + 128));
+                } else {
+                    byteBuffer = dataY;
+                }
+                i2++;
+                createBitmap = bitmap;
+                iArr = iArr2;
+                width = i7;
+                dataY = byteBuffer;
             }
         }
-    }
-
-    public final void e() {
-        bm.r(this.n);
-        f0a f0aVar = this.h;
-        if (f0aVar != null) {
-            f0aVar.a.K();
-            VideoFrame videoFrame = f0aVar.b;
-            if (videoFrame != null) {
-                videoFrame.release();
-                f0aVar.b = null;
-            }
-            this.h = null;
+        VideoFrame videoFrame = new VideoFrame(allocate, 0, 0L);
+        createBitmap.recycle();
+        VideoFrame videoFrame2 = this.b;
+        if (videoFrame2 != null) {
+            videoFrame2.release();
         }
-        this.b.a = null;
-        this.b.b = null;
-        fn8 fn8Var = this.e;
-        if (fn8Var != null) {
-            fn8Var.a();
-            this.e = null;
-        }
-        if (this.c != null) {
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance != null) {
-                sharedInstance.removeExtraRemoteSink(this.c, this.d, this.b);
-            }
-            this.c = null;
-        }
-    }
-
-    @Override // en8
-    public final boolean g1() {
-        return false;
-    }
-
-    @Override // en8
-    public final long getDuration() {
-        return 0L;
-    }
-
-    @Override // en8
-    public final boolean k() {
-        return true;
-    }
-
-    @Override // en8
-    public final yo8 m1() {
-        return null;
-    }
-
-    @Override // en8
-    public final long n() {
-        return 0L;
-    }
-
-    @Override // en8
-    public final void o(View view) {
-        h(false);
-        g0a g0aVar = this.f;
-        if (view == g0aVar) {
-            g0aVar.b = false;
-            bm.r(g0aVar.e);
-            this.f = null;
-            this.b.b = null;
-            a();
-        }
-    }
-
-    @Override // en8
-    public final void p0(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override // en8
-    public final View r0(LaunchActivity launchActivity) {
-        return new g0a(this, launchActivity);
-    }
-
-    @Override // en8
-    public final boolean r1() {
-        return false;
-    }
-
-    @Override // en8
-    public final void s0(View view) {
-        if (view == this.f) {
-            h(false);
-        }
-        g0a g0aVar = this.f;
-        if (view == g0aVar) {
-            g0aVar.b = false;
-            bm.r(g0aVar.e);
-            this.f = null;
-            this.b.b = null;
-            a();
-        }
-        g0a g0aVar2 = (g0a) view;
-        g0aVar2.b = false;
-        bm.r(g0aVar2.e);
-        g0aVar2.a.d.e();
-    }
-
-    @Override // en8
-    public final int v() {
-        return 10;
-    }
-
-    @Override // en8
-    public final void v1() {
-        this.a = null;
-        if (this.f != null) {
-            h(false);
-        }
-        e();
-        bm.f3(new ln6((byte) 22));
-        bm.f3(new ln6((byte) 21));
-    }
-
-    @Override // en8
-    public final boolean v2() {
-        return true;
-    }
-
-    @Override // en8
-    public final void y(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        fn8 fn8Var = this.e;
-        this.e = null;
-        this.b.a = null;
-        a();
-        if (fn8Var != null) {
-            fn8Var.a();
-        }
-        surfaceTexture.release();
-    }
-
-    @Override // en8
-    public final void D2(int i) {
-    }
-
-    @Override // en8
-    public final void P0() {
-    }
-
-    @Override // en8
-    public final void W0(float f) {
-    }
-
-    @Override // en8
-    public final void f() {
-    }
-
-    @Override // en8
-    public final void g(long j) {
-    }
-
-    @Override // en8
-    public final void l() {
-    }
-
-    @Override // en8
-    public final void m2(int i, ArrayList arrayList) {
-    }
-
-    @Override // en8
-    public final void p2(Canvas canvas, int i, int i2) {
+        this.b = videoFrame;
     }
 }

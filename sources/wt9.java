@@ -1,210 +1,173 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
-import android.graphics.Shader;
-import android.text.Layout;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
 import android.view.MotionEvent;
 import android.view.View;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class wt9 extends zs9 {
-    public final cu9 Z;
-    public final cu9[] a0;
-    public int b0;
-    public LinearGradient c0;
-    public final Matrix d0;
-    public final Paint e0;
+public final class wt9 extends vt9 {
+    public lp3 f0;
+    public e61 g0;
+    public boolean h0;
+    public boolean i0;
+    public boolean j0;
+    public boolean k0;
+    public float l0;
+    public int m0;
+    public final Drawable n0;
+    public int o0;
 
-    public wt9(du9 du9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder) {
-        super(du9Var, rect, i);
-        this.d0 = new Matrix();
-        this.e0 = new Paint(1);
-        cu9 cu9Var = new cu9(du9Var, spannableStringBuilder, this.c);
-        this.Z = cu9Var;
-        this.a0 = new cu9[]{cu9Var};
+    public wt9(gu9 gu9Var, Rect rect, int i, TL_iv.pageBlockBlockquote pageblockblockquote, SpannableStringBuilder spannableStringBuilder) {
+        super(gu9Var, rect, i, spannableStringBuilder);
+        this.n0 = o40.e(a.b, R.drawable.arrow_more);
+        boolean z = pageblockblockquote.collapsed;
+        this.j0 = z;
+        this.k0 = z;
     }
 
-    @Override // zs9
+    @Override // bt9
+    public final float A() {
+        e61 e61Var = this.g0;
+        if (e61Var != null) {
+            return e61Var.a(0.01f);
+        }
+        return 1.0f;
+    }
+
+    @Override // vt9, bt9
     public final int J() {
+        if (!this.j0) {
+            return super.J();
+        }
         Rect rect = this.b;
-        return this.Z.b.getHeight() + rect.top + rect.bottom;
+        return (int) Math.min((this.Z.b.getPaint().getTextSize() * 1.4f * 3.0f) + rect.top + this.c0 + rect.bottom, super.J());
     }
 
-    @Override // zs9
-    public final int K() {
-        Rect rect = this.b;
-        return this.Z.q() + rect.left + rect.right;
-    }
-
-    @Override // zs9
-    public final int L() {
-        Rect rect = this.b;
-        return this.Z.r() + rect.left + rect.right;
-    }
-
-    @Override // zs9
-    public final rwb[] M() {
-        return this.a0;
-    }
-
-    @Override // zs9
-    public final void U() {
-        this.Z.k(this.Y);
-    }
-
-    @Override // zs9
-    public final void W() {
-        this.Z.h(this.Y);
-    }
-
-    @Override // zs9
+    @Override // vt9, bt9
     public final void X(Canvas canvas) {
-        cu9 cu9Var = this.Z;
-        int i = cu9Var.f;
-        du9 du9Var = this.a;
-        canvas.saveLayerAlpha(0.0f, 0.0f, du9Var.C, J(), sv7.d4, 31);
-        int j0 = j0();
-        if (j0 != 0) {
-            cu9Var.c = (this.b.left + j0) - i;
+        e61 e61Var = this.g0;
+        float a = e61Var != null ? e61Var.a(0.01f) : 1.0f;
+        int i = this.c;
+        if (a != 1.0f) {
             canvas.save();
-            canvas.translate(j0, 0.0f);
+            canvas.scale(a, a, i / 2.0f, J() / 2.0f);
         }
-        cu9Var.d(canvas, cu9Var.T);
-        if (du9Var.E()) {
-            canvas.save();
-            canvas.translate(-i, 0.0f);
-            bn.drawAnimatedEmojis(canvas, cu9Var.b, cu9Var.F, 0.0f, cu9Var.x, 0.0f, 0.0f, 0.0f, 1.0f);
-            canvas.restore();
-        }
-        if (j0 != 0) {
-            canvas.restore();
-        }
-        k0();
-        Matrix matrix = this.d0;
-        matrix.reset();
-        matrix.postTranslate(((System.currentTimeMillis() % 2000) / 2000.0f) * this.c, 0.0f);
-        this.c0.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, du9Var.C, J(), this.e0);
-        canvas.restore();
-        View view = this.Y;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    @Override // zs9
-    public final void Y(Canvas canvas, int i, float f) {
-        cu9 cu9Var = this.Z;
-        int i2 = cu9Var.f;
-        du9 du9Var = this.a;
-        int i3 = du9Var.C;
-        TextPaint textPaint = du9Var.w;
-        canvas.saveLayerAlpha(0.0f, 0.0f, i3, J(), sv7.d4, 31);
-        int j0 = j0();
-        if (j0 != 0) {
-            cu9Var.c = (this.b.left + j0) - i2;
-        }
+        boolean z = this.l0 > 0.0f;
+        int i2 = (this.m0 - this.b.bottom) - this.d0;
         canvas.save();
-        canvas.translate(j0 - i2, 0.0f);
-        int color = textPaint.getColor();
-        textPaint.setColor(-1);
-        textPaint.linkColor = eyb.u0(du9Var.D() ? eyb.Sc : eyb.Rc, du9Var.D);
-        hp7.b(canvas, cu9Var.b, i, f, new qe8((Object) this, (Object) this.Y, (byte) 25));
+        canvas.clipRect(0, 0, i, i2);
+        if (z) {
+            canvas.saveLayer(0.0f, 0.0f, i, i2, null);
+        }
+        super.X(canvas);
+        if (z) {
+            if (this.f0 == null) {
+                this.f0 = new lp3((byte) 8);
+            }
+            RectF rectF = bm.P;
+            rectF.set(0.0f, i2 - bm.M(24.0f), i, i2 + 1);
+            this.f0.q(canvas, rectF, 3, this.l0);
+            canvas.restore();
+        }
         canvas.restore();
-        textPaint.setColor(color);
-        k0();
-        Matrix matrix = this.d0;
-        matrix.reset();
-        matrix.postTranslate(((System.currentTimeMillis() % 2000) / 2000.0f) * this.c, 0.0f);
-        this.c0.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, du9Var.C, J(), this.e0);
+        gu9 gu9Var = this.a;
+        int h = gu9Var.y.h();
+        int i3 = this.o0;
+        Drawable drawable = this.n0;
+        if (h != i3) {
+            int h2 = gu9Var.y.h();
+            this.o0 = h2;
+            drawable.setColorFilter(new PorterDuffColorFilter(h2, PorterDuff.Mode.SRC_IN));
+        }
+        bu3.e(this.n0, gu9Var.C - bm.M(24.0f), bm.M(8.0f) + ((i2 - bm.M(16.0f)) - bm.M(2.0f)), bm.M(16.0f), bm.M(16.0f), 17);
+        canvas.save();
+        canvas.rotate(bm.X1(this.l0, uv7.J2, 0), drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
+        drawable.draw(canvas);
         canvas.restore();
-        View view = this.Y;
-        if (view != null) {
-            view.invalidate();
+        if (a != 1.0f) {
+            canvas.restore();
         }
     }
 
-    @Override // zs9
+    @Override // vt9, bt9
     public final boolean Z(MotionEvent motionEvent) {
-        int j0 = j0();
-        cu9 cu9Var = this.Z;
-        if (j0 == 0) {
-            return cu9Var.t(motionEvent);
+        View view;
+        int actionMasked = motionEvent.getActionMasked();
+        if (this.i0) {
+            if (actionMasked == 1 || actionMasked == 3) {
+                this.i0 = false;
+            }
+            return super.Z(motionEvent);
         }
-        motionEvent.offsetLocation(-j0, 0.0f);
-        boolean t = cu9Var.t(motionEvent);
-        motionEvent.offsetLocation(j0, 0.0f);
-        return t;
-    }
-
-    @Override // zs9, fp7
-    public final Layout a() {
-        return this.Z.b;
-    }
-
-    @Override // zs9
-    public final void a0(int i, int i2, int i3) {
-        super.a0(i, i2, i3);
-        int j0 = j0();
-        if (j0 != 0) {
-            cu9 cu9Var = this.Z;
-            cu9Var.c = (i + j0) - cu9Var.f;
+        gu9 gu9Var = this.a;
+        if (actionMasked == 0) {
+            boolean Z = super.Z(motionEvent);
+            this.i0 = Z;
+            if (!Z) {
+                this.h0 = true;
+                e61 e61Var = this.g0;
+                if (e61Var == null && (view = gu9Var.Q) != null) {
+                    e61Var = new e61(view);
+                    this.g0 = e61Var;
+                }
+                if (e61Var != null) {
+                    e61Var.c(true);
+                    return true;
+                }
+            }
+        } else {
+            if (actionMasked != 1) {
+                if (actionMasked == 3) {
+                    this.h0 = false;
+                    e61 e61Var2 = this.g0;
+                    if (e61Var2 != null) {
+                        e61Var2.c(false);
+                    }
+                }
+                return this.h0;
+            }
+            if (!this.h0) {
+                return false;
+            }
+            this.h0 = false;
+            e61 e61Var3 = this.g0;
+            if (e61Var3 != null) {
+                e61Var3.c(false);
+            }
+            View view2 = gu9Var.Q;
+            if (view2 != null) {
+                view2.playSoundEffect(0);
+            }
+            gu9Var.W();
+            this.j0 = !this.j0;
+            gu9Var.u = true;
+            gu9Var.P();
+            View view3 = gu9Var.Q;
+            if (view3 != null) {
+                view3.invalidate();
+            }
+            yd2 yd2Var = gu9Var.E;
+            sd2 sd2Var = gu9Var.F;
+            if (yd2Var != null && sd2Var != null) {
+                sd2Var.H1(yd2Var, true, true);
+            }
         }
-    }
-
-    public final int j0() {
-        du9 du9Var = this.a;
-        if (!du9Var.H()) {
-            return 0;
-        }
-        int M = (du9Var.C + du9Var.T) - bm.M(14.0f);
-        Rect rect = this.b;
-        return ((M - rect.right) - rect.left) - this.Z.r();
-    }
-
-    public final void k0() {
-        du9 du9Var = this.a;
-        int u0 = eyb.u0(du9Var.D() ? eyb.Qc : eyb.Pc, du9Var.D);
-        if (this.c0 == null || this.b0 != u0) {
-            this.b0 = u0;
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{eyb.p1(0.7f, u0), eyb.p1(0.25f, u0), eyb.p1(0.7f, u0)}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.REPEAT);
-            this.c0 = linearGradient;
-            Paint paint = this.e0;
-            paint.setShader(linearGradient);
-            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        }
-    }
-
-    @Override // zs9
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        zs9.n(spannableStringBuilder, this.Z, this.a0);
-    }
-
-    @Override // zs9
-    public final boolean t(Canvas canvas, ColorFilter colorFilter) {
-        return false;
-    }
-
-    @Override // zs9
-    public final boolean v(CharacterStyle characterStyle, int i, rs9 rs9Var) {
-        if (!this.Z.o(characterStyle, rs9Var)) {
-            return false;
-        }
-        Rect rect = this.b;
-        rs9Var.e = (j0() + rect.left) - r0.f;
-        rs9Var.f = i + rect.top;
         return true;
+    }
+
+    @Override // bt9
+    public final void e0() {
+        super.e0();
+        this.k0 = this.j0;
     }
 }

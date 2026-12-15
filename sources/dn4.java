@@ -7,7 +7,7 @@ import android.telephony.SubscriptionManager;
 import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class dn4 {
     public static zm4 a;
@@ -28,11 +28,11 @@ public abstract class dn4 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static vi0 a(Context context, foc focVar) {
+    public static vi0 a(Context context, ioc iocVar) {
         String str;
         vi0 vi0Var = new vi0();
-        vi0Var.a = focVar.a;
-        String str2 = focVar.b;
+        vi0Var.a = iocVar.a;
+        String str2 = iocVar.b;
         if (TextUtils.isEmpty(str2)) {
             str2 = null;
         }

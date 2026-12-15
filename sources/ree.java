@@ -1,70 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.AsyncTask;
 import android.os.Parcel;
-import android.os.RemoteException;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ree extends AsyncTask {
-    public static final cl6 c = new cl6("FetchBitmapTask", null);
-    public final pxe a;
-    public final mo2 b;
+public final class ree extends c4 {
+    public static final Parcelable.Creator<ree> CREATOR = new lee((byte) 12);
+    public final kqe a;
+    public final kqe b;
 
-    public ree(Context context, int i, int i2, mo2 mo2Var) {
-        pxe pxeVar;
-        this.b = mo2Var;
-        Context applicationContext = context.getApplicationContext();
-        mld mldVar = new mld(this);
-        cl6 cl6Var = omd.a;
-        try {
-            jnd b = omd.b(applicationContext.getApplicationContext());
-            iz7 iz7Var = new iz7(applicationContext.getApplicationContext());
-            Parcel T = b.T(b.R(), 8);
-            int readInt = T.readInt();
-            T.recycle();
-            pxeVar = readInt >= 233700000 ? b.d0(iz7Var, new iz7(this), mldVar, i, i2) : b.c0(new iz7(this), mldVar, i, i2);
-        } catch (RemoteException | pn7 e) {
-            omd.a.a(e, "Unable to call %s on %s.", "newFetchBitmapTaskImpl", jnd.class.getSimpleName());
-            pxeVar = null;
-        }
-        this.a = pxeVar;
+    public ree(kqe kqeVar, kqe kqeVar2) {
+        this.a = kqeVar;
+        this.b = kqeVar2;
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        Uri uri;
-        pxe pxeVar;
-        Uri[] uriArr = (Uri[]) objArr;
-        if (uriArr.length == 1 && (uri = uriArr[0]) != null && (pxeVar = this.a) != null) {
-            try {
-                vle vleVar = (vle) pxeVar;
-                Parcel R = vleVar.R();
-                cwd.c(R, uri);
-                Parcel T = vleVar.T(R, 1);
-                Bitmap bitmap = (Bitmap) cwd.a(T, Bitmap.CREATOR);
-                T.recycle();
-                return bitmap;
-            } catch (RemoteException e) {
-                c.a(e, "Unable to call %s on %s.", "doFetch", pxe.class.getSimpleName());
-            }
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ree)) {
+            return false;
         }
-        return null;
+        ree reeVar = (ree) obj;
+        return l6f.a(this.a, reeVar.a) && l6f.a(this.b, reeVar.b);
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        mo2 mo2Var = this.b;
-        if (mo2Var != null) {
-            skd skdVar = (skd) mo2Var.f;
-            if (skdVar != null) {
-                skdVar.f(bitmap);
-            }
-            mo2Var.e = null;
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        kqe kqeVar = this.a;
+        q9f.c(parcel, 1, kqeVar == null ? null : kqeVar.p());
+        kqe kqeVar2 = this.b;
+        q9f.c(parcel, 2, kqeVar2 != null ? kqeVar2.p() : null);
+        q9f.s(parcel, r);
     }
 }

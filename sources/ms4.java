@@ -14,13 +14,13 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ms4 extends Drawable {
-    public static lqb j;
+    public static nqb j;
     public static final int[] k = {7322096, 16766590, 13338331, 9367192, 16749490, 16478047};
     public static final SparseArray l;
-    public final lqb a;
+    public final nqb a;
     public LinearGradient b;
     public int e;
     public final Paint f;
@@ -42,12 +42,12 @@ public final class ms4 extends Drawable {
     }
 
     public ms4(int i) {
-        lqb lqbVar = j;
-        if (lqbVar == null) {
-            lqbVar = mqb.g(R.raw.topic_bubble, -1);
-            j = lqbVar;
+        nqb nqbVar = j;
+        if (nqbVar == null) {
+            nqbVar = oqb.g(R.raw.topic_bubble, -1);
+            j = nqbVar;
         }
-        lqb clone = lqbVar.clone();
+        nqb clone = nqbVar.clone();
         SparseArray sparseArray = clone.r;
         this.a = clone;
         ArrayList arrayList = clone.a;
@@ -84,7 +84,7 @@ public final class ms4 extends Drawable {
             }
         }
         int[] iArr2 = (int[]) l.get(iArr[this.e]);
-        int[] iArr3 = eyb.I.o() ? new int[]{hp2.f(0.2f, iArr2[0], -1), hp2.f(0.2f, iArr2[1], -1)} : iArr2;
+        int[] iArr3 = gyb.I.o() ? new int[]{hp2.f(0.2f, iArr2[0], -1), hp2.f(0.2f, iArr2[1], -1)} : iArr2;
         this.h = iArr3;
         Paint paint = new Paint(1);
         LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, iArr3, (float[]) null, Shader.TileMode.CLAMP);
@@ -103,9 +103,9 @@ public final class ms4 extends Drawable {
         matrix.setScale(1.0f, getBounds().height() / 100.0f);
         this.b.setLocalMatrix(matrix);
         Rect bounds = getBounds();
-        lqb lqbVar = this.a;
-        lqbVar.setBounds(bounds);
-        lqbVar.draw(canvas);
+        nqb nqbVar = this.a;
+        nqbVar.setBounds(bounds);
+        nqbVar.draw(canvas);
     }
 
     @Override // android.graphics.drawable.Drawable

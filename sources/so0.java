@@ -4,31 +4,31 @@ import java.io.File;
 import org.telegram.messenger.ShortcutResultReceiver;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class so0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zmc b;
+    public final /* synthetic */ cnc b;
 
-    public /* synthetic */ so0(zmc zmcVar, byte b) {
+    public /* synthetic */ so0(cnc cncVar, byte b) {
         this.a = b;
-        this.b = zmcVar;
+        this.b = cncVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
         byte b2 = 1;
-        zmc zmcVar = this.b;
+        cnc cncVar = this.b;
         switch (b) {
             case 0:
-                zmcVar.a(null);
+                cncVar.a(null);
                 break;
             case 1:
-                zmcVar.a(null);
+                cncVar.a(null);
                 break;
             case 2:
-                bm.f3(new so0(zmcVar, b2));
+                bm.f3(new so0(cncVar, b2));
                 break;
             case 3:
                 l81.i0 = false;
@@ -47,70 +47,70 @@ public final /* synthetic */ class so0 implements Runnable {
                 l81.k0 = Long.valueOf(j);
                 l81.j0 = System.currentTimeMillis();
                 if (!l81.i0) {
-                    bm.f3(new qf(zmcVar, j, (byte) 1));
+                    bm.f3(new qf(cncVar, j, (byte) 1));
                     break;
                 }
                 break;
             case 4:
-                if (zmcVar != null) {
-                    zmcVar.a(null);
+                if (cncVar != null) {
+                    cncVar.a(null);
                     break;
                 }
                 break;
             case 5:
-                if (zmcVar != null) {
-                    zmcVar.a(null);
+                if (cncVar != null) {
+                    cncVar.a(null);
                     break;
                 }
                 break;
             case 6:
-                if (zmcVar != null) {
-                    zmcVar.a(null);
+                if (cncVar != null) {
+                    cncVar.a(null);
                     break;
                 }
                 break;
             case 7:
-                if (zmcVar != null) {
-                    zmcVar.a(null);
+                if (cncVar != null) {
+                    cncVar.a(null);
                     break;
                 }
                 break;
             case 8:
-                if (zmcVar != null) {
-                    zmcVar.a(null);
+                if (cncVar != null) {
+                    cncVar.a(null);
                     break;
                 }
                 break;
             case 9:
-                zmcVar.a(null);
+                cncVar.a(null);
                 break;
             case 10:
-                if (zmcVar != null) {
-                    zmcVar.a(null);
+                if (cncVar != null) {
+                    cncVar.a(null);
                     break;
                 }
                 break;
             case 11:
-                if (zmcVar != null) {
-                    zmcVar.a(null);
+                if (cncVar != null) {
+                    cncVar.a(null);
                     break;
                 }
                 break;
             case 12:
                 int i = ShortcutResultReceiver.a;
-                zmcVar.a(Boolean.TRUE);
+                cncVar.a(Boolean.TRUE);
                 break;
             case 13:
-                zmcVar.a(LaunchActivity.S());
+                cncVar.a(LaunchActivity.S());
                 break;
             case 14:
-                zmcVar.a("Wallet engine is closed");
+                cncVar.a("Wallet engine is closed");
                 break;
             case 15:
-                zmcVar.a(null);
+                cncVar.a(null);
                 break;
             default:
-                zmcVar.a(null);
+                cncVar.a(null);
                 break;
         }
     }

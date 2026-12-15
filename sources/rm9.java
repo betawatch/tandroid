@@ -1,19 +1,64 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.content.res.Configuration;
+import android.content.Context;
 import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.util.Log;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
 public final class rm9 {
-    public final ColorStateList a;
-    public final Configuration b;
-    public final int c;
+    public final /* synthetic */ byte a;
 
-    public rm9(ColorStateList colorStateList, Configuration configuration, Resources.Theme theme) {
-        this.a = colorStateList;
-        this.b = configuration;
-        this.c = theme == null ? 0 : theme.hashCode();
+    public /* synthetic */ rm9(byte b) {
+        this.a = b;
+    }
+
+    public final Drawable a(Context context, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
+        switch (this.a) {
+            case 0:
+                String classAttribute = attributeSet.getClassAttribute();
+                if (classAttribute != null) {
+                    try {
+                        Drawable drawable = (Drawable) rm9.class.getClassLoader().loadClass(classAttribute).asSubclass(Drawable.class).getDeclaredConstructor(null).newInstance(null);
+                        es2.c(drawable, context.getResources(), xmlResourceParser, attributeSet, theme);
+                        break;
+                    } catch (Exception e) {
+                        Log.e("DrawableDelegate", "Exception while inflating <drawable>", e);
+                        return null;
+                    }
+                }
+                break;
+            case 1:
+                try {
+                    break;
+                } catch (Exception e2) {
+                    Log.e("AsldcInflateDelegate", "Exception while inflating <animated-selector>", e2);
+                    return null;
+                }
+            case 2:
+                try {
+                    Resources resources = context.getResources();
+                    no noVar = new no(context);
+                    noVar.inflate(resources, xmlResourceParser, attributeSet, theme);
+                    break;
+                } catch (Exception e3) {
+                    Log.e("AvdcInflateDelegate", "Exception while inflating <animated-vector>", e3);
+                    return null;
+                }
+            default:
+                try {
+                    Resources resources2 = context.getResources();
+                    eoc eocVar = new eoc();
+                    eocVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
+                    break;
+                } catch (Exception e4) {
+                    Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
+                    return null;
+                }
+        }
+        return null;
     }
 }

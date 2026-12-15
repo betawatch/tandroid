@@ -1,32 +1,32 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ah5 implements Runnable {
-    public final /* synthetic */ bh5 a;
+public final class ah5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fh5 b;
 
-    public ah5(bh5 bh5Var) {
-        this.a = bh5Var;
+    public /* synthetic */ ah5(fh5 fh5Var, byte b) {
+        this.a = b;
+        this.b = fh5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null || !sharedInstance.isMicMute()) {
-            return;
-        }
-        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
-        if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || bf2.w(14, sharedInstance.getChat())) {
-            bh5 bh5Var = this.a;
-            bm.g3(bh5Var.f, 90L);
-            try {
-                bh5Var.performHapticFeedback(3, 2);
-            } catch (Exception unused) {
-            }
-            bh5Var.c = true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fh5 fh5Var = this.b;
+        switch (b) {
+            case 0:
+                fh5Var.b.setVisibility(8);
+                fh5Var.F = false;
+                fh5Var.G = 0.0f;
+                break;
+            default:
+                fh5Var.e.setVisibility(8);
+                break;
         }
     }
 }

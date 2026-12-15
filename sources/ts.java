@@ -11,7 +11,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ts implements Application.ActivityLifecycleCallbacks {
     public static ts f;
@@ -99,11 +99,11 @@ public final class ts implements Application.ActivityLifecycleCallbacks {
         a(activity);
         if (z) {
             a.c(true);
-            long j = tua.f;
+            long j = vua.f;
             int max = j == 0 ? -1 : (int) Math.max(0L, (SystemClock.elapsedRealtime() - j) / 1000);
             for (int i = 0; i < 4; i++) {
-                if (glc.h(i).o()) {
-                    Utilities.d.b(new ki7((Object) tua.b(i), max, (byte) 22));
+                if (ilc.h(i).o()) {
+                    Utilities.d.b(new mi7((Object) vua.b(i), max, (byte) 22));
                 }
             }
         }
@@ -117,10 +117,10 @@ public final class ts implements Application.ActivityLifecycleCallbacks {
         if (z || this.a != 0) {
             return;
         }
-        tua.f = SystemClock.elapsedRealtime();
+        vua.f = SystemClock.elapsedRealtime();
         for (int i = 0; i < 4; i++) {
-            if (glc.h(i).o()) {
-                Utilities.d.b(new rua(tua.b(i), b));
+            if (ilc.h(i).o()) {
+                Utilities.d.b(new tua(vua.b(i), b));
             }
         }
     }

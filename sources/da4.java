@@ -2,14 +2,14 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public interface da4 {
     boolean a(int i, long j);
 
-    void b(long j, long j2, long j3, List list, zs6[] zs6VarArr);
+    void b(long j, long j2, long j3, List list, bt6[] bt6VarArr);
 
-    bcc c();
+    dcc c();
 
     int d();
 

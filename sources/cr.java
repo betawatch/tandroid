@@ -8,9 +8,9 @@ import android.view.ViewTreeObserver;
 import android.widget.ListAdapter;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class cr extends je6 implements er {
+public final class cr extends le6 implements er {
     public CharSequence T;
     public zq U;
     public final Rect V;
@@ -75,7 +75,7 @@ public final class cr extends je6 implements er {
         nqVar.setOnDismissListener(new br(this, uqVar, b2));
     }
 
-    @Override // je6, er
+    @Override // le6, er
     public final void o(ListAdapter listAdapter) {
         super.o(listAdapter);
         this.U = (zq) listAdapter;
@@ -89,7 +89,7 @@ public final class cr extends je6 implements er {
         Rect rect = frVar.n;
         if (background != null) {
             background.getPadding(rect);
-            i = ptc.a(frVar) ? rect.right : -rect.left;
+            i = rtc.a(frVar) ? rect.right : -rect.left;
         } else {
             i = 0;
             rect.right = 0;
@@ -111,6 +111,6 @@ public final class cr extends je6 implements er {
         } else {
             q(i2);
         }
-        this.f = ptc.a(frVar) ? (((width - paddingRight) - this.e) - this.W) + i : paddingLeft + this.W + i;
+        this.f = rtc.a(frVar) ? (((width - paddingRight) - this.e) - this.W) + i : paddingLeft + this.W + i;
     }
 }

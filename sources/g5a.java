@@ -2,60 +2,60 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class g5a extends EditTextBoldCursor {
-    public final fm N1;
-    public int O1;
-    public final io P1;
-    public final /* synthetic */ ayb Q1;
+public final class g5a extends TextView {
+    private final Path a;
+    public final RectF b;
+    public final Paint c;
+    public final /* synthetic */ o5a d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g5a(Context context, ayb aybVar) {
+    public g5a(o5a o5aVar, Context context) {
         super(context);
-        this.Q1 = aybVar;
-        this.N1 = new fm(this);
-        io ioVar = new io(false, true, true);
-        this.P1 = ioVar;
-        ioVar.n(0.2f, 160L, f73.h);
-        ioVar.w(bm.M(15.33f));
-        ioVar.setCallback(this);
-        ioVar.b = 5;
+        this.d = o5aVar;
+        this.a = new Path();
+        this.b = new RectF();
+        this.c = new Paint();
     }
 
     @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
+        int p1 = gyb.p1(0.15f, gyb.u0(gyb.i6, this.d.c));
+        Paint paint = this.c;
+        paint.setColor(p1);
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, width, height);
+        Path path = this.a;
+        Paint paint2 = be9.T;
+        be9.h(rectF, bm.P, path);
+        canvas.drawPath(this.a, paint);
         super.dispatchDraw(canvas);
-        int a = this.N1.a(eyb.u0(this.O1 < 0 ? eyb.j7 : eyb.J5, this.Q1), false);
-        io ioVar = this.P1;
-        ioVar.u(a);
-        ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        ioVar.draw(canvas);
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(36.0f), TLObject.FLAG_30));
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, cx3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        io ioVar = this.P1;
-        if (ioVar != null) {
-            this.O1 = 12 - charSequence.length();
-            ioVar.a();
-            ioVar.t(this.O1 > 4 ? "" : String.valueOf(this.O1), true, true);
-        }
     }
 
     @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.P1 || super.verifyDrawable(drawable);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int width = getWidth();
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            o5a o5aVar = this.d;
+            if (i5 >= o5aVar.getChildCount()) {
+                setPivotX((width + i6) / 2.0f);
+                return;
+            } else {
+                width = Math.min(width, o5aVar.getChildAt(i5).getLeft());
+                i6 = Math.max(i6, o5aVar.getChildAt(i5).getRight());
+                i5++;
+            }
+        }
     }
 }

@@ -1,134 +1,145 @@
 // default package
 
-import android.graphics.Typeface;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class a4b {
-    public final Runnable a;
-    public z3b b;
-    public z3b c;
-    public z3b d;
-    public int e;
-    public float f;
-    public final ArrayList g;
-    public final z3b h;
-    public final z3b i;
-    public final float j;
-    public final byte k;
-    public int l;
-    public final gn m;
-    public int n = -1;
+public final /* synthetic */ class a4b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g4b b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public a4b(Runnable runnable, ArrayList arrayList, z3b z3bVar, z3b z3bVar2, float f, int i) {
-        this.f = 0.0f;
-        this.a = runnable;
-        this.g = arrayList;
-        this.h = z3bVar;
-        this.i = z3bVar2;
-        this.j = f;
-        this.k = i;
-        gn gnVar = new gn(runnable, 300L, f73.h);
-        this.m = gnVar;
-        gnVar.a(true);
-        this.f = -0.5f;
-        this.e = 1;
-        this.l = i;
-        this.b = z3bVar;
-        this.c = d(false);
-        this.d = d(false);
+    public /* synthetic */ a4b(g4b g4bVar, byte b) {
+        this.a = b;
+        this.b = g4bVar;
     }
 
-    public final void a() {
-        this.h.a();
-        this.i.a();
-    }
-
-    public final boolean b(float f) {
-        return this.c == this.i && this.f + f >= ((float) this.e) + 0.5f;
-    }
-
-    public final boolean c() {
-        return this.c == this.i && this.f >= ((float) this.e) + 0.5f;
-    }
-
-    public final z3b d(boolean z) {
-        ArrayList arrayList;
-        if (z) {
-            z3b z3bVar = this.i;
-            if (z3bVar.b()) {
-                int i = this.l;
-                if (i <= 0) {
-                    return z3bVar;
-                }
-                this.l = i - 1;
-            }
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int i2 = 0;
-        while (true) {
-            arrayList = this.g;
-            if (i2 >= arrayList.size()) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        g4b g4bVar = this.b;
+        switch (b) {
+            case 0:
+                g4bVar.b();
                 break;
-            }
-            if (i2 != this.n && ((z3b) arrayList.get(i2)).b()) {
-                arrayList2.add(Integer.valueOf(i2));
-            }
-            i2++;
-        }
-        if (arrayList2.isEmpty()) {
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                if (((z3b) arrayList.get(i3)).b()) {
-                    arrayList2.add(Integer.valueOf(i3));
+            case 1:
+                r4b r4bVar = g4bVar.a;
+                if (!g4bVar.u) {
+                    g4bVar.v = false;
+                    if (g4bVar.o) {
+                        g4bVar.u = true;
+                        long currentTimeMillis = System.currentTimeMillis();
+                        float min = Math.min((currentTimeMillis - g4bVar.m) / 1000.0f, 0.25f);
+                        float f = g4bVar.n + min;
+                        g4bVar.n = f;
+                        float f2 = g4bVar.j.f(f > bm.U1(0.1f, 1.0f, g4bVar.t), min);
+                        float f3 = g4bVar.k.f(g4bVar.n > bm.U1(0.1f, 1.0f, g4bVar.t), min);
+                        float f4 = g4bVar.i.f(g4bVar.j.b(0.5f), min);
+                        float f5 = g4bVar.h.f(g4bVar.j.b(0.5f) && g4bVar.i.b(0.5f), min);
+                        g4bVar.m = currentTimeMillis;
+                        if (g4bVar.j.c() && g4bVar.i.c() && g4bVar.h.c() && !g4bVar.p) {
+                            g4bVar.p = true;
+                            bm.f3(new a4b(g4bVar, (byte) 2));
+                        }
+                        if (g4bVar.j.c() && g4bVar.i.c() && g4bVar.h.b(0.25f) && !g4bVar.q) {
+                            g4bVar.q = true;
+                            bm.f3(new a4b(g4bVar, (byte) 3));
+                        }
+                        l4b l4bVar = g4bVar.b;
+                        if (l4bVar != null) {
+                            c4b c4bVar = g4bVar.h;
+                            b4b b4bVar = c4bVar.b;
+                            float f6 = c4bVar.e - f5;
+                            float f7 = f6 - 1.0f;
+                            b4b b4bVar2 = c4bVar.i;
+                            boolean z = b4bVar == b4bVar2;
+                            b4b b4bVar3 = c4bVar.c;
+                            boolean z2 = b4bVar3 == b4bVar2;
+                            b4b b4bVar4 = c4bVar.d;
+                            l4bVar.a(b4bVar, f7, z, b4bVar3, f6, z2, b4bVar4, f6 + 1.0f, b4bVar4 == b4bVar2);
+                        }
+                        l4b l4bVar2 = g4bVar.c;
+                        if (l4bVar2 != null) {
+                            c4b c4bVar2 = g4bVar.i;
+                            b4b b4bVar5 = c4bVar2.b;
+                            float f8 = c4bVar2.e - f4;
+                            float f9 = f8 - 1.0f;
+                            b4b b4bVar6 = c4bVar2.i;
+                            boolean z3 = b4bVar5 == b4bVar6;
+                            b4b b4bVar7 = c4bVar2.c;
+                            boolean z4 = b4bVar7 == b4bVar6;
+                            b4b b4bVar8 = c4bVar2.d;
+                            l4bVar2.a(b4bVar5, f9, z3, b4bVar7, f8, z4, b4bVar8, f8 + 1.0f, b4bVar8 == b4bVar6);
+                        }
+                        l4b l4bVar3 = g4bVar.d;
+                        if (l4bVar3 != null) {
+                            c4b c4bVar3 = g4bVar.k;
+                            b4b b4bVar9 = c4bVar3.b;
+                            float f10 = c4bVar3.e - f3;
+                            float f11 = f10 - 1.0f;
+                            b4b b4bVar10 = c4bVar3.i;
+                            boolean z5 = b4bVar9 == b4bVar10;
+                            b4b b4bVar11 = c4bVar3.c;
+                            boolean z6 = b4bVar11 == b4bVar10;
+                            b4b b4bVar12 = c4bVar3.d;
+                            l4bVar3.a(b4bVar9, f11, z5, b4bVar11, f10, z6, b4bVar12, f10 + 1.0f, b4bVar12 == b4bVar10);
+                        }
+                        r4bVar.g(0, ((f4b) g4bVar.i.c).c, true);
+                        j4b j4bVar = r4bVar.c;
+                        c4b c4bVar4 = g4bVar.h;
+                        b4b b4bVar13 = c4bVar4.b;
+                        e4b e4bVar = (e4b) b4bVar13;
+                        float f12 = c4bVar4.e - f5;
+                        float f13 = f12 - 1.0f;
+                        b4b b4bVar14 = c4bVar4.i;
+                        boolean z7 = b4bVar13 == b4bVar14;
+                        b4b b4bVar15 = c4bVar4.c;
+                        e4b e4bVar2 = (e4b) b4bVar15;
+                        boolean z8 = b4bVar15 == b4bVar14;
+                        b4b b4bVar16 = c4bVar4.d;
+                        e4b e4bVar3 = (e4b) b4bVar16;
+                        float f14 = f12 + 1.0f;
+                        boolean z9 = b4bVar16 == b4bVar14;
+                        c4b c4bVar5 = g4bVar.j;
+                        d4b d4bVar = (d4b) c4bVar5.b;
+                        float f15 = c4bVar5.e - f2;
+                        d4b d4bVar2 = (d4b) c4bVar5.c;
+                        d4b d4bVar3 = (d4b) c4bVar5.d;
+                        j4bVar.a = e4bVar;
+                        j4bVar.b = e4bVar2;
+                        j4bVar.c = e4bVar3;
+                        j4bVar.d = f13;
+                        j4bVar.e = f12;
+                        j4bVar.f = f14;
+                        j4bVar.h = z7;
+                        j4bVar.n = z8;
+                        j4bVar.r = z9;
+                        j4bVar.s = d4bVar;
+                        j4bVar.w = d4bVar2;
+                        j4bVar.x = d4bVar3;
+                        j4bVar.y = f15 - 1.0f;
+                        j4bVar.E = f15;
+                        j4bVar.F = f15 + 1.0f;
+                        j4bVar.invalidate();
+                        g4bVar.u = false;
+                        g4bVar.b();
+                        break;
+                    }
                 }
-            }
-            if (arrayList2.isEmpty()) {
-                return this.h;
-            }
+                break;
+            case 2:
+                g4bVar.o = false;
+                g4bVar.a.c.c();
+                d1b d1bVar = g4bVar.r;
+                if (d1bVar != null) {
+                    d1bVar.run();
+                    break;
+                }
+                break;
+            default:
+                d1b d1bVar2 = g4bVar.s;
+                if (d1bVar2 != null) {
+                    d1bVar2.run();
+                    break;
+                }
+                break;
         }
-        Typeface typeface = bm.a;
-        int intValue = ((Integer) (arrayList2.isEmpty() ? null : arrayList2.get(Math.abs(((int) Utilities.c.nextLong()) % arrayList2.size())))).intValue();
-        this.n = intValue;
-        return (z3b) arrayList.get(intValue);
-    }
-
-    public final void e() {
-        this.b = this.c;
-        this.c = this.i;
-        this.d = null;
-        int i = this.e + 1;
-        this.e = i;
-        this.f = i + 0.5f;
-    }
-
-    public final float f(boolean z, float f) {
-        long j;
-        z3b z3bVar;
-        int i = this.l;
-        byte b = this.k;
-        if (i >= b) {
-            j = 450;
-        } else {
-            j = b == 3 ? 4500 : 2500;
-        }
-        gn gnVar = this.m;
-        gnVar.g = j;
-        float U1 = (f * bm.U1(b == 3 ? 0.75f : 2.0f, 7.5f, gnVar.d(i >= b)) * this.j) + this.f;
-        this.f = U1;
-        z3b z3bVar2 = this.i;
-        if (U1 >= 0.0f) {
-            double d = U1;
-            if (Math.floor(d) + 1.0d > this.e && (z3bVar = this.c) != z3bVar2) {
-                this.b = z3bVar;
-                z3b z3bVar3 = this.d;
-                this.c = z3bVar3;
-                this.d = z3bVar3 == z3bVar2 ? null : d(z);
-                this.e = ((int) Math.floor(d)) + 1;
-            }
-        }
-        return this.c == z3bVar2 ? Math.min(U1, this.e + 0.5f) : U1;
     }
 }

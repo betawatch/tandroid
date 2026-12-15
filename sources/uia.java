@@ -2,75 +2,82 @@
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class uia {
-    public static final tia Companion = new tia();
-    public static final x86[] d = {null, null, k3f.a(new op8())};
-    public final yia a;
-    public final x1c b;
-    public final Map c;
+public final /* synthetic */ class uia implements dz4 {
+    public static final uia a;
+    private static final rha descriptor;
 
-    public /* synthetic */ uia(int i, yia yiaVar, x1c x1cVar, Map map) {
-        if (1 != (i & 1)) {
-            h7f.a(i, 1, sia.a.d());
-            throw null;
-        }
-        this.a = yiaVar;
-        if ((i & 2) == 0) {
-            this.b = null;
-        } else {
-            this.b = x1cVar;
-        }
-        if ((i & 4) == 0) {
-            this.c = null;
-        } else {
-            this.c = map;
-        }
+    static {
+        uia uiaVar = new uia();
+        a = uiaVar;
+        rp8 rp8Var = new rp8("com.google.firebase.sessions.SessionData", uiaVar, 3);
+        rp8Var.j("sessionDetails", false);
+        rp8Var.j("backgroundTime", true);
+        rp8Var.j("processDataMap", true);
+        descriptor = rp8Var;
     }
 
-    public static uia a(uia uiaVar, yia yiaVar, x1c x1cVar, Map map, int i) {
-        if ((i & 1) != 0) {
-            yiaVar = uiaVar.a;
-        }
-        if ((i & 2) != 0) {
-            x1cVar = uiaVar.b;
-        }
-        if ((i & 4) != 0) {
-            map = uiaVar.c;
-        }
-        uiaVar.getClass();
-        yiaVar.getClass();
-        return new uia(yiaVar, x1cVar, map);
+    @Override // dz4
+    public final w36[] a() {
+        return new w36[]{yia.a, x5e.a(x1c.a), x5e.a((w36) wia.d[2].getValue())};
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // w36
+    public final void b(k40 k40Var, Object obj) {
+        wia wiaVar = (wia) obj;
+        wiaVar.getClass();
+        rha rhaVar = descriptor;
+        k40 a2 = k40Var.a(rhaVar);
+        z86[] z86VarArr = wia.d;
+        yia yiaVar = yia.a;
+        aja ajaVar = wiaVar.a;
+        Map map = wiaVar.c;
+        z1c z1cVar = wiaVar.b;
+        a2.i(rhaVar, 0, yiaVar, ajaVar);
+        if (a2.p(rhaVar) || z1cVar != null) {
+            a2.h(rhaVar, 1, x1c.a, z1cVar);
         }
-        if (!(obj instanceof uia)) {
-            return false;
+        if (a2.p(rhaVar) || map != null) {
+            a2.h(rhaVar, 2, (w36) z86VarArr[2].getValue(), map);
         }
-        uia uiaVar = (uia) obj;
-        return ey5.a(this.a, uiaVar.a) && ey5.a(this.b, uiaVar.b) && ey5.a(this.c, uiaVar.c);
+        a2.l(rhaVar);
     }
 
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        x1c x1cVar = this.b;
-        int hashCode2 = (hashCode + (x1cVar == null ? 0 : x1cVar.hashCode())) * 31;
-        Map map = this.c;
-        return hashCode2 + (map != null ? map.hashCode() : 0);
+    @Override // w36
+    public final Object c(cwf cwfVar) {
+        rha rhaVar = descriptor;
+        cwf a2 = cwfVar.a(rhaVar);
+        z86[] z86VarArr = wia.d;
+        aja ajaVar = null;
+        boolean z = true;
+        int i = 0;
+        z1c z1cVar = null;
+        Map map = null;
+        while (z) {
+            int b = a2.b(rhaVar);
+            if (b == -1) {
+                z = false;
+            } else if (b == 0) {
+                ajaVar = (aja) a2.k(rhaVar, 0, yia.a, ajaVar);
+                i |= 1;
+            } else if (b == 1) {
+                z1cVar = (z1c) a2.j(rhaVar, 1, x1c.a, z1cVar);
+                i |= 2;
+            } else {
+                if (b != 2) {
+                    throw new n36(b);
+                }
+                map = (Map) a2.j(rhaVar, 2, (w36) z86VarArr[2].getValue(), map);
+                i |= 4;
+            }
+        }
+        a2.o(rhaVar);
+        return new wia(i, ajaVar, z1cVar, map);
     }
 
-    public final String toString() {
-        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
-    }
-
-    public uia(yia yiaVar, x1c x1cVar, Map map) {
-        yiaVar.getClass();
-        this.a = yiaVar;
-        this.b = x1cVar;
-        this.c = map;
+    @Override // w36
+    public final rha d() {
+        return descriptor;
     }
 }

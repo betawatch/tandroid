@@ -7,20 +7,20 @@ import android.util.SparseArray;
 import java.nio.ByteBuffer;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ib4 extends x43 {
     public final vj2 b;
-    public final frd c;
+    public final hrd c;
     public final Object d;
     public boolean e;
 
-    public ib4(frd frdVar) {
+    public ib4(hrd hrdVar) {
         super((byte) 2);
         this.b = new vj2((byte) 3);
         this.d = new Object();
         this.e = true;
-        this.c = frdVar;
+        this.c = hrdVar;
     }
 
     @Override // x43
@@ -81,9 +81,9 @@ public final class ib4 extends x43 {
             if (!this.e) {
                 throw new IllegalStateException("Cannot use detector after release()");
             }
-            frd frdVar = this.c;
-            l7f.h(u);
-            n = frdVar.n(u, nsf.b(lp3Var));
+            hrd hrdVar = this.c;
+            n7f.h(u);
+            n = hrdVar.n(u, psf.b(lp3Var));
         }
         HashSet hashSet = new HashSet();
         SparseArray sparseArray = new SparseArray(n.length);

@@ -1,154 +1,53 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.view.animation.DecelerateInterpolator;
+import android.graphics.Typeface;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class gic extends acb {
-    public final int a = glc.t0;
-    public boolean b = false;
-    public final float[] c = new float[3];
-    public final float[] d = {0.0f, 150.0f, 300.0f};
-    public final float[] e = {0.0f, 0.0f, 0.0f};
-    public long f = 0;
-    public boolean g = false;
-    public final DecelerateInterpolator h = new DecelerateInterpolator();
-    public boolean i;
-    public final Paint j;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class gic extends ReplacementSpan {
+    public final r04 b;
+    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
+    public float c = 1.0f;
 
-    public gic(boolean z) {
-        if (z) {
-            this.j = new Paint(1);
+    public gic(r04 r04Var) {
+        b8f.a(r04Var, "metadata cannot be null");
+        this.b = r04Var;
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        i04.a().getClass();
+        r04 r04Var = this.b;
+        s9d s9dVar = r04Var.b;
+        Typeface typeface = (Typeface) s9dVar.d;
+        Typeface typeface2 = paint.getTypeface();
+        paint.setTypeface(typeface);
+        canvas.drawText((char[]) s9dVar.b, r04Var.a << 1, 2, f, i4, paint);
+        paint.setTypeface(typeface2);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        Paint.FontMetricsInt fontMetricsInt2 = this.a;
+        paint.getFontMetricsInt(fontMetricsInt2);
+        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
+        r04 r04Var = this.b;
+        this.c = abs / (r04Var.b().a(14) != 0 ? r8.b.getShort(r1 + r8.a) : (short) 0);
+        qm7 b = r04Var.b();
+        int a = b.a(14);
+        if (a != 0) {
+            b.b.getShort(a + b.a);
         }
-    }
-
-    @Override // acb
-    public final void b(int i) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColor(i);
+        short s = (short) ((r04Var.b().a(12) != 0 ? r5.b.getShort(r7 + r5.a) : (short) 0) * this.c);
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
         }
-    }
-
-    @Override // acb
-    public final void c(boolean z) {
-        this.b = z;
-    }
-
-    @Override // acb
-    public final void d() {
-        this.f = System.currentTimeMillis();
-        this.g = true;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int M;
-        int i;
-        int i2 = getBounds().left;
-        if (this.b) {
-            M = bm.M(8.5f);
-            i = getBounds().top;
-        } else {
-            M = bm.M(9.3f);
-            i = getBounds().top;
-        }
-        int i3 = M + i;
-        Paint paint = this.j;
-        if (paint == null) {
-            paint = eyb.a2;
-            paint.setAlpha(sv7.d4);
-        }
-        float M2 = bm.M(3.0f) + i2;
-        float f = i3;
-        float[] fArr = this.c;
-        canvas.drawCircle(M2, f, fArr[0] * bm.p, paint);
-        canvas.drawCircle(bm.M(9.0f) + i2, f, fArr[1] * bm.p, paint);
-        canvas.drawCircle(bm.M(15.0f) + i2, f, fArr[2] * bm.p, paint);
-        f();
-    }
-
-    @Override // acb
-    public final void e() {
-        for (int i = 0; i < 3; i++) {
-            this.e[i] = 0.0f;
-            this.c[i] = 1.33f;
-        }
-        float[] fArr = this.d;
-        fArr[0] = 0.0f;
-        fArr[1] = 150.0f;
-        fArr[2] = 300.0f;
-        this.g = false;
-    }
-
-    public final void f() {
-        if (this.g) {
-            if (sv7.f(this.a).g() && !this.i) {
-                bm.g3(new fub(this, (byte) 24), 100L);
-                return;
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.f;
-            this.f = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            for (int i = 0; i < 3; i++) {
-                float[] fArr = this.e;
-                float f = fArr[i] + j;
-                fArr[i] = f;
-                float[] fArr2 = this.d;
-                float f2 = f - fArr2[i];
-                float[] fArr3 = this.c;
-                if (f2 > 0.0f) {
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    if (f2 <= 320.0f) {
-                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
-                    } else if (f2 <= 640.0f) {
-                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
-                    } else if (f2 >= 800.0f) {
-                        fArr[i] = 0.0f;
-                        fArr2[i] = 0.0f;
-                        fArr3[i] = 1.33f;
-                    } else {
-                        fArr3[i] = 1.33f;
-                    }
-                } else {
-                    fArr3[i] = 1.33f;
-                }
-            }
-            a();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColorFilter(colorFilter);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+        return s;
     }
 }

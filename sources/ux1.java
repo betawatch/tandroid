@@ -25,17 +25,17 @@ import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ux1 implements zmc {
+public final /* synthetic */ class ux1 implements cnc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
 
-    public /* synthetic */ ux1(c cVar, w85 w85Var, v3d v3dVar) {
+    public /* synthetic */ ux1(c cVar, y85 y85Var, x3d x3dVar) {
         this.a = (byte) 29;
-        this.b = w85Var;
-        this.c = v3dVar;
+        this.b = y85Var;
+        this.c = x3dVar;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:169:0x036b, code lost:
@@ -43,12 +43,12 @@ public final /* synthetic */ class ux1 implements zmc {
         if ((r1.intValue() - r4.E) >= 100) goto L157;
      */
     /* JADX WARN: Finally extract failed */
-    @Override // zmc
+    @Override // cnc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void a(Object obj) {
-        bb7 threadMessage;
+        db7 threadMessage;
         ArrayList<TLRPC.Document> arrayList;
         byte b = this.a;
         int i = 0;
@@ -59,7 +59,7 @@ public final /* synthetic */ class ux1 implements zmc {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
                 int i2 = ChatActivityEnterView.U7;
-                ((zmc) obj2).a((CharSequence) obj);
+                ((cnc) obj2).a((CharSequence) obj);
                 az1 az1Var = chatActivityEnterView.F0;
                 Editable text = az1Var != null ? az1Var.getText() : null;
                 chatActivityEnterView.O6 = text != null ? text.toString() : null;
@@ -68,16 +68,16 @@ public final /* synthetic */ class ux1 implements zmc {
                 Long l = (Long) obj;
                 ChatActivityEnterView chatActivityEnterView2 = ((zy1) obj3).a;
                 long j = chatActivityEnterView2.F3;
-                bb7 bb7Var = chatActivityEnterView2.I3;
+                db7 db7Var = chatActivityEnterView2.I3;
                 threadMessage = chatActivityEnterView2.getThreadMessage();
-                pga b2 = pga.b((String) obj2, j, bb7Var, threadMessage, null, false, null, null, null, true, 0, 0, null, false);
+                rga b2 = rga.b((String) obj2, j, db7Var, threadMessage, null, false, null, null, null, true, 0, 0, null, false);
                 gw1 gw1Var = chatActivityEnterView2.E3;
                 b2.K = gw1Var != null ? gw1Var.W6() : null;
                 b2.Q = chatActivityEnterView2.l7;
                 b2.S = l.longValue();
                 b2.T = chatActivityEnterView2.getSendMonoForumPeerId();
                 b2.V = chatActivityEnterView2.getSendMessageSuggestionParams();
-                rga.B(chatActivityEnterView2.R).q0(b2);
+                tga.B(chatActivityEnterView2.R).q0(b2);
                 chatActivityEnterView2.setFieldText("");
                 chatActivityEnterView2.n0.c();
                 jy1 jy1Var = chatActivityEnterView2.K0;
@@ -89,14 +89,14 @@ public final /* synthetic */ class ux1 implements zmc {
                 q22 q22Var = (q22) obj2;
                 TLRPC.TL_messages_toggleBotInAttachMenu tL_messages_toggleBotInAttachMenu = new TLRPC.TL_messages_toggleBotInAttachMenu();
                 int i3 = b32Var.N2;
-                tL_messages_toggleBotInAttachMenu.bot = mj7.s1(i3).o1(q22Var.c.bot_id);
+                tL_messages_toggleBotInAttachMenu.bot = oj7.s1(i3).o1(q22Var.c.bot_id);
                 tL_messages_toggleBotInAttachMenu.enabled = true;
                 tL_messages_toggleBotInAttachMenu.write_allowed = true;
                 ConnectionsManager.getInstance(i3).sendRequest(tL_messages_toggleBotInAttachMenu, new km(b32Var, q22Var, (byte) 18), 66);
                 return;
             case 3:
                 b32 b32Var2 = (b32) obj3;
-                ((gw1) obj2).y5 = (qd7) obj;
+                ((gw1) obj2).y5 = (sd7) obj;
                 boolean R0 = b32Var2.R0(true, 0, 0, b32Var2.W1, b32Var2.w0());
                 wy1 wy1Var = b32Var2.m1;
                 if (wy1Var != null) {
@@ -110,10 +110,10 @@ public final /* synthetic */ class ux1 implements zmc {
                 return;
             case 5:
                 l32 l32Var = (l32) obj3;
-                mj7 mj7Var = (mj7) obj2;
+                oj7 oj7Var = (oj7) obj2;
                 Long l2 = (Long) obj;
                 l32Var.u0 = false;
-                TLRPC.User X1 = l2 != null ? mj7Var.X1(l2) : null;
+                TLRPC.User X1 = l2 != null ? oj7Var.X1(l2) : null;
                 l32Var.t0 = X1;
                 l32Var.v0 = X1 == null;
                 if (X1 != null) {
@@ -122,37 +122,37 @@ public final /* synthetic */ class ux1 implements zmc {
                 }
                 return;
             case 6:
-                da9 da9Var = (da9) obj2;
+                fa9 fa9Var = (fa9) obj2;
                 b32 b32Var3 = ((a92) obj3).d;
-                ea9 f = ea9.f(b32Var3.N2);
+                ga9 f = ga9.f(b32Var3.N2);
                 long k0 = b32Var3.k0();
                 int i4 = f.a;
                 TLRPC.TL_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages = new TLRPC.TL_messages_sendQuickReplyMessages();
-                tL_messages_sendQuickReplyMessages.peer = mj7.s1(i4).j1(k0);
-                tL_messages_sendQuickReplyMessages.shortcut_id = da9Var.a;
-                am7 a0 = am7.a0(i4);
-                a0.a.b(new gy8((Object) f, (Object) a0, (Object) da9Var, (Object) tL_messages_sendQuickReplyMessages, (byte) 9));
+                tL_messages_sendQuickReplyMessages.peer = oj7.s1(i4).j1(k0);
+                tL_messages_sendQuickReplyMessages.shortcut_id = fa9Var.a;
+                cm7 a0 = cm7.a0(i4);
+                a0.a.b(new iy8((Object) f, (Object) a0, (Object) fa9Var, (Object) tL_messages_sendQuickReplyMessages, (byte) 9));
                 b32Var3.dismiss();
                 return;
             case 7:
                 TL_iv.pageBlockMath pageblockmath = (TL_iv.pageBlockMath) obj2;
                 String str = (String) obj;
-                kr9 kr9Var = ((q92) obj3).K;
+                mr9 mr9Var = ((q92) obj3).K;
                 if (pageblockmath != null) {
                     pageblockmath.source = str;
-                    kr9Var.h3.O(false);
+                    mr9Var.h3.O(false);
                     return;
                 } else {
                     TL_iv.pageBlockMath pageblockmath2 = new TL_iv.pageBlockMath();
                     pageblockmath2.source = str;
-                    kr9Var.U1(pageblockmath2);
+                    mr9Var.U1(pageblockmath2);
                     return;
                 }
             case 8:
                 ba2 ba2Var = (ba2) obj3;
-                yn7 yn7Var = ba2Var.f;
-                yn7Var.v(((TLRPC.WallPaper) obj2).settings.intensity, ((z5d) obj).a);
-                yn7Var.w(yn7Var.f());
+                ao7 ao7Var = ba2Var.f;
+                ao7Var.v(((TLRPC.WallPaper) obj2).settings.intensity, ((b6d) obj).a);
+                ao7Var.w(ao7Var.f());
                 View view = ba2Var.b;
                 if (view != null) {
                     view.invalidate();
@@ -189,7 +189,7 @@ public final /* synthetic */ class ux1 implements zmc {
             case 13:
                 ez2 ez2Var = (ez2) obj3;
                 Boolean bool = (Boolean) obj;
-                ((zmc) obj2).a(bool);
+                ((cnc) obj2).a(bool);
                 if (bool.booleanValue()) {
                     ez2Var.a.d();
                     return;
@@ -201,7 +201,7 @@ public final /* synthetic */ class ux1 implements zmc {
                 if (((Boolean) obj).booleanValue()) {
                     return;
                 }
-                om3Var.showDialog(new bx7(activity, !z6f.a(), new zj3(activity, (byte) 0)));
+                om3Var.showDialog(new dx7(activity, !b7f.a(), new zj3(activity, (byte) 0)));
                 return;
             case 15:
                 final ar3 ar3Var = (ar3) obj3;
@@ -257,7 +257,7 @@ public final /* synthetic */ class ux1 implements zmc {
                                     }
                                 }
                                 cr3Var2.z = i7;
-                                qs9.r(z4 ? "after a short pause" : (!z5 || z6) ? "at a step" : "after a pause", new StringBuilder("Dictation: tinyasr: tinylid "));
+                                ss9.r(z4 ? "after a short pause" : (!z5 || z6) ? "at a step" : "after a pause", new StringBuilder("Dictation: tinyasr: tinylid "));
                                 cr3 cr3Var3 = ar3Var2.b;
                                 if (cr3Var3.i || cr3Var3.h) {
                                     return;
@@ -330,12 +330,12 @@ public final /* synthetic */ class ux1 implements zmc {
                 }
             case 16:
                 zz3 zz3Var = (zz3) obj3;
-                w7d w7dVar = (w7d) obj;
+                y7d y7dVar = (y7d) obj;
                 wz3 wz3Var = ((wz3[]) obj2)[0];
                 StringBuilder sb = new StringBuilder();
-                sb.append(w7dVar == null ? "🌤" : w7dVar.c);
+                sb.append(y7dVar == null ? "🌤" : y7dVar.c);
                 sb.append(" ");
-                sb.append(w7dVar == null ? x7d.a() ? "24°C" : "72°F" : w7dVar.a());
+                sb.append(y7dVar == null ? z7d.a() ? "24°C" : "72°F" : y7dVar.a());
                 CharSequence m = ry3.m(sb.toString(), zz3Var.b.getFontMetricsInt(), false, null, 0);
                 TextPaint textPaint = wz3Var.o.b;
                 StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(m, textPaint, bm.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
@@ -369,7 +369,7 @@ public final /* synthetic */ class ux1 implements zmc {
                 o44 o44Var = (o44) obj3;
                 p44 p44Var = o44Var.a;
                 p54 p54Var = p44Var.G;
-                qy6.d0(p54Var.d1).X(p54Var.X0, p44Var.w, false, new ww2((Object) o44Var, obj2, obj, (byte) 9), hoa.E || glc.h(p54Var.d1).p(), false, true, false, 25);
+                sy6.d0(p54Var.d1).X(p54Var.X0, p44Var.w, false, new ww2((Object) o44Var, obj2, obj, (byte) 9), joa.E || ilc.h(p54Var.d1).p(), false, true, false, 25);
                 return;
             case 20:
                 ArrayList arrayList2 = (ArrayList) obj2;
@@ -394,7 +394,7 @@ public final /* synthetic */ class ux1 implements zmc {
                     if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
                         arrayList = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
                     } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered) {
-                        TLRPC.TL_messages_stickerSet m0 = qy6.d0(j54Var.x.R.d1).m0(qy6.b0(stickerSetCovered.set), Integer.valueOf(stickerSetCovered.set.hash), true, false, null);
+                        TLRPC.TL_messages_stickerSet m0 = sy6.d0(j54Var.x.R.d1).m0(sy6.b0(stickerSetCovered.set), Integer.valueOf(stickerSetCovered.set.hash), true, false, null);
                         arrayList = m0 != null ? m0.documents : null;
                     } else {
                         arrayList = stickerSetCovered.covers;
@@ -406,16 +406,16 @@ public final /* synthetic */ class ux1 implements zmc {
                 runnable2.run();
                 return;
             case 22:
-                uc8 uc8Var = (uc8) obj2;
+                wc8 wc8Var = (wc8) obj2;
                 Integer num2 = (Integer) obj;
                 nj4 nj4Var = ((kj4) obj3).e;
                 if (!nj4Var.getUserConfig().p()) {
-                    nj4Var.showDialog(new st8((e) nj4Var, 35, true));
+                    nj4Var.showDialog(new ut8((e) nj4Var, 35, true));
                     return;
                 }
                 int intValue = num2.intValue();
                 nj4Var.F = intValue;
-                uc8Var.a(intValue, true);
+                wc8Var.a(intValue, true);
                 cj4 cj4Var = nj4Var.J;
                 if (cj4Var != null) {
                     cj4Var.d(!nj4Var.getUserConfig().p() ? -1 : nj4Var.F, true);
@@ -427,64 +427,64 @@ public final /* synthetic */ class ux1 implements zmc {
                 ArrayList arrayList4 = (ArrayList) obj2;
                 e eVar2 = (e) obj;
                 if (nr4Var.R1 != null || (nr4Var.Q1 instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready)) {
-                    e41 I = m41.b0(eVar2).I(R.raw.folder_in, bm.V2(ii6.a0(null, null, 2131750580, nr4Var.W1)), arrayList4.size() <= 0 ? ii6.G(nr4Var.Y1.size(), "FolderLinkUpdatedSubtitle", new Object[0]) : ii6.G(arrayList4.size(), "FolderLinkUpdatedJoinedSubtitle", new Object[0]));
+                    e41 I = m41.b0(eVar2).I(R.raw.folder_in, bm.V2(ki6.a0(null, null, 2131750580, nr4Var.W1)), arrayList4.size() <= 0 ? ki6.G(nr4Var.Y1.size(), "FolderLinkUpdatedSubtitle", new Object[0]) : ki6.G(arrayList4.size(), "FolderLinkUpdatedJoinedSubtitle", new Object[0]));
                     I.j = 5000;
                     I.j();
                     return;
                 } else {
-                    e41 I2 = m41.b0(eVar2).I(R.raw.contact_check, bm.V2(ii6.a0(null, null, 2131750632, nr4Var.W1)), ii6.G(arrayList4.size(), "FolderLinkAddedSubtitle", new Object[0]));
+                    e41 I2 = m41.b0(eVar2).I(R.raw.contact_check, bm.V2(ki6.a0(null, null, 2131750632, nr4Var.W1)), ki6.G(arrayList4.size(), "FolderLinkAddedSubtitle", new Object[0]));
                     I2.j = 5000;
                     I2.j();
                     return;
                 }
             case 24:
-                q35 q35Var = (q35) obj3;
-                zmc zmcVar = (zmc) obj2;
+                s35 s35Var = (s35) obj3;
+                cnc cncVar = (cnc) obj2;
                 Boolean bool2 = (Boolean) obj;
-                if (zmcVar != null) {
-                    zmcVar.a(bool2);
+                if (cncVar != null) {
+                    cncVar.a(bool2);
                 }
                 if (bool2.booleanValue()) {
-                    q35Var.M0 = true;
+                    s35Var.M0 = true;
                 }
-                q35Var.dismiss();
+                s35Var.dismiss();
                 return;
             case 25:
-                ug7 ug7Var = (ug7) obj2;
-                if (((Object[]) obj)[1] == ((v6b) obj3)) {
-                    ug7Var.run();
+                wg7 wg7Var = (wg7) obj2;
+                if (((Object[]) obj)[1] == ((x6b) obj3)) {
+                    wg7Var.run();
                     return;
                 }
                 return;
             case 26:
-                z85 z85Var = (z85) obj3;
+                b95 b95Var = (b95) obj3;
                 try {
-                    ((zmc) obj2).a((String) obj);
-                    z85Var.close();
+                    ((cnc) obj2).a((String) obj);
+                    b95Var.close();
                     return;
                 } catch (Throwable th) {
-                    z85Var.close();
+                    b95Var.close();
                     throw th;
                 }
             case 27:
-                ((z85) obj3).close();
-                ((u3d) obj2).a((String) obj);
+                ((b95) obj3).close();
+                ((w3d) obj2).a((String) obj);
                 return;
             case 28:
-                ((c) obj3).q.put((TL_wallet.walletTransaction) obj, (zmc) obj2);
+                ((c) obj3).q.put((TL_wallet.walletTransaction) obj, (cnc) obj2);
                 return;
             default:
-                w85 w85Var = (w85) obj3;
-                v3d v3dVar = (v3d) obj2;
+                y85 y85Var = (y85) obj3;
+                x3d x3dVar = (x3d) obj2;
                 String str2 = (String) obj;
                 if (str2 == null) {
                     c.S("prepare disable backup: done!");
-                    v3dVar.a(w85Var, null);
+                    x3dVar.a(y85Var, null);
                     return;
                 } else {
-                    w85Var.close();
+                    y85Var.close();
                     c.m("prepare disable backup, failed to save secret phrase to local storage: ".concat(str2));
-                    v3dVar.a(null, str2);
+                    x3dVar.a(null, str2);
                     return;
                 }
         }

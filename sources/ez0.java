@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ez0 {
     private final Path A;
@@ -33,7 +33,7 @@ public final class ez0 {
     public final Paint i;
     public final Paint j;
     public int k;
-    public final xv9 l;
+    public final zv9 l;
     public int m;
     public final int n;
     public boolean o;
@@ -42,8 +42,8 @@ public final class ez0 {
     public final Bitmap r;
     public final Drawable s;
     public int t;
-    public final vub u;
-    public vub v;
+    public final xub u;
+    public xub v;
     public float w;
     public final float[] x;
     private final Path y;
@@ -55,7 +55,7 @@ public final class ez0 {
         Paint paint = new Paint(1);
         this.i = paint;
         this.j = new Paint(3);
-        xv9 c0 = eyb.c0(822083583, 1, -1);
+        zv9 c0 = gyb.c0(822083583, 1, -1);
         this.l = c0;
         this.t = -1;
         this.x = new float[8];
@@ -76,7 +76,7 @@ public final class ez0 {
         this.r = gz0Var.F;
         String b = gz0Var.b();
         textPaint = hz0.getTextPaint();
-        this.u = new vub(ry3.m(b, textPaint.getFontMetricsInt(), false, null, 0), 17.0f, bm.o());
+        this.u = new xub(ry3.m(b, textPaint.getFontMetricsInt(), false, null, 0), 17.0f, bm.o());
         int i = gz0Var.q;
         this.n = i;
         this.p = bm.B(i) < 0.721f;
@@ -110,7 +110,7 @@ public final class ez0 {
         paint.setColor(f5);
         float f6 = f2 * 255.0f;
         paint.setAlpha((int) f6);
-        paint.setShadowLayer(bm.M(2.33f), 0.0f, bm.M(1.0f), eyb.p1(f2, TLObject.FLAG_28));
+        paint.setShadowLayer(bm.M(2.33f), 0.0f, bm.M(1.0f), gyb.p1(f2, TLObject.FLAG_28));
         float[] fArr = this.x;
         fArr[3] = f;
         fArr[2] = f;
@@ -131,7 +131,7 @@ public final class ez0 {
         } else {
             canvas.save();
             canvas.clipPath(this.y);
-            int p1 = eyb.p1(0.07f * f2 * this.w, bm.B(f5) > 0.721f ? -16777216 : -1);
+            int p1 = gyb.p1(0.07f * f2 * this.w, bm.B(f5) > 0.721f ? -16777216 : -1);
             Paint paint2 = this.h;
             paint2.setColor(p1);
             float f8 = rectF.left;
@@ -153,13 +153,13 @@ public final class ez0 {
         int i3 = -bm.M(25.0f);
         int M2 = bm.M(25.0f) + bm.M(25.0f);
         int M3 = bm.M(25.0f);
-        xv9 xv9Var = this.l;
-        xv9Var.setBounds(M, i3, M2, M3);
+        zv9 zv9Var = this.l;
+        zv9Var.setBounds(M, i3, M2, M3);
         if (this.k != f11) {
             this.k = f11;
-            eyb.F1(xv9Var, f11, false);
+            gyb.F1(zv9Var, f11, false);
         }
-        xv9Var.draw(canvas);
+        zv9Var.draw(canvas);
         canvas.restore();
         canvas.save();
         canvas.translate(rectF.left + bm.M(18.0f), rectF.centerY() - bm.M(6.0f));
@@ -204,23 +204,23 @@ public final class ez0 {
                 i2 = intrinsicHeight - bm.M(2.0f);
             }
         }
-        vub vubVar = this.v;
-        if (vubVar != null) {
-            vubVar.p = (int) ((rectF.width() - bm.M(100.0f)) - r6);
+        xub xubVar = this.v;
+        if (xubVar != null) {
+            xubVar.p = (int) ((rectF.width() - bm.M(100.0f)) - r6);
             f4 = 1.0f;
-            vubVar.c(rectF.left + bm.M(60.0f) + i2, rectF.centerY(), jo4.y(1.0f, this.w, f2, f3), f10, canvas);
+            xubVar.c(rectF.left + bm.M(60.0f) + i2, rectF.centerY(), jo4.y(1.0f, this.w, f2, f3), f10, canvas);
         } else {
             f4 = 1.0f;
         }
         float width2 = rectF.width() - bm.M(100.0f);
-        vub vubVar2 = this.u;
-        vubVar2.p = (int) (width2 - r6);
+        xub xubVar2 = this.u;
+        xubVar2.p = (int) (width2 - r6);
         float M6 = rectF.left + bm.M(60.0f) + i2;
         float centerY = rectF.centerY();
         if (this.v != null) {
             f4 = this.w;
         }
-        vubVar2.c(M6, centerY, f3 * f4 * f2, f10, canvas);
+        xubVar2.c(M6, centerY, f3 * f4 * f2, f10, canvas);
     }
 
     public final float b() {

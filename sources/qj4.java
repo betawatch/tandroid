@@ -7,7 +7,7 @@ import android.view.Surface;
 import java.nio.Buffer;
 import java.nio.FloatBuffer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qj4 implements Runnable {
     public final /* synthetic */ byte a;
@@ -112,11 +112,11 @@ public final /* synthetic */ class qj4 implements Runnable {
                 }
                 break;
             default:
-                f3c f3cVar = sj4Var.c0;
+                h3c h3cVar = sj4Var.c0;
                 SurfaceTexture surfaceTexture = sj4Var.x;
-                voc vocVar = (voc) f3cVar.b;
-                if (vocVar.a != null) {
-                    vocVar.a.x0(new Surface(surfaceTexture));
+                xoc xocVar = (xoc) h3cVar.b;
+                if (xocVar.a != null) {
+                    xocVar.a.x0(new Surface(surfaceTexture));
                     break;
                 }
                 break;

@@ -17,7 +17,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ol0 {
     public static int A;
@@ -77,10 +77,10 @@ public final class ol0 {
         sb.append("_");
         sb.append(i2);
         sb.append(z2 ? "_nolimit" : " ");
-        File file3 = new File(file2, o40.l(sb, i3 != 0 ? qs9.j(i3, "_fitz") : "", ".pcache2"));
+        File file3 = new File(file2, o40.l(sb, i3 != 0 ? ss9.j(i3, "_fitz") : "", ".pcache2"));
         this.m = file3;
         this.f = i < bm.M(60.0f) && i2 < bm.M(60.0f);
-        if (hoa.o() < 2) {
+        if (joa.o() < 2) {
             this.k = false;
             this.q = false;
             return;
@@ -158,7 +158,7 @@ public final class ol0 {
         A = i;
         if (i <= 0) {
             A = 0;
-            eb9.U0.postRunnable(new vc((byte) 9));
+            gb9.U0.postRunnable(new vc((byte) 9));
         }
     }
 
@@ -231,7 +231,7 @@ public final class ol0 {
         RandomAccessFile randomAccessFile;
         kq kqVar;
         Bitmap[] bitmapArr;
-        qu5[] qu5VarArr;
+        su5[] su5VarArr;
         ArrayList arrayList;
         CountDownLatch[] countDownLatchArr;
         AtomicBoolean atomicBoolean;
@@ -265,7 +265,7 @@ public final class ol0 {
                                     kqVar.a(this.c, this.b);
                                     kq kqVar2 = B;
                                     bitmapArr = (Bitmap[]) kqVar2.d;
-                                    qu5VarArr = (qu5[]) kqVar2.c;
+                                    su5VarArr = (su5[]) kqVar2.c;
                                     CountDownLatch[] countDownLatchArr3 = new CountDownLatch[y];
                                     arrayList = new ArrayList();
                                     countDownLatchArr = countDownLatchArr3;
@@ -359,8 +359,8 @@ public final class ol0 {
                         try {
                             Bitmap bitmap = bitmapArr[i];
                             try {
-                                qu5 qu5Var = qu5VarArr[i];
-                                if (bitmap == null || bitmap.isRecycled() || qu5Var == null) {
+                                su5 su5Var = su5VarArr[i];
+                                if (bitmap == null || bitmap.isRecycled() || su5Var == null) {
                                     countDownLatchArr2 = countDownLatchArr4;
                                     atomicBoolean.set(true);
                                 } else {
@@ -376,7 +376,7 @@ public final class ol0 {
                                         try {
                                             CountDownLatch countDownLatch2 = new CountDownLatch(1);
                                             countDownLatchArr2[i] = countDownLatch2;
-                                            z.execute(new kl0(this, atomicBoolean, bitmap, qu5Var, i22, randomAccessFile, arrayList, countDownLatch2));
+                                            z.execute(new kl0(this, atomicBoolean, bitmap, su5Var, i22, randomAccessFile, arrayList, countDownLatch2));
                                             int i3 = i + 1;
                                             i22++;
                                             i = i3 >= y ? 0 : i3;
@@ -427,7 +427,7 @@ public final class ol0 {
                 kqVar.a(this.c, this.b);
                 kq kqVar22 = B;
                 bitmapArr = (Bitmap[]) kqVar22.d;
-                qu5VarArr = (qu5[]) kqVar22.c;
+                su5VarArr = (su5[]) kqVar22.c;
                 CountDownLatch[] countDownLatchArr32 = new CountDownLatch[y];
                 arrayList = new ArrayList();
                 countDownLatchArr = countDownLatchArr32;

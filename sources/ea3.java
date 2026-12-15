@@ -3,29 +3,29 @@
 import android.content.Context;
 import android.net.Uri;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ea3 implements il0 {
-    public static final rpb d = zaf.a(new u50((byte) 1));
-    public final qn7 a;
-    public final v37 b;
+    public static final tpb d = bbf.a(new u50((byte) 1));
+    public final sn7 a;
+    public final x37 b;
     public final int c;
 
     public ea3(qd qdVar) {
-        this.b = new v37((Context) qdVar.c, (byte) 19);
-        qn7 qn7Var = (qn7) d.get();
-        qn7Var.getClass();
-        this.a = qn7Var;
+        this.b = new x37((Context) qdVar.c, (byte) 19);
+        sn7 sn7Var = (sn7) d.get();
+        sn7Var.getClass();
+        this.a = sn7Var;
         this.c = qdVar.b;
     }
 
     @Override // il0
-    public final oe6 H(tz6 tz6Var) {
-        byte[] bArr = tz6Var.k;
+    public final qe6 H(vz6 vz6Var) {
+        byte[] bArr = vz6Var.k;
         if (bArr != null) {
             return N(bArr);
         }
-        Uri uri = tz6Var.n;
+        Uri uri = vz6Var.n;
         if (uri == null) {
             return null;
         }
@@ -33,7 +33,7 @@ public final class ea3 implements il0 {
     }
 
     @Override // il0
-    public final oe6 N(byte[] bArr) {
+    public final qe6 N(byte[] bArr) {
         return this.a.a(new da3(this, bArr, (byte) 0));
     }
 }

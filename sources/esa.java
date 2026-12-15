@@ -1,223 +1,180 @@
 // default package
 
 import android.content.Context;
-import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class esa extends mf9 {
+public final class esa extends fg9 {
     public final Context c;
-    public final byte d;
-    public boolean e;
-    public final /* synthetic */ rsa f;
+    public final n2a d;
+    public boolean h;
+    public wpa s;
+    public final /* synthetic */ tsa y;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final bfa n = new bfa(this, 12);
+    public final zg9 r = new zg9();
+    public final b16 w = new b16(new z20(this, 7));
+    public final HashSet x = new HashSet();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public esa(rsa rsaVar, Context context, int i) {
-        this.f = rsaVar;
+    public esa(tsa tsaVar, Context context) {
+        this.y = tsaVar;
         this.c = context;
-        this.d = i;
+        n2a F1 = tsaVar.y1.getMessagesController().F1();
+        this.d = F1;
+        if (tsaVar.k0()) {
+            F1.g(false);
+        }
+        C(true);
+        F(false);
     }
 
-    @Override // dg9
-    public final boolean D(fh9 fh9Var) {
+    @Override // fg9
+    public final boolean D(hh9 hh9Var) {
         return true;
     }
 
-    @Override // mf9
-    public final String F(int i) {
-        ArrayList arrayList = this.f.w1[this.d].e;
-        if (arrayList.isEmpty()) {
-            return "";
-        }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (i <= ((rra) arrayList.get(i2)).b) {
-                return ((rra) arrayList.get(i2)).a;
-            }
-        }
-        return ((rra) o40.h(1, arrayList)).a;
-    }
-
-    @Override // mf9
-    public final void G(eg9 eg9Var, float f, int[] iArr) {
-        int measuredHeight = eg9Var.getChildAt(0).getMeasuredHeight();
-        float e = f * ((e() * measuredHeight) - (eg9Var.getMeasuredHeight() - eg9Var.getPaddingTop()));
-        iArr[0] = (int) (e / measuredHeight);
-        iArr[1] = ((int) e) % measuredHeight;
-    }
-
-    @Override // mf9
-    public final void J(eg9 eg9Var) {
-        if (this.e) {
-            this.e = false;
+    public final void E(View view) {
+        ArrayList arrayList;
+        m2a m2aVar;
+        if (view instanceof ki3) {
+            ki3 ki3Var = (ki3) view;
+            long dialogId = ki3Var.getDialogId();
             int i = 0;
-            for (int i2 = 0; i2 < eg9Var.getChildCount() && (i = rsa.S(eg9Var.getChildAt(i2))) == 0; i2++) {
-            }
-            if (i == 0) {
-                this.f.N(this.d, eg9Var, true);
-            }
-        }
-    }
-
-    @Override // mf9
-    public final void K() {
-        this.e = true;
-        lra R = this.f.R(this.d);
-        if (R != null) {
-            rsa.q1(R, null, false);
-        }
-    }
-
-    @Override // jg9
-    public final int b() {
-        gsa[] gsaVarArr = this.f.w1;
-        byte b = this.d;
-        gsa gsaVar = gsaVarArr[b];
-        if (gsaVar.o) {
-            return gsaVar.e();
-        }
-        if (gsaVar.a.size() == 0 && !gsaVarArr[b].g) {
-            return 1;
-        }
-        if (gsaVarArr[b].a.size() == 0) {
-            gsa gsaVar2 = gsaVarArr[b];
-            boolean[] zArr = gsaVar2.i;
-            if ((!zArr[0] || !zArr[1]) && gsaVar2.l) {
-                return 0;
-            }
-        }
-        if (gsaVarArr[b].e() != 0) {
-            return Math.max(gsaVarArr[b].e(), gsaVarArr[b].c().size() + gsaVarArr[b].d());
-        }
-        int size = gsaVarArr[b].c().size() + gsaVarArr[b].d();
-        if (size == 0) {
-            return size;
-        }
-        gsa gsaVar3 = gsaVarArr[b];
-        boolean[] zArr2 = gsaVar3.i;
-        if (zArr2[0] && zArr2[1]) {
-            return size;
-        }
-        boolean z = gsaVar3.r;
-        if ((z ? gsaVar3.u : gsaVar3.n) != 0) {
-            return (z ? gsaVar3.u : gsaVar3.n) + size;
-        }
-        return size + 1;
-    }
-
-    @Override // jg9
-    public final int d(int i) {
-        gsa[] gsaVarArr = this.f.w1;
-        byte b = this.d;
-        if (gsaVarArr[b].c.size() == 0 && !gsaVarArr[b].g) {
-            return 9;
-        }
-        gsa gsaVar = gsaVarArr[b];
-        int i2 = gsaVar.m;
-        if (i < i2 || i >= gsaVar.a.size() + i2) {
-            return 8;
-        }
-        return (b == 2 || b == 4) ? 10 : 7;
-    }
-
-    @Override // jg9
-    public final int e() {
-        return this.f.w1[this.d].e();
-    }
-
-    @Override // jg9
-    public final void t(fh9 fh9Var, int i) {
-        rsa rsaVar = this.f;
-        long j = rsaVar.m1;
-        SparseArray[] sparseArrayArr = rsaVar.c1;
-        gsa gsaVar = rsaVar.w1[this.d];
-        ArrayList arrayList = gsaVar.a;
-        int i2 = fh9Var.f;
-        View view = fh9Var.a;
-        if (i2 == 7) {
-            if (view instanceof joa) {
-                joa joaVar = (joa) view;
-                bb7 bb7Var = (bb7) arrayList.get(i - gsaVar.m);
-                joaVar.c(bb7Var, i != arrayList.size() - 1);
-                if (rsaVar.F1) {
-                    joaVar.b(sparseArrayArr[(bb7.B0(bb7Var.k) > j ? 1 : (bb7.B0(bb7Var.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(bb7Var.f1()) >= 0, !rsaVar.e1);
-                    return;
+            while (true) {
+                arrayList = this.f;
+                if (i >= arrayList.size()) {
+                    m2aVar = null;
+                    break;
                 } else {
-                    joaVar.b(false, !rsaVar.e1);
-                    return;
+                    if (((m2a) arrayList.get(i)).a == dialogId) {
+                        m2aVar = (m2a) arrayList.get(i);
+                        break;
+                    }
+                    i++;
                 }
             }
-            return;
-        }
-        if (i2 == 10 && (view instanceof foa)) {
-            foa foaVar = (foa) view;
-            bb7 bb7Var2 = (bb7) arrayList.get(i - gsaVar.m);
-            foaVar.f(bb7Var2, i != arrayList.size() - 1);
-            if (rsaVar.F1) {
-                foaVar.e(sparseArrayArr[(bb7.B0(bb7Var2.k) > j ? 1 : (bb7.B0(bb7Var2.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(bb7Var2.f1()) >= 0, !rsaVar.e1);
+            if (m2aVar == null) {
+                return;
+            }
+            Long valueOf = Long.valueOf(m2aVar.a);
+            HashSet hashSet = this.x;
+            boolean contains = hashSet.contains(valueOf);
+            long j = m2aVar.a;
+            tsa tsaVar = this.y;
+            if (contains) {
+                hashSet.remove(Long.valueOf(j));
+                if (hashSet.size() <= 0 && tsaVar.F1) {
+                    tsaVar.p1(false);
+                }
             } else {
-                foaVar.e(false, !rsaVar.e1);
-            }
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View tk4Var;
-        rsa rsaVar = this.f;
-        ro4 ro4Var = rsaVar.E;
-        ArrayList arrayList = rsaVar.J0;
-        ayb aybVar = rsaVar.I1;
-        Context context = this.c;
-        if (i != 7) {
-            byte b = 2;
-            byte b2 = this.d;
-            if (i == 8) {
-                ro4 ro4Var2 = new ro4(context, aybVar);
-                if (b2 == 2) {
-                    ro4Var2.setViewType(4);
-                } else {
-                    ro4Var2.setViewType(3);
-                }
-                ro4Var2.x = false;
-                ro4Var2.setIsSingleCell(true);
-                ro4Var2.setGlobalGradientView(ro4Var);
-                view = ro4Var2;
-            } else {
-                if (i == 9) {
-                    wi H = rsa.H(b2, rsaVar.m1, aybVar, context);
-                    H.setLayoutParams(new rg9(-1, -1));
-                    return new of9(H);
-                }
-                if (b2 != 4 || arrayList.isEmpty()) {
-                    tk4Var = new tk4(this, context, aybVar, b);
-                } else {
-                    View view2 = (View) arrayList.get(0);
-                    arrayList.remove(0);
-                    ViewGroup viewGroup2 = (ViewGroup) view2.getParent();
-                    tk4Var = view2;
-                    if (viewGroup2 != null) {
-                        viewGroup2.removeView(view2);
-                        tk4Var = view2;
+                hashSet.add(Long.valueOf(j));
+                if (hashSet.size() > 0 && !tsaVar.F1) {
+                    tsaVar.p1(true);
+                    t7 t7Var = tsaVar.x0;
+                    if (t7Var != null) {
+                        t7Var.setVisibility(8);
+                    }
+                    t7 t7Var2 = tsaVar.w0;
+                    if (t7Var2 != null) {
+                        t7Var2.setVisibility(8);
                     }
                 }
-                foa foaVar = (foa) tk4Var;
-                foaVar.setGlobalGradientView(ro4Var);
-                view = tk4Var;
-                if (b2 == 4) {
-                    rsaVar.K0.add(foaVar);
-                    view = tk4Var;
+            }
+            tsaVar.n1(hashSet.size(), true);
+            boolean z = hashSet.size() > 0;
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                long longValue = ((Long) it.next()).longValue();
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= arrayList.size()) {
+                        break;
+                    }
+                    m2a m2aVar2 = (m2a) arrayList.get(i2);
+                    if (m2aVar2.a != longValue) {
+                        i2++;
+                    } else if (!m2aVar2.b) {
+                        z = false;
+                    }
+                }
+                if (!z) {
+                    break;
                 }
             }
-        } else {
-            joa joaVar = new joa(0, aybVar, context);
-            joaVar.setGlobalGradientView(ro4Var);
-            view = joaVar;
+            t7 t7Var3 = tsaVar.y0;
+            if (t7Var3 != null) {
+                t7Var3.setVisibility(z ? 8 : 0);
+            }
+            t7 t7Var4 = tsaVar.z0;
+            if (t7Var4 != null) {
+                t7Var4.setVisibility(z ? 0 : 8);
+            }
+            ki3Var.c0(hashSet.contains(Long.valueOf(m2aVar.a)), true);
         }
-        return e37.h(view, view, -1, -2);
+    }
+
+    public final void F(boolean z) {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        ArrayList arrayList2 = this.f;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        arrayList2.addAll(this.d.j);
+        if (z) {
+            f();
+        }
+    }
+
+    @Override // lg9
+    public final int b() {
+        return this.f.size();
+    }
+
+    @Override // lg9
+    public final long c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.f;
+            if (i < arrayList.size()) {
+                return ((m2a) arrayList.get(i)).a;
+            }
+        }
+        return i;
+    }
+
+    @Override // lg9
+    public final int d(int i) {
+        return 13;
+    }
+
+    @Override // lg9
+    public final void t(hh9 hh9Var, int i) {
+        View view = hh9Var.a;
+        if (view instanceof ki3) {
+            ki3 ki3Var = (ki3) view;
+            ArrayList arrayList = this.f;
+            m2a m2aVar = (m2a) arrayList.get(i);
+            ki3Var.d0(m2aVar.a, m2aVar.d, m2aVar.c(), false, false);
+            ki3Var.s0 = true;
+            ki3Var.c0(this.x.contains(Long.valueOf(m2aVar.a)), false);
+            ki3Var.s2 = i + 1 < arrayList.size();
+        }
+    }
+
+    @Override // lg9
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        tsa tsaVar = this.y;
+        int currentAccount = tsaVar.y1.getCurrentAccount();
+        cyb cybVar = tsaVar.I1;
+        dsa dsaVar = new dsa(this, this.c, currentAccount, cybVar);
+        dsaVar.setDialogCellDelegate(tsaVar);
+        dsaVar.r0 = true;
+        izb.h(gyb.X5, cybVar, dsaVar);
+        return new qf9(dsaVar);
     }
 }

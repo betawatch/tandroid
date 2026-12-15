@@ -1,20 +1,61 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import android.widget.Toast;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ska extends k19 {
-    public final /* synthetic */ ala H;
+public final /* synthetic */ class ska implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cla b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ska(ala alaVar, ala alaVar2, Context context) {
-        super(alaVar2, context);
-        this.H = alaVar;
+    public /* synthetic */ ska(cla claVar, byte b) {
+        this.a = b;
+        this.b = claVar;
     }
 
-    @Override // jg9
-    public final void f() {
-        this.H.c.h3.O(true);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        cla claVar = this.b;
+        switch (b) {
+            case 0:
+                v11.u(claVar.getParentActivity(), claVar.getMessagesController().n4.x2.f);
+                claVar.getMessagesController().w4(0L, "PREMIUM_GRACE");
+                break;
+            case 1:
+                claVar.getClass();
+                claVar.presentFragment(new x8(3));
+                break;
+            case 2:
+                claVar.getMessagesController().w4(0L, "VALIDATE_PHONE_NUMBER");
+                break;
+            case 3:
+                claVar.getClass();
+                claVar.presentFragment(new xhc(8, null));
+                break;
+            case 4:
+                claVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                break;
+            case 5:
+                claVar.e0();
+                break;
+            default:
+                int i = claVar.R + 1;
+                claVar.R = i;
+                if (i >= 2) {
+                    claVar.presentFragment(new fc3());
+                    break;
+                } else {
+                    boolean z = o21.a;
+                    try {
+                        Toast.makeText(claVar.getParentActivity(), ki6.M0(2131751584, null), 0).show();
+                        break;
+                    } catch (Exception e) {
+                        cg4.g(e, true);
+                        return;
+                    }
+                }
+        }
     }
 }

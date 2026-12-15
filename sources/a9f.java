@@ -1,47 +1,55 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.util.Log;
+import android.util.LongSparseArray;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class a9f {
-    public static s8f a(Object obj, Object obj2) {
-        s8f s8fVar = (s8f) obj;
-        s8f s8fVar2 = (s8f) obj2;
-        if (!s8fVar2.isEmpty()) {
-            if (!s8fVar.a) {
-                if (s8fVar.isEmpty()) {
-                    s8fVar = new s8f();
-                } else {
-                    s8f s8fVar3 = new s8f(s8fVar);
-                    s8fVar3.a = true;
-                    s8fVar = s8fVar3;
+public abstract class a9f {
+    public static Field a;
+    public static boolean b;
+    public static Class c;
+    public static boolean d;
+    public static Field e;
+    public static boolean f;
+    public static Field g;
+    public static boolean h;
+
+    public static void a(Object obj) {
+        LongSparseArray longSparseArray;
+        if (!d) {
+            try {
+                c = Class.forName("android.content.res.ThemedResourceCache");
+            } catch (ClassNotFoundException e2) {
+                Log.e("ResourcesFlusher", "Could not find ThemedResourceCache class", e2);
+            }
+            d = true;
+        }
+        Class cls = c;
+        if (cls != null) {
+            if (!f) {
+                try {
+                    Field declaredField = cls.getDeclaredField("mUnthemedEntries");
+                    e = declaredField;
+                    declaredField.setAccessible(true);
+                } catch (NoSuchFieldException e3) {
+                    Log.e("ResourcesFlusher", "Could not retrieve ThemedResourceCache#mUnthemedEntries field", e3);
+                }
+                f = true;
+            }
+            Field field = e;
+            if (field != null) {
+                try {
+                    longSparseArray = (LongSparseArray) field.get(obj);
+                } catch (IllegalAccessException e4) {
+                    Log.e("ResourcesFlusher", "Could not retrieve value from ThemedResourceCache#mUnthemedEntries", e4);
+                    longSparseArray = null;
+                }
+                if (longSparseArray != null) {
+                    wm9.a(longSparseArray);
                 }
             }
-            s8fVar.c();
-            if (!s8fVar2.isEmpty()) {
-                s8fVar.putAll(s8fVar2);
-            }
-        }
-        return s8fVar;
-    }
-
-    public static void b(Object obj, Object obj2) {
-        s8f s8fVar = (s8f) obj;
-        if (obj2 != null) {
-            pfc.e();
-            return;
-        }
-        if (s8fVar.isEmpty()) {
-            return;
-        }
-        Iterator it = s8fVar.entrySet().iterator();
-        if (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
-            entry.getKey();
-            entry.getValue();
-            throw new NoSuchMethodError();
         }
     }
 }

@@ -5,7 +5,7 @@ import java.io.PrintWriter;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class te0 implements fu4 {
     public final ArrayList a;
@@ -111,12 +111,12 @@ public final class te0 implements fu4 {
 
     public final int e(boolean z, boolean z2) {
         if (this.r) {
-            trb.b("commit already called");
+            vrb.b("commit already called");
             return 0;
         }
         if (iu4.K(2)) {
             Log.v("FragmentManager", "Commit: " + this);
-            PrintWriter printWriter = new PrintWriter(new al6());
+            PrintWriter printWriter = new PrintWriter(new cl6());
             g("  ", printWriter, true);
             printWriter.close();
         }
@@ -150,7 +150,7 @@ public final class te0 implements fu4 {
                 StringBuilder sb = new StringBuilder("Can't change tag of fragment ");
                 sb.append(et4Var);
                 sb.append(": was ");
-                trb.b(e37.o(et4Var.Q, " now ", str, sb));
+                vrb.b(g37.o(et4Var.Q, " now ", str, sb));
                 return;
             }
             et4Var.Q = str;

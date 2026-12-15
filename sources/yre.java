@@ -1,17 +1,13 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class yre {
-    public static final yre d = new yre(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public yre c;
+public abstract class yre {
+    public static final /* synthetic */ int a = 0;
 
-    public yre(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    static {
+        Logger.getLogger(yre.class.getName());
     }
 }

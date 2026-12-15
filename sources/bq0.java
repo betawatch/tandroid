@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class bq0 extends g4e {
+public final class bq0 extends i4e {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -11,7 +11,7 @@ public final class bq0 extends g4e {
         this.b = obj;
     }
 
-    @Override // g4e
+    @Override // i4e
     public final void a(int i, CharSequence charSequence) {
         byte b = this.a;
         Object obj = this.b;
@@ -28,12 +28,12 @@ public final class bq0 extends g4e {
                 break;
             default:
                 cg4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
-                ((u78) obj).o(true);
+                ((w78) obj).o(true);
                 break;
         }
     }
 
-    @Override // g4e
+    @Override // i4e
     public final void b() {
         switch (this.a) {
             case 0:
@@ -41,12 +41,12 @@ public final class bq0 extends g4e {
                 break;
             default:
                 cg4.b("PasscodeView onAuthenticationFailed");
-                ((u78) this.b).o(true);
+                ((w78) this.b).o(true);
                 break;
         }
     }
 
-    @Override // g4e
+    @Override // i4e
     public final void c(qk0 qk0Var) {
         byte b = this.a;
         Object obj = this.b;
@@ -63,7 +63,7 @@ public final class bq0 extends g4e {
                 break;
             default:
                 cg4.b("PasscodeView onAuthenticationSucceeded");
-                ((u78) obj).n(true);
+                ((w78) obj).n(true);
                 break;
         }
     }

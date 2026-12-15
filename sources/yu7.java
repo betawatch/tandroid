@@ -1,25 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class yu7 extends pk6 implements rv5 {
-    @Override // pk6
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // rv5
-    public final boolean isActive() {
-        return true;
-    }
-
-    @Override // pk6
-    public final String toString() {
-        return super.toString();
-    }
-
-    @Override // rv5
-    public final yu7 b() {
-        return this;
+public final class yu7 extends rz4 {
+    public yu7(CharSequence charSequence) {
+        super(charSequence, "android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL");
     }
 }

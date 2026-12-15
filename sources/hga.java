@@ -4,19 +4,19 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
 public final class hga implements RequestDelegate {
-    public final /* synthetic */ TLRPC.TL_messages_startHistoryImport a;
-    public final /* synthetic */ iga b;
+    public final /* synthetic */ TLRPC.TL_messages_initHistoryImport a;
+    public final /* synthetic */ kga b;
 
-    public hga(iga igaVar, TLRPC.TL_messages_startHistoryImport tL_messages_startHistoryImport) {
-        this.b = igaVar;
-        this.a = tL_messages_startHistoryImport;
+    public hga(kga kgaVar, TLRPC.TL_messages_initHistoryImport tL_messages_initHistoryImport) {
+        this.b = kgaVar;
+        this.a = tL_messages_initHistoryImport;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        bm.f3(new fq9((Object) this, (Object) tL_error, (Object) this.a, (byte) 18));
+        bm.f3(new iy8((Object) this, (Object) tLObject, (Object) this.a, (Object) tL_error, (byte) 19));
     }
 }

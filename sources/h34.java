@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class h34 implements nsc {
+public final class h34 implements psc {
     public final /* synthetic */ boolean a;
     public final /* synthetic */ p54 b;
 
@@ -11,7 +11,7 @@ public final class h34 implements nsc {
         this.a = z;
     }
 
-    @Override // nsc
+    @Override // psc
     public final void a(int i) {
         p54 p54Var = this.b;
         e34 e34Var = p54Var.h;
@@ -21,7 +21,7 @@ public final class h34 implements nsc {
             int i2 = currentItem == 2 ? 1 : currentItem == 1 ? 2 : 0;
             if (p54Var.B1 != i2) {
                 p54Var.B1 = i2;
-                mj7.d1().edit().putInt("selected_page", i2).commit();
+                oj7.d1().edit().putInt("selected_page", i2).commit();
             }
         }
         p54Var.L(i == 0, true);
@@ -53,7 +53,7 @@ public final class h34 implements nsc {
         }
     }
 
-    @Override // nsc
+    @Override // psc
     public final void b(float f, int i, int i2) {
         p54 p54Var = this.b;
         d54 d54Var = p54Var.H0;
@@ -128,7 +128,7 @@ public final class h34 implements nsc {
         p54Var.Z();
     }
 
-    @Override // nsc
+    @Override // psc
     public final void c(int i) {
     }
 }

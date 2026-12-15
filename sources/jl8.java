@@ -1,101 +1,86 @@
 // default package
 
-import android.media.MediaExtractor;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.camera.Size;
-import org.telegram.ui.Components.AnimatedFileNative;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.webkit.CookieManager;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class jl8 implements Runnable {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ PhotoViewer d;
+public final class jl8 extends mm8 {
+    public final Rect N;
+    public final /* synthetic */ PhotoViewer O;
 
-    public jl8(PhotoViewer photoViewer, String str, long j, int i) {
-        this.d = photoViewer;
-        this.a = str;
-        this.b = j;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jl8(PhotoViewer photoViewer, PhotoViewer photoViewer2, Context context, c8 c8Var) {
+        super(context);
+        this.O = photoViewer;
+        this.a = ilc.t0;
+        this.w = new ArrayList();
+        this.M = new il8(this, (byte) 7);
+        this.b = photoViewer2;
+        this.r = c8Var;
+        gy3 gy3Var = new gy3(this, context, context, (byte) 1);
+        this.f = gy3Var;
+        gy3Var.getSettings().setJavaScriptEnabled(true);
+        gy3Var.getSettings().setDomStorageEnabled(true);
+        gy3Var.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        gy3Var.getSettings().setMixedContentMode(0);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(gy3Var, true);
+        gy3Var.setWebViewClient(new pv(this, (byte) 2));
+        addView(gy3Var, l3f.e(-1, -1, 51));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.c = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(17);
+        linearLayout.setVisibility(8);
+        addView(linearLayout, l3f.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 16.0f);
+        izb.X(textView, gyb.s6, null);
+        textView.setGravity(17);
+        linearLayout.addView(textView, l3f.r(-2, -2, 1));
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 16.0f);
+        int i = gyb.h6;
+        izb.X(textView2, i, null);
+        textView2.setPadding(bm.M(12.0f), bm.M(8.0f), bm.M(12.0f), bm.M(8.0f));
+        int i2 = yxb.a;
+        textView2.setBackground(yxb.d(0, yxb.b(gyb.v0(null, i, false)), 12.0f));
+        textView2.setVisibility(8);
+        linearLayout.addView(textView2, l3f.t(-2, -2, 1, 0, 8, 0, 0));
+        wb wbVar = new wb((byte) 28, context, this);
+        this.h = wbVar;
+        wbVar.setBackgroundColor(-16777216);
+        wbVar.setVisibility(4);
+        addView(wbVar, l3f.c(-1.0f, -1));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.n = radialProgressView;
+        radialProgressView.setVisibility(4);
+        addView(radialProgressView, l3f.e(-2, -2, 17));
+        this.N = new Rect();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        if (this.d.E8 == this) {
-            int B = MediaController.B(this.a);
-            int[] iArr = new int[11];
-            AnimatedFileNative.d(this.a, iArr, this.b);
-            boolean z = false;
-            this.d.r8 = (iArr[0] == 0 || ((iArr[10] != 0) && iArr[9] == 0)) ? false : true;
-            PhotoViewer photoViewer = this.d;
-            if (B == -1) {
-                B = iArr[3];
-            }
-            photoViewer.n8 = B;
-            photoViewer.o8 = B;
-            if (this.d.r8) {
-                PhotoViewer photoViewer2 = this.d;
-                int i = iArr[1];
-                photoViewer2.j8 = i;
-                photoViewer2.l8 = i;
-                PhotoViewer photoViewer3 = this.d;
-                int i2 = iArr[2];
-                photoViewer3.k8 = i2;
-                photoViewer3.m8 = i2;
-                PhotoViewer photoViewer4 = this.d;
-                int max = Math.max(photoViewer4.j8, this.d.k8);
-                if (max > 1280) {
-                    photoViewer4.g8 = 4;
-                } else if (max > 854) {
-                    photoViewer4.g8 = 3;
-                } else if (max > 640) {
-                    photoViewer4.g8 = 2;
-                } else {
-                    photoViewer4.g8 = 1;
-                }
-                PhotoViewer photoViewer5 = this.d;
-                int i3 = this.c;
-                if (i3 == -1) {
-                    i3 = photoViewer5.E1();
-                }
-                photoViewer5.f8 = i3;
-                PhotoViewer photoViewer6 = this.d;
-                if (photoViewer6.n8 != 0 && photoViewer6.d2 != 1) {
-                    Size h = photoViewer6.h();
-                    if (h.getWidth() == photoViewer6.j8 && h.getHeight() == photoViewer6.k8) {
-                        MediaController.r(h.getWidth(), h.getHeight(), photoViewer6.o8, false);
-                    } else {
-                        MediaController.r(h.getWidth(), h.getHeight(), MediaController.O(photoViewer6.k8, photoViewer6.j8, photoViewer6.o8, h.getHeight(), h.getWidth()), false);
-                    }
-                }
-                PhotoViewer photoViewer7 = this.d;
-                String str = this.a;
-                MediaExtractor mediaExtractor = new MediaExtractor();
-                try {
-                    try {
-                        mediaExtractor.setDataSource(str);
-                        int s = MediaController.s(mediaExtractor, false);
-                        if (s >= 0) {
-                            if (mediaExtractor.getTrackFormat(s).getString("mime").equals("video/avc")) {
-                                z = true;
-                            }
-                        }
-                    } catch (Exception e) {
-                        cg4.g(e, true);
-                    }
-                    mediaExtractor.release();
-                    photoViewer7.s8 = z;
-                } catch (Throwable th) {
-                    mediaExtractor.release();
-                    throw th;
-                }
-            }
-            if (this.d.E8 != this) {
-                return;
-            }
-            bm.f3(new va8(this, this, iArr, (byte) 10));
+    public final void j(Canvas canvas, int i, int i2) {
+        Bitmap n = this.O.B4.n();
+        if (n != null) {
+            float min = Math.min(i / n.getWidth(), i2 / n.getHeight());
+            int width = (int) (n.getWidth() * min);
+            int height = (int) (n.getHeight() * min);
+            int i3 = (i2 - height) / 2;
+            int i4 = (i - width) / 2;
+            Rect rect = this.N;
+            rect.set(i4, i3, width + i4, height + i3);
+            canvas.drawBitmap(n, (Rect) null, rect, (Paint) null);
         }
     }
 }

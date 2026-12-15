@@ -8,23 +8,23 @@ import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class CrashlyticsRegistrar implements ComponentRegistrar {
     public static final /* synthetic */ int d = 0;
-    public final n99 a = new n99(xe0.class, ExecutorService.class);
-    public final n99 b = new n99(yl0.class, ExecutorService.class);
-    public final n99 c = new n99(ca6.class, ExecutorService.class);
+    public final p99 a = new p99(xe0.class, ExecutorService.class);
+    public final p99 b = new p99(yl0.class, ExecutorService.class);
+    public final p99 c = new p99(ea6.class, ExecutorService.class);
 
     static {
         Map map = mn4.b;
-        pja pjaVar = pja.a;
-        if (map.containsKey(pjaVar)) {
-            Log.d("FirebaseSessions", "Dependency " + pjaVar + " already added.");
+        rja rjaVar = rja.a;
+        if (map.containsKey(rjaVar)) {
+            Log.d("FirebaseSessions", "Dependency " + rjaVar + " already added.");
             return;
         }
-        map.put(pjaVar, new kn4(new CountDownLatch(1)));
-        Log.d("FirebaseSessions", "Dependency to " + pjaVar + " added.");
+        map.put(rjaVar, new kn4(new CountDownLatch(1)));
+        Log.d("FirebaseSessions", "Dependency to " + rjaVar + " added.");
     }
 
     @Override // com.google.firebase.components.ComponentRegistrar
@@ -41,6 +41,6 @@ public class CrashlyticsRegistrar implements ComponentRegistrar {
         b.a(new lh3(0, 2, en4.class));
         b.f = new ow2(this, (byte) 3);
         b.c(2);
-        return Arrays.asList(b.b(), r3f.a("fire-cls", "20.1.1"));
+        return Arrays.asList(b.b(), t3f.a("fire-cls", "20.1.1"));
     }
 }

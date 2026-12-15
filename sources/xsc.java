@@ -1,37 +1,21 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class xsc {
-    public void b(View view, int i, int i2) {
-        xb7 xb7Var = (xb7) view;
-        xb7Var.i();
-        xb7Var.l(false);
+public final class xsc extends gtc {
+    public final /* synthetic */ htc v0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xsc(htc htcVar, Context context, boolean z, int i, cyb cybVar) {
+        super(i, cybVar, context, z);
+        this.v0 = htcVar;
     }
 
-    public boolean c(int i) {
-        return false;
-    }
-
-    public abstract View d(int i);
-
-    public abstract int e();
-
-    public CharSequence g(int i) {
-        return "";
-    }
-
-    public int h(int i) {
-        return 0;
-    }
-
-    public void a(ArrayList arrayList) {
-    }
-
-    public int f(int i) {
-        return i;
+    @Override // gtc
+    public final void g(float f, int i, int i2) {
+        super.g(f, i, i2);
+        this.v0.z(f <= 0.5f ? i : i2, i < i2);
     }
 }

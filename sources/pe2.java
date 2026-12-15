@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pe2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -54,14 +54,14 @@ public final /* synthetic */ class pe2 implements Runnable {
                 break;
             case 4:
                 ni2 ni2Var = (ni2) obj;
-                tjc tjcVar = ni2Var.V1;
-                if (tjcVar != null) {
-                    tjcVar.O(true);
+                vjc vjcVar = ni2Var.V1;
+                if (vjcVar != null) {
+                    vjcVar.O(true);
                 }
                 ni2Var.T0(true);
                 break;
             case 5:
-                wi2 wi2Var = (wi2) ((yi9) obj).a;
+                wi2 wi2Var = (wi2) ((aj9) obj).a;
                 wi2Var.c.h3.O(true);
                 wi2Var.h0();
                 break;
@@ -115,7 +115,7 @@ public final /* synthetic */ class pe2 implements Runnable {
                 yt2Var.getClass();
                 sb.append(yt2Var.a);
                 sb.append("_");
-                String k = qs9.k(sb, yt2Var.b ? 1 : 0, ".png");
+                String k = ss9.k(sb, yt2Var.b ? 1 : 0, ".png");
                 HashMap hashMap = ry3.a;
                 try {
                     int i2 = bm.p > 1.0f ? 1 : 2;
@@ -191,7 +191,7 @@ public final /* synthetic */ class pe2 implements Runnable {
                     break;
                 }
             case 22:
-                ((i53) obj).e().M(new oz4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                ((i53) obj).e().M(new qz4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
                 break;
             case 23:
                 l63 l63Var = (l63) obj;
@@ -209,11 +209,11 @@ public final /* synthetic */ class pe2 implements Runnable {
                 if (!(eVar2 instanceof gw1)) {
                     e Q = LaunchActivity.Q();
                     if (Q != null) {
-                        Q.showDialog(new st8(eVar2, 11, false));
+                        Q.showDialog(new ut8(eVar2, 11, false));
                         break;
                     }
                 } else {
-                    eVar2.showDialog(new st8(eVar2, 11, false));
+                    eVar2.showDialog(new ut8(eVar2, 11, false));
                     break;
                 }
                 break;

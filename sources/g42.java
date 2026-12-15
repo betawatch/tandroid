@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class g42 implements m42 {
     public final /* synthetic */ byte a;
@@ -20,10 +20,10 @@ public final /* synthetic */ class g42 implements m42 {
         switch (b) {
             case 0:
                 ArrayList arrayList = yx2Var.e;
-                return !arrayList.isEmpty() ? wf8.g().f((String) arrayList.get(0)) : "";
+                return !arrayList.isEmpty() ? yf8.g().f((String) arrayList.get(0)) : "";
             default:
                 ArrayList arrayList2 = yx2Var.e;
-                return !arrayList2.isEmpty() ? wf8.g().f((String) arrayList2.get(0)) : "";
+                return !arrayList2.isEmpty() ? yf8.g().f((String) arrayList2.get(0)) : "";
         }
     }
 }

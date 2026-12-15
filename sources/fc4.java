@@ -18,22 +18,22 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class fc4 extends FrameLayout implements xxb {
+public final class fc4 extends FrameLayout implements zxb {
     public int E;
     public int F;
     public CharSequence G;
     public int H;
     public float I;
-    public final ayb J;
+    public final cyb J;
     public boolean K;
     public int L;
     public int M;
     public final boolean a;
     public final TextView b;
     public final TextView c;
-    public final a59 d;
+    public final c59 d;
     public final TextView e;
     public TLRPC.StickerSetCovered f;
     public AnimatorSet h;
@@ -44,55 +44,55 @@ public final class fc4 extends FrameLayout implements xxb {
     public final int x;
     public final Paint y;
 
-    public fc4(int i, ayb aybVar, Context context, boolean z, boolean z2) {
+    public fc4(int i, cyb cybVar, Context context, boolean z, boolean z2) {
         super(context);
-        this.x = glc.t0;
+        this.x = ilc.t0;
         this.y = new Paint(1);
         this.a = z2;
-        this.J = aybVar;
+        this.J = cybVar;
         TextView textView = new TextView(context);
         this.b = textView;
-        zu2.s(textView, eyb.Ef, aybVar, 1, 17.0f);
+        zu2.s(textView, gyb.Ef, cybVar, 1, 17.0f);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
         textView.setSingleLine(true);
-        addView(textView, z ? j3f.i(-2.0f, -2.0f, 8388659, i, 8.0f, 40.0f, 0.0f) : j3f.d(-2, -2.0f, 51, i, 8.0f, 40.0f, 0.0f));
+        addView(textView, z ? l3f.i(-2.0f, -2.0f, 8388659, i, 8.0f, 40.0f, 0.0f) : l3f.d(-2, -2.0f, 51, i, 8.0f, 40.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
-        gzb.X(textView2, eyb.If, aybVar);
+        izb.X(textView2, gyb.If, cybVar);
         textView2.setTextSize(1, 13.0f);
         textView2.setEllipsize(truncateAt);
         textView2.setSingleLine(true);
-        addView(textView2, z ? j3f.i(-2.0f, -2.0f, 8388659, i, 30.0f, 100.0f, 0.0f) : j3f.d(-2, -2.0f, 51, i, 30.0f, 100.0f, 0.0f));
+        addView(textView2, z ? l3f.i(-2.0f, -2.0f, 8388659, i, 30.0f, 100.0f, 0.0f) : l3f.d(-2, -2.0f, 51, i, 30.0f, 100.0f, 0.0f));
         if (z2) {
-            a59 a59Var = new a59(context);
-            this.d = a59Var;
-            gzb.X(a59Var, eyb.Bi, aybVar);
-            a59Var.setText(ii6.M0(2131754479, null));
-            addView(a59Var, z ? j3f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f) : j3f.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f));
+            c59 c59Var = new c59(context);
+            this.d = c59Var;
+            izb.X(c59Var, gyb.Bi, cybVar);
+            c59Var.setText(ki6.M0(2131754479, null));
+            addView(c59Var, z ? l3f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f) : l3f.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f));
             TextView textView3 = new TextView(context);
             this.e = textView3;
             textView3.setGravity(17);
-            zu2.s(textView3, eyb.Ai, aybVar, 1, 14.0f);
-            textView3.setText(ii6.M0(2131744415, null));
-            addView(textView3, z ? j3f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f) : j3f.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f));
+            zu2.s(textView3, gyb.Ai, cybVar, 1, 14.0f);
+            textView3.setText(ki6.M0(2131744415, null));
+            addView(textView3, z ? l3f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f) : l3f.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f));
         }
         setWillNotDraw(false);
         updateColors();
     }
 
-    public static void a(ArrayList arrayList, hzb hzbVar) {
-        arrayList.add(new izb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, hzbVar, eyb.wi));
-        arrayList.add(new izb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, hzbVar, eyb.xi));
-        arrayList.add(new izb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, hzbVar, eyb.zi));
-        arrayList.add(new izb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, hzbVar, eyb.k6));
-        arrayList.add(new izb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, hzbVar, eyb.If));
+    public static void a(ArrayList arrayList, jzb jzbVar) {
+        arrayList.add(new kzb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, jzbVar, gyb.wi));
+        arrayList.add(new kzb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, jzbVar, gyb.xi));
+        arrayList.add(new kzb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, jzbVar, gyb.zi));
+        arrayList.add(new kzb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, jzbVar, gyb.k6));
+        arrayList.add(new kzb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, jzbVar, gyb.If));
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.X6));
-        hashSet.add(Integer.valueOf(eyb.Ci));
+        hashSet.add(Integer.valueOf(gyb.X6));
+        hashSet.add(Integer.valueOf(gyb.Ci));
     }
 
     public final void b(boolean z, boolean z2) {
@@ -120,7 +120,7 @@ public final class fc4 extends FrameLayout implements xxb {
         } else if (i2 != 0) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.f.set.title);
             try {
-                fs4 fs4Var = new fs4(eyb.k6, this.J);
+                fs4 fs4Var = new fs4(gyb.k6, this.J);
                 int i3 = this.E;
                 spannableStringBuilder.setSpan(fs4Var, i3, this.F + i3, 33);
             } catch (Exception unused) {
@@ -132,20 +132,20 @@ public final class fc4 extends FrameLayout implements xxb {
         int i4 = stickerSet.count;
         TextView textView2 = this.c;
         if (z4) {
-            textView2.setText(ii6.G(i4, "EmojiCount", new Object[0]));
+            textView2.setText(ki6.G(i4, "EmojiCount", new Object[0]));
         } else {
-            textView2.setText(ii6.G(i4, "Stickers", new Object[0]));
+            textView2.setText(ki6.G(i4, "Stickers", new Object[0]));
         }
         this.w = z;
         if (this.a) {
             boolean z5 = this.s;
-            a59 a59Var = this.d;
+            c59 c59Var = this.d;
             if (!z5) {
-                a59Var.setVisibility(8);
+                c59Var.setVisibility(8);
                 return;
             }
-            a59Var.setVisibility(0);
-            boolean z6 = z3 || qy6.d0(this.x).D0(stickerSetCovered.set.id, true);
+            c59Var.setVisibility(0);
+            boolean z6 = z3 || sy6.d0(this.x).D0(stickerSetCovered.set.id, true);
             this.r = z6;
             TextView textView3 = this.e;
             if (!z2) {
@@ -154,16 +154,16 @@ public final class fc4 extends FrameLayout implements xxb {
                     textView3.setAlpha(1.0f);
                     textView3.setScaleX(1.0f);
                     textView3.setScaleY(1.0f);
-                    a59Var.setVisibility(4);
-                    a59Var.setAlpha(0.0f);
-                    a59Var.setScaleX(0.0f);
-                    a59Var.setScaleY(0.0f);
+                    c59Var.setVisibility(4);
+                    c59Var.setAlpha(0.0f);
+                    c59Var.setScaleX(0.0f);
+                    c59Var.setScaleY(0.0f);
                     return;
                 }
-                a59Var.setVisibility(0);
-                a59Var.setAlpha(1.0f);
-                a59Var.setScaleX(1.0f);
-                a59Var.setScaleY(1.0f);
+                c59Var.setVisibility(0);
+                c59Var.setAlpha(1.0f);
+                c59Var.setScaleX(1.0f);
+                c59Var.setScaleY(1.0f);
                 textView3.setVisibility(4);
                 textView3.setAlpha(0.0f);
                 textView3.setScaleX(0.0f);
@@ -173,7 +173,7 @@ public final class fc4 extends FrameLayout implements xxb {
             if (z6) {
                 textView3.setVisibility(0);
             } else {
-                a59Var.setVisibility(0);
+                c59Var.setVisibility(0);
             }
             AnimatorSet animatorSet2 = new AnimatorSet();
             this.h = animatorSet2;
@@ -187,7 +187,7 @@ public final class fc4 extends FrameLayout implements xxb {
             ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textView3, (Property<TextView, Float>) property2, fArr2);
             float[] fArr3 = {this.r ? 1.0f : 0.0f};
             Property property3 = View.SCALE_Y;
-            animatorSet3.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(textView3, (Property<TextView, Float>) property3, fArr3), ObjectAnimator.ofFloat(a59Var, (Property<a59, Float>) property, this.r ? 0.0f : 1.0f), ObjectAnimator.ofFloat(a59Var, (Property<a59, Float>) property2, this.r ? 0.0f : 1.0f), ObjectAnimator.ofFloat(a59Var, (Property<a59, Float>) property3, this.r ? 0.0f : 1.0f));
+            animatorSet3.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(textView3, (Property<TextView, Float>) property3, fArr3), ObjectAnimator.ofFloat(c59Var, (Property<c59, Float>) property, this.r ? 0.0f : 1.0f), ObjectAnimator.ofFloat(c59Var, (Property<c59, Float>) property2, this.r ? 0.0f : 1.0f), ObjectAnimator.ofFloat(c59Var, (Property<c59, Float>) property3, this.r ? 0.0f : 1.0f));
             this.h.addListener(new dc4(this));
             this.h.setInterpolator(new OvershootInterpolator(1.02f));
             this.h.start();
@@ -197,12 +197,12 @@ public final class fc4 extends FrameLayout implements xxb {
     public final void d(int i, CharSequence charSequence) {
         this.G = charSequence;
         this.H = i;
-        ayb aybVar = this.J;
+        cyb cybVar = this.J;
         if (charSequence != null) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.G);
             try {
-                spannableStringBuilder.setSpan(new ec4(eyb.k6, aybVar), 0, this.H, 33);
-                spannableStringBuilder.setSpan(new ec4(eyb.If, aybVar), this.H, this.G.length(), 33);
+                spannableStringBuilder.setSpan(new ec4(gyb.k6, cybVar), 0, this.H, 33);
+                spannableStringBuilder.setSpan(new ec4(gyb.If, cybVar), this.H, this.G.length(), 33);
             } catch (Exception unused) {
             }
             this.c.setText(spannableStringBuilder);
@@ -222,7 +222,7 @@ public final class fc4 extends FrameLayout implements xxb {
     public final void onDraw(Canvas canvas) {
         boolean z = this.w;
         float f = this.I;
-        ayb aybVar = this.J;
+        cyb cybVar = this.J;
         if (!z) {
             if (f != 0.0f) {
                 if (f != 0.0f) {
@@ -238,7 +238,7 @@ public final class fc4 extends FrameLayout implements xxb {
             if (this.n) {
                 return;
             }
-            canvas.drawLine(0.0f, 0.0f, getWidth(), 0.0f, eyb.T0(aybVar));
+            canvas.drawLine(0.0f, 0.0f, getWidth(), 0.0f, gyb.T0(cybVar));
             return;
         }
         if (f != 1.0f) {
@@ -250,7 +250,7 @@ public final class fc4 extends FrameLayout implements xxb {
                 invalidate();
             }
         }
-        int u0 = eyb.u0(eyb.Ci, aybVar);
+        int u0 = gyb.u0(gyb.Ci, cybVar);
         Paint paint = this.y;
         paint.setColor(u0);
         canvas.drawCircle(bm.M(12.0f) + this.b.getRight(), bm.M(20.0f), bm.M(4.0f) * this.I, paint);
@@ -267,7 +267,7 @@ public final class fc4 extends FrameLayout implements xxb {
             int measuredWidth2 = textView.getMeasuredWidth();
             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
             if (measuredWidth2 < measuredWidth) {
-                layoutParams.rightMargin = dt8.g(measuredWidth, measuredWidth2, 2, bm.M(14.0f));
+                layoutParams.rightMargin = ft8.g(measuredWidth, measuredWidth2, 2, bm.M(14.0f));
             } else {
                 layoutParams.rightMargin = bm.M(14.0f);
             }
@@ -287,22 +287,22 @@ public final class fc4 extends FrameLayout implements xxb {
         this.n = z;
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
-        a59 a59Var;
-        if (this.a && (a59Var = this.d) != null) {
-            int i = eyb.wi;
-            ayb aybVar = this.J;
-            a59Var.setProgressColor(eyb.u0(i, aybVar));
-            int u0 = eyb.u0(eyb.xi, aybVar);
-            int u02 = eyb.u0(eyb.zi, aybVar);
+        c59 c59Var;
+        if (this.a && (c59Var = this.d) != null) {
+            int i = gyb.wi;
+            cyb cybVar = this.J;
+            c59Var.setProgressColor(gyb.u0(i, cybVar));
+            int u0 = gyb.u0(gyb.xi, cybVar);
+            int u02 = gyb.u0(gyb.zi, cybVar);
             if (!this.K || this.L != u0 || this.M != u02) {
                 this.K = true;
                 this.L = u0;
                 this.M = u02;
-                a59Var.setBackground(wxb.e(u0, 14.0f));
+                c59Var.setBackground(yxb.e(u0, 14.0f));
             }
-            a59Var.invalidate();
+            c59Var.invalidate();
         }
         TextView textView = this.b;
         if (textView != null) {

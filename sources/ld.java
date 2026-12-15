@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ld extends dxb {
+public final class ld extends fxb {
     public final /* synthetic */ byte d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -35,24 +35,24 @@ public final class ld extends dxb {
         }
     }
 
-    @Override // dxb, android.widget.TextView
+    @Override // fxb, android.widget.TextView
     public final void setTextColor(int i) {
         switch (this.d) {
             case 0:
                 super.setTextColor(i);
-                setBackground(eyb.G0(bm.M(20.0f), i));
+                setBackground(gyb.G0(bm.M(20.0f), i));
                 break;
             case 1:
                 super.setTextColor(i);
-                setBackground(eyb.G0(bm.M(20.0f), i));
+                setBackground(gyb.G0(bm.M(20.0f), i));
                 break;
             case 2:
                 super.setTextColor(i);
-                setBackground(eyb.G0(bm.M(20.0f), i));
+                setBackground(gyb.G0(bm.M(20.0f), i));
                 break;
             default:
                 super.setTextColor(i);
-                setBackgroundDrawable(eyb.G0(bm.M(20.0f), i));
+                setBackgroundDrawable(gyb.G0(bm.M(20.0f), i));
                 break;
         }
     }

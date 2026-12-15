@@ -4,24 +4,24 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class e64 extends yjc {
+public final class e64 extends akc {
     public final /* synthetic */ byte o3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ e64(Context context, int i, int i2, boolean z, smc smcVar, xmc xmcVar, ymc ymcVar, ayb aybVar, int i3, int i4) {
-        super(context, i, i2, z, smcVar, xmcVar, ymcVar, aybVar, i3, i4);
+    public /* synthetic */ e64(Context context, int i, int i2, boolean z, vmc vmcVar, anc ancVar, bnc bncVar, cyb cybVar, int i3, int i4) {
+        super(context, i, i2, z, vmcVar, ancVar, bncVar, cybVar, i3, i4);
         this.o3 = (byte) 4;
     }
 
-    @Override // eg9
+    @Override // gg9
     public final boolean B1(View view) {
         switch (this.o3) {
             case 4:
-                if (view instanceof tcc) {
-                    tcc tccVar = (tcc) view;
-                    if (tccVar.K > 0.0f || tccVar.N.d()) {
+                if (view instanceof vcc) {
+                    vcc vccVar = (vcc) view;
+                    if (vccVar.K > 0.0f || vccVar.N.d()) {
                         return false;
                     }
                 }
@@ -31,11 +31,11 @@ public final class e64 extends yjc {
         }
     }
 
-    @Override // eg9
+    @Override // gg9
     public final Integer c1(int i) {
         switch (this.o3) {
             case 0:
-                iic G = this.h3.G(i);
+                kic G = this.h3.G(i);
                 if (G != null && G.d == 2) {
                     break;
                 } else {
@@ -46,7 +46,7 @@ public final class e64 extends yjc {
         return super.c1(i);
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.o3) {
             case 1:
@@ -65,14 +65,14 @@ public final class e64 extends yjc {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ e64(Context context, int i, int i2, boolean z, smc smcVar, xmc xmcVar, ymc ymcVar, ayb aybVar, byte b) {
-        super(context, i, i2, z, smcVar, xmcVar, ymcVar, aybVar);
+    public /* synthetic */ e64(Context context, int i, int i2, boolean z, vmc vmcVar, anc ancVar, bnc bncVar, cyb cybVar, byte b) {
+        super(context, i, i2, z, vmcVar, ancVar, bncVar, cybVar);
         this.o3 = b;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ e64(e eVar, smc smcVar, xmc xmcVar, ymc ymcVar) {
-        super(eVar, smcVar, xmcVar, ymcVar);
+    public /* synthetic */ e64(e eVar, vmc vmcVar, anc ancVar, bnc bncVar) {
+        super(eVar, vmcVar, ancVar, bncVar);
         this.o3 = (byte) 0;
     }
 }

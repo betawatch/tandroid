@@ -1,24 +1,309 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.text.StaticLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.Html;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class lob {
-    public final EditTextBoldCursor a;
-    public StaticLayout b;
-    public StaticLayout c;
-    public StaticLayout d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public float h;
-    public float i;
-    public ValueAnimator j;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class lob implements yob {
+    public static final Pattern d = Pattern.compile("\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*-->\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*");
+    public static final Pattern e = Pattern.compile("\\{\\\\.*?\\}");
+    public final StringBuilder a = new StringBuilder();
+    public final ArrayList b = new ArrayList();
+    public final v68 c = new v68();
 
-    public lob(EditTextBoldCursor editTextBoldCursor) {
-        this.a = editTextBoldCursor;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x006e, code lost:
+    
+        r1 = 2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0089, code lost:
+    
+        if (r22.equals("{\\an9}") != false) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x0099, code lost:
+    
+        r3 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0090, code lost:
+    
+        if (r22.equals("{\\an8}") != false) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x0097, code lost:
+    
+        if (r22.equals("{\\an7}") != false) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x00ab, code lost:
+    
+        if (r22.equals("{\\an3}") != false) goto L54;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x00bb, code lost:
+    
+        r3 = 2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x00b2, code lost:
+    
+        if (r22.equals("{\\an2}") != false) goto L54;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:47:0x00b9, code lost:
+    
+        if (r22.equals("{\\an1}") != false) goto L54;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0053, code lost:
+    
+        if (r22.equals("{\\an7}") != false) goto L29;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x007a, code lost:
+    
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x005a, code lost:
+    
+        if (r22.equals("{\\an6}") != false) goto L25;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:57:0x0065, code lost:
+    
+        if (r22.equals("{\\an4}") != false) goto L29;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:59:0x006c, code lost:
+    
+        if (r22.equals("{\\an3}") != false) goto L25;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x0078, code lost:
+    
+        if (r22.equals("{\\an1}") != false) goto L29;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0048, code lost:
+    
+        if (r22.equals("{\\an9}") != false) goto L25;
+     */
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static h73 a(Spanned spanned, String str) {
+        int i;
+        int i2;
+        float f;
+        if (str == null) {
+            return new h73(spanned, null, null, null, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+        }
+        switch (str.hashCode()) {
+            case -685620710:
+                break;
+            case -685620679:
+                str.equals("{\\an2}");
+                i = 1;
+                break;
+            case -685620648:
+                break;
+            case -685620617:
+                break;
+            case -685620586:
+                str.equals("{\\an5}");
+                i = 1;
+                break;
+            case -685620555:
+                break;
+            case -685620524:
+                break;
+            case -685620493:
+                str.equals("{\\an8}");
+                i = 1;
+                break;
+            case -685620462:
+                break;
+            default:
+                i = 1;
+                break;
+        }
+        switch (str.hashCode()) {
+            case -685620710:
+                break;
+            case -685620679:
+                break;
+            case -685620648:
+                break;
+            case -685620617:
+                str.equals("{\\an4}");
+                i2 = 1;
+                break;
+            case -685620586:
+                str.equals("{\\an5}");
+                i2 = 1;
+                break;
+            case -685620555:
+                str.equals("{\\an6}");
+                i2 = 1;
+                break;
+            case -685620524:
+                break;
+            case -685620493:
+                break;
+            case -685620462:
+                break;
+            default:
+                i2 = 1;
+                break;
+        }
+        float f2 = 0.92f;
+        if (i == 0) {
+            f = 0.08f;
+        } else if (i == 1) {
+            f = 0.5f;
+        } else {
+            if (i != 2) {
+                ld8.h();
+                return null;
+            }
+            f = 0.92f;
+        }
+        if (i2 == 0) {
+            f2 = 0.08f;
+        } else if (i2 == 1) {
+            f2 = 0.5f;
+        } else if (i2 != 2) {
+            ld8.h();
+            return null;
+        }
+        return new h73(spanned, null, null, null, f2, 0, i2, f, i, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+    }
+
+    public static long b(Matcher matcher, int i) {
+        String group = matcher.group(i + 1);
+        long parseLong = group != null ? Long.parseLong(group) * 3600000 : 0L;
+        String group2 = matcher.group(i + 2);
+        group2.getClass();
+        long parseLong2 = (Long.parseLong(group2) * 60000) + parseLong;
+        String group3 = matcher.group(i + 3);
+        group3.getClass();
+        long parseLong3 = (Long.parseLong(group3) * 1000) + parseLong2;
+        String group4 = matcher.group(i + 4);
+        if (group4 != null) {
+            parseLong3 += Long.parseLong(group4);
+        }
+        return parseLong3 * 1000;
+    }
+
+    @Override // yob
+    public final /* synthetic */ oob j(int i, int i2, byte[] bArr) {
+        return ss9.c(this, bArr, i2);
+    }
+
+    @Override // yob
+    public final void m(byte[] bArr, int i, int i2, xob xobVar, ew2 ew2Var) {
+        String n;
+        String str;
+        lob lobVar = this;
+        long j = xobVar.a;
+        v68 v68Var = lobVar.c;
+        v68Var.L(i + i2, bArr);
+        v68Var.N(i);
+        Charset J = v68Var.J();
+        if (J == null) {
+            J = StandardCharsets.UTF_8;
+        }
+        long j2 = -9223372036854775807L;
+        ArrayList arrayList = (j == -9223372036854775807L || !xobVar.b) ? null : new ArrayList();
+        while (true) {
+            String n2 = v68Var.n(J);
+            if (n2 == null) {
+                break;
+            }
+            if (!n2.isEmpty()) {
+                try {
+                    Integer.parseInt(n2);
+                    n = v68Var.n(J);
+                } catch (NumberFormatException unused) {
+                    nqd.f("SubripParser", "Skipping invalid index: ".concat(n2));
+                }
+                if (n == null) {
+                    nqd.f("SubripParser", "Unexpected end");
+                    break;
+                }
+                Matcher matcher = d.matcher(n);
+                if (matcher.matches()) {
+                    long b = b(matcher, 1);
+                    long b2 = b(matcher, 6);
+                    StringBuilder sb = lobVar.a;
+                    sb.setLength(0);
+                    long j3 = j2;
+                    ArrayList arrayList2 = lobVar.b;
+                    arrayList2.clear();
+                    for (String n3 = v68Var.n(J); !TextUtils.isEmpty(n3); n3 = v68Var.n(J)) {
+                        if (sb.length() > 0) {
+                            sb.append("<br>");
+                        }
+                        String trim = n3.trim();
+                        StringBuilder sb2 = new StringBuilder(trim);
+                        Matcher matcher2 = e.matcher(trim);
+                        int i3 = 0;
+                        while (matcher2.find()) {
+                            String group = matcher2.group();
+                            arrayList2.add(group);
+                            int start = matcher2.start() - i3;
+                            int length = group.length();
+                            sb2.replace(start, start + length, "");
+                            i3 += length;
+                            j = j;
+                        }
+                        sb.append(sb2.toString());
+                    }
+                    long j4 = j;
+                    Spanned fromHtml = Html.fromHtml(sb.toString());
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 >= arrayList2.size()) {
+                            str = null;
+                            break;
+                        }
+                        str = (String) arrayList2.get(i4);
+                        if (str.matches("\\{\\\\an[1-9]\\}")) {
+                            break;
+                        } else {
+                            i4++;
+                        }
+                    }
+                    if (j4 == j3 || b2 >= j4) {
+                        ew2Var.accept(new k73(b, b2 - b, bv5.u(a(fromHtml, str))));
+                    } else if (arrayList != null) {
+                        arrayList.add(new k73(b, b2 - b, bv5.u(a(fromHtml, str))));
+                    }
+                    lobVar = this;
+                    j2 = j3;
+                    j = j4;
+                } else {
+                    nqd.f("SubripParser", "Skipping invalid timing: ".concat(n));
+                    lobVar = this;
+                }
+            }
+        }
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i5 = 0;
+            while (i5 < size) {
+                Object obj = arrayList.get(i5);
+                i5++;
+                ew2Var.accept((k73) obj);
+            }
+        }
+    }
+
+    @Override // yob
+    public final int p() {
+        return 1;
+    }
+
+    @Override // yob
+    public final void reset() {
     }
 }

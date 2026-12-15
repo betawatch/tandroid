@@ -18,7 +18,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class sh3 {
     public boolean a;
@@ -30,10 +30,10 @@ public final class sh3 {
     public final Object g;
     public Object h;
 
-    public sh3(AssetManager assetManager, Executor executor, s39 s39Var, String str, File file) {
+    public sh3(AssetManager assetManager, Executor executor, u39 u39Var, String str, File file) {
         this.a = false;
         this.b = executor;
-        this.c = s39Var;
+        this.c = u39Var;
         this.g = str;
         this.f = file;
         int i = Build.VERSION.SDK_INT;
@@ -42,24 +42,24 @@ public final class sh3 {
             switch (i) {
                 case 24:
                 case 25:
-                    bArr = hsd.e;
+                    bArr = jsd.e;
                     break;
                 case 26:
-                    bArr = hsd.d;
+                    bArr = jsd.d;
                     break;
                 case 27:
-                    bArr = hsd.c;
+                    bArr = jsd.c;
                     break;
                 case 28:
                 case 29:
-                case sv7.S /* 30 */:
-                    bArr = hsd.b;
+                case uv7.S /* 30 */:
+                    bArr = jsd.b;
                     break;
                 case 31:
                 case 32:
                 case 33:
                 case 34:
-                    bArr = hsd.a;
+                    bArr = jsd.a;
                     break;
             }
         }
@@ -74,7 +74,7 @@ public final class sh3 {
             if (message == null || !message.contains("compressed")) {
                 return null;
             }
-            ((s39) this.c).C();
+            ((u39) this.c).C();
             return null;
         }
     }
@@ -85,7 +85,7 @@ public final class sh3 {
 
     public final void c() {
         int i;
-        w55 w55Var = (w55) this.c;
+        y55 y55Var = (y55) this.c;
         PackageManager packageManager = (PackageManager) this.e;
         ArrayList arrayList = (ArrayList) this.f;
         if (this.a) {
@@ -104,7 +104,7 @@ public final class sh3 {
             while (it2.hasNext()) {
                 ServiceInfo serviceInfo = it2.next().serviceInfo;
                 if (serviceInfo != null) {
-                    if ((p27.c == null ? false : p27.c().f()) && !arrayList2.isEmpty()) {
+                    if ((r27.c == null ? false : r27.c().f()) && !arrayList2.isEmpty()) {
                         int size = arrayList2.size();
                         int i3 = 0;
                         while (i3 < size) {
@@ -124,7 +124,7 @@ public final class sh3 {
                             i4 = -1;
                             break;
                         }
-                        ComponentName componentName = ((fi9) arrayList.get(i4)).r;
+                        ComponentName componentName = ((hi9) arrayList.get(i4)).r;
                         if (componentName.getPackageName().equals(str) && componentName.getClassName().equals(str2)) {
                             break;
                         } else {
@@ -132,24 +132,24 @@ public final class sh3 {
                         }
                     }
                     if (i4 < 0) {
-                        fi9 fi9Var = new fi9((Context) this.b, new ComponentName(serviceInfo.packageName, serviceInfo.name));
-                        fi9Var.G = new y78(this, fi9Var);
-                        if (!fi9Var.x) {
-                            fi9Var.x = true;
-                            fi9Var.r();
+                        hi9 hi9Var = new hi9((Context) this.b, new ComponentName(serviceInfo.packageName, serviceInfo.name));
+                        hi9Var.G = new a88(this, hi9Var);
+                        if (!hi9Var.x) {
+                            hi9Var.x = true;
+                            hi9Var.r();
                         }
                         i = i2 + 1;
-                        arrayList.add(i2, fi9Var);
-                        w55Var.a(fi9Var, false);
+                        arrayList.add(i2, hi9Var);
+                        y55Var.a(hi9Var, false);
                     } else if (i4 >= i2) {
-                        fi9 fi9Var2 = (fi9) arrayList.get(i4);
-                        if (!fi9Var2.x) {
-                            fi9Var2.x = true;
-                            fi9Var2.r();
+                        hi9 hi9Var2 = (hi9) arrayList.get(i4);
+                        if (!hi9Var2.x) {
+                            hi9Var2.x = true;
+                            hi9Var2.r();
                         }
-                        if (fi9Var2.E == null && fi9Var2.x && (((l17) fi9Var2.h) != null || !fi9Var2.w.isEmpty())) {
-                            fi9Var2.q();
-                            fi9Var2.n();
+                        if (hi9Var2.E == null && hi9Var2.x && (((n17) hi9Var2.h) != null || !hi9Var2.w.isEmpty())) {
+                            hi9Var2.q();
+                            hi9Var2.n();
                         }
                         i = i2 + 1;
                         Collections.swap(arrayList, i4, i2);
@@ -159,34 +159,34 @@ public final class sh3 {
             }
             if (i2 < arrayList.size()) {
                 for (int size3 = arrayList.size() - 1; size3 >= i2; size3--) {
-                    fi9 fi9Var3 = (fi9) arrayList.get(size3);
-                    m27 d = w55Var.d(fi9Var3);
+                    hi9 hi9Var3 = (hi9) arrayList.get(size3);
+                    o27 d = y55Var.d(hi9Var3);
                     if (d != null) {
-                        fi9Var3.getClass();
-                        p27.b();
-                        fi9Var3.f = null;
-                        fi9Var3.h(null);
-                        w55Var.m(d, null);
-                        w55Var.a.b(514, d);
-                        w55Var.l.remove(d);
+                        hi9Var3.getClass();
+                        r27.b();
+                        hi9Var3.f = null;
+                        hi9Var3.h(null);
+                        y55Var.m(d, null);
+                        y55Var.a.b(514, d);
+                        y55Var.l.remove(d);
                     }
-                    arrayList.remove(fi9Var3);
-                    fi9Var3.G = null;
-                    if (fi9Var3.x) {
-                        fi9Var3.x = false;
-                        fi9Var3.r();
+                    arrayList.remove(hi9Var3);
+                    hi9Var3.G = null;
+                    if (hi9Var3.x) {
+                        hi9Var3.x = false;
+                        hi9Var3.r();
                     }
                 }
             }
         }
     }
 
-    public sh3(Context context, w55 w55Var) {
+    public sh3(Context context, y55 y55Var) {
         this.f = new ArrayList();
         this.g = new uk(this, (byte) 11);
-        this.h = new hd7(this, (byte) 16);
+        this.h = new jd7(this, (byte) 16);
         this.b = context;
-        this.c = w55Var;
+        this.c = y55Var;
         this.d = new Handler();
         this.e = context.getPackageManager();
     }

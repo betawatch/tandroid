@@ -1,15 +1,28 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class l0f {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+public final class l0f {
+    public static volatile l0f a;
+    public static volatile l0f b;
+    public static final l0f c;
+
+    static {
+        l0f l0fVar = new l0f();
+        Map map = Collections.EMPTY_MAP;
+        c = l0fVar;
+    }
+
+    public static void a() {
+        if (a == null) {
+            synchronized (l0f.class) {
+                if (a == null) {
+                    a = c;
+                }
+            }
         }
-        return null;
     }
 }

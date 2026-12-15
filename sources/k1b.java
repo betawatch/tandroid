@@ -1,76 +1,70 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k1b implements zmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t4b b;
-    public final /* synthetic */ c28[] c;
+public final /* synthetic */ class k1b implements cnc {
+    public final /* synthetic */ v4b a;
+    public final /* synthetic */ d25 b;
+    public final /* synthetic */ jk c;
     public final /* synthetic */ TL_stars.TL_starGiftUnique d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ TLRPC.TL_textWithEntities f;
+    public final /* synthetic */ boolean g;
 
-    public /* synthetic */ k1b(t4b t4bVar, c28[] c28VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
-        this.a = b;
-        this.b = t4bVar;
-        this.c = c28VarArr;
+    public /* synthetic */ k1b(v4b v4bVar, d25 d25Var, jk jkVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        this.a = v4bVar;
+        this.b = d25Var;
+        this.c = jkVar;
         this.d = tL_starGiftUnique;
+        this.e = j;
+        this.f = tL_textWithEntities;
+        this.g = z;
     }
 
-    @Override // zmc
+    @Override // cnc
     public final void a(Object obj) {
-        byte b = this.a;
-        c28[] c28VarArr = this.c;
-        t4b t4bVar = this.b;
-        Long l = (Long) obj;
-        switch (b) {
-            case 0:
-                c28VarArr[0].dismiss();
-                Context context = t4bVar.getContext();
-                int i = t4bVar.a;
-                long longValue = l.longValue();
-                ayb aybVar = t4bVar.H0;
-                o61 o61Var = t4bVar.b2;
-                Objects.requireNonNull(o61Var);
-                mb7 mb7Var = new mb7(o61Var, (byte) 8);
-                m41 j = t4bVar.j();
-                b1b b1bVar = new b1b(t4bVar, (byte) 10);
-                HashMap hashMap = w18.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
-                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice = new TL_stars.updateStarGiftOnchainPrice();
-                    updatestargiftonchainprice.slug = tL_starGiftUnique.slug;
-                    updatestargiftonchainprice.amount = longValue;
-                    String j2 = w18.j(tL_starGiftUnique);
-                    w18.s(context, i, updatestargiftonchainprice, tL_starGiftUnique.onchain_sale ? Boolean.valueOf(tL_starGiftUnique.fixed_sale) : null, aybVar, mb7Var, j, new l18(longValue, tL_starGiftUnique, context, i, aybVar, j2, b1bVar), null);
-                    break;
-                }
-                break;
-            default:
-                c28VarArr[0].dismiss();
-                Context context2 = t4bVar.getContext();
-                int i2 = t4bVar.a;
-                long longValue2 = l.longValue();
-                ayb aybVar2 = t4bVar.H0;
-                o61 o61Var2 = t4bVar.b2;
-                Objects.requireNonNull(o61Var2);
-                mb7 mb7Var2 = new mb7(o61Var2, (byte) 8);
-                m41 j3 = t4bVar.j();
-                b1b b1bVar2 = new b1b(t4bVar, (byte) 11);
-                HashMap hashMap2 = w18.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
-                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
-                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice2 = new TL_stars.updateStarGiftOnchainPrice();
-                    updatestargiftonchainprice2.slug = tL_starGiftUnique2.slug;
-                    updatestargiftonchainprice2.amount = longValue2;
-                    w18.s(context2, i2, updatestargiftonchainprice2, Boolean.TRUE, aybVar2, mb7Var2, j3, new l18(tL_starGiftUnique2, longValue2, context2, i2, aybVar2, w18.j(tL_starGiftUnique2), b1bVar2), null);
-                    break;
-                }
-                break;
+        TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
+        final v4b v4bVar = this.a;
+        v4bVar.b2.setLoading(false);
+        final d25 d25Var = this.b;
+        if (d25Var != null) {
+            d25Var.z0(false);
         }
+        if (tL_payments_paymentFormStarGift == null) {
+            return;
+        }
+        x3b x3bVar = new x3b(this.c, tL_payments_paymentFormStarGift);
+        Context context = v4bVar.getContext();
+        cyb cybVar = v4bVar.H0;
+        int i = v4bVar.a;
+        String o1 = v4bVar.o1();
+        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
+        final long j = this.e;
+        final TLRPC.TL_textWithEntities tL_textWithEntities = this.f;
+        final boolean z = this.g;
+        z3b z3bVar = new z3b(context, cybVar, tL_starGiftUnique, x3bVar, i, j, o1, false, new vmc() { // from class: x1b
+            @Override // vmc
+            public final void a(Object obj2, Object obj3) {
+                x3b x3bVar2 = (x3b) obj2;
+                u11 u11Var = (u11) obj3;
+                u11Var.d();
+                v4b v4bVar2 = v4b.this;
+                g7b u = g7b.u(v4bVar2.a, x3bVar2.a);
+                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift2 = x3bVar2.b;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                long j2 = j;
+                u.f(tL_payments_paymentFormStarGift2, tL_starGiftUnique2, j2, tL_textWithEntities, z, new ac8(v4bVar2, u11Var, tL_starGiftUnique2, j2, d25Var, (byte) 1));
+            }
+        });
+        z3bVar.p = tL_textWithEntities;
+        z3bVar.q = z;
+        if (y18.g(v4bVar.a, tL_starGiftUnique, j)) {
+            z3bVar.k = new du0(v4bVar, tL_starGiftUnique, j, tL_textWithEntities, z, d25Var, (byte) 7);
+        }
+        z3bVar.b();
     }
 }

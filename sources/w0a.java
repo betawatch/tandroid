@@ -1,29 +1,85 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class w0a extends bh0 {
-    public int d;
+public final class w0a {
+    public static final Pattern c = Pattern.compile("[0-9]+");
+    public int a;
+    public ArrayList b;
 
-    @Override // bh0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = i1f.a(byteBuffer.get());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final String a(String str, String str2, String str3, boolean z) {
+        int length = str.length();
+        int i = this.a;
+        if (length < i) {
+            return null;
         }
-        return obj != null && w0a.class == obj.getClass() && this.d == ((w0a) obj).d;
-    }
-
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
+        int i2 = 0;
+        Matcher matcher = c.matcher(str.substring(0, i));
+        int parseInt = matcher.find() ? Integer.parseInt(matcher.group(0)) : 0;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            zf8 zf8Var = (zf8) obj;
+            if (parseInt >= zf8Var.a && parseInt <= zf8Var.b && str.length() <= zf8Var.c) {
+                if (z) {
+                    int i4 = zf8Var.d;
+                    if (((i4 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i4 & 1) != 0) || (str2 != null && (i4 & 2) != 0))) {
+                        return zf8Var.a(str, str2, str3);
+                    }
+                } else if (str3 == null) {
+                    if (str2 == null) {
+                        return zf8Var.a(str, str2, str3);
+                    }
+                    if (str2 != null && (zf8Var.d & 2) != 0) {
+                        return zf8Var.a(str, str2, str3);
+                    }
+                } else {
+                    if ((zf8Var.d & 1) != 0) {
+                        return zf8Var.a(str, str2, str3);
+                    }
+                    if (str2 != null) {
+                        return zf8Var.a(str, str2, str3);
+                    }
+                    continue;
+                }
+            }
+        }
+        if (z) {
+            return null;
+        }
+        if (str2 != null) {
+            ArrayList arrayList2 = this.b;
+            int size2 = arrayList2.size();
+            while (i2 < size2) {
+                Object obj2 = arrayList2.get(i2);
+                i2++;
+                zf8 zf8Var2 = (zf8) obj2;
+                if (parseInt >= zf8Var2.a && parseInt <= zf8Var2.b && str.length() <= zf8Var2.c && (str3 == null || (zf8Var2.d & 1) != 0)) {
+                    return zf8Var2.a(str, str2, str3);
+                }
+            }
+            return null;
+        }
+        if (str3 == null) {
+            return null;
+        }
+        ArrayList arrayList3 = this.b;
+        int size3 = arrayList3.size();
+        while (i2 < size3) {
+            Object obj3 = arrayList3.get(i2);
+            i2++;
+            zf8 zf8Var3 = (zf8) obj3;
+            if (parseInt >= zf8Var3.a && parseInt <= zf8Var3.b && str.length() <= zf8Var3.c && (str2 == null || (zf8Var3.d & 2) != 0)) {
+                return zf8Var3.a(str, str2, str3);
+            }
+        }
+        return null;
     }
 }

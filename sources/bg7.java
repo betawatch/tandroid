@@ -1,78 +1,60 @@
 // default package
 
-import android.util.SparseArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bg7 implements Runnable {
+public final /* synthetic */ class bg7 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mj7 b;
-    public final /* synthetic */ SparseArray c;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ bg7(mj7 mj7Var, SparseArray sparseArray, byte b) {
+    public /* synthetic */ bg7(Object obj, int i, int i2, Object obj2, byte b) {
         this.a = b;
-        this.b = mj7Var;
-        this.c = sparseArray;
+        this.d = obj;
+        this.b = i;
+        this.c = i2;
+        this.e = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        SparseArray sparseArray = this.c;
-        mj7 mj7Var = this.b;
-        char c = 2;
+        Object obj = this.e;
+        Object obj2 = this.d;
         switch (b) {
             case 0:
-                int i = 0;
-                while (i < sparseArray.size()) {
-                    int keyAt = sparseArray.keyAt(i);
-                    long[] jArr = (long[]) sparseArray.valueAt(i);
-                    mj7Var.getSendMessagesHelper().c0((int) jArr[1]);
-                    sv7 notificationCenter = mj7Var.getNotificationCenter();
-                    Integer valueOf = Integer.valueOf((int) jArr[1]);
-                    Integer valueOf2 = Integer.valueOf(keyAt);
-                    Long valueOf3 = Long.valueOf(jArr[0]);
-                    Boolean bool = Boolean.FALSE;
-                    char c2 = c;
-                    Object[] objArr = new Object[7];
-                    objArr[0] = valueOf;
-                    objArr[1] = valueOf2;
-                    objArr[c2] = null;
-                    objArr[3] = valueOf3;
-                    objArr[4] = 0L;
-                    objArr[5] = -1;
-                    objArr[6] = bool;
-                    notificationCenter.k(21, objArr);
-                    sv7 notificationCenter2 = mj7Var.getNotificationCenter();
-                    Integer valueOf4 = Integer.valueOf((int) jArr[1]);
-                    Integer valueOf5 = Integer.valueOf(keyAt);
-                    Long valueOf6 = Long.valueOf(jArr[0]);
-                    Object[] objArr2 = new Object[7];
-                    objArr2[0] = valueOf4;
-                    objArr2[1] = valueOf5;
-                    objArr2[c2] = null;
-                    objArr2[3] = valueOf6;
-                    objArr2[4] = 0L;
-                    objArr2[5] = -1;
-                    objArr2[6] = bool;
-                    notificationCenter2.k(22, objArr2);
-                    i++;
-                    c = c2;
+                oj7 oj7Var = (oj7) obj2;
+                qe7 qe7Var = (qe7) obj;
+                if (tL_error == null) {
+                    TLRPC.messages_Dialogs messages_dialogs = (TLRPC.messages_Dialogs) tLObject;
+                    oj7Var.U3(messages_dialogs, null, null, this.b, 0, this.c, 0, false, false, false);
+                    if (qe7Var != null && messages_dialogs.dialogs.isEmpty()) {
+                        bm.f3(qe7Var);
+                        break;
+                    }
                 }
                 break;
             default:
-                for (int i2 = 0; i2 < sparseArray.size(); i2++) {
-                    int keyAt2 = sparseArray.keyAt(i2);
-                    long[] jArr2 = (long[]) sparseArray.valueAt(i2);
-                    mj7Var.getSendMessagesHelper().c0((int) jArr2[1]);
-                    sv7 notificationCenter3 = mj7Var.getNotificationCenter();
-                    Integer valueOf7 = Integer.valueOf((int) jArr2[1]);
-                    Integer valueOf8 = Integer.valueOf(keyAt2);
-                    Long valueOf9 = Long.valueOf(jArr2[0]);
-                    Boolean bool2 = Boolean.FALSE;
-                    notificationCenter3.k(21, valueOf7, valueOf8, null, valueOf9, 0L, -1, bool2);
-                    mj7Var.getNotificationCenter().k(22, Integer.valueOf((int) jArr2[1]), Integer.valueOf(keyAt2), null, Long.valueOf(jArr2[0]), 0L, -1, bool2);
+                ora oraVar = (ora) obj2;
+                String str = (String) obj;
+                ArrayList arrayList = new ArrayList();
+                if (tL_error == null) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    for (int i = 0; i < messages_messages.messages.size(); i++) {
+                        TLRPC.Message message = messages_messages.messages.get(i);
+                        int i2 = this.b;
+                        if (i2 == 0 || message.id <= i2) {
+                            arrayList.add(new db7(oraVar.w.y1.getCurrentAccount(), message, false, true));
+                        }
+                    }
                 }
+                bm.f3(new sla(oraVar, this.c, arrayList, str, (byte) 6));
                 break;
         }
     }

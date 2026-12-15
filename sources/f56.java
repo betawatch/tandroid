@@ -1,35 +1,30 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class f56 extends t38 {
-    private Path p3;
-    public final /* synthetic */ zk8 q3;
+public final class f56 extends rj9 {
+    public final /* synthetic */ Bitmap F;
+    public final /* synthetic */ bl8 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f56(zk8 zk8Var, Context context) {
-        super(context);
-        this.q3 = zk8Var;
-        this.p3 = new Path();
+    public f56(bl8 bl8Var, Context context, e68 e68Var, Bitmap bitmap, Bitmap bitmap2) {
+        super(context, e68Var, bitmap, null, null);
+        this.G = bl8Var;
+        this.F = bitmap2;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        barView = this.q3.getBarView();
-        RectF rectF = bm.P;
-        rectF.set(bm.X1(r0.o1, barView.getLeft() - getLeft(), 0), bm.X1(r0.o1, barView.getTop() - getTop(), 0), bm.X1(r0.o1, barView.getRight() - getLeft(), getWidth()), bm.X1(r0.o1, barView.getBottom() - getTop(), getHeight()));
-        this.p3.rewind();
-        this.p3.addRoundRect(rectF, bm.M(32.0f), bm.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.p3);
-        super.draw(canvas);
-        canvas.restore();
+    @Override // rj9
+    public final void g(e21 e21Var) {
+        int indexOf = e21.a.indexOf(e21Var);
+        int i = indexOf + 1;
+        if (i <= 1 || this.F != null) {
+            indexOf = i;
+        }
+        bl8 bl8Var = this.G;
+        bl8Var.U0.b(indexOf);
+        bl8Var.s(e21Var);
     }
 }

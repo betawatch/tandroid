@@ -3,7 +3,7 @@
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class hz3 implements gz2 {
     @Override // gz2
@@ -27,7 +27,7 @@ public final class hz3 implements gz2 {
     }
 
     @Override // gz2
-    public final t06 G(ViewGroup viewGroup) {
+    public final v06 G(ViewGroup viewGroup) {
         return null;
     }
 
@@ -112,7 +112,7 @@ public final class hz3 implements gz2 {
     }
 
     @Override // gz2
-    public final bb7 x() {
+    public final db7 x() {
         return null;
     }
 
@@ -130,7 +130,7 @@ public final class hz3 implements gz2 {
     }
 
     @Override // gz2
-    public final void J(kga kgaVar) {
+    public final void J(mga mgaVar) {
     }
 
     @Override // gz2

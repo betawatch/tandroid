@@ -1,49 +1,28 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ud5 implements qy0 {
-    public final /* synthetic */ vf5 a;
+public final class ud5 extends bd0 {
+    public final /* synthetic */ xf5 V;
 
-    public ud5(vf5 vf5Var) {
-        this.a = vf5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ud5(xf5 xf5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.V = xf5Var;
     }
 
-    @Override // qy0
-    public final void a() {
-        CountDownLatch groupCallBottomSheetLatch;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && (groupCallBottomSheetLatch = sharedInstance.getGroupCallBottomSheetLatch()) != null) {
-            groupCallBottomSheetLatch.countDown();
+    @Override // bd0, j29
+    public final void c() {
+        xf5 xf5Var = this.V;
+        k5 k5Var = xf5Var.j1;
+        vd5 vd5Var = xf5Var.h1;
+        long dialogId = vd5Var.getDialogId();
+        if (dialogId > 0) {
+            TLRPC.User X1 = oj7.s1(k5Var.a).X1(Long.valueOf(dialogId));
+            vd5Var.H(null, vt5.m(k5Var.a, 0, X1), vt5.m(k5Var.a, 1, X1), false);
         }
-        vf5 vf5Var = this.a;
-        if (vf5Var.v3 == 6) {
-            SharedPreferences e1 = mj7.e1();
-            if (e1.getBoolean("reminderhint", false)) {
-                return;
-            }
-            e1.edit().putBoolean("reminderhint", true).commit();
-            if (vf5Var.c2 == null) {
-                wm5 wm5Var = new wm5(vf5Var.getContext(), 8);
-                vf5Var.c2 = wm5Var;
-                wm5Var.setAlpha(0.0f);
-                vf5Var.c2.setVisibility(4);
-                vf5Var.c2.setShowingDuration(4000L);
-                vf5Var.b.addView(vf5Var.c2, j3f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
-                vf5Var.c2.setText(ii6.M0(2131742992, null));
-                vf5Var.c2.b();
-            }
-            vf5Var.c2.setExtraTranslationY(-bm.m);
-            vf5Var.c2.c(vf5Var.r1);
-        }
-    }
-
-    @Override // qy0
-    public final boolean b() {
-        return true;
     }
 }

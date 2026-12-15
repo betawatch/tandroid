@@ -1,29 +1,48 @@
 // default package
 
-import android.media.metrics.LogSessionId;
-import android.os.Build;
+import android.os.Handler;
+import android.os.Message;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class dp8 {
-    public static final dp8 c;
-    public final String a;
-    public final cp8 b;
+public final class dp8 implements Handler.Callback {
+    public final y37 a;
+    public final bw9 b;
+    public u83 f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final TreeMap e = new TreeMap();
+    public final Handler d = smc.q(this);
+    public final qs c = new qs((byte) 1);
 
-    static {
-        new dp8("");
-        c = new dp8("preload");
+    public dp8(u83 u83Var, bw9 bw9Var, y37 y37Var) {
+        this.f = u83Var;
+        this.b = bw9Var;
+        this.a = y37Var;
     }
 
-    public dp8(String str) {
-        this.a = str;
-        this.b = Build.VERSION.SDK_INT >= 31 ? new cp8() : null;
-    }
-
-    public final synchronized LogSessionId a() {
-        cp8 cp8Var;
-        cp8Var = this.b;
-        cp8Var.getClass();
-        return cp8Var.a;
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        if (!this.r) {
+            if (message.what != 1) {
+                return false;
+            }
+            bp8 bp8Var = (bp8) message.obj;
+            long j = bp8Var.a;
+            long j2 = bp8Var.b;
+            Long valueOf = Long.valueOf(j2);
+            TreeMap treeMap = this.e;
+            Long l = (Long) treeMap.get(valueOf);
+            if (l == null) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+                return true;
+            }
+            if (l.longValue() > j) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+            }
+        }
+        return true;
     }
 }

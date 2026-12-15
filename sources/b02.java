@@ -18,7 +18,7 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class b02 implements Runnable {
     public final /* synthetic */ byte a;
@@ -26,25 +26,25 @@ public final class b02 implements Runnable {
     public Object c;
     public Object d;
 
-    public /* synthetic */ b02(xgf xgfVar, sgc sgcVar, String str) {
+    public /* synthetic */ b02(zgf zgfVar, ugc ugcVar, String str) {
         this.a = (byte) 9;
-        this.b = xgfVar;
-        this.c = sgcVar;
+        this.b = zgfVar;
+        this.c = ugcVar;
         this.d = str;
     }
 
     private final void a() {
-        vi9 vi9Var;
-        nud nudVar = (nud) this.b;
-        HashMap hashMap = nudVar.c.D;
+        xi9 xi9Var;
+        pud pudVar = (pud) this.b;
+        HashMap hashMap = pudVar.c.D;
         String str = (String) this.c;
         synchronized (hashMap) {
-            vi9Var = (vi9) nudVar.c.D.get(str);
+            xi9Var = (xi9) pudVar.c.D.get(str);
         }
-        if (vi9Var != null) {
-            vi9Var.o((String) this.d);
+        if (xi9Var != null) {
+            xi9Var.o((String) this.d);
         } else {
-            uud.H.b("Discarded message for unknown namespace '%s'", str);
+            wud.H.b("Discarded message for unknown namespace '%s'", str);
         }
     }
 
@@ -74,14 +74,14 @@ public final class b02 implements Runnable {
             }
             Context context = (Context) this.b;
             bundle.putBoolean("supports_message_handled", true);
-            awf t = awf.t(context);
+            cwf t = cwf.t(context);
             synchronized (t) {
                 i = t.a;
                 t.a = i + 1;
             }
-            u = t.u(new wqf(i, 2, bundle, (byte) 0));
+            u = t.u(new yqf(i, 2, bundle, (byte) 0));
         }
-        u.addOnCompleteListener(nr3.e, new cjd(this.d, (byte) 6));
+        u.addOnCompleteListener(nr3.e, new ejd(this.d, (byte) 6));
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:6:0x0024, code lost:
@@ -93,28 +93,28 @@ public final class b02 implements Runnable {
     */
     private final void c() {
         String str;
-        cvf cvfVar;
-        xgf xgfVar = (xgf) this.b;
-        sgc sgcVar = (sgc) this.c;
-        m1f m1fVar = m1f.b;
+        evf evfVar;
+        zgf zgfVar = (zgf) this.b;
+        ugc ugcVar = (ugc) this.c;
+        o1f o1fVar = o1f.b;
         String str2 = (String) this.d;
-        byd bydVar = (byd) sgcVar.b;
-        bydVar.c = m1fVar;
-        hcf hcfVar = (hcf) bydVar.b;
-        if (hcfVar != null) {
-            str = hcfVar.d;
-            int i = y8e.a;
+        dyd dydVar = (dyd) ugcVar.b;
+        dydVar.c = o1fVar;
+        jcf jcfVar = (jcf) dydVar.b;
+        if (jcfVar != null) {
+            str = jcfVar.d;
+            int i = a9e.a;
             if (str != null) {
             }
         }
         str = "NA";
-        h8f h8fVar = new h8f();
-        h8fVar.a = xgfVar.a;
-        h8fVar.b = xgfVar.b;
-        synchronized (xgf.class) {
-            cvfVar = xgf.j;
-            if (cvfVar == null) {
-                ki6 a = jfe.a(Resources.getSystem().getConfiguration());
+        j8f j8fVar = new j8f();
+        j8fVar.a = zgfVar.a;
+        j8fVar.b = zgfVar.b;
+        synchronized (zgf.class) {
+            evfVar = zgf.j;
+            if (evfVar == null) {
+                mi6 a = lfe.a(Resources.getSystem().getConfiguration());
                 Object[] objArr = new Object[4];
                 int i2 = 0;
                 int i3 = 0;
@@ -139,36 +139,36 @@ public final class b02 implements Runnable {
                     i2++;
                     i3 = i4;
                 }
-                lif lifVar = xmf.f;
-                cvfVar = i3 == 0 ? cvf.r : new cvf(i3, objArr);
-                xgf.j = cvfVar;
+                nif nifVar = zmf.f;
+                evfVar = i3 == 0 ? evf.r : new evf(i3, objArr);
+                zgf.j = evfVar;
             }
         }
-        h8fVar.k = cvfVar;
-        h8fVar.g = Boolean.TRUE;
-        h8fVar.d = str;
-        h8fVar.c = str2;
-        h8fVar.e = xgfVar.f.isSuccessful() ? (String) xgfVar.f.getResult() : xgfVar.d.a();
-        h8fVar.i = 10;
-        h8fVar.j = Integer.valueOf(xgfVar.h);
-        sgcVar.c = h8fVar;
-        xgfVar.c.a(sgcVar);
+        j8fVar.k = evfVar;
+        j8fVar.g = Boolean.TRUE;
+        j8fVar.d = str;
+        j8fVar.c = str2;
+        j8fVar.e = zgfVar.f.isSuccessful() ? (String) zgfVar.f.getResult() : zgfVar.d.a();
+        j8fVar.i = 10;
+        j8fVar.j = Integer.valueOf(zgfVar.h);
+        ugcVar.c = j8fVar;
+        zgfVar.c.a(ugcVar);
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        vi9 vi9Var;
+        xi9 xi9Var;
         Object obj = null;
         switch (this.a) {
             case 0:
                 ((d02) this.d).L((File) this.c, (ArrayList) this.b);
                 return;
             case 1:
-                tk9 tk9Var = (tk9) this.d;
+                vk9 vk9Var = (vk9) this.d;
                 m90 m90Var = (m90) this.b;
-                tk9Var.b(m90Var, (TaskCompletionSource) this.c);
-                ((AtomicInteger) tk9Var.i.c).set(0);
-                double min = Math.min(3600000.0d, Math.pow(tk9Var.b, tk9Var.a()) * (60000.0d / tk9Var.a));
+                vk9Var.b(m90Var, (TaskCompletionSource) this.c);
+                ((AtomicInteger) vk9Var.i.c).set(0);
+                double min = Math.min(3600000.0d, Math.pow(vk9Var.b, vk9Var.a()) * (60000.0d / vk9Var.a));
                 String str = "Delay for: " + String.format(Locale.US, "%.2f", Double.valueOf(min / 1000.0d)) + " s for report: " + m90Var.b;
                 if (Log.isLoggable("FirebaseCrashlytics", 3)) {
                     Log.d("FirebaseCrashlytics", str, null);
@@ -184,40 +184,40 @@ public final class b02 implements Runnable {
                     obj = ((vr4) this.b).call();
                 } catch (Exception unused2) {
                 }
-                ((Handler) this.d).post(new ww4(this.c, obj, (byte) 10));
+                ((Handler) this.d).post(new yw4(this.c, obj, (byte) 10));
                 return;
             case 3:
-                vta vtaVar = (vta) this.d;
-                vtaVar.d.c.remove((String) this.b);
-                nm9 nm9Var = (nm9) this.c;
-                if (nm9Var.a instanceof u3) {
+                xta xtaVar = (xta) this.d;
+                xtaVar.d.c.remove((String) this.b);
+                pm9 pm9Var = (pm9) this.c;
+                if (pm9Var.a instanceof u3) {
                     return;
                 }
                 try {
-                    nm9Var.get();
+                    pm9Var.get();
                     return;
                 } catch (Exception e) {
-                    vtaVar.c.l(e);
+                    xtaVar.c.l(e);
                     return;
                 }
             case 4:
-                s96 s96Var = (s96) this.b;
-                kn8 kn8Var = (kn8) this.d;
-                if (kn8Var.a > 0) {
-                    Bundle bundle = (Bundle) kn8Var.c;
-                    s96Var.onCreate(bundle != null ? bundle.getBundle((String) this.c) : null);
+                u96 u96Var = (u96) this.b;
+                mn8 mn8Var = (mn8) this.d;
+                if (mn8Var.a > 0) {
+                    Bundle bundle = (Bundle) mn8Var.c;
+                    u96Var.onCreate(bundle != null ? bundle.getBundle((String) this.c) : null);
                 }
-                if (kn8Var.a >= 2) {
-                    s96Var.onStart();
+                if (mn8Var.a >= 2) {
+                    u96Var.onStart();
                 }
-                if (kn8Var.a >= 3) {
-                    s96Var.onResume();
+                if (mn8Var.a >= 3) {
+                    u96Var.onResume();
                 }
-                if (kn8Var.a >= 4) {
-                    s96Var.onStop();
+                if (mn8Var.a >= 4) {
+                    u96Var.onStop();
                 }
-                if (kn8Var.a >= 5) {
-                    s96Var.onDestroy();
+                if (mn8Var.a >= 5) {
+                    u96Var.onDestroy();
                     return;
                 }
                 return;
@@ -225,7 +225,7 @@ public final class b02 implements Runnable {
                 a();
                 return;
             case 6:
-                super/*ej0*/.c((a09) this.c, (mh0) this.d);
+                super/*ej0*/.c((c09) this.c, (mh0) this.d);
                 return;
             case 7:
                 super/*ej0*/.a((cw2) this.c, (dw2) this.d);
@@ -237,14 +237,14 @@ public final class b02 implements Runnable {
                 c();
                 return;
             default:
-                synchronized (((qwf) this.b).I) {
-                    vi9Var = (vi9) ((qwf) this.b).I.get((String) this.c);
+                synchronized (((swf) this.b).I) {
+                    xi9Var = (xi9) ((swf) this.b).I.get((String) this.c);
                 }
-                if (vi9Var != null) {
-                    vi9Var.o((String) this.d);
+                if (xi9Var != null) {
+                    xi9Var.o((String) this.d);
                     return;
                 } else {
-                    qwf.X.b("Discarded message for unknown namespace '%s'", (String) this.c);
+                    swf.X.b("Discarded message for unknown namespace '%s'", (String) this.c);
                     return;
                 }
         }

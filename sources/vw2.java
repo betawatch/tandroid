@@ -4,7 +4,7 @@ import android.view.ViewPropertyAnimator;
 import java.util.ArrayList;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vw2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -32,7 +32,7 @@ public final /* synthetic */ class vw2 implements Runnable {
                 ax2Var.M = f;
                 byte b2 = 0;
                 for (int i = 0; i < arrayList.size(); i++) {
-                    ((j96) arrayList.get(i)).setLetterProgress(f);
+                    ((l96) arrayList.get(i)).setLetterProgress(f);
                 }
                 contactsActivity.b.Y(contactsActivity.r ? 1 : 2, false);
                 contactsActivity.d.A0(0);

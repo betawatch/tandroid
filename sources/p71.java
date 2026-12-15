@@ -8,11 +8,11 @@ import java.util.ArrayList;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public class p71 extends e {
     public n71 a;
-    public eg9 b;
+    public gg9 b;
     public final ArrayList c;
     public ArrayList d;
     public int e;
@@ -67,20 +67,20 @@ public class p71 extends e {
         this.fragmentView = frameLayout;
         this.simpleActionBar.setBackButtonDrawable(new pe0(false));
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 14));
-        this.simpleActionBar.setTitle(ii6.M0(2131747554, null));
-        eg9 eg9Var = new eg9(context, null);
-        this.b = eg9Var;
-        eg9Var.y1();
+        this.simpleActionBar.setTitle(ki6.M0(2131747554, null));
+        gg9 gg9Var = new gg9(context, null);
+        this.b = gg9Var;
+        gg9Var.y1();
         this.b.setSectionsDrawBackground(true);
         ve3 ve3Var = new ve3();
         ve3Var.C = false;
         ve3Var.m = false;
         this.b.setItemAnimator(ve3Var);
-        this.b.setLayoutManager(new ob6());
-        eg9 eg9Var2 = this.b;
+        this.b.setLayoutManager(new qb6());
+        gg9 gg9Var2 = this.b;
         n71 n71Var = new n71(this);
         this.a = n71Var;
-        eg9Var2.setAdapter(n71Var);
+        gg9Var2.setAdapter(n71Var);
         this.b.setOnItemClickListener(new mh0(this, (byte) 20));
         frameLayout.addView(this.b);
         a0();
@@ -88,7 +88,7 @@ public class p71 extends e {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final eg9 getListViewForSimpleGlass() {
+    public final gg9 getListViewForSimpleGlass() {
         return this.b;
     }
 

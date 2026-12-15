@@ -1,31 +1,79 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.IBinder;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public class bi9 extends Handler {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bi9(Looper looper, byte b) {
-        super(looper);
-        switch (b) {
-            case 3:
-                super(looper);
-                Looper.getMainLooper();
-                break;
-            case 4:
-                super(looper);
-                Looper.getMainLooper();
-                break;
-            default:
-                Looper.getMainLooper();
-                break;
+public final class bi9 implements IBinder.DeathRecipient {
+    public final Messenger a;
+    public final cd b;
+    public final Messenger c;
+    public int f;
+    public int h;
+    public final /* synthetic */ hi9 r;
+    public int d = 1;
+    public int e = 1;
+    public final SparseArray n = new SparseArray();
+
+    public bi9(hi9 hi9Var, Messenger messenger) {
+        this.r = hi9Var;
+        this.a = messenger;
+        cd cdVar = new cd(this);
+        this.b = cdVar;
+        this.c = new Messenger(cdVar);
+    }
+
+    public final void a(int i) {
+        int i2 = this.d;
+        this.d = i2 + 1;
+        b(5, i2, i, null, null);
+    }
+
+    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
+        Message obtain = Message.obtain();
+        obtain.what = i;
+        obtain.arg1 = i2;
+        obtain.arg2 = i3;
+        obtain.obj = obj;
+        obtain.setData(bundle);
+        obtain.replyTo = this.c;
+        try {
+            this.a.send(obtain);
+            return true;
+        } catch (DeadObjectException unused) {
+            return false;
+        } catch (RemoteException e) {
+            if (i == 2) {
+                return false;
+            }
+            Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
+            return false;
         }
     }
 
-    public bi9(Looper looper, Handler.Callback callback) {
-        super(looper, callback);
-        Looper.getMainLooper();
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        this.r.s.post(new ai9(this, (byte) 1));
+    }
+
+    public final void c(int i, int i2) {
+        Bundle j = g37.j(i2, "volume");
+        int i3 = this.d;
+        this.d = i3 + 1;
+        b(7, i3, i, null, j);
+    }
+
+    public final void d(int i, int i2) {
+        Bundle j = g37.j(i2, "volume");
+        int i3 = this.d;
+        this.d = i3 + 1;
+        b(8, i3, i, null, j);
     }
 }

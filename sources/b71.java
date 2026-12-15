@@ -2,7 +2,7 @@
 
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class b71 {
     public static int f;
@@ -45,7 +45,7 @@ public final class b71 {
 
     public final long c(int i) {
         if (i > 64) {
-            hi6.j("Can not readByte more then 64 bit");
+            ji6.j("Can not readByte more then 64 bit");
             return 0L;
         }
         long j = 0;

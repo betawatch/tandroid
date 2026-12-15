@@ -23,11 +23,11 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class km3 extends bn0 implements igb {
+public final class km3 extends bn0 implements kgb {
     public static final /* synthetic */ int D3 = 0;
-    public qlc A3;
+    public slc A3;
     public int B3;
     public final /* synthetic */ om3 C3;
     public boolean l3;
@@ -58,7 +58,7 @@ public final class km3 extends bn0 implements igb {
         this.j3 = bm.M(200.0f);
     }
 
-    @Override // eg9
+    @Override // gg9
     public final boolean D1() {
         return true;
     }
@@ -122,7 +122,7 @@ public final class km3 extends bn0 implements igb {
                     if (nm3Var.s == 0 && nm3Var.w == 2 && om3Var.y3()) {
                         z2 = true;
                     }
-                    int M = bm.M(hoa.l1 ? 76.0f : 70.0f);
+                    int M = bm.M(joa.l1 ? 76.0f : 70.0f);
                     int paddingTop = ((getPaddingTop() + top) - (G * M)) - G;
                     if (z2) {
                         paddingTop += M;
@@ -131,7 +131,7 @@ public final class km3 extends bn0 implements igb {
                     if (paddingTop > paddingTop2) {
                         top = (top + paddingTop2) - paddingTop;
                     }
-                    ((ob6) el3Var.getLayoutManager()).g1(G, top);
+                    ((qb6) el3Var.getLayoutManager()).g1(G, top);
                 }
             }
             int G2 = ((ym3) getAdapter()).G(ki3Var.getDialogId());
@@ -140,19 +140,19 @@ public final class km3 extends bn0 implements igb {
                 top2 -= (int) om3Var.O;
             }
             if (G2 >= 0) {
-                ((ob6) getLayoutManager()).g1(G2, top2);
+                ((qb6) getLayoutManager()).g1(G2, top2);
             }
         }
     }
 
     public final void J1(boolean z, ki3 ki3Var) {
-        hoa.m1 = !hoa.m1;
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        edit.putBoolean("archiveHidden", hoa.m1);
+        joa.m1 = !joa.m1;
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        edit.putBoolean("archiveHidden", joa.m1);
         edit.apply();
         om3 om3Var = this.C3;
         UndoView w3 = om3Var.w3();
-        if (!hoa.m1) {
+        if (!joa.m1) {
             w3.l(0L, 7, null, null);
             K1();
             if (!z || ki3Var == null) {
@@ -181,7 +181,7 @@ public final class km3 extends bn0 implements igb {
     }
 
     public final void K1() {
-        byte b = hoa.m1 ? (byte) 2 : (byte) 0;
+        byte b = joa.m1 ? (byte) 2 : (byte) 0;
         nm3 nm3Var = this.o3;
         nm3Var.w = b;
         sk3 sk3Var = nm3Var.n;
@@ -190,9 +190,9 @@ public final class km3 extends bn0 implements igb {
         }
     }
 
-    @Override // eg9
+    @Override // gg9
     public final boolean L0(View view) {
-        return !(view instanceof wl5) || view.isClickable();
+        return !(view instanceof yl5) || view.isClickable();
     }
 
     @Override // android.view.ViewGroup
@@ -203,7 +203,7 @@ public final class km3 extends bn0 implements igb {
         view.setAlpha(1.0f);
     }
 
-    @Override // igb
+    @Override // kgb
     public final void b(int[] iArr) {
         int paddingTop = (int) (getPaddingTop() + this.C3.O);
         iArr[0] = paddingTop;
@@ -214,7 +214,7 @@ public final class km3 extends bn0 implements igb {
     /* JADX WARN: Removed duplicated region for block: B:111:0x0304  */
     /* JADX WARN: Removed duplicated region for block: B:63:0x01c4  */
     /* JADX WARN: Removed duplicated region for block: B:79:0x01c6  */
-    @Override // bn0, eg9, android.view.ViewGroup, android.view.View
+    @Override // bn0, gg9, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -222,7 +222,7 @@ public final class km3 extends bn0 implements igb {
         Paint paint;
         float f;
         int i;
-        f38 f38Var;
+        i38 i38Var;
         Paint paint2;
         LongSparseArray longSparseArray;
         float f2;
@@ -249,19 +249,19 @@ public final class km3 extends bn0 implements igb {
         Canvas canvas2 = canvas;
         canvas2.save();
         float f9 = this.q3;
-        ayb aybVar = this.o2;
+        cyb cybVar = this.o2;
         Paint paint4 = this.r3;
         if (f9 > 0.0f) {
-            canvas2.clipRect(0, 0, bm.X1(this.q3, getMeasuredWidth(), bm.M(ov9.getRightPaddingSize())), getMeasuredHeight());
-            paint4.setColor(eyb.u0(eyb.m9, aybVar));
+            canvas2.clipRect(0, 0, bm.X1(this.q3, getMeasuredWidth(), bm.M(qv9.getRightPaddingSize())), getMeasuredHeight());
+            paint4.setColor(gyb.u0(gyb.m9, cybVar));
             paint4.setAlpha((int) (paint4.getAlpha() * this.q3));
-            canvas2.drawRect(0.0f, 0.0f, bm.M(ov9.getRightPaddingSize()), getMeasuredHeight(), paint4);
+            canvas2.drawRect(0.0f, 0.0f, bm.M(qv9.getRightPaddingSize()), getMeasuredHeight(), paint4);
             paint = paint4;
-            int alpha = eyb.h0.getAlpha();
-            eyb.h0.setAlpha((int) (this.q3 * alpha));
+            int alpha = gyb.h0.getAlpha();
+            gyb.h0.setAlpha((int) (this.q3 * alpha));
             canvas2 = canvas;
-            canvas2.drawRect(bm.M(ov9.getRightPaddingSize()), 0.0f, bm.M(ov9.getRightPaddingSize()) - 1, getMeasuredHeight(), eyb.h0);
-            eyb.h0.setAlpha(alpha);
+            canvas2.drawRect(bm.M(qv9.getRightPaddingSize()), 0.0f, bm.M(qv9.getRightPaddingSize()) - 1, getMeasuredHeight(), gyb.h0);
+            gyb.h0.setAlpha(alpha);
         } else {
             paint = paint4;
         }
@@ -432,7 +432,7 @@ public final class km3 extends bn0 implements igb {
                             paint3 = new Paint(1);
                             this.v3 = paint3;
                         }
-                        paint3.setColor(eyb.u0(eyb.xi, aybVar));
+                        paint3.setColor(gyb.u0(gyb.xi, cybVar));
                         canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), this.v3);
                         canvas2.restore();
                         f = -2.1474836E9f;
@@ -453,7 +453,7 @@ public final class km3 extends bn0 implements igb {
             paint3 = this.v3;
             if (paint3 == null) {
             }
-            paint3.setColor(eyb.u0(eyb.xi, aybVar));
+            paint3.setColor(gyb.u0(gyb.xi, cybVar));
             canvas2.drawRoundRect(rectF2, bm.M(4.0f), bm.M(4.0f), this.v3);
             canvas2.restore();
             f = -2.1474836E9f;
@@ -511,7 +511,7 @@ public final class km3 extends bn0 implements igb {
             super.dispatchDraw(canvas);
         }
         if (getItemAnimator() != null && getItemAnimator().k()) {
-            paint.setColor(eyb.u0(eyb.X5, aybVar));
+            paint.setColor(gyb.u0(gyb.X5, cybVar));
             int i14 = 0;
             while (i14 < getChildCount()) {
                 View childAt3 = getChildAt(i14);
@@ -541,23 +541,23 @@ public final class km3 extends bn0 implements igb {
             invalidate();
         }
         ki3 ki3Var6 = om3Var.Y0;
-        if (ki3Var6 != null && (f38Var = om3Var.X0) != null) {
-            f38Var.a(canvas2, (om3Var.Y0.getMeasuredHeight() / 2) + ki3Var6.getTop());
+        if (ki3Var6 != null && (i38Var = om3Var.X0) != null) {
+            i38Var.a(canvas2, (om3Var.Y0.getMeasuredHeight() / 2) + ki3Var6.getTop());
         }
-        qlc qlcVar = this.A3;
-        if (qlcVar == null) {
+        slc slcVar = this.A3;
+        if (slcVar == null) {
             i = ((e) om3Var).currentAccount;
-            qlc[] qlcVarArr = qlc.f;
-            if (qlcVarArr[i] == null) {
-                qlcVarArr[i] = new qlc(i);
+            slc[] slcVarArr = slc.f;
+            if (slcVarArr[i] == null) {
+                slcVarArr[i] = new slc(i);
             }
-            qlcVar = qlcVarArr[i];
-            this.A3 = qlcVar;
+            slcVar = slcVarArr[i];
+            this.A3 = slcVar;
         }
-        qlcVar.a(this);
+        slcVar.a(this);
     }
 
-    @Override // eg9, android.view.ViewGroup, android.view.View
+    @Override // gg9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         if (motionEvent.getAction() != 0 || motionEvent.getY() >= getPaddingTop() + this.C3.O) {
             return super.dispatchTouchEvent(motionEvent);
@@ -565,7 +565,7 @@ public final class km3 extends bn0 implements igb {
         return false;
     }
 
-    @Override // bn0, eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // bn0, gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
         if (getItemAnimator() != null && getItemAnimator().k() && (view instanceof ki3) && ((ki3) view).n) {
             return true;
@@ -594,7 +594,7 @@ public final class km3 extends bn0 implements igb {
         super.onDraw(canvas);
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         a aVar;
         if (this.W1) {
@@ -611,7 +611,7 @@ public final class km3 extends bn0 implements igb {
         return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         this.p3 = getPaddingTop();
@@ -619,7 +619,7 @@ public final class km3 extends bn0 implements igb {
         this.o3.getClass();
     }
 
-    @Override // bn0, eg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // bn0, gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         a aVar;
         nm3[] nm3VarArr;
@@ -628,7 +628,7 @@ public final class km3 extends bn0 implements igb {
         int K0 = nm3Var.c.K0();
         om3 om3Var = this.C3;
         if (K0 != -1 && nm3Var.e.E == 0 && nm3Var.c.y < 0 && nm3Var.a.getScrollState() != 1) {
-            fh9 M = nm3Var.a.M(K0);
+            hh9 M = nm3Var.a.M(K0);
             if (M == null) {
                 M = nm3Var.a.N(K0, false);
             }
@@ -692,7 +692,7 @@ public final class km3 extends bn0 implements igb {
         if (this.m3 && om3Var.getMessagesController().T1) {
             if (nm3Var.s == 0 && om3Var.y3()) {
                 this.n3 = true;
-                ((ob6) getLayoutManager()).g1(1, (int) om3Var.O);
+                ((qb6) getLayoutManager()).g1(1, (int) om3Var.O);
                 this.n3 = false;
             }
             this.m3 = false;
@@ -704,9 +704,9 @@ public final class km3 extends bn0 implements igb {
         animatorSet.isRunning();
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        fh9 fh9Var;
+        hh9 hh9Var;
         int i;
         int i2;
         int i3;
@@ -722,13 +722,13 @@ public final class km3 extends bn0 implements igb {
                 }
                 nm3 nm3Var = this.o3;
                 if (action == 1 || action == 3) {
-                    z06 z06Var = nm3Var.e;
-                    if (z06Var.E != 0) {
+                    b16 b16Var = nm3Var.e;
+                    if (b16Var.E != 0) {
                         mm3 mm3Var = nm3Var.f;
                         if (mm3Var.f) {
                             mm3Var.g = true;
-                            if (z06Var.i(null, 4) != 0 && (fh9Var = nm3Var.f.e) != null) {
-                                View view = fh9Var.a;
+                            if (b16Var.i(null, 4) != 0 && (hh9Var = nm3Var.f.e) != null) {
+                                View view = hh9Var.a;
                                 if (view instanceof ki3) {
                                     ki3 ki3Var = (ki3) view;
                                     long dialogId = ki3Var.getDialogId();
@@ -740,40 +740,40 @@ public final class km3 extends bn0 implements igb {
                                             if (bf2.Y(om3Var.getMessagesController().M0(Long.valueOf(-dialogId)))) {
                                                 ArrayList arrayList = new ArrayList();
                                                 arrayList.add(Long.valueOf(dialogId));
-                                                om3Var.L4(arrayList, sv7.v1, true, false, null);
+                                                om3Var.L4(arrayList, uv7.v1, true, false, null);
                                             } else {
                                                 i = ((e) om3Var).currentAccount;
-                                                if (hoa.m(i) == 1) {
+                                                if (joa.m(i) == 1) {
                                                     ArrayList arrayList2 = new ArrayList();
                                                     arrayList2.add(Long.valueOf(dialogId));
                                                     om3Var.P2 = (dialog.unread_count > 0 || dialog.unread_mark) ? 1 : 0;
                                                     om3Var.L4(arrayList2, 101, true, false, null);
                                                 } else {
                                                     i2 = ((e) om3Var).currentAccount;
-                                                    if (hoa.m(i2) != 3) {
+                                                    if (joa.m(i2) != 3) {
                                                         i3 = ((e) om3Var).currentAccount;
-                                                        if (hoa.m(i3) == 0) {
+                                                        if (joa.m(i3) == 0) {
                                                             ArrayList arrayList3 = new ArrayList();
                                                             arrayList3.add(Long.valueOf(dialogId));
                                                             om3Var.Q2 = !om3Var.I3(dialog) ? 1 : 0;
                                                             om3Var.L4(arrayList3, 100, true, false, null);
                                                         } else {
                                                             i4 = ((e) om3Var).currentAccount;
-                                                            if (hoa.m(i4) == 4) {
+                                                            if (joa.m(i4) == 4) {
                                                                 ArrayList arrayList4 = new ArrayList();
                                                                 arrayList4.add(Long.valueOf(dialogId));
-                                                                om3Var.L4(arrayList4, sv7.m1, true, false, null);
+                                                                om3Var.L4(arrayList4, uv7.m1, true, false, null);
                                                             }
                                                         }
                                                     } else if (om3Var.getMessagesController().p2(dialogId, 0L, null)) {
                                                         ArrayList arrayList5 = new ArrayList();
                                                         arrayList5.add(Long.valueOf(dialogId));
                                                         i5 = ((e) om3Var).currentAccount;
-                                                        om3Var.R2 = !mj7.s1(i5).p2(dialogId, 0L, null) ? 1 : 0;
+                                                        om3Var.R2 = !oj7.s1(i5).p2(dialogId, 0L, null) ? 1 : 0;
                                                         om3Var.S2 = om3Var.R2 > 0 ? 0 : 1;
-                                                        om3Var.L4(arrayList5, sv7.o1, true, false, null);
+                                                        om3Var.L4(arrayList5, uv7.o1, true, false, null);
                                                     } else {
-                                                        qx7.n(glc.t0).T(dialogId, 3, 0L);
+                                                        sx7.n(ilc.t0).T(dialogId, 3, 0L);
                                                         if (m41.a(om3Var)) {
                                                             m41.z(om3Var, 3, 0, null).j();
                                                         }
@@ -788,11 +788,11 @@ public final class km3 extends bn0 implements igb {
                     }
                 }
                 boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if (nm3Var.s == 0 && ((action == 1 || action == 3) && nm3Var.w == 2 && om3Var.y3() && ((ob6) getLayoutManager()).K0() == 0)) {
+                if (nm3Var.s == 0 && ((action == 1 || action == 3) && nm3Var.w == 2 && om3Var.y3() && ((qb6) getLayoutManager()).K0() == 0)) {
                     int paddingTop = getPaddingTop();
                     ki3 n3 = om3.n3(nm3Var);
                     if (n3 != null) {
-                        int M = (int) (bm.M(hoa.l1 ? 76.0f : 70.0f) * 0.85f);
+                        int M = (int) (bm.M(joa.l1 ? 76.0f : 70.0f) * 0.85f);
                         int measuredHeight = n3.getMeasuredHeight() + (n3.getTop() - paddingTop);
                         long currentTimeMillis = System.currentTimeMillis() - om3Var.f3;
                         if (measuredHeight < M || currentTimeMillis < 200) {
@@ -820,7 +820,7 @@ public final class km3 extends bn0 implements igb {
                                 n3.h0();
                                 nm3Var.w = (byte) 1;
                                 if (bm.D1()) {
-                                    bm.j2(ii6.M0(2131754919, null));
+                                    bm.j2(ki6.M0(2131754919, null));
                                 }
                             }
                             i6 = 2;
@@ -831,7 +831,7 @@ public final class km3 extends bn0 implements igb {
                             fArr[1] = 0.0f;
                             ValueAnimator ofFloat = ValueAnimator.ofFloat(fArr);
                             ofFloat.addUpdateListener(new h02(this, (byte) 19));
-                            ofFloat.setDuration(Math.max(100L, (long) qs9.w(getViewOffset(), bm.M(72.0f), 120.0f, 350.0f)));
+                            ofFloat.setDuration(Math.max(100L, (long) ss9.w(getViewOffset(), bm.M(72.0f), 120.0f, 350.0f)));
                             ofFloat.setInterpolator(f73.h);
                             setScrollEnabled(false);
                             ofFloat.addListener(new zi2(this, (byte) 12));
@@ -853,7 +853,7 @@ public final class km3 extends bn0 implements igb {
         view.setAlpha(1.0f);
     }
 
-    @Override // bn0, eg9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // bn0, gg9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public final void requestLayout() {
         if (this.n3) {
             return;
@@ -861,9 +861,9 @@ public final class km3 extends bn0 implements igb {
         super.requestLayout();
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView
-    public void setAdapter(jg9 jg9Var) {
-        super.setAdapter(jg9Var);
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView
+    public void setAdapter(lg9 lg9Var) {
+        super.setAdapter(lg9Var);
         this.m3 = true;
     }
 

@@ -14,12 +14,12 @@ import java.util.Iterator;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class de2 {
     public final yd2 a;
     public rd0 b;
-    public vub c;
+    public xub c;
     public int d;
     public Drawable e;
 
@@ -33,21 +33,21 @@ public final class de2 {
         StaticLayout staticLayout;
         yd2 yd2Var = this.a;
         boolean L4 = yd2Var.T5.L4();
-        bb7 bb7Var = yd2Var.T5;
-        if (bb7Var.k.action instanceof TLRPC.TL_messageActionConferenceCall) {
-            drawable = bb7Var.Q3() ? eyb.I4 : eyb.J4;
+        db7 db7Var = yd2Var.T5;
+        if (db7Var.k.action instanceof TLRPC.TL_messageActionConferenceCall) {
+            drawable = db7Var.Q3() ? gyb.I4 : gyb.J4;
             if (this.e == null) {
                 this.e = yd2Var.getContext().getResources().getDrawable(yd2Var.T5.L4() ? R.drawable.filled_video_group : R.drawable.filled_calls_users).mutate();
             }
-            int u0 = eyb.u0(yd2Var.T5.Q3() ? eyb.Gb : eyb.od, yd2Var.ic);
+            int u0 = gyb.u0(yd2Var.T5.Q3() ? gyb.Gb : gyb.od, yd2Var.ic);
             if (this.d != u0) {
                 Drawable drawable3 = this.e;
                 this.d = u0;
                 drawable3.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
             }
             drawable2 = this.e;
-        } else if (bb7Var.Q3()) {
-            drawable = eyb.I4;
+        } else if (db7Var.Q3()) {
+            drawable = gyb.I4;
             if (yd2Var.T5.L4()) {
                 yd2Var.A2();
                 drawable2 = yd2Var.b2("drawableMsgOutCallVideo");
@@ -56,23 +56,23 @@ public final class de2 {
             }
         } else {
             TLRPC.PhoneCallDiscardReason phoneCallDiscardReason = yd2Var.T5.k.action.reason;
-            drawable = ((phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonMissed) || (phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonBusy)) ? eyb.J4 : eyb.K4;
-            drawable2 = yd2Var.A2() ? eyb.B4[L4 ? 1 : 0] : eyb.A4[L4 ? 1 : 0];
+            drawable = ((phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonMissed) || (phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonBusy)) ? gyb.J4 : gyb.K4;
+            drawable2 = yd2Var.A2() ? gyb.B4[L4 ? 1 : 0] : gyb.A4[L4 ? 1 : 0];
         }
         Drawable drawable4 = drawable;
         Drawable drawable5 = drawable2;
         if (yd2Var.T5.Q3()) {
-            eyb.I2.setColor(eyb.u0(eyb.Qc, yd2Var.ic));
-            eyb.M2.setColor(eyb.u0(yd2Var.A2() ? eyb.Yb : eyb.dc, yd2Var.ic));
+            gyb.I2.setColor(gyb.u0(gyb.Qc, yd2Var.ic));
+            gyb.M2.setColor(gyb.u0(yd2Var.A2() ? gyb.Yb : gyb.dc, yd2Var.ic));
         } else {
-            eyb.I2.setColor(eyb.u0(eyb.Pc, yd2Var.ic));
-            eyb.M2.setColor(eyb.u0(yd2Var.A2() ? eyb.Zd : eyb.Yd, yd2Var.ic));
+            gyb.I2.setColor(gyb.u0(gyb.Pc, yd2Var.ic));
+            gyb.M2.setColor(gyb.u0(yd2Var.A2() ? gyb.Zd : gyb.Yd, yd2Var.ic));
         }
         yd2Var.Y9 = true;
         int M = yd2Var.T5.Q3() ? bm.M(16.0f) + (yd2Var.i7 - yd2Var.g7) : yd2Var.d3() ? bm.M(74.0f) : bm.M(25.0f);
         yd2Var.V3 = M;
-        if (ii6.a0) {
-            M = qs9.v(12.0f, drawable5.getIntrinsicWidth(), M);
+        if (ki6.a0) {
+            M = ss9.v(12.0f, drawable5.getIntrinsicWidth(), M);
         }
         int i = M;
         if (yd2Var.o2 != null) {
@@ -83,19 +83,19 @@ public final class de2 {
         }
         if (yd2Var.h3 != null) {
             canvas.save();
-            canvas.translate(bm.M(ii6.a0 ? -19.0f : 19.0f) + i, bm.M(37.0f) + yd2Var.mb);
+            canvas.translate(bm.M(ki6.a0 ? -19.0f : 19.0f) + i, bm.M(37.0f) + yd2Var.mb);
             yd2Var.h3.draw(canvas);
             canvas.restore();
         }
         if (this.c != null && this.b != null) {
             canvas.save();
-            canvas.translate(bm.M(6.0f) + bm.M(ii6.a0 ? -19.0f : 19.0f) + i + yd2Var.i3, bm.M(36.0f) + yd2Var.mb);
+            canvas.translate(bm.M(6.0f) + bm.M(ki6.a0 ? -19.0f : 19.0f) + i + yd2Var.i3, bm.M(36.0f) + yd2Var.mb);
             this.b.g(canvas);
             canvas.translate(this.b.A + bm.M(5.0f), bm.M(8.0f));
-            this.c.c(0.0f, 0.0f, 1.0f, eyb.M2.getColor(), canvas);
+            this.c.c(0.0f, 0.0f, 1.0f, gyb.M2.getColor(), canvas);
             canvas.restore();
         }
-        rg0.r((i + ((!ii6.a0 || (staticLayout = yd2Var.h3) == null) ? 0 : staticLayout.getWidth() - drawable4.getIntrinsicWidth())) - bm.M(1.0f), bm.M(37.0f) + yd2Var.mb, drawable4);
+        rg0.r((i + ((!ki6.a0 || (staticLayout = yd2Var.h3) == null) ? 0 : staticLayout.getWidth() - drawable4.getIntrinsicWidth())) - bm.M(1.0f), bm.M(37.0f) + yd2Var.mb, drawable4);
         drawable4.draw(canvas);
         Drawable drawable6 = yd2Var.J2[0];
         if (drawable6 != null && yd2Var.L2[0] == 4) {
@@ -114,7 +114,7 @@ public final class de2 {
         } else {
             yd2Var.W3 = bm.M(18.5f);
         }
-        rg0.r(bm.M(!L4 ? 1 : 0) + yd2Var.V3 + (ii6.a0 ? 0 : yd2Var.g7 - bm.M(70.0f)), yd2Var.W3, drawable5);
+        rg0.r(bm.M(!L4 ? 1 : 0) + yd2Var.V3 + (ki6.a0 ? 0 : yd2Var.g7 - bm.M(70.0f)), yd2Var.W3, drawable5);
         drawable5.draw(canvas);
     }
 
@@ -130,7 +130,7 @@ public final class de2 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b(bb7 bb7Var, boolean z) {
+    public final void b(db7 db7Var, boolean z) {
         int min;
         float f;
         float f2;
@@ -139,11 +139,11 @@ public final class de2 {
         boolean z3;
         boolean z4;
         ArrayList<TLRPC.Peer> arrayList;
-        vub vubVar;
+        xub xubVar;
         float f3;
         yd2 yd2Var = this.a;
         int i2 = yd2Var.d6;
-        zd9 zd9Var = yd2Var.O;
+        be9 be9Var = yd2Var.O;
         yd2Var.A0(0);
         yd2Var.A9 = false;
         yd2Var.K9 = false;
@@ -173,8 +173,8 @@ public final class de2 {
         if (maxNameWidth < 0) {
             maxNameWidth = bm.M(10.0f);
         }
-        String format = ii6.D0().o0().format(bb7Var.k.date * 1000);
-        TLRPC.MessageAction messageAction = bb7Var.k.action;
+        String format = ki6.D0().o0().format(db7Var.k.date * 1000);
+        TLRPC.MessageAction messageAction = db7Var.k.action;
         if (messageAction instanceof TLRPC.TL_messageActionPhoneCall) {
             TLRPC.TL_messageActionPhoneCall tL_messageActionPhoneCall = (TLRPC.TL_messageActionPhoneCall) messageAction;
             TLRPC.PhoneCallDiscardReason phoneCallDiscardReason = tL_messageActionPhoneCall.reason;
@@ -196,22 +196,22 @@ public final class de2 {
                 arrayList = tL_messageActionConferenceCall.other_participants;
                 z2 = z5;
                 i = i4;
-                String M0 = !(messageAction instanceof TLRPC.TL_messageActionConferenceCall) ? bb7Var.Q3() ? ii6.M0(2131751785, null) : z4 ? ii6.M0(2131751789, null) : ii6.M0(2131751790, null) : bb7Var.Q3() ? z4 ? z2 ? ii6.M0(2131752583, null) : ii6.M0(2131752590, null) : z2 ? ii6.M0(2131752584, null) : ii6.M0(2131752591, null) : z4 ? z2 ? ii6.M0(2131752585, null) : ii6.M0(2131752592, null) : z3 ? z2 ? ii6.M0(2131752586, null) : ii6.M0(2131752593, null) : z2 ? ii6.M0(2131752588, null) : ii6.M0(2131752595, null);
+                String M0 = !(messageAction instanceof TLRPC.TL_messageActionConferenceCall) ? db7Var.Q3() ? ki6.M0(2131751785, null) : z4 ? ki6.M0(2131751789, null) : ki6.M0(2131751790, null) : db7Var.Q3() ? z4 ? z2 ? ki6.M0(2131752583, null) : ki6.M0(2131752590, null) : z2 ? ki6.M0(2131752584, null) : ki6.M0(2131752591, null) : z4 ? z2 ? ki6.M0(2131752585, null) : ki6.M0(2131752592, null) : z3 ? z2 ? ki6.M0(2131752586, null) : ki6.M0(2131752593, null) : z2 ? ki6.M0(2131752588, null) : ki6.M0(2131752595, null);
                 if (i > 0) {
-                    format = format + ", " + ii6.o(i);
+                    format = format + ", " + ki6.o(i);
                 }
                 TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-                CharSequence ellipsize = TextUtils.ellipsize(M0, eyb.I2, maxNameWidth, truncateAt);
-                TextPaint textPaint = eyb.I2;
+                CharSequence ellipsize = TextUtils.ellipsize(M0, gyb.I2, maxNameWidth, truncateAt);
+                TextPaint textPaint = gyb.I2;
                 int M = bm.M(2.0f) + maxNameWidth;
                 Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
                 yd2Var.o2 = new StaticLayout(ellipsize, textPaint, M, alignment, 1.0f, 0.0f, false);
-                StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(format, eyb.M2, maxNameWidth - bm.M(19.0f), truncateAt), eyb.M2, bm.M(2.0f) + maxNameWidth, alignment, 1.0f, 0.0f, false);
+                StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(format, gyb.M2, maxNameWidth - bm.M(19.0f), truncateAt), gyb.M2, bm.M(2.0f) + maxNameWidth, alignment, 1.0f, 0.0f, false);
                 yd2Var.h3 = staticLayout;
                 yd2Var.i3 = (int) staticLayout.getLineWidth(0);
                 if (arrayList != null || arrayList.size() <= 0) {
                     this.c = null;
-                    vubVar = null;
+                    xubVar = null;
                 } else {
                     if (this.b == null) {
                         rd0 rd0Var = new rd0(yd2Var, false);
@@ -225,9 +225,9 @@ public final class de2 {
                         }
                     }
                     HashSet hashSet = new HashSet();
-                    hashSet.add(Long.valueOf(bb7.B0(yd2Var.T5.k)));
+                    hashSet.add(Long.valueOf(db7.B0(yd2Var.T5.k)));
                     if (yd2Var.T5.Q3()) {
-                        hashSet.add(Long.valueOf(glc.h(i2).e()));
+                        hashSet.add(Long.valueOf(ilc.h(i2).e()));
                     }
                     for (int i5 = 0; i5 < Math.min(3, arrayList.size()); i5++) {
                         hashSet.add(Long.valueOf(si3.n(arrayList.get(i5))));
@@ -237,39 +237,39 @@ public final class de2 {
                     Iterator it = hashSet.iterator();
                     int i6 = 0;
                     while (it.hasNext()) {
-                        this.b.j(i6, i2, mj7.s1(i2).b2(((Long) it.next()).longValue()));
+                        this.b.j(i6, i2, oj7.s1(i2).b2(((Long) it.next()).longValue()));
                         i6++;
                         if (i6 >= min2) {
                             break;
                         }
                     }
                     this.b.a(false, true);
-                    vub vubVar2 = new vub(ii6.H(',', "ConferenceCallOther", hashSet.size()), 13.0f, null);
-                    this.c = vubVar2;
-                    vubVar = vubVar2;
+                    xub xubVar2 = new xub(ki6.H(',', "ConferenceCallOther", hashSet.size()), 13.0f, null);
+                    this.c = xubVar2;
+                    xubVar = xubVar2;
                 }
-                f3 = yd2Var.i3 + (vubVar != null ? 0.0f : vubVar.c);
+                f3 = yd2Var.i3 + (xubVar != null ? 0.0f : xubVar.c);
                 if (f3 > maxNameWidth - bm.M(49.0f)) {
                     int M2 = yd2Var.g7 + ((int) (f3 - (maxNameWidth - bm.M(49.0f))));
                     yd2Var.g7 = M2;
                     yd2Var.a7 = M2 - bm.M(f);
                 }
-                yd2Var.setMessageObjectInternal(bb7Var);
+                yd2Var.setMessageObjectInternal(db7Var);
                 int M3 = bm.M(65.0f);
                 int i7 = yd2Var.mb;
                 yd2Var.v0 = M3 + i7;
                 if (yd2Var.I) {
                     yd2Var.mb = i7 - bm.M(1.0f);
                 }
-                zd9Var.getClass();
-                if (zd9Var.p) {
-                    zd9Var.o(yd2Var.g7 - bm.M(32.0f), 3);
-                    zd9Var.n = zd9Var.m;
-                    if ((yd2Var.g7 - bm.M(32.0f)) - zd9Var.r < f3) {
-                        zd9Var.n = bm.M(12.0f) + zd9Var.n;
-                        zd9Var.k += -bm.M(12.0f);
+                be9Var.getClass();
+                if (be9Var.p) {
+                    be9Var.o(yd2Var.g7 - bm.M(32.0f), 3);
+                    be9Var.n = be9Var.m;
+                    if ((yd2Var.g7 - bm.M(32.0f)) - be9Var.r < f3) {
+                        be9Var.n = bm.M(12.0f) + be9Var.n;
+                        be9Var.k += -bm.M(12.0f);
                     }
-                    yd2Var.v0 = bm.M(6.0f) + zd9Var.n + yd2Var.v0;
+                    yd2Var.v0 = bm.M(6.0f) + be9Var.n + yd2Var.v0;
                     return;
                 }
                 return;
@@ -286,29 +286,29 @@ public final class de2 {
         if (i > 0) {
         }
         TextUtils.TruncateAt truncateAt2 = TextUtils.TruncateAt.END;
-        CharSequence ellipsize2 = TextUtils.ellipsize(M0, eyb.I2, maxNameWidth, truncateAt2);
-        TextPaint textPaint2 = eyb.I2;
+        CharSequence ellipsize2 = TextUtils.ellipsize(M0, gyb.I2, maxNameWidth, truncateAt2);
+        TextPaint textPaint2 = gyb.I2;
         int M4 = bm.M(2.0f) + maxNameWidth;
         Layout.Alignment alignment2 = Layout.Alignment.ALIGN_NORMAL;
         yd2Var.o2 = new StaticLayout(ellipsize2, textPaint2, M4, alignment2, 1.0f, 0.0f, false);
-        StaticLayout staticLayout2 = new StaticLayout(TextUtils.ellipsize(format, eyb.M2, maxNameWidth - bm.M(19.0f), truncateAt2), eyb.M2, bm.M(2.0f) + maxNameWidth, alignment2, 1.0f, 0.0f, false);
+        StaticLayout staticLayout2 = new StaticLayout(TextUtils.ellipsize(format, gyb.M2, maxNameWidth - bm.M(19.0f), truncateAt2), gyb.M2, bm.M(2.0f) + maxNameWidth, alignment2, 1.0f, 0.0f, false);
         yd2Var.h3 = staticLayout2;
         yd2Var.i3 = (int) staticLayout2.getLineWidth(0);
         if (arrayList != null) {
         }
         this.c = null;
-        vubVar = null;
-        f3 = yd2Var.i3 + (vubVar != null ? 0.0f : vubVar.c);
+        xubVar = null;
+        f3 = yd2Var.i3 + (xubVar != null ? 0.0f : xubVar.c);
         if (f3 > maxNameWidth - bm.M(49.0f)) {
         }
-        yd2Var.setMessageObjectInternal(bb7Var);
+        yd2Var.setMessageObjectInternal(db7Var);
         int M32 = bm.M(65.0f);
         int i72 = yd2Var.mb;
         yd2Var.v0 = M32 + i72;
         if (yd2Var.I) {
         }
-        zd9Var.getClass();
-        if (zd9Var.p) {
+        be9Var.getClass();
+        if (be9Var.p) {
         }
     }
 }

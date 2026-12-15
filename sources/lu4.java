@@ -5,10 +5,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class lu4 extends yrc {
-    public static final wle h = new wle();
+public final class lu4 extends asc {
+    public static final yle h = new yle();
     public final boolean e;
     public final HashMap b = new HashMap();
     public final HashMap c = new HashMap();
@@ -20,7 +20,7 @@ public final class lu4 extends yrc {
         this.e = z;
     }
 
-    @Override // yrc
+    @Override // asc
     public final void b() {
         if (iu4.K(3)) {
             Log.d("FragmentManager", "onCleared called for " + this);
@@ -61,9 +61,9 @@ public final class lu4 extends yrc {
             hashMap.remove(str);
         }
         HashMap hashMap2 = this.d;
-        csc cscVar = (csc) hashMap2.get(str);
-        if (cscVar != null) {
-            cscVar.a();
+        esc escVar = (esc) hashMap2.get(str);
+        if (escVar != null) {
+            escVar.a();
             hashMap2.remove(str);
         }
     }

@@ -1,57 +1,47 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class itd extends BasePendingResult {
-    public cjd o;
-    public final boolean p;
-    public final /* synthetic */ vi9 q;
+public abstract class itd {
+    public static final bl9 a = new bl9("NO_THREAD_ELEMENTS", (byte) 1);
+    public static final jp2 b = new jp2(6);
+    public static final jp2 c = new jp2(7);
+    public static final jp2 d = new jp2(8);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public itd(vi9 vi9Var, boolean z) {
-        super(null);
-        this.q = vi9Var;
-        this.p = z;
+    public static final void a(d03 d03Var, Object obj) {
+        if (obj != a) {
+            if (!(obj instanceof q1c)) {
+                d03Var.fold(null, c).getClass();
+                rfc.e();
+                return;
+            }
+            zz2[] zz2VarArr = ((q1c) obj).b;
+            int length = zz2VarArr.length - 1;
+            if (length < 0) {
+                return;
+            }
+            zz2 zz2Var = zz2VarArr[length];
+            throw null;
+        }
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* synthetic */ en9 d(Status status) {
-        return new rsd(status, (byte) 1);
+    public static final Object b(d03 d03Var) {
+        Object fold = d03Var.fold(0, b);
+        fold.getClass();
+        return fold;
     }
 
-    public abstract void n();
-
-    public final bpd o() {
-        cjd cjdVar = this.o;
-        if (cjdVar != null) {
-            return cjdVar;
+    public static final Object c(d03 d03Var, Object obj) {
+        if (obj == null) {
+            obj = b(d03Var);
         }
-        cjd cjdVar2 = new cjd((Object) this, (byte) 3);
-        this.o = cjdVar2;
-        return cjdVar2;
-    }
-
-    public final void p() {
-        if (!this.p) {
-            Iterator it = this.q.h.iterator();
-            if (it.hasNext()) {
-                throw e37.l(it);
-            }
-            Iterator it2 = this.q.i.iterator();
-            while (it2.hasNext()) {
-                ((ui9) it2.next()).f();
-            }
+        if (obj == 0) {
+            return a;
         }
-        try {
-            synchronized (this.q.a) {
-                n();
-            }
-        } catch (hod unused) {
-            a(new rsd(new Status(2100, null, null, null), (byte) 1));
+        if (obj instanceof Integer) {
+            return d03Var.fold(new q1c(((Number) obj).intValue(), d03Var), d);
         }
+        rfc.e();
+        return null;
     }
 }

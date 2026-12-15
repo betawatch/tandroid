@@ -1,174 +1,47 @@
 // default package
 
-import android.R;
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.HashMap;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class cza {
-    public static HashMap n;
-    public final double a;
-    public final double b;
-    public final boolean c;
-    public final k09 d;
-    public final ex5 e;
-    public bza f;
-    public final int g;
-    public final int h;
-    public boolean i;
-    public final ArrayList j = new ArrayList();
-    public final HashMap k = new HashMap();
-    public int l = 0;
-    public final aza m = new aza(this, 0);
+public final /* synthetic */ class cza implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eza b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public cza(int i, k09 k09Var, int i2, int i3) {
-        double d = 1.0d / ((int) bm.r);
-        this.a = d;
-        this.b = d * 4.0d;
-        this.c = i;
-        this.g = i2;
-        this.h = i3;
-        this.d = k09Var;
-        ex5 ex5Var = new ex5((byte) 2, k09Var.getContext(), this);
-        this.e = ex5Var;
-        ex5Var.setSurfaceTextureListener(new hy5(this, (byte) 3));
-        ex5Var.setOpaque(false);
-        k09Var.addView(ex5Var);
+    public /* synthetic */ cza(eza ezaVar, byte b) {
+        this.a = b;
+        this.b = ezaVar;
     }
 
-    public static cza d(int i, View view, ViewGroup viewGroup) {
-        int min;
-        if (view == null) {
-            return null;
-        }
-        HashMap hashMap = n;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            n = hashMap;
-        }
-        cza czaVar = (cza) hashMap.get(Integer.valueOf(i));
-        if (czaVar == null) {
-            int o = hoa.o();
-            if (o == 1) {
-                Point point = bm.q;
-                min = Math.min(900, (int) (((point.x + point.y) / 2.0f) * 0.8f));
-            } else if (o != 2) {
-                Point point2 = bm.q;
-                min = Math.min(720, (int) (((point2.x + point2.y) / 2.0f) * 0.7f));
-            } else {
-                Point point3 = bm.q;
-                min = Math.min(1280, (int) (((point3.x + point3.y) / 2.0f) * 1.0f));
-            }
-            if (viewGroup == null) {
-                return null;
-            }
-            HashMap hashMap2 = n;
-            Integer valueOf = Integer.valueOf(i);
-            k09 k09Var = new k09(viewGroup.getContext(), (byte) 10);
-            viewGroup.addView(k09Var);
-            cza czaVar2 = new cza(i, k09Var, min, min);
-            hashMap2.put(valueOf, czaVar2);
-            czaVar = czaVar2;
-        }
-        czaVar.a(view);
-        return czaVar;
-    }
-
-    public static cza e(View view) {
-        Activity X = bm.X(view.getContext());
-        ViewGroup viewGroup = null;
-        if (X != null) {
-            View rootView = X.findViewById(R.id.content).getRootView();
-            if (rootView instanceof ViewGroup) {
-                viewGroup = (ViewGroup) rootView;
-            }
-        }
-        return d(0, view, viewGroup);
-    }
-
-    public static void f(boolean z) {
-        bza bzaVar;
-        HashMap hashMap = n;
-        if (hashMap != null) {
-            for (cza czaVar : hashMap.values()) {
-                if (!czaVar.c && (bzaVar = czaVar.f) != null) {
-                    bzaVar.b = z;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        eza ezaVar = this.b;
+        switch (b) {
+            case 0:
+                if (ezaVar.j.isEmpty()) {
+                    ezaVar.i = true;
+                    eza.n = null;
+                    dza dzaVar = ezaVar.f;
+                    if (dzaVar != null) {
+                        dzaVar.a = false;
+                        ezaVar.f = null;
+                    }
+                    ezaVar.d.removeView(ezaVar.e);
+                    if (ezaVar.d.getParent() instanceof ViewGroup) {
+                        ((ViewGroup) ezaVar.d.getParent()).removeView(ezaVar.d);
+                        break;
+                    }
                 }
-            }
+                break;
+            default:
+                ArrayList arrayList = ezaVar.j;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((View) arrayList.get(i)).invalidate();
+                }
+                break;
         }
-    }
-
-    public final void a(View view) {
-        if (this.i) {
-            return;
-        }
-        ArrayList arrayList = this.j;
-        if (arrayList.contains(view)) {
-            return;
-        }
-        arrayList.add(view);
-        int i = this.l;
-        this.l = i + 1;
-        this.k.put(view, Integer.valueOf(i));
-    }
-
-    public final void b(View view) {
-        this.j.remove(view);
-        this.k.remove(view);
-        if (this.i) {
-            return;
-        }
-        aza azaVar = this.m;
-        bm.r(azaVar);
-        bm.g3(azaVar, 30L);
-    }
-
-    public final void c(Canvas canvas, View view, int i, int i2, float f, boolean z) {
-        if (canvas == null || view == null) {
-            return;
-        }
-        canvas.save();
-        Integer num = (Integer) this.k.get(view);
-        if (num == null) {
-            num = 0;
-        }
-        int i3 = this.g;
-        int i4 = this.h;
-        if (i > i3 || i2 > i4) {
-            float max = Math.max(i / i3, i2 / i4);
-            canvas.scale(max, max);
-        }
-        if (num.intValue() % 4 == 1) {
-            canvas.rotate(180.0f, i3 / 2.0f, i4 / 2.0f);
-        }
-        if (num.intValue() % 4 == 2) {
-            canvas.scale(-1.0f, 1.0f, i3 / 2.0f, i4 / 2.0f);
-        }
-        if (num.intValue() % 4 == 3) {
-            canvas.scale(1.0f, -1.0f, i3 / 2.0f, i4 / 2.0f);
-        }
-        ex5 ex5Var = this.e;
-        if (z) {
-            Bitmap bitmap = ex5Var.getBitmap();
-            if (bitmap != null) {
-                Paint paint = new Paint(7);
-                paint.setColor(-1);
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                bitmap.recycle();
-            }
-        } else {
-            ex5Var.setAlpha(f);
-            ex5Var.draw(canvas);
-        }
-        canvas.restore();
     }
 }

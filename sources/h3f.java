@@ -1,19 +1,133 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class h3f implements gz7 {
-    public static final h3f a = new h3f();
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
 
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class h3f extends kte {
+    private static Map<Object, h3f> zzd = new ConcurrentHashMap();
+    protected kff zzb;
+    private int zzc;
+
+    public h3f() {
+        this.zza = 0;
+        this.zzb = kff.f;
+        this.zzc = -1;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static Object e(Method method, h3f h3fVar, Object... objArr) {
+        try {
+            return method.invoke(h3fVar, objArr);
+        } catch (IllegalAccessException e) {
+            rfc.h("Couldn't use Java reflection to implement protocol message reflection.", e);
+            return null;
+        } catch (InvocationTargetException e2) {
+            Throwable cause = e2.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
+            }
+            if (cause instanceof Error) {
+                throw ((Error) cause);
+            }
+            rfc.h("Unexpected exception thrown by generated accessor method.", cause);
+            return null;
         }
-        throw null;
+    }
+
+    public static h3f f(Class cls) {
+        h3f h3fVar = zzd.get(cls);
+        if (h3fVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                h3fVar = zzd.get(cls);
+            } catch (ClassNotFoundException e) {
+                wu3.f("Class initialization cannot fail.", e);
+                return null;
+            }
+        }
+        if (h3fVar != null) {
+            return h3fVar;
+        }
+        try {
+            h3f h3fVar2 = (h3f) ((h3f) dgf.a.allocateInstance(cls)).d(6);
+            if (h3fVar2 != null) {
+                zzd.put(cls, h3fVar2);
+                return h3fVar2;
+            }
+            vrb.a();
+            return null;
+        } catch (InstantiationException e2) {
+            mja.l(e2);
+            return null;
+        }
+    }
+
+    public static void g(Class cls, h3f h3fVar) {
+        zzd.put(cls, h3fVar);
+    }
+
+    /* JADX WARN: Type inference failed for: r0v0, types: [q3f, t4f] */
+    public static t4f i() {
+        return q3f.d;
+    }
+
+    @Override // kte
+    public final void b(int i) {
+        this.zzc = i;
+    }
+
+    @Override // kte
+    public final int c() {
+        return this.zzc;
+    }
+
+    public abstract Object d(int i);
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        zbf zbfVar = zbf.c;
+        zbfVar.getClass();
+        return zbfVar.a(getClass()).f(this, (h3f) obj);
+    }
+
+    public final int h() {
+        int i = this.zzc;
+        if (i != -1) {
+            return i;
+        }
+        zbf zbfVar = zbf.c;
+        zbfVar.getClass();
+        int zzb = zbfVar.a(getClass()).zzb(this);
+        this.zzc = zzb;
+        return zzb;
+    }
+
+    public final int hashCode() {
+        int i = this.zza;
+        if (i != 0) {
+            return i;
+        }
+        zbf zbfVar = zbf.c;
+        zbfVar.getClass();
+        int g = zbfVar.a(getClass()).g(this);
+        this.zza = g;
+        return g;
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        m0e.c(this, sb, 0);
+        return sb.toString();
     }
 }

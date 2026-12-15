@@ -7,9 +7,9 @@ import android.widget.Button;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class st4 extends hb9 {
+public final class st4 extends jb9 {
     public boolean r;
     public boolean s;
     public final rt4 w;
@@ -41,15 +41,15 @@ public final class st4 extends hb9 {
                             VoIPService.getSharedInstance().setMicMute(false, true, false);
                             if (fragmentContextView2.E.L(fragmentContextView2.P ? 15 : 29)) {
                                 boolean z = fragmentContextView2.P;
-                                eb9 eb9Var = fragmentContextView2.E;
+                                gb9 gb9Var = fragmentContextView2.E;
                                 if (z) {
-                                    eb9Var.I(0);
+                                    gb9Var.I(0);
                                 } else {
-                                    eb9Var.I(14);
+                                    gb9Var.I(14);
                                 }
                             }
                             fragmentContextView2.y.d();
-                            eyb.D0().c(true);
+                            gyb.D0().c(true);
                             fragmentContextView2.a.h(true);
                             break;
                         }
@@ -91,15 +91,15 @@ public final class st4 extends hb9 {
                             VoIPService.getSharedInstance().setMicMute(false, true, false);
                             if (fragmentContextView2.E.L(fragmentContextView2.P ? 15 : 29)) {
                                 boolean z = fragmentContextView2.P;
-                                eb9 eb9Var = fragmentContextView2.E;
+                                gb9 gb9Var = fragmentContextView2.E;
                                 if (z) {
-                                    eb9Var.I(0);
+                                    gb9Var.I(0);
                                 } else {
-                                    eb9Var.I(14);
+                                    gb9Var.I(14);
                                 }
                             }
                             fragmentContextView2.y.d();
-                            eyb.D0().c(true);
+                            gyb.D0().c(true);
                             fragmentContextView2.a.h(true);
                             break;
                         }
@@ -128,7 +128,7 @@ public final class st4 extends hb9 {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName(Button.class.getName());
-        accessibilityNodeInfo.setText(ii6.M0(this.y.P ? 2131742784 : 2131742847, null));
+        accessibilityNodeInfo.setText(ki6.M0(this.y.P ? 2131742784 : 2131742847, null));
     }
 
     @Override // android.view.View
@@ -160,11 +160,11 @@ public final class st4 extends hb9 {
                 fragmentContextView.P = true;
                 if (fragmentContextView.E.L(15)) {
                     boolean z = fragmentContextView.P;
-                    eb9 eb9Var = fragmentContextView.E;
+                    gb9 gb9Var = fragmentContextView.E;
                     if (z) {
-                        eb9Var.I(0);
+                        gb9Var.I(0);
                     } else {
-                        eb9Var.I(14);
+                        gb9Var.I(14);
                     }
                 }
                 fragmentContextView.y.d();
@@ -176,7 +176,7 @@ public final class st4 extends hb9 {
                     }
                 }
                 this.s = false;
-                eyb.D0().c(true);
+                gyb.D0().c(true);
                 fragmentContextView.a.h(true);
                 MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
                 super.onTouchEvent(obtain);

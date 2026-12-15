@@ -1,90 +1,65 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.widget.ImageView;
+import android.content.Context;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class rf5 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public long c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public ImageView g;
+public final class rf5 extends eg5 {
+    public final /* synthetic */ byte h = 1;
+    public final /* synthetic */ fg9 n;
 
-    public rf5() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.d = 1.0f;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(1.5f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rf5(fi5 fi5Var, Context context) {
+        super(context, true);
+        this.n = fi5Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        canvas.drawCircle(centerX, centerY, bm.M(10.0f), this.a);
-        int i = this.f ? -1147527 : -1;
-        Paint paint = this.b;
-        paint.setColor(i);
-        paint.setAlpha((int) (this.d * 255.0f));
-        canvas.drawCircle(centerX, centerY, bm.M(5.0f), paint);
-        if (this.f) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.c;
-            if (j > 17) {
-                j = 17;
-            }
-            this.c = elapsedRealtime;
-            boolean z = this.e;
-            if (!z) {
-                float f = (j / 2000.0f) + this.d;
-                this.d = f;
-                if (f >= 1.0f) {
-                    this.d = 1.0f;
-                    this.e = true;
+    @Override // eg5, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        byte b = this.h;
+        fg9 fg9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onAttachedToWindow();
+                xf5 xf5Var = ((sf5) fg9Var).N;
+                if (xf5Var.F1.getVisibility() == 0 && xf5Var.B4) {
+                    xf5Var.z0(this, true);
+                    break;
                 }
-            } else if (z) {
-                float f2 = this.d - (j / 2000.0f);
-                this.d = f2;
-                if (f2 < 0.5f) {
-                    this.d = 0.5f;
-                    this.e = false;
+                break;
+            default:
+                super.onAttachedToWindow();
+                fi5 fi5Var = (fi5) fg9Var;
+                if (fi5Var.r && getParticipant() != null) {
+                    fi5Var.E(this, true);
+                    break;
                 }
-            }
-            this.g.invalidate();
+                break;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+    @Override // eg5, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        byte b = this.h;
+        fg9 fg9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onDetachedFromWindow();
+                xf5 xf5Var = ((sf5) fg9Var).N;
+                xf5 xf5Var2 = xf5.o5;
+                xf5Var.z0(this, false);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                ((fi5) fg9Var).E(this, false);
+                break;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rf5(sf5 sf5Var, LaunchActivity launchActivity) {
+        super(launchActivity, false);
+        this.n = sf5Var;
     }
 }

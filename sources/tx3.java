@@ -26,7 +26,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class tx3 extends FrameLayout {
     public gf0 a;
@@ -49,36 +49,36 @@ public final class tx3 extends FrameLayout {
         int i = 0;
         setWillNotDraw(false);
         setPadding(0, bm.M(24.0f), 0, bm.M(24.0f));
-        LinearLayout i2 = qs9.i(context, 1);
-        addView(i2, j3f.e(-2, -2, 17));
+        LinearLayout i2 = ss9.i(context, 1);
+        addView(i2, l3f.e(-2, -2, 17));
         lm1 lm1Var = new lm1(context);
-        lm1Var.setCustomText(ii6.M0(2131742326, null));
-        i2.addView(lm1Var, j3f.t(-2, -2, 17, 0, 0, 0, 4));
+        lm1Var.setCustomText(ki6.M0(2131742326, null));
+        i2.addView(lm1Var, l3f.t(-2, -2, 17, 0, 0, 0, 4));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setBackgroundResource(R.drawable.widget_bg);
-        i2.addView(linearLayout, j3f.t(-2, -2, 17, 10, 0, 10, 0));
+        i2.addView(linearLayout, l3f.t(-2, -2, 17, 10, 0, 10, 0));
         ux3Var.d = new ImageView(context);
         int i3 = ux3Var.x;
         if (i3 == 0) {
             while (i < 2) {
                 this.n[i] = (ViewGroup) ux3Var.getParentActivity().getLayoutInflater().inflate(R.layout.shortcut_widget_item, (ViewGroup) null);
-                linearLayout.addView(this.n[i], j3f.o(-1, -2));
+                linearLayout.addView(this.n[i], l3f.o(-1, -2));
                 i++;
             }
-            linearLayout.addView(ux3Var.d, j3f.r(sv7.u3, sv7.p2, 17));
+            linearLayout.addView(ux3Var.d, l3f.r(uv7.u3, uv7.p2, 17));
             ux3Var.d.setImageResource(R.drawable.chats_widget_preview);
         } else if (i3 == 1) {
             while (i < 2) {
                 this.n[i] = (ViewGroup) ux3Var.getParentActivity().getLayoutInflater().inflate(R.layout.contacts_widget_item, (ViewGroup) null);
-                linearLayout.addView(this.n[i], j3f.o(sv7.p2, -2));
+                linearLayout.addView(this.n[i], l3f.o(uv7.p2, -2));
                 i++;
             }
-            linearLayout.addView(ux3Var.d, j3f.r(sv7.p2, sv7.p2, 17));
+            linearLayout.addView(ux3Var.d, l3f.r(uv7.p2, uv7.p2, 17));
             ux3Var.d.setImageResource(R.drawable.contacts_widget_preview);
         }
         a();
-        this.e = eyb.W0(context, R.drawable.greydivider_bottom, eyb.V6);
+        this.e = gyb.W0(context, R.drawable.greydivider_bottom, gyb.V6);
     }
 
     /* JADX WARN: Can't wrap try/catch for region: R(9:118|(1:120)(2:129|(1:131)(9:132|(1:134)(1:136)|135|122|123|124|125|99|100))|121|122|123|124|125|99|100) */
@@ -143,7 +143,7 @@ public final class tx3 extends FrameLayout {
         String str2;
         ?? r7;
         Bitmap decodeFile2;
-        bb7 bb7Var;
+        db7 db7Var;
         TLRPC.Chat M02;
         TLRPC.User user3;
         String str3;
@@ -192,8 +192,8 @@ public final class tx3 extends FrameLayout {
                     if (si3.D(dialog2.id)) {
                         user2 = ux3Var.getMessagesController().X1(Long.valueOf(dialog2.id));
                         if (user2 != null) {
-                            String M03 = tlc.D(user2) ? ii6.M0(i5, r12) : tlc.B(user2) ? ii6.M0(i4, r12) : tlc.z(user2) ? ii6.M0(2131749049, r12) : by2.m(i8, user2.first_name, user2.last_name);
-                            if (tlc.B(user2) || tlc.D(user2) || (userProfilePhoto2 = user2.photo) == null || (r72 = userProfilePhoto2.photo_small) == 0 || r72.volume_id == 0 || r72.local_id == 0) {
+                            String M03 = wlc.D(user2) ? ki6.M0(i5, r12) : wlc.B(user2) ? ki6.M0(i4, r12) : wlc.z(user2) ? ki6.M0(2131749049, r12) : by2.m(i8, user2.first_name, user2.last_name);
+                            if (wlc.B(user2) || wlc.D(user2) || (userProfilePhoto2 = user2.photo) == null || (r72 = userProfilePhoto2.photo_small) == 0 || r72.volume_id == 0 || r72.local_id == 0) {
                                 str2 = M03;
                                 chat = r12;
                                 chat2 = chat;
@@ -220,12 +220,12 @@ public final class tx3 extends FrameLayout {
                             if (decodeFile2 != null) {
                                 if (user2 != null) {
                                     ?? ad0Var3 = new ad0(i8, user2);
-                                    if (tlc.B(user2)) {
+                                    if (wlc.B(user2)) {
                                         ad0Var3.f(12);
                                         ad0Var2 = ad0Var3;
                                     } else {
                                         ad0Var2 = ad0Var3;
-                                        if (tlc.D(user2)) {
+                                        if (wlc.D(user2)) {
                                             ad0Var3.f(r15);
                                             ad0Var2 = ad0Var3;
                                         }
@@ -253,9 +253,9 @@ public final class tx3 extends FrameLayout {
                             canvas.setBitmap(null);
                             ((ImageView) viewGroupArr2[i9].findViewById(R.id.shortcut_widget_item_avatar)).setImageBitmap(createBitmap);
                             ArrayList arrayList2 = (ArrayList) ux3Var.getMessagesController().U.f(dialog2.id);
-                            bb7Var = (arrayList2 != null || arrayList2.size() <= 0) ? null : (bb7) arrayList2.get(0);
-                            if (bb7Var == null) {
-                                long a1 = bb7Var.a1();
+                            db7Var = (arrayList2 != null || arrayList2.size() <= 0) ? null : (db7) arrayList2.get(0);
+                            if (db7Var == null) {
+                                long a1 = db7Var.a1();
                                 if (a1 > 0) {
                                     user3 = ux3Var.getMessagesController().X1(Long.valueOf(a1));
                                     M02 = null;
@@ -264,9 +264,9 @@ public final class tx3 extends FrameLayout {
                                     user3 = null;
                                 }
                                 int color = getContext().getResources().getColor(R.color.widget_text);
-                                if (bb7Var.k instanceof TLRPC.TL_messageService) {
+                                if (db7Var.k instanceof TLRPC.TL_messageService) {
                                     if (bf2.T(chat)) {
-                                        TLRPC.MessageAction messageAction = bb7Var.k.action;
+                                        TLRPC.MessageAction messageAction = db7Var.k.action;
                                         str5 = "";
                                         if (!(messageAction instanceof TLRPC.TL_messageActionHistoryClear)) {
                                             str5 = "";
@@ -274,59 +274,59 @@ public final class tx3 extends FrameLayout {
                                         color = getContext().getResources().getColor(R.color.widget_action_text);
                                         str4 = str5;
                                     }
-                                    str5 = bb7Var.v;
+                                    str5 = db7Var.v;
                                     color = getContext().getResources().getColor(R.color.widget_action_text);
                                     str4 = str5;
                                 } else if (chat == null || chat.id <= 0 || M02 != null || (bf2.T(chat) && !bf2.n0(chat))) {
-                                    TLRPC.Message message = bb7Var.k;
+                                    TLRPC.Message message = db7Var.k;
                                     TLRPC.MessageMedia messageMedia = message.media;
                                     if ((messageMedia instanceof TLRPC.TL_messageMediaPhoto) && (messageMedia.photo instanceof TLRPC.TL_photoEmpty) && messageMedia.ttl_seconds != 0) {
-                                        str4 = ii6.M0(2131753932, null);
+                                        str4 = ki6.M0(2131753932, null);
                                     } else if ((messageMedia instanceof TLRPC.TL_messageMediaDocument) && (messageMedia.document instanceof TLRPC.TL_documentEmpty) && messageMedia.ttl_seconds != 0) {
-                                        str4 = ii6.M0(2131753917, null);
-                                    } else if (bb7Var.z != null) {
-                                        str4 = (bb7.N4(message) ? "📹 " : bb7.T4(bb7Var.k) ? "🎤 " : bb7Var.K3() ? "🎧 " : bb7.T3(bb7Var.k) ? "🖼 " : "📎 ") + ((Object) bb7Var.z);
+                                        str4 = ki6.M0(2131753917, null);
+                                    } else if (db7Var.z != null) {
+                                        str4 = (db7.N4(message) ? "📹 " : db7.T4(db7Var.k) ? "🎤 " : db7Var.K3() ? "🎧 " : db7.T3(db7Var.k) ? "🖼 " : "📎 ") + ((Object) db7Var.z);
                                     } else {
                                         if (messageMedia instanceof TLRPC.TL_messageMediaPoll) {
                                             str3 = "📊 " + ((TLRPC.TL_messageMediaPoll) messageMedia).poll.question.text;
                                         } else if (messageMedia instanceof TLRPC.TL_messageMediaGame) {
-                                            str3 = "🎮 " + bb7Var.k.media.game.title;
-                                        } else if (bb7Var.D == 14) {
-                                            str3 = jo4.q("🎧 ", bb7Var.x1(true), " - ", bb7Var.z1(true));
+                                            str3 = "🎮 " + db7Var.k.media.game.title;
+                                        } else if (db7Var.D == 14) {
+                                            str3 = jo4.q("🎧 ", db7Var.x1(true), " - ", db7Var.z1(true));
                                         } else {
-                                            ?? r0 = bb7Var.v;
-                                            bm.y1(r0, bb7Var.a2, null);
+                                            ?? r0 = db7Var.v;
+                                            bm.y1(r0, db7Var.a2, null);
                                             str3 = r0;
                                         }
                                         String str6 = str3;
                                         str4 = str6;
-                                        if (bb7Var.k.media != null) {
+                                        if (db7Var.k.media != null) {
                                             str4 = str6;
-                                            if (!bb7Var.H3()) {
+                                            if (!db7Var.H3()) {
                                                 color = getContext().getResources().getColor(R.color.widget_action_text);
                                                 str4 = str6;
                                             }
                                         }
                                     }
                                 } else {
-                                    String M04 = bb7Var.Q3() ? ii6.M0(2131750454, null) : user3 != null ? tlc.k(user3, r15).replace("\n", "") : "DELETED";
-                                    CharSequence charSequence = bb7Var.z;
+                                    String M04 = db7Var.Q3() ? ki6.M0(2131750454, null) : user3 != null ? wlc.k(user3, r15).replace("\n", "") : "DELETED";
+                                    CharSequence charSequence = db7Var.z;
                                     boolean z = r15;
                                     try {
                                         if (charSequence != null) {
                                             String charSequence2 = charSequence.toString();
                                             if (charSequence2.length() > 150) {
-                                                charSequence2 = charSequence2.substring(0, sv7.f2);
+                                                charSequence2 = charSequence2.substring(0, uv7.f2);
                                             }
                                             Object[] objArr = new Object[2];
-                                            objArr[0] = (bb7.N4(bb7Var.k) ? "📹 " : bb7.T4(bb7Var.k) ? "🎤 " : bb7Var.K3() ? "🎧 " : bb7.T3(bb7Var.k) ? "🖼 " : "📎 ") + charSequence2.replace('\n', ' ');
+                                            objArr[0] = (db7.N4(db7Var.k) ? "📹 " : db7.T4(db7Var.k) ? "🎤 " : db7Var.K3() ? "🎧 " : db7.T3(db7Var.k) ? "🖼 " : "📎 ") + charSequence2.replace('\n', ' ');
                                             objArr[z ? 1 : 0] = M04;
                                             valueOf = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr));
-                                        } else if (bb7Var.k.media == null || bb7Var.H3()) {
-                                            String str7 = bb7Var.k.message;
+                                        } else if (db7Var.k.media == null || db7Var.H3()) {
+                                            String str7 = db7Var.k.message;
                                             if (str7 != null) {
                                                 if (str7.length() > 150) {
-                                                    str7 = str7.substring(0, sv7.f2);
+                                                    str7 = str7.substring(0, uv7.f2);
                                                 }
                                                 valueOf = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", str7.replace('\n', ' ').trim(), M04));
                                             } else {
@@ -334,21 +334,21 @@ public final class tx3 extends FrameLayout {
                                             }
                                         } else {
                                             color = getContext().getResources().getColor(R.color.widget_action_text);
-                                            TLRPC.MessageMedia messageMedia2 = bb7Var.k.media;
+                                            TLRPC.MessageMedia messageMedia2 = db7Var.k.media;
                                             if (messageMedia2 instanceof TLRPC.TL_messageMediaPoll) {
                                                 k = jo4.x("📊 \u2068", ((TLRPC.TL_messageMediaPoll) messageMedia2).poll.question.text, "\u2069");
                                             } else if (messageMedia2 instanceof TLRPC.TL_messageMediaGame) {
                                                 k = jo4.x("🎮 \u2068", messageMedia2.game.title, "\u2069");
                                             } else {
-                                                k = bb7Var.D == 14 ? o40.k("🎧 \u2068", bb7Var.x1(z), " - ", bb7Var.z1(z), "\u2069") : bb7Var.v.toString();
+                                                k = db7Var.D == 14 ? o40.k("🎧 \u2068", db7Var.x1(z), " - ", db7Var.z1(z), "\u2069") : db7Var.v.toString();
                                                 c = ' ';
                                                 Object[] objArr2 = new Object[2];
                                                 objArr2[0] = k.replace('\n', c);
                                                 objArr2[z ? 1 : 0] = M04;
                                                 SpannableStringBuilder valueOf2 = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr2));
-                                                valueOf2.setSpan(new fs4(eyb.i9, null), M04.length() + 2, valueOf2.length(), 33);
+                                                valueOf2.setSpan(new fs4(gyb.i9, null), M04.length() + 2, valueOf2.length(), 33);
                                                 r13 = valueOf2;
-                                                r13.setSpan(new fs4(eyb.e9, null), 0, M04.length() + 1, 33);
+                                                r13.setSpan(new fs4(gyb.e9, null), 0, M04.length() + 1, 33);
                                                 str4 = r13;
                                             }
                                             c = ' ';
@@ -356,12 +356,12 @@ public final class tx3 extends FrameLayout {
                                             objArr22[0] = k.replace('\n', c);
                                             objArr22[z ? 1 : 0] = M04;
                                             SpannableStringBuilder valueOf22 = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr22));
-                                            valueOf22.setSpan(new fs4(eyb.i9, null), M04.length() + 2, valueOf22.length(), 33);
+                                            valueOf22.setSpan(new fs4(gyb.i9, null), M04.length() + 2, valueOf22.length(), 33);
                                             r13 = valueOf22;
-                                            r13.setSpan(new fs4(eyb.e9, null), 0, M04.length() + 1, 33);
+                                            r13.setSpan(new fs4(gyb.e9, null), 0, M04.length() + 1, 33);
                                             str4 = r13;
                                         }
-                                        r13.setSpan(new fs4(eyb.e9, null), 0, M04.length() + 1, 33);
+                                        r13.setSpan(new fs4(gyb.e9, null), 0, M04.length() + 1, 33);
                                         str4 = r13;
                                     } catch (Exception e) {
                                         cg4.g(e, true);
@@ -369,12 +369,12 @@ public final class tx3 extends FrameLayout {
                                     }
                                     r13 = valueOf;
                                 }
-                                ((TextView) viewGroupArr2[i9].findViewById(R.id.shortcut_widget_item_time)).setText(ii6.e1(bb7Var.k.date));
+                                ((TextView) viewGroupArr2[i9].findViewById(R.id.shortcut_widget_item_time)).setText(ki6.e1(db7Var.k.date));
                                 ((TextView) viewGroupArr2[i9].findViewById(R.id.shortcut_widget_item_message)).setText(str4.toString());
                                 ((TextView) viewGroupArr2[i9].findViewById(R.id.shortcut_widget_item_message)).setTextColor(color);
                             } else {
                                 if (dialog2.last_message_date != 0) {
-                                    ((TextView) viewGroupArr2[i9].findViewById(R.id.shortcut_widget_item_time)).setText(ii6.e1(dialog2.last_message_date));
+                                    ((TextView) viewGroupArr2[i9].findViewById(R.id.shortcut_widget_item_time)).setText(ki6.e1(dialog2.last_message_date));
                                 } else {
                                     ((TextView) viewGroupArr2[i9].findViewById(R.id.shortcut_widget_item_time)).setText("");
                                 }
@@ -409,7 +409,7 @@ public final class tx3 extends FrameLayout {
                             ArrayList arrayList22 = (ArrayList) ux3Var.getMessagesController().U.f(dialog2.id);
                             if (arrayList22 != null) {
                             }
-                            if (bb7Var == null) {
+                            if (db7Var == null) {
                             }
                             if (dialog2.unread_count <= 0) {
                             }
@@ -444,7 +444,7 @@ public final class tx3 extends FrameLayout {
                             ArrayList arrayList222 = (ArrayList) ux3Var.getMessagesController().U.f(dialog2.id);
                             if (arrayList222 != null) {
                             }
-                            if (bb7Var == null) {
+                            if (db7Var == null) {
                             }
                             if (dialog2.unread_count <= 0) {
                             }
@@ -467,7 +467,7 @@ public final class tx3 extends FrameLayout {
                             ArrayList arrayList2222 = (ArrayList) ux3Var.getMessagesController().U.f(dialog2.id);
                             if (arrayList2222 != null) {
                             }
-                            if (bb7Var == null) {
+                            if (db7Var == null) {
                             }
                             if (dialog2.unread_count <= 0) {
                             }
@@ -541,8 +541,8 @@ public final class tx3 extends FrameLayout {
                             }
                             if (si3.D(dialog.id)) {
                                 TLRPC.User X1 = ux3Var.getMessagesController().X1(Long.valueOf(dialog.id));
-                                str = tlc.D(X1) ? ii6.M0(2131745541, null) : tlc.B(X1) ? ii6.M0(2131745906, null) : tlc.z(X1) ? ii6.M0(2131749049, null) : tlc.k(X1, true);
-                                if (tlc.B(X1) || tlc.D(X1) || X1 == null || (userProfilePhoto = X1.photo) == null || (fileLocation2 = userProfilePhoto.photo_small) == null) {
+                                str = wlc.D(X1) ? ki6.M0(2131745541, null) : wlc.B(X1) ? ki6.M0(2131745906, null) : wlc.z(X1) ? ki6.M0(2131749049, null) : wlc.k(X1, true);
+                                if (wlc.B(X1) || wlc.D(X1) || X1 == null || (userProfilePhoto = X1.photo) == null || (fileLocation2 = userProfilePhoto.photo_small) == null) {
                                     i = i10;
                                 } else {
                                     i = i10;
@@ -584,9 +584,9 @@ public final class tx3 extends FrameLayout {
                             if (decodeFile == null) {
                                 if (user != null) {
                                     ad0Var = new ad0(0, user);
-                                    if (tlc.B(user)) {
+                                    if (wlc.B(user)) {
                                         ad0Var.f(12);
-                                    } else if (tlc.D(user)) {
+                                    } else if (wlc.D(user)) {
                                         ad0Var.f(1);
                                     }
                                 } else {
@@ -678,12 +678,12 @@ public final class tx3 extends FrameLayout {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void onDraw(Canvas canvas) {
-        gr5 gr5Var;
+        ir5 ir5Var;
         gf0 gf0Var;
-        gr5 gr5Var2;
-        Drawable q0 = eyb.q0();
+        ir5 ir5Var2;
+        Drawable q0 = gyb.q0();
         if (q0 != this.c && q0 != null) {
-            if (eyb.f1()) {
+            if (gyb.f1()) {
                 this.d = this.c;
                 this.b = this.a;
             } else {
@@ -696,17 +696,17 @@ public final class tx3 extends FrameLayout {
             this.c = q0;
         }
         ux3 ux3Var = this.r;
-        gr5Var = ((e) ux3Var).parentLayout;
-        float themeAnimationValue = gr5Var.getThemeAnimationValue();
+        ir5Var = ((e) ux3Var).parentLayout;
+        float themeAnimationValue = ir5Var.getThemeAnimationValue();
         int i = 0;
         while (i < 2) {
             Drawable drawable = i == 0 ? this.d : this.c;
             if (drawable != null) {
                 if (i == 1 && this.d != null) {
-                    gr5Var2 = ((e) ux3Var).parentLayout;
-                    if (gr5Var2 != null) {
+                    ir5Var2 = ((e) ux3Var).parentLayout;
+                    if (ir5Var2 != null) {
                         drawable.setAlpha((int) (255.0f * themeAnimationValue));
-                        if (!(drawable instanceof ColorDrawable) || (drawable instanceof GradientDrawable) || (drawable instanceof yn7)) {
+                        if (!(drawable instanceof ColorDrawable) || (drawable instanceof GradientDrawable) || (drawable instanceof ao7)) {
                             drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
                             if (drawable instanceof hf0) {
                                 drawable.draw(canvas);
@@ -744,7 +744,7 @@ public final class tx3 extends FrameLayout {
                         }
                     }
                 }
-                drawable.setAlpha(sv7.d4);
+                drawable.setAlpha(uv7.d4);
                 if (drawable instanceof ColorDrawable) {
                 }
                 drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());

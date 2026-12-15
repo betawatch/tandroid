@@ -1,62 +1,117 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jac implements umc {
-    public final /* synthetic */ uac a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Boolean d;
+public final class jac extends e {
+    public hac a;
+    public gg9 b;
+    public long c;
+    public ArrayList d;
+    public HashSet e;
 
-    public /* synthetic */ jac(uac uacVar, String str, long j, Boolean bool) {
-        this.a = uacVar;
-        this.b = str;
-        this.c = j;
-        this.d = bool;
+    public final void a0(int i) {
+        gy7 gy7Var = getNotificationsController().h0;
+        gy7Var.getClass();
+        String p = sx7.p(this.c, i, true);
+        gy7Var.b().edit().remove("notify2_" + p).remove("custom_" + p).remove("notifyuntil_" + p).remove("content_preview_" + p).remove("silent_" + p).remove("stories_" + p).apply();
+        TL_account.updateNotifySettings updatenotifysettings = new TL_account.updateNotifySettings();
+        updatenotifysettings.settings = new TLRPC.TL_inputPeerNotifySettings();
+        TLRPC.TL_inputNotifyForumTopic tL_inputNotifyForumTopic = new TLRPC.TL_inputNotifyForumTopic();
+        tL_inputNotifyForumTopic.peer = getMessagesController().j1(this.c);
+        tL_inputNotifyForumTopic.top_msg_id = i;
+        updatenotifysettings.peer = tL_inputNotifyForumTopic;
+        getConnectionsManager().sendRequest(updatenotifysettings, new eh2((byte) 0));
     }
 
-    @Override // umc
-    public final void a(Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = (ArrayList) obj;
-        a9c a9cVar = (a9c) obj2;
-        uac uacVar = this.a;
-        ArrayList arrayList2 = uacVar.N;
-        uacVar.O = 0;
-        if (this.b.equals(uacVar.M)) {
-            if (this.c == uacVar.V) {
-                if (Objects.equals(this.d, uacVar.W)) {
-                    int size = arrayList.size();
-                    boolean z = false;
-                    int i = 0;
-                    while (i < size) {
-                        Object obj4 = arrayList.get(i);
-                        i++;
-                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj4;
-                        int size2 = arrayList2.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 >= size2) {
-                                arrayList2.add(tL_forumTopic);
-                                z = true;
-                                break;
-                            } else {
-                                Object obj5 = arrayList2.get(i2);
-                                i2++;
-                                if (((TLRPC.TL_forumTopic) obj5).id == tL_forumTopic.id) {
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    uacVar.Q = a9cVar;
-                    uacVar.R = a9cVar == null || !z;
-                    uacVar.n();
-                }
-            }
+    public final void b0() {
+        ArrayList arrayList;
+        ArrayList arrayList2 = this.d;
+        if (this.isPaused || this.a == null) {
+            arrayList = null;
+        } else {
+            arrayList = new ArrayList();
+            arrayList.addAll(arrayList2);
         }
+        arrayList2.clear();
+        arrayList2.add(new iac(1, null));
+        ArrayList l = getMessagesController().j4.l(-this.c);
+        int i = 0;
+        if (l != null) {
+            int i2 = 0;
+            while (i < l.size()) {
+                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) l.get(i)).id))) {
+                    arrayList2.add(new iac(2, (TLRPC.TL_forumTopic) l.get(i)));
+                    i2 = 1;
+                }
+                i++;
+            }
+            i = i2;
+        }
+        if (i != 0) {
+            arrayList2.add(new iac(3, null));
+            arrayList2.add(new iac(4, null));
+        }
+        arrayList2.add(new iac(3, null));
+        hac hacVar = this.a;
+        if (hacVar != null) {
+            hacVar.E(arrayList, arrayList2);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        this.simpleActionBar.setBackButtonDrawable(new pe0(false));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new rw8(this, (byte) 22));
+        this.simpleActionBar.setTitle(ki6.M0(2131747554, null));
+        gg9 gg9Var = new gg9(context, null);
+        this.b = gg9Var;
+        gg9Var.y1();
+        this.b.setSectionsDrawBackground(true);
+        ve3 ve3Var = new ve3();
+        ve3Var.C = false;
+        ve3Var.m = false;
+        this.b.setItemAnimator(ve3Var);
+        this.b.setLayoutManager(new qb6());
+        gg9 gg9Var2 = this.b;
+        hac hacVar = new hac(this);
+        this.a = hacVar;
+        gg9Var2.setAdapter(hacVar);
+        this.b.setOnItemClickListener(new gac(this));
+        frameLayout.addView(this.b);
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final gg9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.c = this.arguments.getLong("dialog_id");
+        b0();
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

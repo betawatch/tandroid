@@ -12,7 +12,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class u03 {
     public float A;
@@ -21,7 +21,7 @@ public final class u03 {
     public final boolean D;
     public boolean E;
     public View F;
-    public final ayb H;
+    public final cyb H;
     public boolean a;
     public Paint d;
     public int g;
@@ -45,14 +45,14 @@ public final class u03 {
     public TextPaint e = new TextPaint(1);
     public final RectF f = new RectF();
     public float k = 1.0f;
-    public int u = eyb.dg;
-    public int v = eyb.eg;
+    public int u = gyb.dg;
+    public int v = gyb.eg;
     public int y = 17;
     public byte G = 0;
 
-    public u03(ayb aybVar, View view, boolean z) {
+    public u03(cyb cybVar, View view, boolean z) {
         this.F = view;
-        this.H = aybVar;
+        this.H = cybVar;
         this.D = z;
         if (z) {
             Paint paint = new Paint(1);
@@ -70,9 +70,9 @@ public final class u03 {
         byte b = this.G;
         if (b != 1 && b != 2) {
             int i = this.u;
-            ayb aybVar = this.H;
-            int u0 = eyb.u0(i, aybVar);
-            int u02 = eyb.u0(this.v, aybVar);
+            cyb cybVar = this.H;
+            int u0 = gyb.u0(i, cybVar);
+            int u02 = gyb.u0(this.v, cybVar);
             if (this.t != u0) {
                 this.t = u0;
                 this.e.setColor(u0);
@@ -176,11 +176,11 @@ public final class u03 {
         if (this.o != null) {
             canvas.save();
             canvas.translate(this.z, M + bm.M(4.0f));
-            this.e.setAlpha(sv7.d4);
+            this.e.setAlpha(uv7.d4);
             this.o.draw(canvas);
             canvas.restore();
         }
-        this.e.setAlpha(sv7.d4);
+        this.e.setAlpha(uv7.d4);
         canvas.restore();
     }
 

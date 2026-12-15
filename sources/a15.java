@@ -1,45 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a15 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j15 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public /* synthetic */ a15(j15 j15Var, byte b) {
-        this.a = b;
-        this.b = j15Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class a15 extends View {
+    public final Paint a;
+    public final RectF b;
+    public TL_stars.starGiftAttributeBackdrop c;
+
+    public a15(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new RectF();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        j15 j15Var = this.b;
-        switch (b) {
-            case 0:
-                j15Var.n.setVisibility(8);
-                break;
-            case 1:
-                if (!j15Var.B) {
-                    j15Var.o.setVisibility(8);
-                    break;
-                }
-                break;
-            case 2:
-                j15Var.b.presentFragment(new k9b());
-                break;
-            case 3:
-                j15Var.b.presentFragment(new yrb());
-                break;
-            case 4:
-                if (!j15Var.A) {
-                    j15Var.i.setVisibility(8);
-                }
-                j15Var.f.a.z0();
-                break;
-            default:
-                j15Var.f();
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c == null) {
+            return;
         }
+        Paint paint = this.a;
+        if (paint.getShader() == null && getWidth() > 0) {
+            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.c;
+            paint.setShader(new RadialGradient(getWidth() / 2.0f, getHeight() / 2.0f, 0.7f * getWidth(), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, (float[]) null, Shader.TileMode.CLAMP));
+        }
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, width, height);
+        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paint);
     }
 }

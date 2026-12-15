@@ -8,7 +8,7 @@ import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract class g74 extends FrameLayout {
     public final Paint a;
@@ -62,7 +62,7 @@ public abstract class g74 extends FrameLayout {
 
     public final void b() {
         h74 h74Var = this.h;
-        bf9 selectionBounds = h74Var.getSelectionBounds();
+        df9 selectionBounds = h74Var.getSelectionBounds();
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
         layoutParams.leftMargin = (int) selectionBounds.a;
         layoutParams.topMargin = (int) selectionBounds.b;
@@ -149,8 +149,8 @@ public abstract class g74 extends FrameLayout {
                                     h74Var.w = true;
                                     bm.r(c74Var);
                                     int[] v = h74Var.H.v(h74Var);
-                                    float a = n4f.a(v[0], v[1], h74Var.b, h74Var.c);
-                                    float a2 = n4f.a(v[0], v[1], f, f2);
+                                    float a = p4f.a(v[0], v[1], h74Var.b, h74Var.c);
+                                    float a2 = p4f.a(v[0], v[1], f, f2);
                                     float f7 = 0.0f;
                                     if (a > 0.0f) {
                                         h74Var.j(a2 / a);
@@ -195,7 +195,7 @@ public abstract class g74 extends FrameLayout {
                         if (getParent() instanceof a74) {
                             ((a74) getParent()).invalidate();
                         }
-                        if (a3 == 3 && (h74Var instanceof vc9)) {
+                        if (a3 == 3 && (h74Var instanceof xc9)) {
                             bm.g3(c74Var, ViewConfiguration.getLongPressTimeout());
                         }
                         z2 = true;

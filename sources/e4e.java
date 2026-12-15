@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public final class e4e implements gz7 {
-    public static final e4e a = new e4e();
+public final class e4e {
+    public static final oyd b = new oyd((byte) 1);
+    public final s4e a;
 
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public e4e() {
+        k6e k6eVar;
+        try {
+            k6eVar = (k6e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            k6eVar = b;
         }
-        throw null;
+        k6e[] k6eVarArr = {oyd.b, k6eVar};
+        s4e s4eVar = new s4e();
+        s4eVar.a = k6eVarArr;
+        Charset charset = azd.a;
+        this.a = s4eVar;
     }
 }

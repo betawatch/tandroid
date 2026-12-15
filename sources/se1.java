@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class se1 {
-    public final d97 a;
-    public final l87 b;
+    public final f97 a;
+    public final n87 b;
     public final int c;
 
-    public se1(d97 d97Var, l87 l87Var, int i) {
-        this.a = d97Var;
-        this.b = l87Var;
+    public se1(f97 f97Var, n87 n87Var, int i) {
+        this.a = f97Var;
+        this.b = n87Var;
         this.c = i;
     }
 }

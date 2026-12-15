@@ -25,10 +25,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class hf4 {
-    public static qu5 l1;
+    public static su5 l1;
     public File A;
     public boolean A0;
     public final boolean B;
@@ -75,7 +75,7 @@ public final class hf4 {
     public boolean V0;
     public final TLRPC.InputWebFileLocation W;
     public int W0;
-    public final n8d X;
+    public final p8d X;
     public final ig4 X0;
     public volatile byte Y;
     public volatile boolean Y0;
@@ -158,8 +158,8 @@ public final class hf4 {
         this.Y = (byte) 0;
         this.F0 = new ArrayList();
         this.f1 = new xe4(this, (byte) 4);
-        this.k = bb7.M4(document);
-        if (document != null && !bb7.P2(document)) {
+        this.k = db7.M4(document);
+        if (document != null && !db7.P2(document)) {
             "application/x-tgwallpattern".equals(document.mime_type);
         }
         s();
@@ -232,7 +232,7 @@ public final class hf4 {
                 this.b1 = ConnectionsManager.FileTypeAudio;
             } else {
                 String str2 = document.mime_type;
-                if ("video/mp4".equals(str2) || (hoa.y0 && "video/x-matroska".equals(str2))) {
+                if ("video/mp4".equals(str2) || (joa.y0 && "video/x-matroska".equals(str2))) {
                     this.b1 = 33554432;
                 } else {
                     this.b1 = 67108864;
@@ -667,7 +667,7 @@ public final class hf4 {
             b();
             byte b = 20;
             if (!this.y && !z2) {
-                k1.b(new yfa((Object) this, (Object) this.M0, (Object) this.N0, (Object) this.A, (Serializable) this.J0, z, (byte) 9));
+                k1.b(new aga((Object) this, (Object) this.M0, (Object) this.N0, (Object) this.A, (Serializable) this.J0, z, (byte) 9));
                 this.M0 = null;
                 this.N0 = null;
                 this.A = null;
@@ -780,7 +780,7 @@ public final class hf4 {
             sb.append(" reqToken=");
             sb.append(gf4Var.a);
             sb.append(" (state=");
-            cg4.f(new bg4(qs9.k(sb, this.Y, ")")));
+            cg4.f(new bg4(ss9.k(sb, this.Y, ")")));
             return false;
         }
         int i2 = gf4Var.a;
@@ -1146,7 +1146,7 @@ public final class hf4 {
                 if (bm.G1(e)) {
                     h(-1, false);
                 } else if (bm.H1(e)) {
-                    hoa.h(this.L0);
+                    joa.h(this.L0);
                     h(-1, true);
                 } else {
                     h(0, false);
@@ -1248,9 +1248,9 @@ public final class hf4 {
         this.A0 = true;
         this.B0 = true;
         Object obj = this.p0;
-        if (obj instanceof bb7) {
-            bb7 bb7Var = (bb7) obj;
-            if (bb7Var.f1() < 0 && (message = bb7Var.k) != null && (messageMedia = message.media) != null && (webPage = messageMedia.webpage) != null) {
+        if (obj instanceof db7) {
+            db7 db7Var = (db7) obj;
+            if (db7Var.f1() < 0 && (message = db7Var.k) != null && (messageMedia = message.media) != null && (webPage = messageMedia.webpage) != null) {
                 this.p0 = webPage;
                 this.j = false;
             }
@@ -1407,7 +1407,7 @@ public final class hf4 {
                                 hf4Var.l0--;
                             }
                             boolean z9 = o21.a;
-                            dt8.r(hf4Var.f0.e, new StringBuilder("frame get cancel request at offset "));
+                            ft8.r(hf4Var.f0.e, new StringBuilder("frame get cancel request at offset "));
                             gf4Var = null;
                             hf4Var.f0 = null;
                         }
@@ -1498,7 +1498,7 @@ public final class hf4 {
             this.Y = (byte) 1;
             obj = this.p0;
             if (!(obj instanceof TLRPC.TL_theme)) {
-                file = new File(a.h(), e37.p(new StringBuilder("remote"), ((TLRPC.TL_theme) obj).id, ".attheme"));
+                file = new File(a.h(), g37.p(new StringBuilder("remote"), ((TLRPC.TL_theme) obj).id, ".attheme"));
                 this.L0 = file;
             } else if (this.n0) {
                 file = new File(this.T0, str5);
@@ -1698,7 +1698,7 @@ public final class hf4 {
                         h(0, true);
                         return;
                     } else {
-                        hoa.h(this.L0);
+                        joa.h(this.L0);
                         h(i, true);
                         return;
                     }
@@ -1748,7 +1748,7 @@ public final class hf4 {
                         LaunchActivity.E(1);
                         cg4.g(e, false);
                     } else if (bm.H1(e)) {
-                        hoa.h(this.L0);
+                        joa.h(this.L0);
                         cg4.g(e, false);
                     } else {
                         cg4.g(e, true);
@@ -2141,7 +2141,7 @@ public final class hf4 {
                         LaunchActivity.E(1);
                         cg4.g(e16, false);
                     } else if (bm.H1(e16)) {
-                        hoa.h(this.L0);
+                        joa.h(this.L0);
                         cg4.g(e16, false);
                     } else {
                         cg4.g(e16, true);
@@ -2177,7 +2177,7 @@ public final class hf4 {
                     h(-1, true);
                     return;
                 } else if (bm.H1(e17)) {
-                    hoa.h(this.L0);
+                    joa.h(this.L0);
                     cg4.g(e17, false);
                     h(-1, true);
                     return;
@@ -2205,7 +2205,7 @@ public final class hf4 {
                 StringBuilder sb3 = new StringBuilder();
                 sb3.append(i8);
                 sb3.append("_");
-                p3 = e37.p(sb3, this.V.id, ".temp.enc");
+                p3 = g37.p(sb3, this.V.id, ".temp.enc");
                 StringBuilder sb4 = new StringBuilder();
                 sb4.append(this.T);
                 sb4.append("_");
@@ -2215,7 +2215,7 @@ public final class hf4 {
                     StringBuilder sb5 = new StringBuilder();
                     sb5.append(this.T);
                     sb5.append("_");
-                    p4 = e37.p(sb5, this.V.id, "_64.iv.enc");
+                    p4 = g37.p(sb5, this.V.id, "_64.iv.enc");
                     str5 = l;
                 }
                 str5 = l;
@@ -2240,13 +2240,13 @@ public final class hf4 {
                 StringBuilder sb6 = new StringBuilder();
                 sb6.append(i8);
                 sb6.append("_");
-                p = e37.p(sb6, this.V.id, ".temp");
+                p = g37.p(sb6, this.V.id, ".temp");
                 str = this.T + "_" + this.V.id + this.P0;
                 if (this.h0 != null) {
                     StringBuilder sb7 = new StringBuilder();
                     sb7.append(this.T);
                     sb7.append("_");
-                    str2 = e37.p(sb7, this.V.id, "_64.iv");
+                    str2 = g37.p(sb7, this.V.id, "_64.iv");
                 } else {
                     str2 = null;
                 }
@@ -2254,14 +2254,14 @@ public final class hf4 {
                     StringBuilder sb8 = new StringBuilder();
                     sb8.append(this.T);
                     sb8.append("_");
-                    str3 = e37.p(sb8, this.V.id, "_64.pt");
+                    str3 = g37.p(sb8, this.V.id, "_64.pt");
                 } else {
                     str3 = null;
                 }
                 StringBuilder sb9 = new StringBuilder();
                 sb9.append(this.T);
                 sb9.append("_");
-                p2 = e37.p(sb9, this.V.id, "_64.preload");
+                p2 = g37.p(sb9, this.V.id, "_64.preload");
                 str4 = str3;
                 str5 = str;
                 str6 = p;
@@ -2291,7 +2291,7 @@ public final class hf4 {
                 StringBuilder sb10 = new StringBuilder();
                 sb10.append(j20);
                 sb10.append("_");
-                p3 = qs9.k(sb10, this.V.local_id, ".temp.enc");
+                p3 = ss9.k(sb10, this.V.local_id, ".temp.enc");
                 StringBuilder sb11 = new StringBuilder();
                 sb11.append(this.V.volume_id);
                 sb11.append("_");
@@ -2302,7 +2302,7 @@ public final class hf4 {
                     StringBuilder sb12 = new StringBuilder();
                     sb12.append(this.V.volume_id);
                     sb12.append("_");
-                    p4 = qs9.k(sb12, this.V.local_id, "_64.iv.enc");
+                    p4 = ss9.k(sb12, this.V.local_id, "_64.iv.enc");
                     str5 = l;
                 }
                 str5 = l;
@@ -2327,13 +2327,13 @@ public final class hf4 {
                 StringBuilder sb13 = new StringBuilder();
                 sb13.append(j20);
                 sb13.append("_");
-                p = qs9.k(sb13, this.V.local_id, ".temp");
+                p = ss9.k(sb13, this.V.local_id, ".temp");
                 str = this.V.volume_id + "_" + this.V.local_id + "." + this.P0;
                 if (this.h0 != null) {
                     StringBuilder sb14 = new StringBuilder();
                     sb14.append(this.V.volume_id);
                     sb14.append("_");
-                    str2 = qs9.k(sb14, this.V.local_id, "_64.iv");
+                    str2 = ss9.k(sb14, this.V.local_id, "_64.iv");
                 } else {
                     str2 = null;
                 }
@@ -2341,14 +2341,14 @@ public final class hf4 {
                     StringBuilder sb15 = new StringBuilder();
                     sb15.append(this.V.volume_id);
                     sb15.append("_");
-                    str3 = qs9.k(sb15, this.V.local_id, "_64.pt");
+                    str3 = ss9.k(sb15, this.V.local_id, "_64.pt");
                 } else {
                     str3 = null;
                 }
                 StringBuilder sb16 = new StringBuilder();
                 sb16.append(this.V.volume_id);
                 sb16.append("_");
-                p2 = qs9.k(sb16, this.V.local_id, "_64.preload");
+                p2 = ss9.k(sb16, this.V.local_id, "_64.preload");
                 str4 = str3;
                 str5 = str;
                 str6 = p;
@@ -2619,7 +2619,7 @@ public final class hf4 {
                             }
                             hashMap2.put(Long.valueOf(j2), Integer.valueOf(b5));
                             boolean z5 = o21.a;
-                            StringBuilder o2 = dt8.o(j2, "start next preload from ", " size ");
+                            StringBuilder o2 = ft8.o(j2, "start next preload from ", " size ");
                             o2.append(hf4Var2.b0);
                             o2.append(" for ");
                             o2.append(hf4Var2.A);
@@ -2711,7 +2711,7 @@ public final class hf4 {
                             hf4Var2 = hf4Var2;
                             if (hf4Var2.e0 == j) {
                                 boolean z11 = o21.a;
-                                dt8.r(hf4Var2.e0, new StringBuilder("frame get offset = "));
+                                ft8.r(hf4Var2.e0, new StringBuilder("frame get offset = "));
                                 j5 = j;
                                 hf4Var2.e0 = j5;
                                 hf4Var2.f0 = gf4Var;
@@ -2809,10 +2809,10 @@ public final class hf4 {
     }
 
     public final void r() {
-        boolean z = !mj7.s1(this.R).n4.D0.f && this.b0 > 0 && this.h0 == null && !this.n0 && !this.y && this.J == 0;
+        boolean z = !oj7.s1(this.R).n4.D0.f && this.b0 > 0 && this.h0 == null && !this.n0 && !this.y && this.J == 0;
         this.f = z;
         if (z) {
-            boolean p = glc.h(this.R).p();
+            boolean p = ilc.h(this.R).p();
             this.g = p ? (byte) 8 : (byte) 2;
             this.k0 = ((p ? 16 : 2) << 20) / this.j0;
         }
@@ -2821,7 +2821,7 @@ public final class hf4 {
     public final void s() {
         int i;
         int i2 = 131072;
-        if ((this.J > 0 || mj7.s1(this.R).n4.a3.f) && !this.e) {
+        if ((this.J > 0 || oj7.s1(this.R).n4.a3.f) && !this.e) {
             i = TLObject.FLAG_19;
             this.n = TLObject.FLAG_19;
             this.o = (byte) 8;
@@ -2841,7 +2841,7 @@ public final class hf4 {
         this.q = (int) (2097152000 / i2);
     }
 
-    public hf4(l7a l7aVar) {
+    public hf4(n7a n7aVar) {
         this.g = (byte) 2;
         this.h = new xe4(this, (byte) 0);
         this.n = 131072;
@@ -2855,7 +2855,7 @@ public final class hf4 {
         s();
         TLRPC.TL_inputSecureFileLocation tL_inputSecureFileLocation = new TLRPC.TL_inputSecureFileLocation();
         this.V = tL_inputSecureFileLocation;
-        TLRPC.TL_secureFile tL_secureFile = l7aVar.b;
+        TLRPC.TL_secureFile tL_secureFile = n7aVar.b;
         tL_inputSecureFileLocation.id = tL_secureFile.id;
         tL_inputSecureFileLocation.access_hash = tL_secureFile.access_hash;
         this.T = tL_secureFile.dc_id;
@@ -2865,7 +2865,7 @@ public final class hf4 {
         this.P0 = ".jpg";
     }
 
-    public hf4(int i, n8d n8dVar) {
+    public hf4(int i, p8d p8dVar) {
         this.g = (byte) 2;
         this.h = new xe4(this, (byte) 0);
         this.n = 131072;
@@ -2878,28 +2878,28 @@ public final class hf4 {
         this.f1 = new xe4(this, (byte) 4);
         s();
         this.R = i;
-        this.X = n8dVar;
-        this.W = n8dVar.b;
-        this.b0 = n8dVar.d;
-        int i2 = mj7.s1(i).u3;
+        this.X = p8dVar;
+        this.W = p8dVar.b;
+        this.b0 = p8dVar.d;
+        int i2 = oj7.s1(i).u3;
         this.T = i2;
         this.U = i2;
-        String I = xf4.I(n8dVar.e);
-        if (n8dVar.e.startsWith("image/")) {
+        String I = xf4.I(p8dVar.e);
+        if (p8dVar.e.startsWith("image/")) {
             this.b1 = 16777216;
-        } else if (n8dVar.e.equals("audio/ogg")) {
+        } else if (p8dVar.e.equals("audio/ogg")) {
             this.b1 = ConnectionsManager.FileTypeAudio;
-        } else if (n8dVar.e.startsWith("video/")) {
+        } else if (p8dVar.e.startsWith("video/")) {
             this.b1 = 33554432;
         } else {
             this.b1 = 67108864;
         }
         this.o0 = true;
-        this.P0 = st5.x(n8dVar.a, I);
+        this.P0 = ut5.x(p8dVar.a, I);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public hf4(tt5 tt5Var, Object obj, String str, long j) {
+    public hf4(vt5 vt5Var, Object obj, String str, long j) {
         TLRPC.InputFileLocation tL_inputDocumentFileLocation;
         this.g = (byte) 2;
         this.h = new xe4(this, 0 == true ? 1 : 0);
@@ -2915,65 +2915,65 @@ public final class hf4 {
         this.p0 = obj;
         this.j = obj instanceof TL_stories.TL_storyItem;
         this.X0 = xf4.F(obj);
-        this.r0 = tt5Var.p == 2;
-        if (tt5Var.c != null) {
+        this.r0 = vt5Var.p == 2;
+        if (vt5Var.c != null) {
             TLRPC.TL_inputEncryptedFileLocation tL_inputEncryptedFileLocation = new TLRPC.TL_inputEncryptedFileLocation();
             this.V = tL_inputEncryptedFileLocation;
-            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = tt5Var.f;
+            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = vt5Var.f;
             long j2 = tL_fileLocationToBeDeprecated.volume_id;
             tL_inputEncryptedFileLocation.id = j2;
             tL_inputEncryptedFileLocation.volume_id = j2;
             tL_inputEncryptedFileLocation.local_id = tL_fileLocationToBeDeprecated.local_id;
-            tL_inputEncryptedFileLocation.access_hash = tt5Var.e;
+            tL_inputEncryptedFileLocation.access_hash = vt5Var.e;
             byte[] bArr = new byte[32];
             this.i0 = bArr;
-            System.arraycopy(tt5Var.d, 0, bArr, 0, 32);
-            this.h0 = tt5Var.c;
-        } else if (tt5Var.n != null) {
+            System.arraycopy(vt5Var.d, 0, bArr, 0, 32);
+            this.h0 = vt5Var.c;
+        } else if (vt5Var.n != null) {
             TLRPC.TL_inputPeerPhotoFileLocation tL_inputPeerPhotoFileLocation = new TLRPC.TL_inputPeerPhotoFileLocation();
-            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated2 = tt5Var.f;
+            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated2 = vt5Var.f;
             long j3 = tL_fileLocationToBeDeprecated2.volume_id;
             tL_inputPeerPhotoFileLocation.id = j3;
             tL_inputPeerPhotoFileLocation.volume_id = j3;
             tL_inputPeerPhotoFileLocation.local_id = tL_fileLocationToBeDeprecated2.local_id;
-            tL_inputPeerPhotoFileLocation.photo_id = tt5Var.s;
-            tL_inputPeerPhotoFileLocation.big = tt5Var.m == 0;
-            tL_inputPeerPhotoFileLocation.peer = tt5Var.n;
+            tL_inputPeerPhotoFileLocation.photo_id = vt5Var.s;
+            tL_inputPeerPhotoFileLocation.big = vt5Var.m == 0;
+            tL_inputPeerPhotoFileLocation.peer = vt5Var.n;
             this.V = tL_inputPeerPhotoFileLocation;
-        } else if (tt5Var.o != null) {
+        } else if (vt5Var.o != null) {
             TLRPC.TL_inputStickerSetThumb tL_inputStickerSetThumb = new TLRPC.TL_inputStickerSetThumb();
-            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated3 = tt5Var.f;
+            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated3 = vt5Var.f;
             long j4 = tL_fileLocationToBeDeprecated3.volume_id;
             tL_inputStickerSetThumb.id = j4;
             tL_inputStickerSetThumb.volume_id = j4;
             tL_inputStickerSetThumb.local_id = tL_fileLocationToBeDeprecated3.local_id;
-            tL_inputStickerSetThumb.thumb_version = tt5Var.q;
-            tL_inputStickerSetThumb.stickerset = tt5Var.o;
+            tL_inputStickerSetThumb.thumb_version = vt5Var.q;
+            tL_inputStickerSetThumb.stickerset = vt5Var.o;
             this.V = tL_inputStickerSetThumb;
-        } else if (tt5Var.u != null) {
-            if (tt5Var.s != 0) {
+        } else if (vt5Var.u != null) {
+            if (vt5Var.s != 0) {
                 tL_inputDocumentFileLocation = new TLRPC.TL_inputPhotoFileLocation();
                 this.V = tL_inputDocumentFileLocation;
-                tL_inputDocumentFileLocation.id = tt5Var.s;
-                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated4 = tt5Var.f;
+                tL_inputDocumentFileLocation.id = vt5Var.s;
+                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated4 = vt5Var.f;
                 tL_inputDocumentFileLocation.volume_id = tL_fileLocationToBeDeprecated4.volume_id;
                 tL_inputDocumentFileLocation.local_id = tL_fileLocationToBeDeprecated4.local_id;
-                tL_inputDocumentFileLocation.access_hash = tt5Var.e;
-                tL_inputDocumentFileLocation.file_reference = tt5Var.b;
-                tL_inputDocumentFileLocation.thumb_size = tt5Var.u;
-                if (tt5Var.p == 2) {
+                tL_inputDocumentFileLocation.access_hash = vt5Var.e;
+                tL_inputDocumentFileLocation.file_reference = vt5Var.b;
+                tL_inputDocumentFileLocation.thumb_size = vt5Var.u;
+                if (vt5Var.p == 2) {
                     this.o0 = true;
                 }
             } else {
                 tL_inputDocumentFileLocation = new TLRPC.TL_inputDocumentFileLocation();
                 this.V = tL_inputDocumentFileLocation;
-                tL_inputDocumentFileLocation.id = tt5Var.t;
-                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated5 = tt5Var.f;
+                tL_inputDocumentFileLocation.id = vt5Var.t;
+                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated5 = vt5Var.f;
                 tL_inputDocumentFileLocation.volume_id = tL_fileLocationToBeDeprecated5.volume_id;
                 tL_inputDocumentFileLocation.local_id = tL_fileLocationToBeDeprecated5.local_id;
-                tL_inputDocumentFileLocation.access_hash = tt5Var.e;
-                tL_inputDocumentFileLocation.file_reference = tt5Var.b;
-                tL_inputDocumentFileLocation.thumb_size = tt5Var.u;
+                tL_inputDocumentFileLocation.access_hash = vt5Var.e;
+                tL_inputDocumentFileLocation.file_reference = vt5Var.b;
+                tL_inputDocumentFileLocation.thumb_size = vt5Var.u;
             }
             if (tL_inputDocumentFileLocation.file_reference == null) {
                 tL_inputDocumentFileLocation.file_reference = new byte[0];
@@ -2981,20 +2981,20 @@ public final class hf4 {
         } else {
             TLRPC.TL_inputFileLocation tL_inputFileLocation = new TLRPC.TL_inputFileLocation();
             this.V = tL_inputFileLocation;
-            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated6 = tt5Var.f;
+            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated6 = vt5Var.f;
             tL_inputFileLocation.volume_id = tL_fileLocationToBeDeprecated6.volume_id;
             tL_inputFileLocation.local_id = tL_fileLocationToBeDeprecated6.local_id;
-            tL_inputFileLocation.secret = tt5Var.e;
-            byte[] bArr2 = tt5Var.b;
+            tL_inputFileLocation.secret = vt5Var.e;
+            byte[] bArr2 = vt5Var.b;
             tL_inputFileLocation.file_reference = bArr2;
             if (bArr2 == null) {
                 tL_inputFileLocation.file_reference = new byte[0];
             }
             this.o0 = true;
         }
-        byte b = tt5Var.p;
+        byte b = vt5Var.p;
         this.a1 = b == 1 || b == 3;
-        int i = tt5Var.a;
+        int i = vt5Var.a;
         this.T = i;
         this.U = i;
         this.b1 = 16777216;

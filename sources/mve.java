@@ -1,108 +1,41 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.FileInputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.util.zip.DataFormatException;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-import java.util.zip.Inflater;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class mve {
-    public static byte[] a(byte[] bArr) {
-        Deflater deflater = new Deflater(1);
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        try {
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-            try {
-                deflaterOutputStream.write(bArr);
-                deflaterOutputStream.close();
-                deflater.end();
-                return byteArrayOutputStream.toByteArray();
-            } finally {
-            }
-        } catch (Throwable th) {
-            deflater.end();
-            throw th;
-        }
+public abstract class mve implements Comparable {
+    public static int c(byte b) {
+        return (b >> 5) & 7;
     }
 
-    public static byte[] b(int i, InputStream inputStream) {
-        byte[] bArr = new byte[i];
-        int i2 = 0;
-        while (i2 < i) {
-            int read = inputStream.read(bArr, i2, i - i2);
-            if (read < 0) {
-                trb.b(qs9.j(i, "Not enough bytes to read: "));
-                return null;
-            }
-            i2 += read;
-        }
-        return bArr;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x005b, code lost:
-    
-        if (r0.finished() == false) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0060, code lost:
-    
-        return r1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0068, code lost:
-    
-        throw new java.lang.IllegalStateException("Inflater did not finish");
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] c(FileInputStream fileInputStream, int i, int i2) {
-        Inflater inflater = new Inflater();
+    public static mve d(byte... bArr) {
+        bArr.getClass();
+        bwe bweVar = new bwe(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
         try {
-            byte[] bArr = new byte[i2];
-            byte[] bArr2 = new byte[2048];
-            int i3 = 0;
-            int i4 = 0;
-            while (!inflater.finished() && !inflater.needsDictionary() && i3 < i) {
-                int read = fileInputStream.read(bArr2);
-                if (read < 0) {
-                    throw new IllegalStateException("Invalid zip data. Stream ended after $totalBytesRead bytes. Expected " + i + " bytes");
-                }
-                inflater.setInput(bArr2, 0, read);
-                try {
-                    i4 += inflater.inflate(bArr, i4, i2 - i4);
-                    i3 += read;
-                } catch (DataFormatException e) {
-                    throw new IllegalStateException(e.getMessage());
-                }
-            }
-            throw new IllegalStateException("Didn't read enough bytes during decompression. expected=" + i + " actual=" + i3);
+            return wif.a(bweVar);
         } finally {
-            inflater.end();
+            try {
+                bweVar.close();
+            } catch (IOException unused) {
+            }
         }
     }
 
-    public static long d(int i, InputStream inputStream) {
-        byte[] b = b(i, inputStream);
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j += (b[i2] & 255) << (i2 << 3);
-        }
-        return j;
+    public int a() {
+        return 0;
     }
 
-    public static void e(OutputStream outputStream, long j, int i) {
-        byte[] bArr = new byte[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            bArr[i2] = (byte) ((j >> (i2 << 3)) & 255);
+    public final mve b(Class cls) {
+        if (cls.isInstance(this)) {
+            return (mve) cls.cast(this);
         }
-        outputStream.write(bArr);
+        throw new cve(jo4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
     }
 
-    public static void f(ByteArrayOutputStream byteArrayOutputStream, int i) {
-        e(byteArrayOutputStream, i, 2);
+    public int zza() {
+        return c(Byte.MIN_VALUE);
     }
 }

@@ -3,7 +3,7 @@ package com.google.android.play.core.integrity;
 import com.google.android.gms.common.api.Status;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class StandardIntegrityException extends bp {
     private final Throwable a;
@@ -15,7 +15,7 @@ public class StandardIntegrityException extends bp {
         if (i != 0) {
             this.a = th;
         } else {
-            hi6.j("ErrorCode should not be 0.");
+            ji6.j("ErrorCode should not be 0.");
             throw null;
         }
     }

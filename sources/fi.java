@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class fi implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -45,7 +45,7 @@ public final /* synthetic */ class fi implements RequestDelegate {
     */
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         String str;
-        mj7 mj7Var;
+        oj7 oj7Var;
         long j;
         long j2;
         String str2;
@@ -71,7 +71,7 @@ public final /* synthetic */ class fi implements RequestDelegate {
                     bm.f3(new fd(deVar, (byte) 3));
                     break;
                 } else {
-                    bm.f3(new be7((Object) sharedPreferences, tLObject, (Object) deVar, this.b, (Object) eVar, (byte) 2));
+                    bm.f3(new de7((Object) sharedPreferences, tLObject, (Object) deVar, this.b, (Object) eVar, (byte) 2));
                     break;
                 }
             case 1:
@@ -81,43 +81,43 @@ public final /* synthetic */ class fi implements RequestDelegate {
                 bm.f3(new of((KeyEvent.Callback) obj3, (Object) tLObject, this.b, obj2, obj, (TLObject) tL_error, (byte) 3));
                 break;
             case 3:
-                bm.f3(new be7(obj3, (Object) tLObject, obj2, this.b, obj, (byte) 11));
+                bm.f3(new de7(obj3, (Object) tLObject, obj2, this.b, obj, (byte) 11));
                 break;
             case 4:
                 String str5 = LaunchActivity.D1;
-                bm.g3(new be7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 17), 2L);
+                bm.g3(new de7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 17), 2L);
                 break;
             case 5:
-                qy6 qy6Var = (qy6) obj3;
+                sy6 sy6Var = (sy6) obj3;
                 String str6 = (String) obj2;
                 String str7 = (String) obj;
                 if (tLObject == null) {
-                    bm.f3(new gw6(qy6Var, str7, (byte) 2));
+                    bm.f3(new iw6(sy6Var, str7, (byte) 2));
                     break;
                 } else {
                     TLRPC.TL_emojiKeywordsDifference tL_emojiKeywordsDifference = (TLRPC.TL_emojiKeywordsDifference) tLObject;
                     if (i != -1 && !tL_emojiKeywordsDifference.lang_code.equals(str6)) {
-                        qy6Var.getMessagesStorage().a.b(new gw6(qy6Var, str7, (byte) 1));
+                        sy6Var.getMessagesStorage().a.b(new iw6(sy6Var, str7, (byte) 1));
                         break;
                     } else {
-                        qy6Var.getMessagesStorage().a.b(new un6(qy6Var, tL_emojiKeywordsDifference, str7, b3));
-                        bm.f3(new pv6(qy6Var, b2));
+                        sy6Var.getMessagesStorage().a.b(new wn6(sy6Var, tL_emojiKeywordsDifference, str7, b3));
+                        bm.f3(new rv6(sy6Var, b2));
                         break;
                     }
                 }
                 break;
             case 6:
-                mj7 mj7Var2 = (mj7) obj3;
+                oj7 oj7Var2 = (oj7) obj3;
                 String str8 = (String) obj2;
                 String str9 = (String) obj;
-                int i2 = mj7Var2.r2;
+                int i2 = oj7Var2.r2;
                 int i3 = this.b;
                 if (i3 == i2) {
                     if (tLObject instanceof TLRPC.TL_help_promoDataEmpty) {
-                        mj7Var2.o2 = ((TLRPC.TL_help_promoDataEmpty) tLObject).expires;
-                        bm.f3(new ye7(mj7Var2, b2));
+                        oj7Var2.o2 = ((TLRPC.TL_help_promoDataEmpty) tLObject).expires;
+                        bm.f3(new af7(oj7Var2, b2));
                         str = "nextPromoInfoCheckTime";
-                        mj7Var = mj7Var2;
+                        oj7Var = oj7Var2;
                         j = 0;
                     } else if (tLObject instanceof TLRPC.TL_help_promoData) {
                         TLRPC.TL_help_promoData tL_help_promoData = (TLRPC.TL_help_promoData) tLObject;
@@ -162,66 +162,66 @@ public final /* synthetic */ class fi implements RequestDelegate {
                                         }
                                     }
                                     z3 = false;
-                                    mj7Var2.u2 = j2;
+                                    oj7Var2.u2 = j2;
                                     if (!tL_help_promoData.proxy) {
-                                        mj7Var2.v2 = 0;
+                                        oj7Var2.v2 = 0;
                                     } else if (TextUtils.isEmpty(tL_help_promoData.psa_type)) {
                                         j3 = j2;
-                                        mj7Var2.v2 = 2;
-                                        mj7Var2.y2 = jo4.o(str8, str2);
-                                        mj7Var2.w2 = tL_help_promoData.psa_message;
-                                        mj7Var2.o2 = tL_help_promoData.expires;
-                                        SharedPreferences.Editor edit = mj7.e1().edit();
-                                        edit.putLong("proxy_dialog", mj7Var2.u2);
-                                        edit.putString("proxyDialogAddress", mj7Var2.y2);
-                                        edit.putInt("promo_dialog_type", mj7Var2.v2);
-                                        str3 = mj7Var2.w2;
+                                        oj7Var2.v2 = 2;
+                                        oj7Var2.y2 = jo4.o(str8, str2);
+                                        oj7Var2.w2 = tL_help_promoData.psa_message;
+                                        oj7Var2.o2 = tL_help_promoData.expires;
+                                        SharedPreferences.Editor edit = oj7.e1().edit();
+                                        edit.putLong("proxy_dialog", oj7Var2.u2);
+                                        edit.putString("proxyDialogAddress", oj7Var2.y2);
+                                        edit.putInt("promo_dialog_type", oj7Var2.v2);
+                                        str3 = oj7Var2.w2;
                                         if (str3 != null) {
                                             edit.putString("promo_psa_message", str3);
                                         } else {
                                             edit.remove("promo_psa_message");
                                         }
-                                        str4 = mj7Var2.x2;
+                                        str4 = oj7Var2.x2;
                                         if (str4 != null) {
                                             edit.putString("promo_psa_type", str4);
                                         } else {
                                             edit.remove("promo_psa_type");
                                         }
                                         str = "nextPromoInfoCheckTime";
-                                        edit.putInt(str, mj7Var2.o2);
+                                        edit.putInt(str, oj7Var2.o2);
                                         edit.commit();
-                                        bm.f3(new bf7(mj7Var2, tL_help_promoData, (byte) 0));
+                                        bm.f3(new df7(oj7Var2, tL_help_promoData, (byte) 0));
                                         if (z3) {
-                                            mj7Var = mj7Var2;
+                                            oj7Var = oj7Var2;
                                             j = 0;
                                         } else {
-                                            mj7Var = mj7Var2;
+                                            oj7Var = oj7Var2;
                                             j = 0;
-                                            bm.f3(new he7((Object) mj7Var, j3, (Object) tL_help_promoData, i3, (byte) 9));
+                                            bm.f3(new je7((Object) oj7Var, j3, (Object) tL_help_promoData, i3, (byte) 9));
                                         }
                                         z2 = z3;
                                     } else {
-                                        mj7Var2.v2 = 1;
-                                        mj7Var2.x2 = tL_help_promoData.psa_type;
+                                        oj7Var2.v2 = 1;
+                                        oj7Var2.x2 = tL_help_promoData.psa_type;
                                     }
                                     j3 = j2;
-                                    mj7Var2.y2 = jo4.o(str8, str2);
-                                    mj7Var2.w2 = tL_help_promoData.psa_message;
-                                    mj7Var2.o2 = tL_help_promoData.expires;
-                                    SharedPreferences.Editor edit2 = mj7.e1().edit();
-                                    edit2.putLong("proxy_dialog", mj7Var2.u2);
-                                    edit2.putString("proxyDialogAddress", mj7Var2.y2);
-                                    edit2.putInt("promo_dialog_type", mj7Var2.v2);
-                                    str3 = mj7Var2.w2;
+                                    oj7Var2.y2 = jo4.o(str8, str2);
+                                    oj7Var2.w2 = tL_help_promoData.psa_message;
+                                    oj7Var2.o2 = tL_help_promoData.expires;
+                                    SharedPreferences.Editor edit2 = oj7.e1().edit();
+                                    edit2.putLong("proxy_dialog", oj7Var2.u2);
+                                    edit2.putString("proxyDialogAddress", oj7Var2.y2);
+                                    edit2.putInt("promo_dialog_type", oj7Var2.v2);
+                                    str3 = oj7Var2.w2;
                                     if (str3 != null) {
                                     }
-                                    str4 = mj7Var2.x2;
+                                    str4 = oj7Var2.x2;
                                     if (str4 != null) {
                                     }
                                     str = "nextPromoInfoCheckTime";
-                                    edit2.putInt(str, mj7Var2.o2);
+                                    edit2.putInt(str, oj7Var2.o2);
                                     edit2.commit();
-                                    bm.f3(new bf7(mj7Var2, tL_help_promoData, (byte) 0));
+                                    bm.f3(new df7(oj7Var2, tL_help_promoData, (byte) 0));
                                     if (z3) {
                                     }
                                     z2 = z3;
@@ -229,43 +229,43 @@ public final /* synthetic */ class fi implements RequestDelegate {
                             }
                         }
                         str2 = str9;
-                        mj7Var2.u2 = j2;
+                        oj7Var2.u2 = j2;
                         if (!tL_help_promoData.proxy) {
                         }
                         j3 = j2;
-                        mj7Var2.y2 = jo4.o(str8, str2);
-                        mj7Var2.w2 = tL_help_promoData.psa_message;
-                        mj7Var2.o2 = tL_help_promoData.expires;
-                        SharedPreferences.Editor edit22 = mj7.e1().edit();
-                        edit22.putLong("proxy_dialog", mj7Var2.u2);
-                        edit22.putString("proxyDialogAddress", mj7Var2.y2);
-                        edit22.putInt("promo_dialog_type", mj7Var2.v2);
-                        str3 = mj7Var2.w2;
+                        oj7Var2.y2 = jo4.o(str8, str2);
+                        oj7Var2.w2 = tL_help_promoData.psa_message;
+                        oj7Var2.o2 = tL_help_promoData.expires;
+                        SharedPreferences.Editor edit22 = oj7.e1().edit();
+                        edit22.putLong("proxy_dialog", oj7Var2.u2);
+                        edit22.putString("proxyDialogAddress", oj7Var2.y2);
+                        edit22.putInt("promo_dialog_type", oj7Var2.v2);
+                        str3 = oj7Var2.w2;
                         if (str3 != null) {
                         }
-                        str4 = mj7Var2.x2;
+                        str4 = oj7Var2.x2;
                         if (str4 != null) {
                         }
                         str = "nextPromoInfoCheckTime";
-                        edit22.putInt(str, mj7Var2.o2);
+                        edit22.putInt(str, oj7Var2.o2);
                         edit22.commit();
-                        bm.f3(new bf7(mj7Var2, tL_help_promoData, (byte) 0));
+                        bm.f3(new df7(oj7Var2, tL_help_promoData, (byte) 0));
                         if (z3) {
                         }
                         z2 = z3;
                     } else {
                         str = "nextPromoInfoCheckTime";
-                        mj7Var = mj7Var2;
+                        oj7Var = oj7Var2;
                         j = 0;
-                        mj7Var.o2 = mj7Var.getConnectionsManager().getCurrentTime() + 3600;
+                        oj7Var.o2 = oj7Var.getConnectionsManager().getCurrentTime() + 3600;
                         z2 = true;
                     }
                     if (z2) {
-                        mj7Var.u2 = j;
-                        mj7.e1().edit().putLong("proxy_dialog", mj7Var.u2).remove("proxyDialogAddress").putInt(str, mj7Var.o2).commit();
-                        mj7Var.q2 = 0;
-                        mj7Var.p2 = false;
-                        bm.f3(new yg7(mj7Var, (byte) 17));
+                        oj7Var.u2 = j;
+                        oj7.e1().edit().putLong("proxy_dialog", oj7Var.u2).remove("proxyDialogAddress").putInt(str, oj7Var.o2).commit();
+                        oj7Var.q2 = 0;
+                        oj7Var.p2 = false;
+                        bm.f3(new ah7(oj7Var, (byte) 17));
                         break;
                     }
                 }
@@ -276,28 +276,28 @@ public final /* synthetic */ class fi implements RequestDelegate {
                 TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction = (TLRPC.TL_payments_assignPlayMarketTransaction) obj2;
                 if (!(tLObject instanceof TLRPC.Updates)) {
                     if (tL_error != null) {
-                        bm.f3(new oa6(i, tL_error, eVar2, tL_payments_assignPlayMarketTransaction));
+                        bm.f3(new qa6(i, tL_error, eVar2, tL_payments_assignPlayMarketTransaction));
                         break;
                     }
                 } else {
-                    mj7.s1(i).Z3((TLRPC.Updates) tLObject, false);
+                    oj7.s1(i).Z3((TLRPC.Updates) tLObject, false);
                     bm.f3(hh0Var);
                     break;
                 }
                 break;
             case 8:
-                bm.f3(new be7((Object) tLObject, obj3, obj2, this.b, obj, (byte) 26));
+                bm.f3(new de7((Object) tLObject, obj3, obj2, this.b, obj, (byte) 26));
                 break;
             case 9:
-                rsa rsaVar = (rsa) obj3;
+                tsa tsaVar = (tsa) obj3;
                 TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) obj;
                 bm.f3(new gj0((de[]) obj2, b3));
                 int i6 = this.b;
                 if (tL_error != null) {
-                    bm.f3(new qla((Object) rsaVar, i6, (Object) tL_error, (Object) tL_messages_editMessage, (byte) 3));
+                    bm.f3(new sla((Object) tsaVar, i6, (Object) tL_error, (Object) tL_messages_editMessage, (byte) 3));
                     break;
                 } else {
-                    mj7.s1(i6).Z3((TLRPC.Updates) tLObject, false);
+                    oj7.s1(i6).Z3((TLRPC.Updates) tLObject, false);
                     break;
                 }
             default:

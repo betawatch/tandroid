@@ -4,18 +4,18 @@ import android.content.Context;
 import android.text.TextUtils;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ht1 extends m5a {
+public final class ht1 extends o5a {
     public final /* synthetic */ gw1 J;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ht1(gw1 gw1Var, Context context, gw1 gw1Var2, int i, long j, ayb aybVar) {
-        super(context, gw1Var2, i, j, aybVar);
+    public ht1(gw1 gw1Var, Context context, gw1 gw1Var2, int i, long j, cyb cybVar) {
+        super(context, gw1Var2, i, j, cybVar);
         this.J = gw1Var;
     }
 
-    @Override // m5a
+    @Override // o5a
     public final void b(boolean z) {
         gw1 gw1Var = this.J;
         gw1Var.E5();
@@ -30,14 +30,14 @@ public final class ht1 extends m5a {
         }
     }
 
-    @Override // m5a
-    public final boolean f(yd9 yd9Var) {
+    @Override // o5a
+    public final boolean f(ae9 ae9Var) {
         int i;
         gw1 gw1Var = this.J;
-        gw1Var.F3 = yd9Var;
-        gw1Var.G3 = yd9Var != null;
-        if (yd9Var == null) {
-            qy6 mediaDataController = gw1Var.getMediaDataController();
+        gw1Var.F3 = ae9Var;
+        gw1Var.G3 = ae9Var != null;
+        if (ae9Var == null) {
+            sy6 mediaDataController = gw1Var.getMediaDataController();
             mediaDataController.Z0.clear();
             mediaDataController.a1.clear();
             mediaDataController.b1.clear();
@@ -47,7 +47,7 @@ public final class ht1 extends m5a {
         gw1Var.rd();
         gw1Var.ed();
         gw1Var.I3 = gw1Var.k0.getSearchField().getText().toString();
-        qy6 mediaDataController2 = gw1Var.getMediaDataController();
+        sy6 mediaDataController2 = gw1Var.getMediaDataController();
         String str = gw1Var.I3;
         long j = gw1Var.l6;
         long j2 = gw1Var.d7;
@@ -57,7 +57,7 @@ public final class ht1 extends m5a {
         return true;
     }
 
-    @Override // m5a
+    @Override // o5a
     public final void h(boolean z) {
         super.h(z);
         gw1 gw1Var = this.J;

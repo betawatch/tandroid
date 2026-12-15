@@ -1,48 +1,51 @@
 // default package
 
-import android.app.Activity;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fk9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gw1 b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ ayb d;
-    public final /* synthetic */ bb7 e;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ cnc c;
 
-    public /* synthetic */ fk9(gw1 gw1Var, Activity activity, ayb aybVar, bb7 bb7Var, byte b) {
-        this.a = b;
-        this.b = gw1Var;
-        this.c = activity;
-        this.d = aybVar;
-        this.e = bb7Var;
+    public /* synthetic */ fk9(g7b g7bVar, boolean[] zArr, cnc cncVar) {
+        this.a = (byte) 2;
+        this.b = zArr;
+        this.c = cncVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        bb7 bb7Var = this.e;
-        ayb aybVar = this.d;
-        Activity activity = this.c;
-        gw1 gw1Var = this.b;
-        byte b2 = 2;
+        cnc cncVar = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                m41.b0(gw1Var).c(bm.Q2(ii6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 3), aybVar)).j();
-                gw1Var.Xa(bb7Var);
-                gw1Var.Za(bb7Var);
+                if (!zArr[0] && cncVar != null) {
+                    zArr[0] = true;
+                    cncVar.a(Boolean.FALSE);
+                    break;
+                }
                 break;
             case 1:
-                m41.b0(gw1Var).c(bm.Q2(ii6.M0(2131754480, null), -1, 2, new p9(activity, b2), aybVar)).j();
-                gw1Var.Xa(bb7Var);
-                gw1Var.Za(bb7Var);
+                if (!zArr[0] && cncVar != null) {
+                    zArr[0] = true;
+                    cncVar.a(Boolean.TRUE);
+                }
+                bm.g3(new nn6((byte) 19), 220L);
                 break;
             default:
-                m41.b0(gw1Var).c(bm.Q2(ii6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 4), aybVar)).j();
-                gw1Var.Xa(bb7Var);
-                gw1Var.Za(bb7Var);
+                if (!zArr[0] && cncVar != null) {
+                    cncVar.a("cancelled");
+                    zArr[0] = true;
+                    break;
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ fk9(byte b, cnc cncVar, boolean[] zArr) {
+        this.a = b;
+        this.b = zArr;
+        this.c = cncVar;
     }
 }

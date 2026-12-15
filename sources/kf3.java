@@ -8,7 +8,7 @@ import androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer;
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class kf3 {
     public final Context a;
@@ -48,7 +48,7 @@ public class kf3 {
         int i3;
         int i4;
         int i5;
-        arrayList.add(new dt6(context, this.b, handler, m94Var, g50Var));
+        arrayList.add(new ft6(context, this.b, handler, m94Var, g50Var));
         if (i == 0) {
             return;
         }
@@ -65,16 +65,16 @@ public class kf3 {
                 try {
                     try {
                         arrayList.add(size, (ei0) Class.forName("androidx.media3.decoder.midi.MidiRenderer").getConstructor(Context.class, Handler.class, x40.class, g50.class).newInstance(context, handler, m94Var, g50Var));
-                        lqd.e("DefaultRenderersFactory", "Loaded MidiRenderer.");
+                        nqd.e("DefaultRenderersFactory", "Loaded MidiRenderer.");
                     } catch (ClassNotFoundException unused2) {
                         size = i2;
                         i2 = size;
                         i3 = i2 + 1;
                         arrayList.add(i2, (ei0) Class.forName("androidx.media3.decoder.opus.LibopusAudioRenderer").getConstructor(Handler.class, x40.class, g50.class).newInstance(handler, m94Var, g50Var));
-                        lqd.e("DefaultRenderersFactory", "Loaded LibopusAudioRenderer.");
+                        nqd.e("DefaultRenderersFactory", "Loaded LibopusAudioRenderer.");
                         i4 = i3 + 1;
                         arrayList.add(i3, (ei0) Class.forName("androidx.media3.decoder.flac.LibflacAudioRenderer").getConstructor(Handler.class, x40.class, g50.class).newInstance(handler, m94Var, g50Var));
-                        lqd.e("DefaultRenderersFactory", "Loaded LibflacAudioRenderer.");
+                        nqd.e("DefaultRenderersFactory", "Loaded LibflacAudioRenderer.");
                         try {
                             i5 = i4 + 1;
                         } catch (ClassNotFoundException unused3) {
@@ -82,7 +82,7 @@ public class kf3 {
                         try {
                             try {
                                 arrayList.add(i4, (ei0) FfmpegAudioRenderer.class.getConstructor(Handler.class, x40.class, g50.class).newInstance(handler, m94Var, g50Var));
-                                lqd.e("DefaultRenderersFactory", "Loaded FfmpegAudioRenderer.");
+                                nqd.e("DefaultRenderersFactory", "Loaded FfmpegAudioRenderer.");
                             } catch (ClassNotFoundException unused4) {
                                 i4 = i5;
                                 i5 = i4;
@@ -93,9 +93,9 @@ public class kf3 {
                                 ei0Var.getClass();
                                 int i6 = i5 + 1;
                                 arrayList.add(i5, ei0Var);
-                                lqd.e("DefaultRenderersFactory", "Loaded IamfAudioRenderer.");
+                                nqd.e("DefaultRenderersFactory", "Loaded IamfAudioRenderer.");
                                 arrayList.add(i6, (ei0) Class.forName("androidx.media3.decoder.mpegh.MpeghAudioRenderer").getConstructor(Handler.class, x40.class, g50.class).newInstance(handler, m94Var, g50Var));
-                                lqd.e("DefaultRenderersFactory", "Loaded MpeghAudioRenderer.");
+                                nqd.e("DefaultRenderersFactory", "Loaded MpeghAudioRenderer.");
                                 return;
                             }
                             Class<?> cls2 = Class.forName("androidx.media3.decoder.iamf.IamfAudioRenderer$Builder");
@@ -105,9 +105,9 @@ public class kf3 {
                             ei0Var2.getClass();
                             int i62 = i5 + 1;
                             arrayList.add(i5, ei0Var2);
-                            lqd.e("DefaultRenderersFactory", "Loaded IamfAudioRenderer.");
+                            nqd.e("DefaultRenderersFactory", "Loaded IamfAudioRenderer.");
                             arrayList.add(i62, (ei0) Class.forName("androidx.media3.decoder.mpegh.MpeghAudioRenderer").getConstructor(Handler.class, x40.class, g50.class).newInstance(handler, m94Var, g50Var));
-                            lqd.e("DefaultRenderersFactory", "Loaded MpeghAudioRenderer.");
+                            nqd.e("DefaultRenderersFactory", "Loaded MpeghAudioRenderer.");
                             return;
                         } catch (Exception e) {
                             wu3.f("Error instantiating IAMF extension", e);
@@ -117,16 +117,16 @@ public class kf3 {
                     try {
                         try {
                             arrayList.add(i2, (ei0) Class.forName("androidx.media3.decoder.opus.LibopusAudioRenderer").getConstructor(Handler.class, x40.class, g50.class).newInstance(handler, m94Var, g50Var));
-                            lqd.e("DefaultRenderersFactory", "Loaded LibopusAudioRenderer.");
+                            nqd.e("DefaultRenderersFactory", "Loaded LibopusAudioRenderer.");
                         } catch (ClassNotFoundException unused5) {
                             i2 = i3;
                             i3 = i2;
                             i4 = i3 + 1;
                             arrayList.add(i3, (ei0) Class.forName("androidx.media3.decoder.flac.LibflacAudioRenderer").getConstructor(Handler.class, x40.class, g50.class).newInstance(handler, m94Var, g50Var));
-                            lqd.e("DefaultRenderersFactory", "Loaded LibflacAudioRenderer.");
+                            nqd.e("DefaultRenderersFactory", "Loaded LibflacAudioRenderer.");
                             i5 = i4 + 1;
                             arrayList.add(i4, (ei0) FfmpegAudioRenderer.class.getConstructor(Handler.class, x40.class, g50.class).newInstance(handler, m94Var, g50Var));
-                            lqd.e("DefaultRenderersFactory", "Loaded FfmpegAudioRenderer.");
+                            nqd.e("DefaultRenderersFactory", "Loaded FfmpegAudioRenderer.");
                             Class<?> cls22 = Class.forName("androidx.media3.decoder.iamf.IamfAudioRenderer$Builder");
                             Object newInstance22 = cls22.getConstructor(g50.class).newInstance(g50Var);
                             cls22.getMethod("setEventHandlerAndListener", Handler.class, x40.class).invoke(newInstance22, handler, m94Var);
@@ -134,14 +134,14 @@ public class kf3 {
                             ei0Var22.getClass();
                             int i622 = i5 + 1;
                             arrayList.add(i5, ei0Var22);
-                            lqd.e("DefaultRenderersFactory", "Loaded IamfAudioRenderer.");
+                            nqd.e("DefaultRenderersFactory", "Loaded IamfAudioRenderer.");
                             arrayList.add(i622, (ei0) Class.forName("androidx.media3.decoder.mpegh.MpeghAudioRenderer").getConstructor(Handler.class, x40.class, g50.class).newInstance(handler, m94Var, g50Var));
-                            lqd.e("DefaultRenderersFactory", "Loaded MpeghAudioRenderer.");
+                            nqd.e("DefaultRenderersFactory", "Loaded MpeghAudioRenderer.");
                             return;
                         }
                         i5 = i4 + 1;
                         arrayList.add(i4, (ei0) FfmpegAudioRenderer.class.getConstructor(Handler.class, x40.class, g50.class).newInstance(handler, m94Var, g50Var));
-                        lqd.e("DefaultRenderersFactory", "Loaded FfmpegAudioRenderer.");
+                        nqd.e("DefaultRenderersFactory", "Loaded FfmpegAudioRenderer.");
                         Class<?> cls222 = Class.forName("androidx.media3.decoder.iamf.IamfAudioRenderer$Builder");
                         Object newInstance222 = cls222.getConstructor(g50.class).newInstance(g50Var);
                         cls222.getMethod("setEventHandlerAndListener", Handler.class, x40.class).invoke(newInstance222, handler, m94Var);
@@ -149,10 +149,10 @@ public class kf3 {
                         ei0Var222.getClass();
                         int i6222 = i5 + 1;
                         arrayList.add(i5, ei0Var222);
-                        lqd.e("DefaultRenderersFactory", "Loaded IamfAudioRenderer.");
+                        nqd.e("DefaultRenderersFactory", "Loaded IamfAudioRenderer.");
                         try {
                             arrayList.add(i6222, (ei0) Class.forName("androidx.media3.decoder.mpegh.MpeghAudioRenderer").getConstructor(Handler.class, x40.class, g50.class).newInstance(handler, m94Var, g50Var));
-                            lqd.e("DefaultRenderersFactory", "Loaded MpeghAudioRenderer.");
+                            nqd.e("DefaultRenderersFactory", "Loaded MpeghAudioRenderer.");
                             return;
                         } catch (ClassNotFoundException unused6) {
                             return;
@@ -166,7 +166,7 @@ public class kf3 {
                     }
                     i4 = i3 + 1;
                     arrayList.add(i3, (ei0) Class.forName("androidx.media3.decoder.flac.LibflacAudioRenderer").getConstructor(Handler.class, x40.class, g50.class).newInstance(handler, m94Var, g50Var));
-                    lqd.e("DefaultRenderersFactory", "Loaded LibflacAudioRenderer.");
+                    nqd.e("DefaultRenderersFactory", "Loaded LibflacAudioRenderer.");
                 } catch (Exception e4) {
                     wu3.f("Error instantiating FLAC extension", e4);
                     return;
@@ -190,18 +190,18 @@ public class kf3 {
         int i2;
         Class<?> cls = Integer.TYPE;
         Class<?> cls2 = Long.TYPE;
-        st6 st6Var = new st6(context);
-        st6Var.c = this.b;
-        st6Var.d = (short) 5000;
-        st6Var.e = handler;
-        st6Var.f = m94Var;
-        st6Var.g = (byte) 50;
-        m7f.p(!st6Var.b);
-        Handler handler2 = st6Var.e;
-        m94 m94Var2 = st6Var.f;
-        m7f.p(handler2 != null ? m94Var2 != null : m94Var2 == null);
-        st6Var.b = true;
-        arrayList.add(new ut6(st6Var));
+        ut6 ut6Var = new ut6(context);
+        ut6Var.c = this.b;
+        ut6Var.d = (short) 5000;
+        ut6Var.e = handler;
+        ut6Var.f = m94Var;
+        ut6Var.g = (byte) 50;
+        o7f.p(!ut6Var.b);
+        Handler handler2 = ut6Var.e;
+        m94 m94Var2 = ut6Var.f;
+        o7f.p(handler2 != null ? m94Var2 != null : m94Var2 == null);
+        ut6Var.b = true;
+        arrayList.add(new wt6(ut6Var));
         if (i != 0) {
             int size = arrayList.size();
             if (i == 2) {
@@ -213,8 +213,8 @@ public class kf3 {
                     try {
                         i2 = size + 1;
                         try {
-                            arrayList.add(size, (ei0) Class.forName("androidx.media3.decoder.vp9.LibvpxVideoRenderer").getConstructor(cls2, Handler.class, hqc.class, cls).newInstance(5000L, handler, m94Var, 50));
-                            lqd.e("DefaultRenderersFactory", "Loaded LibvpxVideoRenderer.");
+                            arrayList.add(size, (ei0) Class.forName("androidx.media3.decoder.vp9.LibvpxVideoRenderer").getConstructor(cls2, Handler.class, jqc.class, cls).newInstance(5000L, handler, m94Var, 50));
+                            nqd.e("DefaultRenderersFactory", "Loaded LibvpxVideoRenderer.");
                         } catch (ClassNotFoundException unused) {
                             size = i2;
                             i2 = size;
@@ -223,7 +223,7 @@ public class kf3 {
                                 Class<?>[] clsArr = new Class[4];
                                 clsArr[0] = cls2;
                                 clsArr[1] = Handler.class;
-                                clsArr[c] = hqc.class;
+                                clsArr[c] = jqc.class;
                                 clsArr[3] = cls;
                                 Constructor<?> constructor = cls3.getConstructor(clsArr);
                                 Object[] objArr = new Object[4];
@@ -235,7 +235,7 @@ public class kf3 {
                                 int i3 = i2 + 1;
                                 try {
                                     arrayList.add(i2, ei0Var);
-                                    lqd.e("DefaultRenderersFactory", "Loaded Libdav1dVideoRenderer.");
+                                    nqd.e("DefaultRenderersFactory", "Loaded Libdav1dVideoRenderer.");
                                 } catch (ClassNotFoundException unused2) {
                                     i2 = i3;
                                     i3 = i2;
@@ -243,7 +243,7 @@ public class kf3 {
                                     Class[] clsArr2 = new Class[4];
                                     clsArr2[0] = cls2;
                                     clsArr2[1] = Handler.class;
-                                    clsArr2[c] = hqc.class;
+                                    clsArr2[c] = jqc.class;
                                     clsArr2[3] = cls;
                                     Constructor constructor2 = ExperimentalFfmpegVideoRenderer.class.getConstructor(clsArr2);
                                     Object[] objArr2 = new Object[4];
@@ -252,13 +252,13 @@ public class kf3 {
                                     objArr2[c] = m94Var;
                                     objArr2[3] = 50;
                                     arrayList.add(i3, (ei0) constructor2.newInstance(objArr2));
-                                    lqd.e("DefaultRenderersFactory", "Loaded FfmpegVideoRenderer.");
+                                    nqd.e("DefaultRenderersFactory", "Loaded FfmpegVideoRenderer.");
                                 }
                                 int i42 = ExperimentalFfmpegVideoRenderer.y0;
                                 Class[] clsArr22 = new Class[4];
                                 clsArr22[0] = cls2;
                                 clsArr22[1] = Handler.class;
-                                clsArr22[c] = hqc.class;
+                                clsArr22[c] = jqc.class;
                                 clsArr22[3] = cls;
                                 Constructor constructor22 = ExperimentalFfmpegVideoRenderer.class.getConstructor(clsArr22);
                                 Object[] objArr22 = new Object[4];
@@ -267,7 +267,7 @@ public class kf3 {
                                 objArr22[c] = m94Var;
                                 objArr22[3] = 50;
                                 arrayList.add(i3, (ei0) constructor22.newInstance(objArr22));
-                                lqd.e("DefaultRenderersFactory", "Loaded FfmpegVideoRenderer.");
+                                nqd.e("DefaultRenderersFactory", "Loaded FfmpegVideoRenderer.");
                             } catch (Exception e) {
                                 wu3.f("Error instantiating AV1 extension", e);
                                 return;
@@ -283,7 +283,7 @@ public class kf3 {
                     Class<?>[] clsArr3 = new Class[4];
                     clsArr3[0] = cls2;
                     clsArr3[1] = Handler.class;
-                    clsArr3[c] = hqc.class;
+                    clsArr3[c] = jqc.class;
                     clsArr3[3] = cls;
                     Constructor<?> constructor3 = cls32.getConstructor(clsArr3);
                     Object[] objArr3 = new Object[4];
@@ -294,7 +294,7 @@ public class kf3 {
                     ei0 ei0Var2 = (ei0) constructor3.newInstance(objArr3);
                     int i32 = i2 + 1;
                     arrayList.add(i2, ei0Var2);
-                    lqd.e("DefaultRenderersFactory", "Loaded Libdav1dVideoRenderer.");
+                    nqd.e("DefaultRenderersFactory", "Loaded Libdav1dVideoRenderer.");
                 } catch (ClassNotFoundException unused5) {
                 }
                 try {
@@ -302,7 +302,7 @@ public class kf3 {
                     Class[] clsArr222 = new Class[4];
                     clsArr222[0] = cls2;
                     clsArr222[1] = Handler.class;
-                    clsArr222[c] = hqc.class;
+                    clsArr222[c] = jqc.class;
                     clsArr222[3] = cls;
                     Constructor constructor222 = ExperimentalFfmpegVideoRenderer.class.getConstructor(clsArr222);
                     Object[] objArr222 = new Object[4];
@@ -311,7 +311,7 @@ public class kf3 {
                     objArr222[c] = m94Var;
                     objArr222[3] = 50;
                     arrayList.add(i32, (ei0) constructor222.newInstance(objArr222));
-                    lqd.e("DefaultRenderersFactory", "Loaded FfmpegVideoRenderer.");
+                    nqd.e("DefaultRenderersFactory", "Loaded FfmpegVideoRenderer.");
                 } catch (ClassNotFoundException unused6) {
                 } catch (Exception e2) {
                     wu3.f("Error instantiating FFmpeg extension", e2);
@@ -327,13 +327,13 @@ public class kf3 {
         c(this.a, this.c ? 1 : 0, handler, m94Var, arrayList);
         Context context = this.a;
         a(this.a, this.c ? 1 : 0, b(context), handler, m94Var2, arrayList);
-        arrayList.add(new cwb(m94Var3, handler.getLooper()));
+        arrayList.add(new ewb(m94Var3, handler.getLooper()));
         Looper looper = handler.getLooper();
         for (int i = 0; i < 4; i++) {
-            arrayList.add(new qm7(m94Var4, looper));
+            arrayList.add(new sm7(m94Var4, looper));
         }
         arrayList.add(new qb1());
-        arrayList.add(new du5(new gl0(context, (byte) 0)));
+        arrayList.add(new fu5(new gl0(context, (byte) 0)));
         return (ei0[]) arrayList.toArray(new ei0[0]);
     }
 }

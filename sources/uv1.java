@@ -8,10 +8,10 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class uv1 extends TextView implements xxb {
-    public final xv9 a;
+public final class uv1 extends TextView implements zxb {
+    public final zv9 a;
     public int b;
     public boolean c;
     public final /* synthetic */ gw1 d;
@@ -24,10 +24,10 @@ public final class uv1 extends TextView implements xxb {
         setLines(1);
         setMaxLines(1);
         setEllipsize(TextUtils.TruncateAt.END);
-        gzb.X(this, eyb.Bi, gw1Var.getResourceProvider());
-        int themedColor = gw1Var.getThemedColor(eyb.xi);
+        izb.X(this, gyb.Bi, gw1Var.getResourceProvider());
+        int themedColor = gw1Var.getThemedColor(gyb.xi);
         this.b = themedColor;
-        xv9 e = wxb.e(themedColor, 16.0f);
+        zv9 e = yxb.e(themedColor, 16.0f);
         this.a = e;
         setBackground(e);
         setTextSize(1, 14.0f);
@@ -41,19 +41,19 @@ public final class uv1 extends TextView implements xxb {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), (int) (bm.q.x * 0.45f)), TLObject.FLAG_31), i2);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         try {
-            int themedColor = this.d.getThemedColor(eyb.xi);
-            if (themedColor == this.b && this.c == eyb.I.o()) {
+            int themedColor = this.d.getThemedColor(gyb.xi);
+            if (themedColor == this.b && this.c == gyb.I.o()) {
                 return;
             }
             Drawable background = getBackground();
-            xv9 xv9Var = this.a;
-            if (background == xv9Var) {
-                this.c = eyb.I.o();
-                eyb.F1(xv9Var, themedColor, false);
-                eyb.F1(xv9Var, wxb.b(themedColor), true);
+            zv9 zv9Var = this.a;
+            if (background == zv9Var) {
+                this.c = gyb.I.o();
+                gyb.F1(zv9Var, themedColor, false);
+                gyb.F1(zv9Var, yxb.b(themedColor), true);
                 this.b = themedColor;
                 invalidate();
             }
@@ -62,7 +62,7 @@ public final class uv1 extends TextView implements xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

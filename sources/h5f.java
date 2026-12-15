@@ -1,24 +1,19 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public enum h5f {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(kye.class, kye.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public final class h5f implements iz7 {
+    public static final h5f a = new h5f();
 
-    public final Class a;
+    static {
+        n4c.y(n4c.p(byd.class, new wvd(1)));
+    }
 
-    h5f(Class cls, Serializable serializable) {
-        this.a = cls;
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

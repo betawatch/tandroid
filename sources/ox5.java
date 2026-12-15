@@ -1,12 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class ox5 extends w9d {
-    public final int b;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.TextureView;
+import android.view.View;
+import android.widget.FrameLayout;
 
-    public ox5(int i) {
-        super(20, "The end of the stream has been reached unexpectedly.");
-        this.b = i;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public abstract class ox5 extends FrameLayout {
+    public static final /* synthetic */ int e = 0;
+    public jx5 a;
+    public nx5 b;
+    public mx5 c;
+    public boolean d;
+
+    public abstract View getButtonsLayout();
+
+    public abstract lx5 getCameraContainer();
+
+    public abstract RectF getCameraRect();
+
+    public abstract View getMuteImageView();
+
+    public abstract Paint getPaint();
+
+    public abstract TextureView getTextureView();
+
+    public final void setAnimationCallback(jx5 jx5Var) {
+        this.a = jx5Var;
+    }
+
+    public abstract void setInternalPadding(int i);
+
+    public abstract void setIsMessageTransition(boolean z);
+
+    public final void setRecordingUiFrameCallback(mx5 mx5Var) {
+        this.c = mx5Var;
+        if (mx5Var != null) {
+            boolean z = this.d;
+            ws1 ws1Var = ((gw1) ((aj9) mx5Var).a).a0;
+            if (ws1Var != null) {
+                ws1Var.setRoundVideoUiFrameClockActive(z);
+            }
+        }
+    }
+
+    public final void setTrimCallback(nx5 nx5Var) {
+        this.b = nx5Var;
     }
 }

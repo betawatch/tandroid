@@ -1,32 +1,18 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class plc implements Runnable {
-    public final /* synthetic */ qlc a;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class plc {
+    public final xub a;
+    public xub b;
+    public final boolean c;
+    public final RectF d = new RectF();
 
-    public plc(qlc qlcVar) {
-        this.a = qlcVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        qlc qlcVar = this.a;
-        int i = qlcVar.a;
-        ArrayList arrayList = qlcVar.d;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        arrayList.clear();
-        TL_stories.TL_stories_getPeerMaxIDs tL_stories_getPeerMaxIDs = new TL_stories.TL_stories_getPeerMaxIDs();
-        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            tL_stories_getPeerMaxIDs.id.add(mj7.s1(i).j1(((Long) arrayList2.get(i2)).longValue()));
-        }
-        ConnectionsManager.getInstance(i).sendRequestTyped(tL_stories_getPeerMaxIDs, new tc((byte) 0), new ch7(this, arrayList2, (byte) 18));
+    public plc(CharSequence charSequence, String str, boolean z) {
+        this.a = new xub(str, 12.0f, null);
+        this.b = new xub(charSequence, 12.0f, bm.o());
+        this.c = z;
     }
 }

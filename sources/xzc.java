@@ -1,122 +1,85 @@
 // default package
 
-import android.widget.LinearLayout;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestTimeDelegate;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class xzc implements Runnable {
+public final /* synthetic */ class xzc implements cnc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ m1d b;
 
-    public /* synthetic */ xzc(c cVar, boolean[] zArr, c8 c8Var, xzc xzcVar) {
-        this.a = (byte) 1;
-        this.b = cVar;
-        this.c = zArr;
-        this.d = c8Var;
-        this.e = xzcVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        z5d g;
-        Object putIfAbsent;
-        TLRPC.TL_wallPaper tL_wallPaper;
-        TLRPC.Document document;
-        switch (this.a) {
-            case 0:
-                ((k1d) this.c).H0((LinearLayout) this.d, (c) this.b, (t06) this.e);
-                return;
-            case 1:
-                c cVar = (c) this.b;
-                boolean[] zArr = (boolean[]) this.c;
-                c8 c8Var = (c8) this.d;
-                xzc xzcVar = (xzc) this.e;
-                n73 n73Var = cVar.h;
-                if (n73Var.f() == null || zArr[0]) {
-                    return;
-                }
-                c8Var.setSubtext(n73Var.i());
-                xzcVar.run();
-                zArr[0] = true;
-                return;
-            case 2:
-                ((WalletEngine2) this.c).lambda$signMessage$13((smc) this.d, (String) this.b, (String) this.e);
-                return;
-            case 3:
-                ((WalletEngine2) this.c).lambda$decryptTransactionComment$48((String) this.d, (byte[]) this.b, (smc) this.e);
-                return;
-            case 4:
-                ((WalletEngine2) this.c).lambda$prepareRotateKey$38((byte[]) this.d, (String) this.b, (wmc) this.e);
-                return;
-            case 5:
-                WalletEngine2.lambda$emulateSend$18((AtomicBoolean) this.c, (smc) this.d, (TL_wallet.walletTransaction) this.b, (String) this.e);
-                return;
-            case 6:
-                l6d l6dVar = (l6d) this.c;
-                String str = (String) this.d;
-                zo5 zo5Var = (zo5) this.b;
-                k6d k6dVar = (k6d) this.e;
-                ConcurrentHashMap concurrentHashMap = n6d.a;
-                if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
-                    g = n6d.c();
-                } else {
-                    String a = zo5Var.a();
-                    ConcurrentHashMap concurrentHashMap2 = n6d.a;
-                    Object obj = concurrentHashMap2.get(a);
-                    if (obj == null && (putIfAbsent = concurrentHashMap2.putIfAbsent(a, (obj = new Object()))) != null) {
-                        obj = putIfAbsent;
-                    }
-                    synchronized (obj) {
-                        g = n6d.g(n6d.b(zo5Var));
-                    }
-                }
-                bm.f3(new j6d(l6dVar, g, k6dVar));
-                return;
-            case 7:
-                l6d l6dVar2 = (l6d) this.c;
-                TLObject tLObject = (TLObject) this.d;
-                k6d k6dVar2 = (k6d) this.b;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
-                if ((tLObject instanceof TLRPC.TL_wallPaper) && (document = (tL_wallPaper = (TLRPC.TL_wallPaper) tLObject).document) != null) {
-                    k6dVar2.e = document;
-                    k6dVar2.f = tL_wallPaper;
-                    l6dVar2.c(k6dVar2);
-                    return;
-                } else {
-                    if (tL_error != null) {
-                        String str2 = k6dVar2.b;
-                        a.b.getSharedPreferences(ConnectionsManager.getInstance(l6dVar2.a).isTestBackend() ? "wallpaper_patterns_test" : "wallpaper_patterns", 0).edit().putLong(o40.j("rejected_", str2), System.currentTimeMillis()).apply();
-                    }
-                    l6dVar2.a(k6dVar2, null);
-                    return;
-                }
-            default:
-                q9d q9dVar = (q9d) this.c;
-                ((ArrayDeque) q9dVar.a).addLast(new p9d((ff1) this.d, (p69) this.b, (RequestTimeDelegate) this.e));
-                q9dVar.r();
-                return;
-        }
-    }
-
-    public /* synthetic */ xzc(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public /* synthetic */ xzc(m1d m1dVar, byte b) {
         this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = obj3;
-        this.e = obj4;
+        this.b = m1dVar;
+    }
+
+    @Override // cnc
+    public final void a(Object obj) {
+        byte b = this.a;
+        m1d m1dVar = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                m1dVar.J0.setClickable(!bool.booleanValue());
+                m1dVar.K0.setClickable(!bool.booleanValue());
+                if (bool.booleanValue()) {
+                    m1dVar.k0 = 1;
+                    m1dVar.x0.setPosition(1);
+                    m1dVar.x0.post(new tzc(m1dVar, (byte) 9));
+                    break;
+                }
+                break;
+            case 1:
+                m1dVar.q0 = ((String) obj).trim().toLowerCase(Locale.ROOT);
+                akc[] akcVarArr = m1dVar.z0;
+                akc akcVar = akcVarArr[1];
+                if (akcVar != null) {
+                    m1d.h1(akcVar, true);
+                    akcVarArr[1].A0(0);
+                    akcVarArr[1].post(new tzc(m1dVar, (byte) 9));
+                    break;
+                }
+                break;
+            case 2:
+                float floatValue = ((Float) obj).floatValue();
+                if (m1dVar.I0 != floatValue) {
+                    m1dVar.I0 = floatValue;
+                    float w = ds1.w(floatValue, 0.6f, 1.0f, 0.0f);
+                    int i = 0;
+                    while (true) {
+                        int childCount = m1dVar.H0.getChildCount();
+                        uyb uybVar = m1dVar.H0;
+                        if (i >= childCount) {
+                            uybVar.setImportantForAccessibility(floatValue != 0.0f ? 4 : 0);
+                            m1dVar.H0.requestLayout();
+                            break;
+                        } else {
+                            View childAt = uybVar.getChildAt(i);
+                            childAt.setAlpha(w);
+                            childAt.setPivotY(0.0f);
+                            childAt.setScaleY(1.0f - floatValue);
+                            i++;
+                        }
+                    }
+                }
+                break;
+            case 3:
+                m1dVar.I0((String) obj);
+                break;
+            default:
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!m1dVar.isFinished) {
+                    if (user != null) {
+                        m1dVar.presentFragment(new x4d(user));
+                        break;
+                    } else {
+                        bm.f3(new tzc(m1dVar, (byte) 17));
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

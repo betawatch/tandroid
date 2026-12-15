@@ -1,64 +1,59 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import android.net.Uri;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a78 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PasscodeActivity b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class a78 implements jh6 {
+    public final long a;
+    public final ia3 b;
+    public final byte c;
+    public final acb d;
+    public final z68 e;
+    public volatile Object f;
 
-    public /* synthetic */ a78(PasscodeActivity passcodeActivity, byte b) {
-        this.a = b;
-        this.b = passcodeActivity;
+    public a78(cia ciaVar) {
+        this.d = new acb((ca3) ciaVar.c);
+        this.b = (ia3) ciaVar.d;
+        this.c = (byte) 4;
+        this.e = (z68) ciaVar.e;
+        this.a = eh6.h.getAndIncrement();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        PasscodeActivity passcodeActivity = this.b;
-        switch (b) {
-            case 0:
-                passcodeActivity.n.postDelayed(passcodeActivity.T, 3000L);
-                passcodeActivity.S = true;
-                break;
-            case 1:
-                si4 si4Var = passcodeActivity.W;
-                if (si4Var != null) {
-                    bm.f3(si4Var);
-                    passcodeActivity.W = null;
-                }
-                passcodeActivity.finishFragment();
-                break;
-            case 2:
-                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                oc6 oc6Var = passcodeActivity.V;
-                if (oc6Var != null) {
-                    bm.f3(oc6Var);
-                    passcodeActivity.V = null;
-                    break;
-                }
-                break;
-            case 3:
-                bm.g3(new a78(passcodeActivity, (byte) 4), passcodeActivity.r0() ? 150L : 1000L);
-                break;
-            case 4:
-                if (passcodeActivity.r0()) {
-                    for (zm2 zm2Var : passcodeActivity.n.f) {
-                        zm2Var.B(0.0f);
-                    }
-                    break;
-                } else {
-                    passcodeActivity.f.a(0.0f);
-                    break;
-                }
-            case 5:
-                passcodeActivity.S = false;
-                bm.U3(passcodeActivity.r, false);
-                break;
-            default:
-                passcodeActivity.y0();
-                break;
+    @Override // jh6
+    public final void a() {
+        this.d.b = 0L;
+        ga3 ga3Var = new ga3(this.d, this.b);
+        try {
+            ga3Var.a.open(ga3Var.b);
+            ga3Var.d = true;
+            Uri uri = this.d.a.getUri();
+            uri.getClass();
+            this.f = this.e.s(uri, ga3Var);
+            try {
+                ga3Var.close();
+            } catch (IOException unused) {
+            }
+        } finally {
+            String str = smc.a;
+            try {
+                ga3Var.close();
+            } catch (IOException unused2) {
+            }
         }
+    }
+
+    @Override // jh6
+    public final void c() {
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public a78(ca3 ca3Var, ia3 ia3Var, int i, z68 z68Var) {
+        this.d = new acb(ca3Var);
+        this.b = ia3Var;
+        this.c = i;
+        this.e = z68Var;
+        this.a = eh6.h.getAndIncrement();
     }
 }

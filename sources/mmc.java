@@ -1,258 +1,181 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class mmc {
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mmc implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ nmc b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0049  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String a(int i, int i2, byte[] bArr) {
-        switch (this.a) {
-            case 0:
-                if ((i | i2 | ((bArr.length - i) - i2)) < 0) {
-                    throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bArr.length), Integer.valueOf(i), Integer.valueOf(i2)));
-                }
-                int i3 = i + i2;
-                char[] cArr = new char[i2];
-                int i4 = 0;
-                while (i < i3) {
-                    byte b = bArr[i];
-                    if (b < 0) {
-                        while (i < i3) {
-                            int i5 = i + 1;
-                            byte b2 = bArr[i];
-                            if (b2 >= 0) {
-                                int i6 = i4 + 1;
-                                cArr[i4] = (char) b2;
-                                while (i5 < i3) {
-                                    byte b3 = bArr[i5];
-                                    if (b3 >= 0) {
-                                        i5++;
-                                        cArr[i6] = (char) b3;
-                                        i6++;
-                                    } else {
-                                        i4 = i6;
-                                        i = i5;
-                                    }
-                                }
-                                i4 = i6;
-                                i = i5;
-                            } else if (b2 < -32) {
-                                if (i5 >= i3) {
-                                    throw my5.a();
-                                }
-                                i += 2;
-                                byte b4 = bArr[i5];
-                                int i7 = i4 + 1;
-                                if (b2 < -62 || tdf.a(b4)) {
-                                    throw my5.a();
-                                }
-                                cArr[i4] = (char) (((b2 & 31) << 6) | (b4 & 63));
-                                i4 = i7;
-                            } else if (b2 < -16) {
-                                if (i5 >= i3 - 1) {
-                                    throw my5.a();
-                                }
-                                int i8 = i + 2;
-                                byte b5 = bArr[i5];
-                                i += 3;
-                                byte b6 = bArr[i8];
-                                int i9 = i4 + 1;
-                                if (tdf.a(b5) || ((b2 == -32 && b5 < -96) || ((b2 == -19 && b5 >= -96) || tdf.a(b6)))) {
-                                    throw my5.a();
-                                }
-                                cArr[i4] = (char) (((b2 & 15) << 12) | ((b5 & 63) << 6) | (b6 & 63));
-                                i4 = i9;
-                            } else {
-                                if (i5 >= i3 - 2) {
-                                    throw my5.a();
-                                }
-                                byte b7 = bArr[i5];
-                                int i10 = i + 3;
-                                byte b8 = bArr[i + 2];
-                                i += 4;
-                                byte b9 = bArr[i10];
-                                int i11 = i4 + 1;
-                                if (tdf.a(b7) || (((b7 + 112) + (b2 << 28)) >> 30) != 0 || tdf.a(b8) || tdf.a(b9)) {
-                                    throw my5.a();
-                                }
-                                int i12 = ((b2 & 7) << 18) | ((b7 & 63) << 12) | ((b8 & 63) << 6) | (b9 & 63);
-                                cArr[i4] = (char) ((i12 >>> 10) + 55232);
-                                cArr[i11] = (char) ((i12 & 1023) + 56320);
-                                i4 += 2;
-                            }
-                        }
-                        return new String(cArr, 0, i4);
-                    }
-                    i++;
-                    cArr[i4] = (char) b;
-                    i4++;
-                }
-                while (i < i3) {
-                }
-                return new String(cArr, 0, i4);
-            default:
-                Charset charset = zx5.a;
-                String str = new String(bArr, i, i2, charset);
-                if (str.indexOf(65533) < 0 || Arrays.equals(str.getBytes(charset), Arrays.copyOfRange(bArr, i, i2 + i))) {
-                    return str;
-                }
-                throw my5.a();
-        }
+    public /* synthetic */ mmc(nmc nmcVar, String str, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = nmcVar;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:79:0x017f  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x0183  */
+    /* JADX WARN: Code restructure failed: missing block: B:77:0x00c3, code lost:
+    
+        if (r3 == false) goto L37;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:79:0x00d3, code lost:
+    
+        if (r0 == false) goto L37;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0177 A[LOOP:1: B:29:0x00f8->B:47:0x0177, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0137 A[SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r8v20 */
+    /* JADX WARN: Type inference failed for: r8v21 */
+    /* JADX WARN: Type inference failed for: r8v8, types: [int] */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int b(String str, byte[] bArr, int i, int i2) {
-        int i3;
-        char charAt;
-        int i4;
-        int i5;
-        char charAt2;
-        char c = 2048;
-        char c2 = 128;
-        char c3 = 55296;
+    public final void run() {
+        String str;
+        boolean z;
+        boolean z2;
         switch (this.a) {
             case 0:
-                int length = str.length();
-                int i6 = i2 + i;
-                int i7 = 0;
-                while (i7 < length) {
-                    int i8 = i7 + i;
-                    if (i8 < i6 && (charAt = str.charAt(i7)) < 128) {
-                        bArr[i8] = (byte) charAt;
-                        i7++;
-                    }
-                    if (i7 != length) {
-                        return i + length;
-                    }
-                    int i9 = i + i7;
-                    while (i7 < length) {
-                        char charAt3 = str.charAt(i7);
-                        if (charAt3 < 128 && i9 < i6) {
-                            bArr[i9] = (byte) charAt3;
-                            i9++;
-                        } else if (charAt3 < 2048 && i9 <= i6 - 2) {
-                            int i10 = i9 + 1;
-                            bArr[i9] = (byte) ((charAt3 >>> 6) | 960);
-                            i9 += 2;
-                            bArr[i10] = (byte) ((charAt3 & '?') | 128);
-                        } else {
-                            if ((charAt3 >= 55296 && 57343 >= charAt3) || i9 > i6 - 3) {
-                                if (i9 > i6 - 4) {
-                                    if (55296 <= charAt3 && charAt3 <= 57343 && ((i3 = i7 + 1) == str.length() || !Character.isSurrogatePair(charAt3, str.charAt(i3)))) {
-                                        throw new nmc(i7, length);
-                                    }
-                                    qqf.e(charAt3, i9);
-                                    return 0;
-                                }
-                                int i11 = i7 + 1;
-                                if (i11 != str.length()) {
-                                    char charAt4 = str.charAt(i11);
-                                    if (Character.isSurrogatePair(charAt3, charAt4)) {
-                                        int codePoint = Character.toCodePoint(charAt3, charAt4);
-                                        bArr[i9] = (byte) ((codePoint >>> 18) | sv7.O3);
-                                        bArr[i9 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                                        int i12 = i9 + 3;
-                                        bArr[i9 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                                        i9 += 4;
-                                        bArr[i12] = (byte) ((codePoint & 63) | 128);
-                                        i7 = i11;
-                                    } else {
-                                        i7 = i11;
-                                    }
-                                }
-                                throw new nmc(i7 - 1, length);
-                            }
-                            bArr[i9] = (byte) ((charAt3 >>> '\f') | 480);
-                            int i13 = i9 + 2;
-                            bArr[i9 + 1] = (byte) (((charAt3 >>> 6) & 63) | 128);
-                            i9 += 3;
-                            bArr[i13] = (byte) ((charAt3 & '?') | 128);
-                        }
-                        i7++;
-                    }
-                    return i9;
-                }
-                if (i7 != length) {
-                }
+                nmc nmcVar = this.b;
+                String str2 = this.c;
+                boolean z3 = this.d;
+                boolean z4 = this.e;
+                nmcVar.getClass();
+                bm.f3(new mmc(nmcVar, str2, z3, z4, (byte) 1));
+                break;
+            case 1:
+                nmc nmcVar2 = this.b;
+                String str3 = this.c;
+                boolean z5 = this.d;
+                boolean z6 = this.e;
+                nmcVar2.f.g(str3, true, z5, z6, nmcVar2.w.H, 0L, false, 0, 0);
+                tr3 tr3Var = Utilities.g;
+                mmc mmcVar = new mmc(nmcVar2, str3, z6, z5, (byte) 2);
+                nmcVar2.h = mmcVar;
+                tr3Var.b(mmcVar);
                 break;
             default:
-                long j = i;
-                long j2 = i2 + j;
-                int length2 = str.length();
-                if (length2 > i2 || bArr.length - i2 < i) {
-                    throw new ArrayIndexOutOfBoundsException("Failed writing " + str.charAt(length2 - 1) + " at index " + (i + i2));
-                }
-                int i14 = 0;
-                while (i14 < length2 && (charAt2 = str.charAt(i14)) < 128) {
-                    lkc.j(bArr, j, (byte) charAt2);
-                    i14++;
-                    j++;
-                }
-                if (i14 != length2) {
-                    while (i14 < length2) {
-                        char charAt5 = str.charAt(i14);
-                        if (charAt5 >= c2 || j >= j2) {
-                            if (charAt5 >= c || j > j2 - 2) {
-                                i4 = i14;
-                                if ((charAt5 >= c3 && 57343 >= charAt5) || j > j2 - 3) {
-                                    if (j > j2 - 4) {
-                                        if (55296 <= charAt5 && charAt5 <= 57343 && ((i5 = i4 + 1) == length2 || !Character.isSurrogatePair(charAt5, str.charAt(i5)))) {
-                                            throw new nmc(i4, length2);
+                nmc nmcVar3 = this.b;
+                String str4 = this.c;
+                boolean z7 = this.d;
+                boolean z8 = this.e;
+                ArrayList arrayList = nmcVar3.r;
+                String lowerCase = str4.trim().toLowerCase();
+                if (lowerCase.length() == 0) {
+                    bm.f3(new jub(nmcVar3, new ArrayList(), new ArrayList(), (byte) 12));
+                    break;
+                } else {
+                    boolean z9 = false;
+                    String S0 = ki6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.length() == 0) {
+                        S0 = null;
+                    }
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < arrayList.size()) {
+                        TLObject tLObject = (TLObject) arrayList.get(i2);
+                        String[] strArr2 = new String[3];
+                        boolean z10 = tLObject instanceof TLRPC.User;
+                        if (!z10) {
+                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                            strArr2[z9 ? 1 : 0] = chat.title.toLowerCase();
+                            str = chat.username;
+                            break;
+                        } else {
+                            TLRPC.User user = (TLRPC.User) tLObject;
+                            strArr2[z9 ? 1 : 0] = by2.m(z9 ? 1 : 0, user.first_name, user.last_name).toLowerCase();
+                            str = wlc.p(user);
+                            if (wlc.B(user)) {
+                                strArr2[2] = ki6.M0(2131745906, null).toLowerCase();
+                            } else if (wlc.D(user)) {
+                                if (nmcVar3.w.H) {
+                                    strArr2[2] = ki6.M0(2131745541, null).toLowerCase();
+                                }
+                                z = z8;
+                                z2 = z7;
+                            } else if (user.bot) {
+                            }
+                            z = z8;
+                            String S02 = ki6.D0().S0(strArr2[z9 ? 1 : 0], true, z9);
+                            strArr2[1] = S02;
+                            if (strArr2[z9 ? 1 : 0].equals(S02)) {
+                                strArr2[1] = null;
+                            }
+                            int i3 = z9 ? 1 : 0;
+                            int i4 = i3;
+                            boolean z11 = z9;
+                            while (i4 < i) {
+                                String str5 = strArr[i4];
+                                int i5 = i3;
+                                for (?? r8 = z11; r8 < 3; r8++) {
+                                    String str6 = strArr2[r8];
+                                    if (str6 != null) {
+                                        if (str6.startsWith(str5)) {
+                                            z2 = z7;
+                                        } else {
+                                            z2 = z7;
+                                            if (ss9.s(" ", str5, str6)) {
+                                            }
                                         }
-                                        throw new ArrayIndexOutOfBoundsException("Failed writing " + charAt5 + " at index " + j);
-                                    }
-                                    i14 = i4 + 1;
-                                    if (i14 != length2) {
-                                        char charAt6 = str.charAt(i14);
-                                        if (Character.isSurrogatePair(charAt5, charAt6)) {
-                                            int codePoint2 = Character.toCodePoint(charAt5, charAt6);
-                                            lkc.j(bArr, j, (byte) ((codePoint2 >>> 18) | sv7.O3));
-                                            lkc.j(bArr, j + 1, (byte) (((codePoint2 >>> 12) & 63) | 128));
-                                            long j3 = j + 3;
-                                            lkc.j(bArr, j + 2, (byte) (((codePoint2 >>> 6) & 63) | 128));
-                                            j += 4;
-                                            lkc.j(bArr, j3, (byte) ((codePoint2 & 63) | 128));
+                                        i3 = 1;
+                                        if (i3 == 0 && str != null && str.toLowerCase().startsWith(str5)) {
+                                            i3 = 2;
+                                        }
+                                        if (i3 == 0) {
+                                            if (i3 != 1) {
+                                                arrayList3.add(bm.s0(o40.j("@", str), null, "@" + str5));
+                                            } else if (z10) {
+                                                TLRPC.User user2 = (TLRPC.User) tLObject;
+                                                arrayList3.add(bm.s0(user2.first_name, user2.last_name, str5));
+                                            } else {
+                                                arrayList3.add(bm.s0(((TLRPC.Chat) tLObject).title, null, str5));
+                                            }
+                                            arrayList2.add(tLObject);
+                                        } else {
+                                            i4++;
+                                            z7 = z2;
+                                            z11 = false;
                                         }
                                     } else {
-                                        i14 = i4;
+                                        z2 = z7;
                                     }
-                                    throw new nmc(i14 - 1, length2);
+                                    z7 = z2;
                                 }
-                                lkc.j(bArr, j, (byte) ((charAt5 >>> '\f') | 480));
-                                long j4 = j + 2;
-                                lkc.j(bArr, j + 1, (byte) (((charAt5 >>> 6) & 63) | c2));
-                                j += 3;
-                                lkc.j(bArr, j4, (byte) ((charAt5 & '?') | 128));
-                            } else {
-                                i4 = i14;
-                                long j5 = j + 1;
-                                lkc.j(bArr, j, (byte) ((charAt5 >>> 6) | 960));
-                                j += 2;
-                                lkc.j(bArr, j5, (byte) ((charAt5 & '?') | c2));
+                                z2 = z7;
+                                i3 = i5;
+                                if (i3 == 0) {
+                                    i3 = 2;
+                                }
+                                if (i3 == 0) {
+                                }
                             }
-                            i14 = i4;
-                        } else {
-                            lkc.j(bArr, j, (byte) charAt5);
-                            j++;
+                            z2 = z7;
                         }
-                        i14++;
-                        c = 2048;
-                        c2 = 128;
-                        c3 = 55296;
+                        i2++;
+                        z8 = z;
+                        z7 = z2;
+                        z9 = false;
                     }
+                    bm.f3(new jub(nmcVar3, arrayList2, arrayList3, (byte) 12));
+                    break;
                 }
-                return (int) j;
         }
     }
 }

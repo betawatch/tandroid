@@ -1,135 +1,36 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class t38 extends eg9 {
-    public static final Paint l3;
-    public static final Paint m3;
-    private static Path n3;
-    public static final Paint o3;
-    public final Paint g3;
-    public final Paint h3;
-    public int i3;
-    public rf8 j3;
-    public fw2 k3;
+public final class t38 extends lg9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ v38 d;
 
-    static {
-        Paint paint = new Paint(1);
-        l3 = paint;
-        Paint paint2 = new Paint(1);
-        m3 = paint2;
-        paint.setColor(-2013265920);
-        paint2.setColor(-1996488705);
-        n3 = new Path();
-        o3 = new Paint(1);
+    public t38(v38 v38Var, Context context) {
+        this.d = v38Var;
+        this.c = context;
     }
 
-    public t38(Context context) {
-        super(context, null);
-        this.g3 = new Paint(1);
-        Paint paint = new Paint(1);
-        this.h3 = paint;
-        this.i3 = -1;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
-        setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-        setLayoutManager(new bc5(7));
-        setAdapter(new r38(this, context));
-        setOverScrollMode(2);
-        setOnItemClickListener(new al4(this, (byte) 15));
-    }
-
-    public static void G1(Canvas canvas, RectF rectF, int i) {
-        float f = rectF.left;
-        while (f <= rectF.right) {
-            float f2 = rectF.top;
-            while (f2 <= rectF.bottom) {
-                float f3 = i;
-                float f4 = f + f3;
-                float f5 = f2 + f3;
-                Paint paint = l3;
-                Canvas canvas2 = canvas;
-                canvas2.drawRect(f, f2, f4, f5, paint);
-                float f6 = i << 1;
-                float f7 = f + f6;
-                Paint paint2 = m3;
-                float f8 = f2;
-                canvas2.drawRect(f4, f8, f7, f5, paint2);
-                float f9 = f8 + f6;
-                canvas2.drawRect(f4, f5, f7, f9, paint);
-                canvas2.drawRect(f, f5, f4, f9, paint2);
-                canvas = canvas2;
-                f2 = f9;
-            }
-            f += i << 1;
-            canvas = canvas;
+    @Override // lg9
+    public final void t(hh9 hh9Var, int i) {
+        u38 u38Var = (u38) hh9Var.a;
+        ViewGroup.LayoutParams layoutParams = u38Var.getLayoutParams();
+        v38 v38Var = this.d;
+        layoutParams.height = ((v38Var.getHeight() - v38Var.getPaddingTop()) - v38Var.getPaddingBottom()) / 2;
+        tf8 tf8Var = v38Var.j3;
+        if (tf8Var != null) {
+            u38Var.a = tf8Var.b(i);
+            u38Var.invalidate();
+            u38Var.b = v38Var.i3 == i ? 1.0f : 0.0f;
+            u38Var.invalidate();
         }
     }
 
-    public static void H1(float f, float f2, float f3, int i, Canvas canvas) {
-        Paint paint = o3;
-        paint.setColor(i);
-        if (paint.getAlpha() == 255) {
-            canvas.drawCircle(f, f2, f3, paint);
-            return;
-        }
-        RectF rectF = bm.P;
-        rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
-        paint.setAlpha(sv7.d4);
-        canvas.drawArc(rectF, -45.0f, -180.0f, true, paint);
-        n3.rewind();
-        n3.moveTo(rectF.centerX(), rectF.centerY());
-        n3.lineTo((float) (((rectF.width() / 2.0f) * 6.123233995736766E-17d) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
-        n3.moveTo(rectF.centerX(), rectF.centerY());
-        n3.lineTo((float) (((rectF.width() / 2.0f) * (-1.8369701987210297E-16d)) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
-        n3.addArc(rectF, -45.0f, 180.0f);
-        canvas.save();
-        canvas.clipPath(n3);
-        G1(canvas, rectF, bm.M(4.0f));
-        canvas.restore();
-        paint.setColor(i);
-        canvas.drawArc(rectF, -45.0f, 180.0f, true, paint);
-    }
-
-    public final void I1(boolean z, float f) {
-        float interpolation = z ? f73.g.getInterpolation(f) : f73.i.getInterpolation(f);
-        float childCount = 1.0f / (getChildCount() - 1);
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (i == 0) {
-                childAt.setAlpha(interpolation == 1.0f ? 1.0f : 0.0f);
-            } else {
-                float f2 = i * childCount;
-                float min = Math.min(interpolation, f2) / f2;
-                childAt.setScaleX(min);
-                childAt.setScaleY(min);
-            }
-        }
-        invalidate();
-    }
-
-    public int getSelectedColorIndex() {
-        return this.i3;
-    }
-
-    public void setColorListener(fw2 fw2Var) {
-        this.k3 = fw2Var;
-    }
-
-    public void setColorPalette(rf8 rf8Var) {
-        this.j3 = rf8Var;
-        getAdapter().f();
-    }
-
-    public void setSelectedColorIndex(int i) {
-        this.i3 = i;
-        getAdapter().f();
+    @Override // lg9
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        return new qf9(new u38(this.d, this.c));
     }
 }

@@ -7,7 +7,7 @@ import java.util.AbstractMap;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class l64 {
     public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
@@ -18,9 +18,9 @@ public abstract class l64 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void a(String str, gn7 gn7Var, al0 al0Var, Charset charset) {
+    public static void a(String str, in7 in7Var, al0 al0Var, Charset charset) {
         int i;
-        int ordinal = gn7Var.ordinal();
+        int ordinal = in7Var.ordinal();
         int i2 = 0;
         if (ordinal == 1) {
             int length = str.length();
@@ -77,9 +77,9 @@ public abstract class l64 {
             return;
         }
         if (ordinal != 6) {
-            throw new e50("Invalid mode: " + gn7Var);
+            throw new e50("Invalid mode: " + in7Var);
         }
-        Charset charset2 = gnb.b;
+        Charset charset2 = inb.b;
         if (charset2 == null) {
             throw new e50("SJIS Charset not supported on this platform");
         }
@@ -97,7 +97,7 @@ public abstract class l64 {
                     if (i != -1) {
                         throw new e50("Invalid byte sequence");
                     }
-                    al0Var.b(((i >> 8) * sv7.V2) + (i & sv7.d4), 13);
+                    al0Var.b(((i >> 8) * uv7.V2) + (i & uv7.d4), 13);
                     i2 += 2;
                 } else {
                     i8 = 49472;
@@ -122,14 +122,14 @@ public abstract class l64 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static lcc b(String str, r74 r74Var, AbstractMap abstractMap) {
+    public static ncc b(String str, r74 r74Var, AbstractMap abstractMap) {
         Charset forName;
         int i;
         int i2;
-        gn7 gn7Var;
+        in7 in7Var;
         int i3;
-        hoc hocVar;
-        hoc hocVar2;
+        koc kocVar;
+        koc kocVar2;
         al0 al0Var;
         vl1 a2;
         int length;
@@ -153,15 +153,15 @@ public abstract class l64 {
                 forName = Charset.forName(abstractMap.get(j64Var3).toString());
             } catch (UnsupportedCharsetException unused) {
             }
-            gn7 gn7Var2 = gn7.h;
+            in7 in7Var2 = in7.h;
             int i11 = 8;
             int i12 = 4;
             if (z2) {
                 i = 0;
                 i2 = 1;
-                Charset charset2 = gnb.b;
+                Charset charset2 = inb.b;
                 if (charset2 != null && charset2.equals(forName) && c(str)) {
-                    gn7Var = gn7.r;
+                    in7Var = in7.r;
                 } else {
                     boolean z3 = false;
                     boolean z4 = false;
@@ -179,15 +179,15 @@ public abstract class l64 {
                             }
                             i13++;
                         } else if (z3) {
-                            gn7Var = gn7.e;
+                            in7Var = in7.e;
                         } else if (z4) {
-                            gn7Var = gn7.d;
+                            in7Var = in7.d;
                         }
                     }
-                    gn7Var = gn7Var2;
+                    in7Var = in7Var2;
                 }
                 al0 al0Var2 = new al0();
-                if (gn7Var == gn7Var2 && containsKey && (a2 = vl1.a(forName)) != null) {
+                if (in7Var == in7Var2 && containsKey && (a2 = vl1.a(forName)) != null) {
                     i3 = 4;
                     al0Var2.b(7, 4);
                     al0Var2.b(a2.a[0], 8);
@@ -197,22 +197,22 @@ public abstract class l64 {
                 if (z) {
                     al0Var2.b(5, i3);
                 }
-                al0Var2.b(gn7Var.b, i3);
+                al0Var2.b(in7Var.b, i3);
                 al0 al0Var3 = new al0();
-                a(str, gn7Var, al0Var3, forName);
+                a(str, in7Var, al0Var3, forName);
                 j64 j64Var4 = j64.r;
                 if (!abstractMap.containsKey(j64Var4)) {
-                    int a3 = gn7Var.a(hoc.c(1)) + al0Var2.b + al0Var3.b;
+                    int a3 = in7Var.a(koc.c(1)) + al0Var2.b + al0Var3.b;
                     int i14 = 1;
                     while (i14 <= 40) {
-                        hoc c = hoc.c(i14);
+                        koc c = koc.c(i14);
                         if (d(a3, c, r74Var)) {
-                            int a4 = gn7Var.a(c) + al0Var2.b + al0Var3.b;
+                            int a4 = in7Var.a(c) + al0Var2.b + al0Var3.b;
                             int i15 = 1;
                             while (i15 <= 40) {
-                                hoc c2 = hoc.c(i15);
+                                koc c2 = koc.c(i15);
                                 if (d(a4, c2, r74Var)) {
-                                    hocVar = c2;
+                                    kocVar = c2;
                                 } else {
                                     i15++;
                                     i11 = 8;
@@ -227,8 +227,8 @@ public abstract class l64 {
                     }
                     throw new e50("Data too big");
                 }
-                hocVar = hoc.c(Integer.parseInt(abstractMap.get(j64Var4).toString()));
-                if (!d(gn7Var.a(hocVar) + al0Var2.b + al0Var3.b, hocVar, r74Var)) {
+                kocVar = koc.c(Integer.parseInt(abstractMap.get(j64Var4).toString()));
+                if (!d(in7Var.a(kocVar) + al0Var2.b + al0Var3.b, kocVar, r74Var)) {
                     throw new e50("Data too big for requested version");
                 }
                 al0 al0Var4 = new al0();
@@ -237,8 +237,8 @@ public abstract class l64 {
                 for (int i17 = i; i17 < i16; i17++) {
                     al0Var4.a(al0Var2.d(i17));
                 }
-                int e = gn7Var == gn7Var2 ? al0Var3.e() : str.length();
-                int a5 = gn7Var.a(hocVar);
+                int e = in7Var == in7Var2 ? al0Var3.e() : str.length();
+                int a5 = in7Var.a(kocVar);
                 int i18 = 1 << a5;
                 if (e >= i18) {
                     StringBuilder sb = new StringBuilder();
@@ -253,8 +253,8 @@ public abstract class l64 {
                 for (int i20 = i; i20 < i19; i20++) {
                     al0Var4.a(al0Var3.d(i20));
                 }
-                gn7Var2 = gn7Var;
-                hocVar2 = hocVar;
+                in7Var2 = in7Var;
+                kocVar2 = kocVar;
                 al0Var = al0Var4;
             } else {
                 if (forName.equals(charset)) {
@@ -266,16 +266,16 @@ public abstract class l64 {
                 wl4Var.c = new yv3(str, forName);
                 wl4Var.d = r74Var;
                 r74 r74Var2 = (r74) wl4Var.d;
-                hoc[] hocVarArr = {wl4.v(1), wl4.v(2), wl4.v(3)};
-                lp3[] lp3VarArr = {wl4Var.p(hocVarArr[0]), wl4Var.p(hocVarArr[1]), wl4Var.p(hocVarArr[2])};
+                koc[] kocVarArr = {wl4.v(1), wl4.v(2), wl4.v(3)};
+                lp3[] lp3VarArr = {wl4Var.p(kocVarArr[0]), wl4Var.p(kocVarArr[1]), wl4Var.p(kocVarArr[2])};
                 int i21 = 0;
                 int i22 = -1;
                 int i23 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                 for (int i24 = 3; i21 < i24; i24 = 3) {
                     lp3 lp3Var = lp3VarArr[i21];
                     int i25 = i10;
-                    int w = lp3Var.w((hoc) lp3Var.c);
-                    if (d(w, hocVarArr[i21], r74Var2) && w < i23) {
+                    int w = lp3Var.w((koc) lp3Var.c);
+                    if (d(w, kocVarArr[i21], r74Var2) && w < i23) {
                         i22 = i21;
                         i23 = w;
                     }
@@ -294,40 +294,40 @@ public abstract class l64 {
                 while (i26 < size) {
                     Object obj = arrayList.get(i26);
                     i26++;
-                    xm7 xm7Var = (xm7) obj;
-                    int i27 = xm7Var.c;
-                    lp3 lp3Var3 = xm7Var.e;
+                    zm7 zm7Var = (zm7) obj;
+                    int i27 = zm7Var.c;
+                    lp3 lp3Var3 = zm7Var.e;
                     int i28 = i9;
                     wl4 wl4Var2 = (wl4) lp3Var3.d;
-                    gn7 gn7Var3 = xm7Var.a;
-                    al0Var5.b(gn7Var3.b, i12);
-                    int i29 = xm7Var.d;
+                    in7 in7Var3 = zm7Var.a;
+                    al0Var5.b(in7Var3.b, i12);
+                    int i29 = zm7Var.d;
                     if (i29 > 0) {
-                        al0Var5.b(xm7Var.a(), gn7Var3.a((hoc) lp3Var3.c));
+                        al0Var5.b(zm7Var.a(), in7Var3.a((koc) lp3Var3.c));
                     }
-                    if (gn7Var3 == gn7.n) {
+                    if (in7Var3 == in7.n) {
                         al0Var5.b(vl1.a(((yv3) wl4Var2.c).a[i27].charset()).a[i28], 8);
                     } else if (i29 > 0) {
                         String str2 = (String) wl4Var2.b;
-                        int i30 = xm7Var.b;
-                        a(str2.substring(i30, i29 + i30), gn7Var3, al0Var5, ((yv3) wl4Var2.c).a[i27].charset());
+                        int i30 = zm7Var.b;
+                        a(str2.substring(i30, i29 + i30), in7Var3, al0Var5, ((yv3) wl4Var2.c).a[i27].charset());
                     }
                     i9 = i28;
                     i12 = 4;
                 }
                 i = i9;
-                hocVar2 = (hoc) lp3Var2.c;
+                kocVar2 = (koc) lp3Var2.c;
                 al0Var = al0Var5;
             }
-            oj0 oj0Var = hocVar2.c[r74Var.ordinal()];
-            int i31 = hocVar2.d;
+            oj0 oj0Var = kocVar2.c[r74Var.ordinal()];
+            int i31 = kocVar2.d;
             int i32 = oj0Var.a;
-            goc[] gocVarArr = (goc[]) oj0Var.b;
-            length = gocVarArr.length;
+            joc[] jocVarArr = (joc[]) oj0Var.b;
+            length = jocVarArr.length;
             i4 = i;
             int i33 = i4;
             while (i4 < length) {
-                i33 += gocVarArr[i4].a;
+                i33 += jocVarArr[i4].a;
                 i4++;
             }
             int i34 = i31 - (i33 * i32);
@@ -349,14 +349,14 @@ public abstract class l64 {
             }
             int e2 = i34 - al0Var.e();
             for (int i37 = 0; i37 < e2; i37++) {
-                al0Var.b((i37 & 1) == 0 ? sv7.L3 : 17, i11);
+                al0Var.b((i37 & 1) == 0 ? uv7.L3 : 17, i11);
             }
             if (al0Var.b != i5) {
                 throw new e50("Bits size does not equal capacity");
             }
             int i38 = 0;
-            for (goc gocVar : gocVarArr) {
-                i38 += gocVar.a;
+            for (joc jocVar : jocVarArr) {
+                i38 += jocVar.a;
             }
             if (al0Var.e() != i34) {
                 throw new e50("Number of bits and data bytes does not match");
@@ -421,7 +421,7 @@ public abstract class l64 {
                 for (int i61 = 0; i61 < i51; i61++) {
                     iArr3[i61] = bArr2[i61] & 255;
                 }
-                new rq4(cz4.l).q(iArr3, i60);
+                new rq4(ez4.l).q(iArr3, i60);
                 byte[] bArr3 = new byte[i60];
                 int i62 = 0;
                 while (i62 < i60) {
@@ -467,17 +467,17 @@ public abstract class l64 {
                 }
             }
             if (i31 != al0Var6.e()) {
-                StringBuilder l = qs9.l(i31, "Interleaving error: ", " and ");
+                StringBuilder l = ss9.l(i31, "Interleaving error: ", " and ");
                 l.append(al0Var6.e());
                 l.append(" differ.");
                 throw new e50(l.toString());
             }
-            lcc lccVar = new lcc();
-            lccVar.b = -1;
-            lccVar.d = r74Var;
-            lccVar.c = gn7Var2;
-            lccVar.e = hocVar2;
-            int i67 = (hocVar2.a << 2) + 17;
+            ncc nccVar = new ncc();
+            nccVar.b = -1;
+            nccVar.d = r74Var;
+            nccVar.c = in7Var2;
+            nccVar.e = kocVar2;
+            int i67 = (kocVar2.a << 2) + 17;
             cl0 cl0Var = new cl0(i67, i67);
             j64 j64Var5 = j64.s;
             if (abstractMap.containsKey(j64Var5)) {
@@ -494,9 +494,9 @@ public abstract class l64 {
                 int i69 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                 int i70 = 0;
                 while (i70 < i6) {
-                    pqd.a(al0Var6, r74Var, hocVar2, i70, cl0Var);
+                    rqd.a(al0Var6, r74Var, kocVar2, i70, cl0Var);
                     int i71 = 0;
-                    int a6 = i4f.a(cl0Var, false) + i4f.a(cl0Var, true);
+                    int a6 = k4f.a(cl0Var, false) + k4f.a(cl0Var, true);
                     byte[][] bArr6 = (byte[][]) cl0Var.d;
                     int i72 = cl0Var.b;
                     int i73 = cl0Var.c;
@@ -638,22 +638,22 @@ public abstract class l64 {
                 }
                 i7 = i68;
             }
-            lccVar.b = i7;
-            pqd.a(al0Var6, r74Var, hocVar2, i7, cl0Var);
-            lccVar.f = cl0Var;
-            return lccVar;
+            nccVar.b = i7;
+            rqd.a(al0Var6, r74Var, kocVar2, i7, cl0Var);
+            nccVar.f = cl0Var;
+            return nccVar;
         }
         forName = charset;
-        gn7 gn7Var22 = gn7.h;
+        in7 in7Var22 = in7.h;
         int i112 = 8;
         int i122 = 4;
         if (z2) {
         }
-        oj0 oj0Var2 = hocVar2.c[r74Var.ordinal()];
-        int i312 = hocVar2.d;
+        oj0 oj0Var2 = kocVar2.c[r74Var.ordinal()];
+        int i312 = kocVar2.d;
         int i322 = oj0Var2.a;
-        goc[] gocVarArr2 = (goc[]) oj0Var2.b;
-        length = gocVarArr2.length;
+        joc[] jocVarArr2 = (joc[]) oj0Var2.b;
+        length = jocVarArr2.length;
         i4 = i;
         int i332 = i4;
         while (i4 < length) {
@@ -665,7 +665,7 @@ public abstract class l64 {
     }
 
     public static boolean c(String str) {
-        byte[] bytes = str.getBytes(gnb.b);
+        byte[] bytes = str.getBytes(inb.b);
         int length = bytes.length;
         if (length % 2 != 0) {
             return false;
@@ -679,13 +679,13 @@ public abstract class l64 {
         return true;
     }
 
-    public static boolean d(int i, hoc hocVar, r74 r74Var) {
-        int i2 = hocVar.d;
-        oj0 oj0Var = hocVar.c[r74Var.ordinal()];
+    public static boolean d(int i, koc kocVar, r74 r74Var) {
+        int i2 = kocVar.d;
+        oj0 oj0Var = kocVar.c[r74Var.ordinal()];
         byte b2 = oj0Var.a;
         int i3 = 0;
-        for (goc gocVar : (goc[]) oj0Var.b) {
-            i3 += gocVar.a;
+        for (joc jocVar : (joc[]) oj0Var.b) {
+            i3 += jocVar.a;
         }
         return i2 - (i3 * b2) >= (i + 7) / 8;
     }

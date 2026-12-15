@@ -2,7 +2,7 @@
 
 import android.view.animation.Animation;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class he implements Animation.AnimationListener {
     public final /* synthetic */ byte a;
@@ -25,9 +25,9 @@ public final class he implements Animation.AnimationListener {
                 ((hq4) obj).f.post(new ll4(this, (byte) 6));
                 break;
             default:
-                b27 b27Var = ((z17) obj).x;
-                b27Var.P = false;
-                b27Var.o();
+                d27 d27Var = ((b27) obj).x;
+                d27Var.P = false;
+                d27Var.o();
                 break;
         }
     }
@@ -51,7 +51,7 @@ public final class he implements Animation.AnimationListener {
                 hq4Var.h.setVisibility(0);
                 break;
             default:
-                ((z17) obj).x.P = true;
+                ((b27) obj).x.P = true;
                 break;
         }
     }

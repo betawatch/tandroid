@@ -13,7 +13,7 @@ import java.lang.reflect.Array;
 import org.telegram.messenger.beta.R;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class gp2 {
     public static final ThreadLocal a = new ThreadLocal();
@@ -87,7 +87,7 @@ public abstract class gp2 {
                 break;
             }
             if (next == 2 && depth <= depth2 && xmlResourceParser.getName().equals("item")) {
-                int[] iArr4 = wa9.a;
+                int[] iArr4 = ya9.a;
                 ?? obtainAttributes = theme2 == null ? r0.obtainAttributes(attributeSet2, iArr4) : theme2.obtainStyledAttributes(attributeSet2, iArr4, i4, i4);
                 int resourceId = obtainAttributes.getResourceId(i4, -1);
                 if (resourceId != -1) {
@@ -132,12 +132,12 @@ public abstract class gp2 {
                         float f5 = 100.0f;
                         c = (f3 >= 0.0f || f3 > 100.0f) ? (char) 0 : c2;
                         if (f == 1.0f || c != 0) {
-                            int b = o4f.b((int) ((Color.alpha(color) * f) + 0.5f), 0, sv7.d4);
+                            int b = q4f.b((int) ((Color.alpha(color) * f) + 0.5f), 0, uv7.d4);
                             if (c == 0) {
                                 lb1 a3 = lb1.a(color);
                                 float f6 = a3.a;
                                 float f7 = a3.b;
-                                qtc qtcVar = qtc.k;
+                                stc stcVar = stc.k;
                                 if (f7 < 1.0d || Math.round(f3) <= 0.0d || Math.round(f3) >= 100.0d) {
                                     iArr = trimStateSet;
                                     i2 = depth2;
@@ -162,7 +162,7 @@ public abstract class gp2 {
                                                 }
                                                 float y = ds1.y(f10, f11, 2.0f, f11);
                                                 float f13 = f10;
-                                                int c4 = lb1.b(y, f8, min).c(qtc.k);
+                                                int c4 = lb1.b(y, f8, min).c(stc.k);
                                                 float b2 = y13.b(Color.red(c4));
                                                 float b3 = y13.b(Color.green(c4));
                                                 float b4 = y13.b(Color.blue(c4));
@@ -214,7 +214,7 @@ public abstract class gp2 {
                                                 f5 = 100.0f;
                                             } else {
                                                 if (lb1Var3 != null) {
-                                                    a2 = lb1Var3.c(qtcVar);
+                                                    a2 = lb1Var3.c(stcVar);
                                                     break;
                                                 }
                                                 f8 = ds1.y(f7, f4, 2.0f, f4);
@@ -226,7 +226,7 @@ public abstract class gp2 {
                                         } else {
                                             iArr = trimStateSet;
                                             i2 = depth2;
-                                            a2 = lb1Var == null ? y13.a(f3) : lb1Var.c(qtcVar);
+                                            a2 = lb1Var == null ? y13.a(f3) : lb1Var.c(stcVar);
                                         }
                                     }
                                 }
@@ -283,7 +283,7 @@ public abstract class gp2 {
                 }
                 if (f == 1.0f) {
                 }
-                int b6 = o4f.b((int) ((Color.alpha(color) * f) + 0.5f), 0, sv7.d4);
+                int b6 = q4f.b((int) ((Color.alpha(color) * f) + 0.5f), 0, uv7.d4);
                 if (c == 0) {
                 }
                 color = (color & 16777215) | (b6 << 24);

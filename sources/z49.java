@@ -1,45 +1,37 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class z49 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final class z49 extends View {
+    public final /* synthetic */ a59 a;
 
-    public z49(String str, String str2, String str3, String str4, String str5) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z49(a59 a59Var, Context context) {
+        super(context);
+        this.a = a59Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof z49)) {
-            return false;
-        }
-        z49 z49Var = (z49) obj;
-        return Objects.equals(this.a, z49Var.a) && Objects.equals(this.b, z49Var.b) && Objects.equals(this.c, z49Var.c) && Objects.equals(this.d, z49Var.d) && Objects.equals(this.e, z49Var.e);
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = (527 + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.b;
-        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
-        String str3 = this.c;
-        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
-        String str4 = this.d;
-        int hashCode4 = (hashCode3 + (str4 != null ? str4.hashCode() : 0)) * 31;
-        String str5 = this.e;
-        return hashCode4 + (str5 != null ? str5.hashCode() : 0);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        a59 a59Var = this.a;
+        RectF rectF = a59Var.E;
+        Bitmap bitmap = a59Var.H;
+        if (bitmap == null || bitmap.isRecycled()) {
+            return;
+        }
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawBitmap(a59Var.H, (Rect) null, rectF, a59Var.y);
     }
 }

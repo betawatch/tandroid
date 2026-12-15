@@ -1,19 +1,23 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class jgd implements ngd, IInterface {
-    public final IBinder a;
-
-    public jgd(IBinder iBinder) {
-        this.a = iBinder;
+public abstract class jgd extends nfd {
+    @Override // nfd
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 2) {
+            return false;
+        }
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) sfd.a(parcel);
+        sfd.b(parcel);
+        b(bundle);
+        return true;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
-    }
+    public abstract void b(Bundle bundle);
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public class zd0 implements y7a {
+public class zd0 implements a8a {
     public final /* synthetic */ byte a;
     public final long b;
     public final Object c;
@@ -10,11 +10,11 @@ public class zd0 implements y7a {
     public zd0(long j, long j2) {
         this.a = (byte) 2;
         this.b = j;
-        a8a a8aVar = j2 == 0 ? a8a.c : new a8a(0L, j2);
-        this.c = new x7a(a8aVar, a8aVar);
+        c8a c8aVar = j2 == 0 ? c8a.c : new c8a(0L, j2);
+        this.c = new z7a(c8aVar, c8aVar);
     }
 
-    @Override // y7a
+    @Override // a8a
     public final boolean d() {
         switch (this.a) {
             case 0:
@@ -25,14 +25,14 @@ public class zd0 implements y7a {
         }
     }
 
-    @Override // y7a
+    @Override // a8a
     public final boolean e() {
         byte b = this.a;
         return false;
     }
 
-    @Override // y7a
-    public final x7a f(long j) {
+    @Override // a8a
+    public final z7a f(long j) {
         long j2;
         long j3;
         byte b = this.a;
@@ -41,13 +41,13 @@ public class zd0 implements y7a {
         switch (b) {
             case 0:
                 be0 be0Var = (be0) obj;
-                x7a b2 = be0Var.i[0].b(j);
+                z7a b2 = be0Var.i[0].b(j);
                 while (true) {
                     ek2[] ek2VarArr = be0Var.i;
                     if (i >= ek2VarArr.length) {
                         return b2;
                     }
-                    x7a b3 = ek2VarArr[i].b(j);
+                    z7a b3 = ek2VarArr[i].b(j);
                     if (b3.a.b < b2.a.b) {
                         b2 = b3;
                     }
@@ -56,10 +56,10 @@ public class zd0 implements y7a {
             case 1:
                 eo4 eo4Var = (eo4) obj;
                 eo4Var.k.getClass();
-                v37 v37Var = eo4Var.k;
-                long[] jArr = (long[]) v37Var.b;
-                long[] jArr2 = (long[]) v37Var.c;
-                int f = pmc.f(jArr, pmc.j((eo4Var.e * j) / 1000000, 0L, eo4Var.j - 1), false);
+                x37 x37Var = eo4Var.k;
+                long[] jArr = (long[]) x37Var.b;
+                long[] jArr2 = (long[]) x37Var.c;
+                int f = smc.f(jArr, smc.j((eo4Var.e * j) / 1000000, 0L, eo4Var.j - 1), false);
                 if (f == -1) {
                     j3 = 0;
                     j2 = 0;
@@ -70,18 +70,18 @@ public class zd0 implements y7a {
                 int i2 = eo4Var.e;
                 long j4 = (j2 * 1000000) / i2;
                 long j5 = this.b;
-                a8a a8aVar = new a8a(j4, j3 + j5);
+                c8a c8aVar = new c8a(j4, j3 + j5);
                 if (j4 == j || f == jArr.length - 1) {
-                    return new x7a(a8aVar, a8aVar);
+                    return new z7a(c8aVar, c8aVar);
                 }
                 int i3 = f + 1;
-                return new x7a(a8aVar, new a8a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
+                return new z7a(c8aVar, new c8a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
             default:
-                return (x7a) obj;
+                return (z7a) obj;
         }
     }
 
-    @Override // y7a
+    @Override // a8a
     public final long h() {
         switch (this.a) {
             case 0:

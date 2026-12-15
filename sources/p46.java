@@ -1,28 +1,27 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class p46 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class p46 implements fw2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ k56 b;
+    public final /* synthetic */ bl8 b;
 
-    public /* synthetic */ p46(k56 k56Var, byte b) {
+    public /* synthetic */ p46(bl8 bl8Var, byte b) {
         this.a = b;
-        this.b = k56Var;
+        this.b = bl8Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // fw2
+    public final void accept(Object obj) {
         byte b = this.a;
-        k56 k56Var = this.b;
+        bl8 bl8Var = this.b;
+        Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                k56Var.K1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                bl8Var.g0(num);
                 break;
             default:
-                k56Var.K1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                bl8Var.f0(num);
                 break;
         }
     }

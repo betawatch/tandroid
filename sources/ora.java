@@ -1,84 +1,221 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.util.SparseArray;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ora extends FrameLayout implements xxb {
-    public final ayb a;
-    public final h49 b;
-    public final View c;
+public final class ora extends fg9 {
+    public final Context c;
+    public dra e;
+    public int n;
+    public final byte r;
+    public int s;
+    public final /* synthetic */ tsa w;
+    public ArrayList d = new ArrayList();
+    public ArrayList f = new ArrayList();
+    public int h = 0;
 
-    public ora(int i, Context context, boolean z, ayb aybVar, afa afaVar) {
-        super(context);
-        this.a = aybVar;
-        h49 h49Var = new h49(context, aybVar);
-        h49Var.F0 = true;
-        this.b = h49Var;
-        int i2 = eyb.c6;
-        xv9 c0 = eyb.c0(eyb.u0(i2, aybVar), 2, -1);
-        czb M = gzb.M(i2);
-        h49Var.setBackground(c0);
-        gzb.j(h49Var, c0, null, M, aybVar);
-        addView(h49Var, j3f.c(-2.0f, -1));
-        View view = new View(context);
-        this.c = view;
-        view.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{eyb.p1(0.4f, eyb.r0(aybVar)), eyb.r0(aybVar)}));
-        addView(view, j3f.c(60.0f, -1));
-        o61 o61Var = new o61(aybVar, context, true);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) ii6.M0(z ? 2131748040 : 2131748038, null));
-        spannableStringBuilder.append((CharSequence) " ");
-        SpannableString spannableString = new SpannableString("l");
-        spannableString.setSpan(new ip2(R.drawable.msg_mini_lock2, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) spannableString);
-        o61Var.i(spannableStringBuilder, false, true);
-        addView(o61Var, j3f.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
-        o61Var.setOnClickListener(new nra(afaVar, (byte) 0));
-        gd6 gd6Var = new gd6(context, aybVar);
-        gd6Var.setTextSize(1, 13.0f);
-        gd6Var.setTextAlignment(4);
-        gd6Var.setGravity(17);
-        gzb.X(gd6Var, eyb.A6, aybVar);
-        gzb.G(gd6Var, eyb.h6, aybVar);
-        gd6Var.setLineSpacing(bm.M(3.0f), 1.0f);
-        SpannableStringBuilder Q2 = bm.Q2(ii6.M0(z ? 2131748039 : 2131748037, null), -1, 2, new afa(afaVar, (byte) 10), null);
-        SpannableString spannableString2 = new SpannableString(String.valueOf(mj7.s1(i).n4.a2.f()));
-        spannableString2.setSpan(new fic(bm.o()), 0, spannableString2.length(), 33);
-        gd6Var.setText(bm.J2(Q2, spannableString2, "%s"));
-        addView(gd6Var, j3f.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
+    /* JADX WARN: Multi-variable type inference failed */
+    public ora(tsa tsaVar, Context context, int i) {
+        this.w = tsaVar;
+        this.c = context;
+        this.r = i;
     }
 
-    @Override // xxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.X5));
+    @Override // fg9
+    public final boolean D(hh9 hh9Var) {
+        return this.f.size() + this.d.size() != 0;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(145.0f), TLObject.FLAG_30));
+    public final db7 E(int i) {
+        return i < this.d.size() ? (db7) this.d.get(i) : (db7) this.f.get(i - this.d.size());
     }
 
-    @Override // xxb
-    public final void updateColors() {
-        ayb aybVar = this.a;
-        View view = this.c;
-        if (view != null) {
-            try {
-                if (view.getBackground() instanceof GradientDrawable) {
-                    ((GradientDrawable) view.getBackground()).setColors(new int[]{eyb.p1(0.4f, eyb.r0(aybVar)), eyb.r0(aybVar)});
-                }
-            } catch (Exception e) {
-                cg4.g(e, true);
+    public final void F(int i, long j, long j2, String str) {
+        e eVar = this.w.y1;
+        if (si3.B(j)) {
+            return;
+        }
+        if (this.h != 0) {
+            eVar.getConnectionsManager().cancelRequest(this.h, true);
+            this.h = 0;
+            this.s--;
+        }
+        if (str == null || str.length() == 0) {
+            this.f.clear();
+            this.n = 0;
+            f();
+            return;
+        }
+        TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
+        tL_messages_search.limit = 50;
+        tL_messages_search.offset_id = i;
+        byte b = this.r;
+        if (b == 1) {
+            tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterDocument();
+        } else if (b == 3) {
+            tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterUrl();
+        } else if (b == 4) {
+            tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterMusic();
+        }
+        tL_messages_search.q = str;
+        tL_messages_search.peer = eVar.getMessagesController().j1(j);
+        if (j2 != 0) {
+            long e = eVar.getUserConfig().e();
+            int i2 = tL_messages_search.flags;
+            if (j == e) {
+                tL_messages_search.flags = i2 | 4;
+                tL_messages_search.saved_peer_id = eVar.getMessagesController().j1(j2);
+            } else {
+                tL_messages_search.flags = i2 | 2;
+                tL_messages_search.top_msg_id = (int) j2;
             }
         }
+        if (tL_messages_search.peer == null) {
+            return;
+        }
+        int i3 = this.n + 1;
+        this.n = i3;
+        this.s++;
+        this.h = eVar.getConnectionsManager().sendRequest(tL_messages_search, new bg7(this, i, i3, str, (byte) 1), 2);
+        eVar.getConnectionsManager().bindRequestToGuid(this.h, eVar.getClassGuid());
+    }
+
+    public final void G(String str, boolean z) {
+        dra draVar = this.e;
+        if (draVar != null) {
+            bm.r(draVar);
+            this.e = null;
+        }
+        if (!this.d.isEmpty() || !this.f.isEmpty()) {
+            this.d.clear();
+            this.f.clear();
+            f();
+        }
+        boolean isEmpty = TextUtils.isEmpty(str);
+        int i = 0;
+        tsa tsaVar = this.w;
+        if (isEmpty) {
+            if (this.d.isEmpty() && this.f.isEmpty() && this.s == 0) {
+                return;
+            }
+            this.d.clear();
+            this.f.clear();
+            if (this.h != 0) {
+                tsaVar.y1.getConnectionsManager().cancelRequest(this.h, true);
+                this.h = 0;
+                this.s--;
+                return;
+            }
+            return;
+        }
+        while (true) {
+            nra[] nraVarArr = tsaVar.n0;
+            if (i >= nraVarArr.length) {
+                dra draVar2 = new dra(this, str, (byte) 1);
+                this.e = draVar2;
+                bm.g3(draVar2, 300L);
+                return;
+            } else {
+                nra nraVar = nraVarArr[i];
+                if (nraVar.F == this.r) {
+                    nraVar.w.e(true, z);
+                }
+                i++;
+            }
+        }
+    }
+
+    @Override // lg9
+    public final int b() {
+        int size = this.d.size();
+        int size2 = this.f.size();
+        return size2 != 0 ? size + size2 : size;
+    }
+
+    @Override // lg9
+    public final int d(int i) {
+        return 24;
+    }
+
+    @Override // lg9
+    public final void t(hh9 hh9Var, int i) {
+        View view = hh9Var.a;
+        tsa tsaVar = this.w;
+        long j = tsaVar.m1;
+        SparseArray[] sparseArrayArr = tsaVar.c1;
+        byte b = this.r;
+        if (b == 1) {
+            if (view instanceof loa) {
+                loa loaVar = (loa) view;
+                db7 E = E(i);
+                loaVar.c(E, i != b() - 1);
+                if (tsaVar.F1) {
+                    loaVar.b(sparseArrayArr[(db7.B0(E.k) > j ? 1 : (db7.B0(E.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(E.f1()) >= 0, !tsaVar.e1);
+                    return;
+                } else {
+                    loaVar.b(false, !tsaVar.e1);
+                    return;
+                }
+            }
+            return;
+        }
+        if (b != 3) {
+            if (b == 4 && (view instanceof hoa)) {
+                hoa hoaVar = (hoa) view;
+                db7 E2 = E(i);
+                hoaVar.f(E2, i != b() - 1);
+                if (tsaVar.F1) {
+                    hoaVar.e(sparseArrayArr[(db7.B0(E2.k) > j ? 1 : (db7.B0(E2.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(E2.f1()) >= 0, !tsaVar.e1);
+                    return;
+                } else {
+                    hoaVar.e(false, !tsaVar.e1);
+                    return;
+                }
+            }
+            return;
+        }
+        if (view instanceof ooa) {
+            ooa ooaVar = (ooa) view;
+            db7 E3 = E(i);
+            ooaVar.E = i != b() - 1;
+            ooaVar.e();
+            ooaVar.c0 = E3;
+            ooaVar.requestLayout();
+            if (tsaVar.F1) {
+                ooaVar.f(sparseArrayArr[(db7.B0(E3.k) > j ? 1 : (db7.B0(E3.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(E3.f1()) >= 0, !tsaVar.e1);
+            } else {
+                ooaVar.f(false, !tsaVar.e1);
+            }
+        }
+    }
+
+    @Override // lg9
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        FrameLayout tk4Var;
+        tsa tsaVar = this.w;
+        cyb cybVar = tsaVar.I1;
+        Context context = this.c;
+        byte b = this.r;
+        byte b2 = 1;
+        if (b == 1) {
+            tk4Var = new loa(0, cybVar, context);
+        } else if (b == 4) {
+            tk4Var = new tk4(this, context, cybVar, b2);
+        } else {
+            ooa ooaVar = new ooa(0, cybVar, context);
+            ooaVar.setDelegate(tsaVar.Y1);
+            tk4Var = ooaVar;
+        }
+        tk4Var.setLayoutParams(new tg9(-1, -2));
+        return new qf9(tk4Var);
     }
 }

@@ -11,9 +11,9 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.utils.code.highlight.PrismaHighlighter;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class p32 implements rva, sva, ez4, ey4, vd, tmc, aa3, ymc, ft2 {
+public final /* synthetic */ class p32 implements tva, uva, gz4, gy4, vd, wmc, aa3, bnc, ft2 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ p32(byte b) {
@@ -58,7 +58,7 @@ public final /* synthetic */ class p32 implements rva, sva, ez4, ey4, vd, tmc, a
         throw new IllegalArgumentException(str + obj + obj2 + obj3);
     }
 
-    @Override // sva
+    @Override // uva
     public final void b(Object obj, float f) {
         switch (this.a) {
             case 1:
@@ -107,13 +107,13 @@ public final /* synthetic */ class p32 implements rva, sva, ez4, ey4, vd, tmc, a
         return new iy(a.b);
     }
 
-    @Override // ey4
-    public final boolean d(uu6 uu6Var) {
+    @Override // gy4
+    public final boolean d(wu6 wu6Var) {
         switch (this.a) {
             case 5:
                 return false;
             default:
-                return ChatAttachAlertPhotoLayout.Y1.containsValue(uu6Var);
+                return ChatAttachAlertPhotoLayout.Y1.containsValue(wu6Var);
         }
     }
 
@@ -122,13 +122,13 @@ public final /* synthetic */ class p32 implements rva, sva, ez4, ey4, vd, tmc, a
         return componentRegistrar.getComponents();
     }
 
-    @Override // tmc
+    @Override // wmc
     public final Object f(Integer num, Object obj) {
         Integer num2 = (Integer) obj;
-        return num.intValue() == 0 ? ii6.H(',', "Stars", num2.intValue()) : String.valueOf(num2);
+        return num.intValue() == 0 ? ki6.H(',', "Stars", num2.intValue()) : String.valueOf(num2);
     }
 
-    @Override // rva
+    @Override // tva
     public final float get(Object obj) {
         switch (this.a) {
             case 0:
@@ -146,17 +146,17 @@ public final /* synthetic */ class p32 implements rva, sva, ez4, ey4, vd, tmc, a
         }
     }
 
-    @Override // ymc
-    public final Boolean i(iic iicVar, View view, Integer num, Float f, Float f2) {
+    @Override // bnc
+    public final Boolean i(kic kicVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
 
-    @Override // ez4
+    @Override // gz4
     public final Object n(Object obj) {
         switch (this.a) {
             case 4:
-                tva tvaVar = v32.c0;
+                vva vvaVar = v32.c0;
                 return Boolean.FALSE;
             default:
                 return CheckBoxBase.I;

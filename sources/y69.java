@@ -1,39 +1,17 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.UUID;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class y69 {
-    public final short a;
-    public final byte[] b;
-    public final Object c;
-    public final Object d;
+    public final cy3 a;
+    public final g3c b;
+    public final nf1 c = new nf1(64, new byte[64]);
+    public boolean d;
+    public boolean e;
+    public boolean f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public y69(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
-        this.c = str;
-        this.a = i2;
-        this.d = arrayList == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(arrayList);
-        this.b = bArr;
-    }
-
-    public final int a() {
-        short s = this.a;
-        if (s != 2) {
-            return s != 3 ? 0 : 512;
-        }
-        return 2048;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public y69(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
-        this.c = uuid;
-        this.a = i;
-        this.b = bArr;
-        this.d = uuidArr;
+    public y69(cy3 cy3Var, g3c g3cVar) {
+        this.a = cy3Var;
+        this.b = g3cVar;
     }
 }

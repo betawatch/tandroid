@@ -1,33 +1,15 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class xz9 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d0a b;
-
-    public /* synthetic */ xz9(d0a d0aVar, byte b) {
-        this.a = b;
-        this.b = d0aVar;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        d0a d0aVar = this.b;
-        switch (b) {
-            case 0:
-                d0aVar.Y = null;
-                break;
-            case 1:
-                d0aVar.V = null;
-                break;
-            default:
-                d0aVar.p0 = null;
-                break;
-        }
+public final class xz9 extends tm0 {
+    @Override // tm0
+    public final rm0 c(View view, jm0 jm0Var, boolean z) {
+        rm0 c = super.c(view, jm0Var, z);
+        c.Q = new b55(bm.O(1.1f), (Math.round(68.85f) << 24) | 16777215, bm.O(1.05f), (Math.round(58.65f) << 24) | 16777215, bm.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
+        c.invalidateSelf();
+        return c;
     }
 }

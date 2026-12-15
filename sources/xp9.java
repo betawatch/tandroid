@@ -1,13 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
 public final class xp9 {
-    public final wp9[] a;
-    public final vp9 b;
+    public static final xp9 e = new xp9(-1, 0, 0, -1);
+    public final long a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public xp9(wp9[] wp9VarArr, vp9 vp9Var) {
-        this.a = wp9VarArr;
-        this.b = vp9Var;
+    public xp9(int i, int i2, int i3, long j) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

@@ -7,14 +7,14 @@ import org.webrtc.MediaStreamTrack;
 import org.webrtc.RtpCapabilities;
 import org.webrtc.RtpParameters;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public class RtpTransceiver {
     private final RtpReceiver cachedReceiver;
     private final RtpSender cachedSender;
     private final NativeLifecycleLock lifecycleLock;
 
-    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
     interface Natives {
         RtpTransceiverDirection currentDirection(long j);
 
@@ -39,7 +39,7 @@ public class RtpTransceiver {
         boolean stopped(long j);
     }
 
-    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
     public enum RtpTransceiverDirection {
         SEND_RECV(0),
         SEND_ONLY(1),
@@ -59,7 +59,7 @@ public class RtpTransceiver {
                     return rtpTransceiverDirection;
                 }
             }
-            hi6.j(qs9.j(i, "Uknown native RtpTransceiverDirection type"));
+            ji6.j(ss9.j(i, "Uknown native RtpTransceiverDirection type"));
             return null;
         }
 
@@ -132,23 +132,23 @@ public class RtpTransceiver {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new un9(this, (byte) 20));
+        this.lifecycleLock.dispose(new wn9(this, (byte) 20));
     }
 
     public RtpTransceiverDirection getCurrentDirection() {
-        return (RtpTransceiverDirection) this.lifecycleLock.call(new hy9((byte) 10));
+        return (RtpTransceiverDirection) this.lifecycleLock.call(new jy9((byte) 10));
     }
 
     public RtpTransceiverDirection getDirection() {
-        return (RtpTransceiverDirection) this.lifecycleLock.call(new hy9((byte) 15));
+        return (RtpTransceiverDirection) this.lifecycleLock.call(new jy9((byte) 15));
     }
 
     public MediaStreamTrack.MediaType getMediaType() {
-        return (MediaStreamTrack.MediaType) this.lifecycleLock.call(new hy9((byte) 17));
+        return (MediaStreamTrack.MediaType) this.lifecycleLock.call(new jy9((byte) 17));
     }
 
     public String getMid() {
-        return (String) this.lifecycleLock.call(new hy9((byte) 12));
+        return (String) this.lifecycleLock.call(new jy9((byte) 12));
     }
 
     public RtpReceiver getReceiver() {
@@ -160,30 +160,30 @@ public class RtpTransceiver {
     }
 
     public boolean isStopped() {
-        return ((Boolean) this.lifecycleLock.call(new hy9((byte) 13))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new jy9((byte) 13))).booleanValue();
     }
 
     public RtcError setCodecPreferences(List<RtpCapabilities.CodecCapability> list) {
-        return (RtcError) this.lifecycleLock.call(new s0a(list));
+        return (RtcError) this.lifecycleLock.call(new u0a(list));
     }
 
     public boolean setDirection(RtpTransceiverDirection rtpTransceiverDirection) {
-        return ((Boolean) this.lifecycleLock.call(new un9(rtpTransceiverDirection, (byte) 19))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new wn9(rtpTransceiverDirection, (byte) 19))).booleanValue();
     }
 
     public void stop() {
-        this.lifecycleLock.run(new hy9((byte) 11));
+        this.lifecycleLock.run(new jy9((byte) 11));
     }
 
     public void stopInternal() {
-        this.lifecycleLock.run(new hy9((byte) 14));
+        this.lifecycleLock.run(new jy9((byte) 14));
     }
 
     public void stopStandard() {
-        this.lifecycleLock.run(new hy9((byte) 16));
+        this.lifecycleLock.run(new jy9((byte) 16));
     }
 
-    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
     public static final class RtpTransceiverInit {
         private final RtpTransceiverDirection direction;
         private final List<RtpParameters.Encoding> sendEncodings;

@@ -11,9 +11,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ox extends nwa implements nz0 {
+public final class ox extends pwa implements nz0 {
     public final Paint U;
     public final Paint V;
     public final Paint W;
@@ -90,7 +90,7 @@ public final class ox extends nwa implements nz0 {
             i = 0;
             z = z2;
             f = 0.0f;
-            paint2.setShadowLayer(bm.M(18.0f), 0.0f, -bm.M(3.0f), eyb.p1(min * 0.26f, -16777216));
+            paint2.setShadowLayer(bm.M(18.0f), 0.0f, -bm.M(3.0f), gyb.p1(min * 0.26f, -16777216));
             canvas.drawRoundRect(rectF, M2, M2, paint2);
         } else {
             z = z2;
@@ -118,7 +118,7 @@ public final class ox extends nwa implements nz0 {
             canvas.save();
             float X12 = bm.X1(d, bm.M(20.0f) + y + 1, i);
             canvas.translate(0.0f, X12);
-            oVar.i0.a(qs9.v(20.0f, y, 1) - X12, d, canvas, true);
+            oVar.i0.a(ss9.v(20.0f, y, 1) - X12, d, canvas, true);
             canvas.restore();
         }
         canvas.translate(0.0f, -max);
@@ -127,7 +127,7 @@ public final class ox extends nwa implements nz0 {
         }
         canvas.translate(0.0f, max);
         if (d < 1.0f) {
-            int f4 = hp2.f(d, eyb.p1(0.15f, bm.B(pxVar.v()) < 0.721f ? -1 : -16777216), -16777216);
+            int f4 = hp2.f(d, gyb.p1(0.15f, bm.B(pxVar.v()) < 0.721f ? -1 : -16777216), -16777216);
             Paint paint4 = this.a0;
             paint4.setColor(f4);
             paint4.setAlpha((int) (paint4.getAlpha() * f3));
@@ -183,9 +183,9 @@ public final class ox extends nwa implements nz0 {
             }
         }
         if (f != 0.0f || f2 != 0.0f) {
-            hwb hwbVar = oVar.Q0;
-            bm.r(hwbVar.f0);
-            hwbVar.z = false;
+            jwb jwbVar = oVar.Q0;
+            bm.r(jwbVar.f0);
+            jwbVar.z = false;
         }
         this.h0 = true;
         return onNestedPreFling;
@@ -207,9 +207,9 @@ public final class ox extends nwa implements nz0 {
         if (i == 0 && i2 == 0) {
             return;
         }
-        hwb hwbVar = oVar.Q0;
-        bm.r(hwbVar.f0);
-        hwbVar.z = false;
+        jwb jwbVar = oVar.Q0;
+        bm.r(jwbVar.f0);
+        jwbVar.z = false;
     }
 
     @Override // android.view.ViewGroup, android.view.ViewParent
@@ -253,7 +253,7 @@ public final class ox extends nwa implements nz0 {
         paint.setAlpha((int) ((1.0f - pxVar.J) * min * f3 * 96.0f));
         canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
         float X1 = bm.X1(f, bm.M(16.0f), bm.M(18.0f));
-        int v0 = eyb.v0(null, eyb.X5, false);
+        int v0 = gyb.v0(null, gyb.X5, false);
         Paint paint2 = this.W;
         paint2.setColor(v0);
         this.g0.rewind();

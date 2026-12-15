@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.TextView;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class lf0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -56,16 +56,16 @@ public final class lf0 implements ValueAnimator.AnimatorUpdateListener {
                 ts3Var.invalidate();
                 break;
             case 6:
-                xc9 xc9Var = ((wz5) obj).e.j1;
-                int i = xc9Var.D1;
-                if (i != -1 && (view = xc9Var.E1) != null) {
-                    xc9Var.s1(i, view);
-                    xc9Var.invalidate();
+                zc9 zc9Var = ((yz5) obj).e.j1;
+                int i = zc9Var.D1;
+                if (i != -1 && (view = zc9Var.E1) != null) {
+                    zc9Var.s1(i, view);
+                    zc9Var.invalidate();
                     break;
                 }
                 break;
             case 7:
-                ((v06) obj).y = valueAnimator.getAnimatedFraction();
+                ((x06) obj).y = valueAnimator.getAnimatedFraction();
                 break;
             case 8:
                 MediaController mediaController = (MediaController) obj;
@@ -73,75 +73,75 @@ public final class lf0 implements ValueAnimator.AnimatorUpdateListener {
                 mediaController.l0();
                 break;
             case 9:
-                pj7 pj7Var = (pj7) obj;
-                pj7Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pj7Var.invalidate();
+                rj7 rj7Var = (rj7) obj;
+                rj7Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rj7Var.invalidate();
                 int i2 = 0;
                 while (i2 < 2) {
-                    pj7Var.c[i2].setTranslationX(bm.X1(pj7Var.e, 0, -bm.M(62.0f)));
-                    pj7Var.c[i2].setVisibility(0);
+                    rj7Var.c[i2].setTranslationX(bm.X1(rj7Var.e, 0, -bm.M(62.0f)));
+                    rj7Var.c[i2].setVisibility(0);
                     float f = 0.0f;
-                    pj7Var.c[i2].setAlpha(bm.U1(i2 == 0 ? 1.0f : 0.0f, i2 == 1 ? 1.0f : 0.0f, pj7Var.e));
-                    pj7Var.d[i2].setTranslationX(bm.X1(pj7Var.e, 0, -bm.M(62.0f)));
-                    pj7Var.d[i2].setVisibility(0);
-                    TextView textView = pj7Var.d[i2];
+                    rj7Var.c[i2].setAlpha(bm.U1(i2 == 0 ? 1.0f : 0.0f, i2 == 1 ? 1.0f : 0.0f, rj7Var.e));
+                    rj7Var.d[i2].setTranslationX(bm.X1(rj7Var.e, 0, -bm.M(62.0f)));
+                    rj7Var.d[i2].setVisibility(0);
+                    TextView textView = rj7Var.d[i2];
                     float f2 = i2 == 0 ? 1.0f : 0.0f;
                     if (i2 == 1) {
                         f = 1.0f;
                     }
-                    textView.setAlpha(bm.U1(f2, f, pj7Var.e));
+                    textView.setAlpha(bm.U1(f2, f, rj7Var.e));
                     i2++;
                 }
                 break;
             case 10:
-                jt8 jt8Var = (jt8) obj;
-                jt8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jt8Var.e();
+                lt8 lt8Var = (lt8) obj;
+                lt8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lt8Var.e();
                 break;
             case 11:
-                ((gt8) obj).setOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((it8) obj).setOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 12:
-                gca gcaVar = (gca) obj;
-                gcaVar.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gcaVar.invalidate();
+                ica icaVar = (ica) obj;
+                icaVar.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                icaVar.invalidate();
                 break;
             case 13:
-                usa usaVar = (usa) obj;
-                usaVar.C0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                usaVar.invalidate();
+                wsa wsaVar = (wsa) obj;
+                wsaVar.C0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wsaVar.invalidate();
                 break;
             case 14:
-                xza xzaVar = (xza) obj;
-                xzaVar.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xzaVar.I = true;
-                xzaVar.invalidate();
+                zza zzaVar = (zza) obj;
+                zzaVar.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zzaVar.I = true;
+                zzaVar.invalidate();
                 break;
             case 15:
-                ((y0c) obj).z0.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((a1c) obj).z0.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 16:
-                ftc ftcVar = (ftc) obj;
-                View[] viewArr = ftcVar.e;
-                if (ftcVar.y) {
+                htc htcVar = (htc) obj;
+                View[] viewArr = htcVar.e;
+                if (htcVar.y) {
                     float abs = 1.0f - (Math.abs(viewArr[0].getTranslationX()) / viewArr[0].getMeasuredWidth());
-                    ftcVar.c = abs;
-                    vsc vscVar = ftcVar.N;
-                    if (vscVar != null) {
-                        vscVar.g(abs, ftcVar.d, ftcVar.b);
+                    htcVar.c = abs;
+                    xsc xscVar = htcVar.N;
+                    if (xscVar != null) {
+                        xscVar.g(abs, htcVar.d, htcVar.b);
                     }
                 }
-                ftcVar.x(false);
+                htcVar.x(false);
                 break;
             default:
-                guc gucVar = (guc) obj;
+                iuc iucVar = (iuc) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gucVar.K = floatValue;
-                fuc fucVar = gucVar.j0;
-                if (fucVar != null) {
-                    ((iuc) fucVar).b.e0.d(gucVar.Q, floatValue);
+                iucVar.K = floatValue;
+                huc hucVar = iucVar.j0;
+                if (hucVar != null) {
+                    ((kuc) hucVar).b.e0.d(iucVar.Q, floatValue);
                 }
-                gucVar.invalidate();
+                iucVar.invalidate();
                 break;
         }
     }

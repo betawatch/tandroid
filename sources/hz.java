@@ -38,7 +38,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract class hz extends Dialog {
     public static final DecelerateInterpolator q0 = new DecelerateInterpolator(1.5f);
@@ -57,7 +57,7 @@ public abstract class hz extends Dialog {
     public boolean P;
     public int Q;
     public DialogInterface.OnDismissListener R;
-    public mnc S;
+    public pnc S;
     public gz T;
     public boolean U;
     public final yy V;
@@ -65,7 +65,7 @@ public abstract class hz extends Dialog {
     public float X;
     public float Y;
     public TimeAnimator Z;
-    public final ayb a;
+    public final cyb a;
     public float a0;
     public final ez b;
     public int b0;
@@ -73,7 +73,7 @@ public abstract class hz extends Dialog {
     public int c0;
     public k22 d;
     public boolean d0;
-    public final m45 e;
+    public final o45 e;
     public final yy e0;
     public final ba f;
     public boolean f0;
@@ -95,9 +95,9 @@ public abstract class hz extends Dialog {
     public b32 x;
     public AnimatorSet y;
 
-    public hz(Context context, ayb aybVar) {
+    public hz(Context context, cyb cybVar) {
         super(context, R.style.TransparentDialog);
-        this.e = new m45();
+        this.e = new o45();
         byte b = 0;
         ba baVar = new ba(new yy(this, b));
         this.f = baVar;
@@ -116,7 +116,7 @@ public abstract class hz extends Dialog {
         this.j0 = new Rect();
         this.n0 = -1;
         this.p0 = new int[2];
-        this.a = aybVar;
+        this.a = cybVar;
         Window window = getWindow();
         bm.T(window);
         int i = Build.VERSION.SDK_INT;
@@ -128,7 +128,7 @@ public abstract class hz extends Dialog {
         Rect rect = new Rect();
         Drawable e = o40.e(context, R.drawable.sheet_shadow_round);
         this.r = e;
-        e.setColorFilter(new PorterDuffColorFilter(eyb.u0(eyb.b5, aybVar), PorterDuff.Mode.MULTIPLY));
+        e.setColorFilter(new PorterDuffColorFilter(gyb.u0(gyb.b5, cybVar), PorterDuff.Mode.MULTIPLY));
         e.getPadding(rect);
         this.w = rect.left;
         this.s = rect.top;
@@ -144,8 +144,8 @@ public abstract class hz extends Dialog {
         }
         baVar.setAlpha(0);
         m0 m0Var = new m0(this, (byte) 22);
-        WeakHashMap weakHashMap = trc.a;
-        lrc.i(ezVar, m0Var);
+        WeakHashMap weakHashMap = vrc.a;
+        nrc.i(ezVar, m0Var);
         az azVar = new az(this, ezVar);
         this.I = azVar;
         zyVar.E = azVar;
@@ -192,16 +192,16 @@ public abstract class hz extends Dialog {
         if (this.K && (u52Var = (b32Var = (b32) this).C1) != null && b32Var.H1 == u52Var) {
             final es0 es0Var = new es0(b32Var, (byte) 5);
             int i = u52Var.J;
-            u4d u4dVar = u52Var.g0;
+            w4d w4dVar = u52Var.g0;
             b32 b32Var2 = u52Var.d;
             AnimatorSet animatorSet = null;
             if (!u52Var.W && (wallettransaction = u52Var.a1) != null && u52Var.b1 == null && u52Var.c1 == null) {
                 if (u52Var.d1) {
-                    k1d k1dVar = new k1d();
-                    k1dVar.setCurrentAccount(i);
+                    m1d m1dVar = new m1d();
+                    m1dVar.setCurrentAccount(i);
                     e eVar = b32Var2.k1;
-                    if (eVar != null && eVar.presentFragment(k1dVar, false, true)) {
-                        h5d h5dVar = new h5d(b32Var2.b, b32Var2.d, u4dVar.getDiamondView(), k1dVar, u52Var.a1, new Runnable() { // from class: m52
+                    if (eVar != null && eVar.presentFragment(m1dVar, false, true)) {
+                        j5d j5dVar = new j5d(b32Var2.b, b32Var2.d, w4dVar.getDiamondView(), m1dVar, u52Var.a1, new Runnable() { // from class: m52
                             @Override // java.lang.Runnable
                             public final void run() {
                                 byte b3 = b2;
@@ -223,11 +223,11 @@ public abstract class hz extends Dialog {
                                 }
                             }
                         }, b32Var2);
-                        u52Var.c1 = h5dVar;
-                        animatorSet = h5dVar.m;
+                        u52Var.c1 = j5dVar;
+                        animatorSet = j5dVar.m;
                     }
                 } else if (wallettransaction.localMessageId != 0) {
-                    q2d diamondView = u4dVar.getDiamondView();
+                    t2d diamondView = w4dVar.getDiamondView();
                     if (diamondView.f != null && diamondView.isShown() && diamondView.getAlpha() > 0.01f) {
                         e eVar2 = b32Var2.k1;
                         if (eVar2 instanceof gw1) {
@@ -235,7 +235,7 @@ public abstract class hz extends Dialog {
                             if (gw1Var.getCurrentAccount() == i) {
                                 j = 0;
                                 if (gw1Var.a() == u52Var.K.id && gw1Var.g4 == 0 && gw1Var.getFragmentView() != null && gw1Var.getFragmentView().isAttachedToWindow()) {
-                                    e2d e2dVar = new e2d(b32Var2.b, b32Var2.d, u4dVar.getDiamondView(), gw1Var, u52Var.a1, new Runnable() { // from class: m52
+                                    g2d g2dVar = new g2d(b32Var2.b, b32Var2.d, w4dVar.getDiamondView(), gw1Var, u52Var.a1, new Runnable() { // from class: m52
                                         @Override // java.lang.Runnable
                                         public final void run() {
                                             byte b3 = b;
@@ -257,8 +257,8 @@ public abstract class hz extends Dialog {
                                             }
                                         }
                                     }, b32Var2);
-                                    u52Var.b1 = e2dVar;
-                                    animatorSet = e2dVar.m;
+                                    u52Var.b1 = g2dVar;
+                                    animatorSet = g2dVar.m;
                                 }
                                 if (animatorSet != null) {
                                     b32Var.y = animatorSet;
@@ -267,7 +267,7 @@ public abstract class hz extends Dialog {
                                     e41Var = e41.x;
                                     if (e41Var == null && e41Var.m && e41Var.s) {
                                         if (j2 > j) {
-                                            e41Var.c((long) (j2 * 0.6f), mj7.e1().getBoolean("view_animations", true));
+                                            e41Var.c((long) (j2 * 0.6f), oj7.e1().getBoolean("view_animations", true));
                                             return;
                                         } else {
                                             e41Var.b();
@@ -305,7 +305,7 @@ public abstract class hz extends Dialog {
         this.y.setDuration(250L);
         this.y.setInterpolator(f73.g);
         this.y.addListener(new h0(this, (byte) 14));
-        sv7.e().k(sv7.l1, 512);
+        uv7.e().k(uv7.l1, 512);
         this.y.start();
         e41Var = e41.x;
         if (e41Var == null) {
@@ -388,17 +388,17 @@ public abstract class hz extends Dialog {
 
     public abstract ArrayList h();
 
-    public final boolean i(pdd pddVar) {
+    public final boolean i(rdd rddVar) {
         if (!this.L) {
             return false;
         }
         if (Build.VERSION.SDK_INT >= 30) {
             return true;
         }
-        mdd mddVar = pddVar.a;
-        int i = mddVar.f(8).d;
-        vw5 g = mddVar.g(2);
-        vw5 f = mddVar.f(519);
+        odd oddVar = rddVar.a;
+        int i = oddVar.f(8).d;
+        xw5 g = oddVar.g(2);
+        xw5 f = oddVar.f(519);
         return i > Math.max(Math.max(g.a, g.c), Math.max(g.d, Math.max(f.d, Math.max(f.a, f.c))));
     }
 
@@ -479,11 +479,11 @@ public abstract class hz extends Dialog {
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
         ez ezVar = this.b;
         setContentView(ezVar, layoutParams);
-        if (eyb.v0(null, eyb.m8, true) == -1) {
+        if (gyb.v0(null, gyb.m8, true) == -1) {
             ezVar.setSystemUiVisibility(ezVar.getSystemUiVisibility() | TLObject.FLAG_13);
         }
         this.d.setVisibility(4);
-        ezVar.addView(this.d, 0, j3f.e(-1, -2, 80));
+        ezVar.addView(this.d, 0, l3f.e(-1, -2, 80));
         View view = this.c;
         view.setFocusable(true);
         view.setFocusableInTouchMode(true);
@@ -695,7 +695,7 @@ public abstract class hz extends Dialog {
                 float f5 = this.c;
                 float min2 = Math.min(f5, min);
                 fArr2[0] = min2;
-                hzVar.Y = this.g.getInterpolation(o4f.a((((min2 / f5) * (j5 + j6)) - j5) / j6, 0.0f, 1.0f));
+                hzVar.Y = this.g.getInterpolation(q4f.a((((min2 / f5) * (j5 + j6)) - j5) / j6, 0.0f, 1.0f));
                 if (fArr2[0] >= f5) {
                     hzVar.Z = null;
                     hzVar.W = false;

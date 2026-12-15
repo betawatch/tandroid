@@ -1,121 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public enum elf implements mxd {
-    b(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(sv7.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(sv7.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(sv7.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(sv7.r1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.s1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.t1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(sv7.u1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.A1),
-    c(sv7.e3),
-    d(sv7.f3),
-    e(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.j3),
-    f(sv7.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF452(sv7.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF465(sv7.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF478(sv7.Z4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF491(sv7.a5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF504(sv7.b5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF517(400),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF530(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF543(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF556(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF569(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF582(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF595(406),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF608(407),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF621(500),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF634(501),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF647(600),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF660(601),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF673(602),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF686(603),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF699(9999);
+public final /* synthetic */ class elf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j07 b;
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    elf(int i) {
-        this.a = i;
+    public /* synthetic */ elf(j07 j07Var, byte b) {
+        this.a = b;
+        this.b = j07Var;
     }
 
-    @Override // mxd
-    public final int zza() {
-        return this.a;
+    public final void a(gn9 gn9Var) {
+        byte b = this.a;
+        j07 j07Var = this.b;
+        tsd tsdVar = (tsd) gn9Var;
+        switch (b) {
+            case 0:
+                Status a = tsdVar.a();
+                int i = a.a;
+                if (i != 0) {
+                    el6 el6Var = j07Var.a;
+                    Log.w(el6Var.a, el6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + a.b, new Object[0]));
+                }
+                j07Var.l = null;
+                if (!j07Var.h.isEmpty()) {
+                    di9 di9Var = j07Var.i;
+                    xz3 xz3Var = j07Var.j;
+                    di9Var.removeCallbacks(xz3Var);
+                    di9Var.postDelayed(xz3Var, 500L);
+                    break;
+                }
+                break;
+            default:
+                Status a2 = tsdVar.a();
+                int i2 = a2.a;
+                if (i2 != 0) {
+                    el6 el6Var2 = j07Var.a;
+                    Log.w(el6Var2.a, el6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + a2.b, new Object[0]));
+                }
+                j07Var.k = null;
+                if (!j07Var.h.isEmpty()) {
+                    di9 di9Var2 = j07Var.i;
+                    xz3 xz3Var2 = j07Var.j;
+                    di9Var2.removeCallbacks(xz3Var2);
+                    di9Var2.postDelayed(xz3Var2, 500L);
+                    break;
+                }
+                break;
+        }
     }
 }

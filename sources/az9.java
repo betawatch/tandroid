@@ -1,28 +1,36 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class az9 implements Instance.OnStateUpdatedListener {
-    public final /* synthetic */ cz9 a;
+public final /* synthetic */ class az9 implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
+    public final /* synthetic */ ez9 a;
 
-    public az9(cz9 cz9Var) {
-        this.a = cz9Var;
+    public /* synthetic */ az9(ez9 ez9Var) {
+        this.a = ez9Var;
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        cg4.b("[LivePlayer] connectionState = " + i);
-        cz9 cz9Var = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
-        }
-        if (cz9Var.G == z2) {
+    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
+    public final void run(long j, int[] iArr) {
+        ez9 ez9Var = this.a;
+        if (ez9Var.P == null) {
             return;
         }
-        cz9Var.G = z2;
-        bm.f3(new og6(cz9Var, (byte) 3));
+        TL_phone.getGroupParticipants getgroupparticipants = new TL_phone.getGroupParticipants();
+        getgroupparticipants.call = ez9Var.f;
+        getgroupparticipants.offset = "";
+        int i = 0;
+        while (i < iArr.length) {
+            i = jo4.g(iArr[i], i, 1, getgroupparticipants.sources);
+        }
+        ConnectionsManager.getInstance(ez9Var.e).sendRequest(getgroupparticipants, new gf7((Object) ez9Var, (Object) iArr, j, (byte) 15));
+    }
+
+    @Override // org.telegram.messenger.voip.NativeInstance.PayloadCallback
+    public final void run(int i, String str) {
+        this.a.s(i, str);
     }
 }

@@ -7,32 +7,32 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class jo0 extends ftc {
+public final class jo0 extends htc {
     private final Path W;
     public final Paint a0;
     public boolean b0;
     public boolean c0;
     public final boolean d0;
-    public final /* synthetic */ sba e0;
-    public final /* synthetic */ ayb f0;
+    public final /* synthetic */ uba e0;
+    public final /* synthetic */ cyb f0;
     public final /* synthetic */ jp0 g0;
     public final /* synthetic */ mo0 h0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jo0(mo0 mo0Var, Context context, sba sbaVar, ayb aybVar, jp0 jp0Var) {
+    public jo0(mo0 mo0Var, Context context, uba ubaVar, cyb cybVar, jp0 jp0Var) {
         super(context, null);
         this.h0 = mo0Var;
-        this.e0 = sbaVar;
-        this.f0 = aybVar;
+        this.e0 = ubaVar;
+        this.f0 = cybVar;
         this.g0 = jp0Var;
         this.W = new Path();
         this.a0 = new Paint(1);
         this.d0 = bm.R1();
     }
 
-    @Override // ftc
+    @Override // htc
     public final boolean d(MotionEvent motionEvent) {
         return this.h0.h1.getCurrentPosition() == 1;
     }
@@ -42,7 +42,7 @@ public final class jo0 extends ftc {
         float f;
         mo0 mo0Var = this.h0;
         jo0 jo0Var = mo0Var.h1;
-        int u0 = eyb.u0(eyb.b5, this.f0);
+        int u0 = gyb.u0(gyb.b5, this.f0);
         Paint paint = this.a0;
         paint.setColor(u0);
         if (!this.b0) {
@@ -55,8 +55,8 @@ public final class jo0 extends ftc {
         int i = -bm.M(16.0f);
         jp0 jp0Var = this.g0;
         int M = bm.M(10.0f) + Math.max(i, jp0Var.j2 - (jp0Var.k1.getVisibility() == 0 ? bm.M(16.0f) + bm.m : 0));
-        sba sbaVar = this.e0;
-        int max = Math.max(0, sbaVar.k2 - (sbaVar.d2.c == 1.0f ? bm.m : 0));
+        uba ubaVar = this.e0;
+        int max = Math.max(0, ubaVar.k2 - (ubaVar.d2.c == 1.0f ? bm.m : 0));
         float abs = Math.abs(M - max);
         if (jo0Var.getCurrentPosition() == 0) {
             float positionAnimated = jo0Var.getPositionAnimated() * abs;
@@ -78,7 +78,7 @@ public final class jo0 extends ftc {
         canvas.restore();
     }
 
-    @Override // ftc
+    @Override // htc
     public final float getAvailableTranslationX() {
         return (this.d0 || this.h0.j1) ? getMeasuredWidth() : super.getAvailableTranslationX();
     }
@@ -96,13 +96,13 @@ public final class jo0 extends ftc {
         }
     }
 
-    @Override // ftc
+    @Override // htc
     public final void t() {
         this.b0 = false;
         this.h0.h1.invalidate();
     }
 
-    @Override // ftc
+    @Override // htc
     public final void w(boolean z) {
         mo0 mo0Var = this.h0;
         jo0 jo0Var = mo0Var.h1;

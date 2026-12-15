@@ -8,9 +8,9 @@ import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class rk3 extends vg9 {
+public final class rk3 extends xg9 {
     public boolean a;
     public final /* synthetic */ nm3 b;
     public final /* synthetic */ om3 c;
@@ -20,7 +20,7 @@ public final class rk3 extends vg9 {
         this.b = nm3Var;
     }
 
-    @Override // vg9
+    @Override // xg9
     public final void a(RecyclerView recyclerView, int i) {
         boolean z;
         om3 om3Var = this.c;
@@ -67,7 +67,7 @@ public final class rk3 extends vg9 {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r10v4, types: [boolean] */
-    @Override // vg9
+    @Override // xg9
     public final void b(RecyclerView recyclerView, int i, int i2) {
         tt3 tt3Var;
         km3 km3Var;
@@ -84,14 +84,14 @@ public final class rk3 extends vg9 {
         if (!arrayList2.isEmpty()) {
             int size = arrayList2.size();
             for (int i4 = 0; i4 < size; i4++) {
-                View view = ((fh9) arrayList2.get(i4)).a;
+                View view = ((hh9) arrayList2.get(i4)).a;
                 view.setTranslationY(view.getTranslationY() + i3);
             }
         }
         if (!arrayList.isEmpty()) {
             int size2 = arrayList.size();
             for (int i5 = 0; i5 < size2; i5++) {
-                View view2 = ((fh9) arrayList.get(i5)).a;
+                View view2 = ((hh9) arrayList.get(i5)).a;
                 view2.setTranslationY(view2.getTranslationY() + i3);
             }
         }
@@ -116,7 +116,7 @@ public final class rk3 extends vg9 {
             view3.invalidate();
         }
         if (om3Var.T0 != 10 && this.a && recyclerView.getChildCount() > 0 && i7 != -1) {
-            fh9 M = recyclerView.M(i7);
+            hh9 M = recyclerView.M(i7);
             if (!om3Var.y3() || (M != null && M.b() >= 0)) {
                 int top = M != null ? M.a.getTop() : 0;
                 int i9 = om3Var.a2;

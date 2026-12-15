@@ -4,31 +4,107 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class wsc extends AnimatorListenerAdapter {
-    public boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ ftc d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ htc b;
 
-    public wsc(ftc ftcVar, View view, float f) {
-        this.d = ftcVar;
-        this.b = view;
-        this.c = f;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        super.onAnimationCancel(animator);
-        this.a = true;
+    public /* synthetic */ wsc(htc htcVar, byte b) {
+        this.a = b;
+        this.b = htcVar;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        if (this.a) {
-            return;
+        byte b = this.a;
+        htc htcVar = this.b;
+        switch (b) {
+            case 0:
+                View[] viewArr = htcVar.e;
+                View[] viewArr2 = htcVar.e;
+                if (viewArr[1] != null) {
+                    htcVar.G();
+                    htcVar.h.put(htcVar.f[1], viewArr2[1]);
+                    htcVar.removeView(viewArr2[1]);
+                    htcVar.F(viewArr2[0], 0.0f);
+                    viewArr2[1] = null;
+                }
+                htcVar.T = null;
+                htcVar.x(true);
+                xsc xscVar = htcVar.N;
+                if (xscVar != null) {
+                    xscVar.w.invalidate();
+                    htcVar.N.w.m1();
+                    htcVar.N.invalidate();
+                }
+                htcVar.t();
+                htcVar.K.e();
+                break;
+            case 1:
+                htcVar.x = null;
+                View[] viewArr3 = htcVar.e;
+                if (viewArr3[1] != null) {
+                    if (!htcVar.G) {
+                        htcVar.G();
+                    }
+                    htcVar.h.put(htcVar.f[1], viewArr3[1]);
+                    htcVar.removeView(viewArr3[1]);
+                    viewArr3[1].setVisibility(8);
+                    viewArr3[1] = null;
+                }
+                htcVar.y = false;
+                htcVar.J = false;
+                xsc xscVar2 = htcVar.N;
+                if (xscVar2 != null) {
+                    xscVar2.setEnabled(true);
+                }
+                htcVar.x(false);
+                htcVar.t();
+                htcVar.K.e();
+                break;
+            case 2:
+                htcVar.x = null;
+                View[] viewArr4 = htcVar.e;
+                View view = viewArr4[1];
+                if (view != null) {
+                    htcVar.removeView(view);
+                    viewArr4[1] = null;
+                }
+                htcVar.y = false;
+                xsc xscVar3 = htcVar.N;
+                if (xscVar3 != null) {
+                    xscVar3.setEnabled(true);
+                    xsc xscVar4 = htcVar.N;
+                    xscVar4.K = false;
+                    xscVar4.a = 1.0f;
+                    xscVar4.w.m1();
+                    htcVar.N.invalidate();
+                    break;
+                }
+                break;
+            default:
+                htcVar.x = null;
+                View[] viewArr5 = htcVar.e;
+                if (viewArr5[1] != null) {
+                    if (!htcVar.G) {
+                        htcVar.G();
+                    }
+                    htcVar.h.put(htcVar.f[1], viewArr5[1]);
+                    htcVar.removeView(viewArr5[1]);
+                    viewArr5[1].setVisibility(8);
+                    viewArr5[1] = null;
+                }
+                htcVar.y = false;
+                htcVar.J = false;
+                xsc xscVar5 = htcVar.N;
+                if (xscVar5 != null) {
+                    xscVar5.setEnabled(true);
+                }
+                htcVar.x(false);
+                htcVar.t();
+                htcVar.K.e();
+                break;
         }
-        this.d.F(this.b, this.c);
     }
 }

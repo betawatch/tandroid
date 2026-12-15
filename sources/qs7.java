@@ -1,170 +1,147 @@
 // default package
 
-import android.app.NotificationChannel;
-import android.graphics.Bitmap;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.graphics.fonts.Font;
+import android.util.Pair;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.PeerConnectionFactory;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qs7 implements wm0, vd, mg3, rva, sva, i48, yt5, ly7, wz7, NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class qs7 implements Comparator {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ qs7(byte b) {
         this.a = b;
     }
 
-    public static /* bridge */ /* synthetic */ NotificationChannel e(Object obj) {
-        return (NotificationChannel) obj;
-    }
-
-    public static /* bridge */ /* synthetic */ Font g(Object obj) {
-        return (Font) obj;
-    }
-
-    @Override // i48
-    public final Typeface a() {
-        switch (this.a) {
-            case 17:
-                return bm.q1("fonts/rmedium.ttf");
-            case 18:
-                return bm.q1("fonts/rmediumitalic.ttf");
-            case 19:
-                return Typeface.create("serif", 1);
-            case 20:
-                return bm.q1("fonts/rcondensedbold.ttf");
-            case 21:
-                return bm.q1("fonts/rmono.ttf");
-            default:
-                return bm.q1("fonts/mw_bold.ttf");
-        }
-    }
-
-    @Override // sva
-    public final void b(Object obj, float f) {
-        y28 y28Var = (y28) obj;
-        switch (this.a) {
-            case 11:
-                y28Var.f = f;
-                if (!y28Var.E || y28Var.G) {
-                    y28Var.c.setStrokeWidth(bm.U1(y28Var.w, y28Var.x, f));
-                    y28Var.f();
-                }
-                y28Var.invalidate();
-                break;
-            case 12:
-            default:
-                y28Var.s = f;
-                y28Var.f();
-                break;
-            case 13:
-                y28Var.n = f;
-                if (!y28Var.E || y28Var.G) {
-                    y28Var.f();
-                }
-                y28Var.invalidate();
-                break;
-        }
-    }
-
-    @Override // ly7
-    public final String c(int i) {
-        return i == 0 ? ii6.M0(2131753785, null) : i == 1 ? ii6.a0("AutoLockInTime", null, 2131753784, ii6.G(1, "Minutes", new Object[0])) : i == 2 ? ii6.a0("AutoLockInTime", null, 2131753784, ii6.G(5, "Minutes", new Object[0])) : i == 3 ? ii6.a0("AutoLockInTime", null, 2131753784, ii6.G(1, "Hours", new Object[0])) : i == 4 ? ii6.a0("AutoLockInTime", null, 2131753784, ii6.G(5, "Hours", new Object[0])) : "";
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Long lambda$getNativePeerConnectionFactory$13;
-        lambda$getNativePeerConnectionFactory$13 = PeerConnectionFactory.lambda$getNativePeerConnectionFactory$13(j);
-        return lambda$getNativePeerConnectionFactory$13;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        PeerConnection.lambda$dispose$48(j);
-    }
-
-    @Override // rva
-    public final float get(Object obj) {
-        y28 y28Var = (y28) obj;
-        switch (this.a) {
-            case 10:
-                return y28Var.f;
-            case 11:
-            default:
-                return y28Var.s;
-            case 12:
-                return y28Var.n;
-        }
-    }
-
-    @Override // wm0
-    public final int m(ayb aybVar, boolean z) {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
         switch (this.a) {
             case 0:
-                boolean e = ze6.e(262144);
-                float f = 0.85f;
-                if (z) {
-                    if (!e) {
-                        f = 0.76f;
-                    }
-                } else if (e) {
-                    f = 0.9f;
+                return Integer.compare(((db7) obj).f1(), ((db7) obj2).f1());
+            case 1:
+                return Integer.compare(((View) obj).getTop(), ((View) obj2).getTop());
+            case 2:
+                long j = ilc.h(((Integer) obj).intValue()).Z;
+                long j2 = ilc.h(((Integer) obj2).intValue()).Z;
+                if (j > j2) {
+                    return 1;
                 }
-                return s4e.m(f, eyb.u0(eyb.X5, aybVar), eyb.u0(eyb.Il, aybVar));
-            default:
-                Bitmap bitmap = j89.a;
-                return (((int) jo4.A(nsd.b[3], 255.0f, 100.0f, 0.5f)) << 24) | 16777215;
-        }
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        switch (this.a) {
+                return j < j2 ? -1 : 0;
+            case 3:
+                return ((TL_account.TL_businessWeeklyOpen) obj).start_minute - ((TL_account.TL_businessWeeklyOpen) obj2).start_minute;
+            case 4:
+                return ((Integer) obj2).intValue() - ((Integer) obj).intValue();
+            case 5:
+                int i1 = u98.i1((String) obj);
+                int i12 = u98.i1((String) obj2);
+                if (i1 < i12) {
+                    return -1;
+                }
+                return i1 > i12 ? 1 : 0;
+            case 6:
+                int i13 = u98.i1((String) obj);
+                int i14 = u98.i1((String) obj2);
+                if (i13 < i14) {
+                    return -1;
+                }
+                return i13 > i14 ? 1 : 0;
             case 7:
-                deVar.dismiss();
-                break;
-            default:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(new k1d());
-                    break;
+                Drawable[] drawableArr = PhotoViewer.f9;
+                return ((db7) obj).f1() - ((db7) obj2).f1();
+            case 8:
+                float f = ((pr8) obj).a;
+                float f2 = ((pr8) obj2).a;
+                if (f > f2) {
+                    return -1;
                 }
-                break;
+                return f < f2 ? 1 : 0;
+            case 9:
+                return (int) ((((bv8) obj).a * 100.0f) - (((bv8) obj2).a * 100.0f));
+            case 10:
+                return (int) (((View) obj).getY() - ((View) obj2).getY());
+            case 11:
+                int i = obj instanceof l19 ? ((l19) obj).g : obj instanceof aj7 ? ((aj7) obj).d : 0;
+                int i2 = obj2 instanceof l19 ? ((l19) obj2).g : obj2 instanceof aj7 ? ((aj7) obj2).d : 0;
+                if (i < i2) {
+                    return -1;
+                }
+                return i > i2 ? 1 : 0;
+            case 12:
+                return Float.compare(((n39) obj).s, ((n39) obj2).s);
+            case 13:
+                int i3 = ProfileStoriesView.t0;
+                return (int) (((q49) obj2).i - ((q49) obj).i);
+            case 14:
+                return Long.compare(((ioa) obj).b, ((ioa) obj2).b);
+            case 15:
+                return ((fa9) obj).c - ((fa9) obj2).c;
+            case 16:
+                return (int) (be9.j((TLObject) obj) - be9.j((TLObject) obj2));
+            case 17:
+                return Float.compare(((cg9) obj).a, ((cg9) obj2).a);
+            case 18:
+                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+                TL_stars.StarGift starGift2 = (TL_stars.StarGift) obj2;
+                boolean z = starGift.is_new;
+                return z != starGift2.is_new ? !z ? 1 : -1 : Long.compare(starGift2.id, starGift.id);
+            case 19:
+                return ((ys9) obj).d - ((ys9) obj2).d;
+            case 20:
+                return ((m2a) obj2).c() - ((m2a) obj).c();
+            case 21:
+                return ((m2a) obj).k - ((m2a) obj2).k;
+            case 22:
+                return ((m2a) obj2).c() - ((m2a) obj).c();
+            case 23:
+                int i4 = ((q4a) obj).b;
+                int i5 = ((q4a) obj2).b;
+                if (i4 < i5) {
+                    return 1;
+                }
+                return i4 > i5 ? -1 : 0;
+            case 24:
+                return bm.A(((TLRPC.Message) obj).seq_out, ((TLRPC.Message) obj2).seq_out);
+            case 25:
+                int i6 = ((u6a) obj).b.out_seq_no;
+                int i7 = ((u6a) obj2).b.out_seq_no;
+                if (i6 > i7) {
+                    return 1;
+                }
+                return i6 < i7 ? -1 : 0;
+            case 26:
+                Pair pair = (Pair) obj;
+                Pair pair2 = (Pair) obj2;
+                if (((Float) pair.first).floatValue() > ((Float) pair2.first).floatValue()) {
+                    return 1;
+                }
+                return ((Float) pair2.first).floatValue() > ((Float) pair.first).floatValue() ? -1 : 0;
+            case 27:
+                Pair pair3 = (Pair) obj;
+                Pair pair4 = (Pair) obj2;
+                if (((Float) pair3.first).floatValue() > ((Float) pair4.first).floatValue()) {
+                    return 1;
+                }
+                return ((Float) pair4.first).floatValue() > ((Float) pair3.first).floatValue() ? -1 : 0;
+            case 28:
+                return ((q90) ((t13) obj)).a.compareTo(((q90) ((t13) obj2)).a);
+            default:
+                long j3 = ilc.h(((Integer) obj).intValue()).Z;
+                long j4 = ilc.h(((Integer) obj2).intValue()).Z;
+                if (j3 > j4) {
+                    return 1;
+                }
+                return j3 < j4 ? -1 : 0;
         }
     }
 
-    @Override // wz7
-    public final pdd r1(View view, pdd pddVar) {
-        return pdd.b;
-    }
-
-    @Override // yt5
-    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        eb9 y;
-        if (!z || z2 || (y = imageReceiver.y()) == null) {
-            return;
-        }
-        y.start();
-    }
-
-    @Override // mg3
-    public final void d(b69 b69Var) {
-    }
-
-    @Override // yt5
-    public final void q(ImageReceiver imageReceiver) {
-    }
-
-    @Override // yt5
-    public final void x(int i, Drawable drawable) {
+    public /* synthetic */ qs7(Object obj, byte b) {
+        this.a = b;
     }
 }

@@ -1,22 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public enum wge implements t3f {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
+public final class wge extends h3f {
+    private static final wge zzg;
+    private static volatile xbf zzh;
+    private int zzc;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    wge(int i) {
-        this.a = i;
+    static {
+        wge wgeVar = new wge();
+        zzg = wgeVar;
+        h3f.g(wge.class, wgeVar);
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + wge.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, xbf] */
+    @Override // h3f
+    public final Object d(int i) {
+        xbf xbfVar;
+        switch (gie.a[i - 1]) {
+            case 1:
+                return new wge();
+            case 2:
+                return new uge(zzg);
+            case 3:
+                return new mcf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဈ\u0002", new Object[]{"zzc", "zzd", wie.h, "zze", wie.i, "zzf"});
+            case 4:
+                return zzg;
+            case 5:
+                xbf xbfVar2 = zzh;
+                if (xbfVar2 != null) {
+                    return xbfVar2;
+                }
+                synchronized (wge.class) {
+                    xbf xbfVar3 = zzh;
+                    xbfVar = xbfVar3;
+                    if (xbfVar3 == null) {
+                        ?? c3fVar = new c3f();
+                        zzh = c3fVar;
+                        xbfVar = c3fVar;
+                    }
+                }
+                return xbfVar;
+            case 6:
+                return (byte) 1;
+            default:
+                bbd.b();
+            case 7:
+                return null;
+        }
     }
 }

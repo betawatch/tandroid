@@ -1,133 +1,27 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class f3f extends ite {
-    private static Map<Object, f3f> zzd = new ConcurrentHashMap();
-    protected iff zzb;
-    private int zzc;
-
-    public f3f() {
-        this.zza = 0;
-        this.zzb = iff.f;
-        this.zzc = -1;
-    }
-
-    public static Object e(Method method, f3f f3fVar, Object... objArr) {
-        try {
-            return method.invoke(f3fVar, objArr);
-        } catch (IllegalAccessException e) {
-            pfc.h("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
-            }
-            if (cause instanceof Error) {
-                throw ((Error) cause);
-            }
-            pfc.h("Unexpected exception thrown by generated accessor method.", cause);
-            return null;
-        }
-    }
-
-    public static f3f f(Class cls) {
-        f3f f3fVar = zzd.get(cls);
-        if (f3fVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                f3fVar = zzd.get(cls);
-            } catch (ClassNotFoundException e) {
-                wu3.f("Class initialization cannot fail.", e);
-                return null;
-            }
-        }
-        if (f3fVar != null) {
-            return f3fVar;
-        }
-        try {
-            f3f f3fVar2 = (f3f) ((f3f) bgf.a.allocateInstance(cls)).d(6);
-            if (f3fVar2 != null) {
-                zzd.put(cls, f3fVar2);
-                return f3fVar2;
-            }
-            trb.a();
-            return null;
-        } catch (InstantiationException e2) {
-            kja.l(e2);
-            return null;
-        }
-    }
-
-    public static void g(Class cls, f3f f3fVar) {
-        zzd.put(cls, f3fVar);
-    }
-
-    /* JADX WARN: Type inference failed for: r0v0, types: [o3f, r4f] */
-    public static r4f i() {
-        return o3f.d;
-    }
-
-    @Override // ite
-    public final void b(int i) {
-        this.zzc = i;
-    }
-
-    @Override // ite
-    public final int c() {
-        return this.zzc;
-    }
-
-    public abstract Object d(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        xbf xbfVar = xbf.c;
-        xbfVar.getClass();
-        return xbfVar.a(getClass()).f(this, (f3f) obj);
-    }
-
-    public final int h() {
-        int i = this.zzc;
-        if (i != -1) {
-            return i;
-        }
-        xbf xbfVar = xbf.c;
-        xbfVar.getClass();
-        int zzb = xbfVar.a(getClass()).zzb(this);
-        this.zzc = zzb;
-        return zzb;
-    }
-
-    public final int hashCode() {
-        int i = this.zza;
-        if (i != 0) {
-            return i;
-        }
-        xbf xbfVar = xbf.c;
-        xbfVar.getClass();
-        int g = xbfVar.a(getClass()).g(this);
-        this.zza = g;
-        return g;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        k0e.c(this, sb, 0);
-        return sb.toString();
+public abstract class f3f {
+    public static y56 a() {
+        x56 x56Var = (x56) cn7.c().a(x56.class);
+        zle zleVar = x56Var.b;
+        zleVar.getClass();
+        ndf ndfVar = x56Var.a;
+        y56 y56Var = new y56(zleVar, ndfVar, (Executor) x56Var.c.a.get());
+        s9d s9dVar = new s9d();
+        s9dVar.c = y56Var.f;
+        dyd dydVar = new dyd((byte) 9);
+        dydVar.c = y56.e();
+        s9dVar.d = new b4f(dydVar);
+        oy oyVar = new oy(s9dVar, 1);
+        Task task = ndfVar.e;
+        n4c.c(1, new re1(ndfVar, oyVar, dxe.c, task.isSuccessful() ? (String) task.getResult() : n96.c.a(ndfVar.g), (byte) 3));
+        ((AtomicInteger) ((zle) y56Var.d.get()).b).incrementAndGet();
+        return y56Var;
     }
 }

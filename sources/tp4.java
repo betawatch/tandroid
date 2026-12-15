@@ -7,7 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class tp4 extends ViewGroup {
     public final /* synthetic */ up4 a;
@@ -22,15 +22,15 @@ public final class tp4 extends ViewGroup {
     public final void dispatchDraw(Canvas canvas) {
         up4 up4Var = this.a;
         boolean z = up4Var.d;
-        if (z && eyb.e3 != null) {
+        if (z && gyb.e3 != null) {
             int M = z ? bm.M(3.0f) : 0;
-            eyb.e3.setAlpha(sv7.d4);
-            eyb.e3.setBounds(M - bm.M(2.0f), M - bm.M(1.0f), bm.M(2.0f) + (up4Var.A - M), bm.M(2.0f) + (up4Var.B - M));
-            eyb.e3.draw(canvas);
-            Paint paint = eyb.Q1;
+            gyb.e3.setAlpha(uv7.d4);
+            gyb.e3.setBounds(M - bm.M(2.0f), M - bm.M(1.0f), bm.M(2.0f) + (up4Var.A - M), bm.M(2.0f) + (up4Var.B - M));
+            gyb.e3.draw(canvas);
+            Paint paint = gyb.Q1;
             if (paint != null) {
-                paint.setColor(eyb.v0(null, eyb.la, false));
-                canvas.drawCircle(up4Var.A / 2.0f, up4Var.B / 2.0f, ((r2 - (M << 1)) / 2.0f) - bm.M(0.5f), eyb.Q1);
+                paint.setColor(gyb.v0(null, gyb.la, false));
+                canvas.drawCircle(up4Var.A / 2.0f, up4Var.B / 2.0f, ((r2 - (M << 1)) / 2.0f) - bm.M(0.5f), gyb.Q1);
             }
         }
         super.dispatchDraw(canvas);

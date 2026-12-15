@@ -62,9 +62,9 @@ import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public class b32 extends hz implements ov7, qy0, qb4 {
+public class b32 extends hz implements qv7, qy0, qb4 {
     public final jo A0;
     public i52 A1;
     public boolean A2;
@@ -82,7 +82,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     public p1 C4;
     public final sc D0;
     public boolean D1;
-    public final ob6 D2;
+    public final qb6 D2;
     public boolean D3;
     public boolean D4;
     public final ImageView E0;
@@ -104,17 +104,17 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     public p22 H1;
     public boolean H2;
     public int H3;
-    public final b45 H4;
+    public final d45 H4;
     public boolean I0;
     public p22 I1;
     public final jo I2;
     public int I3;
-    public final e55 I4;
+    public final g55 I4;
     public int J0;
     public final rm0 J1;
     public float J2;
     public RecyclerView J3;
-    public final j55 J4;
+    public final l55 J4;
     public c K0;
     public final rm0 K1;
     public int K2;
@@ -122,7 +122,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     public final tm0 K4;
     public int L0;
     public final x12 L1;
-    public bb7 L2;
+    public db7 L2;
     public boolean L3;
     public final jc0 L4;
     public int M0;
@@ -146,15 +146,15 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     public final v12 Q1;
     public boolean Q2;
     public final h22 Q3;
-    public hu5 R0;
+    public ju5 R0;
     public final d22 R1;
     public boolean R2;
-    public nza R3;
+    public pza R3;
     public boolean S0;
     public final TextPaint S1;
     public boolean S2;
     public AnimatorSet S3;
-    public final u78 T0;
+    public final w78 T0;
     public final RectF T1;
     public boolean T2;
     public ip1 T3;
@@ -162,7 +162,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     public final Paint U1;
     public boolean U2;
     public ValueAnimator U3;
-    public ju5 V0;
+    public lu5 V0;
     public AnimatorSet V1;
     public boolean V2;
     public int V3;
@@ -190,11 +190,11 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     public boolean b2;
     public ValueAnimator b3;
     public final wy b4;
-    public final s45 c1;
+    public final u45 c1;
     public boolean c2;
     public int c3;
     public boolean c4;
-    public final s45 d1;
+    public final u45 d1;
     public boolean d2;
     public v22 d3;
     public final Paint d4;
@@ -211,7 +211,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     public boolean g3;
     public float g4;
     public boolean h1;
-    public final cva h2;
+    public final eva h2;
     public final boolean h3;
     public final on0 h4;
     public float i1;
@@ -223,23 +223,23 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     public final ArrayList j3;
     public p22 j4;
     public final e k1;
-    public lva k2;
+    public nva k2;
     public final Rect k3;
     public CharSequence k4;
     public final boolean l1;
-    public final jva l2;
+    public final lva l2;
     public boolean l3;
     public Runnable l4;
     public wy1 m1;
-    public final jva m2;
+    public final lva m2;
     public int m3;
     public byte m4;
     public vy0 n1;
-    public final jva n2;
+    public final lva n2;
     public final ArrayList n3;
     public int n4;
     public boolean o1;
-    public final jva o2;
+    public final lva o2;
     public final x22 o3;
     public final RectF o4;
     public final ChatAttachAlertPhotoLayout p1;
@@ -251,7 +251,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     public boolean q3;
     public boolean q4;
     public l32 r1;
-    public final ao7 r2;
+    public final co7 r2;
     public boolean r3;
     public float r4;
     public final on0 s0;
@@ -261,7 +261,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     public boolean s4;
     public final on0 t0;
     public v82 t1;
-    public vm5 t2;
+    public xm5 t2;
     public final es0 t3;
     public boolean t4;
     public final on0 u0;
@@ -284,7 +284,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     public boolean x2;
     public int x3;
     public boolean x4;
-    public final xj9 y0;
+    public final zj9 y0;
     public a92 y1;
     public final k22 y2;
     public boolean y3;
@@ -295,14 +295,14 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     public float z3;
     public double[] z4;
 
-    public b32(Context context, e eVar, boolean z, boolean z2, boolean z3, final ayb aybVar) {
-        super(context, aybVar);
-        e55 e55Var;
+    public b32(Context context, e eVar, boolean z, boolean z2, boolean z3, final cyb cybVar) {
+        super(context, cybVar);
+        g55 g55Var;
         tm0 tm0Var;
         tm0 tm0Var2;
-        n55 n55Var;
-        n55 n55Var2;
-        b45 b45Var;
+        p55 p55Var;
+        p55 p55Var2;
+        d45 d45Var;
         int i;
         int i2;
         f73 f73Var = f73.h;
@@ -312,8 +312,8 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         this.v0 = new on0(3, this, f73Var, 380L, false);
         this.w0 = new on0(4, this, f73Var, 380L, true);
         this.x0 = new on0(5, this, f73Var, 320L, false);
-        xj9 xj9Var = new xj9(new e12(this, (byte) 1), f73Var, 380L);
-        this.y0 = xj9Var;
+        zj9 zj9Var = new zj9(new e12(this, (byte) 1), f73Var, 380L);
+        this.y0 = zj9Var;
         this.N0 = false;
         this.O0 = false;
         this.P0 = false;
@@ -333,11 +333,11 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         this.U1 = new Paint(1);
         this.d2 = true;
         this.e2 = 1.0f;
-        zv9 zv9Var = new zv9((Object) this, (byte) 21);
+        bw9 bw9Var = new bw9((Object) this, (byte) 21);
         this.j2 = true;
         this.F2 = false;
         this.H2 = false;
-        int i3 = glc.t0;
+        int i3 = ilc.t0;
         this.N2 = i3;
         this.O2 = true;
         this.P2 = true;
@@ -360,7 +360,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         this.o3 = new x22();
         this.t3 = new es0(this, (byte) 4);
         this.z3 = 1.0f;
-        ckd ckdVar = new ckd(this);
+        ekd ekdVar = new ekd(this);
         this.K3 = new y(this, (byte) 16);
         this.M3 = new int[2];
         this.N3 = new int[2];
@@ -380,59 +380,59 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         this.u4 = false;
         this.D4 = false;
         this.F4 = false;
-        j55 j55Var = new j55();
-        this.J4 = j55Var;
-        j55Var.a(eyb.u0(eyb.X5, this.a));
-        this.e.G.add(new k45(j55Var, new e12(this, (byte) 10)));
-        if (Build.VERSION.SDK_INT < 31 || !hoa.f()) {
+        l55 l55Var = new l55();
+        this.J4 = l55Var;
+        l55Var.a(gyb.u0(gyb.X5, this.a));
+        this.e.G.add(new m45(l55Var, new e12(this, (byte) 10)));
+        if (Build.VERSION.SDK_INT < 31 || !joa.f()) {
             this.H4 = null;
-            e55Var = l55.a;
-            this.I4 = e55Var;
-            tm0Var = new tm0(j55Var, j55Var, j55Var);
+            g55Var = n55.a;
+            this.I4 = g55Var;
+            tm0Var = new tm0(l55Var, l55Var, l55Var);
             this.K4 = tm0Var;
-            tm0Var2 = new tm0(j55Var, j55Var, j55Var);
-            n55Var = null;
-            n55Var2 = null;
-            b45Var = null;
+            tm0Var2 = new tm0(l55Var, l55Var, l55Var);
+            p55Var = null;
+            p55Var2 = null;
+            d45Var = null;
         } else {
-            b45 b45Var2 = new b45();
-            this.H4 = b45Var2;
-            n55 n55Var3 = new n55(j55Var);
-            n55Var3.f = j55Var;
-            n55Var3.h = b45Var2.d(2);
-            n55Var = new n55(null);
-            n55Var.f = j55Var;
-            n55Var.h = b45Var2.d(3);
-            e55Var = b45Var2.d(1);
-            this.I4 = e55Var;
-            tm0Var = new tm0(n55Var3, n55Var, j55Var);
+            d45 d45Var2 = new d45();
+            this.H4 = d45Var2;
+            p55 p55Var3 = new p55(l55Var);
+            p55Var3.f = l55Var;
+            p55Var3.h = d45Var2.d(2);
+            p55Var = new p55(null);
+            p55Var.f = l55Var;
+            p55Var.h = d45Var2.d(3);
+            g55Var = d45Var2.d(1);
+            this.I4 = g55Var;
+            tm0Var = new tm0(p55Var3, p55Var, l55Var);
             this.K4 = tm0Var;
             tm0Var.k = true;
-            int M = ze6.e(262144) ? bm.M(8.0f) : bm.M(48.0f);
+            int M = bf6.e(262144) ? bm.M(8.0f) : bm.M(48.0f);
             tm0Var.d = M;
             tm0Var.e = M;
-            tm0 tm0Var3 = new tm0(n55Var, n55Var, j55Var);
-            b45Var = b45Var2;
+            tm0 tm0Var3 = new tm0(p55Var, p55Var, l55Var);
+            d45Var = d45Var2;
             tm0Var3.k = true;
             int M2 = bm.M(48.0f);
             tm0Var3.d = M2;
             tm0Var3.e = M2;
             tm0Var2 = tm0Var3;
-            n55Var2 = n55Var3;
+            p55Var2 = p55Var3;
         }
-        e55 e55Var2 = e55Var;
+        g55 g55Var2 = g55Var;
         this.L4 = new jc0(this, (byte) 4);
         this.b4 = new wy(this.s, this.r);
-        this.f4 = eyb.u0(eyb.b5, this.a);
+        this.f4 = gyb.u0(gyb.b5, this.a);
         this.h3 = z;
         this.l1 = (eVar instanceof gw1) && eVar.isInBubbleMode();
         this.F = new OvershootInterpolator(0.7f);
         this.k1 = eVar;
         this.x = this;
-        sv7.f(i3).b(this, sv7.V0);
-        sv7.f(i3).b(this, sv7.b5);
-        sv7.f(i3).b(this, sv7.k5);
-        sv7.f(i3).b(this, sv7.H1);
+        uv7.f(i3).b(this, uv7.V0);
+        uv7.f(i3).b(this, uv7.b5);
+        uv7.f(i3).b(this, uv7.k5);
+        uv7.f(i3).b(this, uv7.H1);
         arrayList.add(rect);
         k22 k22Var = new k22(this, context);
         this.y2 = k22Var;
@@ -445,56 +445,56 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         k22 k22Var2 = this.d;
         int i4 = this.w;
         k22Var2.setPadding(i4, 0, i4, 0);
-        a aVar = new a(context, aybVar);
+        a aVar = new a(context, cybVar);
         this.g2 = aVar;
         aVar.d1 = true;
         aVar.setForcedMenuWidth(bm.M(46.0f));
         aVar.setBackButtonDrawable(new pe0(false));
-        int i5 = eyb.d5;
-        gzb.l(aVar, 1, i5, aybVar);
+        int i5 = gyb.d5;
+        izb.l(aVar, 1, i5, cybVar);
         tm0 tm0Var4 = tm0Var2;
-        int i6 = eyb.C5;
-        gzb.l(aVar, 3, i6, aybVar);
-        gzb.l(aVar, 5, i5, aybVar);
+        int i6 = gyb.C5;
+        izb.l(aVar, 3, i6, cybVar);
+        izb.l(aVar, 5, i5, cybVar);
         aVar.setOccupyStatusBar(true);
         aVar.setActionBarMenuOnItemClick(new m22(this, (byte) 0));
-        cva cvaVar = new cva(context, aybVar);
-        this.h2 = cvaVar;
+        eva evaVar = new eva(context, cybVar);
+        this.h2 = evaVar;
         tm0 tm0Var5 = tm0Var;
-        cvaVar.setBackButtonDrawable(new pe0(false));
-        cvaVar.setTitleGlass(true);
-        cvaVar.setAlpha(0.0f);
-        cvaVar.setVisibility(4);
-        cvaVar.setMenuOverlayProvider(new gh0(this, (byte) 1));
-        this.i2 = new v52(aVar, cvaVar, zv9Var);
-        cvaVar.setActionBarMenuOnItemClick(new m22(this, (byte) 1));
-        jva a = cvaVar.D().a(-100, R.drawable.ic_ab_other);
+        evaVar.setBackButtonDrawable(new pe0(false));
+        evaVar.setTitleGlass(true);
+        evaVar.setAlpha(0.0f);
+        evaVar.setVisibility(4);
+        evaVar.setMenuOverlayProvider(new gh0(this, (byte) 1));
+        this.i2 = new v52(aVar, evaVar, bw9Var);
+        evaVar.setActionBarMenuOnItemClick(new m22(this, (byte) 1));
+        lva a = evaVar.D().a(-100, R.drawable.ic_ab_other);
         this.l2 = a;
-        a.setContentDescription(ii6.M0(2131754834, null));
+        a.setContentDescription(ki6.M0(2131754834, null));
         a.Y(false, false);
-        iva menu = cvaVar.getMenu();
-        ao7 ao7Var = new ao7();
-        this.r2 = ao7Var;
+        kva menu = evaVar.getMenu();
+        co7 co7Var = new co7();
+        this.r2 = co7Var;
         menu.getClass();
-        jva b2 = menu.b(-101, 0, null, ao7Var, bm.M(48.0f), null);
+        lva b2 = menu.b(-101, 0, null, co7Var, bm.M(48.0f), null);
         this.m2 = b2;
-        b2.setContentDescription(ii6.M0(2131754834, null));
+        b2.setContentDescription(ki6.M0(2131754834, null));
         b2.Y(false, false);
-        jva a2 = cvaVar.getMenu().a(-102, R.drawable.outline_header_search);
+        lva a2 = evaVar.getMenu().a(-102, R.drawable.outline_header_search);
         this.n2 = a2;
-        a2.setContentDescription(ii6.M0(2131745476, null));
+        a2.setContentDescription(ki6.M0(2131745476, null));
         a2.Y(false, false);
-        jva a3 = cvaVar.getMenu().a(-103, R.drawable.ic_ab_other);
+        lva a3 = evaVar.getMenu().a(-103, R.drawable.ic_ab_other);
         this.o2 = a3;
-        a3.setContentDescription(ii6.M0(2131754834, null));
+        a3.setContentDescription(ki6.M0(2131754834, null));
         a3.Y(false, false);
         v1();
-        n55 n55Var4 = n55Var;
-        t7 t7Var = new t7(context, null, 0, eyb.u0(i5, this.a), false, aybVar);
+        p55 p55Var4 = p55Var;
+        t7 t7Var = new t7(context, null, 0, gyb.u0(i5, this.a), false, cybVar);
         this.q2 = t7Var;
         t7Var.setLongClickEnabled(false);
         t7Var.setIcon(R.drawable.ic_ab_other);
-        t7Var.setContentDescription(ii6.M0(2131754834, null));
+        t7Var.setContentDescription(ki6.M0(2131754834, null));
         t7Var.setVisibility(4);
         t7Var.setAlpha(0.0f);
         t7Var.setScaleX(0.6f);
@@ -503,25 +503,25 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         t7Var.setDelegate(new e12(this, (byte) 11));
         t7Var.setAdditionalYOffset(bm.M(72.0f));
         t7Var.setTranslationX(bm.M(1.0f));
-        xv9 c0 = eyb.c0(eyb.u0(i6, this.a), 6, -1);
-        czb M3 = gzb.M(i6);
+        zv9 c0 = gyb.c0(gyb.u0(i6, this.a), 6, -1);
+        ezb M3 = izb.M(i6);
         t7Var.setBackground(c0);
-        gzb.j(t7Var, c0, null, M3, aybVar);
-        t7 t7Var2 = new t7(context, null, 0, eyb.u0(i5, this.a), false, aybVar);
+        izb.j(t7Var, c0, null, M3, cybVar);
+        t7 t7Var2 = new t7(context, null, 0, gyb.u0(i5, this.a), false, cybVar);
         this.s2 = t7Var2;
         t7Var2.setLongClickEnabled(false);
-        t7Var2.setIcon(new ao7());
-        t7Var2.setContentDescription(ii6.M0(2131754834, null));
+        t7Var2.setIcon(new co7());
+        t7Var2.setContentDescription(ki6.M0(2131754834, null));
         t7Var2.setVisibility(8);
         t7Var2.setAlpha(0.0f);
         t7Var2.setScaleX(0.6f);
         t7Var2.setScaleY(0.6f);
         t7Var2.setAdditionalYOffset(bm.M(72.0f));
         t7Var2.setTranslationX(-bm.M(3.0f));
-        xv9 c02 = eyb.c0(eyb.u0(i6, this.a), 6, -1);
-        czb M4 = gzb.M(i6);
+        zv9 c02 = gyb.c0(gyb.u0(i6, this.a), 6, -1);
+        ezb M4 = izb.M(i6);
         t7Var2.setBackground(c02);
-        gzb.j(t7Var2, c02, null, M4, aybVar);
+        izb.j(t7Var2, c02, null, M4, cybVar);
         final byte b3 = 4;
         t7Var2.setOnClickListener(new View.OnClickListener(this) { // from class: i12
             public final /* synthetic */ b32 b;
@@ -572,16 +572,16 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                             HashMap hashMap = ChatAttachAlertPhotoLayout.Y1;
                             if (!hashMap.isEmpty()) {
                                 for (Map.Entry entry : hashMap.entrySet()) {
-                                    if (entry.getValue() instanceof uu6) {
-                                        uu6 uu6Var = (uu6) entry.getValue();
-                                        if (uu6Var.d()) {
-                                            uu6Var.O = Boolean.valueOf(j0);
+                                    if (entry.getValue() instanceof wu6) {
+                                        wu6 wu6Var = (wu6) entry.getValue();
+                                        if (wu6Var.d()) {
+                                            wu6Var.O = Boolean.valueOf(j0);
                                             for (int i7 = 0; i7 < chatAttachAlertPhotoLayout.Q.getChildCount(); i7++) {
                                                 View childAt = chatAttachAlertPhotoLayout.Q.getChildAt(i7);
-                                                if (childAt instanceof ug8) {
-                                                    ug8 ug8Var = (ug8) childAt;
-                                                    if (ug8Var.getPhotoEntry() == uu6Var) {
-                                                        ug8Var.getImageView().invalidate();
+                                                if (childAt instanceof wg8) {
+                                                    wg8 wg8Var = (wg8) childAt;
+                                                    if (wg8Var.getPhotoEntry() == wu6Var) {
+                                                        wg8Var.getImageView().invalidate();
                                                     }
                                                 }
                                             }
@@ -589,26 +589,26 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                                     }
                                 }
                                 SharedPreferences.Editor edit = org.telegram.messenger.a.b.getSharedPreferences("mainconfig", 0).edit();
-                                hoa.e1 = z6;
+                                joa.e1 = z6;
                                 edit.putBoolean("photoLiveDefault", z6).apply();
                                 chatAttachAlertPhotoLayout.Y0();
                             }
                             b32Var.r1(true);
-                            jva jvaVar = b32Var.m2;
-                            cva cvaVar2 = b32Var.h2;
-                            vm5 vm5Var = b32Var.t2;
-                            if (vm5Var != null) {
-                                vm5Var.f(true);
+                            lva lvaVar = b32Var.m2;
+                            eva evaVar2 = b32Var.h2;
+                            xm5 xm5Var = b32Var.t2;
+                            if (xm5Var != null) {
+                                xm5Var.f(true);
                             }
-                            vm5 vm5Var2 = new vm5(b32Var.getContext(), 1);
-                            b32Var.t2 = vm5Var2;
-                            vm5Var2.u(bm.V2(ii6.M0(!j0 ? 2131748550 : 2131748551, null)));
+                            xm5 xm5Var2 = new xm5(b32Var.getContext(), 1);
+                            b32Var.t2 = xm5Var2;
+                            xm5Var2.u(bm.V2(ki6.M0(!j0 ? 2131748550 : 2131748551, null)));
                             b32Var.t2.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-                            b32Var.t2.p(1.0f, -((b32Var.d.getWidth() - ((jvaVar.getWidth() / 2.0f) + (jvaVar.getX() + (cvaVar2.getMenu().getTranslationX() + cvaVar2.getMenu().getX())))) - bm.M(14.0f)));
-                            b32Var.t2.setTranslationY(((cvaVar2.getTranslationY() + b32Var.f3.f) + b32Var.N0()) - bm.M(54.0f));
-                            vm5 vm5Var3 = b32Var.t2;
-                            vm5Var3.r0 = new kz1(b32Var, vm5Var2, (byte) 3);
-                            b32Var.d.addView(vm5Var3, j3f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
+                            b32Var.t2.p(1.0f, -((b32Var.d.getWidth() - ((lvaVar.getWidth() / 2.0f) + (lvaVar.getX() + (evaVar2.getMenu().getTranslationX() + evaVar2.getMenu().getX())))) - bm.M(14.0f)));
+                            b32Var.t2.setTranslationY(((evaVar2.getTranslationY() + b32Var.f3.f) + b32Var.N0()) - bm.M(54.0f));
+                            xm5 xm5Var3 = b32Var.t2;
+                            xm5Var3.r0 = new kz1(b32Var, xm5Var2, (byte) 3);
+                            b32Var.d.addView(xm5Var3, l3f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
                             b32Var.t2.w();
                             break;
                         }
@@ -618,34 +618,34 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         });
         if (eVar != null) {
             i = i5;
-            t7 t7Var3 = new t7(context, null, 0, eyb.u0(i5, this.a), false, aybVar);
+            t7 t7Var3 = new t7(context, null, 0, gyb.u0(i5, this.a), false, cybVar);
             this.u2 = t7Var3;
             t7Var3.setLongClickEnabled(false);
             t7Var3.setIcon(R.drawable.outline_header_search);
-            t7Var3.setContentDescription(ii6.M0(2131745476, null));
+            t7Var3.setContentDescription(ki6.M0(2131745476, null));
             t7Var3.setVisibility(4);
             t7Var3.setAlpha(0.0f);
             t7Var3.setTranslationX(-bm.M(42.0f));
-            xv9 c03 = eyb.c0(eyb.u0(i6, this.a), 6, -1);
-            czb M5 = gzb.M(i6);
+            zv9 c03 = gyb.c0(gyb.u0(i6, this.a), 6, -1);
+            ezb M5 = izb.M(i6);
             t7Var3.setBackground(c03);
-            gzb.j(t7Var3, c03, null, M5, aybVar);
+            izb.j(t7Var3, c03, null, M5, cybVar);
             t7Var3.setOnClickListener(new x6((byte) 2, this, z2));
         } else {
             i = i5;
         }
-        t7 t7Var4 = new t7(context, null, 0, eyb.u0(i, this.a), false, aybVar);
+        t7 t7Var4 = new t7(context, null, 0, gyb.u0(i, this.a), false, cybVar);
         this.w2 = t7Var4;
         t7Var4.setLongClickEnabled(false);
         t7Var4.setIcon(R.drawable.ic_ab_other);
-        t7Var4.setContentDescription(ii6.M0(2131754834, null));
+        t7Var4.setContentDescription(ki6.M0(2131754834, null));
         t7Var4.setVisibility(8);
-        xv9 c04 = eyb.c0(eyb.u0(i6, this.a), 3, -1);
-        czb M6 = gzb.M(i6);
+        zv9 c04 = gyb.c0(gyb.u0(i6, this.a), 3, -1);
+        ezb M6 = izb.M(i6);
         t7Var4.setBackground(c04);
-        gzb.j(t7Var4, c04, null, M6, aybVar);
+        izb.j(t7Var4, c04, null, M6, cybVar);
         final byte b4 = 0;
-        t7Var4.e(1, R.drawable.msg_addbot, ii6.M0(2131744437, null)).setOnClickListener(new View.OnClickListener(this) { // from class: h12
+        t7Var4.e(1, R.drawable.msg_addbot, ki6.M0(2131744437, null)).setOnClickListener(new View.OnClickListener(this) { // from class: h12
             public final /* synthetic */ b32 b;
 
             {
@@ -656,7 +656,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 byte b5 = b4;
-                ayb aybVar2 = aybVar;
+                cyb cybVar2 = cybVar;
                 final b32 b32Var = this.b;
                 Object[] objArr = 0;
                 Object[] objArr2 = 0;
@@ -667,7 +667,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                         b32Var.h2.w(true);
                         PhotoViewer r0 = PhotoViewer.r0();
                         e eVar2 = b32Var.k1;
-                        r0.T1(null, eVar2, aybVar2);
+                        r0.T1(null, eVar2, cybVar2);
                         PhotoViewer.r0().U1(b32Var);
                         PhotoViewer r02 = PhotoViewer.r0();
                         int i7 = b32Var.W2;
@@ -678,7 +678,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                             bm.w1(eVar2.getFragmentView().findFocus());
                             b32Var.j(b32Var.b.findFocus());
                         }
-                        File w = gib.w(b32Var.N2, "webp");
+                        File w = iib.w(b32Var.N2, "webp");
                         Point point = bm.q;
                         int i8 = point.x;
                         int i9 = point.y;
@@ -695,9 +695,9 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                         }
                         createBitmap.recycle();
                         ArrayList arrayList2 = new ArrayList();
-                        uu6 uu6Var = new uu6(0, w.getAbsolutePath(), 0, false, 0, 0);
-                        arrayList2.add(uu6Var);
-                        PhotoViewer.r0().o1(arrayList2, 0, 11, false, new s12(b32Var, uu6Var), eVar2 instanceof gw1 ? (gw1) eVar2 : null);
+                        wu6 wu6Var = new wu6(0, w.getAbsolutePath(), 0, false, 0, 0);
+                        arrayList2.add(wu6Var);
+                        PhotoViewer.r0().o1(arrayList2, 0, 11, false, new s12(b32Var, wu6Var), eVar2 instanceof gw1 ? (gw1) eVar2 : null);
                         if (b32Var.H0) {
                             PhotoViewer.r0().V(null, null, true, b32Var.K0);
                             break;
@@ -706,12 +706,12 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                     case 1:
                         y12 y12Var = b32Var.N1;
                         if (y12Var != null) {
-                            mj7.e1().edit().putInt("aihintshown", 3).apply();
-                            b1 b1Var = new b1(b32Var.getContext(), aybVar2);
+                            oj7.e1().edit().putInt("aihintshown", 3).apply();
+                            b1 b1Var = new b1(b32Var.getContext(), cybVar2);
                             b1Var.k1(y12Var.getText());
                             final char c3 = c2 == true ? 1 : 0;
-                            b1Var.a2 = new zmc() { // from class: j12
-                                @Override // zmc
+                            b1Var.a2 = new cnc() { // from class: j12
+                                @Override // cnc
                                 public final void a(Object obj) {
                                     byte b6 = c3;
                                     b32 b32Var2 = b32Var;
@@ -738,12 +738,12 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                     default:
                         b22 b22Var = b32Var.Y1;
                         if (b22Var != null) {
-                            mj7.e1().edit().putInt("aihintshown", 3).apply();
-                            b1 b1Var2 = new b1(b32Var.getContext(), aybVar2);
+                            oj7.e1().edit().putInt("aihintshown", 3).apply();
+                            b1 b1Var2 = new b1(b32Var.getContext(), cybVar2);
                             b1Var2.k1(b22Var.getText());
                             final Object[] objArr3 = objArr2 == true ? 1 : 0;
-                            b1Var2.a2 = new zmc() { // from class: j12
-                                @Override // zmc
+                            b1Var2.a2 = new cnc() { // from class: j12
+                                @Override // cnc
                                 public final void a(Object obj) {
                                     byte b6 = objArr3;
                                     b32 b32Var2 = b32Var;
@@ -775,21 +775,21 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         ny0 ny0Var = new ny0((byte) 2, context, this);
         this.v2 = ny0Var;
         ny0Var.setTextSize(1, 16.0f);
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = new ChatAttachAlertPhotoLayout(this, context, z, z3, aybVar);
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = new ChatAttachAlertPhotoLayout(this, context, z, z3, cybVar);
         this.p1 = chatAttachAlertPhotoLayout;
         p22VarArr[0] = chatAttachAlertPhotoLayout;
         chatAttachAlertPhotoLayout.setTranslationX(0.0f);
         this.H1 = chatAttachAlertPhotoLayout;
         this.f2 = 1L;
-        this.d.addView(chatAttachAlertPhotoLayout, j3f.c(-1.0f, -1));
+        this.d.addView(chatAttachAlertPhotoLayout, l3f.c(-1.0f, -1));
         t12 t12Var = new t12(this, context, (byte) 0);
         this.e1 = t12Var;
-        this.d.addView(t12Var, j3f.g());
+        this.d.addView(t12Var, l3f.g());
         u12 u12Var = new u12(context);
         this.X1 = u12Var;
-        this.d.addView(u12Var, j3f.e(-1, -2, 55));
-        this.d.addView(aVar, j3f.c(-2.0f, -1));
-        this.d.addView(cvaVar, j3f.c(-2.0f, -1));
+        this.d.addView(u12Var, l3f.e(-1, -2, 55));
+        this.d.addView(aVar, l3f.c(-2.0f, -1));
+        this.d.addView(evaVar, l3f.c(-2.0f, -1));
         v12 v12Var = new v12(this, context, (byte) 0);
         this.B2 = v12Var;
         w12 w12Var = new w12(this, context);
@@ -799,27 +799,27 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         u22 u22Var = new u22(this, context);
         this.E2 = u22Var;
         w12Var.setAdapter(u22Var);
-        ob6 ob6Var = new ob6(0, false);
-        this.D2 = ob6Var;
-        w12Var.setLayoutManager(ob6Var);
+        qb6 qb6Var = new qb6(0, false);
+        this.D2 = qb6Var;
+        w12Var.setLayoutManager(qb6Var);
         w12Var.setVerticalScrollBarEnabled(false);
         w12Var.setHorizontalScrollBarEnabled(false);
         w12Var.setItemAnimator(null);
         w12Var.setLayoutAnimation(null);
-        gzb.l(w12Var, 21, eyb.u5, aybVar);
+        izb.l(w12Var, 21, gyb.u5, cybVar);
         w12Var.z2 = true;
         w12Var.setOverScrollMode(2);
-        m45 m45Var = this.e;
-        tm0Var5.j = m45Var;
-        tm0Var4.j = m45Var;
-        n55 n55Var5 = n55Var2;
-        s45 a4 = oh0.a(m45Var, e55Var2, j55Var, t12Var);
+        o45 o45Var = this.e;
+        tm0Var5.j = o45Var;
+        tm0Var4.j = o45Var;
+        p55 p55Var5 = p55Var2;
+        u45 a4 = oh0.a(o45Var, g55Var2, l55Var, t12Var);
         this.c1 = a4;
-        s45 c = oh0.c(this.e, e55Var2, j55Var, t12Var, bm.M(72.0f), bm.M(96.0f), bm.M(80.0f));
+        u45 c = oh0.c(this.e, g55Var2, l55Var, t12Var, bm.M(72.0f), bm.M(96.0f), bm.M(80.0f));
         this.d1 = c;
         a4.setAlpha(0);
         c.setAlpha(0);
-        rm0 c2 = tm0Var5.c(v12Var, s4e.g(aybVar), false);
+        rm0 c2 = tm0Var5.c(v12Var, u4e.g(cybVar), false);
         c2.s(bm.M(28.0f));
         c2.r(bm.M(7.0f));
         v12Var.setBackground(c2);
@@ -827,12 +827,12 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         w12Var.setClipToOutline(true);
         int M7 = bm.M(11.0f);
         float M8 = bm.M(28.0f);
-        sj sjVar = jsc.a;
-        w12Var.setOutlineProvider(new hsc(M7, M8));
+        sj sjVar = lsc.a;
+        w12Var.setOutlineProvider(new jsc(M7, M8));
         w12Var.setImportantForAccessibility(1);
-        v12Var.addView(w12Var, j3f.g());
-        this.d.addView(v12Var, j3f.e(-1, 70, 81));
-        w12Var.setOnItemClickListener(new l0(this, aybVar, (byte) 8));
+        v12Var.addView(w12Var, l3f.g());
+        this.d.addView(v12Var, l3f.e(-1, 70, 81));
+        w12Var.setOnItemClickListener(new l0(this, cybVar, (byte) 8));
         w12Var.setOnItemLongClickListener(new e12(this, (byte) 2));
         final byte b5 = 0;
         jo joVar = new jo(context, true, false, true);
@@ -893,16 +893,16 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                             HashMap hashMap = ChatAttachAlertPhotoLayout.Y1;
                             if (!hashMap.isEmpty()) {
                                 for (Map.Entry entry : hashMap.entrySet()) {
-                                    if (entry.getValue() instanceof uu6) {
-                                        uu6 uu6Var = (uu6) entry.getValue();
-                                        if (uu6Var.d()) {
-                                            uu6Var.O = Boolean.valueOf(j0);
+                                    if (entry.getValue() instanceof wu6) {
+                                        wu6 wu6Var = (wu6) entry.getValue();
+                                        if (wu6Var.d()) {
+                                            wu6Var.O = Boolean.valueOf(j0);
                                             for (int i7 = 0; i7 < chatAttachAlertPhotoLayout2.Q.getChildCount(); i7++) {
                                                 View childAt = chatAttachAlertPhotoLayout2.Q.getChildAt(i7);
-                                                if (childAt instanceof ug8) {
-                                                    ug8 ug8Var = (ug8) childAt;
-                                                    if (ug8Var.getPhotoEntry() == uu6Var) {
-                                                        ug8Var.getImageView().invalidate();
+                                                if (childAt instanceof wg8) {
+                                                    wg8 wg8Var = (wg8) childAt;
+                                                    if (wg8Var.getPhotoEntry() == wu6Var) {
+                                                        wg8Var.getImageView().invalidate();
                                                     }
                                                 }
                                             }
@@ -910,26 +910,26 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                                     }
                                 }
                                 SharedPreferences.Editor edit = org.telegram.messenger.a.b.getSharedPreferences("mainconfig", 0).edit();
-                                hoa.e1 = z6;
+                                joa.e1 = z6;
                                 edit.putBoolean("photoLiveDefault", z6).apply();
                                 chatAttachAlertPhotoLayout2.Y0();
                             }
                             b32Var.r1(true);
-                            jva jvaVar = b32Var.m2;
-                            cva cvaVar2 = b32Var.h2;
-                            vm5 vm5Var = b32Var.t2;
-                            if (vm5Var != null) {
-                                vm5Var.f(true);
+                            lva lvaVar = b32Var.m2;
+                            eva evaVar2 = b32Var.h2;
+                            xm5 xm5Var = b32Var.t2;
+                            if (xm5Var != null) {
+                                xm5Var.f(true);
                             }
-                            vm5 vm5Var2 = new vm5(b32Var.getContext(), 1);
-                            b32Var.t2 = vm5Var2;
-                            vm5Var2.u(bm.V2(ii6.M0(!j0 ? 2131748550 : 2131748551, null)));
+                            xm5 xm5Var2 = new xm5(b32Var.getContext(), 1);
+                            b32Var.t2 = xm5Var2;
+                            xm5Var2.u(bm.V2(ki6.M0(!j0 ? 2131748550 : 2131748551, null)));
                             b32Var.t2.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-                            b32Var.t2.p(1.0f, -((b32Var.d.getWidth() - ((jvaVar.getWidth() / 2.0f) + (jvaVar.getX() + (cvaVar2.getMenu().getTranslationX() + cvaVar2.getMenu().getX())))) - bm.M(14.0f)));
-                            b32Var.t2.setTranslationY(((cvaVar2.getTranslationY() + b32Var.f3.f) + b32Var.N0()) - bm.M(54.0f));
-                            vm5 vm5Var3 = b32Var.t2;
-                            vm5Var3.r0 = new kz1(b32Var, vm5Var2, (byte) 3);
-                            b32Var.d.addView(vm5Var3, j3f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
+                            b32Var.t2.p(1.0f, -((b32Var.d.getWidth() - ((lvaVar.getWidth() / 2.0f) + (lvaVar.getX() + (evaVar2.getMenu().getTranslationX() + evaVar2.getMenu().getX())))) - bm.M(14.0f)));
+                            b32Var.t2.setTranslationY(((evaVar2.getTranslationY() + b32Var.f3.f) + b32Var.N0()) - bm.M(54.0f));
+                            xm5 xm5Var3 = b32Var.t2;
+                            xm5Var3.r0 = new kz1(b32Var, xm5Var2, (byte) 3);
+                            b32Var.d.addView(xm5Var3, l3f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
                             b32Var.t2.w();
                             break;
                         }
@@ -937,7 +937,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 }
             }
         });
-        this.d.addView(joVar, j3f.e(-1, 48, 83));
+        this.d.addView(joVar, l3f.e(-1, 48, 83));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.G2 = radialProgressView;
         radialProgressView.setSize(bm.M(18.0f));
@@ -945,14 +945,14 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         radialProgressView.setScaleX(0.1f);
         radialProgressView.setScaleY(0.1f);
         radialProgressView.setVisibility(8);
-        this.d.addView(radialProgressView, j3f.d(28, 28.0f, 85, 0.0f, 0.0f, 10.0f, 10.0f));
+        this.d.addView(radialProgressView, l3f.d(28, 28.0f, 85, 0.0f, 0.0f, 10.0f, 10.0f));
         ImageView imageView = new ImageView(context);
         this.O1 = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        int i7 = eyb.t6;
+        int i7 = gyb.t6;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        gzb.s(imageView, i7, aybVar, mode);
+        izb.s(imageView, i7, cybVar, mode);
         imageView.setImageResource(R.drawable.menu_link_above);
         imageView.setVisibility(8);
         final byte b6 = 1;
@@ -1005,16 +1005,16 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                             HashMap hashMap = ChatAttachAlertPhotoLayout.Y1;
                             if (!hashMap.isEmpty()) {
                                 for (Map.Entry entry : hashMap.entrySet()) {
-                                    if (entry.getValue() instanceof uu6) {
-                                        uu6 uu6Var = (uu6) entry.getValue();
-                                        if (uu6Var.d()) {
-                                            uu6Var.O = Boolean.valueOf(j0);
+                                    if (entry.getValue() instanceof wu6) {
+                                        wu6 wu6Var = (wu6) entry.getValue();
+                                        if (wu6Var.d()) {
+                                            wu6Var.O = Boolean.valueOf(j0);
                                             for (int i72 = 0; i72 < chatAttachAlertPhotoLayout2.Q.getChildCount(); i72++) {
                                                 View childAt = chatAttachAlertPhotoLayout2.Q.getChildAt(i72);
-                                                if (childAt instanceof ug8) {
-                                                    ug8 ug8Var = (ug8) childAt;
-                                                    if (ug8Var.getPhotoEntry() == uu6Var) {
-                                                        ug8Var.getImageView().invalidate();
+                                                if (childAt instanceof wg8) {
+                                                    wg8 wg8Var = (wg8) childAt;
+                                                    if (wg8Var.getPhotoEntry() == wu6Var) {
+                                                        wg8Var.getImageView().invalidate();
                                                     }
                                                 }
                                             }
@@ -1022,26 +1022,26 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                                     }
                                 }
                                 SharedPreferences.Editor edit = org.telegram.messenger.a.b.getSharedPreferences("mainconfig", 0).edit();
-                                hoa.e1 = z6;
+                                joa.e1 = z6;
                                 edit.putBoolean("photoLiveDefault", z6).apply();
                                 chatAttachAlertPhotoLayout2.Y0();
                             }
                             b32Var.r1(true);
-                            jva jvaVar = b32Var.m2;
-                            cva cvaVar2 = b32Var.h2;
-                            vm5 vm5Var = b32Var.t2;
-                            if (vm5Var != null) {
-                                vm5Var.f(true);
+                            lva lvaVar = b32Var.m2;
+                            eva evaVar2 = b32Var.h2;
+                            xm5 xm5Var = b32Var.t2;
+                            if (xm5Var != null) {
+                                xm5Var.f(true);
                             }
-                            vm5 vm5Var2 = new vm5(b32Var.getContext(), 1);
-                            b32Var.t2 = vm5Var2;
-                            vm5Var2.u(bm.V2(ii6.M0(!j0 ? 2131748550 : 2131748551, null)));
+                            xm5 xm5Var2 = new xm5(b32Var.getContext(), 1);
+                            b32Var.t2 = xm5Var2;
+                            xm5Var2.u(bm.V2(ki6.M0(!j0 ? 2131748550 : 2131748551, null)));
                             b32Var.t2.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-                            b32Var.t2.p(1.0f, -((b32Var.d.getWidth() - ((jvaVar.getWidth() / 2.0f) + (jvaVar.getX() + (cvaVar2.getMenu().getTranslationX() + cvaVar2.getMenu().getX())))) - bm.M(14.0f)));
-                            b32Var.t2.setTranslationY(((cvaVar2.getTranslationY() + b32Var.f3.f) + b32Var.N0()) - bm.M(54.0f));
-                            vm5 vm5Var3 = b32Var.t2;
-                            vm5Var3.r0 = new kz1(b32Var, vm5Var2, (byte) 3);
-                            b32Var.d.addView(vm5Var3, j3f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
+                            b32Var.t2.p(1.0f, -((b32Var.d.getWidth() - ((lvaVar.getWidth() / 2.0f) + (lvaVar.getX() + (evaVar2.getMenu().getTranslationX() + evaVar2.getMenu().getX())))) - bm.M(14.0f)));
+                            b32Var.t2.setTranslationY(((evaVar2.getTranslationY() + b32Var.f3.f) + b32Var.N0()) - bm.M(54.0f));
+                            xm5 xm5Var3 = b32Var.t2;
+                            xm5Var3.r0 = new kz1(b32Var, xm5Var2, (byte) 3);
+                            b32Var.d.addView(xm5Var3, l3f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
                             b32Var.t2.w();
                             break;
                         }
@@ -1053,15 +1053,15 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         this.M1 = v12Var2;
         x12 x12Var = new x12(this, context);
         this.L1 = x12Var;
-        v12Var2.addView(x12Var, j3f.e(-1, -1, sv7.D1));
-        rm0 c3 = tm0Var4.c(k22Var, s4e.n(aybVar), false);
+        v12Var2.addView(x12Var, l3f.e(-1, -1, uv7.D1));
+        rm0 c3 = tm0Var4.c(k22Var, u4e.n(cybVar), false);
         this.J1 = c3;
         c3.V = true;
         c3.t(bm.M(29.0f), bm.M(29.0f), 0.0f, 0.0f);
         c3.v(bm.M(32.0f));
         c3.T.g = 0.4f;
         c3.o();
-        rm0 c4 = tm0Var5.c(x12Var, s4e.n(aybVar), false);
+        rm0 c4 = tm0Var5.c(x12Var, u4e.n(cybVar), false);
         this.K1 = c4;
         c4.s(bm.M(22.0f));
         c4.r(bm.M(7.0f));
@@ -1069,7 +1069,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         v12Var2.setWillNotDraw(false);
         v12Var2.setVisibility(4);
         v12Var2.setAlpha(0.0f);
-        this.d.addView(v12Var2, j3f.e(-1, -2, 83));
+        this.d.addView(v12Var2, l3f.e(-1, -2, 83));
         v12Var2.setOnTouchListener(new s8((byte) 28));
         jo joVar2 = new jo(context, false, false, false);
         this.A0 = joVar2;
@@ -1077,28 +1077,28 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         joVar2.setScaleProperty(0.6f);
         joVar2.setVisibility(8);
         joVar2.setTextSize(bm.M(15.0f));
-        int i8 = eyb.s6;
-        gzb.U(joVar2, i8, aybVar);
+        int i8 = gyb.s6;
+        izb.U(joVar2, i8, cybVar);
         joVar2.setTypeface(bm.o());
         joVar2.setGravity(17);
-        x12Var.addView(joVar2, j3f.d(56, 20.0f, 85, 3.0f, 0.0f, 3.0f, 50.0f));
+        x12Var.addView(joVar2, l3f.d(56, 20.0f, 85, 3.0f, 0.0f, 3.0f, 50.0f));
         ImageView imageView2 = new ImageView(context);
         this.C0 = imageView2;
         sc scVar = new sc(context);
         this.D0 = scVar;
         imageView2.setImageDrawable(scVar);
         imageView2.setScaleType(scaleType);
-        int i9 = eyb.Fl;
+        int i9 = gyb.Fl;
         PorterDuff.Mode mode2 = PorterDuff.Mode.MULTIPLY;
-        gzb.s(imageView2, i9, aybVar, mode2);
-        int i10 = eyb.c6;
-        xv9 c05 = eyb.c0(eyb.u0(i10, this.a), 1, bm.M(16.0f));
-        czb M10 = gzb.M(i10);
+        izb.s(imageView2, i9, cybVar, mode2);
+        int i10 = gyb.c6;
+        zv9 c05 = gyb.c0(gyb.u0(i10, this.a), 1, bm.M(16.0f));
+        ezb M10 = izb.M(i10);
         imageView2.setBackground(c05);
-        gzb.j(imageView2, c05, null, M10, aybVar);
-        x12Var.addView(imageView2, j3f.d(44, 44.0f, 53, 0.0f, 1.0f, 0.0f, 0.0f));
-        imageView2.setContentDescription(ii6.M0(2131755003, null));
-        t9f.a(imageView2);
+        izb.j(imageView2, c05, null, M10, cybVar);
+        x12Var.addView(imageView2, l3f.d(44, 44.0f, 53, 0.0f, 1.0f, 0.0f, 0.0f));
+        imageView2.setContentDescription(ki6.M0(2131755003, null));
+        v9f.a(imageView2);
         final byte b7 = 1;
         imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: h12
             public final /* synthetic */ b32 b;
@@ -1111,7 +1111,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 byte b52 = b7;
-                ayb aybVar2 = aybVar;
+                cyb cybVar2 = cybVar;
                 final b32 b32Var = this.b;
                 Object[] objArr = 0;
                 Object[] objArr2 = 0;
@@ -1122,7 +1122,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                         b32Var.h2.w(true);
                         PhotoViewer r0 = PhotoViewer.r0();
                         e eVar2 = b32Var.k1;
-                        r0.T1(null, eVar2, aybVar2);
+                        r0.T1(null, eVar2, cybVar2);
                         PhotoViewer.r0().U1(b32Var);
                         PhotoViewer r02 = PhotoViewer.r0();
                         int i72 = b32Var.W2;
@@ -1133,7 +1133,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                             bm.w1(eVar2.getFragmentView().findFocus());
                             b32Var.j(b32Var.b.findFocus());
                         }
-                        File w = gib.w(b32Var.N2, "webp");
+                        File w = iib.w(b32Var.N2, "webp");
                         Point point = bm.q;
                         int i82 = point.x;
                         int i92 = point.y;
@@ -1150,9 +1150,9 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                         }
                         createBitmap.recycle();
                         ArrayList arrayList2 = new ArrayList();
-                        uu6 uu6Var = new uu6(0, w.getAbsolutePath(), 0, false, 0, 0);
-                        arrayList2.add(uu6Var);
-                        PhotoViewer.r0().o1(arrayList2, 0, 11, false, new s12(b32Var, uu6Var), eVar2 instanceof gw1 ? (gw1) eVar2 : null);
+                        wu6 wu6Var = new wu6(0, w.getAbsolutePath(), 0, false, 0, 0);
+                        arrayList2.add(wu6Var);
+                        PhotoViewer.r0().o1(arrayList2, 0, 11, false, new s12(b32Var, wu6Var), eVar2 instanceof gw1 ? (gw1) eVar2 : null);
                         if (b32Var.H0) {
                             PhotoViewer.r0().V(null, null, true, b32Var.K0);
                             break;
@@ -1161,12 +1161,12 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                     case 1:
                         y12 y12Var = b32Var.N1;
                         if (y12Var != null) {
-                            mj7.e1().edit().putInt("aihintshown", 3).apply();
-                            b1 b1Var = new b1(b32Var.getContext(), aybVar2);
+                            oj7.e1().edit().putInt("aihintshown", 3).apply();
+                            b1 b1Var = new b1(b32Var.getContext(), cybVar2);
                             b1Var.k1(y12Var.getText());
                             final byte c32 = c22 == true ? 1 : 0;
-                            b1Var.a2 = new zmc() { // from class: j12
-                                @Override // zmc
+                            b1Var.a2 = new cnc() { // from class: j12
+                                @Override // cnc
                                 public final void a(Object obj) {
                                     byte b62 = c32;
                                     b32 b32Var2 = b32Var;
@@ -1193,12 +1193,12 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                     default:
                         b22 b22Var = b32Var.Y1;
                         if (b22Var != null) {
-                            mj7.e1().edit().putInt("aihintshown", 3).apply();
-                            b1 b1Var2 = new b1(b32Var.getContext(), aybVar2);
+                            oj7.e1().edit().putInt("aihintshown", 3).apply();
+                            b1 b1Var2 = new b1(b32Var.getContext(), cybVar2);
                             b1Var2.k1(b22Var.getText());
                             final byte objArr3 = objArr2 == true ? 1 : 0;
-                            b1Var2.a2 = new zmc() { // from class: j12
-                                @Override // zmc
+                            b1Var2.a2 = new cnc() { // from class: j12
+                                @Override // cnc
                                 public final void a(Object obj) {
                                     byte b62 = objArr3;
                                     b32 b32Var2 = b32Var;
@@ -1229,36 +1229,36 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         imageView2.setAlpha(0.0f);
         imageView2.setScaleX(0.6f);
         imageView2.setScaleY(0.6f);
-        this.L0 = mj7.s1(glc.t0).H0();
-        y12 y12Var = new y12(this, context, k22Var, aybVar);
+        this.L0 = oj7.s1(ilc.t0).H0();
+        y12 y12Var = new y12(this, context, k22Var, cybVar);
         this.N1 = y12Var;
         y12Var.K = true;
-        y12Var.setKeyboardHost(ckdVar);
-        y12Var.setHint(ii6.M0(2131754447, "AddCaption"));
+        y12Var.setKeyboardHost(ekdVar);
+        y12Var.setHint(ki6.M0(2131754447, "AddCaption"));
         y12Var.v();
-        y12Var.getEditText().setLayoutParams(j3f.d(-1, -1.0f, 19, 48.0f, 0.0f, 36.0f, 0.0f));
+        y12Var.getEditText().setLayoutParams(l3f.d(-1, -1.0f, 19, 48.0f, 0.0f, 36.0f, 0.0f));
         y12Var.getEditText().addTextChangedListener(new z12(this, (byte) 0));
-        x12Var.addView(y12Var, j3f.d(-1, -2.0f, 83, 0.0f, 0.0f, 84.0f, 0.0f));
+        x12Var.addView(y12Var, l3f.d(-1, -2.0f, 83, 0.0f, 0.0f, 84.0f, 0.0f));
         x12Var.setClipChildren(false);
         v12Var2.setClipChildren(false);
         y12Var.setClipChildren(false);
         u12Var.setPadding(bm.M(10.0f), bm.M(2.0f), bm.M(10.0f), bm.M(10.0f));
         u12Var.setWillNotDraw(false);
-        b22 b22Var = new b22(this, context, k22Var, aybVar);
+        b22 b22Var = new b22(this, context, k22Var, cybVar);
         this.Y1 = b22Var;
         b22Var.K = true;
-        b22Var.setKeyboardHost(ckdVar);
+        b22Var.setKeyboardHost(ekdVar);
         b22Var.getEditText().addTextChangedListener(new c22(this, eVar));
         b22Var.getEditText().setPadding(0, bm.M(9.0f), 0, bm.M(9.0f));
-        b22Var.getEditText().setLayoutParams(j3f.d(-1, -1.0f, 19, 48.0f, 0.0f, 96.0f, 0.0f));
+        b22Var.getEditText().setLayoutParams(l3f.d(-1, -1.0f, 19, 48.0f, 0.0f, 96.0f, 0.0f));
         b22Var.getEditText().setTextSize(1, 17.0f);
-        b22Var.getEmojiButton().setLayoutParams(j3f.d(40, 40.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
-        b22Var.setHint(ii6.M0(2131754447, "AddCaption"));
-        u12Var.addView(b22Var, j3f.e(-1, -2, sv7.D1));
+        b22Var.getEmojiButton().setLayoutParams(l3f.d(40, 40.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
+        b22Var.setHint(ki6.M0(2131754447, "AddCaption"));
+        u12Var.addView(b22Var, l3f.e(-1, -2, uv7.D1));
         u12Var.setAlpha(0.0f);
         u12Var.setVisibility(8);
-        y12Var.addView(imageView, j3f.d(40, 40.0f, 85, 0.0f, 0.0f, 0.0f, 4.0f));
-        rm0 c5 = tm0Var5.c(u12Var, s4e.n(aybVar), false);
+        y12Var.addView(imageView, l3f.d(40, 40.0f, 85, 0.0f, 0.0f, 0.0f, 4.0f));
+        rm0 c5 = tm0Var5.c(u12Var, u4e.n(cybVar), false);
         c5.s(bm.M(22.0f));
         c5.r(bm.M(7.0f));
         u12Var.setBackground(c5);
@@ -1268,16 +1268,16 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         joVar3.setScaleProperty(0.6f);
         joVar3.setVisibility(8);
         joVar3.setTextSize(bm.M(15.0f));
-        gzb.U(joVar3, i8, aybVar);
+        izb.U(joVar3, i8, cybVar);
         joVar3.setTypeface(bm.o());
         joVar3.setGravity(17);
         joVar3.setAllowCancel(true);
-        u12Var.addView(joVar3, j3f.d(56, 20.0f, 53, 3.0f, 45.0f, 3.0f, 0.0f));
+        u12Var.addView(joVar3, l3f.d(56, 20.0f, 53, 3.0f, 45.0f, 3.0f, 0.0f));
         ImageView imageView3 = new ImageView(context);
         imageView3.setScaleType(scaleType);
         imageView3.setImageResource(R.drawable.menu_link_below);
-        gzb.s(imageView3, eyb.Ie, aybVar, mode);
-        b22Var.addView(imageView3, j3f.d(40, 40.0f, 85, 0.0f, 0.0f, 60.0f, 0.0f));
+        izb.s(imageView3, gyb.Ie, cybVar, mode);
+        b22Var.addView(imageView3, l3f.d(40, 40.0f, 85, 0.0f, 0.0f, 60.0f, 0.0f));
         final byte b8 = 2;
         imageView3.setOnClickListener(new View.OnClickListener(this) { // from class: i12
             public final /* synthetic */ b32 b;
@@ -1328,16 +1328,16 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                             HashMap hashMap = ChatAttachAlertPhotoLayout.Y1;
                             if (!hashMap.isEmpty()) {
                                 for (Map.Entry entry : hashMap.entrySet()) {
-                                    if (entry.getValue() instanceof uu6) {
-                                        uu6 uu6Var = (uu6) entry.getValue();
-                                        if (uu6Var.d()) {
-                                            uu6Var.O = Boolean.valueOf(j0);
+                                    if (entry.getValue() instanceof wu6) {
+                                        wu6 wu6Var = (wu6) entry.getValue();
+                                        if (wu6Var.d()) {
+                                            wu6Var.O = Boolean.valueOf(j0);
                                             for (int i72 = 0; i72 < chatAttachAlertPhotoLayout2.Q.getChildCount(); i72++) {
                                                 View childAt = chatAttachAlertPhotoLayout2.Q.getChildAt(i72);
-                                                if (childAt instanceof ug8) {
-                                                    ug8 ug8Var = (ug8) childAt;
-                                                    if (ug8Var.getPhotoEntry() == uu6Var) {
-                                                        ug8Var.getImageView().invalidate();
+                                                if (childAt instanceof wg8) {
+                                                    wg8 wg8Var = (wg8) childAt;
+                                                    if (wg8Var.getPhotoEntry() == wu6Var) {
+                                                        wg8Var.getImageView().invalidate();
                                                     }
                                                 }
                                             }
@@ -1345,26 +1345,26 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                                     }
                                 }
                                 SharedPreferences.Editor edit = org.telegram.messenger.a.b.getSharedPreferences("mainconfig", 0).edit();
-                                hoa.e1 = z6;
+                                joa.e1 = z6;
                                 edit.putBoolean("photoLiveDefault", z6).apply();
                                 chatAttachAlertPhotoLayout2.Y0();
                             }
                             b32Var.r1(true);
-                            jva jvaVar = b32Var.m2;
-                            cva cvaVar2 = b32Var.h2;
-                            vm5 vm5Var = b32Var.t2;
-                            if (vm5Var != null) {
-                                vm5Var.f(true);
+                            lva lvaVar = b32Var.m2;
+                            eva evaVar2 = b32Var.h2;
+                            xm5 xm5Var = b32Var.t2;
+                            if (xm5Var != null) {
+                                xm5Var.f(true);
                             }
-                            vm5 vm5Var2 = new vm5(b32Var.getContext(), 1);
-                            b32Var.t2 = vm5Var2;
-                            vm5Var2.u(bm.V2(ii6.M0(!j0 ? 2131748550 : 2131748551, null)));
+                            xm5 xm5Var2 = new xm5(b32Var.getContext(), 1);
+                            b32Var.t2 = xm5Var2;
+                            xm5Var2.u(bm.V2(ki6.M0(!j0 ? 2131748550 : 2131748551, null)));
                             b32Var.t2.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-                            b32Var.t2.p(1.0f, -((b32Var.d.getWidth() - ((jvaVar.getWidth() / 2.0f) + (jvaVar.getX() + (cvaVar2.getMenu().getTranslationX() + cvaVar2.getMenu().getX())))) - bm.M(14.0f)));
-                            b32Var.t2.setTranslationY(((cvaVar2.getTranslationY() + b32Var.f3.f) + b32Var.N0()) - bm.M(54.0f));
-                            vm5 vm5Var3 = b32Var.t2;
-                            vm5Var3.r0 = new kz1(b32Var, vm5Var2, (byte) 3);
-                            b32Var.d.addView(vm5Var3, j3f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
+                            b32Var.t2.p(1.0f, -((b32Var.d.getWidth() - ((lvaVar.getWidth() / 2.0f) + (lvaVar.getX() + (evaVar2.getMenu().getTranslationX() + evaVar2.getMenu().getX())))) - bm.M(14.0f)));
+                            b32Var.t2.setTranslationY(((evaVar2.getTranslationY() + b32Var.f3.f) + b32Var.N0()) - bm.M(54.0f));
+                            xm5 xm5Var3 = b32Var.t2;
+                            xm5Var3.r0 = new kz1(b32Var, xm5Var2, (byte) 3);
+                            b32Var.d.addView(xm5Var3, l3f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
                             b32Var.t2.w();
                             break;
                         }
@@ -1378,14 +1378,14 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         this.F0 = scVar2;
         imageView4.setImageDrawable(scVar2);
         imageView4.setScaleType(scaleType);
-        gzb.s(imageView4, i9, aybVar, mode2);
-        xv9 c06 = eyb.c0(eyb.u0(i10, this.a), 1, bm.M(16.0f));
-        czb M11 = gzb.M(i10);
+        izb.s(imageView4, i9, cybVar, mode2);
+        zv9 c06 = gyb.c0(gyb.u0(i10, this.a), 1, bm.M(16.0f));
+        ezb M11 = izb.M(i10);
         imageView4.setBackground(c06);
-        gzb.j(imageView4, c06, null, M11, aybVar);
-        u12Var.addView(imageView4, j3f.d(44, 44.0f, 85, 0.0f, 1.0f, 0.0f, 0.0f));
-        imageView4.setContentDescription(ii6.M0(2131755003, null));
-        t9f.a(imageView4);
+        izb.j(imageView4, c06, null, M11, cybVar);
+        u12Var.addView(imageView4, l3f.d(44, 44.0f, 85, 0.0f, 1.0f, 0.0f, 0.0f));
+        imageView4.setContentDescription(ki6.M0(2131755003, null));
+        v9f.a(imageView4);
         final byte b9 = 2;
         imageView4.setOnClickListener(new View.OnClickListener(this) { // from class: h12
             public final /* synthetic */ b32 b;
@@ -1398,7 +1398,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 byte b52 = b9;
-                ayb aybVar2 = aybVar;
+                cyb cybVar2 = cybVar;
                 final b32 b32Var = this.b;
                 Object[] objArr = 0;
                 Object[] objArr2 = 0;
@@ -1409,7 +1409,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                         b32Var.h2.w(true);
                         PhotoViewer r0 = PhotoViewer.r0();
                         e eVar2 = b32Var.k1;
-                        r0.T1(null, eVar2, aybVar2);
+                        r0.T1(null, eVar2, cybVar2);
                         PhotoViewer.r0().U1(b32Var);
                         PhotoViewer r02 = PhotoViewer.r0();
                         int i72 = b32Var.W2;
@@ -1420,7 +1420,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                             bm.w1(eVar2.getFragmentView().findFocus());
                             b32Var.j(b32Var.b.findFocus());
                         }
-                        File w = gib.w(b32Var.N2, "webp");
+                        File w = iib.w(b32Var.N2, "webp");
                         Point point = bm.q;
                         int i82 = point.x;
                         int i92 = point.y;
@@ -1437,9 +1437,9 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                         }
                         createBitmap.recycle();
                         ArrayList arrayList2 = new ArrayList();
-                        uu6 uu6Var = new uu6(0, w.getAbsolutePath(), 0, false, 0, 0);
-                        arrayList2.add(uu6Var);
-                        PhotoViewer.r0().o1(arrayList2, 0, 11, false, new s12(b32Var, uu6Var), eVar2 instanceof gw1 ? (gw1) eVar2 : null);
+                        wu6 wu6Var = new wu6(0, w.getAbsolutePath(), 0, false, 0, 0);
+                        arrayList2.add(wu6Var);
+                        PhotoViewer.r0().o1(arrayList2, 0, 11, false, new s12(b32Var, wu6Var), eVar2 instanceof gw1 ? (gw1) eVar2 : null);
                         if (b32Var.H0) {
                             PhotoViewer.r0().V(null, null, true, b32Var.K0);
                             break;
@@ -1448,12 +1448,12 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                     case 1:
                         y12 y12Var2 = b32Var.N1;
                         if (y12Var2 != null) {
-                            mj7.e1().edit().putInt("aihintshown", 3).apply();
-                            b1 b1Var = new b1(b32Var.getContext(), aybVar2);
+                            oj7.e1().edit().putInt("aihintshown", 3).apply();
+                            b1 b1Var = new b1(b32Var.getContext(), cybVar2);
                             b1Var.k1(y12Var2.getText());
                             final byte c32 = c22 == true ? 1 : 0;
-                            b1Var.a2 = new zmc() { // from class: j12
-                                @Override // zmc
+                            b1Var.a2 = new cnc() { // from class: j12
+                                @Override // cnc
                                 public final void a(Object obj) {
                                     byte b62 = c32;
                                     b32 b32Var2 = b32Var;
@@ -1480,12 +1480,12 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                     default:
                         b22 b22Var2 = b32Var.Y1;
                         if (b22Var2 != null) {
-                            mj7.e1().edit().putInt("aihintshown", 3).apply();
-                            b1 b1Var2 = new b1(b32Var.getContext(), aybVar2);
+                            oj7.e1().edit().putInt("aihintshown", 3).apply();
+                            b1 b1Var2 = new b1(b32Var.getContext(), cybVar2);
                             b1Var2.k1(b22Var2.getText());
                             final byte objArr3 = objArr2 == true ? 1 : 0;
-                            b1Var2.a2 = new zmc() { // from class: j12
-                                @Override // zmc
+                            b1Var2.a2 = new cnc() { // from class: j12
+                                @Override // cnc
                                 public final void a(Object obj) {
                                     byte b62 = objArr3;
                                     b32 b32Var2 = b32Var;
@@ -1526,11 +1526,11 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         v12Var3.setAlpha(0.0f);
         v12Var3.setClipChildren(false);
         v12Var3.setClipToPadding(false);
-        this.d.addView(v12Var3, j3f.e(sv7.u1, 50, 85));
-        d22 d22Var = new d22(this, aybVar, context);
+        this.d.addView(v12Var3, l3f.e(uv7.u1, 50, 85));
+        d22 d22Var = new d22(this, cybVar, context);
         this.R1 = d22Var;
         d22Var.setImportantForAccessibility(2);
-        v12Var3.addView(d22Var, j3f.e(-1, -1, sv7.D1));
+        v12Var3.addView(d22Var, l3f.e(-1, -1, uv7.D1));
         d22Var.setTranslationX(this.w);
         int M12 = bm.M(52.0f);
         int M13 = bm.M(38.0f);
@@ -1591,16 +1591,16 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                             HashMap hashMap = ChatAttachAlertPhotoLayout.Y1;
                             if (!hashMap.isEmpty()) {
                                 for (Map.Entry entry : hashMap.entrySet()) {
-                                    if (entry.getValue() instanceof uu6) {
-                                        uu6 uu6Var = (uu6) entry.getValue();
-                                        if (uu6Var.d()) {
-                                            uu6Var.O = Boolean.valueOf(j0);
+                                    if (entry.getValue() instanceof wu6) {
+                                        wu6 wu6Var = (wu6) entry.getValue();
+                                        if (wu6Var.d()) {
+                                            wu6Var.O = Boolean.valueOf(j0);
                                             for (int i72 = 0; i72 < chatAttachAlertPhotoLayout2.Q.getChildCount(); i72++) {
                                                 View childAt = chatAttachAlertPhotoLayout2.Q.getChildAt(i72);
-                                                if (childAt instanceof ug8) {
-                                                    ug8 ug8Var = (ug8) childAt;
-                                                    if (ug8Var.getPhotoEntry() == uu6Var) {
-                                                        ug8Var.getImageView().invalidate();
+                                                if (childAt instanceof wg8) {
+                                                    wg8 wg8Var = (wg8) childAt;
+                                                    if (wg8Var.getPhotoEntry() == wu6Var) {
+                                                        wg8Var.getImageView().invalidate();
                                                     }
                                                 }
                                             }
@@ -1608,26 +1608,26 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                                     }
                                 }
                                 SharedPreferences.Editor edit = org.telegram.messenger.a.b.getSharedPreferences("mainconfig", 0).edit();
-                                hoa.e1 = z6;
+                                joa.e1 = z6;
                                 edit.putBoolean("photoLiveDefault", z6).apply();
                                 chatAttachAlertPhotoLayout2.Y0();
                             }
                             b32Var.r1(true);
-                            jva jvaVar = b32Var.m2;
-                            cva cvaVar2 = b32Var.h2;
-                            vm5 vm5Var = b32Var.t2;
-                            if (vm5Var != null) {
-                                vm5Var.f(true);
+                            lva lvaVar = b32Var.m2;
+                            eva evaVar2 = b32Var.h2;
+                            xm5 xm5Var = b32Var.t2;
+                            if (xm5Var != null) {
+                                xm5Var.f(true);
                             }
-                            vm5 vm5Var2 = new vm5(b32Var.getContext(), 1);
-                            b32Var.t2 = vm5Var2;
-                            vm5Var2.u(bm.V2(ii6.M0(!j0 ? 2131748550 : 2131748551, null)));
+                            xm5 xm5Var2 = new xm5(b32Var.getContext(), 1);
+                            b32Var.t2 = xm5Var2;
+                            xm5Var2.u(bm.V2(ki6.M0(!j0 ? 2131748550 : 2131748551, null)));
                             b32Var.t2.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-                            b32Var.t2.p(1.0f, -((b32Var.d.getWidth() - ((jvaVar.getWidth() / 2.0f) + (jvaVar.getX() + (cvaVar2.getMenu().getTranslationX() + cvaVar2.getMenu().getX())))) - bm.M(14.0f)));
-                            b32Var.t2.setTranslationY(((cvaVar2.getTranslationY() + b32Var.f3.f) + b32Var.N0()) - bm.M(54.0f));
-                            vm5 vm5Var3 = b32Var.t2;
-                            vm5Var3.r0 = new kz1(b32Var, vm5Var2, (byte) 3);
-                            b32Var.d.addView(vm5Var3, j3f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
+                            b32Var.t2.p(1.0f, -((b32Var.d.getWidth() - ((lvaVar.getWidth() / 2.0f) + (lvaVar.getX() + (evaVar2.getMenu().getTranslationX() + evaVar2.getMenu().getX())))) - bm.M(14.0f)));
+                            b32Var.t2.setTranslationY(((evaVar2.getTranslationY() + b32Var.f3.f) + b32Var.N0()) - bm.M(54.0f));
+                            xm5 xm5Var3 = b32Var.t2;
+                            xm5Var3.r0 = new kz1(b32Var, xm5Var2, (byte) 3);
+                            b32Var.d.addView(xm5Var3, l3f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
                             b32Var.t2.w();
                             break;
                         }
@@ -1635,7 +1635,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 }
             }
         });
-        d22Var.setOnLongClickListener(new in1(this, context, aybVar, eVar, (byte) 1));
+        d22Var.setOnLongClickListener(new in1(this, context, cybVar, eVar, (byte) 1));
         textPaint.setTextSize(bm.M(12.0f));
         textPaint.setTypeface(bm.o());
         t12 t12Var2 = new t12(this, context, (byte) 1);
@@ -1645,10 +1645,10 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         if (z) {
             O();
         }
-        u78 u78Var = new u78(context);
-        this.T0 = u78Var;
-        this.d.addView(u78Var, j3f.c(-1.0f, -1));
-        xm0 xm0Var = new xm0(aybVar);
+        w78 w78Var = new w78(context);
+        this.T0 = w78Var;
+        this.d.addView(w78Var, l3f.c(-1.0f, -1));
+        xm0 xm0Var = new xm0(cybVar);
         xm0Var.e = new e12(this, (byte) 4);
         xm0Var.c = new e12(this, (byte) 5);
         xm0Var.d = new e12(this, (byte) 6);
@@ -1662,36 +1662,36 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         xm0Var.f = O3;
         xm0Var.h = O4;
         aVar.T(tm0Var5, xm0Var, false);
-        cvaVar.a0 = tm0Var5;
-        cvaVar.b0 = xm0Var;
-        cvaVar.B();
-        cvaVar.setMenuGlassColorProvider(s4e.l(aybVar));
+        evaVar.a0 = tm0Var5;
+        evaVar.b0 = xm0Var;
+        evaVar.B();
+        evaVar.setMenuGlassColorProvider(u4e.l(cybVar));
         chatAttachAlertPhotoLayout.Q.getFastScroll().a(tm0Var5, xm0Var);
-        if (n55Var5 != null && n55Var4 != null) {
-            k55 k55Var = new k55(n55Var5, n55Var4);
-            tm0 tm0Var6 = new tm0(k55Var, n55Var4, j55Var);
+        if (p55Var5 != null && p55Var4 != null) {
+            m55 m55Var = new m55(p55Var5, p55Var4);
+            tm0 tm0Var6 = new tm0(m55Var, p55Var4, l55Var);
             tm0Var6.k = true;
             int M16 = bm.M(48.0f);
             tm0Var6.d = M16;
             tm0Var6.e = M16;
             tm0Var6.j = this.e;
-            cvaVar.B0 = tm0Var6;
-            cvaVar.C0 = k55Var;
+            evaVar.B0 = tm0Var6;
+            evaVar.C0 = m55Var;
         }
-        xj9Var.h(1L, false);
+        zj9Var.h(1L, false);
         this.e.i(this.d);
-        m45 m45Var2 = this.e;
-        m45Var2.a = new e12(this, (byte) 8);
-        if (b45Var != null) {
-            m45Var2.p = new e12(this, (byte) 9);
-            ir irVar = m45Var2.q;
+        o45 o45Var2 = this.e;
+        o45Var2.a = new e12(this, (byte) 8);
+        if (d45Var != null) {
+            o45Var2.p = new e12(this, (byte) 9);
+            ir irVar = o45Var2.q;
             if (irVar == null) {
                 irVar = new ir();
                 irVar.c = new float[64];
                 irVar.d = new float[64];
                 i2 = -1;
                 irVar.b = -1;
-                m45Var2.q = irVar;
+                o45Var2.q = irVar;
             } else {
                 i2 = -1;
             }
@@ -1721,14 +1721,14 @@ public class b32 extends hz implements ov7, qy0, qb4 {
 
     public static void O0(p22 p22Var) {
         if (p22Var != null) {
-            int i = gzb.b;
+            int i = izb.b;
             Object tag = p22Var.getTag(R.id.theme_generation);
             if ((tag instanceof Integer) && ((Integer) tag).intValue() == i) {
                 return;
             }
             p22Var.setTag(R.id.theme_generation, Integer.valueOf(i));
             try {
-                gzb.c0(p22Var, true);
+                izb.c0(p22Var, true);
                 p22Var.i();
             } catch (Exception e) {
                 cg4.g(e, true);
@@ -1741,7 +1741,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     }
 
     public static boolean z0(TLRPC.User user) {
-        return (user == null || tlc.D(user) || tlc.v(user) || tlc.z(user) || tlc.C(user.id) || tlc.B(user) || tlc.u(user) || user.id == 489000 || mj7.K2(user)) ? false : true;
+        return (user == null || wlc.D(user) || wlc.v(user) || wlc.z(user) || wlc.C(user.id) || wlc.B(user) || wlc.u(user) || user.id == 489000 || oj7.K2(user)) ? false : true;
     }
 
     public final void A0(EditTextBoldCursor editTextBoldCursor, boolean z) {
@@ -1751,7 +1751,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         }
         boolean V = v22Var.V();
         this.A2 = true;
-        bm.g3(new qg7((Object) this, (Object) editTextBoldCursor, z, (byte) 11), V ? 200L : 0L);
+        bm.g3(new sg7((Object) this, (Object) editTextBoldCursor, z, (byte) 11), V ? 200L : 0L);
     }
 
     public final void B(p22 p22Var) {
@@ -1784,7 +1784,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             return;
         }
         int p0 = p0();
-        eyb.A1(p0, drawable);
+        gyb.A1(p0, drawable);
         this.f4 = p0;
         N(p0);
         F(true);
@@ -1812,10 +1812,10 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             i++;
         }
         int i2 = this.N2;
-        sv7.f(i2).n(this, sv7.V0);
-        sv7.f(i2).n(this, sv7.b5);
-        sv7.f(i2).n(this, sv7.k5);
-        sv7.f(i2).n(this, sv7.H1);
+        uv7.f(i2).n(this, uv7.V0);
+        uv7.f(i2).n(this, uv7.b5);
+        uv7.f(i2).n(this, uv7.k5);
+        uv7.f(i2).n(this, uv7.H1);
         this.W0 = true;
         y12 y12Var = this.N1;
         if (y12Var != null) {
@@ -1828,10 +1828,10 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     }
 
     public final void D(iz izVar) {
-        cva cvaVar = this.h2;
-        if (cvaVar != null) {
-            cvaVar.setTranslationY(izVar.D - izVar.f);
-            View backButton = cvaVar.getBackButton();
+        eva evaVar = this.h2;
+        if (evaVar != null) {
+            evaVar.setTranslationY(izVar.D - izVar.f);
+            View backButton = evaVar.getBackButton();
             if (backButton != null) {
                 float alpha = backButton.getAlpha();
                 float f = izVar.l;
@@ -1843,9 +1843,9 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                     backButton.setVisibility(i);
                 }
             }
-            cvaVar.setForceSkipTouches(izVar.l < 0.5f);
-            if (cvaVar.getDoneButton() != null) {
-                cvaVar.a0(1.0f - izVar.l, m0() - bm.M(7.0f), bm.M(7.0f));
+            evaVar.setForceSkipTouches(izVar.l < 0.5f);
+            if (evaVar.getDoneButton() != null) {
+                evaVar.a0(1.0f - izVar.l, m0() - bm.M(7.0f), bm.M(7.0f));
             }
         }
     }
@@ -1865,8 +1865,8 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     }
 
     public final void E0(TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user) {
-        String r = tL_attachMenuBot != null ? tL_attachMenuBot.short_name : tlc.r(user);
-        ArrayList<TLRPC.TL_attachMenuBot> arrayList = qy6.d0(this.N2).b.bots;
+        String r = tL_attachMenuBot != null ? tL_attachMenuBot.short_name : wlc.r(user);
+        ArrayList<TLRPC.TL_attachMenuBot> arrayList = sy6.d0(this.N2).b.bots;
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
@@ -1876,17 +1876,17 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 break;
             }
         }
-        String a0 = ii6.a0("BotRemoveFromMenu", null, 2131752977, r);
+        String a0 = ki6.a0("BotRemoveFromMenu", null, 2131752977, r);
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-        String M0 = ii6.M0(2131752976, null);
+        String M0 = ki6.M0(2131752976, null);
         de deVar = alertDialog$Builder.a;
         deVar.S = M0;
         if (tL_attachMenuBot == null) {
-            a0 = ii6.a0("BotRemoveInlineFromMenu", null, 2131752975, r);
+            a0 = ki6.a0("BotRemoveInlineFromMenu", null, 2131752975, r);
         }
         deVar.U = bm.V2(a0);
-        alertDialog$Builder.j(ii6.M0(2131747473, "OK"), new cf((Object) this, (Object) tL_attachMenuBot, (Object) user, (byte) 20));
-        dt8.z("Cancel", 2131752564, alertDialog$Builder, null);
+        alertDialog$Builder.j(ki6.M0(2131747473, "OK"), new cf((Object) this, (Object) tL_attachMenuBot, (Object) user, (byte) 20));
+        ft8.z("Cancel", 2131752564, alertDialog$Builder, null);
     }
 
     public final void F(boolean z) {
@@ -1894,9 +1894,9 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         CharSequence charSequence;
         v72 v72Var;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout;
-        cva cvaVar = this.h2;
-        if (cvaVar != null) {
-            bva bvaVar = cvaVar.c;
+        eva evaVar = this.h2;
+        if (evaVar != null) {
+            dva dvaVar = evaVar.c;
             v52 v52Var = this.i2;
             if (v52Var == null || (p22Var = this.H1) == null) {
                 return;
@@ -1929,17 +1929,17 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             byte b = runnable == null ? (byte) 0 : z4 ? headerSpec.e : (byte) 1;
             if (!TextUtils.equals(charSequence, this.k4)) {
                 this.k4 = charSequence;
-                if (!z || cvaVar.getAlpha() <= 0.0f) {
-                    cvaVar.setTitle(charSequence);
+                if (!z || evaVar.getAlpha() <= 0.0f) {
+                    evaVar.setTitle(charSequence);
                 } else {
                     boolean z5 = !z3;
-                    if (cvaVar.N()) {
-                        bvaVar.n = b;
-                        bvaVar.f(charSequence, z5, 150L, f73.h);
-                        bvaVar.a(0);
+                    if (evaVar.N()) {
+                        dvaVar.n = b;
+                        dvaVar.f(charSequence, z5, 150L, f73.h);
+                        dvaVar.a(0);
                     } else {
-                        cvaVar.setTitle(charSequence);
-                        cvaVar.e0(b, bvaVar.h);
+                        evaVar.setTitle(charSequence);
+                        evaVar.e0(b, dvaVar.h);
                     }
                     this.m4 = b;
                 }
@@ -1947,7 +1947,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             if (runnable != this.l4 || b != this.m4) {
                 this.l4 = runnable;
                 this.m4 = b;
-                cvaVar.e0(b, runnable);
+                evaVar.e0(b, runnable);
             }
             int i = headerSpec.f;
             if (i == 0) {
@@ -1956,9 +1956,9 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             int i2 = this.n4;
             if (i != i2) {
                 if (i2 == 0 || !z) {
-                    cvaVar.setBackButtonImage(i);
+                    evaVar.setBackButtonImage(i);
                 } else {
-                    cvaVar.setBackButtonImageAnimated(i);
+                    evaVar.setBackButtonImageAnimated(i);
                 }
                 this.n4 = i;
             }
@@ -1967,18 +1967,18 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             this.n2.Y(false, z);
             this.o2.Y(headerSpec.i, z);
             if (headerSpec.j) {
-                if (cvaVar.getDoneButton() == null) {
-                    cvaVar.C(40, ii6.M0(2131751712, null), eva.b, dva.b);
-                    cvaVar.a0(1.0f - this.f3.l, m0() - bm.M(7.0f), bm.M(7.0f));
+                if (evaVar.getDoneButton() == null) {
+                    evaVar.C(40, ki6.M0(2131751712, null), gva.b, fva.b);
+                    evaVar.a0(1.0f - this.f3.l, m0() - bm.M(7.0f), bm.M(7.0f));
                 }
-                cvaVar.getDoneButton().a(headerSpec.k, z);
+                evaVar.getDoneButton().a(headerSpec.k, z);
             } else {
-                fva fvaVar = cvaVar.n;
-                if (fvaVar != null) {
-                    cvaVar.removeView(fvaVar);
-                    cvaVar.n = null;
-                    cvaVar.r();
-                    cvaVar.requestLayout();
+                hva hvaVar = evaVar.n;
+                if (hvaVar != null) {
+                    evaVar.removeView(hvaVar);
+                    evaVar.n = null;
+                    evaVar.r();
+                    evaVar.requestLayout();
                 }
             }
             W0(headerSpec.c != null && p22Var3.b0(), z);
@@ -2054,17 +2054,17 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     }
 
     public final void H0() {
-        bb7 bb7Var = this.L2;
+        db7 db7Var = this.L2;
         e eVar = this.k1;
         int i = this.N2;
-        if (bb7Var != null && bb7Var.t5() && !bf2.z(i, 24, bb7.B0(this.L2.k)) && (eVar instanceof gw1)) {
+        if (db7Var != null && db7Var.t5() && !bf2.z(i, 24, db7.B0(this.L2.k)) && (eVar instanceof gw1)) {
             gw1 gw1Var = (gw1) eVar;
-            qd7 qd7Var = gw1Var.y5;
-            if (qd7Var == null) {
-                qd7Var = qd7.b(this.L2.k.suggested_post);
+            sd7 sd7Var = gw1Var.y5;
+            if (sd7Var == null) {
+                sd7Var = sd7.b(this.L2.k.suggested_post);
             }
-            if (!e7b.R(i, qd7Var.a)) {
-                gw1Var.vc(qd7Var);
+            if (!g7b.R(i, sd7Var.a)) {
+                gw1Var.vc(sd7Var);
                 return;
             }
         }
@@ -2075,7 +2075,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 this.R1.performHapticFeedback(3, 2);
             } catch (Exception unused) {
             }
-            if (mj7.s1(i).N3() || mj7.s1(i).n4.q1.f() <= this.M0) {
+            if (oj7.s1(i).N3() || oj7.s1(i).n4.q1.f() <= this.M0) {
                 return;
             }
             b1(eVar);
@@ -2084,7 +2084,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         if (this.L2 == null && (eVar instanceof gw1)) {
             gw1 gw1Var2 = (gw1) eVar;
             if (gw1Var2.T7()) {
-                ckd I = dk.I(getContext(), gw1Var2.a(), new e12(this, (byte) 13), this.a);
+                ekd I = dk.I(getContext(), gw1Var2.a(), new e12(this, (byte) 13), this.a);
                 this.n1 = I != null ? (vy0) I.a : null;
                 return;
             }
@@ -2102,16 +2102,16 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     }
 
     public final void I() {
-        s45 s45Var;
+        u45 u45Var;
         x20 x20Var;
         int i;
         iz izVar = this.f3;
-        cva cvaVar = this.h2;
-        if (cvaVar != null) {
-            cvaVar.setRowHeight(izVar.C);
+        eva evaVar = this.h2;
+        if (evaVar != null) {
+            evaVar.setRowHeight(izVar.C);
         }
         t12 t12Var = this.e1;
-        if (t12Var != null && (s45Var = this.c1) != null) {
+        if (t12Var != null && (u45Var = this.c1) != null) {
             int left = t12Var.getLeft();
             int top = t12Var.getTop();
             int i2 = izVar.h;
@@ -2123,13 +2123,13 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             int i4 = -left;
             int i5 = -top;
             rect.offset(i4, i5);
-            s45Var.setBounds(rect);
-            s45Var.setAlpha((int) (izVar.F * 255.0f));
+            u45Var.setBounds(rect);
+            u45Var.setAlpha((int) (izVar.F * 255.0f));
             rect.set(izVar.h, (int) Math.floor(izVar.G), izVar.i, izVar.e);
             rect.offset(i4, i5);
-            s45 s45Var2 = this.d1;
-            s45Var2.setBounds(rect);
-            s45Var2.setAlpha((int) (izVar.H * 255.0f));
+            u45 u45Var2 = this.d1;
+            u45Var2.setBounds(rect);
+            u45Var2.setAlpha((int) (izVar.H * 255.0f));
             t12Var.invalidate();
             ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.p1;
             if (chatAttachAlertPhotoLayout != null && (x20Var = chatAttachAlertPhotoLayout.Q) != null && x20Var.getFastScroll() != null && x20Var.getFastScroll().i0 != (i = ((int) (izVar.E - izVar.f)) + chatAttachAlertPhotoLayout.V1)) {
@@ -2210,15 +2210,15 @@ public class b32 extends hz implements ov7, qy0, qb4 {
 
     public final void J0(boolean z) {
         boolean z2 = this.R2;
-        ayb aybVar = this.a;
+        cyb cybVar = this.a;
         if (!z2 && z) {
-            r92 r92Var = new r92(3, this, aybVar, getContext());
+            r92 r92Var = new r92(3, this, cybVar, getContext());
             this.U0 = r92Var;
             d1(r92Var);
         }
         int i = 1;
         if (this.r1 == null) {
-            l32 l32Var = new l32(this, aybVar, getContext());
+            l32 l32Var = new l32(this, cybVar, getContext());
             this.r1 = l32Var;
             this.F1[3] = l32Var;
             l32Var.setupBlurredSearchField(this.K4);
@@ -2256,14 +2256,14 @@ public class b32 extends hz implements ov7, qy0, qb4 {
 
     public final void K0() {
         boolean z = this.U2;
-        ayb aybVar = this.a;
+        cyb cybVar = this.a;
         if (!z) {
-            r92 r92Var = new r92(5, this, aybVar, getContext());
+            r92 r92Var = new r92(5, this, cybVar, getContext());
             this.U0 = r92Var;
             d1(r92Var);
         }
         if (this.q1 == null) {
-            o42 o42Var = new o42(this, aybVar, getContext());
+            o42 o42Var = new o42(this, cybVar, getContext());
             this.q1 = o42Var;
             this.F1[2] = o42Var;
             o42Var.setupBlurredSearchField(this.K4);
@@ -2284,15 +2284,15 @@ public class b32 extends hz implements ov7, qy0, qb4 {
 
     public final void L0(boolean z) {
         boolean z2 = this.O2;
-        ayb aybVar = this.a;
+        cyb cybVar = this.a;
         if (!z2 && z) {
-            r92 r92Var = new r92(4, this, aybVar, getContext());
+            r92 r92Var = new r92(4, this, cybVar, getContext());
             this.U0 = r92Var;
             d1(r92Var);
         }
         boolean z3 = false;
         if (this.v1 == null) {
-            h52 h52Var = new h52(this.O0 ? 2 : 0, this, aybVar, getContext());
+            h52 h52Var = new h52(this.O0 ? 2 : 0, this, cybVar, getContext());
             this.v1 = h52Var;
             this.F1[4] = h52Var;
             h52Var.setDelegate(new j22(this));
@@ -2340,7 +2340,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             if (currentItemTop == Integer.MAX_VALUE || currentItemTop <= o0) {
                 return;
             }
-            this.H1.getKeyboardList().C0(currentItemTop - o0, sv7.Y3, f73.h);
+            this.H1.getKeyboardList().C0(currentItemTop - o0, uv7.Y3, f73.h);
         }
     }
 
@@ -2352,13 +2352,13 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 p22Var = this.H1;
             }
             if ((p22Var instanceof w32) && (customActionBarColorKey = ((w32) p22Var).getCustomActionBarColorKey()) >= 0) {
-                this.m3 = eyb.u0(customActionBarColorKey, this.a);
+                this.m3 = gyb.u0(customActionBarColorKey, this.a);
             }
             i = this.m3;
         }
-        j55 j55Var = this.J4;
-        if (j55Var.b != i) {
-            j55Var.a(i);
+        l55 l55Var = this.J4;
+        if (l55Var.b != i) {
+            l55Var.a(i);
             o1();
             t12 t12Var = this.e1;
             if (t12Var != null) {
@@ -2389,11 +2389,11 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             w12Var.getChildAt(i2);
         }
         boolean z = this.h3;
-        int i3 = z ? eyb.Qg : eyb.d5;
+        int i3 = z ? gyb.Qg : gyb.d5;
         ny0 ny0Var = this.v2;
-        ayb aybVar = this.a;
-        gzb.X(ny0Var, i3, aybVar);
-        int u0 = eyb.u0(z ? eyb.Qg : eyb.d5, aybVar);
+        cyb cybVar = this.a;
+        izb.X(ny0Var, i3, cybVar);
+        int u0 = gyb.u0(z ? gyb.Qg : gyb.d5, cybVar);
         boolean z2 = (this.X3 && u0 == this.W3) ? false : true;
         this.X3 = true;
         this.W3 = u0;
@@ -2401,11 +2401,11 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         if (z2) {
             t7Var.setIconColor(u0);
         }
-        eyb.A1(eyb.u0(z ? eyb.Rg : eyb.C5, aybVar), t7Var.getBackground());
-        int i4 = eyb.y8;
-        t7Var.O(eyb.u0(i4, aybVar), false);
-        t7Var.O(eyb.u0(i4, aybVar), true);
-        t7Var.I(eyb.u0(eyb.A8, aybVar));
+        gyb.A1(gyb.u0(z ? gyb.Rg : gyb.C5, cybVar), t7Var.getBackground());
+        int i4 = gyb.y8;
+        t7Var.O(gyb.u0(i4, cybVar), false);
+        t7Var.O(gyb.u0(i4, cybVar), true);
+        t7Var.I(gyb.u0(gyb.A8, cybVar));
         t7 t7Var2 = this.s2;
         if (t7Var2 != null && z2) {
             t7Var2.setIconColor(u0);
@@ -2415,17 +2415,17 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             if (z2) {
                 t7Var3.setIconColor(u0);
             }
-            eyb.A1(eyb.u0(z ? eyb.Rg : eyb.C5, aybVar), t7Var3.getBackground());
+            gyb.A1(gyb.u0(z ? gyb.Rg : gyb.C5, cybVar), t7Var3.getBackground());
         }
         y12 y12Var = this.N1;
-        ayb aybVar2 = y12Var.M;
+        cyb cybVar2 = y12Var.M;
         fx3 fx3Var = y12Var.a;
         int i5 = y12Var.L;
         if (i5 == 0) {
-            fx3Var.setHintTextColor(eyb.u0(eyb.B6, aybVar2));
-            int i6 = eyb.A6;
-            fx3Var.setCursorColor(eyb.u0(i6, aybVar2));
-            fx3Var.setTextColor(eyb.u0(i6, aybVar2));
+            fx3Var.setHintTextColor(gyb.u0(gyb.B6, cybVar2));
+            int i6 = gyb.A6;
+            fx3Var.setCursorColor(gyb.u0(i6, cybVar2));
+            fx3Var.setTextColor(gyb.u0(i6, cybVar2));
         } else if (i5 == 2 || i5 == 3) {
             fx3Var.setHintTextColor(-1929379841);
             fx3Var.setTextColor(-1);
@@ -2434,23 +2434,23 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             fx3Var.setHighlightColor(822083583);
             fx3Var.E = -1;
         } else {
-            fx3Var.setHintTextColor(eyb.u0(eyb.n5, aybVar2));
-            fx3Var.setTextColor(eyb.u0(eyb.d5, aybVar2));
+            fx3Var.setHintTextColor(gyb.u0(gyb.n5, cybVar2));
+            fx3Var.setTextColor(gyb.u0(gyb.d5, cybVar2));
         }
-        y12Var.c.setColorFilter(new PorterDuffColorFilter(eyb.u0(eyb.Ie, aybVar2), PorterDuff.Mode.MULTIPLY));
+        y12Var.c.setColorFilter(new PorterDuffColorFilter(gyb.u0(gyb.Ie, cybVar2), PorterDuff.Mode.MULTIPLY));
         gx3 gx3Var = y12Var.d;
         if (gx3Var != null) {
             gx3Var.updateColors();
         }
-        gzb.l(w12Var, 21, eyb.u5, aybVar);
-        int i7 = z ? eyb.Qg : eyb.d5;
+        izb.l(w12Var, 21, gyb.u5, cybVar);
+        int i7 = z ? gyb.Qg : gyb.d5;
         a aVar = this.g2;
-        gzb.l(aVar, 1, i7, aybVar);
-        gzb.l(aVar, 3, z ? eyb.Rg : eyb.C5, aybVar);
-        gzb.l(aVar, 5, z ? eyb.Qg : eyb.d5, aybVar);
+        izb.l(aVar, 1, i7, cybVar);
+        izb.l(aVar, 3, z ? gyb.Rg : gyb.C5, cybVar);
+        izb.l(aVar, 5, z ? gyb.Qg : gyb.d5, cybVar);
         v1();
         int p0 = p0();
-        eyb.A1(p0, this.r);
+        gyb.A1(p0, this.r);
         this.f4 = p0;
         N(p0);
         this.d.invalidate();
@@ -2474,7 +2474,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:21:0x004b, code lost:
     
-        if (bb7.e3(r0.k) == false) goto L25;
+        if (db7.e3(r0.k) == false) goto L25;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -2494,8 +2494,8 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             if (p22Var != null) {
             }
             if (o74.g(this.N2).e(obj, gw1Var.w8) <= 0) {
-                bb7 bb7Var = gw1Var.F5;
-                if (bb7Var != null) {
+                db7 db7Var = gw1Var.F5;
+                if (db7Var != null) {
                 }
             }
             this.x0.a(z2, z);
@@ -2521,8 +2521,8 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             this.z2 = null;
             if (obj instanceof Animator) {
                 ((Animator) obj).cancel();
-            } else if (obj instanceof nza) {
-                ((nza) obj).d();
+            } else if (obj instanceof pza) {
+                ((pza) obj).d();
             }
         }
         K();
@@ -2532,9 +2532,9 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             p22Var.B(false);
         }
         S();
-        cva cvaVar = this.h2;
-        if (cvaVar != null) {
-            cvaVar.w(false);
+        eva evaVar = this.h2;
+        if (evaVar != null) {
+            evaVar.w(false);
         }
         this.q1 = null;
         this.y1 = null;
@@ -2589,13 +2589,13 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 return;
             }
             View fragmentView = eVar.getFragmentView();
-            WeakHashMap weakHashMap = trc.a;
-            jrc.c(fragmentView);
+            WeakHashMap weakHashMap = vrc.a;
+            lrc.c(fragmentView);
         }
     }
 
     public final void Q() {
-        wt4.d(this.O1, l4c.B(this.v0.e, this.w0.e, iwe.a(this.x0.e), this.V2 ? 0.0f : 1.0f));
+        wt4.d(this.O1, n4c.B(this.v0.e, this.w0.e, kwe.a(this.x0.e), this.V2 ? 0.0f : 1.0f));
     }
 
     public final void Q0() {
@@ -2676,7 +2676,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             gw1 gw1Var = (gw1) eVar;
             TLRPC.Chat chat = gw1Var.e;
             if (gw1Var.h() != null || ((bf2.T(chat) && chat.megagroup) || !bf2.T(chat))) {
-                mj7.s1(this.N2).Z3.edit().putBoolean("silent_" + gw1Var.a(), !z).commit();
+                oj7.s1(this.N2).Z3.edit().putBoolean("silent_" + gw1Var.a(), !z).commit();
             }
         }
         if (M(j0().getText())) {
@@ -2690,8 +2690,8 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         }
         long k0 = k0();
         p22 p22Var = this.H1;
-        return dk.Y(this.N2, k0, f0() + (p22Var != null ? p22Var.getSelectedItemsCount() : 1), new zmc() { // from class: o12
-            @Override // zmc
+        return dk.Y(this.N2, k0, f0() + (p22Var != null ? p22Var.getSelectedItemsCount() : 1), new cnc() { // from class: o12
+            @Override // cnc
             public final void a(Object obj) {
                 b32 b32Var = b32.this;
                 b32Var.M2 = true;
@@ -2705,11 +2705,11 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         if (aVar.o0) {
             aVar.r(true);
         }
-        cva cvaVar = this.h2;
-        if (cvaVar == null || !cvaVar.N) {
+        eva evaVar = this.h2;
+        if (evaVar == null || !evaVar.N) {
             return;
         }
-        cvaVar.x(true);
+        evaVar.x(true);
     }
 
     public final void S0(boolean z) {
@@ -3027,7 +3027,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         this.G4 = zc1Var;
         zc1Var.p(new pv2(this));
         k22 k22Var = this.d;
-        k22Var.addView(this.G4, k22Var.indexOfChild(this.M1), j3f.e(-1, -1, 83));
+        k22Var.addView(this.G4, k22Var.indexOfChild(this.M1), l3f.e(-1, -1, 83));
         zc1 zc1Var2 = this.G4;
         zc1Var2.getAdapter().c = false;
         zc1Var2.getAdapter().d = false;
@@ -3036,7 +3036,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         if (eVar instanceof gw1) {
             zc1Var2.getAdapter().n0 = false;
             gw1 gw1Var = (gw1) eVar;
-            x77 adapter = zc1Var2.getAdapter();
+            z77 adapter = zc1Var2.getAdapter();
             gw1Var.h();
             TLRPC.Chat chat = gw1Var.e;
             adapter.getClass();
@@ -3052,16 +3052,16 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         l1();
     }
 
-    public final void U0(int i, bb7 bb7Var) {
+    public final void U0(int i, db7 db7Var) {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout;
-        if (bb7Var != null && (chatAttachAlertPhotoLayout = this.p1) != null) {
+        if (db7Var != null && (chatAttachAlertPhotoLayout = this.p1) != null) {
             chatAttachAlertPhotoLayout.q0();
         }
-        if (this.L2 == bb7Var && this.K2 == i) {
+        if (this.L2 == db7Var && this.K2 == i) {
             return;
         }
-        this.L2 = bb7Var;
-        if (bb7Var != null && bb7Var.B2()) {
+        this.L2 = db7Var;
+        if (db7Var != null && db7Var.B2()) {
             i = this.L2.K3() ? 2 : this.L2.W2() ? 1 : 0;
         }
         this.K2 = i;
@@ -3249,7 +3249,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             this.y.setDuration(180L);
             this.y.setInterpolator(f73.g);
             this.y.addListener(new bz(this, b));
-            sv7.e().k(sv7.l1, 512);
+            uv7.e().k(uv7.l1, 512);
             this.y.start();
         }
         this.H1.z(i);
@@ -3286,9 +3286,9 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 ArrayList arrayList2 = ((t72) arrayList.get(i)).h;
                 for (int i2 = 0; i2 < arrayList2.size(); i2++) {
                     s72 s72Var = (s72) arrayList2.get(i2);
-                    cza czaVar = s72Var.s;
-                    if (czaVar != null) {
-                        czaVar.b(s72Var.O.z);
+                    eza ezaVar = s72Var.s;
+                    if (ezaVar != null) {
+                        ezaVar.b(s72Var.O.z);
                         s72Var.s = null;
                     }
                 }
@@ -3326,7 +3326,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 z2 = true;
                 if (this.A4 == z2) {
                     if (z2) {
-                        mj7.s1(this.N2).Q1().b();
+                        oj7.s1(this.N2).Q1().b();
                     }
                     this.A4 = z2;
                     ImageView imageView = this.C0;
@@ -3362,7 +3362,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         if (this.h2 != null) {
             n0();
         }
-        bm.j2(ii6.M0(2131754917, "AccDescrAttachButton"));
+        bm.j2(ki6.M0(2131754917, "AccDescrAttachButton"));
         if (this.Q2 || this.P2) {
             return;
         }
@@ -3408,8 +3408,8 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 e1((p22) longSparseArray.get(j), -j, z2);
                 if (z) {
                     w32 w32Var2 = (w32) longSparseArray.get(j);
-                    TLRPC.User X1 = mj7.s1(w32Var2.Q).X1(Long.valueOf(w32Var2.L));
-                    ArrayList<TLRPC.TL_attachMenuBot> arrayList = qy6.d0(w32Var2.Q).b.bots;
+                    TLRPC.User X1 = oj7.s1(w32Var2.Q).X1(Long.valueOf(w32Var2.L));
+                    ArrayList<TLRPC.TL_attachMenuBot> arrayList = sy6.d0(w32Var2.Q).b.bots;
                     int size = arrayList.size();
                     int i = 0;
                     while (true) {
@@ -3425,7 +3425,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                         }
                     }
                     if (tL_attachMenuBot != null) {
-                        bm.g3(new kz1(w32Var2, tL_attachMenuBot.show_in_side_menu ? tL_attachMenuBot.show_in_attach_menu ? ii6.a0("BotAttachMenuShortcatAddedAttachAndSide", null, 2131753125, X1.first_name) : ii6.a0("BotAttachMenuShortcatAddedSide", null, 2131753124, X1.first_name) : ii6.a0("BotAttachMenuShortcatAddedAttach", null, 2131753126, X1.first_name), (byte) 10), 200L);
+                        bm.g3(new kz1(w32Var2, tL_attachMenuBot.show_in_side_menu ? tL_attachMenuBot.show_in_attach_menu ? ki6.a0("BotAttachMenuShortcatAddedAttachAndSide", null, 2131753125, X1.first_name) : ki6.a0("BotAttachMenuShortcatAddedSide", null, 2131753124, X1.first_name) : ki6.a0("BotAttachMenuShortcatAddedAttach", null, 2131753126, X1.first_name), (byte) 10), 200L);
                         return;
                     }
                     return;
@@ -3447,7 +3447,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             longSparseArray.put(j, w32Var3);
             ((w32) longSparseArray.get(j)).setDelegate(new a22(this, w32Var3, str, j));
             gw1 gw1Var = (gw1) eVar;
-            bb7 replyingMessageObject = gw1Var.a0.getReplyingMessageObject();
+            db7 replyingMessageObject = gw1Var.a0.getReplyingMessageObject();
             w32 w32Var5 = (w32) longSparseArray.get(j);
             long a = gw1Var.a();
             int i2 = replyingMessageObject != null ? replyingMessageObject.k.id : 0;
@@ -3462,19 +3462,19 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             w32Var5.R = str;
             c8 c8Var = w32Var5.a0;
             if (c8Var != null) {
-                qy6.d0(i3);
+                sy6.d0(i3);
                 c8Var.setVisibility(0);
             }
             z3 = true;
-            xx0Var.setBotUser(mj7.s1(i3).X1(Long.valueOf(j)));
+            xx0Var.setBotUser(oj7.s1(i3).X1(Long.valueOf(j)));
             xx0Var.p(i3, j);
             TLRPC.TL_messages_requestWebView tL_messages_requestWebView = new TLRPC.TL_messages_requestWebView();
-            tL_messages_requestWebView.peer = mj7.s1(i3).j1(a);
-            tL_messages_requestWebView.bot = mj7.s1(i3).o1(j);
+            tL_messages_requestWebView.peer = oj7.s1(i3).j1(a);
+            tL_messages_requestWebView.bot = oj7.s1(i3).o1(j);
             tL_messages_requestWebView.silent = false;
             tL_messages_requestWebView.platform = "android";
-            if (a < 0 && (N0 = mj7.s1(i3).N0(-a)) != null && (peer = N0.default_send_as) != null) {
-                tL_messages_requestWebView.send_as = mj7.s1(i3).m1(peer);
+            if (a < 0 && (N0 = oj7.s1(i3).N0(-a)) != null && (peer = N0.default_send_as) != null) {
+                tL_messages_requestWebView.send_as = oj7.s1(i3).m1(peer);
                 tL_messages_requestWebView.flags |= TLObject.FLAG_13;
             }
             if (str != null) {
@@ -3482,19 +3482,19 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 tL_messages_requestWebView.flags |= 8;
             }
             if (i2 != 0) {
-                rga.B(i3);
+                tga.B(i3);
                 TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
                 tL_inputReplyToMessage.reply_to_msg_id = i2;
                 tL_messages_requestWebView.reply_to = tL_inputReplyToMessage;
                 if (i7 != 0) {
-                    tL_inputReplyToMessage.monoforum_peer_id = mj7.s1(i3).j1(i7);
+                    tL_inputReplyToMessage.monoforum_peer_id = oj7.s1(i3).j1(i7);
                     tL_messages_requestWebView.reply_to.flags |= 32;
                 }
                 tL_messages_requestWebView.flags |= 1;
             } else if (i7 != 0) {
                 TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
                 tL_messages_requestWebView.reply_to = tL_inputReplyToMonoForum;
-                tL_inputReplyToMonoForum.monoforum_peer_id = mj7.s1(i3).j1(i7);
+                tL_inputReplyToMonoForum.monoforum_peer_id = oj7.s1(i3).j1(i7);
                 tL_messages_requestWebView.flags |= 1;
             }
             JSONObject u = fy0.u(w32Var5.c, false);
@@ -3505,7 +3505,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 tL_messages_requestWebView.flags |= 4;
             }
             ConnectionsManager.getInstance(i3).sendRequest(tL_messages_requestWebView, new o32(w32Var5, i3, b));
-            sv7.f(i3).b(w32Var5, sv7.B1);
+            uv7.f(i3).b(w32Var5, uv7.B1);
             if (longSparseArray.get(j) != null) {
             }
         }
@@ -3520,7 +3520,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     }
 
     public final void b0(c cVar) {
-        String M0 = ii6.M0(2131752081, null);
+        String M0 = ki6.M0(2131752081, null);
         ny0 ny0Var = this.v2;
         ny0Var.setText(M0);
         this.b2 = false;
@@ -3543,7 +3543,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
 
     public final void b1(e eVar) {
         if ((eVar instanceof gw1) && bf2.V(((gw1) eVar).e)) {
-            new m41(this.y2, this.a).f(mj7.s1(this.N2).n4.q1.f(), new kz1(this, eVar, (byte) 4)).j();
+            new m41(this.y2, this.a).f(oj7.s1(this.N2).n4.q1.f(), new kz1(this, eVar, (byte) 4)).j();
         }
     }
 
@@ -3553,9 +3553,9 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         AnimatorSet animatorSet = this.y;
         if (animatorSet != null) {
             animatorSet.cancel();
-            nza nzaVar = this.R3;
-            if (nzaVar != null) {
-                nzaVar.d();
+            pza pzaVar = this.R3;
+            if (pzaVar != null) {
+                pzaVar.d();
             }
             AnimatorSet animatorSet2 = this.S3;
             if (animatorSet2 != null) {
@@ -3572,7 +3572,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         byte b = 3;
         byte b2 = 2;
         if (z) {
-            w22Var.c = ii6.M0(2131753943, null);
+            w22Var.c = ki6.M0(2131753943, null);
             w22Var.d = new es0(this, b2);
             w22Var.e = (byte) 3;
         } else if (this.x2 || z3) {
@@ -3715,7 +3715,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             i = Math.max(1, this.H1.getSelectedItemsCount());
         }
         d22Var.g(i, z2);
-        d22Var.i(f0() + this.H1.getSelectedItemsCount(), this.L2 != null ? 0L : mj7.s1(this.N2).M1(k0()), true);
+        d22Var.i(f0() + this.H1.getSelectedItemsCount(), this.L2 != null ? 0L : oj7.s1(this.N2).M1(k0()), true);
         ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) y12Var.getLayoutParams();
         int max = Math.max(bm.M(48.0f), d22Var.l());
         if (marginLayoutParams.rightMargin != max) {
@@ -3743,10 +3743,10 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         if (this.E == 1) {
             iz izVar = this.f3;
             float f = izVar.t;
-            nza nzaVar = this.R3;
-            if (nzaVar != null) {
+            pza pzaVar = this.R3;
+            if (pzaVar != null) {
                 this.R3 = null;
-                nzaVar.d();
+                pzaVar.d();
             }
             AnimatorSet animatorSet = this.S3;
             if (animatorSet != null) {
@@ -3828,11 +3828,11 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         e1(p22Var, j, true);
     }
 
-    @Override // ov7
+    @Override // qv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != sv7.V0 && i != sv7.b5 && i != sv7.H1) {
-            if (i == sv7.k5) {
-                this.L0 = mj7.s1(glc.t0).H0();
+        if (i != uv7.V0 && i != uv7.b5 && i != uv7.H1) {
+            if (i == uv7.k5) {
+                this.L0 = oj7.s1(ilc.t0).H0();
             }
         } else {
             u22 u22Var = this.E2;
@@ -3866,7 +3866,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         }
         boolean z2 = this.F4;
         byte b2 = 14;
-        ayb aybVar = this.a;
+        cyb cybVar = this.a;
         if (z2 || eVar == null || this.H1.getSelectedItemsCount() <= 0 || this.G0) {
             int i = 0;
             while (true) {
@@ -3880,7 +3880,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 }
                 i++;
             }
-            bm.r3(this, hp2.o(eyb.u0(eyb.U6, aybVar), 0), true, new e12(this, b2));
+            bm.r3(this, hp2.o(gyb.u0(gyb.U6, cybVar), 0), true, new e12(this, b2));
             if (eVar != null) {
                 bm.o3(this, eVar.isLightStatusBar());
             }
@@ -3893,21 +3893,21 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             return;
         }
         this.D4 = true;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, aybVar, eVar.getParentActivity());
-        String M0 = ii6.M0(2131751358, null);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar, eVar.getParentActivity());
+        String M0 = ki6.M0(2131751358, null);
         de deVar = alertDialog$Builder.a;
         deVar.S = M0;
-        deVar.U = ii6.M0(2131751359, null);
-        alertDialog$Builder.j(ii6.M0(2131751365, null), new e12(this, b));
+        deVar.U = ki6.M0(2131751359, null);
+        alertDialog$Builder.j(ki6.M0(2131751365, null), new e12(this, b));
         byte b3 = 3;
-        alertDialog$Builder.g(ii6.M0(2131752564, null), new e12(this, b3));
+        alertDialog$Builder.g(ki6.M0(2131752564, null), new e12(this, b3));
         deVar.setOnCancelListener(new lt0(this, b3));
         deVar.O = new o1(this, b2);
         this.E4 = deVar;
         deVar.show();
         TextView textView = (TextView) deVar.d(-1);
         if (textView != null) {
-            gzb.X(textView, eyb.k7, aybVar);
+            izb.X(textView, gyb.k7, cybVar);
         }
     }
 
@@ -3946,8 +3946,8 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             }
             v82 v82Var = b32Var.t1;
             e eVar = b32Var.k1;
-            if (p22Var == v82Var && !glc.h(b32Var.N2).p()) {
-                new st8(eVar, 39, false).show();
+            if (p22Var == v82Var && !ilc.h(b32Var.N2).p()) {
+                new ut8(eVar, 39, false).show();
                 return;
             }
             b32Var.w0.a(j == 1, z);
@@ -3990,9 +3990,9 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             }
             float f3 = f;
             b32Var.I1 = p22Var;
-            cva cvaVar = b32Var.h2;
-            if (cvaVar != null) {
-                cvaVar.w(false);
+            eva evaVar = b32Var.h2;
+            if (evaVar != null) {
+                evaVar.w(false);
             }
             v52 v52Var = b32Var.i2;
             if (v52Var.d == f3) {
@@ -4025,7 +4025,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 if (p22Var4 != b32Var.u1) {
                     indexOfChild++;
                 }
-                k22Var.addView(p22Var4, indexOfChild, j3f.c(-1.0f, -1));
+                k22Var.addView(p22Var4, indexOfChild, l3f.c(-1.0f, -1));
             }
             es0 es0Var = new es0(b32Var, (byte) 7);
             p22 p22Var5 = b32Var.H1;
@@ -4125,25 +4125,25 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                     }
                 } else {
                     int customActionBarColorKey = w32Var.getCustomActionBarColorKey();
-                    ayb aybVar = b32Var.a;
-                    int u0 = customActionBarColorKey >= 0 ? eyb.u0(customActionBarColorKey, aybVar) : w32Var.getCustomActionBarBackground();
+                    cyb cybVar = b32Var.a;
+                    int u0 = customActionBarColorKey >= 0 ? gyb.u0(customActionBarColorKey, cybVar) : w32Var.getCustomActionBarBackground();
                     boolean z5 = w32Var.l0;
                     b32Var.b1 = z5;
                     b32Var.m3 = u0;
                     b32Var.l3 = true;
                     ax0 ax0Var = new ax0();
-                    ax0Var.c(ax0Var.a, z5 ? u0 : 0, aybVar);
-                    ax0Var.c(ax0Var.b, z5 ? u0 : 0, aybVar);
+                    ax0Var.c(ax0Var.a, z5 ? u0 : 0, cybVar);
+                    ax0Var.c(ax0Var.b, z5 ? u0 : 0, cybVar);
                     aVar.updateColors();
                     ax0Var.b(aVar, 1.0f);
                     aVar.invalidate();
-                    if (cvaVar != null) {
-                        int a = ax0Var.a(eyb.A6);
-                        cvaVar.setTitleColor(a);
+                    if (evaVar != null) {
+                        int a = ax0Var.a(gyb.A6);
+                        evaVar.setTitleColor(a);
                         i = 0;
-                        cvaVar.c0(a, false);
-                        cvaVar.b0(ax0Var.a(eyb.o8), false);
-                        cvaVar.g0();
+                        evaVar.c0(a, false);
+                        evaVar.b0(ax0Var.a(gyb.o8), false);
+                        evaVar.g0();
                     } else {
                         i = 0;
                     }
@@ -4155,13 +4155,13 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     }
 
     public final int f0() {
+        hb7 hb7Var;
         fb7 fb7Var;
-        db7 db7Var;
         e eVar = this.k1;
-        if (!(eVar instanceof gw1) || (fb7Var = ((gw1) eVar).x5) == null || (db7Var = fb7Var.b) == null) {
+        if (!(eVar instanceof gw1) || (hb7Var = ((gw1) eVar).x5) == null || (fb7Var = hb7Var.b) == null) {
             return 0;
         }
-        return db7Var.g.size();
+        return fb7Var.g.size();
     }
 
     public final void f1(boolean z, Boolean bool) {
@@ -4231,13 +4231,13 @@ public class b32 extends hz implements ov7, qy0, qb4 {
 
     @Override // hz
     public final ArrayList h() {
-        ArrayList<izb> themeDescriptions;
+        ArrayList<kzb> themeDescriptions;
         ArrayList arrayList = new ArrayList();
         int i = 0;
         while (true) {
             p22[] p22VarArr = this.F1;
             if (i >= p22VarArr.length) {
-                arrayList.add(new izb(this.b, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.c5));
+                arrayList.add(new kzb(this.b, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.c5));
                 return arrayList;
             }
             p22 p22Var = p22VarArr[i];
@@ -4250,7 +4250,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
 
     public final TLRPC.Chat h0() {
         e eVar = this.k1;
-        return eVar instanceof gw1 ? ((gw1) eVar).e : mj7.s1(this.N2).M0(Long.valueOf(-this.a1));
+        return eVar instanceof gw1 ? ((gw1) eVar).e : oj7.s1(this.N2).M0(Long.valueOf(-this.a1));
     }
 
     public final void h1(boolean z) {
@@ -4345,7 +4345,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             e eVar = this.k1;
             if (eVar != null) {
                 if (z) {
-                    bm.o3(this, hp2.h(eyb.u0(this.h3 ? eyb.ch : eyb.b5, this.a)) > 0.699999988079071d);
+                    bm.o3(this, hp2.h(gyb.u0(this.h3 ? gyb.ch : gyb.b5, this.a)) > 0.699999988079071d);
                 } else {
                     bm.o3(this, eVar.isLightStatusBar());
                 }
@@ -4445,8 +4445,8 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             }
             F(true);
             r1(i != 0);
-            bb7 bb7Var = this.L2;
-            long M1 = (bb7Var == null || bb7Var.t5()) ? mj7.s1(this.N2).M1(k0()) : 0L;
+            db7 db7Var = this.L2;
+            long M1 = (db7Var == null || db7Var.t5()) ? oj7.s1(this.N2).M1(k0()) : 0L;
             p22 p22Var = this.H1;
             d22Var.i(f0() + (p22Var != null ? p22Var.getSelectedItemsCount() : 0), M1, true);
             y12 y12Var = this.N1;
@@ -4461,14 +4461,14 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         }
     }
 
-    public final lva n0() {
+    public final nva n0() {
         if (this.d == null) {
             return null;
         }
         if (this.k2 == null) {
-            lva lvaVar = new lva(getContext());
-            this.k2 = lvaVar;
-            this.d.addView(lvaVar, j3f.c(-1.0f, -1));
+            nva nvaVar = new nva(getContext());
+            this.k2 = nvaVar;
+            this.d.addView(nvaVar, l3f.c(-1.0f, -1));
         }
         return this.k2;
     }
@@ -4495,15 +4495,15 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     }
 
     public final void o1() {
-        s45 s45Var = this.d1;
-        if (s45Var != null) {
-            s45Var.updateColors();
-            s45Var.invalidateSelf();
+        u45 u45Var = this.d1;
+        if (u45Var != null) {
+            u45Var.updateColors();
+            u45Var.invalidateSelf();
         }
-        s45 s45Var2 = this.c1;
-        if (s45Var2 != null) {
-            s45Var2.updateColors();
-            s45Var2.invalidateSelf();
+        u45 u45Var2 = this.c1;
+        if (u45Var2 != null) {
+            u45Var2.updateColors();
+            u45Var2.invalidateSelf();
         }
         int i = 0;
         while (true) {
@@ -4511,15 +4511,15 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             if (i >= arrayList.size()) {
                 return;
             }
-            ((s45) arrayList.get(i)).updateColors();
-            ((s45) arrayList.get(i)).invalidateSelf();
+            ((u45) arrayList.get(i)).updateColors();
+            ((u45) arrayList.get(i)).invalidateSelf();
             i++;
         }
     }
 
     @Override // android.app.Dialog
     public final void onBackPressed() {
-        cva cvaVar;
+        eva evaVar;
         if (this.T0.getVisibility() == 0) {
             if (getOwnerActivity() != null) {
                 getOwnerActivity().finish();
@@ -4527,7 +4527,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             }
             return;
         }
-        if (this.j2 && (cvaVar = this.h2) != null && cvaVar.R()) {
+        if (this.j2 && (evaVar = this.h2) != null && evaVar.R()) {
             return;
         }
         a aVar = this.g2;
@@ -4588,25 +4588,25 @@ public class b32 extends hz implements ov7, qy0, qb4 {
 
     public final int p0() {
         boolean z = this.h3;
-        ayb aybVar = this.a;
+        cyb cybVar = this.a;
         if (z) {
-            return eyb.u0(eyb.ch, aybVar);
+            return gyb.u0(gyb.ch, cybVar);
         }
-        boolean a = aybVar != null ? aybVar.a() : eyb.I.o();
+        boolean a = cybVar != null ? cybVar.a() : gyb.I.o();
         Iterator it = this.y0.iterator();
         float f = 0.0f;
         while (it.hasNext()) {
-            pd6 pd6Var = (pd6) it.next();
-            long longValue = ((Long) pd6Var.a).longValue();
+            rd6 rd6Var = (rd6) it.next();
+            long longValue = ((Long) rd6Var.a).longValue();
             if (longValue == 1 || longValue == 3 || longValue == 4 || longValue == 5 || longValue == 6 || longValue == 9 || longValue == 11 || longValue == 12) {
-                f += pd6Var.c();
+                f += rd6Var.c();
             }
         }
-        return hp2.f(o4f.a(f, 0.0f, 1.0f), eyb.u0(eyb.b5, aybVar), eyb.u0(a ? eyb.U6 : eyb.c5, aybVar));
+        return hp2.f(q4f.a(f, 0.0f, 1.0f), gyb.u0(gyb.b5, cybVar), gyb.u0(a ? gyb.U6 : gyb.c5, cybVar));
     }
 
     public final void p1(p22 p22Var) {
-        cva cvaVar;
+        eva evaVar;
         boolean z = p22Var == null || p22Var.b0();
         v52 v52Var = this.i2;
         if (v52Var != null && v52Var.h != z) {
@@ -4615,8 +4615,8 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         }
         if (this.j2 != z) {
             this.j2 = z;
-            if (!z && (cvaVar = this.h2) != null) {
-                cvaVar.w(false);
+            if (!z && (evaVar = this.h2) != null) {
+                evaVar.w(false);
             }
             this.g2.invalidate();
         }
@@ -4638,8 +4638,8 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         }
         zy zyVar = this.H;
         rb4 rb4Var = zyVar.a;
-        lnc lncVar = zyVar.d;
-        float f = (rb4Var.h && zyVar.s != 1 && this.T.g == 0) ? lncVar.d.a : zyVar.w;
+        onc oncVar = zyVar.d;
+        float f = (rb4Var.h && zyVar.s != 1 && this.T.g == 0) ? oncVar.d.a : zyVar.w;
         boolean z = this.W;
         int i3 = this.b0;
         if (z) {
@@ -4652,13 +4652,13 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         } else if (i3 >= 0) {
             c = Math.max(i3, f);
         } else if (Build.VERSION.SDK_INT < 30) {
-            c = lncVar.d.a;
+            c = oncVar.d.a;
         } else {
             if (zyVar.E != null && zyVar.H > 0) {
                 float f3 = this.T.g;
                 float f4 = zyVar.G;
                 if (f3 < f4) {
-                    c = Math.max(f4, Math.min(zyVar.w, lncVar.d.a));
+                    c = Math.max(f4, Math.min(zyVar.w, oncVar.d.a));
                 }
             }
             c = zyVar.c();
@@ -4708,14 +4708,14 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                         this.E3 = null;
                     } else {
                         this.D3 = true;
-                        keyboardList2.C0(currentItemTop - i4, sv7.Y3, f73.h);
+                        keyboardList2.C0(currentItemTop - i4, uv7.Y3, f73.h);
                     }
                     if (this.u3 != null) {
                         if (!this.y3 || (i = this.w3) <= (i2 = this.x3)) {
                             int i5 = this.w3;
-                            a = i5 > 0 ? o4f.a(max2 / i5, 0.0f, 1.0f) : x0() ? 1.0f : 0.0f;
+                            a = i5 > 0 ? q4f.a(max2 / i5, 0.0f, 1.0f) : x0() ? 1.0f : 0.0f;
                         } else {
-                            a = o4f.a((max2 - i2) / (i - i2), 0.0f, 1.0f);
+                            a = q4f.a((max2 - i2) / (i - i2), 0.0f, 1.0f);
                         }
                         p22 p22Var2 = this.u3;
                         int i6 = this.b0;
@@ -4803,10 +4803,10 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                             this.E3 = null;
                         } else {
                             this.D3 = true;
-                            recyclerView2.C0(currentItemTop2 - i11, sv7.Y3, f73.h);
+                            recyclerView2.C0(currentItemTop2 - i11, uv7.Y3, f73.h);
                         }
                     } else {
-                        float a2 = o4f.a((max2 - this.I3) / this.H3, 0.0f, 1.0f);
+                        float a2 = q4f.a((max2 - this.I3) / this.H3, 0.0f, 1.0f);
                         int round = Math.round(bm.X1(a2, this.F3, this.G3));
                         if (currentItemTop2 > round) {
                             recyclerView2.scrollBy(0, currentItemTop2 - round);
@@ -4858,7 +4858,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         char c = p22Var3 == p22Var ? (char) 0 : (char) 1;
         if ((p22Var3 instanceof v72) || (this.I1 instanceof v72)) {
             Object obj = this.z2;
-            if ((obj instanceof nza) && ((nza) obj).f) {
+            if ((obj instanceof pza) && ((pza) obj).f) {
                 z = true;
             }
         }
@@ -4886,16 +4886,16 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     }
 
     public final void r1(boolean z) {
-        ao7 ao7Var;
-        if (this.p1 == null || (ao7Var = this.r2) == null) {
+        co7 co7Var;
+        if (this.p1 == null || (co7Var = this.r2) == null) {
             return;
         }
         boolean z2 = !ChatAttachAlertPhotoLayout.j0();
-        ao7Var.e = z2;
+        co7Var.e = z2;
         if (!z) {
-            ao7Var.f.a(z2);
+            co7Var.f.a(z2);
         }
-        ao7Var.invalidateSelf();
+        co7Var.invalidateSelf();
         F(true);
     }
 
@@ -4913,11 +4913,11 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         if (this.N0) {
             if (this.w1 == null) {
                 Context context = getContext();
-                ayb aybVar = this.z0;
-                if (aybVar == null) {
-                    aybVar = this.a;
+                cyb cybVar = this.z0;
+                if (cybVar == null) {
+                    cybVar = this.a;
                 }
-                v72 v72Var = new v72(this, aybVar, context);
+                v72 v72Var = new v72(this, cybVar, context);
                 v72Var.P = 0.0f;
                 v72Var.Q = 0.0f;
                 v72Var.R = 0.0f;
@@ -4932,7 +4932,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 v72Var.i0 = false;
                 b32 b32Var = v72Var.d;
                 v72Var.j0 = !b32Var.o();
-                v72Var.J = aybVar;
+                v72Var.J = cybVar;
                 v72Var.n = true;
                 v72Var.setWillNotDraw(false);
                 TextView textView = new TextView(context);
@@ -4943,20 +4943,20 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 textView.setLines(1);
                 textView.setMaxLines(1);
                 textView.setEllipsize(TextUtils.TruncateAt.END);
-                int i = eyb.d5;
-                ayb aybVar2 = v72Var.c;
-                gzb.X(textView, i, aybVar2);
-                textView.setText(ii6.M0(2131753943, null));
+                int i = gyb.d5;
+                cyb cybVar2 = v72Var.c;
+                izb.X(textView, i, cybVar2);
+                textView.setText(ki6.M0(2131753943, null));
                 textView.setTypeface(bm.o());
                 textView.setCompoundDrawablePadding(bm.M(4.0f));
                 textView.setPadding(0, 0, bm.M(10.0f), 0);
                 textView.setAlpha(0.0f);
-                cv cvVar = new cv(v72Var, context, aybVar2, (byte) 11);
+                cv cvVar = new cv(v72Var, context, cybVar2, (byte) 11);
                 v72Var.K = cvVar;
                 cvVar.setAdapter(new js(v72Var, (byte) 3));
-                ob6 ob6Var = new ob6(1, false);
-                v72Var.L = ob6Var;
-                cvVar.setLayoutManager(ob6Var);
+                qb6 qb6Var = new qb6(1, false);
+                v72Var.L = qb6Var;
+                cvVar.setLayoutManager(qb6Var);
                 cvVar.setClipChildren(false);
                 cvVar.setClipToPadding(false);
                 cvVar.setOverScrollMode(2);
@@ -4965,7 +4965,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 v72Var.M = u72Var;
                 u72Var.setClipToPadding(true);
                 u72Var.setClipChildren(true);
-                v72Var.addView(cvVar, j3f.c(-1.0f, -1));
+                v72Var.addView(cvVar, l3f.c(-1.0f, -1));
                 v72Var.setBlur3Capture(cvVar);
                 v72Var.e0 = b32Var.p1;
                 u72Var.c.clear();
@@ -4976,7 +4976,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 UndoView undoView = new UndoView(context, null, false, b32Var.z0);
                 v72Var.N = undoView;
                 undoView.setEnterOffsetMargin(bm.M(32.0f));
-                v72Var.addView(undoView, j3f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 52.0f));
+                v72Var.addView(undoView, l3f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 52.0f));
                 v72Var.c0 = context.getResources().getDrawable(R.drawable.play_mini_video);
                 this.w1 = v72Var;
                 v72Var.bringToFront();
@@ -5028,7 +5028,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         if (p22Var2 == null || !((p22Var instanceof v72) || (p22Var2 instanceof v72))) {
             this.Z3 = q0();
             if (this.E3 == null) {
-                if (qs9.f(13.0f, q0(), this.Y3) > this.H1.getButtonsHideOffset()) {
+                if (ss9.f(13.0f, q0(), this.Y3) > this.H1.getButtonsHideOffset()) {
                     z = false;
                     this.S0 = z;
                     k1(z, true);
@@ -5143,7 +5143,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         b32 b32Var;
         c64 c64Var;
         i72 i72Var;
-        ix4 ix4Var;
+        kx4 kx4Var;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout;
         p22 p22Var;
         p22 p22Var2;
@@ -5159,8 +5159,8 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 this.z2 = null;
                 if (obj instanceof Animator) {
                     ((Animator) obj).cancel();
-                } else if (obj instanceof nza) {
-                    ((nza) obj).d();
+                } else if (obj instanceof pza) {
+                    ((pza) obj).d();
                 }
             }
             AnimatorSet animatorSet = this.p2;
@@ -5178,10 +5178,10 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                     valueAnimator.cancel();
                 }
                 K();
-                nza nzaVar = this.R3;
-                if (nzaVar != null) {
+                pza pzaVar = this.R3;
+                if (pzaVar != null) {
                     this.R3 = null;
-                    nzaVar.d();
+                    pzaVar.d();
                 }
                 AnimatorSet animatorSet2 = this.S3;
                 if (animatorSet2 != null) {
@@ -5223,9 +5223,9 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                     }
                 }
                 S();
-                cva cvaVar = this.h2;
-                if (cvaVar != null) {
-                    cvaVar.w(false);
+                eva evaVar = this.h2;
+                if (evaVar != null) {
+                    evaVar.w(false);
                 }
                 if (v52Var != null) {
                     v52Var.f = false;
@@ -5307,10 +5307,10 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 long j = this.a1;
                 int i3 = this.N2;
                 if (j >= 0) {
-                    user = mj7.s1(i3).X1(Long.valueOf(this.a1));
+                    user = oj7.s1(i3).X1(Long.valueOf(this.a1));
                     chat = null;
                 } else if (j < 0) {
-                    chat = mj7.s1(i3).M0(Long.valueOf(-this.a1));
+                    chat = oj7.s1(i3).M0(Long.valueOf(-this.a1));
                     user = null;
                 }
             }
@@ -5325,7 +5325,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                     this.U2 = bf2.q(chat);
                     this.O2 = bf2.l(chat);
                 } else {
-                    this.S2 = tlc.v(user) || tlc.D(user);
+                    this.S2 = wlc.v(user) || wlc.D(user);
                     this.T2 = !z || ((gw1) eVar).h == null;
                 }
             }
@@ -5356,29 +5356,29 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 i72Var.setAlpha(z6 ? 1.0f : 0.2f);
                 chatAttachAlertPhotoLayout3.e0.setEnabled(chatAttachAlertPhotoLayout3.H0);
             }
-            chatAttachAlertPhotoLayout3.u1 = qy4.a().d;
+            chatAttachAlertPhotoLayout3.u1 = sy4.a().d;
             chatAttachAlertPhotoLayout3.v1 = null;
             bm.r(chatAttachAlertPhotoLayout3.w1);
             if (!((b32Var.k1 instanceof gw1) && b32Var.h0() == null) && b32Var.Z1 == 0) {
-                my4 my4Var = chatAttachAlertPhotoLayout3.u1;
-                chatAttachAlertPhotoLayout3.s1 = my4Var != null ? my4Var.e : null;
+                oy4 oy4Var = chatAttachAlertPhotoLayout3.u1;
+                chatAttachAlertPhotoLayout3.s1 = oy4Var != null ? oy4Var.e : null;
                 if (chatAttachAlertPhotoLayout3.H0) {
-                    c64Var.setText(ii6.M0(2131747826, null));
+                    c64Var.setText(ki6.M0(2131747826, null));
                     c64Var.a(0, 0, 0);
                 } else {
                     TLRPC.Chat h0 = b32Var.h0();
-                    c64Var.a(R.raw.media_forbidden, sv7.f2, sv7.f2);
+                    c64Var.a(R.raw.media_forbidden, uv7.f2, uv7.f2);
                     if (bf2.P(7, h0)) {
-                        c64Var.setText(ii6.M0(2131749281, null));
+                        c64Var.setText(ki6.M0(2131749281, null));
                     } else if (bm.E1(h0.banned_rights)) {
-                        c64Var.setText(ii6.a0("AttachMediaRestrictedForever", null, 2131753940, new Object[0]));
+                        c64Var.setText(ki6.a0("AttachMediaRestrictedForever", null, 2131753940, new Object[0]));
                     } else {
-                        c64Var.setText(ii6.a0("AttachMediaRestricted", null, 2131753941, ii6.v(h0.banned_rights.until_date)));
+                        c64Var.setText(ki6.a0("AttachMediaRestricted", null, 2131753941, ki6.v(h0.banned_rights.until_date)));
                     }
                 }
             } else {
-                my4 my4Var2 = chatAttachAlertPhotoLayout3.u1;
-                chatAttachAlertPhotoLayout3.s1 = my4Var2 == null ? null : chatAttachAlertPhotoLayout3.Q0() ? my4Var2.e : my4Var2.f;
+                oy4 oy4Var2 = chatAttachAlertPhotoLayout3.u1;
+                chatAttachAlertPhotoLayout3.s1 = oy4Var2 == null ? null : chatAttachAlertPhotoLayout3.Q0() ? oy4Var2.e : oy4Var2.f;
             }
             chatAttachAlertPhotoLayout3.n1 = chatAttachAlertPhotoLayout3.C0();
             chatAttachAlertPhotoLayout3.q0();
@@ -5388,11 +5388,11 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             chatAttachAlertPhotoLayout3.b1(false);
             chatAttachAlertPhotoLayout3.L.g1(0, 1000000);
             chatAttachAlertPhotoLayout3.R.g1(0, 1000000);
-            chatAttachAlertPhotoLayout3.O.setText(ii6.M0(2131752197, null));
+            chatAttachAlertPhotoLayout3.O.setText(ki6.M0(2131752197, null));
             chatAttachAlertPhotoLayout3.d.F(true);
-            ix4Var = chatAttachAlertPhotoLayout3.s1;
-            chatAttachAlertPhotoLayout3.r1 = ix4Var;
-            if (ix4Var == null || chatAttachAlertPhotoLayout3.u1 != null) {
+            kx4Var = chatAttachAlertPhotoLayout3.s1;
+            chatAttachAlertPhotoLayout3.r1 = kx4Var;
+            if (kx4Var == null || chatAttachAlertPhotoLayout3.u1 != null) {
                 chatAttachAlertPhotoLayout3.y1 = false;
                 if (c64Var != null) {
                     c64Var.c();
@@ -5424,13 +5424,13 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 this.f2 = 4L;
                 chatAttachAlertPhotoLayout = chatAttachAlertPhotoLayout3;
             } else {
-                bb7 bb7Var = this.L2;
-                if (bb7Var != null) {
+                db7 db7Var = this.L2;
+                if (db7Var != null) {
                     int i4 = this.K2;
                     chatAttachAlertPhotoLayout = chatAttachAlertPhotoLayout3;
                     if (i4 == -1) {
                         this.b2 = true;
-                        if (bb7Var.K3()) {
+                        if (db7Var.K3()) {
                             J0(false);
                             p22Var = this.r1;
                             this.f2 = 3L;
@@ -5478,7 +5478,7 @@ public class b32 extends hz implements ov7, qy0, qb4 {
                 this.J = true;
                 if (p22Var.getParent() == null) {
                     O0(this.H1);
-                    this.d.addView(this.H1, 0, j3f.c(-1.0f, -1));
+                    this.d.addView(this.H1, 0, l3f.c(-1.0f, -1));
                 }
                 p22Var.setAlpha(1.0f);
                 p22Var.setVisibility(0);
@@ -5532,13 +5532,13 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             i72Var = chatAttachAlertPhotoLayout3.e0;
             if (i72Var != null) {
             }
-            chatAttachAlertPhotoLayout3.u1 = qy4.a().d;
+            chatAttachAlertPhotoLayout3.u1 = sy4.a().d;
             chatAttachAlertPhotoLayout3.v1 = null;
             bm.r(chatAttachAlertPhotoLayout3.w1);
             if (b32Var.k1 instanceof gw1) {
             }
-            my4 my4Var3 = chatAttachAlertPhotoLayout3.u1;
-            chatAttachAlertPhotoLayout3.s1 = my4Var3 != null ? my4Var3.e : null;
+            oy4 oy4Var3 = chatAttachAlertPhotoLayout3.u1;
+            chatAttachAlertPhotoLayout3.s1 = oy4Var3 != null ? oy4Var3.e : null;
             if (chatAttachAlertPhotoLayout3.H0) {
             }
             chatAttachAlertPhotoLayout3.n1 = chatAttachAlertPhotoLayout3.C0();
@@ -5548,11 +5548,11 @@ public class b32 extends hz implements ov7, qy0, qb4 {
             chatAttachAlertPhotoLayout3.b1(false);
             chatAttachAlertPhotoLayout3.L.g1(0, 1000000);
             chatAttachAlertPhotoLayout3.R.g1(0, 1000000);
-            chatAttachAlertPhotoLayout3.O.setText(ii6.M0(2131752197, null));
+            chatAttachAlertPhotoLayout3.O.setText(ki6.M0(2131752197, null));
             chatAttachAlertPhotoLayout3.d.F(true);
-            ix4Var = chatAttachAlertPhotoLayout3.s1;
-            chatAttachAlertPhotoLayout3.r1 = ix4Var;
-            if (ix4Var == null) {
+            kx4Var = chatAttachAlertPhotoLayout3.s1;
+            chatAttachAlertPhotoLayout3.r1 = kx4Var;
+            if (kx4Var == null) {
             }
             chatAttachAlertPhotoLayout3.y1 = false;
             if (c64Var != null) {
@@ -5626,13 +5626,13 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         i72Var = chatAttachAlertPhotoLayout3.e0;
         if (i72Var != null) {
         }
-        chatAttachAlertPhotoLayout3.u1 = qy4.a().d;
+        chatAttachAlertPhotoLayout3.u1 = sy4.a().d;
         chatAttachAlertPhotoLayout3.v1 = null;
         bm.r(chatAttachAlertPhotoLayout3.w1);
         if (b32Var.k1 instanceof gw1) {
         }
-        my4 my4Var32 = chatAttachAlertPhotoLayout3.u1;
-        chatAttachAlertPhotoLayout3.s1 = my4Var32 != null ? my4Var32.e : null;
+        oy4 oy4Var32 = chatAttachAlertPhotoLayout3.u1;
+        chatAttachAlertPhotoLayout3.s1 = oy4Var32 != null ? oy4Var32.e : null;
         if (chatAttachAlertPhotoLayout3.H0) {
         }
         chatAttachAlertPhotoLayout3.n1 = chatAttachAlertPhotoLayout3.C0();
@@ -5642,11 +5642,11 @@ public class b32 extends hz implements ov7, qy0, qb4 {
         chatAttachAlertPhotoLayout3.b1(false);
         chatAttachAlertPhotoLayout3.L.g1(0, 1000000);
         chatAttachAlertPhotoLayout3.R.g1(0, 1000000);
-        chatAttachAlertPhotoLayout3.O.setText(ii6.M0(2131752197, null));
+        chatAttachAlertPhotoLayout3.O.setText(ki6.M0(2131752197, null));
         chatAttachAlertPhotoLayout3.d.F(true);
-        ix4Var = chatAttachAlertPhotoLayout3.s1;
-        chatAttachAlertPhotoLayout3.r1 = ix4Var;
-        if (ix4Var == null) {
+        kx4Var = chatAttachAlertPhotoLayout3.s1;
+        chatAttachAlertPhotoLayout3.r1 = kx4Var;
+        if (kx4Var == null) {
         }
         chatAttachAlertPhotoLayout3.y1 = false;
         if (c64Var != null) {
@@ -5698,18 +5698,18 @@ public class b32 extends hz implements ov7, qy0, qb4 {
     }
 
     public final void v1() {
-        cva cvaVar = this.h2;
-        if (cvaVar == null) {
+        eva evaVar = this.h2;
+        if (evaVar == null) {
             return;
         }
         boolean z = this.h3;
-        int i = z ? eyb.Qg : eyb.d5;
-        ayb aybVar = this.a;
-        int u0 = eyb.u0(i, aybVar);
-        cvaVar.setTitleColor(u0);
-        cvaVar.c0(u0, false);
-        cvaVar.b0(eyb.u0(z ? eyb.Rg : eyb.C5, aybVar), false);
-        cvaVar.updateColors();
+        int i = z ? gyb.Qg : gyb.d5;
+        cyb cybVar = this.a;
+        int u0 = gyb.u0(i, cybVar);
+        evaVar.setTitleColor(u0);
+        evaVar.c0(u0, false);
+        evaVar.b0(gyb.u0(z ? gyb.Rg : gyb.C5, cybVar), false);
+        evaVar.updateColors();
     }
 
     public final boolean w0() {

@@ -6,7 +6,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class bl implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,24 +24,24 @@ public final /* synthetic */ class bl implements Runnable {
         switch (b) {
             case 0:
                 try {
-                    int i = glc.t0;
+                    int i = ilc.t0;
                     a.v();
                     byte b2 = 0;
-                    if (!bm.q2(false) && !hoa.B) {
+                    if (!bm.q2(false) && !joa.B) {
                         String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
                         if (!TextUtils.isEmpty(stringExtra)) {
                             String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
                             long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
-                            TLRPC.User X1 = mj7.s1(i).X1(Long.valueOf(parseLong));
-                            if (X1 == null && (X1 = am7.a0(i).j0(parseLong)) != null) {
-                                mj7.s1(i).j4(X1, true, false);
+                            TLRPC.User X1 = oj7.s1(i).X1(Long.valueOf(parseLong));
+                            if (X1 == null && (X1 = cm7.a0(i).j0(parseLong)) != null) {
+                                oj7.s1(i).j4(X1, true, false);
                             }
                             if (X1 != null) {
                                 by2.r(i);
                                 if (stringExtra2 != null) {
                                     Utilities.h.b(new ix2(stringExtra2, b2));
                                 }
-                                rga.B(i).q0(pga.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                tga.B(i).q0(rga.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
                                 break;
                             }
                         }

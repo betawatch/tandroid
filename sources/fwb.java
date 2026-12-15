@@ -1,31 +1,53 @@
 // default package
 
-import android.view.Menu;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fwb implements s56, r56 {
-    public final /* synthetic */ vw3 a;
-    public final /* synthetic */ Menu b;
+public final class fwb extends FrameLayout {
+    public final ImageView a;
+    public final yva b;
+    public final cyb c;
+    public boolean d;
 
-    public /* synthetic */ fwb(vw3 vw3Var, Menu menu) {
-        this.a = vw3Var;
-        this.b = menu;
+    public fwb(Context context, cyb cybVar) {
+        super(context);
+        this.c = cybVar;
+        yva yvaVar = new yva(context);
+        this.b = yvaVar;
+        izb.W(yvaVar, gyb.d5, cybVar);
+        yvaVar.setTextSize(16);
+        yvaVar.setGravity(19);
+        addView(yvaVar, l3f.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        izb.s(imageView, gyb.w6, cybVar, PorterDuff.Mode.SRC_IN);
+        addView(imageView, l3f.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
+        int i = gyb.b5;
+        int i2 = yxb.a;
+        int v0 = gyb.v0(null, i, false);
+        setBackground(yxb.d(v0, yxb.b(v0), new float[0]));
     }
 
-    @Override // s56
-    public final void a(String str) {
-        vw3 vw3Var = this.a;
-        vw3Var.b = str;
-        vw3Var.b(this.b);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.d) {
+            cyb cybVar = this.c;
+            Paint c = cybVar != null ? cybVar.c("paintDivider") : null;
+            if (c == null) {
+                c = gyb.h0;
+            }
+            canvas.drawLine(bm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, c);
+        }
     }
 
-    @Override // r56
-    public final void k(Exception exc) {
-        cg4.d("mlkit: failed to detect language in selection");
-        cg4.g(exc, true);
-        vw3 vw3Var = this.a;
-        vw3Var.b = null;
-        vw3Var.b(this.b);
+    public void setDivider(boolean z) {
+        this.d = z;
     }
 }

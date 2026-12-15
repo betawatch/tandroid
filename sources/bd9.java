@@ -1,31 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class bd9 extends na {
-    public final yd9 c;
+import android.animation.ValueAnimator;
 
-    public bd9(int i, yd9 yd9Var) {
-        super(i, false);
-        this.c = yd9Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class bd9 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ md9 b;
+
+    public bd9(md9 md9Var, float f) {
+        this.b = md9Var;
+        this.a = f;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && bd9.class == obj.getClass()) {
-            bd9 bd9Var = (bd9) obj;
-            int i = this.a;
-            int i2 = bd9Var.a;
-            if (i == i2 && (i == 0 || i == 3)) {
-                yd9 yd9Var = this.c;
-                return yd9Var != null && yd9Var.equals(bd9Var.c);
-            }
-            if (i == i2) {
-                return true;
-            }
-        }
-        return false;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        md9 md9Var = this.b;
+        md9Var.p0 = floatValue;
+        md9Var.o0 = (1.0f - floatValue) * this.a;
+        md9Var.invalidate();
     }
 }

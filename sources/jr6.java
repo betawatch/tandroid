@@ -1,22 +1,18 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class jr6 implements dw4 {
-    public final /* synthetic */ lr6 a;
+public final class jr6 implements fw4 {
+    public final /* synthetic */ xl4 a;
+    public final /* synthetic */ Object b;
 
-    public jr6(lr6 lr6Var) {
-        this.a = lr6Var;
+    public jr6(xl4 xl4Var, Object obj) {
+        this.a = xl4Var;
+        this.b = obj;
     }
 
-    @Override // dw4
+    @Override // fw4
     public final Object apply(Object obj) {
-        Map.Entry entry = (Map.Entry) obj;
-        lr6 lr6Var = this.a;
-        lr6Var.getClass();
-        entry.getClass();
-        return new ir6(entry, lr6Var);
+        return ((fw4) this.a.b).apply(obj);
     }
 }

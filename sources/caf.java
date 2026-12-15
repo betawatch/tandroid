@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.os.Parcel;
+import android.os.RemoteException;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class caf implements gz7 {
-    public static final caf a = new caf();
-
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class caf {
+    public static void a(sq5 sq5Var) {
+        if (sq5Var != null) {
+            try {
+                rq5 rq5Var = (rq5) sq5Var;
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+                    obtain.writeInt(0);
+                    rq5Var.a.transact(3006, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            } catch (RemoteException unused) {
+            }
         }
-        throw null;
     }
 }

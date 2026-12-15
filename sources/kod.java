@@ -1,61 +1,36 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class kod extends c4 {
-    public static final Parcelable.Creator<kod> CREATOR = new okd(26);
-    public final String a;
-    public final ArrayList b;
+public final class kod extends ond {
+    public final transient sod r;
+    public final transient pod s;
 
-    public kod(String str, ArrayList arrayList) {
-        this.a = str;
-        this.b = arrayList;
-        l7f.h(str);
-        l7f.h(arrayList);
+    public kod(sod sodVar, pod podVar) {
+        super((byte) 2);
+        this.r = sodVar;
+        this.s = podVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || kod.class != obj.getClass()) {
-            return false;
-        }
-        kod kodVar = (kod) obj;
-        String str = kodVar.a;
-        String str2 = this.a;
-        if (str2 != null) {
-            if (!str2.equals(str)) {
-                return false;
-            }
-        } else if (str != null) {
-            return false;
-        }
-        ArrayList arrayList = kodVar.b;
-        ArrayList arrayList2 = this.b;
-        return arrayList2 != null ? arrayList2.equals(arrayList) : arrayList == null;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.r.get(obj) != null;
     }
 
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = ((str != null ? str.hashCode() : 0) + 31) * 31;
-        ArrayList arrayList = this.b;
-        return hashCode + (arrayList != null ? arrayList.hashCode() : 0);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.s.listIterator(0);
     }
 
-    public final String toString() {
-        return o40.k("CapabilityInfo{", this.a, ", ", String.valueOf(this.b), "}");
+    @Override // efd
+    public final int p(Object[] objArr) {
+        return this.s.p(objArr);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.l(parcel, 2, this.a);
-        o9f.p(parcel, 3, this.b);
-        o9f.s(parcel, r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r.h;
     }
 }

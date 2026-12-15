@@ -1,119 +1,30 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class r8c implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b9c b;
+    public final /* synthetic */ d9c b;
     public final /* synthetic */ long c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ long f;
 
-    public /* synthetic */ r8c(b9c b9cVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
+    public /* synthetic */ r8c(d9c d9cVar, long j, byte b) {
         this.a = b;
-        this.b = b9cVar;
+        this.b = d9cVar;
         this.c = j;
-        this.d = arrayList;
-        this.e = z;
-        this.f = j2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0173  */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        NativeByteBuffer byteBufferValue;
-        switch (this.a) {
+        byte b = this.a;
+        long j = this.c;
+        d9c d9cVar = this.b;
+        switch (b) {
             case 0:
-                b9c b9cVar = this.b;
-                b9cVar.getMessagesStorage().a.b(new r8c(b9cVar, this.c, this.d, this.e, this.f, (byte) 1));
+                d9cVar.c.put(j, 0);
+                d9cVar.getNotificationCenter().k(uv7.v5, Long.valueOf(j), Boolean.FALSE);
                 break;
             default:
-                long j = this.c;
-                ArrayList arrayList3 = this.d;
-                long j2 = this.f;
-                b9c b9cVar2 = this.b;
-                uo6 uo6Var = b9cVar2.e;
-                try {
-                    SQLiteDatabase sQLiteDatabase = b9cVar2.getMessagesStorage().b;
-                    Locale locale = Locale.US;
-                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT topic_id, top_message FROM topics WHERE did = " + j + " AND top_message IN (" + TextUtils.join(",", arrayList3) + ")", new Object[0]);
-                    ArrayList arrayList4 = null;
-                    while (queryFinalized.next()) {
-                        try {
-                            if (arrayList4 == null) {
-                                arrayList4 = new ArrayList();
-                            }
-                            TLRPC.TL_forumTopic tL_forumTopic = new TLRPC.TL_forumTopic();
-                            tL_forumTopic.id = queryFinalized.intValue(0);
-                            tL_forumTopic.top_message = queryFinalized.intValue(1);
-                            if (this.e) {
-                                tL_forumTopic.from_id = b9cVar2.getMessagesController().y1(tL_forumTopic.id);
-                            } else {
-                                tL_forumTopic.from_id = b9cVar2.getMessagesController().y1(b9cVar2.getUserConfig().e());
-                            }
-                            tL_forumTopic.notify_settings = new TLRPC.TL_peerNotifySettings();
-                            arrayList4.add(tL_forumTopic);
-                        } catch (Exception e) {
-                            e = e;
-                            arrayList = arrayList4;
-                            e.printStackTrace();
-                            arrayList2 = arrayList;
-                            b9cVar2.getMessagesStorage().M0(arrayList2, j);
-                            if (arrayList2 == null) {
-                                return;
-                            }
-                        }
-                    }
-                    queryFinalized.dispose();
-                    if (arrayList4 != null) {
-                        for (int i = 0; i < arrayList4.size(); i++) {
-                            TLRPC.TL_forumTopic tL_forumTopic2 = (TLRPC.TL_forumTopic) arrayList4.get(i);
-                            SQLiteDatabase sQLiteDatabase2 = b9cVar2.getMessagesStorage().b;
-                            Locale locale2 = Locale.US;
-                            SQLiteCursor queryFinalized2 = sQLiteDatabase2.queryFinalized("SELECT mid, data FROM messages_topics WHERE uid = " + j + " AND topic_id = " + tL_forumTopic2.id + " ORDER BY mid DESC LIMIT 1", new Object[0]);
-                            if (queryFinalized2.next() && (byteBufferValue = queryFinalized2.byteBufferValue(1)) != null) {
-                                TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                                TLdeserialize.readAttachPath(byteBufferValue, b9cVar2.getUserConfig().n);
-                                byteBufferValue.reuse();
-                                uo6Var.l(b9c.p(tL_forumTopic2.top_message, j2));
-                                int i2 = TLdeserialize.id;
-                                tL_forumTopic2.top_message = i2;
-                                tL_forumTopic2.topMessage = TLdeserialize;
-                                tL_forumTopic2.groupedMessages = null;
-                                uo6Var.k(b9c.p(i2, j2), tL_forumTopic2);
-                            }
-                            queryFinalized2.dispose();
-                        }
-                        for (int i3 = 0; i3 < arrayList4.size(); i3++) {
-                            SQLiteDatabase sQLiteDatabase3 = b9cVar2.getMessagesStorage().b;
-                            Locale locale3 = Locale.US;
-                            sQLiteDatabase3.executeFast("UPDATE topics SET top_message = " + ((TLRPC.TL_forumTopic) arrayList4.get(i3)).top_message + " WHERE did = " + j + " AND topic_id = " + ((TLRPC.TL_forumTopic) arrayList4.get(i3)).id).stepThis().dispose();
-                        }
-                    }
-                    arrayList2 = arrayList4;
-                } catch (Exception e2) {
-                    e = e2;
-                    arrayList = null;
-                }
-                b9cVar2.getMessagesStorage().M0(arrayList2, j);
-                if (arrayList2 == null) {
-                    bm.f3(new jfb(b9cVar2, arrayList2, j2, (byte) 8));
-                    break;
-                }
+                d9cVar.n(0, j, false);
                 break;
         }
     }

@@ -1,22 +1,43 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.ClippingImageView;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class dqa extends ClippingImageView {
-    public final /* synthetic */ upa S;
+public final class dqa extends xg9 {
+    public final /* synthetic */ tpa a;
+    public final /* synthetic */ upa b;
+    public final /* synthetic */ tsa c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dqa(Context context, upa upaVar) {
-        super(context);
-        this.S = upaVar;
+    public dqa(tsa tsaVar, tpa tpaVar, upa upaVar) {
+        this.c = tsaVar;
+        this.a = tpaVar;
+        this.b = upaVar;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.S.invalidate();
+    @Override // xg9
+    public final void a(RecyclerView recyclerView, int i) {
+        this.c.e1 = i != 0;
+    }
+
+    @Override // xg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int i3;
+        int i4;
+        tsa tsaVar = this.c;
+        isa[] isaVarArr = tsaVar.w1;
+        upa upaVar = this.b;
+        tpa tpaVar = this.a;
+        tsaVar.A(tpaVar, (gg9) recyclerView, upaVar);
+        if (i2 != 0 && ((i4 = tsaVar.n0[0].F) == 0 || i4 == 5)) {
+            isaVarArr[0].a.isEmpty();
+        }
+        if (i2 != 0 && ((i3 = tpaVar.F) == 0 || tsa.m0(i3))) {
+            tsa.q1(tpaVar, isaVarArr, true);
+        }
+        tpaVar.h.R0(true);
+        if (tpaVar.G != null) {
+            tpaVar.invalidate();
+        }
     }
 }

@@ -1,25 +1,24 @@
 // default package
 
-import android.view.MenuItem;
+import android.view.ActionProvider;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class s87 implements MenuItem.OnActionExpandListener {
-    public final MenuItem.OnActionExpandListener a;
-    public final /* synthetic */ t87 b;
+public final class s87 implements ActionProvider.VisibilityListener {
+    public final ActionProvider a;
+    public yl4 b;
 
-    public s87(t87 t87Var, MenuItem.OnActionExpandListener onActionExpandListener) {
-        this.b = t87Var;
-        this.a = onActionExpandListener;
+    public s87(v87 v87Var, ActionProvider actionProvider) {
+        this.a = actionProvider;
     }
 
-    @Override // android.view.MenuItem.OnActionExpandListener
-    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
-        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
-    }
-
-    @Override // android.view.MenuItem.OnActionExpandListener
-    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
-        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
+    @Override // android.view.ActionProvider.VisibilityListener
+    public final void onActionProviderVisibilityChanged(boolean z) {
+        yl4 yl4Var = this.b;
+        if (yl4Var != null) {
+            n87 n87Var = ((r87) yl4Var.b).n;
+            n87Var.h = true;
+            n87Var.p(true);
+        }
     }
 }

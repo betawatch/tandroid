@@ -1,0 +1,44 @@
+// default package
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class aa5 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ ba5 c;
+
+    public aa5(ba5 ba5Var, int i, long j) {
+        this.c = ba5Var;
+        this.a = i;
+        this.b = j;
+    }
+
+    public final void a(x9d x9dVar, bad badVar, bad badVar2, boolean z) {
+        StringBuilder sb = new StringBuilder("websocket disconnected; closedByServer=");
+        sb.append(z);
+        sb.append(", serverCloseCode=");
+        sb.append(badVar == null ? "none" : Integer.valueOf(badVar.b()));
+        sb.append(", clientCloseCode=");
+        sb.append(badVar2 != null ? Integer.valueOf(badVar2.b()) : "none");
+        bm.f3(new pv6((Object) this.c, (Object) x9dVar, this.a, (Object) sb.toString(), (byte) 25));
+    }
+
+    public final void b(x9d x9dVar, String str) {
+        StringBuilder sb = new StringBuilder("[gram-wallet-streaming] account=");
+        sb.append(this.c.a);
+        sb.append(" generation=");
+        int i = this.a;
+        sb.append(i);
+        sb.append(" receive <- ");
+        sb.append(str);
+        cg4.b(sb.toString());
+        try {
+            bm.f3(new pv6((Object) this, (Object) x9dVar, i, (Object) new JSONObject(str), (byte) 26));
+        } catch (JSONException unused) {
+            bm.f3(new sl7((Object) this, (Object) x9dVar, i, (byte) 29));
+        }
+    }
+}

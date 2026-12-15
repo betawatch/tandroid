@@ -4,7 +4,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class nl2 {
     public int a;
@@ -31,7 +31,7 @@ public final class nl2 {
                 ml2Var.m0();
                 if (ml2Var.m2() && view != null) {
                     if (((kc2) this.e) != null) {
-                        h95.i();
+                        j95.i();
                         return false;
                     }
                     this.a |= 2;
@@ -83,7 +83,7 @@ public final class nl2 {
             this.a = i & (-3);
             kc2 kc2Var = (kc2) this.e;
             if (kc2Var == null) {
-                h95.i();
+                j95.i();
                 return;
             } else {
                 view.removeCallbacks(kc2Var);

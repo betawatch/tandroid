@@ -1,51 +1,78 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zb8 implements wz7, vd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yc8 b;
+public final /* synthetic */ class zb8 implements cnc {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ zb8(yc8 yc8Var, byte b) {
-        this.a = b;
-        this.b = yc8Var;
+    public /* synthetic */ zb8(ad8 ad8Var, jk jkVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, xb8 xb8Var) {
+        this.e = ad8Var;
+        this.b = jkVar;
+        this.c = tL_starGiftUnique;
+        this.d = j;
+        this.f = xb8Var;
     }
 
-    @Override // vd
-    public final void o(de deVar, int i) {
+    @Override // cnc
+    public final void a(Object obj) {
         byte b = this.a;
-        yc8 yc8Var = this.b;
+        Object obj2 = this.f;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
+        Object obj5 = this.e;
         switch (b) {
+            case 0:
+                ((ad8) obj5).H0((jk) obj4, (TL_stars.TL_starGiftUnique) obj3, this.d, (xb8) obj2, (TLRPC.TL_payments_paymentFormStarGift) obj);
+                break;
             case 1:
-                yc8Var.finishFragment();
+                jm9 jm9Var = (jm9) obj5;
+                jk jkVar = (jk) obj4;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
+                ((de) obj2).dismiss();
+                if (tL_payments_paymentFormStarGift != null) {
+                    x3b x3bVar = new x3b(jkVar, tL_payments_paymentFormStarGift);
+                    Context context = jm9Var.getContext();
+                    cyb cybVar = jm9Var.H0;
+                    int i = jm9Var.a;
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(tL_starGiftUnique.title);
+                    sb.append(" #");
+                    String m = g37.m(tL_starGiftUnique.num, ',', sb);
+                    long j = this.d;
+                    new z3b(context, cybVar, tL_starGiftUnique, x3bVar, i, j, m, true, new b05(jm9Var, tL_starGiftUnique, j, (byte) 5)).b();
+                    break;
+                }
                 break;
             default:
-                yc8Var.C0();
+                long longValue = ((Long) obj3).longValue();
+                ((v4b) obj5).f1(this.d, (TL_stars.starGiftDepositPayload) obj4, longValue, (u11) obj, (w25) obj2);
                 break;
         }
     }
 
-    @Override // wz7
-    public final pdd r1(View view, pdd pddVar) {
-        vw5 I0 = bm.I0(pddVar, false);
-        yc8 yc8Var = this.b;
-        yc8Var.c0 = I0;
-        hc8 hc8Var = yc8Var.h.b;
-        int i = I0.a;
-        int paddingTop = hc8Var.getPaddingTop();
-        vw5 vw5Var = yc8Var.c0;
-        hc8Var.setPadding(i, paddingTop, vw5Var.c, bm.M(72.0f) + vw5Var.d);
-        hc8 hc8Var2 = yc8Var.n.b;
-        int i2 = yc8Var.c0.a;
-        int paddingTop2 = hc8Var2.getPaddingTop();
-        vw5 vw5Var2 = yc8Var.c0;
-        hc8Var2.setPadding(i2, paddingTop2, vw5Var2.c, bm.M(72.0f) + vw5Var2.d);
-        FrameLayout frameLayout = yc8Var.Q;
-        vw5 vw5Var3 = yc8Var.c0;
-        frameLayout.setPadding(vw5Var3.a, 0, vw5Var3.c, vw5Var3.d);
-        return pdd.b;
+    public /* synthetic */ zb8(jm9 jm9Var, de deVar, jk jkVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
+        this.e = jm9Var;
+        this.f = deVar;
+        this.b = jkVar;
+        this.c = tL_starGiftUnique;
+        this.d = j;
+    }
+
+    public /* synthetic */ zb8(v4b v4bVar, long j, TL_stars.starGiftDepositPayload stargiftdepositpayload, Long l, w25 w25Var) {
+        this.e = v4bVar;
+        this.d = j;
+        this.b = stargiftdepositpayload;
+        this.c = l;
+        this.f = w25Var;
     }
 }

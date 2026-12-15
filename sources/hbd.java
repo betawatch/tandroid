@@ -1,56 +1,7 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Picture;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class hbd extends ibd {
-    public final Picture e;
-    public boolean f;
-
-    public hbd(int i, int i2, int i3, int i4) {
-        super(i, i2, i3, i4);
-        this.e = new Picture();
-    }
-
-    @Override // ibd
-    public final Canvas a() {
-        this.f = true;
-        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
-    }
-
-    @Override // ibd
-    public final void b() {
-        if (this.f) {
-            d();
-        }
-    }
-
-    @Override // ibd
-    public final void c(Canvas canvas, float f) {
-        Canvas canvas2;
-        int save;
-        if (this.f || f <= 0.0f) {
-            return;
-        }
-        int i = this.b;
-        int i2 = this.a;
-        if (f < 1.0f) {
-            canvas2 = canvas;
-            save = canvas2.saveLayerAlpha(i2, i, this.c, this.d, Math.round(f * 255.0f));
-        } else {
-            canvas2 = canvas;
-            save = canvas2.save();
-        }
-        canvas2.translate(i2, i);
-        canvas2.drawPicture(this.e);
-        canvas2.restoreToCount(save);
-    }
-
-    @Override // ibd
-    public final void d() {
-        this.e.endRecording();
-        this.f = false;
-    }
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public interface hbd {
+    void a(byte[] bArr);
 }

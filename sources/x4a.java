@@ -1,30 +1,16 @@
 // default package
 
-import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class x4a implements View.OnClickListener {
-    public final /* synthetic */ wy0 a;
+public final class x4a extends FrameLayout {
+    public loa a;
 
-    public x4a(wy0 wy0Var) {
-        this.a = wy0Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        y4a y4aVar = (y4a) this.a.d;
-        for (int i = 0; i < y4aVar.e.size(); i++) {
-            bb7 bb7Var = (bb7) y4aVar.e.get(i);
-            boolean z = y4aVar.I;
-            int i2 = glc.t0;
-            if (z) {
-                xf4.H(k5.a(i2).a).g(bb7Var.F0());
-            } else {
-                xf4.H(k5.a(i2).a).Z(bb7Var.F0(), bb7Var, 0, 0);
-                lt3.q(y4aVar.d).y();
-            }
-        }
-        y4aVar.d(true);
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
     }
 }

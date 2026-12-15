@@ -1,27 +1,30 @@
 // default package
 
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public interface j9d {
-    void a(boolean z, f9d f9dVar, float f, boolean z2);
+public final class j9d extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k9d b;
 
-    TextureView b(View view, boolean z, float f, int i, boolean z2);
+    public /* synthetic */ j9d(k9d k9dVar, byte b) {
+        this.a = b;
+        this.b = k9dVar;
+    }
 
-    void c();
-
-    void d(float f);
-
-    void e();
-
-    TextureView f(View view, boolean z, int i, int i2, boolean z2);
-
-    void g(m9d m9dVar, boolean z);
-
-    ViewGroup h();
-
-    boolean i();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        k9d k9dVar = this.b;
+        switch (b) {
+            case 0:
+                k9dVar.E = null;
+                break;
+            default:
+                k9dVar.E = null;
+                break;
+        }
+    }
 }

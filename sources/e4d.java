@@ -4,217 +4,288 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import android.os.Build;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.animation.LinearInterpolator;
+import java.util.Arrays;
+import java.util.Random;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class e4d extends FrameLayout {
-    public boolean E;
-    public boolean F;
-    public final View a;
-    public final EditTextBoldCursor b;
-    public final View c;
-    public final ayb d;
-    public final vzc e;
-    public final vzc f;
-    public final Paint h;
-    public final TextPaint n;
-    public final RectF r;
-    public ValueAnimator s;
-    public float w;
+public final class e4d extends View {
+    public ValueAnimator E;
+    public final /* synthetic */ f4d F;
+    public final Paint a;
+    public final char[] b;
+    public final Random c;
+    public final int[] d;
+    public final float[] e;
+    public final float f;
+    public final float h;
+    public final float n;
+    public final float r;
+    public final Paint.FontMetrics s;
+    public String w;
     public float x;
-    public rm0 y;
+    public boolean y;
 
-    public e4d(Context context, View view, ayb aybVar, vzc vzcVar, vzc vzcVar2, vzc vzcVar3) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e4d(f4d f4dVar, Context context) {
         super(context);
-        byte b = 1;
-        this.h = new Paint(1);
-        this.n = new TextPaint(1);
-        this.r = new RectF();
-        this.x = 1.0f;
-        this.a = view;
-        this.d = aybVar;
-        this.e = vzcVar;
-        this.f = vzcVar3;
-        setWillNotDraw(false);
-        addView(view, j3f.e(-2, 40, 51));
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.b = editTextBoldCursor;
-        editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setTextSize(15.0f);
-        int i = eyb.A6;
-        gzb.X(editTextBoldCursor, i, aybVar);
-        gzb.D(editTextBoldCursor, eyb.B6, aybVar);
-        gzb.l(editTextBoldCursor, 30, i, aybVar);
-        editTextBoldCursor.setHint(ii6.M0(2131742559, null));
-        editTextBoldCursor.setBackground(null);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setGravity(16);
-        editTextBoldCursor.setImeOptions(3);
-        editTextBoldCursor.setVisibility(4);
-        editTextBoldCursor.setEnabled(false);
-        editTextBoldCursor.setOnEditorActionListener(new emc(this, b));
-        editTextBoldCursor.addTextChangedListener(new qm6(vzcVar2, (byte) 27));
-        addView(editTextBoldCursor, j3f.d(-1, 40.0f, 48, 40.0f, 0.0f, 44.0f, 0.0f));
-        View view2 = new View(context);
-        this.c = view2;
-        view2.setContentDescription(ii6.M0(2131745476, null));
-        int i2 = eyb.c6;
-        Drawable c0 = eyb.c0(eyb.u0(i2, aybVar), 1, -1);
-        czb M = gzb.M(i2);
-        view2.setBackground(c0);
-        gzb.j(view2, c0, null, M, aybVar);
-        view2.setOnClickListener(new n2d(this, b));
-        addView(view2, j3f.e(40, 40, 53));
+        this.F = f4dVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new char[1];
+        this.c = new Random();
+        this.d = new int[48];
+        this.e = new float[48];
+        paint.setTypeface(bm.q1("fonts/rmono.ttf"));
+        paint.setTextSize(bm.M(12.0f));
+        this.f = paint.measureText("U");
+        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+        this.s = fontMetrics;
+        float f = fontMetrics.top;
+        this.n = -f;
+        float f2 = fontMetrics.descent - fontMetrics.ascent;
+        this.h = f2;
+        this.r = (fontMetrics.bottom - f) + f2;
+        setImportantForAccessibility(1);
+        setContentDescription(ki6.M0(2131748497, null));
     }
 
-    public static float c(float f, float f2, float f3) {
-        float max = Math.max(0.0f, Math.min(1.0f, (f3 - f) / (f2 - f)));
-        return l4c.z(max, 2.0f, 3.0f, max * max);
+    public final float a() {
+        String str = this.w;
+        int min = str != null ? Math.min(24, str.length()) : 24;
+        return this.f * (Math.max(0, (min - 1) / 4) + min);
     }
 
-    public final void a() {
-        if (this.E) {
-            this.F = true;
-            EditTextBoldCursor editTextBoldCursor = this.b;
-            bm.w1(editTextBoldCursor);
-            editTextBoldCursor.clearFocus();
+    public final int b() {
+        int max = Math.max(0, Math.min(24, this.w.length()) - 1);
+        return (((max / 4) + max) * 18) + 560;
+    }
+
+    public final void c(String str, boolean z) {
+        if (TextUtils.isEmpty(str)) {
+            str = null;
+        }
+        if (z || !TextUtils.equals(this.w, str)) {
+            ValueAnimator valueAnimator = this.E;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.E = null;
+            }
+            this.w = str;
+            this.x = 0.0f;
+            Arrays.fill(this.d, -1);
+            String str2 = this.w;
+            this.y = str2 != null;
+            if (str2 == null) {
+                str2 = ki6.M0(2131748497, null);
+            }
+            setContentDescription(str2);
+            requestLayout();
+            d();
+            invalidate();
         }
     }
 
-    public final void b(boolean z) {
-        if (this.E == z) {
-            return;
+    public final void d() {
+        if (this.y && isAttachedToWindow() && isShown()) {
+            this.y = false;
+            int b = b();
+            if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) {
+                this.x = b;
+                invalidate();
+                return;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, b);
+            this.E = ofFloat;
+            ofFloat.setDuration(b);
+            this.E.setInterpolator(new LinearInterpolator());
+            this.E.addUpdateListener(new yjb(this, (byte) 28));
+            this.E.start();
         }
-        this.E = z;
-        this.F = false;
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            this.s = null;
-            valueAnimator.cancel();
-        }
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        editTextBoldCursor.setEnabled(z);
-        editTextBoldCursor.setVisibility(0);
-        this.c.setContentDescription(ii6.M0(z ? 2131752000 : 2131745476, null));
-        if (!z) {
-            bm.w1(editTextBoldCursor);
-            editTextBoldCursor.clearFocus();
-            editTextBoldCursor.setText("");
-        }
-        this.e.a(Boolean.valueOf(z));
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, z ? 1.0f : 0.0f);
-        this.s = ofFloat;
-        ofFloat.setDuration(z ? 380L : 300L);
-        this.s.setInterpolator(f73.h);
-        this.a.setVisibility(0);
-        this.s.addUpdateListener(new wjb(this, (byte) 29));
-        this.s.addListener(new cxc(this, (byte) 8));
-        this.s.start();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        d();
+    }
+
+    @Override // android.view.View
     public final void onDetachedFromWindow() {
-        ValueAnimator valueAnimator = this.s;
+        ValueAnimator valueAnimator = this.E;
         if (valueAnimator != null) {
-            this.s = null;
             valueAnimator.cancel();
+            this.E = null;
         }
-        float f = this.E ? 1.0f : 0.0f;
-        this.w = f;
-        this.f.a(Float.valueOf(f));
-        float f2 = this.E ? 0.0f : 1.0f;
-        View view = this.a;
-        view.setAlpha(f2);
-        view.setScaleX(this.E ? 0.94f : 1.0f);
-        view.setVisibility(this.E ? 4 : 0);
-        float f3 = this.E ? 1.0f : 0.0f;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        editTextBoldCursor.setAlpha(f3);
-        editTextBoldCursor.setTranslationX(0.0f);
-        editTextBoldCursor.setVisibility(this.E ? 0 : 4);
+        if (this.w != null && !this.y) {
+            this.x = b();
+        }
         super.onDetachedFromWindow();
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        float f;
+        float f2;
+        Paint paint;
+        int i2;
+        float f3;
+        float f4;
+        float f5;
+        int i3;
+        float f6;
+        float cos;
+        float f7;
+        char charAt;
+        float[] fArr;
+        float f8;
+        int i4;
+        int i5;
         super.onDraw(canvas);
-        float max = Math.max(this.x, this.w);
-        if (max > 0.0f) {
-            if (max < 1.0f) {
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), Math.round(max * 255.0f));
-                float f = (max * 0.2f) + 0.8f;
-                float M = bm.M(40.0f) / 2.0f;
-                canvas.scale(f, f, getWidth() - M, M);
+        int i6 = gyb.x6;
+        cyb cybVar = this.F.a;
+        int u0 = gyb.u0(i6, cybVar);
+        int u02 = gyb.u0(gyb.A6, cybVar);
+        String str = this.w;
+        int min = str != null ? Math.min(48, str.length()) : 48;
+        int i7 = 0;
+        while (true) {
+            int i8 = i7 << 2;
+            if (i8 >= min) {
+                return;
             }
-            float M2 = bm.M(40.0f);
-            float f2 = M2 / 2.0f;
-            float width = getWidth() - f2;
-            float width2 = (1.0f - this.w) * (getWidth() - M2);
-            float width3 = getWidth();
-            RectF rectF = this.r;
-            rectF.set(width2, 0.0f, width3, M2);
-            rm0 rm0Var = this.y;
-            ayb aybVar = this.d;
-            Paint paint = this.h;
-            if (rm0Var != null) {
-                rm0Var.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-                this.y.draw(canvas);
+            int i9 = i8 / 24;
+            int i10 = (i7 % 6) * 5;
+            float f9 = this.f;
+            float f10 = i10 * f9;
+            float f11 = i9 * this.h;
+            float f12 = this.n;
+            float f13 = f11 + f12;
+            float max = this.w == null ? 1.0f : 1.0f - Math.max(0.0f, Math.min(1.0f, (this.x - (r1 * 90)) / 180.0f));
+            float f14 = 0.0f;
+            Paint.FontMetrics fontMetrics = this.s;
+            Paint paint2 = this.a;
+            if (max > 0.0f) {
+                paint2.setColor(u0);
+                paint2.setAlpha(Math.round(paint2.getAlpha() * 0.22f * max));
+                i = i10;
+                float f15 = jo4.f(fontMetrics.ascent, fontMetrics.descent, 2.0f, f13);
+                f = f9;
+                f2 = f12;
+                i2 = i7;
+                f3 = 1.0f;
+                f5 = f13;
+                canvas2 = canvas;
+                canvas2.drawRoundRect(f10, f15 - bm.M(2.0f), (Math.min(4, min - i8) * f9) + f10, f15 + bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), paint2);
+                paint = paint2;
+                f4 = f10;
             } else {
-                paint.setStyle(Paint.Style.FILL);
-                paint.setColor(eyb.u0(eyb.X5, aybVar));
-                canvas.drawRoundRect(rectF, f2, f2, paint);
+                canvas2 = canvas;
+                i = i10;
+                f = f9;
+                f2 = f12;
+                paint = paint2;
+                i2 = i7;
+                f3 = 1.0f;
+                f4 = f10;
+                f5 = f13;
             }
-            paint.setColor(eyb.u0(eyb.A6, aybVar));
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(bm.M(1.9f));
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            float c = c(0.08f, 0.85f, this.w);
-            float f3 = 1.0f - c;
-            float M3 = bm.M(6.0f) * f3;
-            if (M3 > 0.3f) {
-                canvas.drawCircle(width - (bm.M(1.5f) * f3), f2 - (bm.M(1.5f) * f3), M3, paint);
+            if (this.w != null) {
+                int i11 = 0;
+                int i12 = 4;
+                while (i11 < i12) {
+                    int i13 = i8 + i11;
+                    if (i13 < min) {
+                        float f16 = this.x - ((i + i11) * 18);
+                        if (f16 <= f14) {
+                            i5 = i12;
+                            i3 = i8;
+                            f8 = f14;
+                            i4 = i11;
+                        } else {
+                            if (g37.d(f16, 560.0f, f3, f14) >= f3) {
+                                f6 = f16;
+                                i3 = i8;
+                                cos = 0.0f;
+                            } else {
+                                i3 = i8;
+                                f6 = f16;
+                                cos = (float) (Math.cos(r5 * 12.0f) * Math.exp((-8.0f) * r5));
+                            }
+                            int i14 = (int) (f6 / 50.0f);
+                            boolean z = f6 < 260.0f;
+                            if (z) {
+                                f7 = f6;
+                                charAt = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".charAt(((i14 * 13) + (i13 * 17)) % 64);
+                            } else {
+                                f7 = f6;
+                                charAt = this.w.charAt(i13);
+                            }
+                            this.b[0] = charAt;
+                            float[] fArr2 = this.e;
+                            if (z) {
+                                int[] iArr = this.d;
+                                fArr = fArr2;
+                                if (iArr[i13] != i14) {
+                                    iArr[i13] = i14;
+                                    fArr[i13] = this.c.nextFloat();
+                                }
+                            } else {
+                                fArr = fArr2;
+                            }
+                            paint.setColor(z ? hp2.f(fArr[i13], u0, u02) : (i2 + i9) % 2 == 0 ? u0 : u02);
+                            paint.setAlpha(Math.round(Math.max(0.0f, Math.min(1.0f, f7 / 100.0f)) * paint.getAlpha()));
+                            int save = canvas2.save();
+                            float M = bm.M(1.0f) + f2 + fontMetrics.descent;
+                            float f17 = i9 == 0 ? 0.0f : M;
+                            float width = getWidth();
+                            if (i9 != 0) {
+                                M = getHeight();
+                            }
+                            f8 = 0.0f;
+                            canvas2.clipRect(0.0f, f17, width, M);
+                            i4 = i11;
+                            i5 = 4;
+                            canvas2.drawText(this.b, 0, 1, (i11 * f) + f4, f5 - (bm.M(24.0f) * cos), paint);
+                            canvas2.restoreToCount(save);
+                        }
+                        i11 = i4 + 1;
+                        f14 = f8;
+                        i12 = i5;
+                        i8 = i3;
+                        f3 = 1.0f;
+                    }
+                }
             }
-            float M4 = (bm.M(2.6f) * f3) - (bm.M(5.0f) * c);
-            float M5 = (bm.M(5.0f) * c) + (bm.M(6.5f) * f3);
-            canvas.drawLine(width + M4, M4 + f2, width + M5, M5 + f2, paint);
-            float M6 = bm.M(5.0f) * c;
-            if (M6 > 0.3f) {
-                canvas.drawLine(width + M6, f2 - M6, width - M6, f2 + M6, paint);
-            }
-            paint.setAlpha(Math.round(c(0.3f, 0.9f, this.w) * 255.0f));
-            float d = ((1.0f - this.w) * o40.d(80.0f, getWidth(), 0)) + bm.M(22.0f);
-            canvas.drawCircle(d - bm.M(1.0f), f2 - bm.M(1.0f), bm.M(5.0f), paint);
-            canvas.drawLine(bm.M(3.0f) + d, bm.M(3.0f) + f2, d + bm.M(7.0f), f2 + bm.M(7.0f), paint);
-            paint.setAlpha(sv7.d4);
-            if (max < 1.0f) {
-                canvas.restore();
-            }
+            i7 = i2 + 1;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        float M = bm.M(14.0f);
-        TextPaint textPaint = this.n;
-        textPaint.setTextSize(M);
-        textPaint.setTypeface(bm.o());
-        int M2 = bm.M(62.0f) + ((int) Math.ceil(textPaint.measureText(ii6.M0(2131742453, null)))) + ((int) Math.ceil(textPaint.measureText(ii6.M0(2131742723, null))));
-        int size = View.MeasureSpec.getSize(i);
-        int min = Math.min(M2, Math.max(0, size - bm.M(48.0f)));
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.a.getLayoutParams();
-        layoutParams.width = min;
-        layoutParams.leftMargin = Math.max(0, Math.min((size - min) / 2, (size - bm.M(48.0f)) - min));
-        super.onMeasure(i, i2);
+        setMeasuredDimension(View.resolveSize((int) Math.ceil(a()), i), View.resolveSize((int) Math.ceil(this.r), i2));
     }
 
     @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.y || super.verifyDrawable(drawable);
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        if (isShown()) {
+            d();
+            return;
+        }
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null) {
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.E = null;
+            }
+            this.x = this.w == null ? 0.0f : b();
+        }
     }
 }

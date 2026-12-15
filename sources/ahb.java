@@ -1,151 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class ahb {
-    public static CharSequence[] y;
-    public int a;
-    public Long b;
-    public Integer c;
-    public Integer d;
-    public boolean e;
-    public TLRPC.Document g;
-    public SpannableStringBuilder k;
-    public String l;
-    public boolean m;
-    public vub n;
-    public vub o;
-    public boolean p;
-    public boolean q;
-    public View r;
-    public Runnable s;
-    public int x;
-    public boolean f = true;
-    public final gn h = new gn(0, 350, f73.h);
-    public final e61 i = new e61((View) null);
-    public final xv9 j = eyb.V(553648127, 0, 0);
-    public final Paint t = new Paint(1);
-    public final Paint u = new Paint(1);
-    private final Path v = new Path();
-    public final RectF w = new RectF();
+public final /* synthetic */ class ahb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hhb b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
 
-    public static CharSequence d() {
-        CharSequence[] charSequenceArr = y;
-        if (charSequenceArr == null) {
-            charSequenceArr = new CharSequence[2];
-            y = charSequenceArr;
-        }
-        if (charSequenceArr[0] == null) {
-            charSequenceArr[0] = new SpannableStringBuilder("u");
-            ip2 ip2Var = new ip2(R.drawable.filled_widget_music, 0);
-            ip2Var.c(bm.M(16.0f));
-            ip2Var.H = 1.0f;
-            float f = -bm.M(1.0f);
-            float M = bm.M(1.0f);
-            ip2Var.r = f;
-            ip2Var.s = M;
-            ((SpannableStringBuilder) y[0]).setSpan(ip2Var, 0, 1, 33);
-        }
-        return y[0];
+    public /* synthetic */ ahb(hhb hhbVar, float f, float f2, byte b) {
+        this.a = b;
+        this.b = hhbVar;
+        this.c = f;
+        this.d = f2;
     }
 
-    public final void a(Canvas canvas, float f) {
-        Typeface o;
-        float f2;
-        if (this.n == null) {
-            CharSequence charSequence = this.k;
-            if (charSequence == null) {
-                charSequence = "";
-            }
-            if (this.g != null) {
-                o = null;
-                f2 = 12.0f;
-            } else {
-                o = bm.o();
-                f2 = 14.0f;
-            }
-            this.n = new vub(charSequence, f2, o);
-        }
-        if (this.o == null || this.m) {
-            String str = this.l;
-            this.o = new vub(str != null ? str : "", 14.0f, null);
-        }
-        float d = this.h.d(this.f);
-        Paint paint = this.t;
-        paint.setColor(TLObject.FLAG_30);
-        int min = (int) Math.min(f, Math.max(this.n.c, this.o.c) + bm.X1(d, bm.M(20.0f), bm.M(18.0f)));
-        this.x = min;
-        int X1 = bm.X1(d, bm.M(42.0f), bm.M(22.0f));
-        float f3 = min;
-        RectF rectF = this.w;
-        rectF.set(0.0f, 0.0f, f3, X1);
-        canvas.save();
-        float a = this.i.a(0.02f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        float X12 = bm.X1(d, bm.M(5.0f), bm.M(11.0f));
-        canvas.drawRoundRect(rectF, X12, X12, paint);
-        canvas.save();
-        this.v.rewind();
-        this.v.addRoundRect(rectF, X12, X12, Path.Direction.CW);
-        canvas.clipPath(this.v);
-        xv9 xv9Var = this.j;
-        xv9Var.setBounds(0, 0, min, X1);
-        xv9Var.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        canvas.clipRect(0, 0, bm.M(3.0f), bm.M(42.0f));
-        RectF rectF2 = bm.P;
-        rectF2.set(0.0f, 0.0f, bm.M(10.0f), bm.M(42.0f));
-        Paint paint2 = this.u;
-        paint2.setColor(-1);
-        float f4 = 1.0f - d;
-        paint2.setAlpha((int) (255.0f * f4));
-        canvas.drawRoundRect(rectF2, bm.M(5.0f), bm.M(5.0f), paint2);
-        canvas.restore();
-        int M = min - bm.M(20.0f);
-        if (f3 < f) {
-            M = (int) Math.min(bm.M(12.0f) + M, f - bm.M(20.0f));
-        }
-        vub vubVar = this.n;
-        float f5 = M;
-        vubVar.p = f5;
-        vubVar.c(bm.X1(d, bm.M(10.0f), bm.M(7.0f)), bm.X1(d, bm.M(12.0f), bm.M(11.0f)), 1.0f, -1, canvas);
-        vub vubVar2 = this.o;
-        vubVar2.p = f5;
-        vubVar2.c(bm.M(10.0f), bm.M(30.0f), f4, -1, canvas);
-        canvas.restore();
-    }
-
-    public final int b() {
-        return bm.M(this.f ? 22.0f : 42.0f);
-    }
-
-    public final void c() {
-        if (this.p || this.q || this.b == null || this.c == null || this.r == null) {
-            return;
-        }
-        this.q = true;
-        mj7.s1(this.a).O1().f0(this.c.intValue(), this.b.longValue(), new ip9(this, (byte) 16));
-    }
-
-    public final void e(float f, float f2, boolean z) {
-        this.i.c(z);
-        int[] iArr = z ? new int[]{android.R.attr.state_pressed, android.R.attr.state_enabled} : new int[0];
-        xv9 xv9Var = this.j;
-        xv9Var.setState(iArr);
-        if (z) {
-            xv9Var.setHotspot(f, f2);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.d;
+        float f2 = this.c;
+        hhb hhbVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hhbVar.setScrollY((int) bm.U1(f2, 0.0f, floatValue));
+                ghb ghbVar = hhbVar.b0;
+                ghbVar.x = bm.U1(f, 0.0f, floatValue);
+                ghbVar.invalidate();
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hhbVar.setScrollY((int) bm.U1(f2, Math.min((hhbVar.getMeasuredHeight() - hhbVar.u0) - bm.M(64.0f), hhbVar.r0.getBottom() - hhbVar.getMeasuredHeight()), floatValue2));
+                ghb ghbVar2 = hhbVar.b0;
+                ghbVar2.x = bm.U1(f, 1.0f, floatValue2);
+                ghbVar2.invalidate();
+                break;
         }
     }
 }

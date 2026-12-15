@@ -1,35 +1,36 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q1b implements Runnable {
+public final /* synthetic */ class q1b implements cnc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ w6b b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
+    public final /* synthetic */ v4b b;
+    public final /* synthetic */ d25 c;
 
-    public /* synthetic */ q1b(w6b w6bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+    public /* synthetic */ q1b(v4b v4bVar, d25 d25Var, byte b) {
         this.a = b;
-        this.b = w6bVar;
-        this.c = tL_starGiftUnique;
+        this.b = v4bVar;
+        this.c = d25Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // cnc
+    public final void a(Object obj) {
         byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        w6b w6bVar = this.b;
+        d25 d25Var = this.c;
+        v4b v4bVar = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                if (w6bVar instanceof yl9) {
-                    ((yl9) w6bVar).s(tL_starGiftUnique);
+                v4bVar.b2.setLoading(bool.booleanValue());
+                if (d25Var != null) {
+                    d25Var.z0(bool.booleanValue());
                     break;
                 }
                 break;
             default:
-                if (w6bVar instanceof yl9) {
-                    ((yl9) w6bVar).s(tL_starGiftUnique);
+                v4bVar.b2.setLoading(bool.booleanValue());
+                if (d25Var != null) {
+                    d25Var.z0(bool.booleanValue());
                     break;
                 }
                 break;

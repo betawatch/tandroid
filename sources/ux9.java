@@ -1,143 +1,206 @@
 // default package
 
-import android.net.Uri;
+import android.text.TextUtils;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
-import org.telegram.ui.Components.r;
+import java.util.concurrent.ExecutorService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ux9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gy9 b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
 
-    public /* synthetic */ ux9(gy9 gy9Var, long j, byte b) {
-        this.a = b;
-        this.b = gy9Var;
-        this.c = j;
+    public /* synthetic */ ux9(int i, o61 o61Var, TLObject tLObject, TL_stars.StarsSubscription starsSubscription, boolean z, boolean z2, vy0[] vy0VarArr) {
+        this.e = o61Var;
+        this.f = vy0VarArr;
+        this.d = i;
+        this.b = z;
+        this.h = starsSubscription;
+        this.c = z2;
+        this.n = tLObject;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:85:0x01b4  */
+    /* JADX WARN: Removed duplicated region for block: B:87:0x01b9  */
+    /* JADX WARN: Type inference failed for: r12v0, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r12v1 */
+    /* JADX WARN: Type inference failed for: r12v2 */
+    /* JADX WARN: Type inference failed for: r12v5 */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        char c;
-        ez6 ez6Var;
-        gz6 gz6Var;
         File file;
-        ws1 ws1Var;
-        crc crcVar;
+        iy9 iy9Var;
+        File file2;
+        int i;
         switch (this.a) {
             case 0:
-                gy9 gy9Var = this.b;
-                long j = this.c;
-                if (gy9Var.b0 == 6) {
-                    gy9Var.J = j;
-                    gy9Var.P = 0L;
-                    gy9Var.L = 0L;
-                    gy9Var.M = j;
-                    gy9Var.x(2);
-                    gy9Var.l.X(gy9Var.V, gy9Var.J * 1000, gy9Var.s);
-                    break;
-                }
-                break;
-            default:
-                gy9 gy9Var2 = this.b;
-                long j2 = this.c;
-                if (gy9Var2.b0 == 4) {
-                    gy9Var2.P = j2;
-                    long min = Math.min(gy9Var2.r, j2);
-                    gy9Var2.J = min;
-                    gy9Var2.L = 0L;
-                    gy9Var2.M = min;
-                    gy9Var2.b.setSurfaceTextureListener(null);
-                    gy9Var2.b.setTransform(gy9Var2.h);
-                    e94 e94Var = new e94(gy9Var2.a);
-                    int i = vpc.m0;
-                    m7f.p(!e94Var.A);
-                    e94Var.C = false;
-                    r94 a = e94Var.a();
-                    gy9Var2.X = a;
-                    a.s1(gy9Var2.b);
-                    r94 r94Var = gy9Var2.X;
-                    Uri fromFile = Uri.fromFile(gy9Var2.W);
-                    zy6 zy6Var = new zy6();
-                    cz6 cz6Var = new cz6();
-                    List list = Collections.EMPTY_LIST;
-                    xu5 xu5Var = zu5.b;
-                    ji9 ji9Var = ji9.e;
-                    ez6 ez6Var2 = new ez6();
-                    hz6 hz6Var = hz6.d;
-                    m7f.p(cz6Var.b == null || cz6Var.a != null);
-                    if (fromFile != null) {
-                        c = 1;
-                        ez6Var = ez6Var2;
-                        gz6Var = new gz6(fromFile, null, cz6Var.a != null ? new dz6(cz6Var) : null, null, list, null, ji9Var, -9223372036854775807L);
-                    } else {
-                        c = 1;
-                        ez6Var = ez6Var2;
-                        gz6Var = null;
-                    }
-                    r94Var.q0(new lz6("", new bz6(zy6Var), gz6Var, new fz6(ez6Var), tz6.M, hz6Var));
-                    gy9Var2.X.n0(0);
-                    gy9Var2.X.R(1.0f);
-                    gy9Var2.X.y(gy9Var2.a0);
-                    gy9Var2.X.a();
-                    gy9Var2.X.k1(gy9Var2.L);
-                    gy9Var2.m.b("preview player prepared: durationMs=" + gy9Var2.J + ", trim=" + gy9Var2.L + ".." + gy9Var2.M);
-                    gy9Var2.x(5);
-                    xl4 xl4Var = gy9Var2.d;
-                    long j3 = gy9Var2.J;
-                    long j4 = gy9Var2.L;
-                    long j5 = gy9Var2.M;
-                    ((r) xl4Var.b).x.setProgress(((float) j3) / 60000.0f);
-                    r rVar = (r) xl4Var.b;
-                    rVar.l0 = false;
-                    rVar.J.setAlpha(0.0f);
-                    r rVar2 = (r) xl4Var.b;
-                    if (rVar2.W == null) {
-                        gy9 gy9Var3 = rVar2.Q;
-                        if (gy9Var3 == null) {
-                            file = null;
-                        } else {
-                            gy9.v();
-                            file = gy9Var3.W;
-                        }
-                        if (file != null) {
-                            r rVar3 = (r) xl4Var.b;
-                            rVar3.V = rVar3.i(file, j3, null);
-                            r rVar4 = (r) xl4Var.b;
-                            zoc zocVar = rVar4.V;
-                            zocVar.a = j4 > 0 ? j4 : -1L;
-                            zocVar.b = j5 < j3 ? j5 : -1L;
-                            sv7 f = sv7.f(rVar4.h);
-                            Integer valueOf = Integer.valueOf(((r) xl4Var.b).n);
-                            zoc zocVar2 = ((r) xl4Var.b).V;
-                            String absolutePath = file.getAbsolutePath();
-                            ArrayList arrayList = new ArrayList();
-                            Object[] objArr = new Object[4];
-                            objArr[0] = valueOf;
-                            objArr[c] = zocVar2;
-                            objArr[2] = absolutePath;
-                            objArr[3] = arrayList;
-                            f.k(sv7.t2, objArr);
-                            float max = Math.max(1L, j3);
-                            float f2 = j4 / max;
-                            float f3 = j5 / max;
-                            lx5 lx5Var = ((r) xl4Var.b).b;
-                            if (lx5Var != null && (ws1Var = ((om1) lx5Var).b.a0) != null && (crcVar = ws1Var.g1) != null) {
-                                float max2 = Math.max(0.0f, Math.min(1.0f, f2));
-                                crcVar.b = max2;
-                                crcVar.c = Math.max(max2, Math.min(1.0f, f3));
-                                crcVar.invalidate();
+                iy9 iy9Var2 = (iy9) this.e;
+                cx9 cx9Var = (cx9) this.f;
+                boolean z = this.b;
+                File file3 = (File) this.h;
+                File file4 = this.c;
+                int i2 = this.d;
+                ey9 ey9Var = (ey9) this.n;
+                iy9Var2.getClass();
+                long nanoTime = System.nanoTime();
+                try {
+                    try {
+                        cx9Var.g();
+                        iy9Var2.m.b("preview output finalized: size=" + cx9Var.a.length() + ", replace=" + z + ", elapsedMs=" + iy9.f(nanoTime));
+                        iy9Var2.g();
+                        try {
+                            if (z) {
+                                synchronized (cx9Var) {
+                                    try {
+                                        i = cx9Var.t;
+                                    } catch (Throwable th) {
+                                        th = th;
+                                        while (true) {
+                                            try {
+                                                throw th;
+                                            } catch (Throwable th2) {
+                                                th = th2;
+                                            }
+                                        }
+                                    }
+                                }
+                                iy9Var2.u(file3, i, iy9Var2.L, iy9Var2.M, file4, i2);
+                                file2 = file3;
+                                iy9Var = iy9Var2;
+                            } else {
+                                file4 = file3;
+                                File file5 = cx9Var.a;
+                                long j = iy9Var2.P;
+                                if (j <= 0) {
+                                    j = iy9Var2.J;
+                                }
+                                ExecutorService executorService = iy9Var2.k;
+                                try {
+                                    xx9 xx9Var = new xx9(iy9Var2, ey9Var, file5, j, true);
+                                    iy9Var = iy9Var2;
+                                    executorService.execute(xx9Var);
+                                    file2 = file4;
+                                } catch (Exception e) {
+                                    e = e;
+                                    iy9Var2 = iy9Var2;
+                                    iy9Var2.i.post(new vx9(iy9Var2, e, (byte) 0));
+                                    if (file4 != 0) {
+                                        l9f.c(file4);
+                                    }
+                                    if (z) {
+                                        file = cx9Var.a;
+                                        l9f.c(file);
+                                        return;
+                                    }
+                                    return;
+                                }
                             }
+                            iy9Var.W = null;
+                            if (file2 != null) {
+                                l9f.c(file2);
+                            }
+                        } catch (Exception e2) {
+                            e = e2;
                         }
+                    } catch (Throwable th3) {
+                        th = th3;
+                        if (file4 != 0) {
+                            l9f.c(file4);
+                        }
+                        if (z) {
+                            l9f.c(cx9Var.a);
+                        }
+                        throw th;
                     }
-                    gy9Var2.r();
-                    break;
+                } catch (Exception e3) {
+                    e = e3;
+                    file4 = file3;
+                } catch (Throwable th4) {
+                    th = th4;
+                    file4 = file3;
+                    if (file4 != 0) {
+                    }
+                    if (z) {
+                    }
+                    throw th;
                 }
-                break;
+                if (z) {
+                    file = cx9Var.a;
+                    l9f.c(file);
+                    return;
+                }
+                return;
+            case 1:
+                tga tgaVar = (tga) this.e;
+                boolean z2 = this.b;
+                TLRPC.Message message = (TLRPC.Message) this.f;
+                ArrayList arrayList = (ArrayList) this.h;
+                boolean z3 = this.c;
+                ArrayList arrayList2 = (ArrayList) this.n;
+                int i3 = this.d;
+                tgaVar.getMessagesController().Z(arrayList, null, null, message.dialog_id, false, z3 ? 1 : 0, false, 0L, null, 0, !z3 && z2, (!z2 || message == null) ? 0 : message.id);
+                tgaVar.getMessagesController().A5(z2 ? 1 : 0, message.dialog_id, arrayList2);
+                tgaVar.getMediaDataController().x0(message.dialog_id);
+                tgaVar.c0(i3);
+                tgaVar.h0(i3, z3);
+                return;
+            default:
+                o61 o61Var = (o61) this.e;
+                vy0[] vy0VarArr = (vy0[]) this.f;
+                int i4 = this.d;
+                boolean z4 = this.b;
+                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) this.h;
+                boolean z5 = this.c;
+                TLObject tLObject = (TLObject) this.n;
+                o61Var.setLoading(false);
+                vy0 vy0Var = vy0VarArr[0];
+                if (vy0Var != null) {
+                    vy0Var.dismiss();
+                }
+                g7b.v(i4, false).P();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    m41.b0(S).V(Collections.singletonList(tLObject), ki6.M0(2131744557, null), bm.V2((!z4 || TextUtils.isEmpty(starsSubscription.title)) ? (!z5 || TextUtils.isEmpty(starsSubscription.title)) ? ki6.a0(null, null, 2131744556, ki6.u(starsSubscription.until_date, false)) : ki6.a0(null, null, 2131744559, ki6.u(starsSubscription.until_date, false), starsSubscription.title) : ki6.a0(null, null, 2131744560, ki6.u(starsSubscription.until_date, false), starsSubscription.title)), null).k(false);
+                    return;
+                }
+                return;
         }
+    }
+
+    public /* synthetic */ ux9(iy9 iy9Var, cx9 cx9Var, boolean z, File file, boolean z2, int i, ey9 ey9Var) {
+        this.e = iy9Var;
+        this.f = cx9Var;
+        this.b = z;
+        this.h = file;
+        this.c = z2;
+        this.d = i;
+        this.n = ey9Var;
+    }
+
+    public /* synthetic */ ux9(tga tgaVar, boolean z, TLRPC.Message message, ArrayList arrayList, boolean z2, ArrayList arrayList2, int i) {
+        this.e = tgaVar;
+        this.b = z;
+        this.f = message;
+        this.h = arrayList;
+        this.c = z2;
+        this.n = arrayList2;
+        this.d = i;
     }
 }

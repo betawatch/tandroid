@@ -1,24 +1,31 @@
 // default package
 
-import android.util.Log;
+import android.os.BadParcelableException;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class sfd {
+public abstract class sfd {
+    public static final /* synthetic */ int a = 0;
+
     static {
-        String[] strArr = {"TestSessionManager"};
-        if (strArr.length != 0) {
-            StringBuilder sb = new StringBuilder();
-            sb.append('[');
-            for (String str : strArr) {
-                if (sb.length() > 1) {
-                    sb.append(",");
-                }
-                sb.append(str);
-            }
-            sb.append("] ");
+        sfd.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail > 0) {
+            throw new BadParcelableException(ss9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
         }
     }
 }

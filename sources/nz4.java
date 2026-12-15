@@ -1,23 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class nz4 extends k53 {
-    public final Context e;
-    public a53 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final j43 i;
+public final class nz4 implements lab {
+    public final gnc a;
+    public final TaskCompletionSource b;
 
-    public nz4(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new j43(this, new Handler(Looper.getMainLooper()), (byte) 4);
+    public nz4(gnc gncVar, TaskCompletionSource taskCompletionSource) {
+        this.a = gncVar;
+        this.b = taskCompletionSource;
+    }
+
+    @Override // lab
+    public final boolean a(Exception exc) {
+        this.b.trySetException(exc);
+        return true;
+    }
+
+    @Override // lab
+    public final boolean b(rb0 rb0Var) {
+        if (rb0Var.b == 4 && !this.a.a(rb0Var)) {
+            String str = rb0Var.c;
+            if (str != null) {
+                this.b.setResult(new ib0(rb0Var.e, rb0Var.f, str));
+                return true;
+            }
+            bbd.f("Null token");
+        }
+        return false;
     }
 }

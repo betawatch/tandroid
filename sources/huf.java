@@ -1,17 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public abstract class huf {
-    public static final guf a = new guf();
-    public static final guf b;
+import android.content.Context;
+import java.util.ArrayList;
 
-    static {
-        guf gufVar = null;
-        try {
-            gufVar = (guf) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class huf implements guf {
+    public final ArrayList a;
+
+    public huf(Context context, auf aufVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        aufVar.getClass();
+        arrayList.add(new ruf(context, aufVar));
+    }
+
+    @Override // guf
+    public final void a(oy oyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((guf) obj).a(oyVar);
         }
-        b = gufVar;
     }
 }

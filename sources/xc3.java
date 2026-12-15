@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xc3 implements se6 {
+public final /* synthetic */ class xc3 implements ue6 {
     public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ sqc b;
+    public final /* synthetic */ uqc b;
 
-    @Override // se6
+    @Override // ue6
     public final void invoke(Object obj) {
         switch (this.a) {
             case 0:
-                sqc sqcVar = this.b;
-                ((pk) obj).s(sqcVar);
-                int i = sqcVar.a;
+                uqc uqcVar = this.b;
+                ((pk) obj).s(uqcVar);
+                int i = uqcVar.a;
                 break;
             default:
-                ((wo8) obj).b(this.b);
+                ((yo8) obj).b(this.b);
                 break;
         }
     }
 
-    public /* synthetic */ xc3(sqc sqcVar) {
-        this.b = sqcVar;
+    public /* synthetic */ xc3(uqc uqcVar) {
+        this.b = uqcVar;
     }
 }

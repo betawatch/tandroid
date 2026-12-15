@@ -1,138 +1,158 @@
 // default package
 
-import android.content.Context;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Build;
-import android.provider.MediaStore;
-import android.text.TextUtils;
+import android.os.Handler;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.TreeSet;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class p67 {
-    public final Context a;
-    public final String b;
+    public final fp8 a;
+    public final gd3 b;
+    public final ba4 f;
+    public final zc3 i;
+    public final erb j;
+    public boolean l;
+    public cua k = new cua();
+    public final IdentityHashMap d = new IdentityHashMap();
+    public final HashMap e = new HashMap();
+    public final ArrayList c = new ArrayList();
+    public final HashMap g = new HashMap();
+    public final HashSet h = new HashSet();
 
-    public p67(Context context) {
-        this.b = Build.VERSION.SDK_INT > 28 ? "date_modified" : "datetaken";
-        this.a = context;
+    public p67(ba4 ba4Var, zc3 zc3Var, erb erbVar, fp8 fp8Var, gd3 gd3Var) {
+        this.a = fp8Var;
+        this.b = gd3Var;
+        this.f = ba4Var;
+        this.i = zc3Var;
+        this.j = erbVar;
     }
 
-    public final long[] a(Uri uri, boolean z) {
-        Cursor query = this.a.getContentResolver().query(uri, new String[]{"_id"}, "_data IS NOT NULL AND _data != ''", null, null);
-        try {
-            if (query == null) {
-                throw new IllegalStateException("MediaStore returned no cursor for " + uri);
-            }
-            int count = query.getCount();
-            long[] jArr = new long[count];
-            int i = 0;
-            while (query.moveToNext() && i < count) {
-                int i2 = i + 1;
-                jArr[i] = (z ? 4294967296L : 0L) | (query.getInt(0) & 4294967295L);
-                i = i2;
-            }
-            if (i != count) {
-                jArr = Arrays.copyOf(jArr, i);
-            }
-            query.close();
-            return jArr;
-        } catch (Throwable th) {
-            if (query == null) {
-                throw th;
-            }
-            try {
-                query.close();
-                throw th;
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-                throw th;
-            }
-        }
-    }
-
-    public final lp3 b(String str, String[] strArr) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        HashMap hashMap = new HashMap();
-        c(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, false, str, strArr, arrayList, hashMap);
-        c(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, str, strArr, arrayList2, hashMap);
-        return new lp3(arrayList.toArray(new lx4[0]), arrayList2.toArray(new lx4[0]), (Object) hashMap, (byte) 5);
-    }
-
-    public final void c(Uri uri, boolean z, String str, String[] strArr, ArrayList arrayList, HashMap hashMap) {
-        int i;
-        int i2;
-        int i3;
-        String str2 = this.b;
-        int i4 = 8;
-        int i5 = 7;
-        int i6 = 6;
-        int i7 = 4;
-        int i8 = 2;
-        int i9 = 5;
-        Cursor query = this.a.getContentResolver().query(uri, z ? new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "duration", "width", "height", "_size"} : new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "orientation", "width", "height", "_size"}, str, strArr, str2.concat(" DESC"));
-        try {
-            if (query == null) {
-                throw new IllegalStateException("MediaStore returned no cursor for " + uri);
-            }
-            arrayList.ensureCapacity(arrayList.size() + query.getCount());
-            while (query.moveToNext()) {
-                String string = query.getString(3);
-                if (!TextUtils.isEmpty(string)) {
-                    int i10 = query.getInt(1);
-                    if (hashMap.containsKey(Integer.valueOf(i10))) {
-                        i = i8;
+    public final l2c a(int i, ArrayList arrayList, cua cuaVar) {
+        if (!arrayList.isEmpty()) {
+            this.k = cuaVar;
+            for (int i2 = i; i2 < arrayList.size() + i; i2++) {
+                o67 o67Var = (o67) arrayList.get(i2 - i);
+                ArrayList arrayList2 = this.c;
+                if (i2 > 0) {
+                    o67 o67Var2 = (o67) arrayList2.get(i2 - 1);
+                    o67Var.d = o67Var2.a.o.e.o() + o67Var2.d;
+                    o67Var.e = false;
+                    o67Var.c.clear();
+                } else {
+                    o67Var.d = 0;
+                    o67Var.e = false;
+                    o67Var.c.clear();
+                }
+                int o = o67Var.a.o.e.o();
+                for (int i3 = i2; i3 < arrayList2.size(); i3++) {
+                    ((o67) arrayList2.get(i3)).d += o;
+                }
+                arrayList2.add(i2, o67Var);
+                this.e.put(o67Var.b, o67Var);
+                if (this.l) {
+                    e(o67Var);
+                    if (this.d.isEmpty()) {
+                        this.h.add(o67Var);
                     } else {
-                        i = i8;
-                        hashMap.put(Integer.valueOf(i10), query.getString(i));
+                        n67 n67Var = (n67) this.g.get(o67Var);
+                        if (n67Var != null) {
+                            n67Var.a.d(n67Var.b);
+                        }
                     }
-                    int i11 = query.getInt(0);
-                    int i12 = i7;
-                    long j = query.getLong(i12);
-                    if (z) {
-                        i3 = 0;
-                        i2 = i9;
-                    } else {
-                        i2 = i9;
-                        i3 = query.getInt(i2);
-                    }
-                    int i13 = i6;
-                    int i14 = i5;
-                    int i15 = i4;
-                    arrayList.add(new lx4(i11, i10, i3, z ? (int) (query.getLong(i2) / 1000) : 0, query.getInt(i13), query.getInt(i14), j, query.getLong(i15), string, z));
-                    i7 = i12;
-                    i8 = i;
-                    i9 = i2;
-                    i6 = i13;
-                    i5 = i14;
-                    i4 = i15;
                 }
             }
-            query.close();
-        } finally {
+        }
+        return b();
+    }
+
+    public final l2c b() {
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty()) {
+            return l2c.a;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            o67 o67Var = (o67) arrayList.get(i2);
+            o67Var.d = i;
+            i += o67Var.a.o.e.o();
+        }
+        return new op8(arrayList, this.k);
+    }
+
+    public final void c() {
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            o67 o67Var = (o67) it.next();
+            if (o67Var.c.isEmpty()) {
+                n67 n67Var = (n67) this.g.get(o67Var);
+                if (n67Var != null) {
+                    n67Var.a.d(n67Var.b);
+                }
+                it.remove();
+            }
         }
     }
 
-    public final me4 d() {
-        if (Build.VERSION.SDK_INT < 30) {
-            return null;
+    public final void d(o67 o67Var) {
+        if (o67Var.e && o67Var.c.isEmpty()) {
+            n67 n67Var = (n67) this.g.remove(o67Var);
+            n67Var.getClass();
+            m67 m67Var = n67Var.c;
+            bi0 bi0Var = n67Var.a;
+            bi0Var.p(n67Var.b);
+            bi0Var.s(m67Var);
+            bi0Var.r(m67Var);
+            this.h.remove(o67Var);
         }
-        Context context = this.a;
-        TreeSet treeSet = new TreeSet(MediaStore.getExternalVolumeNames(context));
-        if (treeSet.size() != 1) {
-            return null;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v0, types: [d67, i67] */
+    public final void e(o67 o67Var) {
+        hs6 hs6Var = o67Var.a;
+        ?? r1 = new d67() { // from class: i67
+            @Override // d67
+            public final void a(bi0 bi0Var, l2c l2cVar) {
+                erb erbVar = p67.this.f.h;
+                erbVar.g(2);
+                erbVar.h(22);
+            }
+        };
+        m67 m67Var = new m67(this, o67Var);
+        this.g.put(o67Var, new n67(hs6Var, r1, m67Var));
+        Handler handler = new Handler(smc.z(), null);
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) hs6Var.c.d;
+        f67 f67Var = new f67();
+        f67Var.a = handler;
+        f67Var.b = m67Var;
+        copyOnWriteArrayList.add(f67Var);
+        Handler handler2 = new Handler(smc.z(), null);
+        CopyOnWriteArrayList copyOnWriteArrayList2 = hs6Var.d.c;
+        lu3 lu3Var = new lu3();
+        lu3Var.a = handler2;
+        lu3Var.b = m67Var;
+        copyOnWriteArrayList2.add(lu3Var);
+        hs6Var.l(r1, this.a, this.b);
+    }
+
+    public final void f(int i, int i2) {
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            ArrayList arrayList = this.c;
+            o67 o67Var = (o67) arrayList.remove(i3);
+            this.e.remove(o67Var.b);
+            int i4 = -o67Var.a.o.e.o();
+            for (int i5 = i3; i5 < arrayList.size(); i5++) {
+                ((o67) arrayList.get(i5)).d += i4;
+            }
+            o67Var.e = true;
+            if (this.l) {
+                d(o67Var);
+            }
         }
-        String str = (String) treeSet.iterator().next();
-        String str2 = str + ":" + MediaStore.getVersion(context, str);
-        long generation = MediaStore.getGeneration(context, str);
-        me4 me4Var = new me4();
-        me4Var.a = str2;
-        me4Var.b = generation;
-        return me4Var;
     }
 }

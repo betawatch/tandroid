@@ -1,31 +1,19 @@
 // default package
 
-import java.lang.ref.WeakReference;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class dge extends WeakReference {
-    public final int a;
+public final class dge implements iz7 {
+    public static final dge a = new dge();
 
-    public dge(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == dge.class) {
-            if (this == obj) {
-                return true;
-            }
-            dge dgeVar = (dge) obj;
-            if (this.a == dgeVar.a && get() == dgeVar.get()) {
-                return true;
-            }
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
+        throw null;
     }
 }

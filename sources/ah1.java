@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ah1 extends cd2 {
     public int W;
@@ -8,8 +8,8 @@ public final class ah1 extends cd2 {
     public final /* synthetic */ ih1 Y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ah1(ih1 ih1Var, eg9 eg9Var, ayb aybVar) {
-        super(null, eg9Var, aybVar);
+    public ah1(ih1 ih1Var, gg9 gg9Var, cyb cybVar) {
+        super(null, gg9Var, cybVar);
         this.Y = ih1Var;
         this.W = -1;
     }

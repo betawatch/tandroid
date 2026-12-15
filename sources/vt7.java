@@ -1,157 +1,323 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.LinearLayout;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.a;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class vt7 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ LinearLayout a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ ValueAnimator[] e;
-    public final /* synthetic */ float[] f;
-    public final /* synthetic */ t06 h;
+public final class vt7 extends xjc {
+    public String E;
+    public lva F;
+    public boolean G;
+    public boolean H;
+    public final ku7 e;
+    public int h;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public int x;
+    public da7 y;
+    public final ArrayList f = new ArrayList();
+    public String n = "";
 
-    public vt7(LinearLayout linearLayout, int[] iArr, int i, int i2, ValueAnimator[] valueAnimatorArr, float[] fArr, t06 t06Var) {
-        this.a = linearLayout;
-        this.b = iArr;
-        this.c = i;
-        this.d = i2;
-        this.e = valueAnimatorArr;
-        this.f = fArr;
-        this.h = t06Var;
+    public vt7(ku7 ku7Var) {
+        this.e = ku7Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00a9  */
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onGlobalLayout() {
-        final float f;
-        ValueAnimator valueAnimator;
-        final float f2;
-        final float f3;
-        int i;
-        int x;
-        int i2;
-        final LinearLayout linearLayout = this.a;
-        if (!linearLayout.isAttachedToWindow()) {
-            linearLayout.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-            return;
+    @Override // xjc
+    public final void a0(ArrayList arrayList, vjc vjcVar) {
+        if (this.h != 0 || !TextUtils.isEmpty(this.E)) {
+            ArrayList arrayList2 = this.f;
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList2.get(i);
+                i++;
+                long longValue = ((Long) obj).longValue();
+                jy4 jy4Var = new jy4((Object) this, (byte) 23);
+                int i2 = ut7.b;
+                kic M = kic.M(ut7.class);
+                M.y = longValue;
+                M.H = jy4Var;
+                arrayList.add(M);
+            }
+            if (arrayList2.isEmpty() && this.w && !this.r) {
+                kic e = kic.e(-1, ki6.M0(2131747813, null));
+                e.g = false;
+                arrayList.add(e);
+            }
+            if (!this.s && this.w) {
+                arrayList.add(kic.q(-2, 6));
+            }
+        } else if (!this.H && this.w) {
+            kic e2 = kic.e(-1, ki6.M0(2131747930, null));
+            e2.g = false;
+            arrayList.add(e2);
         }
-        int[] iArr = this.b;
-        if (iArr[1] == 0) {
-            int[] iArr2 = new int[2];
-            linearLayout.getLocationOnScreen(iArr2);
-            iArr[1] = iArr2[1];
+        arrayList.add(kic.E(ki6.M0(2131747929, null)));
+    }
+
+    @Override // xjc
+    public final CharSequence b0() {
+        return ki6.M0(2131747931, null);
+    }
+
+    @Override // xjc
+    public final void c0(kic kicVar, View view) {
+        long j = kicVar.y;
+        if (j != 0) {
+            h0(j);
         }
-        WeakHashMap weakHashMap = trc.a;
-        pdd a = mrc.a(linearLayout);
-        boolean z = a != null && a.a.p(8);
-        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        if (z) {
-            int i4 = iArr[0];
-            if ((i4 != Integer.MAX_VALUE && i4 != Integer.MIN_VALUE) || (i2 = a.a.f(8).d) <= 0) {
+    }
+
+    @Override // xjc, org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.fragmentView = super.createView(context);
+        this.a.y1();
+        this.a.setSectionsDrawBackground(true);
+        lva a = this.simpleActionBar.D().a(0, R.drawable.outline_header_search);
+        a.N();
+        a.E0 = new y20(this, (byte) 17);
+        this.F = a;
+        a.setSearchFieldHint(ki6.M0(2131745476, null));
+        k0();
+        this.a.k(new cp7(this, (byte) 1));
+        return this.fragmentView;
+    }
+
+    @Override // xjc
+    public final boolean d0(kic kicVar, View view) {
+        return false;
+    }
+
+    public final void e0(String str, TLObject tLObject, boolean z) {
+        int i = 0;
+        this.x = 0;
+        this.r = false;
+        if (TextUtils.equals(str, TextUtils.isEmpty(this.E) ? null : this.E)) {
+            if (!(tLObject instanceof TL_feed.HiddenChannels)) {
+                this.s = true;
                 return;
             }
-            View rootView = linearLayout.getRootView();
-            int[] iArr3 = new int[2];
-            rootView.getLocationOnScreen(iArr3);
-            i3 = (rootView.getHeight() + iArr3[1]) - i2;
-        }
-        if (i3 != iArr[0]) {
-            iArr[0] = i3;
-            int i5 = this.c;
-            final float f4 = i5;
-            float f5 = 0.0f;
-            if (z && (x = e37.x(8.0f, i3, (i = iArr[1]))) < i5) {
-                int i6 = this.d;
-                float max = Math.max(x, i6);
-                if (x >= i6) {
-                    f = 0.0f;
-                    f4 = max;
-                    ValueAnimator[] valueAnimatorArr = this.e;
-                    valueAnimator = valueAnimatorArr[0];
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    final float[] fArr = this.f;
-                    f2 = fArr[0];
-                    f3 = fArr[1];
-                    if (f2 == f || f3 != f4) {
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        valueAnimatorArr[0] = ofFloat;
-                        final t06 t06Var = this.h;
-                        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ut7
-                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                float f6 = f;
-                                float f7 = f2;
-                                float z2 = jo4.z(f6, f7, floatValue, f7);
-                                float[] fArr2 = fArr;
-                                fArr2[0] = z2;
-                                float f8 = f4;
-                                float f9 = f3;
-                                fArr2[1] = jo4.z(f8, f9, floatValue, f9);
-                                t06Var.a0(z2);
-                                LinearLayout linearLayout2 = linearLayout;
-                                linearLayout2.getLayoutParams().height = Math.round(fArr2[1]);
-                                linearLayout2.requestLayout();
-                            }
-                        });
-                        valueAnimatorArr[0].setDuration(250L);
-                        valueAnimatorArr[0].setInterpolator(new f73(0.2d, 0.0d, 0.0d, 1.0d));
-                        valueAnimatorArr[0].start();
-                    }
-                    return;
+            TL_feed.HiddenChannels hiddenChannels = (TL_feed.HiddenChannels) tLObject;
+            getMessagesController().k4(hiddenChannels.users, false);
+            getMessagesController().d4(hiddenChannels.chats, false);
+            ArrayList arrayList = this.f;
+            if (z) {
+                arrayList.clear();
+            }
+            ArrayList<TL_feed.HiddenChannel> arrayList2 = hiddenChannels.items;
+            int size = arrayList2.size();
+            while (i < size) {
+                TL_feed.HiddenChannel hiddenChannel = arrayList2.get(i);
+                i++;
+                TLRPC.Peer peer = hiddenChannel.peer;
+                long j = peer == null ? 0L : -si3.n(peer);
+                if (j > 0 && !arrayList.contains(Long.valueOf(j))) {
+                    arrayList.add(Long.valueOf(j));
                 }
-                int max2 = Math.max(0, Math.min(i6 - x, i - (bm.M(8.0f) + (a.getCurrentActionBarHeight() + bm.m))));
-                f5 = -max2;
-                f4 = Math.min(i5, x + max2);
             }
-            f = f5;
-            ValueAnimator[] valueAnimatorArr2 = this.e;
-            valueAnimator = valueAnimatorArr2[0];
-            if (valueAnimator != null) {
-            }
-            final float[] fArr2 = this.f;
-            f2 = fArr2[0];
-            f3 = fArr2[1];
-            if (f2 == f) {
-            }
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-            valueAnimatorArr2[0] = ofFloat2;
-            final t06 t06Var2 = this.h;
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ut7
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                    float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                    float f6 = f;
-                    float f7 = f2;
-                    float z2 = jo4.z(f6, f7, floatValue, f7);
-                    float[] fArr22 = fArr2;
-                    fArr22[0] = z2;
-                    float f8 = f4;
-                    float f9 = f3;
-                    fArr22[1] = jo4.z(f8, f9, floatValue, f9);
-                    t06Var2.a0(z2);
-                    LinearLayout linearLayout2 = linearLayout;
-                    linearLayout2.getLayoutParams().height = Math.round(fArr22[1]);
-                    linearLayout2.requestLayout();
+            String str2 = hiddenChannels.next_offset;
+            this.n = str2;
+            boolean isEmpty = TextUtils.isEmpty(str2);
+            this.s = isEmpty;
+            this.w = true;
+            if (str == null) {
+                this.h = hiddenChannels.count;
+                if (z && isEmpty) {
+                    ArrayList arrayList3 = hu7.e(this.currentAccount).g;
+                    arrayList3.clear();
+                    arrayList3.addAll(arrayList);
                 }
-            });
-            valueAnimatorArr2[0].setDuration(250L);
-            valueAnimatorArr2[0].setInterpolator(new f73(0.2d, 0.0d, 0.0d, 1.0d));
-            valueAnimatorArr2[0].start();
+            }
+            za zaVar = this.a;
+            if (zaVar != null) {
+                zaVar.h3.O(true);
+            }
+            k0();
         }
+    }
+
+    public final void f0(int i, long j, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            return;
+        }
+        ArrayList arrayList = hu7.e(this.currentAccount).g;
+        arrayList.remove(Long.valueOf(j));
+        arrayList.add(0, Long.valueOf(j));
+        if (!isFinishing()) {
+            Long valueOf = Long.valueOf(j);
+            ArrayList arrayList2 = this.f;
+            if (!arrayList2.contains(valueOf)) {
+                this.H = false;
+                arrayList2.add(Math.min(i, arrayList2.size()), Long.valueOf(j));
+                int i2 = this.h + 1;
+                this.h = i2;
+                ku7 ku7Var = this.e;
+                if (ku7Var != null) {
+                    ou7 ou7Var = ku7Var.b;
+                    ou7Var.f = true;
+                    ou7Var.I = i2;
+                }
+                za zaVar = this.a;
+                if (zaVar != null) {
+                    zaVar.h3.O(true);
+                }
+                k0();
+                m41.b0(this).g0(tL_error, false);
+                return;
+            }
+        }
+        m41.e0(tL_error);
+    }
+
+    public final void g0(boolean z) {
+        if (z) {
+            if (this.x != 0) {
+                getConnectionsManager().cancelRequest(this.x, true);
+            }
+            this.x = 0;
+            this.r = false;
+            this.n = "";
+            this.s = false;
+        }
+        if (this.r || this.s) {
+            return;
+        }
+        this.r = true;
+        String str = TextUtils.isEmpty(this.E) ? null : this.E;
+        TL_feed.TL_feed_getHiddenChannels tL_feed_getHiddenChannels = new TL_feed.TL_feed_getHiddenChannels();
+        tL_feed_getHiddenChannels.query = str;
+        String str2 = this.n;
+        String str3 = str2 != null ? str2 : "";
+        tL_feed_getHiddenChannels.offset = str3;
+        tL_feed_getHiddenChannels.limit = 50;
+        this.x = getConnectionsManager().sendRequest(tL_feed_getHiddenChannels, new ik1((Object) this, (Object) str, TextUtils.isEmpty(str3), (byte) 11));
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final gg9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    public final void h0(long j) {
+        Bundle k = g37.k(j, "chat_id");
+        if (getMessagesController().C(k, this, null, null)) {
+            presentFragment(new gw1(k));
+        }
+    }
+
+    public final void i0(String str) {
+        if (TextUtils.isEmpty(str)) {
+            str = null;
+        }
+        if (TextUtils.equals(str, this.E)) {
+            return;
+        }
+        this.E = str;
+        da7 da7Var = this.y;
+        if (da7Var != null) {
+            bm.r(da7Var);
+        }
+        da7 da7Var2 = new da7(this, (byte) 18);
+        this.y = da7Var2;
+        bm.g3(da7Var2, str == null ? 0L : 300L);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final void j0(long j) {
+        Long valueOf = Long.valueOf(j);
+        ArrayList arrayList = this.f;
+        int indexOf = arrayList.indexOf(valueOf);
+        if (arrayList.remove(Long.valueOf(j))) {
+            int max = Math.max(0, this.h - 1);
+            this.h = max;
+            if (max == 0) {
+                this.H = true;
+            }
+            hu7.m(this.currentAccount, j, new tt7(this, j, indexOf, (byte) 0), false);
+            ku7 ku7Var = this.e;
+            if (ku7Var != null) {
+                int i = this.h;
+                ou7 ou7Var = ku7Var.b;
+                ou7Var.f = true;
+                ou7Var.I = i;
+            }
+            this.a.h3.O(true);
+            k0();
+            TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(j));
+            e eVar = null;
+            SpannableStringBuilder V2 = M0 == null ? null : bm.V2(ki6.a0(null, null, 2131747917, M0.title));
+            if (this.h != 0) {
+                if (V2 != null) {
+                    m41.b0(this).Q(R.raw.news_thumb_up, 36, V2).j();
+                }
+            } else {
+                if (getParentLayout() != null && getParentLayout().getFragmentStack().size() > 1) {
+                    eVar = (e) getParentLayout().getFragmentStack().get(getParentLayout().getFragmentStack().size() - 2);
+                }
+                bm.g3(new ij7(this, eVar, V2, (byte) 13), 300L);
+            }
+        }
+    }
+
+    public final void k0() {
+        lva lvaVar = this.F;
+        if (lvaVar == null || this.G) {
+            return;
+        }
+        lvaVar.setVisibility(this.h >= 7 ? 0 : 8);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        TLRPC.Chat Q;
+        ArrayList arrayList = new ArrayList(hu7.e(this.currentAccount).g);
+        ArrayList arrayList2 = this.f;
+        arrayList2.addAll(arrayList);
+        this.h = arrayList2.size();
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            Long l = (Long) obj;
+            if (getMessagesController().M0(l) == null && (Q = getMessagesStorage().Q(l.longValue())) != null) {
+                getMessagesController().b4(Q, true);
+            }
+        }
+        g0(true);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        da7 da7Var = this.y;
+        if (da7Var != null) {
+            bm.r(da7Var);
+        }
+        if (this.x != 0) {
+            getConnectionsManager().cancelRequest(this.x, true);
+        }
+        super.onFragmentDestroy();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

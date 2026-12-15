@@ -1,164 +1,174 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import java.nio.ByteOrder;
+import java.security.AccessController;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class nkc extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public final TextPaint c;
-    public final TextPaint d;
-    public final TextPaint e;
-    public final Paint f;
-    public final RectF g;
-    public final e61 h;
-    public final nl2 i;
-    public Runnable j;
-    public StaticLayout k;
-    public StaticLayout l;
-    public StaticLayout m;
-    public String n;
-    public String o;
-    public String p;
-    public int q;
-    public int r;
-    public final int s;
-    public final int t;
-    public final int u;
-    public final int v;
-    public final int w;
-    public final int x;
-    public final int y;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class nkc {
+    public static final Unsafe a;
+    public static final Class b;
+    public static final mkc c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
 
-    public nkc() {
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.d = textPaint2;
-        TextPaint textPaint3 = new TextPaint(1);
-        this.e = textPaint3;
-        this.f = new Paint(1);
-        this.g = new RectF();
-        e61 e61Var = new e61((View) null);
-        this.h = e61Var;
-        this.i = new nl2(new jv8(this, (byte) 25));
-        this.s = bm.M(62.33f);
-        this.t = bm.M(12.0f);
-        this.u = bm.M(30.0f);
-        this.v = bm.M(15.0f);
-        this.w = bm.M(7.0f);
-        this.x = bm.M(12.0f);
-        this.y = bm.M(2.0f);
-        this.a = a.b.getDrawable(R.drawable.send_plane_26).mutate();
-        this.b = a.b.getDrawable(R.drawable.large_unsupported).mutate();
-        e61Var.f = new fub(this, (byte) 27);
-        textPaint.setTypeface(bm.o());
-        textPaint.setTextSize(bm.M(14.0f));
-        textPaint2.setTextSize(bm.M(12.0f));
-        textPaint3.setTypeface(bm.o());
-        textPaint3.setTextSize(bm.M(14.0f));
-        b();
-    }
-
-    public final int a(int i) {
-        this.q = i;
-        String str = this.p;
-        int length = str.length();
-        TextPaint textPaint = this.e;
-        float measureText = textPaint.measureText((CharSequence) str, 0, length);
-        String str2 = this.p;
-        int ceil = (int) Math.ceil(measureText);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-        this.m = new StaticLayout(str2, textPaint, ceil, alignment, 1.0f, 0.0f, false);
-        int M = (((i - this.s) - ((int) ((this.t << 1) + measureText))) - this.x) - bm.M(11.0f);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        TextPaint textPaint2 = this.c;
-        this.k = new StaticLayout(TextUtils.ellipsize(this.n, textPaint2, M, truncateAt), textPaint2, M, alignment, 1.0f, 0.0f, false);
-        this.l = new StaticLayout(this.o, this.d, M, alignment, 1.0f, 0.0f, false);
-        int max = Math.max(this.l.getHeight() + this.k.getHeight() + this.y, this.u) + (this.w << 1);
-        this.r = max;
-        setBounds(0, 0, this.q, max);
-        return this.r;
-    }
-
-    public final void b() {
-        int v0 = eyb.v0(null, eyb.Tc, false);
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        this.a.setColorFilter(new PorterDuffColorFilter(v0, mode));
-        this.b.setColorFilter(new PorterDuffColorFilter(eyb.p1(0.11f, -16777216), mode));
-        this.c.setColor(v0);
-        this.d.setColor(hp2.o(v0, sv7.I2));
-        this.e.setColor(v0);
-        this.f.setColor(eyb.p1(0.11f, -16777216));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.k == null || this.l == null || this.m == null) {
-            return;
+    static {
+        Unsafe unsafe;
+        mkc mkcVar = null;
+        try {
+            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 1));
+        } catch (Throwable unused) {
+            unsafe = null;
         }
-        int i = getBounds().left;
-        int i2 = getBounds().right;
-        int centerY = getBounds().centerY();
-        int height = centerY - ((this.l.getHeight() + (this.k.getHeight() + this.y)) / 2);
-        canvas.save();
-        canvas.translate(this.s + i, height);
-        this.k.draw(canvas);
-        canvas.translate(0.0f, this.k.getHeight() + r4);
-        this.l.draw(canvas);
-        canvas.restore();
-        float width = this.m.getWidth();
-        int i3 = this.t;
-        int M = i2 - bm.M(11.0f);
-        float f = centerY - (this.u / 2);
-        RectF rectF = this.g;
-        rectF.set(M - ((int) (width + (i3 << 1))), f, M, r6 + r5);
-        float a = this.h.a(0.05f);
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        eyb.p1(0.18f, -1);
-        int i4 = this.v;
-        canvas.drawRoundRect(rectF, i4, i4, this.f);
-        canvas.save();
-        canvas.translate(r3 + i3, ((r5 - this.m.getHeight()) / 2.0f) + f);
-        this.m.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-        float M2 = bm.M(29.66f) + i;
-        float f2 = centerY + 1;
-        Drawable drawable = this.b;
-        bu3.d(drawable, M2, f2, 17);
-        drawable.draw(canvas);
-        float M3 = bm.M(29.66f) + i;
-        Drawable drawable2 = this.a;
-        bu3.d(drawable2, M3, f2, 17);
-        drawable2.draw(canvas);
+        a = unsafe;
+        b = rk.a;
+        boolean d2 = d(Long.TYPE);
+        boolean d3 = d(Integer.TYPE);
+        if (unsafe != null) {
+            if (!rk.a()) {
+                mkcVar = new lkc(unsafe);
+            } else if (d2) {
+                mkcVar = new kkc(unsafe, (byte) 1);
+            } else if (d3) {
+                mkcVar = new kkc(unsafe, (byte) 0);
+            }
+        }
+        c = mkcVar;
+        d = mkcVar == null ? false : mkcVar.i();
+        e = mkcVar == null ? false : mkcVar.h();
+        f = a(byte[].class);
+        a(boolean[].class);
+        b(boolean[].class);
+        a(int[].class);
+        b(int[].class);
+        a(long[].class);
+        b(long[].class);
+        a(float[].class);
+        b(float[].class);
+        a(double[].class);
+        b(double[].class);
+        a(Object[].class);
+        b(Object[].class);
+        Field c2 = c();
+        if (c2 != null && mkcVar != null) {
+            mkcVar.a.objectFieldOffset(c2);
+        }
+        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    public static int a(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
+        }
+        return -1;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    public static void b(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public static Field c() {
+        Field field;
+        Field field2;
+        if (rk.a()) {
+            try {
+                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
+            } catch (Throwable unused) {
+                field2 = null;
+            }
+            if (field2 != null) {
+                return field2;
+            }
+        }
+        try {
+            field = Buffer.class.getDeclaredField("address");
+        } catch (Throwable unused2) {
+            field = null;
+        }
+        if (field == null || field.getType() != Long.TYPE) {
+            return null;
+        }
+        return field;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static boolean d(Class cls) {
+        if (!rk.a()) {
+            return false;
+        }
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
+        }
+    }
+
+    public static boolean e(long j, Object obj) {
+        return ((byte) ((f((-4) & j, obj) >>> ((int) (((~j) & 3) << 3))) & uv7.d4)) != 0;
+    }
+
+    public static int f(long j, Object obj) {
+        return c.a.getInt(obj, j);
+    }
+
+    public static long g(long j, Object obj) {
+        return c.a.getLong(obj, j);
+    }
+
+    public static Object h(long j, Object obj) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static void i(Throwable th) {
+        Logger.getLogger(nkc.class.getName()).log(Level.WARNING, "platform method missing - proto runtime falling back to safer methods: " + th);
+    }
+
+    public static void j(byte[] bArr, long j, byte b2) {
+        c.e(f + j, bArr, b2);
+    }
+
+    public static void k(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int f2 = f(j2, obj);
+        int i = ((~((int) j)) & 3) << 3;
+        m(j2, obj, (f2 & (~(uv7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    public static void l(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        m(j2, obj, (f(j2, obj) & (~(uv7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    public static void m(long j, Object obj, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void n(Object obj, long j, long j2) {
+        c.a.putLong(obj, j, j2);
+    }
+
+    public static void o(long j, Object obj, Object obj2) {
+        c.a.putObject(obj, j, obj2);
     }
 }

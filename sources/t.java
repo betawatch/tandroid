@@ -33,7 +33,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class t implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -67,11 +67,11 @@ public final /* synthetic */ class t implements View.OnClickListener {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                new st8(42, (ayb) obj, ((b1) obj2).getContext()).show();
+                new ut8(42, (cyb) obj, ((b1) obj2).getContext()).show();
                 break;
             case 1:
                 final s0 s0Var = (s0) obj2;
-                final ayb aybVar = (ayb) obj;
+                final cyb cybVar = (cyb) obj;
                 ax3 ax3Var = s0Var.S1;
                 ax3 ax3Var2 = s0Var.R1;
                 yi2 yi2Var = s0Var.U1;
@@ -91,11 +91,11 @@ public final /* synthetic */ class t implements View.OnClickListener {
                             createtone.title = ax3Var2.getText().toString();
                             createtone.prompt = ax3Var.getText().toString();
                             final byte b6 = 1;
-                            ConnectionsManager.getInstance(s0Var.a).sendRequestTyped(createtone, new tc((byte) 0), new smc() { // from class: n0
-                                @Override // smc
+                            ConnectionsManager.getInstance(s0Var.a).sendRequestTyped(createtone, new tc((byte) 0), new vmc() { // from class: n0
+                                @Override // vmc
                                 public final void a(Object obj3, Object obj4) {
                                     byte b7 = b6;
-                                    ayb aybVar2 = aybVar;
+                                    cyb cybVar2 = cybVar;
                                     s0 s0Var2 = s0Var;
                                     TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj3;
                                     TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
@@ -104,7 +104,7 @@ public final /* synthetic */ class t implements View.OnClickListener {
                                             s0Var2.X1.setLoading(false);
                                             if (aiComposeTone == null) {
                                                 if (tL_error != null) {
-                                                    dt8.v(s0Var2.W1, aybVar2, tL_error, false);
+                                                    ft8.v(s0Var2.W1, cybVar2, tL_error, false);
                                                     break;
                                                 }
                                             } else {
@@ -123,10 +123,10 @@ public final /* synthetic */ class t implements View.OnClickListener {
                                                     boolean equalsIgnoreCase = "TONES_SAVED_TOO_MANY".equalsIgnoreCase(tL_error.text);
                                                     FrameLayout frameLayout = s0Var2.W1;
                                                     if (!equalsIgnoreCase) {
-                                                        dt8.v(frameLayout, aybVar2, tL_error, false);
+                                                        ft8.v(frameLayout, cybVar2, tL_error, false);
                                                         break;
                                                     } else {
-                                                        b1.m1(new m41(frameLayout, aybVar2), s0Var2.a);
+                                                        b1.m1(new m41(frameLayout, cybVar2), s0Var2.a);
                                                         break;
                                                     }
                                                 }
@@ -155,11 +155,11 @@ public final /* synthetic */ class t implements View.OnClickListener {
                             updatetone.flags |= 8;
                             updatetone.prompt = ax3Var.getText().toString();
                             final byte b7 = 0;
-                            ConnectionsManager.getInstance(s0Var.a).sendRequestTyped(updatetone, new tc(b7), new smc() { // from class: n0
-                                @Override // smc
+                            ConnectionsManager.getInstance(s0Var.a).sendRequestTyped(updatetone, new tc(b7), new vmc() { // from class: n0
+                                @Override // vmc
                                 public final void a(Object obj3, Object obj4) {
                                     byte b72 = b7;
-                                    ayb aybVar2 = aybVar;
+                                    cyb cybVar2 = cybVar;
                                     s0 s0Var2 = s0Var;
                                     TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj3;
                                     TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
@@ -168,7 +168,7 @@ public final /* synthetic */ class t implements View.OnClickListener {
                                             s0Var2.X1.setLoading(false);
                                             if (aiComposeTone == null) {
                                                 if (tL_error != null) {
-                                                    dt8.v(s0Var2.W1, aybVar2, tL_error, false);
+                                                    ft8.v(s0Var2.W1, cybVar2, tL_error, false);
                                                     break;
                                                 }
                                             } else {
@@ -187,10 +187,10 @@ public final /* synthetic */ class t implements View.OnClickListener {
                                                     boolean equalsIgnoreCase = "TONES_SAVED_TOO_MANY".equalsIgnoreCase(tL_error.text);
                                                     FrameLayout frameLayout = s0Var2.W1;
                                                     if (!equalsIgnoreCase) {
-                                                        dt8.v(frameLayout, aybVar2, tL_error, false);
+                                                        ft8.v(frameLayout, cybVar2, tL_error, false);
                                                         break;
                                                     } else {
-                                                        b1.m1(new m41(frameLayout, aybVar2), s0Var2.a);
+                                                        b1.m1(new m41(frameLayout, cybVar2), s0Var2.a);
                                                         break;
                                                     }
                                                 }
@@ -212,18 +212,18 @@ public final /* synthetic */ class t implements View.OnClickListener {
                 }
                 break;
             case 2:
-                ((zmc) obj2).a((TL_aicompose.AiComposeTone) obj);
+                ((cnc) obj2).a((TL_aicompose.AiComposeTone) obj);
                 break;
             case 3:
                 p5 p5Var = (p5) obj2;
                 long n = si3.n(((TL_stars.TL_StarGiftAuctionAcquiredGift) obj).peer);
                 p5Var.dismiss();
                 e S = LaunchActivity.S();
-                if (S != null && !tlc.C(n)) {
+                if (S != null && !wlc.C(n)) {
                     Bundle bundle = new Bundle();
                     if (n > 0) {
                         bundle.putLong("user_id", n);
-                        if (n == glc.h(p5Var.a).e()) {
+                        if (n == ilc.h(p5Var.a).e()) {
                             z = true;
                             bundle.putBoolean("my_profile", true);
                         } else {
@@ -336,9 +336,9 @@ public final /* synthetic */ class t implements View.OnClickListener {
             case 11:
                 de deVar4 = (de) obj2;
                 if (!((ld) obj).a) {
-                    sr9 sr9Var = deVar4.r0;
-                    if (sr9Var != null) {
-                        sr9Var.o(deVar4, -2);
+                    ur9 ur9Var = deVar4.r0;
+                    if (ur9Var != null) {
+                        ur9Var.o(deVar4, -2);
                     }
                     if (deVar4.k0) {
                         deVar4.cancel();
@@ -347,8 +347,8 @@ public final /* synthetic */ class t implements View.OnClickListener {
                 }
                 break;
             case 12:
-                ((vy0) ((ckd) obj2).a).w0.run();
-                ((zmc) obj).a(null);
+                ((vy0) ((ekd) obj2).a).w0.run();
+                ((cnc) obj).a(null);
                 break;
             case 13:
                 t7 t7Var3 = (t7) obj2;
@@ -385,10 +385,10 @@ public final /* synthetic */ class t implements View.OnClickListener {
                             mVar.b.D0(0);
                             break;
                         } else {
-                            ixa ixaVar = new ixa(activity);
-                            ixaVar.a = 1;
-                            ixaVar.s = -bm.M(32.0f);
-                            mVar.d.v0(ixaVar);
+                            kxa kxaVar = new kxa(activity);
+                            kxaVar.a = 1;
+                            kxaVar.s = -bm.M(32.0f);
+                            mVar.d.v0(kxaVar);
                             break;
                         }
                     } else if (mVar.getWebView() != null && !oVar.i0.a0) {
@@ -405,7 +405,7 @@ public final /* synthetic */ class t implements View.OnClickListener {
                             ib ibVar2 = oVar.j0;
                             Bitmap favicon = webView != null ? webView.getFavicon() : null;
                             if (TextUtils.isEmpty(str)) {
-                                str = ii6.M0(2131742383, null);
+                                str = ki6.M0(2131742383, null);
                             }
                             String str4 = TextUtils.isEmpty(r) ? "about:blank" : r;
                             eu euVar = new eu(oVar, r, b4);
@@ -465,13 +465,13 @@ public final /* synthetic */ class t implements View.OnClickListener {
                 break;
             case 18:
                 bv bvVar = (bv) obj2;
-                hp5 hp5Var = (hp5) obj;
+                jp5 jp5Var = (jp5) obj;
                 if (bvVar.h == 0) {
                     bvVar.a(1, true);
-                    int i2 = ((o) hp5Var).Y;
-                    TLRPC.Chat chat = hp5Var.n;
+                    int i2 = ((o) jp5Var).Y;
+                    TLRPC.Chat chat = jp5Var.n;
                     TLRPC.TL_channels_joinChannel tL_channels_joinChannel = new TLRPC.TL_channels_joinChannel();
-                    tL_channels_joinChannel.channel = mj7.i1(chat);
+                    tL_channels_joinChannel.channel = oj7.i1(chat);
                     ConnectionsManager.getInstance(i2).sendRequestTyped(tL_channels_joinChannel, new f((Object) bvVar, i2, (Object) tL_channels_joinChannel, (Object) chat, (byte) 2));
                     break;
                 }
@@ -497,34 +497,34 @@ public final /* synthetic */ class t implements View.OnClickListener {
                 MediaController.y().k0(true, fArr[i4]);
                 long currentTimeMillis = System.currentTimeMillis();
                 if (currentTimeMillis - p30Var.F2 > 300) {
-                    int i5 = mj7.f1().getInt("speedhint", 0) + 1;
+                    int i5 = oj7.f1().getInt("speedhint", 0) + 1;
                     if (i5 > 2) {
                         i5 = -10;
                     }
-                    mj7.f1().edit().putInt("speedhint", i5).apply();
+                    oj7.f1().edit().putInt("speedhint", i5).apply();
                     if (i5 >= 0 && p30Var.b != null) {
                         a30 a30Var = new a30(5, null, p30Var.getContext(), false);
                         p30Var.E2 = a30Var;
                         a30Var.setExtraTranslationY(bm.M(6.0f));
-                        p30Var.E2.setText(ii6.M0(2131744829, null));
-                        p30Var.t1.addView(p30Var.E2, j3f.d(-2, -2.0f, 48, 0.0f, 0.0f, 6.0f, 0.0f));
+                        p30Var.E2.setText(ki6.M0(2131744829, null));
+                        p30Var.t1.addView(p30Var.E2, l3f.d(-2, -2.0f, 48, 0.0f, 0.0f, 6.0f, 0.0f));
                         p30Var.E2.c(p30Var.K1);
                     }
                 }
                 p30Var.F2 = currentTimeMillis;
                 break;
             case 20:
-                ((t06) obj).v();
+                ((v06) obj).v();
                 ((p30) obj2).E0(6);
                 break;
             case 21:
-                as6 as6Var = (as6) obj;
+                cs6 cs6Var = (cs6) obj;
                 p30 p30Var2 = (p30) ((g30) obj2).G;
                 int i6 = p30Var2.a;
                 LaunchActivity launchActivity = p30Var2.v2;
-                ArrayList arrayList = (ArrayList) mj7.s1(i6).w.get(0);
-                if ((arrayList != null ? arrayList.size() : 0) > 10 && !TextUtils.isEmpty(as6Var.getText().toString())) {
-                    String charSequence = as6Var.getText().toString();
+                ArrayList arrayList = (ArrayList) oj7.s1(i6).w.get(0);
+                if ((arrayList != null ? arrayList.size() : 0) > 10 && !TextUtils.isEmpty(cs6Var.getText().toString())) {
+                    String charSequence = cs6Var.getText().toString();
                     if (launchActivity.N().getLastFragment() instanceof om3) {
                         om3 om3Var = (om3) launchActivity.N().getLastFragment();
                         ArrayList arrayList2 = (ArrayList) om3Var.getMessagesController().w.get(0);
@@ -580,9 +580,9 @@ public final /* synthetic */ class t implements View.OnClickListener {
                         bm.v2(file2, file2.getName(), null, LaunchActivity.I1, null, true);
                     }
                 }
-                t06 t06Var = fy0Var.P0;
-                if (t06Var != null) {
-                    t06Var.v();
+                v06 v06Var = fy0Var.P0;
+                if (v06Var != null) {
+                    v06Var.v();
                     fy0Var.P0 = null;
                     break;
                 }
@@ -635,7 +635,7 @@ public final /* synthetic */ class t implements View.OnClickListener {
                     TLRPC.UserFull Y1 = wa1Var.getMessagesController().Y1(user.id);
                     wa1Var.L = user;
                     boolean z4 = ta1Var.e;
-                    jvc.m(user, z4, z4 || (Y1 != null && Y1.video_calls_available), wa1Var.getParentActivity(), null, wa1Var.getAccountInstance());
+                    lvc.m(user, z4, z4 || (Y1 != null && Y1.video_calls_available), wa1Var.getParentActivity(), null, wa1Var.getAccountInstance());
                     break;
                 }
         }

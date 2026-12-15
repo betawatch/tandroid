@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class s0e implements gz7 {
-    public static final s0e a = new s0e();
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class s0e extends u2f {
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ a2e c;
+
+    public s0e(TaskCompletionSource taskCompletionSource, a2e a2eVar) {
+        this.b = taskCompletionSource;
+        this.c = a2eVar;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // a8f
+    public final void t(rle rleVar) {
+        hbf.a(rleVar.a, null, this.b);
+    }
+
+    @Override // a8f
+    public final void zze() {
+        this.c.T();
     }
 }

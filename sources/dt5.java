@@ -1,29 +1,55 @@
 // default package
 
-import android.graphics.Bitmap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class dt5 {
-    public static final /* synthetic */ int[] a;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dt5 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
 
-    static {
-        Bitmap.CompressFormat compressFormat;
-        int[] iArr = new int[Bitmap.CompressFormat.values().length];
-        a = iArr;
-        try {
-            iArr[Bitmap.CompressFormat.WEBP.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    public /* synthetic */ dt5(int i, String str, boolean z) {
+        this.c = i;
+        this.b = str;
+        this.d = z;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        int i = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                uv7.f(i).k(uv7.X1, str, Boolean.valueOf(z));
+                break;
+            default:
+                obd obdVar = (obd) rbd.a.get(str);
+                if (obdVar != null && obdVar.v != null) {
+                    if (!rbd.g.contains(obdVar)) {
+                        obdVar.M = i;
+                        obdVar.N = z;
+                        ArrayList arrayList = rbd.f;
+                        arrayList.remove(obdVar);
+                        arrayList.add(obdVar);
+                        rbd.o();
+                        break;
+                    } else {
+                        obdVar.M = i;
+                        obdVar.v.m(i);
+                        break;
+                    }
+                }
+                break;
         }
-        try {
-            int[] iArr2 = a;
-            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
-            iArr2[compressFormat.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[Bitmap.CompressFormat.WEBP_LOSSLESS.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
+    }
+
+    public /* synthetic */ dt5(String str, int i, boolean z) {
+        this.b = str;
+        this.c = i;
+        this.d = z;
     }
 }

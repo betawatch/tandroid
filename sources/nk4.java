@@ -4,34 +4,34 @@ import android.text.TextUtils;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class nk4 extends vg9 {
+public final class nk4 extends xg9 {
     public final /* synthetic */ zk4 a;
 
     public nk4(zk4 zk4Var) {
         this.a = zk4Var;
     }
 
-    @Override // vg9
+    @Override // xg9
     public final void a(RecyclerView recyclerView, int i) {
         if (i == 1) {
             bm.w1(this.a.L.getCurrentFocus());
         }
     }
 
-    @Override // vg9
+    @Override // xg9
     public final void b(RecyclerView recyclerView, int i, int i2) {
         zk4 zk4Var = this.a;
         qk4 qk4Var = zk4Var.n0;
-        ob6 ob6Var = zk4Var.k0;
+        qb6 qb6Var = zk4Var.k0;
         on0 on0Var = zk4Var.a;
         wy3 wy3Var = zk4Var.o0;
         if (recyclerView.getAdapter() == null || zk4Var.d == null) {
             return;
         }
-        int K0 = ob6Var.K0();
-        int M0 = ob6Var.M0();
+        int K0 = qb6Var.K0();
+        int M0 = qb6Var.M0();
         int abs = Math.abs(M0 - K0) + 1;
         int b = recyclerView.getAdapter().b();
         if (!zk4Var.N && abs > 0 && M0 >= b - 10 && !zk4Var.O) {
@@ -39,10 +39,10 @@ public final class nk4 extends vg9 {
         }
         if (zk4Var.d != zk4Var.V) {
             View pinnedHeader = zk4Var.b.getPinnedHeader();
-            if (pinnedHeader instanceof vb5) {
-                vb5 vb5Var = (vb5) pinnedHeader;
-                CharSequence text = vb5Var.getText();
-                if (!TextUtils.isEmpty(text) && vb5Var.getAlpha() > 0.0f) {
+            if (pinnedHeader instanceof yb5) {
+                yb5 yb5Var = (yb5) pinnedHeader;
+                CharSequence text = yb5Var.getText();
+                if (!TextUtils.isEmpty(text) && yb5Var.getAlpha() > 0.0f) {
                     String charSequence = text.toString();
                     if (!TextUtils.equals(qk4Var.c, charSequence)) {
                         qk4Var.c = charSequence;
@@ -66,18 +66,18 @@ public final class nk4 extends vg9 {
             bm.g3(wy3Var, 1650L);
             on0Var.a(true, true);
         }
-        fh9 M = recyclerView.M(K0);
+        hh9 M = recyclerView.M(K0);
         if (M == null || M.f != 0) {
             return;
         }
         View view = M.a;
-        if (view instanceof vsa) {
-            vsa vsaVar = (vsa) view;
-            bb7 bb7Var = vsaVar.e <= 0 ? null : vsaVar.b[0];
-            if (bb7Var != null) {
-                int i3 = bb7Var.k.date;
+        if (view instanceof xsa) {
+            xsa xsaVar = (xsa) view;
+            db7 db7Var = xsaVar.e <= 0 ? null : xsaVar.b[0];
+            if (db7Var != null) {
+                int i3 = db7Var.k.date;
                 qk4Var.getClass();
-                String u = ii6.u(i3, false);
+                String u = ki6.u(i3, false);
                 if (TextUtils.equals(qk4Var.c, u)) {
                     return;
                 }

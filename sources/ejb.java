@@ -1,58 +1,63 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class ejb extends FrameLayout {
-    public final Paint a;
-    public final gn b;
-    public final /* synthetic */ ayb c;
-    public final /* synthetic */ hjb d;
+public final class ejb extends zsc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ dkb c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ejb(hjb hjbVar, Context context, ayb aybVar) {
-        super(context);
-        this.d = hjbVar;
-        this.c = aybVar;
-        this.a = new Paint(1);
-        this.b = new gn(this, 0L, 350L, f73.h);
+    public /* synthetic */ ejb(dkb dkbVar, Context context, byte b) {
+        this.a = b;
+        this.c = dkbVar;
+        this.b = context;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int u0 = eyb.u0(eyb.b5, this.c);
-        Paint paint = this.a;
-        paint.setColor(u0);
-        hjb hjbVar = this.d;
-        float max = Math.max(0.0f, hjbVar.y0());
-        boolean z = max < ((float) bm.m);
-        gn gnVar = this.b;
-        float U1 = bm.U1(max, 0.0f, gnVar.d(z));
-        RectF rectF = bm.P;
-        rectF.set(hjbVar.s0, U1, getWidth() - hjbVar.s0, bm.M(14.0f) + getHeight());
-        float M = (1.0f - gnVar.c) * bm.M(14.0f);
-        canvas.drawRoundRect(rectF, M, M, paint);
-        hjbVar.m1.setTranslationY(Math.max(bm.M(8.0f) + bm.m, bm.M(14.0f) + U1));
-        canvas.save();
-        canvas.clipRect(hjbVar.s0, bm.M(14.0f) + bm.m, getWidth() - hjbVar.s0, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float y = motionEvent.getY();
-        hjb hjbVar = this.d;
-        if (y >= hjbVar.y0()) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // zsc
+    public final void b(View view, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                ((xjb) view).b(i2);
+                break;
+            default:
+                ((xjb) view).b(i2);
+                break;
         }
-        hjbVar.dismiss();
-        return true;
+    }
+
+    @Override // zsc
+    public final View d(int i) {
+        byte b = this.a;
+        Context context = this.b;
+        dkb dkbVar = this.c;
+        switch (b) {
+        }
+        return new xjb(dkbVar, context);
+    }
+
+    @Override // zsc
+    public final int e() {
+        switch (this.a) {
+            case 0:
+                return 2;
+            default:
+                return 1;
+        }
+    }
+
+    @Override // zsc
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    return 0;
+                }
+                return this.c.C1;
+            default:
+                return 5;
+        }
     }
 }

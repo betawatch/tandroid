@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class cv3 implements Comparable {
     public static final long b;
@@ -10,8 +10,8 @@ public final class cv3 implements Comparable {
 
     static {
         int i = ev3.a;
-        b = cve.a(4611686018427387903L);
-        c = cve.a(-4611686018427387903L);
+        b = eve.a(4611686018427387903L);
+        c = eve.a(-4611686018427387903L);
     }
 
     public static final void a(StringBuilder sb, int i, int i2, int i3, String str, boolean z) {
@@ -22,7 +22,7 @@ public final class cv3 implements Comparable {
             String valueOf = String.valueOf(i2);
             valueOf.getClass();
             if (i3 < 0) {
-                hi6.j(jo4.n(i3, "Desired length ", " is less than zero."));
+                ji6.j(jo4.n(i3, "Desired length ", " is less than zero."));
                 return;
             }
             if (i3 <= valueOf.length()) {

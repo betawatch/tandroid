@@ -15,7 +15,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class ee4 {
     public static final pd3 a = new pd3((byte) 4);
@@ -66,17 +66,17 @@ public abstract class ee4 {
         }
     }
 
-    public static boolean d(eg9 eg9Var) {
-        if (eg9Var != null && eg9Var.isShown() && eg9Var.getWidth() > 0) {
+    public static boolean d(gg9 gg9Var) {
+        if (gg9Var != null && gg9Var.isShown() && gg9Var.getWidth() > 0) {
             float f2 = 1.0f;
-            View view = eg9Var;
+            View view = gg9Var;
             while (view != null) {
                 f2 *= view.getAlpha();
                 view = view.getParent() instanceof View ? (View) view.getParent() : null;
             }
-            eg9Var.getLocationInWindow(new int[2]);
+            gg9Var.getLocationInWindow(new int[2]);
             if (f2 >= 0.5f) {
-                if (Math.min(eg9Var.getWidth() + r2[0], eg9Var.getRootView().getWidth()) - Math.max(r2[0], 0) >= eg9Var.getWidth() / 2.0f) {
+                if (Math.min(gg9Var.getWidth() + r2[0], gg9Var.getRootView().getWidth()) - Math.max(r2[0], 0) >= gg9Var.getWidth() / 2.0f) {
                     return true;
                 }
             }
@@ -85,7 +85,7 @@ public abstract class ee4 {
     }
 
     public static boolean e(e eVar) {
-        gr5 gr5Var = null;
+        ir5 ir5Var = null;
         if ((eVar == null ? null : eVar.getParentActivity()) instanceof BubbleActivity) {
             if (a.E) {
                 return false;
@@ -93,32 +93,32 @@ public abstract class ee4 {
         } else if (a.x) {
             return false;
         }
-        gr5 parentLayout = eVar == null ? null : eVar.getParentLayout();
+        ir5 parentLayout = eVar == null ? null : eVar.getParentLayout();
         LaunchActivity launchActivity = (eVar == null || !(eVar.getParentActivity() instanceof LaunchActivity)) ? null : (LaunchActivity) eVar.getParentActivity();
         ActionBarLayout actionBarLayout = launchActivity != null ? launchActivity.q0 : null;
         if (launchActivity != null) {
             ArrayList arrayList = launchActivity.Q;
             if (!arrayList.isEmpty()) {
-                gr5Var = (gr5) o40.h(1, arrayList);
+                ir5Var = (ir5) o40.h(1, arrayList);
             }
         }
-        if (parentLayout == null || parentLayout.getSafeLastFragment() != eVar || e.hasSheets(eVar) || b(eVar) || hoa.B) {
+        if (parentLayout == null || parentLayout.getSafeLastFragment() != eVar || e.hasSheets(eVar) || b(eVar) || joa.B) {
             return false;
         }
         if (actionBarLayout != null && actionBarLayout != parentLayout && actionBarLayout.getLastFragment() != null) {
             return false;
         }
-        if (gr5Var == null || gr5Var == parentLayout) {
+        if (ir5Var == null || ir5Var == parentLayout) {
             return (PhotoViewer.C0() && PhotoViewer.r0().V0()) ? false : true;
         }
         return false;
     }
 
-    public static String f(bb7 bb7Var) {
-        if (bb7Var.u4() || bb7Var.L2()) {
+    public static String f(db7 db7Var) {
+        if (db7Var.u4() || db7Var.L2()) {
             return null;
         }
-        return bb7Var.i4() ? "round" : bb7.v3(bb7Var.k) ? "gif" : bb7.N4(bb7Var.k) ? MediaStreamTrack.VIDEO_TRACK_KIND : bb7.T4(bb7Var.k) ? "voice" : bb7Var.F0() != null ? "document" : "photo";
+        return db7Var.i4() ? "round" : db7.v3(db7Var.k) ? "gif" : db7.N4(db7Var.k) ? MediaStreamTrack.VIDEO_TRACK_KIND : db7.T4(db7Var.k) ? "voice" : db7Var.F0() != null ? "document" : "photo";
     }
 
     public static int g(int i2) {
@@ -134,7 +134,7 @@ public abstract class ee4 {
     }
 
     public static String i(int i2) {
-        glc h2 = glc.h(i2);
+        ilc h2 = ilc.h(i2);
         if (!h2.o()) {
             return null;
         }
@@ -145,7 +145,7 @@ public abstract class ee4 {
     }
 
     public static TLRPC.InputPeer j(int i2, long j2, long j3, long j4, int i3) {
-        TLRPC.Chat M0 = j3 != 0 ? null : mj7.s1(i2).M0(Long.valueOf(-j2));
+        TLRPC.Chat M0 = j3 != 0 ? null : oj7.s1(i2).M0(Long.valueOf(-j2));
         if (M0 != null && !M0.min) {
             long j5 = M0.access_hash;
             if (j5 != 0) {
@@ -158,7 +158,7 @@ public abstract class ee4 {
             tL_inputPeerChannel.access_hash = j3;
             return tL_inputPeerChannel;
         }
-        TLRPC.InputPeer j1 = j4 != 0 ? mj7.s1(i2).j1(j4) : null;
+        TLRPC.InputPeer j1 = j4 != 0 ? oj7.s1(i2).j1(j4) : null;
         if (j1 == null || (j1 instanceof TLRPC.TL_inputPeerEmpty)) {
             return null;
         }
@@ -174,7 +174,7 @@ public abstract class ee4 {
             return 0;
         }
         int[] iArr = {0};
-        int sendRequestSync = ConnectionsManager.getInstance(i2).sendRequestSync(tLMethod, new xh7(i2, (Object) iArr, (Object) requestDelegate, (byte) 5), null, null, 2, ConnectionsManager.DEFAULT_DATACENTER_ID, 1, true);
+        int sendRequestSync = ConnectionsManager.getInstance(i2).sendRequestSync(tLMethod, new zh7(i2, (Object) iArr, (Object) requestDelegate, (byte) 5), null, null, 2, ConnectionsManager.DEFAULT_DATACENTER_ID, 1, true);
         iArr[0] = sendRequestSync;
         j.a.add(new int[]{i2, sendRequestSync, i3});
         return iArr[0];
@@ -186,7 +186,7 @@ public abstract class ee4 {
         if (launchActivity != null) {
             ArrayList arrayList = launchActivity.Q;
             if (!arrayList.isEmpty()) {
-                return ((gr5) o40.h(1, arrayList)).getLastFragment();
+                return ((ir5) o40.h(1, arrayList)).getLastFragment();
             }
             actionBarLayout = launchActivity.q0;
         } else {

@@ -1,75 +1,58 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class hhe extends f3f {
-    private static final hhe zzg;
-    private static volatile vbf zzh;
+public final class hhe extends h3f {
+    private static final hhe zzj;
+    private static volatile xbf zzk;
     private int zzc;
-    private khe zzd;
-    private mhe zze;
-    private c5f zzf = mcf.d;
+    private float zzd;
+    private float zze;
+    private float zzf;
+    private float zzg;
+    private float zzh;
+    private float zzi;
 
     static {
         hhe hheVar = new hhe();
-        zzg = hheVar;
-        f3f.g(hhe.class, hheVar);
+        zzj = hheVar;
+        h3f.g(hhe.class, hheVar);
     }
 
-    public static ghe l() {
-        return (ghe) ((b3f) zzg.d(5));
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, vbf] */
-    @Override // f3f
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, xbf] */
+    @Override // h3f
     public final Object d(int i) {
-        vbf vbfVar;
-        switch (eie.a[i - 1]) {
+        xbf xbfVar;
+        switch (gie.a[i - 1]) {
             case 1:
                 return new hhe();
             case 2:
-                return new ghe(zzg);
+                return new uge(zzj);
             case 3:
-                return new kcf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", ahe.class});
+                return new mcf(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ခ\u0000\u0002ခ\u0001\u0003ခ\u0002\u0004ခ\u0003\u0005ခ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
             case 4:
-                return zzg;
+                return zzj;
             case 5:
-                vbf vbfVar2 = zzh;
-                if (vbfVar2 != null) {
-                    return vbfVar2;
+                xbf xbfVar2 = zzk;
+                if (xbfVar2 != null) {
+                    return xbfVar2;
                 }
                 synchronized (hhe.class) {
-                    vbf vbfVar3 = zzh;
-                    vbfVar = vbfVar3;
-                    if (vbfVar3 == null) {
-                        ?? a3fVar = new a3f();
-                        zzh = a3fVar;
-                        vbfVar = a3fVar;
+                    xbf xbfVar3 = zzk;
+                    xbfVar = xbfVar3;
+                    if (xbfVar3 == null) {
+                        ?? c3fVar = new c3f();
+                        zzk = c3fVar;
+                        xbfVar = c3fVar;
                     }
                 }
-                return vbfVar;
+                return xbfVar;
             case 6:
                 return (byte) 1;
             default:
-                zad.b();
+                bbd.b();
             case 7:
                 return null;
         }
-    }
-
-    public final void j(khe kheVar) {
-        this.zzd = kheVar;
-        this.zzc |= 1;
-    }
-
-    public final void k(ArrayList arrayList) {
-        c5f c5fVar = this.zzf;
-        if (!c5fVar.zza()) {
-            int size = c5fVar.size();
-            this.zzf = c5fVar.zza(size == 0 ? 10 : size << 1);
-        }
-        ite.a(arrayList, this.zzf);
     }
 }

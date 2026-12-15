@@ -1,91 +1,50 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class yma extends mx3 {
-    public boolean d0;
-    public int e0;
-    public int f0;
-    public ValueAnimator g0;
-    public final /* synthetic */ una h0;
+public final class yma extends xg9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wna b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yma(una unaVar, Context context, fna fnaVar, ayb aybVar) {
-        super(context, fnaVar, null, 1, true, aybVar);
-        this.h0 = unaVar;
+    public /* synthetic */ yma(wna wnaVar, byte b) {
+        this.a = b;
+        this.b = wnaVar;
     }
 
-    @Override // mx3
-    public final void c() {
-        this.h0.O0();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d0) {
-            yw3 editText = this.h0.j1.getEditText();
-            editText.setOffsetY(editText.getOffsetY() - ((this.f0 - editText.getScrollY()) + (this.e0 - editText.getMeasuredHeight())));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new eaa(editText, (byte) 7));
-            ValueAnimator valueAnimator = this.g0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.g0 = ofFloat;
-            ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(f73.f);
-            ofFloat.start();
-            this.d0 = false;
+    @Override // xg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        i31 i31Var;
+        byte b = this.a;
+        wna wnaVar = this.b;
+        switch (b) {
+            case 0:
+                if (i2 != 0) {
+                    wnaVar.P0();
+                    wnaVar.h2 = wnaVar.g2;
+                }
+                e41 e41Var = e41.x;
+                if (e41Var != null && (i31Var = e41Var.e) != null && (i31Var.getParent() instanceof View) && ((View) e41.x.e.getParent()).getParent() == wnaVar.s1) {
+                    e41.e();
+                    break;
+                }
+                break;
+            case 1:
+                if (i2 != 0) {
+                    wnaVar.P0();
+                    wnaVar.h2 = wnaVar.g2;
+                    break;
+                }
+                break;
+            default:
+                if (i2 != 0) {
+                    wnaVar.P0();
+                    wnaVar.h2 = wnaVar.g2;
+                    break;
+                }
+                break;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // mx3
-    public final void g() {
-        super.g();
-        p54 emojiView = getEmojiView();
-        una unaVar = this.h0;
-        if (emojiView != null) {
-            emojiView.x0 = false;
-            emojiView.x2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(unaVar.x2.d);
-        }
-        FrameLayout frameLayout = unaVar.T1;
-        if (frameLayout != null) {
-            frameLayout.bringToFront();
-        }
-        xma xmaVar = unaVar.i1;
-        if (xmaVar != null) {
-            xmaVar.bringToFront();
-        }
-        xma xmaVar2 = unaVar.l1;
-        if (xmaVar2 != null) {
-            xmaVar2.bringToFront();
-        }
-    }
-
-    @Override // mx3
-    public final void t(int i, int i2) {
-        una unaVar = this.h0;
-        xma xmaVar = unaVar.i1;
-        if (TextUtils.isEmpty(getEditText().getText())) {
-            getEditText().animate().cancel();
-            getEditText().setOffsetY(0.0f);
-            this.d0 = false;
-        } else {
-            this.d0 = true;
-            this.e0 = getEditText().getMeasuredHeight();
-            this.f0 = getEditText().getScrollY();
-            invalidate();
-        }
-        unaVar.m2 = xmaVar.getTop() + unaVar.l2;
-        xmaVar.invalidate();
     }
 }

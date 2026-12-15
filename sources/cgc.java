@@ -1,50 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class cgc extends eg9 {
-    public final /* synthetic */ jgc g3;
-    public final /* synthetic */ mgc h3;
+public final class cgc {
+    public final /* synthetic */ lgc a;
+    public final /* synthetic */ ogc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cgc(mgc mgcVar, Context context, jgc jgcVar) {
-        super(context, null);
-        this.h3 = mgcVar;
-        this.g3 = jgcVar;
+    public cgc(ogc ogcVar, lgc lgcVar) {
+        this.b = ogcVar;
+        this.a = lgcVar;
     }
 
-    @Override // eg9
-    public final boolean K0(float f) {
-        return f >= ((float) (bm.M(58.0f) + this.h3.F));
+    public final int a() {
+        return this.b.s.w;
     }
 
-    @Override // eg9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        this.h3.G = true;
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return super.onInterceptTouchEvent(motionEvent) || this.g3.d(this, motionEvent);
-    }
-
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.h3.M != null) {
-            return false;
+    public final void b(boolean z) {
+        ogc ogcVar = this.b;
+        egc egcVar = ogcVar.n;
+        if (z) {
+            lg9 adapter = egcVar.getAdapter();
+            afb afbVar = ogcVar.w;
+            if (adapter == afbVar) {
+                return;
+            } else {
+                egcVar.setAdapter(afbVar);
+            }
+        } else {
+            lg9 adapter2 = egcVar.getAdapter();
+            ngc ngcVar = ogcVar.s;
+            if (adapter2 == ngcVar) {
+                return;
+            } else {
+                egcVar.setAdapter(ngcVar);
+            }
         }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h3.I) {
-            return;
+        if (egcVar.getAdapter().b() > 0) {
+            ogcVar.r.h1(0, bm.M(58.0f) + (-egcVar.getPaddingTop()) + ogcVar.F, false);
         }
-        super.requestLayout();
     }
 }

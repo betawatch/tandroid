@@ -15,9 +15,9 @@ import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class wc extends View implements xxb {
+public final class wc extends View implements zxb {
     public final ImageReceiver a;
     public final String b;
     public final String c;
@@ -29,14 +29,14 @@ public final class wc extends View implements xxb {
     public StaticLayout r;
     public float s;
     public float w;
-    public final ayb x;
+    public final cyb x;
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x0134  */
     /* JADX WARN: Removed duplicated region for block: B:8:0x0125  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public wc(Context context, uu6 uu6Var, String str, int i, ayb aybVar) {
+    public wc(Context context, wu6 wu6Var, String str, int i, cyb cybVar) {
         super(context);
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.a = imageReceiver;
@@ -44,16 +44,16 @@ public final class wc extends View implements xxb {
         this.d = textPaint;
         TextPaint textPaint2 = new TextPaint(1);
         this.n = textPaint2;
-        this.x = aybVar;
+        this.x = cybVar;
         setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-        setBackground(eyb.K0(false));
+        setBackground(gyb.K0(false));
         setMinimumWidth(bm.M(196.0f));
         setLayoutParams(new LinearLayout.LayoutParams(-1, 48));
-        int i2 = eyb.y8;
-        textPaint.setColor(eyb.u0(i2, aybVar));
+        int i2 = gyb.y8;
+        textPaint.setColor(gyb.u0(i2, cybVar));
         textPaint.setTextSize(bm.M(16.0f));
-        textPaint2.setColor(eyb.u0(i2, aybVar));
-        textPaint2.setAlpha(sv7.m1);
+        textPaint2.setColor(gyb.u0(i2, cybVar));
+        textPaint2.setAlpha(uv7.m1);
         textPaint2.setTextSize(bm.M(13.0f));
         String valueOf = String.valueOf(str);
         this.b = valueOf;
@@ -61,38 +61,38 @@ public final class wc extends View implements xxb {
         imageReceiver.q0(bm.M(4.0f));
         Drawable mutate = context.getResources().getDrawable(R.drawable.msg_media_gallery).mutate();
         mutate.setColorFilter(new PorterDuffColorFilter(1308622847, PorterDuff.Mode.MULTIPLY));
-        lp2 lp2Var = new lp2(eyb.Y(bm.M(6.0f), -13750737), mutate);
+        lp2 lp2Var = new lp2(gyb.Y(bm.M(6.0f), -13750737), mutate);
         lp2Var.x = false;
         int M = bm.M(18.0f);
         int M2 = bm.M(18.0f);
         lp2Var.e = M;
         lp2Var.f = M2;
-        if (uu6Var != null) {
-            String str2 = uu6Var.c;
+        if (wu6Var != null) {
+            String str2 = wu6Var.c;
             if (str2 != null) {
-                imageReceiver.a0(tt5.g(str2), "30.0_30.0", null, null, lp2Var, null, 0);
-            } else if (uu6Var.I != null) {
-                boolean z = uu6Var.b;
-                int i3 = uu6Var.C;
+                imageReceiver.a0(vt5.g(str2), "30.0_30.0", null, null, lp2Var, null, 0);
+            } else if (wu6Var.I != null) {
+                boolean z = wu6Var.b;
+                int i3 = wu6Var.C;
                 if (z) {
-                    StringBuilder l = qs9.l(i3, "vthumb://", ":");
-                    l.append(uu6Var.I);
-                    imageReceiver.a0(tt5.g(l.toString()), "30.0_30.0", null, null, lp2Var, null, 0);
+                    StringBuilder l = ss9.l(i3, "vthumb://", ":");
+                    l.append(wu6Var.I);
+                    imageReceiver.a0(vt5.g(l.toString()), "30.0_30.0", null, null, lp2Var, null, 0);
                 } else {
-                    StringBuilder l2 = qs9.l(i3, "thumb://", ":");
-                    l2.append(uu6Var.I);
-                    imageReceiver.a0(tt5.g(l2.toString()), "30.0_30.0", null, null, lp2Var, null, 0);
+                    StringBuilder l2 = ss9.l(i3, "thumb://", ":");
+                    l2.append(wu6Var.I);
+                    imageReceiver.a0(vt5.g(l2.toString()), "30.0_30.0", null, null, lp2Var, null, 0);
                 }
             }
             StringBuilder sb = new StringBuilder();
             sb.append((Object) valueOf);
-            sb.append(i <= 0 ? " ".concat(ii6.H(',', "Media", i)) : "");
+            sb.append(i <= 0 ? " ".concat(ki6.H(',', "Media", i)) : "");
             setContentDescription(sb.toString());
         }
         imageReceiver.g0(lp2Var);
         StringBuilder sb2 = new StringBuilder();
         sb2.append((Object) valueOf);
-        sb2.append(i <= 0 ? " ".concat(ii6.H(',', "Media", i)) : "");
+        sb2.append(i <= 0 ? " ".concat(ki6.H(',', "Media", i)) : "");
         setContentDescription(sb2.toString());
     }
 
@@ -162,21 +162,21 @@ public final class wc extends View implements xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         TextPaint textPaint = this.n;
         try {
-            int u0 = eyb.u0(eyb.y8, this.x);
+            int u0 = gyb.u0(gyb.y8, this.x);
             this.d.setColor(u0);
             textPaint.setColor(u0);
-            textPaint.setAlpha(sv7.m1);
+            textPaint.setAlpha(uv7.m1);
             invalidate();
         } catch (Exception e) {
             cg4.g(e, true);
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

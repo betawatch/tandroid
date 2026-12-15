@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-final class zzio extends dqb implements hw4 {
+final class zzio extends fqb implements jw4 {
     Object zza;
     Object zzb;
     int zzc;
@@ -26,9 +26,9 @@ final class zzio extends dqb implements hw4 {
         return new zzio(this.zzd, this.zze, this.zzf, qz2Var);
     }
 
-    @Override // hw4
+    @Override // jw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzio) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
+        return ((zzio) create((l03) obj, (qz2) obj2)).invokeSuspend(qjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:20:0x0079, code lost:
@@ -57,7 +57,7 @@ final class zzio extends dqb implements hw4 {
             zzh = zzipVar.zzh(e, zzizVar, this);
         }
         if (i == 0) {
-            c9f.b(obj);
+            e9f.b(obj);
             zziz zzizVar2 = this.zzd;
             zzizVar2.zza = new zzcs();
             zzzq zzi = zzzq.zzi(zzpp.zzh().zzj(this.zzf));
@@ -78,15 +78,15 @@ final class zzio extends dqb implements hw4 {
             return m03Var;
         }
         if (i != 1) {
-            c9f.b(obj);
-            return ojc.a;
+            e9f.b(obj);
+            return qjc.a;
         }
         zzmfVar = (zzmf) this.zzb;
         zzzqVar = (zzzq) this.zza;
-        c9f.b(obj);
+        e9f.b(obj);
         zzmfVar.zzf();
         new Long(zzmfVar.zza(TimeUnit.MICROSECONDS));
         zzzqVar.zzf();
-        return ojc.a;
+        return qjc.a;
     }
 }

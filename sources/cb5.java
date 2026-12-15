@@ -1,20 +1,49 @@
 // default package
 
-import android.util.Base64;
-import org.json.JSONObject;
-import org.telegram.tgnet.tl.TL_wallet;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class cb5 {
-    public final String a;
-    public final byte[] b;
-    public final byte[] c;
-    public TL_wallet.walletOwnershipProof d;
+public final class cb5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ eb5 c;
+    public final /* synthetic */ jr7 d;
 
-    public cb5(JSONObject jSONObject) {
-        this.a = jSONObject.getString("clientId");
-        this.b = jSONObject.has("challengeAnswer") ? Base64.decode(jSONObject.getString("challengeAnswer"), 2) : null;
-        this.c = jSONObject.has("body") ? Base64.decode(jSONObject.getString("body"), 2) : null;
+    public /* synthetic */ cb5(boolean[] zArr, eb5 eb5Var, jr7 jr7Var, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = eb5Var;
+        this.d = jr7Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jr7 jr7Var = this.d;
+        eb5 eb5Var = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    if (!eb5Var.m) {
+                        jr7Var.dismiss();
+                        break;
+                    } else {
+                        bm.g3(this, 1000L);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    if (!eb5Var.m) {
+                        jr7Var.dismiss();
+                        break;
+                    } else {
+                        bm.g3(this, 1000L);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

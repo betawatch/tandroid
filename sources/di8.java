@@ -1,82 +1,137 @@
 // default package
 
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class di8 extends FrameLayout {
-    public bi8[] a;
-    public ju6[] b;
-    public int c;
-    public ci8 d;
-    public Paint e;
+    public final /* synthetic */ byte a = 1;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final /* synthetic */ Object f;
 
-    public final void a(int i, ju6 ju6Var) {
-        this.b[i] = ju6Var;
-        bi8[] bi8VarArr = this.a;
-        if (ju6Var == null) {
-            bi8VarArr[i].setVisibility(4);
-            return;
-        }
-        uu6 uu6Var = ju6Var.d;
-        bi8 bi8Var = bi8VarArr[i];
-        mf0 mf0Var = (mf0) bi8Var.b;
-        mf0Var.r();
-        if (uu6Var == null || uu6Var.I == null) {
-            mf0Var.setImageDrawable(eyb.L4);
-        } else {
-            mf0Var.s(uu6Var.J, uu6Var.K, true);
-            boolean z = uu6Var.b;
-            int i2 = uu6Var.C;
-            if (z) {
-                StringBuilder l = qs9.l(i2, "vthumb://", ":");
-                l.append(uu6Var.I);
-                mf0Var.p(l.toString(), null, eyb.L4);
-            } else {
-                StringBuilder l2 = qs9.l(i2, "thumb://", ":");
-                l2.append(uu6Var.I);
-                mf0Var.p(l2.toString(), null, eyb.L4);
-            }
-        }
-        ((TextView) bi8Var.c).setText(ju6Var.c);
-        ((TextView) bi8Var.d).setText(String.format("%d", Integer.valueOf(ju6Var.e.size())));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public di8(fi8 fi8Var, Context context) {
+        super(context);
+        this.f = fi8Var;
+        View mf0Var = new mf0(context);
+        this.b = mf0Var;
+        addView(mf0Var, l3f.c(-1.0f, -1));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setBackgroundResource(R.drawable.album_shadow);
+        addView(linearLayout, l3f.e(-1, 60, 83));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 13.0f);
+        textView.setTextColor(-1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setMaxLines(1);
+        textView.setGravity(80);
+        TextView m = ft8.m(linearLayout, textView, l3f.m(1.0f, 0, -1, 8, 0, 5), context);
+        this.d = m;
+        m.setTextSize(1, 13.0f);
+        m.setTextColor(-1);
+        m.setSingleLine(true);
+        m.setEllipsize(truncateAt);
+        m.setMaxLines(1);
+        m.setGravity(80);
+        linearLayout.addView(m, l3f.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
+        View view = new View(context);
+        this.e = view;
+        view.setBackgroundDrawable(gyb.K0(false));
+        addView(view, l3f.c(-1.0f, -1));
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View[] viewArr = this.a;
-        int M = bm.R1() ? ((bm.M(490.0f) - bm.M(12.0f)) - (bm.M(4.0f) * (this.c - 1))) / this.c : ((bm.q.x - bm.M(12.0f)) - (bm.M(4.0f) * (this.c - 1))) / this.c;
-        for (int i3 = 0; i3 < this.c; i3++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
-            layoutParams.topMargin = bm.M(4.0f);
-            layoutParams.leftMargin = (bm.M(4.0f) + M) * i3;
-            layoutParams.width = M;
-            layoutParams.height = M;
-            layoutParams.gravity = 51;
-            viewArr[i3].setLayoutParams(layoutParams);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                Paint paint = (Paint) this.e;
+                Paint paint2 = (Paint) this.d;
+                RectF rectF = bm.P;
+                rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+                float M = bm.M(8.0f);
+                Paint paint3 = (Paint) this.c;
+                paint3.setColor(0);
+                float O = bm.O(1.0f);
+                float O2 = bm.O(0.33f);
+                a1c a1cVar = (a1c) this.f;
+                paint3.setShadowLayer(O, 0.0f, O2, hp2.o(-16777216, (int) (a1cVar.T1.getAlpha() * 27.0f)));
+                canvas.drawRoundRect(rectF, M, M, paint3);
+                q0c q0cVar = a1cVar.z0;
+                aia aiaVar = (aia) this.b;
+                gyb.G1(this, q0cVar, aiaVar);
+                canvas.drawRoundRect(rectF, M, M, aiaVar.b(a1cVar.T1.getAlpha(), 1));
+                if (a1cVar.O1) {
+                    float f = a1cVar.p1;
+                    if (f > 0.0f) {
+                        paint.setColor(hp2.o(-16777216, (int) (f * 255.0f * a1cVar.q1)));
+                        canvas.drawRoundRect(rectF, M, M, paint);
+                    }
+                }
+                paint2.setColor(520093695);
+                paint2.setAlpha((int) (a1cVar.T1.getAlpha() * 30.0f));
+                canvas.drawRoundRect(rectF, M, M, paint2);
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(4.0f) + M, TLObject.FLAG_30));
     }
 
-    public void setAlbumsCount(int i) {
-        int i2 = 0;
-        while (true) {
-            bi8[] bi8VarArr = this.a;
-            if (i2 >= bi8VarArr.length) {
-                this.c = i;
-                return;
-            } else {
-                bi8VarArr[i2].setVisibility(i2 < i ? 0 : 4);
-                i2++;
-            }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                Paint paint = ((fi8) this.f).e;
+                mf0 mf0Var = (mf0) this.b;
+                if (!mf0Var.getImageReceiver().E() || mf0Var.getImageReceiver().i1 != 1.0f) {
+                    paint.setColor(gyb.v0(null, gyb.R9, false));
+                    canvas.drawRect(0.0f, 0.0f, mf0Var.getMeasuredWidth(), mf0Var.getMeasuredHeight(), paint);
+                    break;
+                }
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
     }
 
-    public void setDelegate(ci8 ci8Var) {
-        this.d = ci8Var;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                ((View) this.e).drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public di8(a1c a1cVar, Activity activity) {
+        super(activity);
+        this.f = a1cVar;
+        this.b = new aia(a1cVar.a);
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = new Paint(1);
     }
 }

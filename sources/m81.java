@@ -3,9 +3,9 @@
 import android.util.Pair;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class m81 implements wmc {
+public final /* synthetic */ class m81 implements zmc {
     public final /* synthetic */ n81 a;
     public final /* synthetic */ Pair b;
     public final /* synthetic */ Object c;
@@ -20,7 +20,7 @@ public final /* synthetic */ class m81 implements wmc {
         this.e = obj2;
     }
 
-    @Override // wmc
+    @Override // zmc
     public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         Boolean bool = (Boolean) obj;
         Long l = (Long) obj3;
@@ -34,7 +34,7 @@ public final /* synthetic */ class m81 implements wmc {
             }
             long currentTimeMillis = System.currentTimeMillis();
             n81Var.d.put(pair, Long.valueOf(currentTimeMillis));
-            if (n81Var instanceof ji7) {
+            if (n81Var instanceof li7) {
                 n81Var.h(pair.hashCode(), currentTimeMillis);
             }
         }

@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class up1 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -39,7 +39,7 @@ public final /* synthetic */ class up1 implements Runnable {
                 ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
                 final int i2 = this.d;
                 final boolean z = this.c;
-                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: u18
+                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: w18
                     @Override // org.telegram.tgnet.RequestDelegate
                     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
                         bm.f3(new n31(tLObject, i, z, i2, str));

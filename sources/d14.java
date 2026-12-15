@@ -7,7 +7,7 @@ import android.graphics.Rect;
 import java.util.ArrayList;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class d14 extends fu3 {
     public int N;
@@ -26,7 +26,7 @@ public final class d14 extends fu3 {
             return;
         }
         boolean z = true;
-        boolean z2 = arrayList.size() <= 3 || hoa.o() == 0;
+        boolean z2 = arrayList.size() <= 3 || joa.o() == 0;
         if (!z2) {
             for (int i3 = 0; i3 < this.O.size(); i3++) {
                 f14 f14Var = (f14) this.O.get(i3);
@@ -107,19 +107,19 @@ public final class d14 extends fu3 {
         for (int i = 0; i < this.O.size(); i++) {
             f14 f14Var = (f14) this.O.get(i);
             bn bnVar = f14Var.c;
-            vt5[] vt5VarArr = f14Var.a;
+            xt5[] xt5VarArr = f14Var.a;
             if (bnVar != null && (qmVar = (qm) m14Var.h1.get(bnVar.getDocumentId())) != null && qmVar.k != null) {
                 qmVar.s(j);
                 hm hmVar = qmVar.k;
                 int i2 = this.L;
-                vt5 Q = hmVar.Q(vt5VarArr[i2], i2);
-                vt5VarArr[i2] = Q;
+                xt5 Q = hmVar.Q(xt5VarArr[i2], i2);
+                xt5VarArr[i2] = Q;
                 Q.c = j;
-                qmVar.setAlpha(sv7.d4);
+                qmVar.setAlpha(uv7.d4);
                 Rect rect = bm.Q;
                 rect.set(f14Var.getPaddingLeft() + f14Var.getLeft(), f14Var.getPaddingTop(), f14Var.getRight() - f14Var.getPaddingRight(), f14Var.getMeasuredHeight() - f14Var.getPaddingBottom());
-                vt5VarArr[i2].d(rect);
-                int u0 = eyb.u0(eyb.A6, m14Var.H0);
+                xt5VarArr[i2].d(rect);
+                int u0 = gyb.u0(gyb.A6, m14Var.H0);
                 if (u0 != m14Var.K1 || (porterDuffColorFilter = m14Var.J1) == null) {
                     m14Var.K1 = u0;
                     porterDuffColorFilter = new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN);

@@ -11,9 +11,9 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class k22 extends nwa {
+public final class k22 extends pwa {
     public int U;
     public boolean V;
     public float W;
@@ -27,7 +27,7 @@ public final class k22 extends nwa {
         this.a0 = new Paint();
     }
 
-    @Override // nwa
+    @Override // pwa
     public final int J() {
         gz gzVar = this.b0.T;
         int max = Math.max(0, gzVar.g - gzVar.e);
@@ -40,9 +40,9 @@ public final class k22 extends nwa {
     public final void dispatchDraw(Canvas canvas) {
         Canvas canvas2;
         b32 b32Var;
-        ayb aybVar;
+        cyb cybVar;
         float f;
-        ayb aybVar2;
+        cyb cybVar2;
         int max;
         int measuredHeight;
         int i;
@@ -52,7 +52,7 @@ public final class k22 extends nwa {
         b32 b32Var2 = this.b0;
         int i4 = b32Var2.w;
         rm0 rm0Var = b32Var2.J1;
-        ayb aybVar3 = b32Var2.a;
+        cyb cybVar3 = b32Var2.a;
         if (b32Var2.H1 != null) {
             iz izVar = b32Var2.f3;
             if (izVar.x) {
@@ -74,7 +74,7 @@ public final class k22 extends nwa {
             wy wyVar = b32Var.b4;
             iz izVar2 = b32Var.f3;
             int measuredWidth = getMeasuredWidth();
-            int u0 = eyb.u0(eyb.rj, aybVar3);
+            int u0 = gyb.u0(gyb.rj, cybVar3);
             RectF rectF2 = b32Var.q4 ? b32Var.o4 : null;
             RectF rectF3 = wyVar.e;
             int i5 = wyVar.b;
@@ -86,15 +86,15 @@ public final class k22 extends nwa {
                 i2 = u0;
                 i3 = round;
                 i = i5;
-                aybVar = aybVar3;
+                cybVar = cybVar3;
                 rectF = rectF3;
             } else {
-                float v = qs9.v(45.0f, izVar2.e, i5);
+                float v = ss9.v(45.0f, izVar2.e, i5);
                 float f4 = round - i5;
                 float f5 = measuredWidth;
                 i = i5;
                 RectF rectF4 = rectF2;
-                aybVar = aybVar3;
+                cybVar = cybVar3;
                 rectF = rectF3;
                 i2 = u0;
                 i3 = round;
@@ -116,7 +116,7 @@ public final class k22 extends nwa {
         } else {
             canvas2 = canvas;
             b32Var = b32Var2;
-            aybVar = aybVar3;
+            cybVar = cybVar3;
             f = 0.0f;
         }
         super.dispatchDraw(canvas);
@@ -140,10 +140,10 @@ public final class k22 extends nwa {
             mx3 mx3Var = i7 == 0 ? b32Var.N1 : b32Var.Y1;
             p54 emojiView2 = mx3Var != null ? mx3Var.getEmojiView() : null;
             if (emojiView2 == null || emojiView2.getVisibility() != 0 || (max = Math.max(getMeasuredHeight() - i6, (int) emojiView2.getY())) >= getMeasuredHeight()) {
-                aybVar2 = aybVar;
+                cybVar2 = cybVar;
             } else {
-                aybVar2 = aybVar;
-                int p1 = eyb.p1(bm.S0(i6), eyb.u0(eyb.tf, aybVar2));
+                cybVar2 = cybVar;
+                int p1 = gyb.p1(bm.S0(i6), gyb.u0(gyb.tf, cybVar2));
                 Paint paint2 = this.a0;
                 paint2.setColor(p1);
                 canvas2.save();
@@ -154,7 +154,7 @@ public final class k22 extends nwa {
             }
             i7++;
             canvas2 = canvas;
-            aybVar = aybVar2;
+            cybVar = cybVar2;
         }
     }
 
@@ -162,7 +162,7 @@ public final class k22 extends nwa {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         b32 b32Var = this.b0;
         int i = b32Var.w;
-        cva cvaVar = b32Var.h2;
+        eva evaVar = b32Var.h2;
         iz izVar = b32Var.f3;
         rm0 rm0Var = b32Var.J1;
         if (view instanceof p22) {
@@ -178,7 +178,7 @@ public final class k22 extends nwa {
             canvas.restore();
             return drawChild;
         }
-        if (view != b32Var.g2 && view != cvaVar) {
+        if (view != b32Var.g2 && view != evaVar) {
             if (!(view instanceof p54) || rm0Var == null) {
                 return super.drawChild(canvas, view, j);
             }
@@ -194,7 +194,7 @@ public final class k22 extends nwa {
         if (alpha <= 0.0f) {
             return false;
         }
-        if (alpha >= 1.0f || view == cvaVar) {
+        if (alpha >= 1.0f || view == evaVar) {
             return super.drawChild(canvas, view, j);
         }
         canvas.save();
@@ -227,7 +227,7 @@ public final class k22 extends nwa {
     /* JADX WARN: Removed duplicated region for block: B:74:0x00eb  */
     /* JADX WARN: Removed duplicated region for block: B:85:0x0106  */
     /* JADX WARN: Removed duplicated region for block: B:92:0x00b4  */
-    @Override // nwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // pwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -278,7 +278,7 @@ public final class k22 extends nwa {
                 if (i16 == -1) {
                     i16 = 51;
                 }
-                int i17 = i16 & sv7.w1;
+                int i17 = i16 & uv7.w1;
                 int i18 = i16 & 7;
                 if (i18 == 1) {
                     i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;

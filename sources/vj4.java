@@ -15,7 +15,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class vj4 {
     public int A;
@@ -82,7 +82,7 @@ public final class vj4 {
     public final boolean g1;
     public boolean h;
     public int h0;
-    public fib h1;
+    public hib h1;
     public int i;
     public int i0;
     public int j;
@@ -95,7 +95,7 @@ public final class vj4 {
     public int m0;
     public int n;
     public int n0;
-    public yi9 o;
+    public aj9 o;
     public int o0;
     public int p;
     public int p0;
@@ -132,9 +132,9 @@ public final class vj4 {
     public final int[] V0 = new int[1];
     public boolean i1 = true;
 
-    public vj4(boolean z, fib fibVar) {
+    public vj4(boolean z, hib hibVar) {
         this.g1 = z;
-        this.h1 = fibVar;
+        this.h1 = hibVar;
         ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
         allocateDirect.order(ByteOrder.nativeOrder());
         FloatBuffer asFloatBuffer = allocateDirect.asFloatBuffer();
@@ -373,9 +373,9 @@ public final class vj4 {
                                             this.F = GLES20.glGetAttribLocation(this.D, "inputTexCoord");
                                             this.G = GLES20.glGetUniformLocation(this.D, "sTexture");
                                         }
-                                        yi9 yi9Var = new yi9();
+                                        aj9 aj9Var = new aj9();
                                         int[] iArr4 = new int[1];
-                                        yi9Var.a = iArr4;
+                                        aj9Var.a = iArr4;
                                         ArrayList arrayList = new ArrayList();
                                         arrayList.add(new PointF(0.0f, 0.0f));
                                         arrayList.add(new PointF(0.5f, 0.5f));
@@ -384,8 +384,8 @@ public final class vj4 {
                                         arrayList2.add(new PointF(0.0f, 0.0f));
                                         arrayList2.add(new PointF(0.47f, 0.57f));
                                         arrayList2.add(new PointF(1.0f, 1.0f));
-                                        float[] P = yi9.P(arrayList2);
-                                        float[] P2 = yi9.P(arrayList);
+                                        float[] P = aj9.P(arrayList2);
+                                        float[] P2 = aj9.P(arrayList);
                                         GLES20.glGenTextures(1, iArr4, 0);
                                         GLES20.glBindTexture(3553, iArr4[0]);
                                         GLES20.glTexParameteri(3553, 10241, 9729);
@@ -408,7 +408,7 @@ public final class vj4 {
                                             allocateDirect.position(0);
                                             GLES20.glTexImage2D(3553, 0, 6408, 256, 1, 0, 6408, 5121, allocateDirect);
                                         }
-                                        this.o = yi9Var;
+                                        this.o = aj9Var;
                                         return true;
                                     }
                                 }
@@ -539,9 +539,9 @@ public final class vj4 {
             GLES20.glUniform1f(this.j0, this.f1.getFadeValue());
             int tintHighlightsColor = this.f1.getTintHighlightsColor();
             int tintShadowsColor = this.f1.getTintShadowsColor();
-            GLES20.glUniform3f(this.n0, ((tintHighlightsColor >> 16) & sv7.d4) / 255.0f, ((tintHighlightsColor >> 8) & sv7.d4) / 255.0f, (tintHighlightsColor & sv7.d4) / 255.0f);
+            GLES20.glUniform3f(this.n0, ((tintHighlightsColor >> 16) & uv7.d4) / 255.0f, ((tintHighlightsColor >> 8) & uv7.d4) / 255.0f, (tintHighlightsColor & uv7.d4) / 255.0f);
             GLES20.glUniform1f(this.l0, this.f1.getTintHighlightsIntensityValue());
-            GLES20.glUniform3f(this.m0, ((tintShadowsColor >> 16) & sv7.d4) / 255.0f, ((tintShadowsColor >> 8) & sv7.d4) / 255.0f, (tintShadowsColor & sv7.d4) / 255.0f);
+            GLES20.glUniform3f(this.m0, ((tintShadowsColor >> 16) & uv7.d4) / 255.0f, ((tintShadowsColor >> 8) & uv7.d4) / 255.0f, (tintShadowsColor & uv7.d4) / 255.0f);
             GLES20.glUniform1f(this.k0, this.f1.getTintShadowsIntensityValue());
             boolean K = this.f1.K();
             GLES20.glUniform1f(this.i0, K ? 0.0f : 1.0f);
@@ -549,7 +549,7 @@ public final class vj4 {
                 ByteBuffer j = this.f1.j();
                 GLES20.glActiveTexture(33985);
                 GLES20.glBindTexture(3553, this.V0[0]);
-                GLES20.glTexImage2D(3553, 0, 6408, sv7.d3, 1, 0, 6408, 5121, j);
+                GLES20.glTexImage2D(3553, 0, 6408, uv7.d3, 1, 0, 6408, 5121, j);
                 GLES20.glUniform1i(this.h0, 1);
             }
         }
@@ -904,8 +904,8 @@ public final class vj4 {
         String str3;
         int h5;
         int h6;
-        fib fibVar = this.h1;
-        int a = fibVar != null ? fibVar.a() : 0;
+        hib hibVar = this.h1;
+        int a = hibVar != null ? hibVar.a() : 0;
         int i3 = 2;
         int i4 = 1;
         String str4 = "";

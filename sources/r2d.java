@@ -1,42 +1,53 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class r2d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ smc c;
-    public final /* synthetic */ TL_wallet.sendTransfer d;
-    public final /* synthetic */ String e;
+public final class r2d extends jx4 {
+    public final /* synthetic */ t2d j0;
 
-    public /* synthetic */ r2d(WalletEngine2 walletEngine2, smc smcVar, TL_wallet.sendTransfer sendtransfer, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = smcVar;
-        this.d = sendtransfer;
-        this.e = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r2d(t2d t2dVar, Context context) {
+        super(context, 1, 4);
+        this.j0 = t2dVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TL_wallet.sendTransfer sendtransfer = this.d;
-        smc smcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$prepareTonConnectTransfer$4(smcVar, sendtransfer, str);
-                break;
-            case 1:
-                walletEngine2.lambda$prepareTonConnectTransferPair$7(smcVar, sendtransfer, str);
-                break;
-            default:
-                walletEngine2.lambda$prepareSendNFT$28(smcVar, sendtransfer, str);
-                break;
+    @Override // jx4
+    public final void h() {
+        t2d t2dVar = this.j0;
+        if (t2dVar.e == this) {
+            t2dVar.h();
         }
+    }
+
+    @Override // jx4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
+    }
+
+    @Override // jx4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        this.E = round;
+        this.y = round;
+    }
+
+    @Override // jx4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
+        if (round > 0) {
+            surfaceTexture.setDefaultBufferSize(round, round);
+        }
+    }
+
+    @Override // jx4, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.j0.y && super.onTouchEvent(motionEvent);
     }
 }

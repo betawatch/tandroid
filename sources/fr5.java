@@ -1,26 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class fr5 {
-    public final dyb a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
+    public e a;
+    public boolean b;
+    public boolean c;
+    public boolean d = true;
     public boolean e;
-    public fh h;
-    public yv1 i;
-    public yv1 j;
-    public bw1 k;
-    public ew1 m;
-    public boolean f = true;
-    public boolean g = true;
-    public short l = 200;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public boolean g;
 
-    public fr5(dyb dybVar, int i, boolean z, boolean z2) {
-        this.a = dybVar;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
+    public fr5(e eVar) {
+        this.a = eVar;
     }
 }

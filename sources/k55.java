@@ -1,149 +1,132 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import java.util.Iterator;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class k55 implements e55, sm0, n45 {
-    public final e55 a;
-    public final e55 b;
-    public final rh9 c = new rh9(0, false);
-    public float d;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final class k55 implements o55 {
+    public static final lm4 x = new lm4((byte) 23);
+    public final Paint a;
+    public final i55 b;
+    public final jj2 c;
+    public j55 d;
+    public BitmapShader e;
+    public Bitmap f;
+    public int h;
+    public int n;
+    private final Path r;
+    public final float[] s;
+    public Bitmap w;
 
-    public k55(e55 e55Var, e55 e55Var2) {
-        this.a = e55Var;
-        this.b = e55Var2;
+    public k55() {
+        Paint paint = new Paint(3);
+        this.a = paint;
+        this.b = new i55();
+        this.c = new jj2((byte) 3);
+        this.d = x;
+        this.r = new Path();
+        this.s = new float[8];
+        paint.setFilterBitmap(true);
     }
 
-    public static n45 h(e55 e55Var) {
-        if (e55Var instanceof n45) {
-            n45 n45Var = (n45) e55Var;
-            if (n45Var.g()) {
-                return n45Var;
-            }
-        }
-        return null;
-    }
-
-    @Override // e55
+    @Override // g55
     public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        Canvas canvas2;
-        if (this.d < 1.0f) {
-            this.a.J(f, f2, f3, f4, canvas);
-            f5 = f;
-            canvas2 = canvas;
-            f8 = f4;
-            f7 = f3;
-            f6 = f2;
+        BitmapShader bitmapShader;
+        Bitmap bitmap = this.f;
+        if (bitmap == null || bitmap.isRecycled() || (bitmapShader = this.e) == null) {
+            return;
+        }
+        bitmapShader.setLocalMatrix(b());
+        canvas.drawRect(f, f2, f3, f4, this.a);
+    }
+
+    public final void a(float f, float f2, float f3, Canvas canvas, RectF rectF) {
+        BitmapShader bitmapShader;
+        Bitmap bitmap = this.f;
+        if (bitmap == null || bitmap.isRecycled() || (bitmapShader = this.e) == null || f3 <= 0.0f) {
+            return;
+        }
+        bitmapShader.setLocalMatrix(b());
+        int round = Math.round(Math.min(1.0f, f3) * 255.0f);
+        Paint paint = this.a;
+        paint.setAlpha(round);
+        if (f <= 0.0f && f2 <= 0.0f) {
+            canvas.drawRect(rectF, paint);
+        } else if (f == f2) {
+            canvas.drawRoundRect(rectF, f, f, paint);
         } else {
-            f5 = f;
-            f6 = f2;
-            f7 = f3;
-            f8 = f4;
-            canvas2 = canvas;
+            float[] fArr = this.s;
+            fArr[3] = f;
+            fArr[2] = f;
+            fArr[1] = f;
+            fArr[0] = f;
+            fArr[7] = f2;
+            fArr[6] = f2;
+            fArr[5] = f2;
+            fArr[4] = f2;
+            this.r.rewind();
+            this.r.addRoundRect(rectF, fArr, Path.Direction.CW);
+            canvas.drawPath(this.r, paint);
         }
-        float f9 = this.d;
-        if (f9 > 0.0f) {
-            if (f9 < 1.0f) {
-                canvas2.saveLayerAlpha(f5, f6, f7, f8, (int) (f9 * 255.0f));
-            }
-            Canvas canvas3 = canvas2;
-            this.b.J(f5, f6, f7, f8, canvas3);
-            if (this.d < 1.0f) {
-                canvas3.restore();
-            }
+        paint.setAlpha(uv7.d4);
+    }
+
+    public final Matrix b() {
+        Bitmap bitmap = this.f;
+        i55 i55Var = this.b;
+        Matrix matrix = i55Var.a;
+        if (bitmap != null) {
+            return i55Var.a(this.d, bitmap, this.h, this.n);
         }
+        matrix.reset();
+        return matrix;
     }
 
-    @Override // n45
-    public final int a() {
-        return i().a();
-    }
-
-    @Override // sm0
-    public final rm0 b() {
-        rm0 rm0Var = new rm0(this, this, this);
-        c(rm0Var);
-        return rm0Var;
-    }
-
-    @Override // sm0
-    public final void c(rm0 rm0Var) {
-        this.c.add(rm0Var);
-    }
-
-    @Override // n45
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        float f3;
-        float f4;
-        int i2;
-        Canvas canvas2;
-        RectF rectF2;
-        if (this.d < 1.0f) {
-            f3 = f;
-            f4 = f2;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-            h(this.a).d(f3, f4, i2, canvas2, rectF2);
-        } else {
-            f3 = f;
-            f4 = f2;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-        }
-        float f5 = this.d;
-        if (f5 > 0.0f) {
-            if (f5 < 1.0f) {
-                canvas2.saveLayerAlpha(null, (int) (f5 * 255.0f));
-            }
-            RectF rectF3 = rectF2;
-            Canvas canvas3 = canvas2;
-            int i3 = i2;
-            h(this.b).d(f3, f4, i3, canvas3, rectF3);
-            if (this.d < 1.0f) {
-                canvas3.restore();
+    public final void c(Bitmap bitmap) {
+        if (this.f != bitmap) {
+            this.f = bitmap;
+            Paint paint = this.a;
+            paint.setShader(null);
+            this.e = null;
+            if (bitmap != null) {
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                this.e = bitmapShader;
+                paint.setShader(bitmapShader);
             }
         }
     }
 
-    @Override // n45
-    public final int e() {
-        return i().e();
+    public final void d(Matrix matrix) {
+        jj2 jj2Var = this.c;
+        ((Matrix) jj2Var.c).set(matrix);
+        jj2Var.b++;
+        this.d = jj2Var;
     }
 
-    @Override // n45
-    public final int f() {
-        return i().f();
-    }
-
-    @Override // n45
-    public final boolean g() {
-        return (h(this.a) == null || h(this.b) == null) ? false : true;
-    }
-
-    public final n45 i() {
-        n45 h = h(this.a);
-        n45 h2 = h(this.b);
-        return h.e() <= h2.e() ? h : h2;
-    }
-
-    public final void j(float f) {
-        if (this.d != f) {
-            this.d = f;
-            Iterator it = this.c.iterator();
-            while (it.hasNext()) {
-                rm0 rm0Var = (rm0) it.next();
-                rm0Var.updateColors();
-                rm0Var.invalidateSelf();
-            }
+    @Override // o55
+    public final void t(Paint paint, float f, float f2, float f3, float f4, float f5) {
+        Bitmap bitmap = this.f;
+        if (bitmap == null || bitmap.isRecycled()) {
+            paint.setShader(null);
+            paint.setColor(0);
+            return;
         }
+        h55 h55Var = ((paint.getShader() instanceof h55) && ((h55) paint.getShader()).a == this.f) ? (h55) paint.getShader() : new h55(this.f);
+        Matrix matrix = h55Var.c;
+        matrix.set(h55Var.b.a(this.d, this.f, f, f2));
+        matrix.postTranslate(-f3, -f4);
+        h55Var.setLocalMatrix(matrix);
+        paint.setShader(h55Var);
+        paint.setFilterBitmap(true);
+        paint.setColor(-16777216);
+        paint.setAlpha(jo4.d(f5, uv7.d4));
     }
 }

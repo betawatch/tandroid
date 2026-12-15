@@ -3,23 +3,23 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class uq2 extends hic {
+public final class uq2 extends jic {
     public static final /* synthetic */ int b = 0;
 
     static {
-        hic.h(new uq2());
+        jic.h(new uq2());
     }
 
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        long j = iicVar.C;
-        ((vq2) view).a((int) j, (int) (j >>> 32), iicVar.k, iicVar.m, iicVar.o, iicVar.r);
+    @Override // jic
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        long j = kicVar.C;
+        ((vq2) view).a((int) j, (int) (j >>> 32), kicVar.k, kicVar.m, kicVar.o, kicVar.r);
     }
 
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new vq2(aybVar, context, false);
+    @Override // jic
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        return new vq2(cybVar, context, false);
     }
 }

@@ -3,21 +3,21 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class qs0 extends hic {
+public final class qs0 extends jic {
     public static final /* synthetic */ int b = 0;
 
     static {
-        hic.h(new qs0());
+        jic.h(new qs0());
     }
 
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+    @Override // jic
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
         rs0 rs0Var = (rs0) view;
-        bfc bfcVar = (bfc) iicVar.H;
-        rs0Var.a.setText(bfcVar.b);
-        rs0Var.b.setText(bfcVar.c);
+        dfc dfcVar = (dfc) kicVar.H;
+        rs0Var.a.setText(dfcVar.b);
+        rs0Var.b.setText(dfcVar.c);
         if (rs0Var.c != z) {
             rs0Var.invalidate();
         }
@@ -25,8 +25,8 @@ public final class qs0 extends hic {
         rs0Var.setWillNotDraw(!z);
     }
 
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+    @Override // jic
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
         return new rs0(context);
     }
 }

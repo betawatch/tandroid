@@ -1,47 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.util.Log;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class gtd {
-    public static final zk9 a = new zk9("NO_THREAD_ELEMENTS", (byte) 1);
-    public static final jp2 b = new jp2(6);
-    public static final jp2 c = new jp2(7);
-    public static final jp2 d = new jp2(8);
+public final /* synthetic */ class gtd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ utd b;
 
-    public static final void a(d03 d03Var, Object obj) {
-        if (obj != a) {
-            if (!(obj instanceof o1c)) {
-                d03Var.fold(null, c).getClass();
-                pfc.e();
-                return;
-            }
-            zz2[] zz2VarArr = ((o1c) obj).b;
-            int length = zz2VarArr.length - 1;
-            if (length < 0) {
-                return;
-            }
-            zz2 zz2Var = zz2VarArr[length];
-            throw null;
-        }
+    public /* synthetic */ gtd(utd utdVar, byte b) {
+        this.a = b;
+        this.b = utdVar;
     }
 
-    public static final Object b(d03 d03Var) {
-        Object fold = d03Var.fold(0, b);
-        fold.getClass();
-        return fold;
-    }
-
-    public static final Object c(d03 d03Var, Object obj) {
-        if (obj == null) {
-            obj = b(d03Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        utd utdVar = this.b;
+        switch (b) {
+            case 0:
+                el6 el6Var = utd.i;
+                Log.i(el6Var.a, el6Var.d("transfer with type = %d has timed out", Integer.valueOf(utdVar.e)));
+                utdVar.b(101);
+                break;
+            default:
+                c09 c09Var = new c09(utdVar, (byte) 29);
+                jja jjaVar = utdVar.f;
+                n7f.h(jjaVar);
+                jjaVar.a(c09Var);
+                break;
         }
-        if (obj == 0) {
-            return a;
-        }
-        if (obj instanceof Integer) {
-            return d03Var.fold(new o1c(((Number) obj).intValue(), d03Var), d);
-        }
-        pfc.e();
-        return null;
     }
 }

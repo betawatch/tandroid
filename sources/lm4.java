@@ -13,9 +13,9 @@ import com.google.firebase.sessions.FirebaseSessionsRegistrar;
 import java.io.IOException;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lm4 implements OnFailureListener, et2, rva, sva, ey4, oy4, ez4, h55, Continuation, k95, i95, j95 {
+public final /* synthetic */ class lm4 implements OnFailureListener, et2, tva, uva, gy4, qy4, gz4, j55, Continuation, m95, k95, l95 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ lm4(eq eqVar) {
@@ -27,7 +27,7 @@ public final /* synthetic */ class lm4 implements OnFailureListener, et2, rva, s
     }
 
     public static /* synthetic */ void g(Object obj, Object obj2) {
-        throw new npb("Fragment " + obj + obj2);
+        throw new ppb("Fragment " + obj + obj2);
     }
 
     public static /* synthetic */ void h(Object obj, Object obj2, String str) {
@@ -70,7 +70,7 @@ public final /* synthetic */ class lm4 implements OnFailureListener, et2, rva, s
         }
     }
 
-    @Override // k95
+    @Override // m95
     public final String a(TL_wallet.walletStakingPrepared walletstakingprepared) {
         long j = walletstakingprepared.value;
         if (j <= 0 || j > 1500000000) {
@@ -79,7 +79,7 @@ public final /* synthetic */ class lm4 implements OnFailureListener, et2, rva, s
         return null;
     }
 
-    @Override // sva
+    @Override // uva
     public final void b(Object obj, float f) {
         up4 up4Var = (up4) obj;
         switch (this.a) {
@@ -98,23 +98,23 @@ public final /* synthetic */ class lm4 implements OnFailureListener, et2, rva, s
         }
     }
 
-    @Override // oy4
-    public final void c(Object obj, my4 my4Var, int[] iArr) {
-        by4.d((by4) obj, my4Var);
+    @Override // qy4
+    public final void c(Object obj, oy4 oy4Var, int[] iArr) {
+        dy4.d((dy4) obj, oy4Var);
     }
 
-    @Override // ey4
-    public final boolean d(uu6 uu6Var) {
+    @Override // gy4
+    public final boolean d(wu6 wu6Var) {
         byte b = this.a;
         return false;
     }
 
-    @Override // h55
+    @Override // j55
     public final long e() {
         return 0L;
     }
 
-    @Override // rva
+    @Override // tva
     public final float get(Object obj) {
         up4 up4Var = (up4) obj;
         switch (this.a) {
@@ -125,7 +125,7 @@ public final /* synthetic */ class lm4 implements OnFailureListener, et2, rva, s
         }
     }
 
-    @Override // h55
+    @Override // j55
     public final void m(int i, int i2, float f, float f2, Matrix matrix) {
         matrix.reset();
         if (i <= 0 || i2 <= 0 || f <= 0.0f || f2 <= 0.0f) {
@@ -135,12 +135,12 @@ public final /* synthetic */ class lm4 implements OnFailureListener, et2, rva, s
         float f4 = i2;
         float max = Math.max(f / f3, f2 / f4);
         matrix.setScale(max, max);
-        matrix.postTranslate((f - (f3 * max)) * 0.5f, l4c.z(f4, max, f2, 0.5f));
+        matrix.postTranslate((f - (f3 * max)) * 0.5f, n4c.z(f4, max, f2, 0.5f));
     }
 
-    @Override // ez4
+    @Override // gz4
     public final Object n(Object obj) {
-        ju6 ju6Var = by4.m0;
+        lu6 lu6Var = dy4.m0;
         return 0;
     }
 
@@ -149,7 +149,7 @@ public final /* synthetic */ class lm4 implements OnFailureListener, et2, rva, s
         Log.e("FirebaseCrashlytics", "Error fetching settings.", exc);
     }
 
-    @Override // i95
+    @Override // k95
     public final TL_wallet.WalletStakingAction run() {
         switch (this.a) {
             case 27:
@@ -192,7 +192,7 @@ public final /* synthetic */ class lm4 implements OnFailureListener, et2, rva, s
         this.a = b;
     }
 
-    @Override // j95
+    @Override // l95
     public final long a(TL_wallet.walletStakingPrepared walletstakingprepared) {
         return 0L;
     }

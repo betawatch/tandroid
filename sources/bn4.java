@@ -20,9 +20,9 @@ import org.telegram.tgnet.tl.TL_update;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bn4 implements smc {
+public final /* synthetic */ class bn4 implements vmc {
     public final /* synthetic */ byte a = 1;
     public final /* synthetic */ int b;
     public final /* synthetic */ Object c;
@@ -32,21 +32,21 @@ public final /* synthetic */ class bn4 implements smc {
     public final /* synthetic */ Object g;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ bn4(int i, c cVar, String str, byte[] bArr, byte[] bArr2, TL_wallet.sendTransfer sendtransfer, tb5 tb5Var) {
+    public /* synthetic */ bn4(int i, c cVar, String str, byte[] bArr, byte[] bArr2, TL_wallet.sendTransfer sendtransfer, wb5 wb5Var) {
         this.b = i;
         this.c = cVar;
         this.d = str;
         this.e = bArr;
         this.f = bArr2;
         this.g = sendtransfer;
-        this.h = tb5Var;
+        this.h = wb5Var;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:78:0x0203  */
     /* JADX WARN: Removed duplicated region for block: B:81:0x0218  */
     /* JADX WARN: Removed duplicated region for block: B:84:0x0224  */
     /* JADX WARN: Removed duplicated region for block: B:88:0x020d  */
-    @Override // smc
+    @Override // vmc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -63,7 +63,7 @@ public final /* synthetic */ class bn4 implements smc {
                 Runnable[] runnableArr = (Runnable[]) this.e;
                 b53 b53Var = (b53) this.f;
                 Context context = (Context) this.g;
-                a86 a86Var = (a86) this.h;
+                d86 d86Var = (d86) this.h;
                 int i = this.b;
                 TLRPC.TL_auth_firebasePnvIntent tL_auth_firebasePnvIntent = (TLRPC.TL_auth_firebasePnvIntent) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
@@ -81,17 +81,17 @@ public final /* synthetic */ class bn4 implements smc {
                             taskCompletionSource.trySetException(new Exception("Failed to create Firebase PNV payload"));
                             break;
                         } else {
-                            tz4 tz4Var = new tz4(str);
+                            vz4 vz4Var = new vz4(str);
                             ArrayList arrayList = new ArrayList();
-                            arrayList.add(tz4Var);
-                            rz4 rz4Var = new rz4(eo2.k(arrayList), false);
+                            arrayList.add(vz4Var);
+                            tz4 tz4Var = new tz4(eo2.k(arrayList), false);
                             CancellationSignal cancellationSignal = new CancellationSignal();
                             runnableArr[0] = new ll4(cancellationSignal, (byte) 1);
                             if (cancellationToken.isCancellationRequested()) {
                                 cancellationSignal.cancel();
                                 break;
                             } else {
-                                b53Var.d(context, rz4Var, cancellationSignal, new tc((byte) 0), new cn4(cancellationToken, taskCompletionSource, a86Var, i, runnableArr));
+                                b53Var.d(context, tz4Var, cancellationSignal, new tc((byte) 0), new cn4(cancellationToken, taskCompletionSource, d86Var, i, runnableArr));
                                 break;
                             }
                         }
@@ -105,7 +105,7 @@ public final /* synthetic */ class bn4 implements smc {
                 byte[] bArr = (byte[]) this.e;
                 byte[] bArr2 = (byte[]) this.f;
                 TL_wallet.sendTransfer sendtransfer = (TL_wallet.sendTransfer) this.g;
-                tb5 tb5Var = (tb5) this.h;
+                wb5 wb5Var = (wb5) this.h;
                 TLRPC.Updates updates = (TLRPC.Updates) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
                 byte b = 2;
@@ -131,15 +131,15 @@ public final /* synthetic */ class bn4 implements smc {
                     cVar.M();
                 }
                 if (tL_updateSentWalletTransaction == null || TextUtils.isEmpty(tL_updateSentWalletTransaction.msg_hash)) {
-                    m41.c0(fb5.z(tL_error2, "widget sendTransfer"));
+                    m41.c0(ib5.z(tL_error2, "widget sendTransfer"));
                     jn0 jn0Var = (tL_error2 == null || tL_error2.code != 400) ? new jn0((byte) 14) : new jn0((byte) 13);
-                    tb5Var.d = false;
-                    if (!tb5Var.f) {
-                        tb5Var.f = true;
-                        jn0Var.a(tb5Var.b);
+                    wb5Var.d = false;
+                    if (!wb5Var.f) {
+                        wb5Var.f = true;
+                        jn0Var.a(wb5Var.b);
                     }
-                    if (!tb5Var.e) {
-                        tb5Var.a.dismiss();
+                    if (!wb5Var.e) {
+                        wb5Var.a.dismiss();
                         break;
                     }
                 } else {
@@ -167,12 +167,12 @@ public final /* synthetic */ class bn4 implements smc {
                             if (i4 <= 4 && i5 >= 1) {
                                 char c = '\b';
                                 if (i5 <= 8) {
-                                    int d = (int) gef.d(i4, wrap);
-                                    long d2 = gef.d(i4, wrap);
-                                    gef.d(i4, wrap);
-                                    gef.d(i5, wrap);
+                                    int d = (int) ief.d(i4, wrap);
+                                    long d2 = ief.d(i4, wrap);
+                                    ief.d(i4, wrap);
+                                    ief.d(i5, wrap);
                                     if (d2 == 1 && d >= 1 && d <= bArr3.length) {
-                                        int d3 = (int) gef.d(i4, wrap);
+                                        int d3 = (int) ief.d(i4, wrap);
                                         if ((b2 & 128) != 0) {
                                             wrap.position((i5 * d) + wrap.position());
                                         }
@@ -192,7 +192,7 @@ public final /* synthetic */ class bn4 implements smc {
                                                 int i10 = 0;
                                                 while (i10 < i8) {
                                                     char c2 = c;
-                                                    iArr[i7][i10] = (int) gef.d(i4, wrap);
+                                                    iArr[i7][i10] = (int) ief.d(i4, wrap);
                                                     int i11 = iArr[i7][i10];
                                                     if (i11 > i7 && i11 < d) {
                                                         i10++;
@@ -235,18 +235,18 @@ public final /* synthetic */ class bn4 implements smc {
                                             str5 = str6;
                                         }
                                         str2 = str5;
-                                        int b3 = gef.b(bArr4[d3], iArr[d3]);
+                                        int b3 = ief.b(bArr4[d3], iArr[d3]);
                                         if (b3 >= 0) {
                                             byte[] bArr7 = new byte[35];
-                                            gef.c(0, bArr7);
+                                            ief.c(0, bArr7);
                                             for (int i16 = 0; i16 < 267; i16++) {
                                                 int i17 = i16 + 4;
-                                                if (gef.a(i17, bArr4[d3])) {
-                                                    gef.c(i17, bArr7);
+                                                if (ief.a(i17, bArr4[d3])) {
+                                                    ief.c(i17, bArr7);
                                                 }
                                             }
-                                            gef.c(sv7.y4, bArr7);
-                                            gef.c(sv7.z4, bArr7);
+                                            ief.c(uv7.y4, bArr7);
+                                            ief.c(uv7.z4, bArr7);
                                             MessageDigest messageDigest2 = MessageDigest.getInstance("SHA-256");
                                             messageDigest2.update((byte) 1);
                                             messageDigest2.update((byte) 69);
@@ -256,22 +256,22 @@ public final /* synthetic */ class bn4 implements smc {
                                             messageDigest2.update(bArr6[b3]);
                                             str3 = Utilities.f(messageDigest2.digest()).toLowerCase(Locale.ROOT);
                                             tL_widgetQueryTypeSentTransaction.msg_hash = str3 != null ? Base64.encodeToString(Utilities.v(str3), 2) : str2;
-                                            tb5Var.d = false;
-                                            if (!tb5Var.f) {
-                                                tb5Var.f = true;
-                                                tb5Var.b.d(tL_widgetQueryTypeSentTransaction);
+                                            wb5Var.d = false;
+                                            if (!wb5Var.f) {
+                                                wb5Var.f = true;
+                                                wb5Var.b.d(tL_widgetQueryTypeSentTransaction);
                                             }
-                                            if (!tb5Var.e) {
-                                                tb5Var.a.dismiss();
+                                            if (!wb5Var.e) {
+                                                wb5Var.a.dismiss();
                                                 break;
                                             }
                                         }
                                         str3 = null;
                                         tL_widgetQueryTypeSentTransaction.msg_hash = str3 != null ? Base64.encodeToString(Utilities.v(str3), 2) : str2;
-                                        tb5Var.d = false;
-                                        if (!tb5Var.f) {
+                                        wb5Var.d = false;
+                                        if (!wb5Var.f) {
                                         }
-                                        if (!tb5Var.e) {
+                                        if (!wb5Var.e) {
                                         }
                                     }
                                 }
@@ -281,23 +281,23 @@ public final /* synthetic */ class bn4 implements smc {
                     str2 = str5;
                     str3 = null;
                     tL_widgetQueryTypeSentTransaction.msg_hash = str3 != null ? Base64.encodeToString(Utilities.v(str3), 2) : str2;
-                    tb5Var.d = false;
-                    if (!tb5Var.f) {
+                    wb5Var.d = false;
+                    if (!wb5Var.f) {
                     }
-                    if (!tb5Var.e) {
+                    if (!wb5Var.e) {
                     }
                 }
                 break;
         }
     }
 
-    public /* synthetic */ bn4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, Runnable[] runnableArr, b53 b53Var, Context context, a86 a86Var, int i) {
+    public /* synthetic */ bn4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, Runnable[] runnableArr, b53 b53Var, Context context, d86 d86Var, int i) {
         this.c = cancellationToken;
         this.d = taskCompletionSource;
         this.e = runnableArr;
         this.f = b53Var;
         this.g = context;
-        this.h = a86Var;
+        this.h = d86Var;
         this.b = i;
     }
 }

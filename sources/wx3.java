@@ -10,21 +10,21 @@ import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class wx3 extends lza {
-    public final dd6 V;
-    public hd6 W;
+public final class wx3 extends nza {
+    public final fd6 V;
+    public jd6 W;
     public boolean a0;
     public boolean b0;
     public boolean c0;
 
     public wx3(Context context) {
         super(null, context, true);
-        this.V = new dd6(this);
+        this.V = new fd6(this);
     }
 
-    @Override // lza
+    @Override // nza
     public final ClickableSpan a(int i, int i2) {
         Layout layout = getLayout();
         if (layout == null) {
@@ -45,7 +45,7 @@ public final class wx3 extends lza {
         return null;
     }
 
-    @Override // lza, android.widget.TextView, android.view.View
+    @Override // nza, android.widget.TextView, android.view.View
     public final void onDraw(Canvas canvas) {
         canvas.save();
         if (!this.a0) {
@@ -61,27 +61,27 @@ public final class wx3 extends lza {
     @Override // android.widget.TextView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         CharacterStyle characterStyle;
-        dd6 dd6Var = this.V;
-        if (dd6Var != null) {
+        fd6 fd6Var = this.V;
+        if (fd6Var != null) {
             Layout layout = getLayout();
             ClickableSpan a = a((int) motionEvent.getX(), (int) motionEvent.getY());
             if (a != null && motionEvent.getAction() == 0) {
-                hd6 hd6Var = new hd6(a, null, motionEvent.getX(), motionEvent.getY(), 0);
-                this.W = hd6Var;
-                dd6Var.a(hd6Var, null);
+                jd6 jd6Var = new jd6(a, null, motionEvent.getX(), motionEvent.getY(), 0);
+                this.W = jd6Var;
+                fd6Var.a(jd6Var, null);
                 SpannableString spannableString = new SpannableString(layout.getText());
                 int spanStart = spannableString.getSpanStart(this.W.i);
                 int spanEnd = spannableString.getSpanEnd(this.W.i);
-                wc6 b = this.W.b();
+                yc6 b = this.W.b();
                 b.d(layout, spanStart, getPaddingTop());
                 layout.getSelectionPath(spanStart, spanEnd, b);
-                bm.g3(new fp3(this, hd6Var, a, (byte) 2), ViewConfiguration.getLongPressTimeout());
+                bm.g3(new fp3(this, jd6Var, a, (byte) 2), ViewConfiguration.getLongPressTimeout());
                 return true;
             }
             if (motionEvent.getAction() == 1) {
-                dd6Var.e(true);
-                hd6 hd6Var2 = this.W;
-                if (hd6Var2 != null && (characterStyle = hd6Var2.i) == a) {
+                fd6Var.e(true);
+                jd6 jd6Var2 = this.W;
+                if (jd6Var2 != null && (characterStyle = jd6Var2.i) == a) {
                     if (characterStyle != null) {
                         ((ClickableSpan) characterStyle).onClick(this);
                     }
@@ -91,29 +91,29 @@ public final class wx3 extends lza {
                 this.W = null;
             }
             if (motionEvent.getAction() == 3) {
-                dd6Var.e(true);
+                fd6Var.e(true);
                 this.W = null;
             }
         }
         return this.W != null || super.onTouchEvent(motionEvent);
     }
 
-    @Override // lza
+    @Override // nza
     public void setDisablePaddingsOffset(boolean z) {
         this.a0 = z;
     }
 
-    @Override // lza
+    @Override // nza
     public void setDisablePaddingsOffsetX(boolean z) {
         this.b0 = z;
     }
 
-    @Override // lza
+    @Override // nza
     public void setDisablePaddingsOffsetY(boolean z) {
         this.c0 = z;
     }
 
-    @Override // lza, android.widget.TextView
+    @Override // nza, android.widget.TextView
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         super.setText(ry3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }

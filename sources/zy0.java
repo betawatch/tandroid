@@ -6,9 +6,9 @@ import android.graphics.Paint;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class zy0 extends View implements xxb {
+public final class zy0 extends View implements zxb {
     public final /* synthetic */ bz0 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -28,14 +28,14 @@ public final class zy0 extends View implements xxb {
         setTranslationY(bm.n);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         bz0 bz0Var = this.a;
         Paint paint = bz0Var.d;
         try {
             mz0 mz0Var = bz0Var.a;
             if (mz0Var != null) {
-                int e = mz0Var.e(eyb.v0(null, eyb.U6, false));
+                int e = mz0Var.e(gyb.v0(null, gyb.U6, false));
                 if (paint.getColor() != e) {
                     paint.setColor(e);
                     invalidate();
@@ -48,7 +48,7 @@ public final class zy0 extends View implements xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

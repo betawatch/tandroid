@@ -1,36 +1,25 @@
 // default package
 
 import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yy9 implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
-    public final /* synthetic */ cz9 a;
+public final /* synthetic */ class yy9 implements o11, NativeInstance.BroadcastStateCallback {
+    public final /* synthetic */ ez9 a;
+    public final /* synthetic */ NativeInstance b;
 
-    public /* synthetic */ yy9(cz9 cz9Var) {
-        this.a = cz9Var;
+    public /* synthetic */ yy9(ez9 ez9Var, NativeInstance nativeInstance) {
+        this.a = ez9Var;
+        this.b = nativeInstance;
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
-    public final void run(long j, int[] iArr) {
-        cz9 cz9Var = this.a;
-        if (cz9Var.P == null) {
-            return;
-        }
-        TL_phone.getGroupParticipants getgroupparticipants = new TL_phone.getGroupParticipants();
-        getgroupparticipants.call = cz9Var.f;
-        getgroupparticipants.offset = "";
-        int i = 0;
-        while (i < iArr.length) {
-            i = jo4.g(iArr[i], i, 1, getgroupparticipants.sources);
-        }
-        ConnectionsManager.getInstance(cz9Var.e).sendRequest(getgroupparticipants, new ef7((Object) cz9Var, (Object) iArr, j, (byte) 15));
+    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        bm.f3(new pb1((Object) this.a, (Object) this.b, z2, z, (byte) 5));
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.PayloadCallback
-    public final void run(int i, String str) {
-        this.a.s(i, str);
+    @Override // o11
+    public final void onRejoinRequested() {
+        bm.f3(new wy9((Object) this.a, (Object) this.b, (byte) 0));
     }
 }

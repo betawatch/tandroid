@@ -11,13 +11,13 @@ import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.concurrent.CopyOnWriteArraySet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class ht4 extends at2 {
     public boolean M;
     public boolean N;
     public final w64 K = new w64(new gt4(this));
-    public final aa6 L = new aa6(this);
+    public final ca6 L = new ca6(this);
     public boolean O = true;
 
     public ht4() {
@@ -83,10 +83,10 @@ public abstract class ht4 extends at2 {
                 if ((gt4Var == null ? null : gt4Var.e) != null) {
                     z |= u(et4Var.l());
                 }
-                if (et4Var.e0.b.compareTo(p96.d) >= 0) {
-                    aa6 aa6Var = et4Var.e0;
-                    aa6Var.d("setCurrentState");
-                    aa6Var.f(p96.c);
+                if (et4Var.e0.b.compareTo(r96.d) >= 0) {
+                    ca6 ca6Var = et4Var.e0;
+                    ca6Var.d("setCurrentState");
+                    ca6Var.f(r96.c);
                     z = true;
                 }
             }
@@ -163,7 +163,7 @@ public abstract class ht4 extends at2 {
     @Override // at2, zs2, android.app.Activity
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        this.L.e(o96.ON_CREATE);
+        this.L.e(q96.ON_CREATE);
         ju4 ju4Var = ((gt4) this.K.a).d;
         ju4Var.H = false;
         ju4Var.I = false;
@@ -181,7 +181,7 @@ public abstract class ht4 extends at2 {
     public void onDestroy() {
         super.onDestroy();
         ((gt4) this.K.a).d.l();
-        this.L.e(o96.ON_DESTROY);
+        this.L.e(q96.ON_DESTROY);
     }
 
     @Override // at2, android.app.Activity, android.view.Window.Callback
@@ -200,13 +200,13 @@ public abstract class ht4 extends at2 {
         super.onPause();
         this.N = false;
         ((gt4) this.K.a).d.u(5);
-        this.L.e(o96.ON_PAUSE);
+        this.L.e(q96.ON_PAUSE);
     }
 
     @Override // android.app.Activity
     public final void onPostResume() {
         super.onPostResume();
-        this.L.e(o96.ON_RESUME);
+        this.L.e(q96.ON_RESUME);
         ju4 ju4Var = ((gt4) this.K.a).d;
         ju4Var.H = false;
         ju4Var.I = false;
@@ -245,7 +245,7 @@ public abstract class ht4 extends at2 {
             ju4Var.u(4);
         }
         gt4Var.d.A(true);
-        this.L.e(o96.ON_START);
+        this.L.e(q96.ON_START);
         ju4 ju4Var2 = gt4Var.d;
         ju4Var2.H = false;
         ju4Var2.I = false;
@@ -268,7 +268,7 @@ public abstract class ht4 extends at2 {
         ju4Var.I = true;
         ju4Var.O.g = true;
         ju4Var.u(4);
-        this.L.e(o96.ON_STOP);
+        this.L.e(q96.ON_STOP);
     }
 
     public final ju4 t() {

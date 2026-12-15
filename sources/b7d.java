@@ -1,111 +1,60 @@
 // default package
 
-import android.graphics.Bitmap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.util.LongSparseArray;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class b7d {
-    public String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public int f;
-    public TLRPC.TL_wallPaper g;
-    public float h;
-    public final boolean i;
-    public final boolean j;
-    public TLRPC.WallPaper k;
-    public Bitmap l;
+public final class b7d extends d6 {
+    public final /* synthetic */ WallpapersListActivity a;
 
-    public b7d(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
-        this.a = str;
-        this.b = i | (-16777216);
-        int i6 = i2 == 0 ? 0 : i2 | (-16777216);
-        this.c = i6;
-        this.d = i3 == 0 ? 0 : i3 | (-16777216);
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.f = i6 == 0 ? 45 : i5;
-        this.h = f;
-        this.i = z;
+    public b7d(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
-    public final String a() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(String.valueOf(this.b));
-        sb.append(this.c);
-        sb.append(this.d);
-        sb.append(this.e);
-        sb.append(this.f);
-        sb.append(this.h);
-        String str = this.a;
-        if (str == null) {
-            str = "";
+    @Override // d6
+    public final void b(int i) {
+        eva evaVar;
+        eva evaVar2;
+        WallpapersListActivity wallpapersListActivity = this.a;
+        LongSparseArray longSparseArray = wallpapersListActivity.f0;
+        if (i == -1) {
+            evaVar = ((e) wallpapersListActivity).simpleActionBar;
+            if (!evaVar.M()) {
+                wallpapersListActivity.finishFragment();
+                return;
+            }
+            longSparseArray.clear();
+            evaVar2 = ((e) wallpapersListActivity).simpleActionBar;
+            evaVar2.L();
+            wallpapersListActivity.J0();
+            return;
         }
-        sb.append(str);
-        return Utilities.a(sb.toString());
-    }
-
-    public final String b() {
-        int i = this.c;
-        String lowerCase = i != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & sv7.d4))).toLowerCase() : null;
-        int i2 = this.b;
-        String lowerCase2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & sv7.d4))).toLowerCase();
-        int i3 = this.d;
-        String lowerCase3 = i3 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & sv7.d4))).toLowerCase() : null;
-        int i4 = this.e;
-        String lowerCase4 = i4 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & sv7.d4))).toLowerCase() : null;
-        if (lowerCase != null) {
-            if (lowerCase3 == null) {
-                String p = jo4.p(lowerCase2, "-", lowerCase);
-                if (this.g != null) {
-                    StringBuilder m = o40.m(p, "&rotation=");
-                    m.append(bm.t1(this.f, true));
-                    lowerCase2 = m.toString();
-                } else {
-                    StringBuilder m2 = o40.m(p, "?rotation=");
-                    m2.append(bm.t1(this.f, true));
-                    lowerCase2 = m2.toString();
-                }
-            } else if (lowerCase4 != null) {
-                StringBuilder sb = new StringBuilder();
-                sb.append(lowerCase2);
-                sb.append("~");
-                sb.append(lowerCase);
-                sb.append("~");
-                sb.append(lowerCase3);
-                lowerCase2 = o40.l(sb, "~", lowerCase4);
-            } else {
-                lowerCase2 = lowerCase2 + "~" + lowerCase + "~" + lowerCase3;
+        if (i != 4) {
+            if (i == 3) {
+                om3 om3Var = new om3(jo4.j(3, "onlySelect", "dialogsType", true));
+                om3Var.E2 = new a7d(this);
+                wallpapersListActivity.presentFragment(om3Var);
+                return;
+            }
+            return;
+        }
+        if (wallpapersListActivity.getParentActivity() != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wallpapersListActivity.getParentActivity());
+            String G = ki6.G(longSparseArray.size(), "DeleteBackground", new Object[0]);
+            de deVar = alertDialog$Builder.a;
+            deVar.S = G;
+            deVar.U = ki6.a0("DeleteChatBackgroundsAlert", null, 2131751513, new Object[0]);
+            alertDialog$Builder.j(ki6.M0(2131751557, null), new a7d(this));
+            alertDialog$Builder.g(ki6.M0(2131752564, null), null);
+            wallpapersListActivity.showDialog(deVar);
+            TextView textView = (TextView) deVar.d(-1);
+            if (textView != null) {
+                izb.X(textView, gyb.k7, null);
             }
         }
-        TLRPC.TL_wallPaper tL_wallPaper = this.g;
-        int i5 = glc.t0;
-        if (tL_wallPaper == null) {
-            return e37.o(mj7.s1(i5).P2, "/bg/", lowerCase2, new StringBuilder("https://"));
-        }
-        String str = "https://" + mj7.s1(i5).P2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase2;
-        return this.i ? str.concat("&mode=motion") : str;
-    }
-
-    public b7d(int i, int i2, int i3, int i4, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        this.c = i2 == 0 ? 0 : i2 | (-16777216);
-        this.d = i3 == 0 ? 0 : i3 | (-16777216);
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.h = 1.0f;
-        this.j = true;
-    }
-
-    public b7d(int i, int i2, int i3, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
-        this.c = i4;
-        this.f = i4 == 0 ? 0 : i3;
-        this.h = 1.0f;
     }
 }

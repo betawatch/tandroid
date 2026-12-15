@@ -6,20 +6,20 @@ import java.util.HashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class f13 implements sf9 {
-    public final /* synthetic */ ayb a;
+public final class f13 implements uf9 {
+    public final /* synthetic */ cyb a;
     public final /* synthetic */ Context b;
     public final /* synthetic */ i13 c;
 
-    public f13(i13 i13Var, ayb aybVar, Context context) {
+    public f13(i13 i13Var, cyb cybVar, Context context) {
         this.c = i13Var;
-        this.a = aybVar;
+        this.a = cybVar;
         this.b = context;
     }
 
-    @Override // sf9
+    @Override // uf9
     public final void c(int i, View view) {
         TLRPC.TL_help_country tL_help_country;
         i13 i13Var = this.c;
@@ -30,22 +30,22 @@ public final class f13 implements sf9 {
         }
         boolean z = false;
         if (hashMap.containsKey(tL_help_country.iso2)) {
-            tu4Var.c((jj5) hashMap.remove(tL_help_country.iso2));
+            tu4Var.c((lj5) hashMap.remove(tL_help_country.iso2));
         } else {
             int size = hashMap.size();
             int i2 = i13Var.d2;
             if (size >= i2) {
-                o40.w(ii6.a0(null, null, 2131746754, Integer.valueOf(i2)), new m41(i13Var.e2, this.a), R.raw.info, 36);
+                o40.w(ki6.a0(null, null, 2131746754, Integer.valueOf(i2)), new m41(i13Var.e2, this.a), R.raw.info, 36);
                 return;
             }
-            jj5 jj5Var = new jj5(this.b, tL_help_country);
-            jj5Var.setOnClickListener(new c13(i13Var, (byte) 4));
-            tu4Var.a(jj5Var);
-            hashMap.put(tL_help_country.iso2, jj5Var);
+            lj5 lj5Var = new lj5(this.b, tL_help_country);
+            lj5Var.setOnClickListener(new c13(i13Var, (byte) 4));
+            tu4Var.a(lj5Var);
+            hashMap.put(tL_help_country.iso2, lj5Var);
             z = true;
         }
-        if (view instanceof uba) {
-            ((uba) view).c(z, true);
+        if (view instanceof wba) {
+            ((wba) view).c(z, true);
         }
         i13Var.U1.O(true);
         i13Var.V1.c(hashMap.size(), true);

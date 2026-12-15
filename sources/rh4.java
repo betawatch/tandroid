@@ -7,16 +7,16 @@ import java.util.ArrayList;
 import org.telegram.messenger.FilesMigrationService;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class rh4 extends Thread {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rh4(qva qvaVar) {
+    public rh4(sva svaVar) {
         super("ExoPlayer:SimpleDecoder");
-        this.b = qvaVar;
+        this.b = svaVar;
     }
 
     @Override // java.lang.Thread, java.lang.Runnable
@@ -25,14 +25,14 @@ public final class rh4 extends Thread {
             case 0:
                 FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
                 File externalStorageDirectory = Environment.getExternalStorageDirectory();
-                if (!TextUtils.isEmpty(hoa.d0)) {
+                if (!TextUtils.isEmpty(joa.d0)) {
                     ArrayList f1 = bm.f1();
                     int size = f1.size();
                     int i = 0;
                     while (true) {
                         if (i < size) {
                             File file = (File) f1.get(i);
-                            if (file.getAbsolutePath().startsWith(hoa.d0)) {
+                            if (file.getAbsolutePath().startsWith(joa.d0)) {
                                 externalStorageDirectory = file;
                             } else {
                                 i++;
@@ -55,9 +55,9 @@ public final class rh4 extends Thread {
                 do {
                     try {
                     } catch (InterruptedException e) {
-                        kja.l(e);
+                        mja.l(e);
                     }
-                } while (((qva) this.b).j());
+                } while (((sva) this.b).j());
         }
     }
 

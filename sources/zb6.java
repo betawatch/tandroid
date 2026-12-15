@@ -1,13 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public interface zb6 {
-    void a();
+public final class zb6 extends r79 {
+    public final /* synthetic */ cc6 p1;
 
-    void e();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zb6(cc6 cc6Var, Context context, String str, String str2, String str3) {
+        super(context, str, str2, str3, false);
+        this.p1 = cc6Var;
+    }
 
-    void g();
-
-    void h();
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        super.dismiss();
+        this.p1.F = null;
+    }
 }

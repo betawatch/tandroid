@@ -5,27 +5,27 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class mj4 extends ReplacementSpan {
-    public final ayb a;
+    public final cyb a;
     public final Paint b;
     public final int c;
-    public final vub d;
+    public final xub d;
 
-    public mj4(String str, int i, ayb aybVar) {
+    public mj4(String str, int i, cyb cybVar) {
         Paint paint = new Paint(1);
         this.b = paint;
-        this.a = aybVar;
+        this.a = cybVar;
         this.c = i;
-        this.d = new vub(str, 9.33f, bm.o());
+        this.d = new xub(str, 9.33f, bm.o());
         paint.setStyle(Paint.Style.FILL);
     }
 
     @Override // android.text.style.ReplacementSpan
     public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int u0 = eyb.u0(this.c, this.a);
-        int p1 = eyb.p1(0.15f, u0);
+        int u0 = gyb.u0(this.c, this.a);
+        int p1 = gyb.p1(0.15f, u0);
         Paint paint2 = this.b;
         paint2.setColor(p1);
         float f2 = (i5 + i3) / 2.0f;

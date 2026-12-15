@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class fg3 {
     public final int a;
-    public final bcc b;
+    public final dcc b;
     public final int c;
     public final is4 d;
 
-    public fg3(int i, bcc bccVar, int i2) {
+    public fg3(int i, dcc dccVar, int i2) {
         this.a = i;
-        this.b = bccVar;
+        this.b = dccVar;
         this.c = i2;
-        this.d = bccVar.d[i2];
+        this.d = dccVar.d[i2];
     }
 
     public abstract int a();

@@ -1,84 +1,64 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class a7a extends FrameLayout {
-    public static final /* synthetic */ int E = 0;
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public final d3c d;
-    public boolean e;
-    public long f;
-    public long h;
-    public final eb9 n;
-    public final TextPaint r;
-    public StaticLayout s;
-    public float w;
-    public float x;
-    public final /* synthetic */ SecretMediaViewer y;
+public final class a7a extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fl8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a7a(SecretMediaViewer secretMediaViewer, Activity activity) {
-        super(activity);
-        this.y = secretMediaViewer;
-        this.c = new RectF();
-        this.d = new d3c();
-        this.r = new TextPaint(1);
-        setWillNotDraw(false);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeWidth(bm.M(1.5f));
-        paint.setColor(-1644826);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint paint2 = new Paint(1);
-        this.a = paint2;
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setColor(-1644826);
-        paint2.setStrokeWidth(bm.M(2.0f));
-        new Paint(1).setColor(2130706432);
-        eb9 eb9Var = new eb9(R.raw.fire_on, bm.M(16.0f), bm.M(16.0f));
-        this.n = eb9Var;
-        eb9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        eb9Var.N(this);
-        eb9Var.start();
+    public /* synthetic */ a7a(fl8 fl8Var, byte b) {
+        this.a = b;
+        this.b = fl8Var;
     }
 
-    /*  JADX ERROR: NullPointerException in pass: LoopRegionVisitor
-        java.lang.NullPointerException
-        */
-    @Override // android.view.View
-    public final void onDraw(android.graphics.Canvas r15) {
-        /*
-            Method dump skipped, instructions count: 213
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: a7a.onDraw(android.graphics.Canvas):void");
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fl8 fl8Var = this.b;
+        switch (b) {
+            case 0:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) fl8Var.b;
+                secretMediaViewer.Y.getNextView().setText((CharSequence) null);
+                cl8 cl8Var = secretMediaViewer.Z;
+                cl8Var.l0 = false;
+                if (cl8Var.m0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) cl8Var.o0.getLayoutParams()).topMargin = cl8Var.m0;
+                    cl8Var.m0 = -1;
+                    cl8Var.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                ((SecretMediaViewer) fl8Var.b).Y.setTranslationY(0.0f);
+                break;
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        float measuredWidth = getMeasuredWidth() - bm.M(35.0f);
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        float O = bm.O(10.5f);
-        this.c.set(measuredWidth - O, measuredHeight - O, measuredWidth + O, O + measuredHeight);
-        setPivotX(measuredWidth);
-        setPivotY(measuredHeight);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                cl8 cl8Var = ((SecretMediaViewer) this.b.b).Z;
+                Method method = cl8Var.f0;
+                if (method != null) {
+                    try {
+                        method.invoke(cl8Var, null);
+                        break;
+                    } catch (Exception e) {
+                        cg4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
     }
 }

@@ -7,17 +7,17 @@ import java.io.FileNotFoundException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class mg4 implements dm2 {
     public final File a;
-    public final tha b;
+    public final vha b;
     public final AtomicBoolean c;
 
-    public mg4(File file, tha thaVar) {
-        thaVar.getClass();
+    public mg4(File file, vha vhaVar) {
+        vhaVar.getClass();
         this.a = file;
-        this.b = thaVar;
+        this.b = vhaVar;
         this.c = new AtomicBoolean(false);
     }
 
@@ -87,25 +87,25 @@ public class mg4 implements dm2 {
                 r1 = lg4Var.e;
                 m03 m03Var = m03.a;
                 if (r1 != 0) {
-                    c9f.b(obj);
+                    e9f.b(obj);
                     if (mg4Var.c.get()) {
-                        trb.b("This scope has already been closed.");
+                        vrb.b("This scope has already been closed.");
                         return null;
                     }
                     try {
                         fileInputStream2 = new FileInputStream(mg4Var.a);
                     } catch (FileNotFoundException unused) {
                         File file = mg4Var.a;
-                        tha thaVar = mg4Var.b;
+                        vha vhaVar = mg4Var.b;
                         if (!file.exists()) {
                         }
                     }
                     try {
-                        tha thaVar2 = mg4Var.b;
+                        vha vhaVar2 = mg4Var.b;
                         lg4Var.a = mg4Var;
                         lg4Var.b = fileInputStream2;
                         lg4Var.e = 1;
-                        Object l = thaVar2.l(fileInputStream2);
+                        Object l = vhaVar2.l(fileInputStream2);
                         if (l != m03Var) {
                             fileInputStream = fileInputStream2;
                             obj = l;
@@ -120,13 +120,13 @@ public class mg4 implements dm2 {
                 }
                 if (r1 != 1) {
                     if (r1 != 2) {
-                        trb.b("call to 'resume' before 'invoke' with coroutine");
+                        vrb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                     Closeable closeable = (Closeable) lg4Var.a;
                     try {
-                        c9f.b(obj);
-                        k7e.a(closeable, null);
+                        e9f.b(obj);
+                        m7e.a(closeable, null);
                         return obj;
                     } catch (Throwable th3) {
                         Throwable th4 = th3;
@@ -139,7 +139,7 @@ public class mg4 implements dm2 {
                 fileInputStream = lg4Var.b;
                 r1 = (mg4) lg4Var.a;
                 try {
-                    c9f.b(obj);
+                    e9f.b(obj);
                 } catch (Throwable th5) {
                     th = th5;
                     try {
@@ -147,7 +147,7 @@ public class mg4 implements dm2 {
                     } finally {
                     }
                 }
-                k7e.a(fileInputStream, null);
+                m7e.a(fileInputStream, null);
                 return obj;
             }
         }
@@ -157,7 +157,7 @@ public class mg4 implements dm2 {
         m03 m03Var2 = m03.a;
         if (r1 != 0) {
         }
-        k7e.a(fileInputStream, null);
+        m7e.a(fileInputStream, null);
         return obj2;
     }
 

@@ -1,35 +1,28 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mma implements rv3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ ov7 c;
-    public final /* synthetic */ View d;
+public abstract class mma {
+    public final boolean a;
+    public boolean b;
+    public boolean c;
+    public float d;
+    public float e;
 
-    public /* synthetic */ mma(ov7 ov7Var, View view, int[] iArr, byte b) {
-        this.a = b;
-        this.c = ov7Var;
-        this.d = view;
-        this.b = iArr;
+    public mma(int i) {
+        this.b = true;
+        this.c = true;
+        this.a = true;
+        a();
     }
 
-    @Override // rv3
-    public final void a(nza nzaVar, float f, float f2) {
-        byte b = this.a;
-        int[] iArr = this.b;
-        View view = this.d;
-        ov7 ov7Var = this.c;
-        switch (b) {
-            case 0:
-                ((una) ov7Var).F0((xna) view, iArr, f / 1000.0f);
-                break;
-            default:
-                ((bna) ov7Var).d.F0(view, iArr, f / 1000.0f);
-                break;
-        }
+    public abstract void a();
+
+    public abstract void b(float f, float f2);
+
+    public mma() {
+        this.b = true;
+        this.c = true;
+        a();
     }
 }

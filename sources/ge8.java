@@ -1,79 +1,64 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class ge8 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ff8 b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class ge8 extends wna {
+    public final /* synthetic */ hf8 Q2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ge8(ff8 ff8Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = ff8Var;
+    public ge8(hf8 hf8Var, Context context, String str, String str2, boolean z, yv0 yv0Var) {
+        super(context, null, null, str, null, false, str2, null, false, false, z, null, yv0Var);
+        this.Q2 = hf8Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int x;
-        byte b = this.a;
-        ff8 ff8Var = this.b;
-        switch (b) {
-            case 0:
-                if (ff8Var.g2.getVisibility() == 0 && ff8Var.g2.getLayoutParams().width != (x = (int) (((ff8Var.b2.getX() + ff8Var.b2.getMeasuredWidth()) - ff8Var.g2.getX()) + bm.M(10.0f)))) {
-                    ff8Var.g2.getLayoutParams().width = x;
-                    ff8Var.g2.invalidate();
-                    ff8Var.g2.requestLayout();
+    @Override // wna, vy0
+    public final void F() {
+        super.F();
+        this.Q2.A2 = null;
+    }
+
+    @Override // wna
+    public final void G0(wo6 wo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            hf8 hf8Var = this.Q2;
+            m41 m41Var = new m41(hf8Var.D0, this.H0);
+            if (wo6Var.m() == 1) {
+                long j = wo6Var.j(0);
+                if (j == ilc.h(this.a).n) {
+                    e41 G = m41Var.G(R.raw.saved_messages, 5000, bm.V2(ki6.a0(null, null, 2131744020, new Object[0])));
+                    G.s = false;
+                    G.j();
+                } else {
+                    int i2 = this.a;
+                    if (j < 0) {
+                        e41 G2 = m41Var.G(R.raw.forward, 5000, bm.V2(ki6.a0(null, null, 2131744033, tL_forumTopic != null ? tL_forumTopic.title : oj7.s1(i2).M0(Long.valueOf(-j)).title)));
+                        G2.s = false;
+                        G2.j();
+                    } else {
+                        e41 G3 = m41Var.G(R.raw.forward, 5000, bm.V2(ki6.a0(null, null, 2131744033, oj7.s1(i2).X1(Long.valueOf(j)).first_name)));
+                        G3.s = false;
+                        G3.j();
+                    }
                 }
-                super.dispatchDraw(canvas);
-                break;
-            case 1:
-                super.dispatchDraw(canvas);
-                if (ff8Var.e1 && ff8Var.s0 != null) {
-                    canvas.save();
-                    canvas.translate((getMeasuredWidth() - ff8Var.s0.c()) - bm.M(6.0f), 0.0f);
-                    float e = ff8Var.u0.e(false, ff8Var.w0 ? 1.0f : 0.0f);
-                    canvas.scale(e, e, ff8Var.s0.c() / 2.0f, bm.M(20.0f));
-                    io ioVar = ff8Var.s0;
-                    ioVar.C = sv7.d4;
-                    ioVar.draw(canvas);
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                if (ff8Var.e1 && ff8Var.r0 != null) {
-                    canvas.save();
-                    canvas.translate((getMeasuredWidth() - ff8Var.r0.c()) - bm.M(6.0f), 0.0f);
-                    float e2 = ff8Var.t0.e(false, ff8Var.v0 ? 1.0f : 0.0f);
-                    canvas.scale(e2, e2, ff8Var.r0.c() / 2.0f, bm.M(20.0f));
-                    io ioVar2 = ff8Var.r0;
-                    ioVar2.C = sv7.d4;
-                    ioVar2.draw(canvas);
-                    canvas.restore();
-                    break;
-                }
-                break;
+            } else {
+                e41 Q = m41Var.Q(R.raw.forward, 36, bm.V2(ki6.G(wo6Var.m(), "StorySharedToManyChats", Integer.valueOf(wo6Var.m()))));
+                Q.s = false;
+                Q.j();
+            }
+            try {
+                hf8Var.performHapticFeedback(3);
+            } catch (Exception unused) {
+            }
         }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        byte b = this.a;
-        ff8 ff8Var = this.b;
-        switch (b) {
-            case 1:
-                return drawable == ff8Var.s0 || super.verifyDrawable(drawable);
-            case 2:
-                return drawable == ff8Var.r0 || super.verifyDrawable(drawable);
-            default:
-                return super.verifyDrawable(drawable);
-        }
+    @Override // wna
+    public final void H0(View view) {
+        this.Q2.V0();
     }
 }

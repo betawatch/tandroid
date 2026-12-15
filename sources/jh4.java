@@ -4,7 +4,7 @@ import java.nio.ByteBuffer;
 import java.util.Iterator;
 import java.util.LinkedList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class jh4 extends z1 {
     public static final /* synthetic */ yl4 d;
@@ -25,22 +25,22 @@ public final class jh4 extends z1 {
 
     @Override // z1
     public final void _parseDetails(ByteBuffer byteBuffer) {
-        this.a = i1f.b(byteBuffer);
-        this.b = i1f.g(byteBuffer);
+        this.a = k1f.b(byteBuffer);
+        this.b = k1f.g(byteBuffer);
         int remaining = byteBuffer.remaining() / 4;
         this.c = new LinkedList();
         for (int i = 0; i < remaining; i++) {
-            this.c.add(i1f.b(byteBuffer));
+            this.c.add(k1f.b(byteBuffer));
         }
     }
 
     @Override // z1
     public final void getContent(ByteBuffer byteBuffer) {
-        byteBuffer.put(c06.d(this.a));
+        byteBuffer.put(e06.d(this.a));
         byteBuffer.putInt((int) this.b);
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
-            byteBuffer.put(c06.d((String) it.next()));
+            byteBuffer.put(e06.d((String) it.next()));
         }
     }
 

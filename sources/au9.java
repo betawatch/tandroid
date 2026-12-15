@@ -1,125 +1,169 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Point;
+import android.graphics.Rect;
+import java.io.File;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class au9 extends MetricAffectingSpan {
-    public final du9 a;
-    public final int b;
-    public final boolean c;
-    public boolean d;
-    public int e;
+public final class au9 extends nt9 {
+    public final TL_iv.pageBlockVideo t0;
+    public final TLRPC.Document u0;
+    public final TLRPC.PhotoSize v0;
+    public final TLRPC.TL_photoStrippedSize w0;
+    public final boolean x0;
+    public final boolean y0;
 
-    public au9(du9 du9Var, int i, boolean z) {
-        this.a = du9Var;
-        this.b = i;
-        this.c = z;
-    }
-
-    public final void a(TextPaint textPaint) {
-        Typeface q1;
-        int M;
-        int u0;
-        int i = this.b;
-        int i2 = i & 15;
-        if (i2 == 8) {
-            q1 = Typeface.MONOSPACE;
-        } else if (i2 == 11) {
-            q1 = bm.o();
-        } else if (i2 >= 1 && i2 <= 6) {
-            q1 = TLObject.hasFlag(i, 32) ? bm.q1("fonts/rmediumitalic.ttf") : bm.o();
-        } else if (TLObject.hasFlag(i, 256)) {
-            q1 = Typeface.MONOSPACE;
-        } else {
-            boolean hasFlag = TLObject.hasFlag(i, 16);
-            boolean z = TLObject.hasFlag(i, 32) || i2 == 12;
-            q1 = hasFlag ? z ? bm.q1("fonts/rmediumitalic.ttf") : bm.o() : z ? bm.q1("fonts/ritalic.ttf") : null;
-        }
-        if (q1 != null) {
-            textPaint.setTypeface(q1);
-        }
-        int i3 = hoa.S0;
-        if (i2 != 14 || !this.d) {
-            switch (i2) {
-                case 1:
-                    M = bm.M(i3 + 4);
+    public au9(gu9 gu9Var, Rect rect, int i, TL_iv.pageBlockVideo pageblockvideo, boolean z) {
+        super(gu9Var, rect, i, z);
+        int i2;
+        int i3;
+        int i4;
+        this.t0 = pageblockvideo;
+        TLRPC.Document s = gu9Var.s(pageblockvideo.video_id);
+        this.u0 = s;
+        boolean M4 = db7.M4(s);
+        this.y0 = M4;
+        int i5 = 0;
+        this.x0 = M4 || db7.u3(s, false);
+        int i6 = 100;
+        if (s != null) {
+            this.v0 = xf4.x(s.thumbs, uv7.q5, false, null, true);
+            this.w0 = xf4.S(s.thumbs);
+            while (true) {
+                if (i5 >= this.u0.attributes.size()) {
+                    i2 = 100;
+                    i3 = 100;
                     break;
-                case 2:
-                    M = bm.M(i3 + 2);
-                    break;
-                case 3:
-                    M = bm.M(i3 + 1);
-                    break;
-                case 4:
-                case 5:
-                case 6:
-                    M = bm.M(i3);
-                    break;
-                case 7:
-                case 13:
-                    M = bm.M(i3 - 2);
-                    break;
-                case 8:
-                    int i4 = i3 - 2;
-                    M = bm.M(Math.max(Math.min(10, i4), i4 - this.e));
-                    break;
-                case 9:
-                case 11:
-                case 12:
-                    M = bm.M(i3 - 2);
-                    break;
-                case 10:
-                    M = bm.M(i3 - 2);
-                    break;
-                case 14:
-                    M = bm.M(Math.max(8, i3 - 2));
-                    break;
-                case 15:
-                    M = bm.M(i3 - 2);
-                    break;
-                default:
-                    M = bm.M(i3);
-                    break;
-            }
-        } else {
-            M = bm.M(i3);
-        }
-        if (TLObject.hasFlag(i, 6144)) {
-            M -= bm.M(4.0f);
-        }
-        textPaint.setTextSize(M);
-        if (!this.c) {
-            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i, 64)), 16, TLObject.hasFlag(i, 128)));
-            if (i2 != 8) {
-                du9 du9Var = this.a;
-                if (i2 == 11) {
-                    u0 = eyb.u0(du9Var.D() ? eyb.Nb : eyb.Hd, du9Var.D);
-                } else if (i2 == 10) {
-                    u0 = eyb.p1(0.5f, eyb.u0(du9Var.D() ? eyb.Qc : eyb.Pc, du9Var.D));
-                } else {
-                    u0 = eyb.u0(du9Var.D() ? eyb.Qc : eyb.Pc, du9Var.D);
                 }
-                textPaint.setColor(u0);
+                TLRPC.DocumentAttribute documentAttribute = this.u0.attributes.get(i5);
+                if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
+                    i3 = documentAttribute.w;
+                    i2 = documentAttribute.h;
+                    break;
+                }
+                i5++;
+            }
+            if (i3 <= 0 || i2 <= 0) {
+                TLRPC.PhotoSize photoSize = this.v0;
+                if (photoSize != null) {
+                    int i7 = photoSize.w;
+                    i6 = photoSize.h;
+                    i4 = i7;
+                } else {
+                    i4 = 100;
+                }
+                int i8 = i6;
+                i6 = i4;
+                i2 = i8;
+            } else {
+                i6 = i3;
+            }
+        } else {
+            this.v0 = null;
+            this.w0 = null;
+            i2 = 100;
+        }
+        int i9 = this.c;
+        int max = (int) ((i9 / Math.max(1, i6)) * i2);
+        Point point = bm.q;
+        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
+        if (max > max2) {
+            i9 = (int) ((max2 / Math.max(1, i2)) * i6);
+            max = max2;
+        }
+        this.e0 = i9;
+        this.f0 = max;
+        n0();
+    }
+
+    @Override // nt9
+    public final boolean j0() {
+        if (this.y0) {
+            boolean z = joa.a;
+            return bf6.e(1024);
+        }
+        boolean z2 = joa.a;
+        return bf6.e(2048);
+    }
+
+    @Override // nt9
+    public final void k0(boolean z) {
+        TLRPC.Document document = this.u0;
+        if (document == null) {
+            return;
+        }
+        TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.w0;
+        vt5 c = tL_photoStrippedSize != null ? vt5.c(tL_photoStrippedSize, document) : null;
+        TLRPC.PhotoSize photoSize = this.v0;
+        vt5 c2 = photoSize != null ? vt5.c(photoSize, document) : null;
+        vt5 b = vt5.b(document);
+        ImageReceiver imageReceiver = this.a0;
+        imageReceiver.O = b;
+        gu9 gu9Var = this.a;
+        if (!z || !this.x0 || (!j0() && !this.o0)) {
+            imageReceiver.Y(null, null, c2, null, c, "b1", null, document.size, "mp4", gu9Var.b, 1);
+            return;
+        }
+        imageReceiver.u0 = true;
+        imageReceiver.M(1);
+        imageReceiver.Y(vt5.b(document), "g", c2, null, c, "b1", null, document.size, "mp4", gu9Var.b, 1);
+    }
+
+    @Override // nt9
+    public final boolean l0() {
+        TLRPC.Document document = this.u0;
+        if (document == null) {
+            return false;
+        }
+        if (this.x0) {
+            return j0() && lt3.q(this.a.a).c(4, document.size);
+        }
+        return true;
+    }
+
+    @Override // nt9
+    public final boolean m0() {
+        TLRPC.Document document = this.u0;
+        if (document != null) {
+            gu9 gu9Var = this.a;
+            xf4.H(gu9Var.a);
+            File K = xf4.K(document);
+            xf4.H(gu9Var.a);
+            File L = xf4.L(document, null, true, true);
+            if ((K == null || !K.exists()) && (L == null || !L.exists())) {
+                return false;
             }
         }
-        if (TLObject.hasFlag(i, TLObject.FLAG_12)) {
-            textPaint.baselineShift -= bm.M(6.0f);
-        } else if (TLObject.hasFlag(i, 2048)) {
-            textPaint.baselineShift = bm.M(2.0f) + textPaint.baselineShift;
-        }
+        return true;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        a(textPaint);
+    @Override // nt9
+    public final TL_iv.PageBlock o0() {
+        return this.t0;
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        a(textPaint);
+    @Override // nt9
+    public final String p0() {
+        return xf4.s(null, this.u0);
+    }
+
+    @Override // nt9
+    public final boolean q0() {
+        return this.x0;
+    }
+
+    @Override // nt9
+    public final boolean r0() {
+        return this.y0;
+    }
+
+    @Override // nt9
+    public final boolean s0() {
+        TL_iv.pageBlockVideo pageblockvideo = this.t0;
+        return pageblockvideo != null && pageblockvideo.spoiler;
     }
 }

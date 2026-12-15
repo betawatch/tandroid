@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class dh1 implements im1 {
     public final /* synthetic */ fh1 a;
@@ -29,15 +29,15 @@ public final class dh1 implements im1 {
             Bundle bundle = new Bundle();
             bundle.putLong("chat_id", -j);
             i2 = ((e) ih1Var).currentAccount;
-            if (mj7.s1(i2).C(bundle, ih1Var, null, null)) {
+            if (oj7.s1(i2).C(bundle, ih1Var, null, null)) {
                 ih1Var.presentFragment(new gw1(bundle), true);
                 return;
             }
             return;
         }
         i = ((e) ih1Var).currentAccount;
-        if (j != glc.h(i).e()) {
-            Bundle k = e37.k(j, "user_id");
+        if (j != ilc.h(i).e()) {
+            Bundle k = g37.k(j, "user_id");
             ih1Var.K0(k, j);
             ProfileActivity profileActivity = new ProfileActivity(k, null);
             profileActivity.J3(0);
@@ -86,7 +86,7 @@ public final class dh1 implements im1 {
     @Override // im1
     public final void s(lm1 lm1Var) {
         ih1 ih1Var = this.a.n;
-        bb7 messageObject = lm1Var.getMessageObject();
+        db7 messageObject = lm1Var.getMessageObject();
         if (messageObject.D == 22) {
             ij1 ij1Var = new ij1(a());
             ij1Var.m0 = ih1Var;
@@ -98,7 +98,7 @@ public final class dh1 implements im1 {
         if (x == null) {
             PhotoViewer.r0().l1(messageObject, null, 0L, 0L, 0L, ih1Var.D0);
         } else {
-            PhotoViewer.r0().k1(x.location, tt5.i(x, messageObject.k.action.photo), ih1Var.D0);
+            PhotoViewer.r0().k1(x.location, vt5.i(x, messageObject.k.action.photo), ih1Var.D0);
         }
     }
 

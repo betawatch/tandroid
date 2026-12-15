@@ -2,36 +2,36 @@
 
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g82 implements zmc {
+public final /* synthetic */ class g82 implements cnc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zmc b;
+    public final /* synthetic */ cnc b;
 
-    public /* synthetic */ g82(zmc zmcVar, byte b) {
+    public /* synthetic */ g82(cnc cncVar, byte b) {
         this.a = b;
-        this.b = zmcVar;
+        this.b = cncVar;
     }
 
-    @Override // zmc
+    @Override // cnc
     public final void a(Object obj) {
         byte b = this.a;
-        zmc zmcVar = this.b;
+        cnc cncVar = this.b;
         switch (b) {
             case 0:
-                zmcVar.a(new zp8((String) obj));
+                cncVar.a(new bq8((String) obj));
                 break;
             case 1:
-                z5d z5dVar = (z5d) obj;
-                if (z5dVar != null) {
-                    zmcVar.a(z5dVar);
+                b6d b6dVar = (b6d) obj;
+                if (b6dVar != null) {
+                    cncVar.a(b6dVar);
                     break;
                 }
                 break;
             case 2:
                 String str = (String) obj;
-                fb5.m("disconnect session", str);
-                zmcVar.a(str);
+                ib5.m("disconnect session", str);
+                cncVar.a(str);
                 break;
             case 3:
                 int[] iArr = (int[]) obj;
@@ -39,13 +39,13 @@ public final /* synthetic */ class g82 implements zmc {
                 if (iArr.length >= 1 && iArr[0] == 0) {
                     z = true;
                 }
-                zmcVar.a(Boolean.valueOf(z));
+                cncVar.a(Boolean.valueOf(z));
                 break;
             case 4:
-                zmcVar.a((TL_stars.StarGift) obj);
+                cncVar.a((TL_stars.StarGift) obj);
                 break;
             default:
-                zmcVar.a((Boolean) obj);
+                cncVar.a((Boolean) obj);
                 break;
         }
     }

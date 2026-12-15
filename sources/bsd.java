@@ -1,72 +1,61 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bsd implements si9 {
+public final class bsd implements Iterator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uud b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ String d;
+    public Iterator b;
 
-    public /* synthetic */ bsd(uud uudVar, String str, String str2, byte b) {
+    public bsd(Iterator it, byte b) {
         this.a = b;
-        this.b = uudVar;
-        this.c = str;
-        this.d = str2;
+        switch (b) {
+            case 1:
+                it.getClass();
+                this.b = it;
+                break;
+            default:
+                it.getClass();
+                this.b = it;
+                break;
+        }
     }
 
-    @Override // si9
-    public final void accept(Object obj, Object obj2) {
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        switch (this.a) {
+        }
+        return this.b.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        switch (this.a) {
+        }
+        return (String) this.b.next();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
         switch (this.a) {
             case 0:
-                uud uudVar = this.b;
-                String str = this.c;
-                String str2 = this.d;
-                dxf dxfVar = (dxf) obj;
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-                l7f.j("Not connected to device", uudVar.G == 2);
-                smd smdVar = (smd) dxfVar.k();
-                Parcel R = smdVar.R();
-                R.writeString(str);
-                R.writeString(str2);
-                int i = cwd.a;
-                R.writeInt(0);
-                smdVar.W(R, 14);
-                synchronized (uudVar.s) {
-                    if (uudVar.p != null) {
-                        uudVar.i(2477);
-                    }
-                    uudVar.p = taskCompletionSource;
-                }
+                this.b.remove();
                 return;
+            case 1:
+                this.b.remove();
+                return;
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
             default:
-                uud uudVar2 = this.b;
-                String str3 = this.c;
-                String str4 = this.d;
-                dxf dxfVar2 = (dxf) obj;
-                TaskCompletionSource taskCompletionSource2 = (TaskCompletionSource) obj2;
-                HashMap hashMap = uudVar2.C;
-                long incrementAndGet = uudVar2.r.incrementAndGet();
-                l7f.j("Not connected to device", uudVar2.G == 2);
-                try {
-                    hashMap.put(Long.valueOf(incrementAndGet), taskCompletionSource2);
-                    smd smdVar2 = (smd) dxfVar2.k();
-                    Parcel R2 = smdVar2.R();
-                    R2.writeString(str3);
-                    R2.writeString(str4);
-                    R2.writeLong(incrementAndGet);
-                    smdVar2.W(R2, 9);
-                    return;
-                } catch (RemoteException e) {
-                    hashMap.remove(Long.valueOf(incrementAndGet));
-                    taskCompletionSource2.setException(e);
-                    return;
-                }
+                throw new UnsupportedOperationException();
         }
+    }
+
+    public bsd(ywf ywfVar) {
+        this.a = (byte) 4;
+        this.b = ywfVar.a.iterator();
     }
 }

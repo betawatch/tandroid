@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class cb3 extends dqb implements tv4 {
+public final class cb3 extends fqb implements vv4 {
     public Throwable a;
     public byte b;
     public final /* synthetic */ jb3 c;
@@ -18,9 +18,9 @@ public final class cb3 extends dqb implements tv4 {
         return new cb3(this.c, qz2Var);
     }
 
-    @Override // tv4
+    @Override // vv4
     public final Object invoke(Object obj) {
-        return ((cb3) create((qz2) obj)).invokeSuspend(ojc.a);
+        return ((cb3) create((qz2) obj)).invokeSuspend(qjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:18:0x0028, code lost:
@@ -33,13 +33,13 @@ public final class cb3 extends dqb implements tv4 {
     */
     public final Object invokeSuspend(Object obj) {
         Throwable th;
-        fab fabVar;
+        hab habVar;
         byte b = this.b;
         jb3 jb3Var = this.c;
         m03 m03Var = m03.a;
         try {
         } catch (Throwable th2) {
-            xx5 c = jb3Var.c();
+            zx5 c = jb3Var.c();
             this.a = th2;
             this.b = (byte) 2;
             Object b2 = c.b(this);
@@ -50,23 +50,23 @@ public final class cb3 extends dqb implements tv4 {
             return m03Var;
         }
         if (b == 0) {
-            c9f.b(obj);
+            e9f.b(obj);
             this.b = (byte) 1;
             obj = jb3Var.h(true, this);
         } else {
             if (b != 1) {
                 if (b != 2) {
-                    trb.b("call to 'resume' before 'invoke' with coroutine");
+                    vrb.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
                 th = this.a;
-                c9f.b(obj);
-                fabVar = new ce9(((Number) obj).intValue(), th);
-                return new g68(fabVar, Boolean.TRUE);
+                e9f.b(obj);
+                habVar = new ee9(((Number) obj).intValue(), th);
+                return new i68(habVar, Boolean.TRUE);
             }
-            c9f.b(obj);
+            e9f.b(obj);
         }
-        fabVar = (fab) obj;
-        return new g68(fabVar, Boolean.TRUE);
+        habVar = (hab) obj;
+        return new i68(habVar, Boolean.TRUE);
     }
 }

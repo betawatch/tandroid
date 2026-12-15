@@ -2,172 +2,23 @@
 
 import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class qj7 extends dg9 implements ov7 {
-    public qfb E;
-    public final Context c;
-    public final gw1 f;
-    public int h;
-    public int n;
-    public final ayb s;
-    public final int w;
-    public final boolean x;
-    public String y;
-    public final HashSet d = new HashSet();
-    public final ArrayList e = new ArrayList();
-    public final int r = glc.t0;
-    public final da7 F = new da7(this, 5);
+public final class qj7 extends jic {
+    public static final /* synthetic */ int b = 0;
 
-    public qj7(Context context, gw1 gw1Var, ayb aybVar, int i, boolean z) {
-        this.s = aybVar;
-        this.c = context;
-        this.f = gw1Var;
-        this.w = i;
-        this.x = z;
+    static {
+        jic.h(new qj7());
     }
 
-    public final Object E(int i) {
-        if (i < 0) {
-            return null;
-        }
-        ArrayList arrayList = this.e;
-        if (i < arrayList.size()) {
-            return arrayList.get(i);
-        }
-        return null;
+    @Override // jic
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        ((rj7) view).a((sfb) kicVar.H);
     }
 
-    @Override // jg9
-    public final int b() {
-        return this.e.size() + this.n;
-    }
-
-    @Override // jg9
-    public final int d(int i) {
-        return i < this.e.size() ? 0 : 1;
-    }
-
-    @Override // ov7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.C5 && objArr[0] == this.E) {
-            f();
-        }
-    }
-
-    @Override // jg9
-    public final void f() {
-        int b = b();
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        HashSet hashSet = this.d;
-        hashSet.clear();
-        int i = this.w;
-        int i2 = this.r;
-        ArrayList arrayList2 = i == 0 ? qy6.d0(i2).Z0 : nl5.a(i2).b(i).a;
-        int i3 = 0;
-        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-            bb7 bb7Var = (bb7) arrayList2.get(i4);
-            if ((!bb7Var.B2() || bb7Var.T2) && !hashSet.contains(Integer.valueOf(bb7Var.f1()))) {
-                arrayList.add(bb7Var);
-                hashSet.add(Integer.valueOf(bb7Var.f1()));
-            }
-        }
-        int i5 = this.n;
-        this.h = arrayList.size();
-        if (i != 0) {
-            if (!nl5.a(i2).b(i).n && this.h != 0) {
-                i3 = Utilities.j(nl5.a(i2).b(i).m - this.h, 3, 0);
-            }
-            this.n = i3;
-        } else {
-            if (!qy6.d0(i2).Z1() && this.h != 0) {
-                i3 = Utilities.j(qy6.d0(i2).k0() - this.h, 3, 0);
-            }
-            this.n = i3;
-        }
-        int b2 = b();
-        if (b >= b2) {
-            super.f();
-            return;
-        }
-        if (i5 > 0) {
-            m(b - i5, i5);
-        }
-        p(b, b2 - b);
-    }
-
-    @Override // jg9
-    public final void t(fh9 fh9Var, int i) {
-        boolean z;
-        int i2;
-        int i3 = fh9Var.f;
-        View view = fh9Var.a;
-        if (i3 != 0) {
-            if (i3 == 2) {
-                ((pj7) view).a(this.E);
-                return;
-            }
-            return;
-        }
-        ki3 ki3Var = (ki3) view;
-        ki3Var.s2 = true;
-        bb7 bb7Var = (bb7) E(i);
-        long B0 = bb7.B0(bb7Var.k);
-        int i4 = bb7Var.k.date;
-        if (this.x) {
-            ki3Var.r0 = true;
-            long Q1 = bb7Var.Q1();
-            TLRPC.Message message = bb7Var.k;
-            TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
-            if (messageFwdHeader != null) {
-                i2 = messageFwdHeader.date;
-                if (i2 == 0) {
-                    int i5 = messageFwdHeader.saved_date;
-                    if (i5 != 0) {
-                        i2 = i5;
-                    }
-                }
-                z = false;
-                B0 = Q1;
-            }
-            i2 = message.date;
-            z = false;
-            B0 = Q1;
-        } else {
-            if (bb7Var.Q3() || bf2.o0(this.r, B0)) {
-                B0 = bb7Var.a1();
-            }
-            z = true;
-            i2 = i4;
-        }
-        ki3Var.d0(B0, bb7Var, i2, z, false);
-        ki3Var.setDialogCellDelegate(new nj7(this));
-    }
-
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        View ki3Var;
-        Context context = this.c;
-        if (i != 0) {
-            ayb aybVar = this.s;
-            if (i != 1) {
-                ki3Var = i != 2 ? null : new pj7(context, aybVar);
-            } else {
-                ro4 ro4Var = new ro4(context, aybVar);
-                ro4Var.setIsSingleCell(true);
-                ro4Var.setViewType(7);
-                ki3Var = ro4Var;
-            }
-        } else {
-            ki3Var = new ki3(null, context, true, this.r, this.s);
-        }
-        return e37.h(ki3Var, ki3Var, -1, -2);
+    @Override // jic
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        return new rj7(context, cybVar);
     }
 }

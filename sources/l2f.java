@@ -1,95 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class l2f implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dnf b;
+public final class l2f extends ihf {
+    public final AtomicReferenceFieldUpdater a;
+    public final AtomicReferenceFieldUpdater b;
+    public final AtomicReferenceFieldUpdater c;
+    public final AtomicReferenceFieldUpdater d;
+    public final AtomicReferenceFieldUpdater e;
 
-    public /* synthetic */ l2f(dnf dnfVar, byte b) {
-        this.a = b;
-        this.b = dnfVar;
+    public l2f(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
+        this.a = atomicReferenceFieldUpdater;
+        this.b = atomicReferenceFieldUpdater2;
+        this.c = atomicReferenceFieldUpdater3;
+        this.d = atomicReferenceFieldUpdater4;
+        this.e = atomicReferenceFieldUpdater5;
     }
 
-    private final void a() {
-        while (true) {
-            dnf dnfVar = this.b;
-            synchronized (dnfVar) {
-                if (dnfVar.a != 2) {
-                    return;
-                }
-                ArrayDeque arrayDeque = dnfVar.d;
-                if (arrayDeque.isEmpty()) {
-                    dnfVar.d();
-                    return;
-                }
-                wqf wqfVar = (wqf) arrayDeque.poll();
-                SparseArray sparseArray = dnfVar.e;
-                int i = wqfVar.a;
-                sparseArray.put(i, wqfVar);
-                ((ScheduledExecutorService) dnfVar.f.c).schedule(new ww4((Object) dnfVar, (Object) wqfVar, (byte) 22), 30L, TimeUnit.SECONDS);
-                if (Log.isLoggable("MessengerIpcClient", 3)) {
-                    Log.d("MessengerIpcClient", "Sending ".concat(String.valueOf(wqfVar)));
-                }
-                awf awfVar = dnfVar.f;
-                Messenger messenger = dnfVar.b;
-                byte b = wqfVar.c;
-                Message obtain = Message.obtain();
-                obtain.what = b;
-                obtain.arg1 = i;
-                obtain.replyTo = messenger;
-                Bundle bundle = new Bundle();
-                bundle.putBoolean("oneWay", wqfVar.a());
-                bundle.putString("pkg", ((Context) awfVar.b).getPackageName());
-                bundle.putBundle("data", wqfVar.d);
-                obtain.setData(bundle);
-                try {
-                    sgc sgcVar = dnfVar.c;
-                    Messenger messenger2 = (Messenger) sgcVar.b;
-                    if (messenger2 != null) {
-                        messenger2.send(obtain);
-                    } else {
-                        b3e b3eVar = (b3e) sgcVar.c;
-                        if (b3eVar == null) {
-                            throw new IllegalStateException("Both messengers are null");
-                        }
-                        b3eVar.a.send(obtain);
-                    }
-                } catch (RemoteException e) {
-                    dnfVar.b(e.getMessage());
-                }
-            }
-        }
+    @Override // ihf
+    public final void a(sff sffVar, sff sffVar2) {
+        this.b.lazySet(sffVar, sffVar2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                dnf dnfVar = this.b;
-                synchronized (dnfVar) {
-                    if (dnfVar.a == 1) {
-                        dnfVar.b("Timed out while binding");
-                    }
-                }
-                return;
-            case 1:
-                a();
-                return;
-            default:
-                this.b.b("Service disconnected");
-                return;
-        }
+    @Override // ihf
+    public final void b(sff sffVar, Thread thread) {
+        this.a.lazySet(sffVar, thread);
+    }
+
+    @Override // ihf
+    public final boolean c(skf skfVar, ase aseVar, ase aseVar2) {
+        return cjf.a(this.d, skfVar, aseVar, aseVar2);
+    }
+
+    @Override // ihf
+    public final boolean d(skf skfVar, Object obj, Object obj2) {
+        return cjf.a(this.e, skfVar, obj, obj2);
+    }
+
+    @Override // ihf
+    public final boolean e(skf skfVar, sff sffVar, sff sffVar2) {
+        return cjf.a(this.c, skfVar, sffVar, sffVar2);
     }
 }

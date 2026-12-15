@@ -1,352 +1,329 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
+import android.animation.ObjectAnimator;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.media.AudioManager;
+import android.os.SystemClock;
 import android.view.View;
-import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.CheckBoxBase;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.utils.twidget.z;
+import org.webrtc.VideoSource;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class kc8 extends dg9 {
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ rc8 e;
+public final /* synthetic */ class kc8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public kc8(rc8 rc8Var, Context context, int i) {
-        this.e = rc8Var;
-        this.c = context;
-        this.d = i;
+    public /* synthetic */ kc8(u89 u89Var, IOException iOException, boolean z) {
+        this.a = (byte) 17;
+        this.c = u89Var;
+        this.b = z;
     }
 
-    @Override // dg9
-    public final boolean D(fh9 fh9Var) {
-        int i = fh9Var.f;
-        return i == 3 || i == 6 || i == 8 || i == 12;
-    }
-
-    @Override // jg9
-    public final int b() {
-        return this.e.l0;
-    }
-
-    @Override // jg9
-    public final int d(int i) {
-        rc8 rc8Var = this.e;
-        if (i == rc8Var.S || i == rc8Var.h0 || i == rc8Var.U || i == rc8Var.a0) {
-            return 2;
-        }
-        if (i == rc8Var.R) {
-            return 1;
-        }
-        if (i == rc8Var.T) {
-            return 3;
-        }
-        if (i == rc8Var.V) {
-            return 5;
-        }
-        if (i == rc8Var.W) {
-            return 6;
-        }
-        if (i == rc8Var.i0) {
-            return 10;
-        }
-        if (i == rc8Var.j0) {
-            return 11;
-        }
-        if (i == rc8Var.b0) {
-            return 7;
-        }
-        if (i >= rc8Var.c0 && i < rc8Var.d0) {
-            return rc8Var.L == null ? 8 : 12;
-        }
-        if (i < rc8Var.e0 || i >= rc8Var.f0) {
-            return (i == rc8Var.l0 - 1 || i == rc8Var.k0) ? 4 : 2;
-        }
-        return 9;
-    }
-
-    @Override // jg9
-    public final void t(fh9 fh9Var, int i) {
-        String M0;
-        TLRPC.TL_peerColorCollectible tL_peerColorCollectible;
-        int i2;
-        TLRPC.TL_peerColorCollectible tL_peerColorCollectible2;
-        View view = fh9Var.a;
-        rc8 rc8Var = this.e;
-        HashMap hashMap = rc8Var.N;
-        ArrayList arrayList = rc8Var.m0;
-        yc8 yc8Var = rc8Var.q0;
-        ArrayList arrayList2 = rc8Var.M;
-        int d = d(i);
-        boolean z = this.d;
-        int i3 = 1;
-        r11 = true;
-        boolean z2 = true;
-        byte b = 0;
-        switch (d) {
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x006a, code lost:
+    
+        if (r10 >= 2) goto L31;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        CheckBoxBase checkBoxBase;
+        CheckBoxBase[] checkBoxBaseArr;
+        CheckBoxBase checkBoxBase2;
+        boolean z = true;
+        switch (this.a) {
+            case 0:
+                ((mc8) this.c).e.q0.J.E(1 - (this.b ? 1 : 0));
+                break;
             case 1:
-                gzb.h(eyb.X5, yc8Var.getResourceProvider(), view);
-                ((uc8) view).updateColors();
+                PhotoViewer photoViewer = (PhotoViewer) this.c;
+                boolean z2 = this.b;
+                Drawable[] drawableArr = PhotoViewer.f9;
+                if (!z2) {
+                    photoViewer.W0.setVisibility(8);
+                    break;
+                }
                 break;
             case 2:
-                ovb ovbVar = (ovb) view;
-                ovbVar.setFixedSize(0);
-                if (i != rc8Var.S) {
-                    if (i != rc8Var.a0) {
-                        if (i == rc8Var.h0) {
-                            ovbVar.setText(ii6.M0(2131743298, null));
-                            break;
-                        }
-                    } else {
-                        ovbVar.setText("");
-                        ovbVar.setFixedSize(12);
-                        break;
-                    }
-                } else {
-                    if (z) {
-                        M0 = ii6.M0(yc8Var.a ? 2131752402 : 2131743310, null);
-                    } else {
-                        M0 = ii6.M0(yc8Var.a ? 2131752286 : 2131743292, null);
-                    }
-                    ovbVar.setText(bm.G2(bm.Q2(M0, -1, 0, new ic8(this, z ? 1 : 0), null), true));
-                    break;
-                }
+                ProfileActivity profileActivity = (ProfileActivity) this.c;
+                boolean z3 = this.b;
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.k4(z3, true);
                 break;
             case 3:
-                ((qc8) view).updateColors();
-                break;
-            case 6:
-                yub yubVar = (yub) view;
-                yubVar.updateColors();
-                gzb.h(eyb.X5, yc8Var.getResourceProvider(), yubVar);
-                yubVar.updateColors();
-                if (i == rc8Var.W) {
-                    yubVar.k(ii6.M0(yc8Var.a ? 2131752288 : 2131743295, null), false);
-                    break;
-                }
-                break;
-            case 7:
-                wl5 wl5Var = (wl5) view;
-                if (i == rc8Var.b0) {
-                    wl5Var.c(ii6.M0(2131743299, null), false);
-                }
-                gzb.h(eyb.X5, yc8Var.getResourceProvider(), wl5Var);
-                break;
-            case 8:
-                ec8 ec8Var = (ec8) view;
-                int i4 = i - rc8Var.c0;
-                if (i4 >= 0 && i4 < arrayList.size()) {
-                    TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) arrayList.get(i4);
-                    ec8Var.a(i4, tL_starGiftUnique);
-                    TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = rc8Var.r;
-                    ec8Var.b((tL_emojiStatusCollectible != null && tL_emojiStatusCollectible.collectible_id == tL_starGiftUnique.id) || ((tL_peerColorCollectible = rc8Var.s) != null && tL_peerColorCollectible.collectible_id == tL_starGiftUnique.id), false);
-                    ec8Var.d.invalidate();
-                    break;
-                }
-                break;
-            case 10:
-                rc8Var.G = view;
-                xc8 xc8Var = rc8Var.F;
-                arrayList2.clear();
-                hashMap.clear();
-                i2 = ((e) yc8Var).currentAccount;
-                ArrayList arrayList3 = e7b.v(i2, false).I;
-                arrayList2.add(ii6.M0(2131749883, null));
-                int i5 = 0;
-                int i6 = 0;
-                while (i5 < arrayList3.size()) {
-                    TL_stars.StarGift starGift = (TL_stars.StarGift) arrayList3.get(i5);
-                    if ((!z || (z == i3 && starGift.peer_color_available)) && starGift.availability_resale > 0) {
-                        if (rc8Var.L == starGift) {
-                            i6 = arrayList2.size();
-                        }
-                        hashMap.put(Integer.valueOf(arrayList2.size()), starGift);
-                        TextPaint textPaint = new TextPaint(i3);
-                        textPaint.setTextSize(bm.M(14.0f));
-                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x ");
-                        bn bnVar = new bn(starGift.getDocument(), textPaint.getFontMetricsInt());
-                        bnVar.size = bm.M(14.0f);
-                        spannableStringBuilder.setSpan(bnVar, 0, 1, 33);
-                        spannableStringBuilder.append(starGift.title);
-                        arrayList2.add(spannableStringBuilder);
-                    }
-                    i5++;
-                    i3 = 1;
-                }
-                jc8 jc8Var = new jc8(this, b);
-                ArrayList arrayList4 = xc8Var.f;
-                boolean z3 = xc8Var.L == 0;
-                xc8Var.L = 0;
-                xc8Var.h = jc8Var;
-                arrayList4.clear();
-                arrayList4.addAll(arrayList2);
-                xc8Var.c.f();
-                xc8Var.a(i6, z3);
-                rc8Var.l(xc8Var);
-                view.post(new gc8(rc8Var, (byte) 2));
-                break;
-            case 11:
-                ((pc8) view).updateColors();
-                break;
-            case 12:
-                k35 k35Var = (k35) view;
-                int i7 = i - rc8Var.c0;
-                if (rc8Var.K != null && i7 >= 0 && i7 < arrayList.size()) {
-                    TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) arrayList.get(i7);
-                    k35Var.h(tL_starGiftUnique2, false, false, false, true, false);
-                    TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible2 = rc8Var.r;
-                    if ((tL_emojiStatusCollectible2 == null || tL_emojiStatusCollectible2.collectible_id != tL_starGiftUnique2.id) && ((tL_peerColorCollectible2 = rc8Var.s) == null || tL_peerColorCollectible2.collectible_id != tL_starGiftUnique2.id)) {
-                        z2 = false;
-                    }
-                    k35Var.f(z2, false);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        int i2;
-        ayb aybVar;
-        View view;
-        ayb aybVar2;
-        ayb aybVar3;
-        ayb aybVar4;
-        int i3;
-        ayb aybVar5;
-        rc8 rc8Var = this.e;
-        yc8 yc8Var = rc8Var.q0;
-        byte b = 1;
-        switch (i) {
-            case 1:
-                Context context = rc8Var.getContext();
-                i2 = ((e) yc8Var).currentAccount;
-                aybVar = ((e) yc8Var).resourceProvider;
-                uc8 uc8Var = new uc8(this.d ? 1 : 0, i2, aybVar, context);
-                rc8Var.f = uc8Var;
-                gzb.h(eyb.X5, yc8Var.getResourceProvider(), uc8Var);
-                uc8Var.a(rc8Var.h, false);
-                uc8Var.setOnColorClick(new jc8(this, b));
-                view = uc8Var;
-                break;
-            case 2:
-            default:
-                view = new ovb(rc8Var.getContext(), yc8Var.getResourceProvider());
-                break;
-            case 3:
-                qc8 qc8Var = new qc8(rc8Var, rc8Var.getContext());
-                rc8Var.E = qc8Var;
-                qc8Var.b(false);
-                view = qc8Var;
+                ((FrameLayout) this.c).setVisibility(this.b ? 4 : 0);
                 break;
             case 4:
-                View n82Var = new n82(rc8Var.getContext(), (byte) 18);
-                n82Var.setTag(-33024);
-                view = n82Var;
+                v11.u(((b19) this.c).f.getParentActivity(), ki6.M0(this.b ? 2131746346 : 2131746348, null));
                 break;
             case 5:
-                View view2 = new View(rc8Var.getContext());
-                view2.setTag(-33024);
-                view = view2;
+                bt9 bt9Var = (bt9) this.c;
+                gu9 gu9Var = bt9Var.a;
+                boolean z4 = !this.b;
+                TLObject tLObject = bt9Var.H;
+                if (tLObject instanceof TL_iv.PageListItem) {
+                    ((TL_iv.PageListItem) tLObject).checked = z4;
+                } else if (tLObject instanceof TL_iv.PageListOrderedItem) {
+                    ((TL_iv.PageListOrderedItem) tLObject).checked = z4;
+                }
+                View view = gu9Var.Q;
+                if (view != null) {
+                    bt9Var.r.a = view;
+                }
+                bt9Var.r.f(-1, z4, true);
+                View view2 = gu9Var.Q;
+                if (view2 != null) {
+                    view2.invalidate();
+                    break;
+                }
                 break;
             case 6:
-                View yubVar = new yub(rc8Var.getContext(), yc8Var.getResourceProvider());
-                gzb.h(eyb.X5, yc8Var.getResourceProvider(), yubVar);
-                view = yubVar;
+                ((mv9) this.c).r0(this.b ? "shown after a change away" : "shown, height differs", false);
                 break;
             case 7:
-                Context context2 = rc8Var.getContext();
-                aybVar2 = ((e) yc8Var).resourceProvider;
-                View wl5Var = new wl5(context2, aybVar2);
-                gzb.h(eyb.X5, yc8Var.getResourceProvider(), wl5Var);
-                view = wl5Var;
+                pw9 pw9Var = (pw9) this.c;
+                boolean z5 = this.b;
+                pw9Var.O = z5;
+                pw9Var.P = pw9Var.F();
+                pw9Var.Q = 0;
+                pw9Var.R = 0;
+                pw9Var.j.b("torch requested: enabled=" + z5 + ", available=" + pw9Var.F() + ", cameraId=" + pw9Var.o + ", facing=" + pw9Var.F);
+                pw9Var.a();
                 break;
             case 8:
-                Context context3 = rc8Var.getContext();
-                aybVar3 = ((e) yc8Var).resourceProvider;
-                View ec8Var = new ec8(aybVar3, context3, false);
-                ec8Var.setTag(-33024);
-                view = ec8Var;
+                e0a e0aVar = (e0a) this.c;
+                e0aVar.P.X = this.b ? 1.0f : 0.0f;
+                e0aVar.L = true;
+                e0aVar.requestLayout();
                 break;
             case 9:
-                Context context4 = this.c;
-                aybVar4 = ((e) yc8Var).resourceProvider;
-                ro4 ro4Var = new ro4(context4, aybVar4);
-                ro4Var.setIsSingleCell(true);
-                ro4Var.setViewType(35);
-                ro4Var.setTag(-33024);
-                view = ro4Var;
+                r0a r0aVar = (r0a) this.c;
+                boolean z6 = this.b;
+                g11 g11Var = r0aVar.e;
+                boolean z7 = !z6;
+                g11Var.getClass();
+                g11Var.y = z7;
                 break;
             case 10:
-                View n82Var2 = new n82(rc8Var.getContext(), (byte) 19);
-                n82Var2.setTag(-33024);
-                view = n82Var2;
+                ((a5a) this.c).H.presentFragment(new PremiumPreviewFragment(0, this.b ? "upload_speed" : "download_speed"));
                 break;
             case 11:
-                view = new pc8(rc8Var, rc8Var.getContext());
+                jba jbaVar = (jba) this.c;
+                if (!this.b) {
+                    jbaVar.setVisibility(8);
+                    break;
+                }
                 break;
             case 12:
-                Context context5 = rc8Var.getContext();
-                i3 = ((e) yc8Var).currentAccount;
-                aybVar5 = ((e) yc8Var).resourceProvider;
-                View k35Var = new k35(i3, aybVar5, context5);
-                k35Var.setTag(-33024);
-                view = k35Var;
+                pwa pwaVar = (pwa) this.c;
+                boolean z8 = this.b;
+                ArrayList arrayList = pwaVar.r;
+                owa owaVar = pwaVar.n;
+                if (owaVar != null) {
+                    owaVar.M(pwaVar.f, z8);
+                }
+                while (r7 < arrayList.size()) {
+                    ((owa) arrayList.get(r7)).M(pwaVar.f, z8);
+                    r7++;
+                }
+                break;
+            case 13:
+                qwa qwaVar = (qwa) this.c;
+                boolean z9 = this.b;
+                ArrayList arrayList2 = qwaVar.r;
+                owa owaVar2 = qwaVar.n;
+                if (owaVar2 != null) {
+                    owaVar2.M(qwaVar.W, z9);
+                }
+                while (r7 < arrayList2.size()) {
+                    ((owa) arrayList2.get(r7)).M(qwaVar.W, z9);
+                    r7++;
+                }
+                break;
+            case 14:
+                a1b a1bVar = (a1b) this.c;
+                if (!this.b) {
+                    a1bVar.h2.setVisibility(8);
+                    break;
+                }
+                break;
+            case 15:
+                v4b v4bVar = (v4b) this.c;
+                v4bVar.r2(v4bVar.h3, bm.V2(ki6.a0(null, null, this.b ? 2131750375 : 2131750372, v4bVar.o1())), true);
+                break;
+            case 16:
+                c3b c3bVar = (c3b) this.c;
+                boolean z10 = this.b;
+                v4b v4bVar2 = c3bVar.W;
+                TL_stars.SavedStarGift t1 = v4bVar2.t1(z10);
+                if (t1 != null) {
+                    v4bVar2.Z2 = true;
+                    v4bVar2.j2(t1, v4bVar2.A2);
+                } else {
+                    TL_stars.TL_starGiftUnique u1 = v4bVar2.u1(z10);
+                    if (u1 != null) {
+                        v4bVar2.Z2 = true;
+                        v4bVar2.i2(u1.slug, u1, v4bVar2.A2);
+                    }
+                }
+                v4bVar2.P2 = -1;
+                e41 e41Var = e41.x;
+                if (e41Var != null) {
+                    e41Var.c(0L, false);
+                    break;
+                }
+                break;
+            case 17:
+                u89 u89Var = (u89) this.c;
+                boolean z11 = this.b;
+                pd3 pd3Var = ((jcb) u89Var.b).e;
+                pd3Var.getClass();
+                gn5 gn5Var = (gn5) pd3Var.b;
+                o7f.p(gn5Var.k);
+                if (z11 && gn5Var.m == null) {
+                    gn5Var.f();
+                    break;
+                }
+                break;
+            case 18:
+                dlb dlbVar = (dlb) this.c;
+                if (!this.b) {
+                    dlbVar.f2.k1.setVisibility(8);
+                    break;
+                }
+                break;
+            case 19:
+                w3c w3cVar = (w3c) this.c;
+                boolean z12 = this.b;
+                bm.f3(new p3c(w3cVar, r6 ? (byte) 1 : (byte) 0));
+                yd2 yd2Var = w3cVar.L;
+                if (yd2Var != null) {
+                    yd2Var.setVisibility(0);
+                    if (!z12) {
+                        yd2 yd2Var2 = w3cVar.L;
+                        int e2 = yd2Var2.e2(w3cVar.P);
+                        u3c u3cVar = w3cVar.J;
+                        CheckBoxBase[] checkBoxBaseArr2 = yd2Var2.k7;
+                        if (checkBoxBaseArr2 != null && e2 >= 0 && e2 < checkBoxBaseArr2.length && (checkBoxBase = checkBoxBaseArr2[e2]) != null && u3cVar != null && (checkBoxBaseArr = u3cVar.k7) != null && e2 >= 0 && e2 < checkBoxBaseArr.length && (checkBoxBase2 = checkBoxBaseArr[e2]) != null) {
+                            ObjectAnimator objectAnimator = checkBoxBase.p;
+                            if (objectAnimator != null) {
+                                objectAnimator.cancel();
+                                checkBoxBase.p = null;
+                            }
+                            checkBoxBase.setProgress(checkBoxBase2.getProgress());
+                            checkBoxBase.f(-1, checkBoxBase2.q, true);
+                        }
+                    }
+                    yd2 yd2Var3 = w3cVar.L;
+                    yd2Var3.f6 = -1;
+                    yd2Var3.invalidate();
+                }
+                zu1 zu1Var = w3cVar.d0;
+                if (zu1Var != null) {
+                    bm.f3(zu1Var);
+                    w3cVar.d0 = null;
+                    break;
+                }
+                break;
+            case 20:
+                ((vmc) this.c).a(null, Boolean.valueOf(this.b));
+                break;
+            case 21:
+                ((vjc) this.c).Q(this.b);
+                break;
+            case 22:
+                ((VideoCapturerDevice) this.c).lambda$new$0(this.b);
+                break;
+            case 23:
+                ((VideoSource) this.c).lambda$setIsScreencast$1(this.b);
+                break;
+            case 24:
+                ((VoIPService) this.c).lambda$startGroupCall$30(this.b);
+                break;
+            case 25:
+                ((AudioManager) this.c).setSpeakerphoneOn(this.b);
+                break;
+            case 26:
+                ((View) this.c).setVisibility(this.b ? 0 : 8);
+                break;
+            default:
+                z zVar = (z) this.c;
+                boolean z13 = this.b;
+                if (!zVar.A && zVar.v != 0) {
+                    zVar.v = 0L;
+                    zVar.o.set(false);
+                    zVar.U = "Widget engine stopped";
+                    xbd xbdVar = zVar.R;
+                    if (xbdVar != null) {
+                        if (!z13) {
+                            long elapsedRealtime = SystemClock.elapsedRealtime();
+                            if (elapsedRealtime - xbdVar.C > 60000) {
+                                xbdVar.C = elapsedRealtime;
+                                xbdVar.B = 0;
+                            }
+                            if (xbdVar.n) {
+                                int i = xbdVar.B;
+                                xbdVar.B = i + 1;
+                                break;
+                            }
+                            z = false;
+                            xbdVar.n();
+                            if (xbdVar.d != null) {
+                                cff.j(xbdVar, z);
+                            } else if (z) {
+                                xbdVar.a();
+                            }
+                            if (!z) {
+                                xbdVar.g("Widget engine stopped");
+                                break;
+                            }
+                        } else {
+                            if (xbdVar.n && xbdVar.m && !xbdVar.o) {
+                                r7 = 1;
+                            }
+                            xbdVar.n();
+                            if (r7 != 0) {
+                                if (xbdVar.d == null) {
+                                    xbdVar.a();
+                                    break;
+                                } else {
+                                    cff.j(xbdVar, true);
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
                 break;
         }
-        return new of9(view);
     }
 
-    @Override // jg9
-    public final void y(fh9 fh9Var) {
-        TLRPC.TL_peerColorCollectible tL_peerColorCollectible;
-        TLRPC.TL_peerColorCollectible tL_peerColorCollectible2;
-        rc8 rc8Var = this.e;
-        ArrayList arrayList = rc8Var.m0;
-        int i = fh9Var.f;
-        View view = fh9Var.a;
-        if (i == 10) {
-            rc8Var.G = view;
-            view.post(new gc8(rc8Var, (byte) 2));
-            return;
-        }
-        boolean z = true;
-        if (i == 8) {
-            ec8 ec8Var = (ec8) view;
-            int b = fh9Var.b() - rc8Var.c0;
-            if (b < 0 || b >= arrayList.size()) {
-                return;
-            }
-            TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) arrayList.get(b);
-            ec8Var.a(b, tL_starGiftUnique);
-            TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = rc8Var.r;
-            if ((tL_emojiStatusCollectible == null || tL_emojiStatusCollectible.collectible_id != tL_starGiftUnique.id) && ((tL_peerColorCollectible2 = rc8Var.s) == null || tL_peerColorCollectible2.collectible_id != tL_starGiftUnique.id)) {
-                z = false;
-            }
-            ec8Var.b(z, false);
-            return;
-        }
-        if (i == 12) {
-            k35 k35Var = (k35) view;
-            int b2 = fh9Var.b() - rc8Var.c0;
-            if (rc8Var.K == null || b2 < 0 || b2 >= arrayList.size()) {
-                return;
-            }
-            TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) arrayList.get(b2);
-            k35Var.h(tL_starGiftUnique2, false, false, false, true, false);
-            TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible2 = rc8Var.r;
-            if ((tL_emojiStatusCollectible2 == null || tL_emojiStatusCollectible2.collectible_id != tL_starGiftUnique2.id) && ((tL_peerColorCollectible = rc8Var.s) == null || tL_peerColorCollectible.collectible_id != tL_starGiftUnique2.id)) {
-                z = false;
-            }
-            k35Var.f(z, false);
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ kc8(mc8 mc8Var, int i) {
+        this.a = (byte) 0;
+        this.c = mc8Var;
+        this.b = i;
+    }
+
+    public /* synthetic */ kc8(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 }

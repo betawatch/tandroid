@@ -7,15 +7,15 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public class EmojiCompatInitializer implements cw5 {
-    @Override // cw5
+public class EmojiCompatInitializer implements ew5 {
+    @Override // ew5
     public final List a() {
         return Collections.singletonList(ProcessLifecycleInitializer.class);
     }
 
-    @Override // cw5
+    @Override // ew5
     public final Object b(Context context) {
         ur4 ur4Var = new ur4(new b53(context, (byte) 2));
         ur4Var.b = true;
@@ -32,15 +32,15 @@ public class EmojiCompatInitializer implements cw5 {
 
     public final void c(Context context) {
         Object obj;
-        w37 O = w37.O(context);
+        y37 O = y37.O(context);
         O.getClass();
-        synchronized (w37.h) {
+        synchronized (y37.h) {
             obj = ((HashMap) O.b).get(ProcessLifecycleInitializer.class);
             if (obj == null) {
                 obj = O.C(ProcessLifecycleInitializer.class, new HashSet());
             }
         }
-        aa6 m = ((y96) obj).m();
+        ca6 m = ((aa6) obj).m();
         m.a(new j04(this, m));
     }
 }

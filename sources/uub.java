@@ -1,41 +1,47 @@
 // default package
 
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class uub extends FrameLayout {
-    public TextView a;
-    public tub b;
-    public TLRPC.TL_help_termsOfService c;
-    public int d;
+public final /* synthetic */ class uub implements vd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wub b;
 
-    public final void a() {
-        tub tubVar = this.b;
-        int i = this.d;
-        h86 h86Var = (h86) tubVar;
-        h86Var.getClass();
-        glc.h(i).a0 = null;
-        byte b = 0;
-        glc.h(i).u(false);
-        LaunchActivity launchActivity = h86Var.a;
-        ArrayList arrayList = launchActivity.e0;
-        if (!arrayList.isEmpty()) {
-            ((e) o40.h(1, arrayList)).onResume();
-        }
-        launchActivity.B0.animate().alpha(0.0f).setDuration(150L).setInterpolator(bm.G).withEndAction(new g86(h86Var, b)).start();
-        TLRPC.TL_help_acceptTermsOfService tL_help_acceptTermsOfService = new TLRPC.TL_help_acceptTermsOfService();
-        tL_help_acceptTermsOfService.id = this.c.id;
-        ConnectionsManager.getInstance(this.d).sendRequest(tL_help_acceptTermsOfService, new eh2(b));
+    public /* synthetic */ uub(wub wubVar, byte b) {
+        this.a = b;
+        this.b = wubVar;
     }
 
-    public void setDelegate(tub tubVar) {
-        this.b = tubVar;
+    @Override // vd
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        wub wubVar = this.b;
+        switch (b) {
+            case 0:
+                wubVar.a();
+                break;
+            case 1:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wubVar.getContext());
+                String M0 = ki6.M0(2131743534, null);
+                de deVar2 = alertDialog$Builder.a;
+                deVar2.U = M0;
+                deVar2.S = ki6.M0(R.string.AppName, null);
+                alertDialog$Builder.j(ki6.M0(2131751611, null), new uub(wubVar, (byte) 2));
+                alertDialog$Builder.g(ki6.M0(2131752564, null), null);
+                alertDialog$Builder.o();
+                break;
+            default:
+                de deVar3 = new de(3, null, wubVar.getContext());
+                deVar3.j0 = false;
+                TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
+                deleteaccount.reason = "Decline ToS update";
+                ConnectionsManager.getInstance(wubVar.d).sendRequest(deleteaccount, new w2b(wubVar, deVar3, (byte) 11));
+                deVar3.show();
+                break;
+        }
     }
 }

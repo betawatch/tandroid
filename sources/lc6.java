@@ -1,49 +1,71 @@
 // default package
 
-import android.content.Context;
 import android.text.Editable;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class lc6 extends ax3 {
-    public boolean F;
-    public final /* synthetic */ nc6 G;
+public final class lc6 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pc6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lc6(nc6 nc6Var, Context context, String str, ayb aybVar) {
-        super(context, str, false, false, -1, aybVar);
-        this.G = nc6Var;
+    public /* synthetic */ lc6(pc6 pc6Var, byte b) {
+        this.a = b;
+        this.b = pc6Var;
     }
 
-    @Override // ax3
-    public final void b(Editable editable) {
-        int i;
-        if (this.F) {
-            return;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        pc6 pc6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!pc6Var.O) {
+                    if (editable.toString().equals("0")) {
+                        pc6Var.G.setText("");
+                        break;
+                    } else {
+                        try {
+                            int parseInt = Integer.parseInt(editable.toString());
+                            if (parseInt <= 100000) {
+                                pc6Var.c0(parseInt);
+                                break;
+                            } else {
+                                pc6Var.d0();
+                                break;
+                            }
+                        } catch (NumberFormatException unused) {
+                            pc6Var.d0();
+                            return;
+                        }
+                    }
+                }
+                break;
+            default:
+                ry3.l(editable, pc6Var.L.getPaint().getFontMetricsInt(), false);
+                break;
         }
-        if (TextUtils.isEmpty(editable)) {
-            this.G.s.setText("");
-            return;
-        }
-        try {
-            long parseLong = Long.parseLong(editable.toString());
-            if (parseLong > this.G.getMessagesController().n4.I2.f()) {
-                this.F = true;
-                parseLong = this.G.getMessagesController().n4.I2.f();
-                setText(Long.toString(parseLong));
-                this.F = false;
-            }
-            nc6 nc6Var = this.G;
-            TextView textView = nc6Var.s;
-            int i2 = nc6Var.getConnectionsManager().isTestBackend() ? 2131745792 : 2131745795;
-            mj0 h = mj0.h();
-            i = ((e) this.G).currentAccount;
-            textView.setText(ii6.a0(null, null, i2, h.e((long) ((parseLong / 1000.0d) * mj7.s1(i).n4.B3.i), "USD")));
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

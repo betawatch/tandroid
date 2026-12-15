@@ -1,47 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class rpe extends iqe {
-    public final int d;
-    public final int e;
+public final class rpe extends puf {
+    private static final rpe zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private int zzi;
+    private int zzj;
+    private int zzk;
+    private int zzl;
+    private int zzm;
+    private int zzn;
+    private int zzo;
+    private boolean zzp;
 
-    public rpe(byte[] bArr, int i, int i2) {
-        super(bArr);
-        iqe.n(i, i + i2, bArr.length);
-        this.d = i;
-        this.e = i2;
+    static {
+        rpe rpeVar = new rpe();
+        zzb = rpeVar;
+        puf.e(rpe.class, rpeVar);
     }
 
-    @Override // iqe
-    public final byte h(int i) {
-        int i2 = this.e;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.d + i];
+    @Override // puf
+    public final Object h(int i, puf pufVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(qs9.j(i, "Index < 0: "));
+        if (i2 == 2) {
+            return new mwf(zzb, "\u0001\f\u0000\u0001\u0001\f\f\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007᠌\u0006\b᠌\u0007\tင\b\nင\t\u000bင\n\fဇ\u000b", new Object[]{"zzd", "zze", "zzf", "zzg", cif.h, "zzh", ilf.h, "zzi", yle.e, "zzj", ytf.f, "zzk", wuf.n, "zzl", kn7.f, "zzm", "zzn", "zzo", "zzp"});
         }
-        throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // iqe
-    public final byte i(int i) {
-        return this.b[this.d + i];
-    }
-
-    @Override // iqe
-    public final int j() {
-        return this.d;
-    }
-
-    @Override // iqe
-    public final int k() {
-        return this.e;
-    }
-
-    @Override // iqe
-    public final void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.d, bArr, 0, i);
+        if (i2 == 3) {
+            return new rpe();
+        }
+        if (i2 == 4) {
+            return new poe(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

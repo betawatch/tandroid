@@ -4,7 +4,7 @@ import android.text.TextUtils;
 import j$.util.Objects;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class yf3 extends fg3 implements Comparable {
     public final boolean E;
@@ -41,8 +41,8 @@ public final class yf3 extends fg3 implements Comparable {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public yf3(int i, bcc bccVar, int i2, cg3 cg3Var, int i3, boolean z, wf3 wf3Var, int i4) {
-        super(i, bccVar, i2);
+    public yf3(int i, dcc dccVar, int i2, cg3 cg3Var, int i3, boolean z, wf3 wf3Var, int i4) {
+        super(i, dccVar, i2);
         int i5;
         int i6;
         boolean z2;
@@ -54,27 +54,27 @@ public final class yf3 extends fg3 implements Comparable {
         boolean z3;
         cg3 cg3Var2;
         boolean z4;
-        icc iccVar;
+        kcc kccVar;
         boolean z5;
         this.n = cg3Var;
         boolean z6 = cg3Var.z0;
-        ji9 ji9Var = cg3Var.v;
-        ji9 ji9Var2 = cg3Var.q;
+        li9 li9Var = cg3Var.v;
+        li9 li9Var2 = cg3Var.q;
         int i10 = z6 ? 24 : 16;
         byte b = 0;
         this.E = false;
         this.h = hg3.h(this.d.d);
-        this.r = e37.c(i3, false);
+        this.r = g37.c(i3, false);
         int i11 = 0;
         while (true) {
-            int i12 = ji9Var2.d;
+            int i12 = li9Var2.d;
             i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
             if (i11 >= i12) {
                 i6 = 0;
                 i11 = Integer.MAX_VALUE;
                 break;
             } else {
-                i6 = hg3.g(this.d, (String) ji9Var2.get(i11), false);
+                i6 = hg3.g(this.d, (String) li9Var2.get(i11), false);
                 if (i6 > 0) {
                     break;
                 } else {
@@ -134,7 +134,7 @@ public final class yf3 extends fg3 implements Comparable {
             int i17 = is4Var2.k;
             this.L = i17;
             this.f = (i17 != -1 || i17 <= cg3Var.u) && (i16 == -1 || i16 <= cg3Var.t) && wf3Var.apply(is4Var2);
-            I = pmc.I();
+            I = smc.I();
             i7 = 0;
             while (true) {
                 if (i7 >= I.length) {
@@ -151,9 +151,9 @@ public final class yf3 extends fg3 implements Comparable {
             this.H = i8;
             i9 = 0;
             while (true) {
-                if (i9 < ji9Var.d) {
+                if (i9 < li9Var.d) {
                     String str2 = this.d.t;
-                    if (str2 == null || !str2.equals(ji9Var.get(i9))) {
+                    if (str2 == null || !str2.equals(li9Var.get(i9))) {
                         i9++;
                     } else {
                         i5 = i9;
@@ -167,9 +167,9 @@ public final class yf3 extends fg3 implements Comparable {
             z3 = this.f;
             cg3Var2 = this.n;
             z4 = cg3Var2.B0;
-            iccVar = cg3Var2.w;
-            if (e37.c(i3, z4) && ((z3 || cg3Var2.y0) && (iccVar.a != 2 || hg3.j(cg3Var2, i3, is4Var)))) {
-                b = (e37.c(i3, false) || !z3 || is4Var.k == -1 || cg3Var2.G || cg3Var2.F || (!cg3Var2.C0 && z) || iccVar.a == 2 || (i3 & i10) == 0) ? (byte) 1 : (byte) 2;
+            kccVar = cg3Var2.w;
+            if (g37.c(i3, z4) && ((z3 || cg3Var2.y0) && (kccVar.a != 2 || hg3.j(cg3Var2, i3, is4Var)))) {
+                b = (g37.c(i3, false) || !z3 || is4Var.k == -1 || cg3Var2.G || cg3Var2.F || (!cg3Var2.C0 && z) || kccVar.a == 2 || (i3 & i10) == 0) ? (byte) 1 : (byte) 2;
             }
             this.e = b;
         }
@@ -181,7 +181,7 @@ public final class yf3 extends fg3 implements Comparable {
         int i172 = is4Var2.k;
         this.L = i172;
         this.f = (i172 != -1 || i172 <= cg3Var.u) && (i162 == -1 || i162 <= cg3Var.t) && wf3Var.apply(is4Var2);
-        I = pmc.I();
+        I = smc.I();
         i7 = 0;
         while (true) {
             if (i7 >= I.length) {
@@ -192,7 +192,7 @@ public final class yf3 extends fg3 implements Comparable {
         this.H = i8;
         i9 = 0;
         while (true) {
-            if (i9 < ji9Var.d) {
+            if (i9 < li9Var.d) {
             }
             i9++;
         }
@@ -203,9 +203,9 @@ public final class yf3 extends fg3 implements Comparable {
         z3 = this.f;
         cg3Var2 = this.n;
         z4 = cg3Var2.B0;
-        iccVar = cg3Var2.w;
-        if (e37.c(i3, z4)) {
-            if (e37.c(i3, false)) {
+        kccVar = cg3Var2.w;
+        if (g37.c(i3, z4)) {
+            if (g37.c(i3, false)) {
             }
         }
         this.e = b;
@@ -234,29 +234,29 @@ public final class yf3 extends fg3 implements Comparable {
     @Override // java.lang.Comparable
     /* renamed from: c, reason: merged with bridge method [inline-methods] */
     public final int compareTo(yf3 yf3Var) {
-        s28 s28Var;
-        s28 a;
+        v28 v28Var;
+        v28 a;
         boolean z = this.r;
         boolean z2 = this.f;
         if (z2 && z) {
             a = hg3.l;
-            s28Var = a;
+            v28Var = a;
         } else {
-            s28 s28Var2 = hg3.l;
-            s28Var = s28Var2;
-            a = s28Var2.a();
+            v28 v28Var2 = hg3.l;
+            v28Var = v28Var2;
+            a = v28Var2.a();
         }
         boolean z3 = yf3Var.r;
         int i = yf3Var.L;
         as2 c = as2.a.c(z, z3);
         Integer valueOf = Integer.valueOf(this.w);
         Integer valueOf2 = Integer.valueOf(yf3Var.w);
-        er7 er7Var = er7.c;
-        as2 b = c.b(valueOf, valueOf2, er7Var).a(this.s, yf3Var.s).a(this.x, yf3Var.x).b(Integer.valueOf(this.y), Integer.valueOf(yf3Var.y), er7Var).c(this.I, yf3Var.I).c(this.F, yf3Var.F).b(Integer.valueOf(this.G), Integer.valueOf(yf3Var.G), er7Var).a(this.H, yf3Var.H).c(z2, yf3Var.f).b(Integer.valueOf(this.M), Integer.valueOf(yf3Var.M), er7Var);
+        gr7 gr7Var = gr7.c;
+        as2 b = c.b(valueOf, valueOf2, gr7Var).a(this.s, yf3Var.s).a(this.x, yf3Var.x).b(Integer.valueOf(this.y), Integer.valueOf(yf3Var.y), gr7Var).c(this.I, yf3Var.I).c(this.F, yf3Var.F).b(Integer.valueOf(this.G), Integer.valueOf(yf3Var.G), gr7Var).a(this.H, yf3Var.H).c(z2, yf3Var.f).b(Integer.valueOf(this.M), Integer.valueOf(yf3Var.M), gr7Var);
         boolean z4 = this.n.F;
         int i2 = this.L;
         if (z4) {
-            b = b.b(Integer.valueOf(i2), Integer.valueOf(i), s28Var.a());
+            b = b.b(Integer.valueOf(i2), Integer.valueOf(i), v28Var.a());
         }
         as2 b2 = b.c(this.N, yf3Var.N).c(this.O, yf3Var.O).c(this.P, yf3Var.P).b(Integer.valueOf(this.J), Integer.valueOf(yf3Var.J), a).b(Integer.valueOf(this.K), Integer.valueOf(yf3Var.K), a);
         if (Objects.equals(this.h, yf3Var.h)) {

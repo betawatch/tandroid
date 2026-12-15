@@ -1,9 +1,22 @@
 // default package
 
-import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public interface ba7 {
-    void a(Canvas canvas);
+public final class ba7 {
+    Path a = new Path();
+    public final Rect b = new Rect();
+    public boolean c;
+    public boolean d;
+
+    public final boolean a(Rect rect, boolean z, boolean z2) {
+        Rect rect2 = this.b;
+        boolean z3 = (!rect2.isEmpty() && rect2.top == rect.top && rect2.bottom == rect.bottom && rect2.right == rect.right && rect2.left == rect.left && this.c == z2 && this.d == z && z2 && z) ? false : true;
+        this.c = z2;
+        this.d = z;
+        rect2.set(rect);
+        return z3;
+    }
 }

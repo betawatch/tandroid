@@ -1,32 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class y86 implements b69 {
-    public static final Object c = new Object();
-    public volatile Object a = c;
-    public volatile b69 b;
+import android.content.ComponentName;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
 
-    public y86(b69 b69Var) {
-        this.b = b69Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public enum y86 {
+    h("DefaultIcon", R.drawable.icon_background_sa, R.mipmap.icon_foreground_sa, 2131754222, false),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF39("VintageIcon", R.drawable.icon_6_background_sa, R.mipmap.icon_6_foreground_sa, 2131754218, false),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF59("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, 2131754224, false),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF79("PremiumIcon", R.drawable.icon_3_background_sa, R.mipmap.icon_3_foreground_sa, 2131754220, true),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF99("TurboIcon", R.drawable.icon_5_background_sa, R.mipmap.icon_5_foreground_sa, 2131754219, true),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF119("NoxIcon", R.mipmap.icon_2_background_sa, R.mipmap.icon_foreground_sa, 2131754221, true);
+
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public ComponentName f;
+
+    y86(String str, int i, int i2, int i3, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = z;
     }
 
-    @Override // b69
-    public final Object get() {
-        Object obj;
-        Object obj2 = this.a;
-        Object obj3 = c;
-        if (obj2 != obj3) {
-            return obj2;
+    public final ComponentName a(Context context) {
+        ComponentName componentName = this.f;
+        if (componentName != null) {
+            return componentName;
         }
-        synchronized (this) {
-            obj = this.a;
-            if (obj == obj3) {
-                obj = this.b.get();
-                this.a = obj;
-                this.b = null;
-            }
-        }
-        return obj;
+        ComponentName componentName2 = new ComponentName(context.getPackageName(), "org.telegram.messenger." + this.a);
+        this.f = componentName2;
+        return componentName2;
     }
 }

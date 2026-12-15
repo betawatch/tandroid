@@ -6,7 +6,7 @@ import android.widget.EditText;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cu0 implements View.OnFocusChangeListener {
     public final /* synthetic */ byte a;
@@ -69,115 +69,115 @@ public final /* synthetic */ class cu0 implements View.OnFocusChangeListener {
                 }
                 break;
             case 6:
-                lo6 lo6Var = ((yl6) obj).a0;
+                no6 no6Var = ((am6) obj).a0;
                 if (z) {
-                    lo6Var.c.setEditText((EditText) view);
-                    lo6Var.c.setDispatchBackWhenEmpty(true);
+                    no6Var.c.setEditText((EditText) view);
+                    no6Var.c.setDispatchBackWhenEmpty(true);
                     break;
                 }
                 break;
             case 7:
-                y28 y28Var = (y28) obj;
+                b38 b38Var = (b38) obj;
                 f = z ? 1.0f : 0.0f;
-                y28Var.b(f, f, true);
+                b38Var.b(f, f, true);
                 break;
             case 8:
-                y28 y28Var2 = ((gm6) obj).y;
+                b38 b38Var2 = ((im6) obj).y;
                 f = z ? 1.0f : 0.0f;
-                y28Var2.b(f, f, true);
+                b38Var2.b(f, f, true);
                 break;
             case 9:
-                y28 y28Var3 = ((nm6) obj).b;
+                b38 b38Var3 = ((pm6) obj).b;
                 f = z ? 1.0f : 0.0f;
-                y28Var3.b(f, f, true);
+                b38Var3.b(f, f, true);
                 break;
             case 10:
-                lo6 lo6Var2 = ((rm6) obj).E;
+                no6 no6Var2 = ((tm6) obj).E;
                 if (z) {
-                    lo6Var2.c.setEditText((EditText) view);
-                    lo6Var2.c.setDispatchBackWhenEmpty(true);
+                    no6Var2.c.setEditText((EditText) view);
+                    no6Var2.c.setDispatchBackWhenEmpty(true);
                     break;
                 }
                 break;
             case 11:
-                y28 y28Var4 = ((bn6) obj).a;
+                b38 b38Var4 = ((dn6) obj).a;
                 f = z ? 1.0f : 0.0f;
-                y28Var4.b(f, f, true);
+                b38Var4.b(f, f, true);
                 break;
             case 12:
-                lo6 lo6Var3 = ((pn6) obj).v0;
+                no6 no6Var3 = ((rn6) obj).v0;
                 if (z) {
-                    lo6Var3.c.setEditText((EditText) view);
-                    lo6Var3.c.setDispatchBackWhenEmpty(true);
+                    no6Var3.c.setEditText((EditText) view);
+                    no6Var3.c.setDispatchBackWhenEmpty(true);
                     break;
                 }
                 break;
             case 13:
-                y28 y28Var5 = ((ko6) obj).e;
+                b38 b38Var5 = ((mo6) obj).e;
                 f = z ? 1.0f : 0.0f;
-                y28Var5.b(f, f, true);
+                b38Var5.b(f, f, true);
                 break;
             case 14:
-                ((pd7) obj).k1.c(z, !TextUtils.isEmpty(r5.l1.getText()));
+                ((rd7) obj).k1.c(z, !TextUtils.isEmpty(r5.l1.getText()));
                 break;
             case 15:
-                nt7 nt7Var = (nt7) obj;
-                if (z && nt7Var.E != null) {
-                    nt7Var.R1(true);
-                    nt7Var.E.setCloseButtonVisible(true);
-                    if (!nt7Var.E.r.isFocused()) {
-                        nt7Var.E.r.requestFocus();
+                pt7 pt7Var = (pt7) obj;
+                if (z && pt7Var.E != null) {
+                    pt7Var.R1(true);
+                    pt7Var.E.setCloseButtonVisible(true);
+                    if (!pt7Var.E.r.isFocused()) {
+                        pt7Var.E.r.requestFocus();
                     }
-                    bm.H3(nt7Var.E.r);
+                    bm.H3(pt7Var.E.r);
                     break;
                 }
                 break;
             case 16:
-                y28 y28Var6 = ((PasscodeActivity) obj).f;
+                b38 b38Var6 = ((PasscodeActivity) obj).f;
                 f = z ? 1.0f : 0.0f;
-                y28Var6.b(f, f, true);
+                b38Var6.b(f, f, true);
                 break;
             case 17:
-                ((gv9) obj).o(z);
+                ((jv9) obj).o(z);
                 break;
             case 18:
-                ((gda) obj).h1.c(z, !TextUtils.isEmpty(r5.i1.getText()));
+                ((ida) obj).h1.c(z, !TextUtils.isEmpty(r5.i1.getText()));
                 break;
             case 19:
-                ovb ovbVar = ((h1c) obj).d;
+                qvb qvbVar = ((j1c) obj).d;
                 if (!z) {
-                    ovbVar.setText(bm.V2(ii6.M0(2131743741, null)));
+                    qvbVar.setText(bm.V2(ki6.M0(2131743741, null)));
                     break;
                 } else {
-                    ovbVar.setText(bm.V2(ii6.M0(2131743740, null)));
+                    qvbVar.setText(bm.V2(ki6.M0(2131743740, null)));
                     break;
                 }
             case 20:
-                vhc vhcVar = (vhc) obj;
+                xhc xhcVar = (xhc) obj;
                 if (z) {
-                    vhcVar.b0.setEditText((EditText) view);
-                    vhcVar.b0.setDispatchBackWhenEmpty(true);
+                    xhcVar.b0.setEditText((EditText) view);
+                    xhcVar.b0.setDispatchBackWhenEmpty(true);
                     break;
                 }
                 break;
             default:
-                y5d y5dVar = (y5d) obj;
+                a6d a6dVar = (a6d) obj;
                 if (z) {
-                    y5dVar.setError(false);
-                    y5dVar.e();
-                    String lowerCase = y5dVar.a.getText().toString().trim().toLowerCase();
+                    a6dVar.setError(false);
+                    a6dVar.e();
+                    String lowerCase = a6dVar.a.getText().toString().trim().toLowerCase();
                     if (lowerCase.isEmpty()) {
-                        y5dVar.a();
+                        a6dVar.a();
                     } else {
-                        y5dVar.f(lowerCase);
+                        a6dVar.f(lowerCase);
                     }
                 } else {
-                    y5dVar.a();
-                    if (!y5dVar.w && !y5dVar.b()) {
-                        y5dVar.setError(true);
+                    a6dVar.a();
+                    if (!a6dVar.w && !a6dVar.b()) {
+                        a6dVar.setError(true);
                     }
                 }
-                y5dVar.d();
+                a6dVar.d();
                 break;
         }
     }

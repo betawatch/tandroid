@@ -2,7 +2,7 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class s30 {
     public static final s30 e = new s30(-1, -1, -1);
@@ -15,7 +15,7 @@ public final class s30 {
         this.a = i;
         this.b = i2;
         this.c = i3;
-        this.d = pmc.N(i3) ? pmc.u(i3) * i2 : -1;
+        this.d = smc.N(i3) ? smc.u(i3) * i2 : -1;
     }
 
     public final boolean equals(Object obj) {

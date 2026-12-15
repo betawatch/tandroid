@@ -1,48 +1,76 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g1b implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ t4b b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class g1b implements cnc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v4b b;
 
-    public /* synthetic */ g1b(t4b t4bVar, long j, long j2, zmc zmcVar, long j3) {
-        this.b = t4bVar;
-        this.c = j;
-        this.d = j2;
-        this.f = zmcVar;
-        this.e = j3;
+    public /* synthetic */ g1b(v4b v4bVar, byte b) {
+        this.a = b;
+        this.b = v4bVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // cnc
+    public final void a(Object obj) {
+        TLRPC.Message message;
         byte b = this.a;
-        Object obj = this.f;
+        v4b v4bVar = this.b;
         switch (b) {
             case 0:
-                t4b t4bVar = this.b;
-                t4bVar.getClass();
-                bm.f3(new t1b(t4bVar, (de) obj, tLObject, this.c, this.d, this.e, tL_error));
+                ((Boolean) obj).booleanValue();
+                v4bVar.dismiss();
                 break;
+            case 1:
+                if (((Boolean) obj).booleanValue()) {
+                    v4bVar.M0 = true;
+                }
+                v4bVar.dismiss();
+                break;
+            case 2:
+                TL_stars.starGiftUpgradePreview stargiftupgradepreview = (TL_stars.starGiftUpgradePreview) obj;
+                if (stargiftupgradepreview != null) {
+                    v4bVar.m3 = stargiftupgradepreview.sample_attributes;
+                    v4bVar.n3 = stargiftupgradepreview.prices;
+                    v4bVar.o3 = stargiftupgradepreview.next_prices;
+                    v4bVar.b2();
+                    break;
+                } else {
+                    v4bVar.getClass();
+                    break;
+                }
             default:
-                bm.f3(new t1b(this.b, tLObject, this.c, this.d, (zmc) obj, tL_error, this.e));
+                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
+                v4bVar.H2 = false;
+                v4bVar.I2 = true;
+                if (savedStarGift != null) {
+                    v4bVar.k3 = Boolean.valueOf(savedStarGift.unsaved);
+                    db7 db7Var = v4bVar.B2;
+                    if (db7Var != null && (message = db7Var.k) != null) {
+                        TLRPC.MessageAction messageAction = message.action;
+                        if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                            TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+                            boolean z = tL_messageActionStarGiftUnique.saved;
+                            boolean z2 = !savedStarGift.unsaved;
+                            if (z != z2) {
+                                tL_messageActionStarGiftUnique.saved = z2;
+                            }
+                        } else if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+                            TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
+                            boolean z3 = tL_messageActionStarGift.saved;
+                            boolean z4 = !savedStarGift.unsaved;
+                            if (z3 != z4) {
+                                tL_messageActionStarGift.saved = z4;
+                            }
+                        }
+                        v4bVar.h2(db7Var, null);
+                        break;
+                    }
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ g1b(t4b t4bVar, de deVar, long j, long j2, long j3) {
-        this.b = t4bVar;
-        this.f = deVar;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
     }
 }

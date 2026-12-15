@@ -2,10 +2,10 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class rv1 extends u8f {
-    public bb7 a;
+public final class rv1 extends w8f {
+    public db7 a;
     public int b = 0;
     public boolean c = true;
     public int d = 0;
@@ -18,12 +18,12 @@ public final class rv1 extends u8f {
         this.h = gw1Var;
     }
 
-    @Override // u8f
+    @Override // w8f
     public final void a() {
-        bb7 bb7Var = this.a;
+        db7 db7Var = this.a;
         gw1 gw1Var = this.h;
         pu1 pu1Var = gw1Var.D0;
-        if (bb7Var != null) {
+        if (db7Var != null) {
             pu1Var.O();
             int indexOf = gw1Var.M6.indexOf(this.a) + gw1Var.D0.K;
             if (indexOf >= 0) {
@@ -39,7 +39,7 @@ public final class rv1 extends u8f {
         bm.f3(new hp1(this, (byte) 11));
     }
 
-    @Override // u8f
+    @Override // w8f
     public final void c() {
         gw1 gw1Var = this.h;
         gw1Var.ka = gw1Var.getNotificationCenter().p(gw1.Vd, gw1Var.ka, true);
@@ -49,7 +49,7 @@ public final class rv1 extends u8f {
         }
     }
 
-    @Override // u8f
+    @Override // w8f
     public final void d(View view) {
         if (view instanceof yd2) {
             yd2 yd2Var = (yd2) view;

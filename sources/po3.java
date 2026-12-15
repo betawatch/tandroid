@@ -6,7 +6,7 @@ import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class po3 implements GLSurfaceView.Renderer {
     public long a;
@@ -144,10 +144,10 @@ public final class po3 implements GLSurfaceView.Renderer {
         this.b = false;
         this.a = 0L;
         this.d.r = false;
-        xw4 xw4Var = this.d.a;
-        xw4Var.c = null;
+        zw4 zw4Var = this.d.a;
+        zw4Var.c = null;
         try {
-            xw4Var.onSurfaceCreated(gl10, eGLConfig);
+            zw4Var.onSurfaceCreated(gl10, eGLConfig);
         } catch (RuntimeException e) {
             cg4.g(e, true);
             this.d.r = true;

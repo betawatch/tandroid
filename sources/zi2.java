@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class zi2 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -280,10 +280,10 @@ public final class zi2 extends AnimatorListenerAdapter {
                 break;
             default:
                 super.onAnimationEnd(animator);
-                hx4 hx4Var = ((cx4) obj).b;
-                hx4Var.b.d = 0.0f;
-                hx4Var.e0 = null;
-                hx4Var.j(hx4Var.M);
+                jx4 jx4Var = ((ex4) obj).b;
+                jx4Var.b.d = 0.0f;
+                jx4Var.e0 = null;
+                jx4Var.j(jx4Var.M);
                 break;
         }
     }

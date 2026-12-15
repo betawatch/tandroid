@@ -1,30 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class dud extends wpd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public abstract class dud {
+    public static final yb4 a;
+    public static final yb4[] b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public dud(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        xif.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    static {
+        yb4 yb4Var = new yb4("sms_code_autofill", 2L);
+        yb4 yb4Var2 = new yb4("sms_code_browser", 2L);
+        yb4 yb4Var3 = new yb4("sms_retrieve", 1L);
+        a = yb4Var3;
+        b = new yb4[]{yb4Var, yb4Var2, yb4Var3, new yb4("user_consent", 3L)};
     }
 }

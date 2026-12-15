@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class sh2 implements uf2 {
     public final /* synthetic */ int a;
@@ -48,7 +48,7 @@ public final class sh2 implements uf2 {
             }
             TLObject tLObject = (TLObject) arrayList.get(i3);
             if (tLObject instanceof TLRPC.ChannelParticipant) {
-                if (bb7.C1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
+                if (db7.C1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
                     TLRPC.ChannelParticipant tL_channelParticipantAdmin = i == 1 ? new TLRPC.TL_channelParticipantAdmin() : new TLRPC.TL_channelParticipant();
                     tL_channelParticipantAdmin.admin_rights = tL_chatAdminRights;
                     tL_channelParticipantAdmin.banned_rights = tL_chatBannedRights;

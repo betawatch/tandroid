@@ -8,7 +8,7 @@ import org.scilab.forge.jlatexmath.dynamic.DynamicAtom;
 import org.telegram.tgnet.TLObject;
 import ru.noties.jlatexmath.awt.Color;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class PredefMacros {
     static {
@@ -146,7 +146,7 @@ public class PredefMacros {
         TeXFormula teXFormula = new TeXFormula("\\mathbb{G}\\mathsf{e}");
         teXFormula.add(new GeoGebraLogoAtom());
         teXFormula.add("\\mathsf{Gebra}");
-        return new ColorAtom(teXFormula.root, (Color) null, new Color(sv7.m1, sv7.m1, sv7.m1));
+        return new ColorAtom(teXFormula.root, (Color) null, new Color(uv7.m1, uv7.m1, uv7.m1));
     }
 
     public static final Atom Hstrok_macro(TeXParser teXParser, String[] strArr) {
@@ -259,13 +259,13 @@ public class PredefMacros {
             str = "mathring";
         } else if (charAt != '~') {
             switch (charAt) {
-                case sv7.A1 /* 116 */:
+                case uv7.A1 /* 116 */:
                     str = "tie";
                     break;
-                case sv7.B1 /* 117 */:
+                case uv7.B1 /* 117 */:
                     str = "breve";
                     break;
-                case sv7.C1 /* 118 */:
+                case uv7.C1 /* 118 */:
                     str = "check";
                     break;
                 default:

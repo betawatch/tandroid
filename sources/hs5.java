@@ -1,29 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class hs5 implements jm7 {
-    public final String a;
+public final class hs5 {
+    public final short a;
+    public final boolean b;
+    public final int c;
 
-    public hs5(String str) {
-        this.a = str;
-    }
-
-    @Override // jm7
-    public final is4 a() {
-        return null;
-    }
-
-    @Override // jm7
-    public final byte[] c() {
-        return null;
-    }
-
-    public String toString() {
-        return this.a;
-    }
-
-    @Override // jm7
-    public void b(rz6 rz6Var) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public hs5(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
     }
 }

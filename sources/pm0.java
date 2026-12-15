@@ -10,16 +10,16 @@ import android.graphics.RectF;
 import android.graphics.RenderNode;
 import android.os.Build;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class pm0 extends p4e {
+public final class pm0 extends r4e {
     public final float a = bm.O(0.55f);
     public final Outline b = new Outline();
     public final Rect c = new Rect();
     public final RenderNode d;
     public final RenderNode e;
     public final Paint f;
-    public nd6 g;
+    public pd6 g;
     public boolean h;
     public boolean i;
     public final RectF j;
@@ -40,28 +40,28 @@ public final class pm0 extends p4e {
         paint.setColor(0);
     }
 
-    @Override // p4e
+    @Override // r4e
     public final void a() {
         this.d.discardDisplayList();
         this.e.discardDisplayList();
         this.h = true;
     }
 
-    @Override // p4e
-    public final void b(Canvas canvas, e55 e55Var) {
+    @Override // r4e
+    public final void b(Canvas canvas, g55 g55Var) {
         rm0 rm0Var = this.k;
         qm0 qm0Var = rm0Var.T;
         if (!this.d.hasDisplayList() || this.h) {
             e();
         }
-        int p1 = eyb.p1(this.d.getAlpha() * rm0Var.Z, rm0Var.x);
+        int p1 = gyb.p1(this.d.getAlpha() * rm0Var.Z, rm0Var.x);
         int alpha = Color.alpha(p1);
         Paint paint = this.f;
         if (alpha != 0) {
             paint.setShadowLayer(rm0Var.W, rm0Var.X, rm0Var.Y, p1);
             qm0Var.d(canvas, paint, rm0Var.V);
         }
-        int p12 = eyb.p1(this.d.getAlpha() * rm0Var.Z, rm0Var.G);
+        int p12 = gyb.p1(this.d.getAlpha() * rm0Var.Z, rm0Var.G);
         if (Color.alpha(p12) != 0) {
             paint.setShadowLayer(this.a, 0.0f, 0.0f, p12);
             qm0Var.d(canvas, paint, rm0Var.V);
@@ -143,16 +143,16 @@ public final class pm0 extends p4e {
         float f14 = rect.right + f9;
         float f15 = rect.bottom + f12;
         if (this.g != null && Build.VERSION.SDK_INT >= 33) {
-            e55 e55Var = rm0Var3.r;
-            if (e55Var instanceof n45) {
-                n45 n45Var = (n45) e55Var;
-                if (n45Var.g()) {
-                    i = Math.max(n45Var.e(), 1);
+            g55 g55Var = rm0Var3.r;
+            if (g55Var instanceof p45) {
+                p45 p45Var = (p45) g55Var;
+                if (p45Var.g()) {
+                    i = Math.max(p45Var.e(), 1);
                     if (i <= 1) {
-                        n45 n45Var2 = (n45) rm0Var3.r;
+                        p45 p45Var2 = (p45) rm0Var3.r;
                         float f16 = i;
-                        float k = s45.k(f10, n45Var2.f(), i) - f16;
-                        f2 = s45.k(f13, n45Var2.a(), i) - f16;
+                        float k = u45.k(f10, p45Var2.f(), i) - f16;
+                        f2 = u45.k(f13, p45Var2.a(), i) - f16;
                         i2 = 1;
                         rm0Var = rm0Var3;
                         this.e.setPosition(0, 0, ((int) Math.ceil((f14 - k) / f16)) + 1, ((int) Math.ceil((f15 - f2) / f16)) + 1);
@@ -189,7 +189,7 @@ public final class pm0 extends p4e {
                             f3 = f;
                             f4 = f2;
                             float max2 = Math.max(f20, Math.min(max + f20 + 1.0f, Math.min(qm0Var.v, qm0Var.w)));
-                            nd6 nd6Var = this.g;
+                            pd6 pd6Var = this.g;
                             RectF rectF2 = qm0Var.s;
                             int i5 = qm0Var.n;
                             if (i5 == 0) {
@@ -226,19 +226,19 @@ public final class pm0 extends p4e {
                                 f7 = 0.0f;
                                 float f21 = i7 != i3 ? -1.0f : i7 == 3 ? 1.0f : 0.0f;
                                 float f22 = qm0Var.p;
-                                nd6Var.a(centerX, centerY, f7, f21, f22, Math.min(qm0Var.q, f22), qm0Var.r, max2);
+                                pd6Var.a(centerX, centerY, f7, f21, f22, Math.min(qm0Var.q, f22), qm0Var.r, max2);
                             }
                             i3 = 1;
                             if (i7 != i3) {
                             }
                             float f222 = qm0Var.p;
-                            nd6Var.a(centerX, centerY, f7, f21, f222, Math.min(qm0Var.q, f222), qm0Var.r, max2);
+                            pd6Var.a(centerX, centerY, f7, f21, f222, Math.min(qm0Var.q, f222), qm0Var.r, max2);
                         } else {
                             f3 = f;
                             f4 = f2;
                             this.g.a(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
                         }
-                        nd6 nd6Var2 = this.g;
+                        pd6 pd6Var2 = this.g;
                         float width = rectF.width();
                         float height = rectF.height();
                         float f23 = rectF.left - rect.left;
@@ -246,14 +246,14 @@ public final class pm0 extends p4e {
                         float[] fArr = qm0Var.c;
                         rm0Var2 = rm0Var;
                         int i8 = i;
-                        nd6Var2.b(width, height, f23, f24, fArr[0], fArr[2], fArr[4], fArr[6], max, qm0Var.g, qm0Var.h, rm0Var2.y, f18, f19, i8);
+                        pd6Var2.b(width, height, f23, f24, fArr[0], fArr[2], fArr[4], fArr[6], max, qm0Var.g, qm0Var.h, rm0Var2.y, f18, f19, i8);
                         i = i8;
                     }
                     RecordingCanvas beginRecording = this.e.beginRecording();
                     if (i <= 1) {
                         RectF rectF4 = this.j;
                         rectF4.set(f10, f13, f14, f15);
-                        ((n45) rm0Var2.r).d(f3, f4, i, beginRecording, rectF4);
+                        ((p45) rm0Var2.r).d(f3, f4, i, beginRecording, rectF4);
                     } else {
                         beginRecording.save();
                         beginRecording.translate(-f10, -f13);
@@ -315,7 +315,7 @@ public final class pm0 extends p4e {
             return;
         }
         if (z) {
-            this.g = new nd6(this.e);
+            this.g = new pd6(this.e);
         } else {
             this.g = null;
             this.e.setRenderEffect(null);

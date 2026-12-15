@@ -5,7 +5,7 @@ import android.graphics.RectF;
 import android.text.TextUtils;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class fz0 extends la4 {
     public final RectF o;
@@ -97,12 +97,12 @@ public final class fz0 extends la4 {
         if (i != 2) {
             rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
             v4Var.h(rect);
-            v4Var.j(TextUtils.isEmpty(b) ? ii6.M0(2131747459, null) : o40.l(new StringBuilder(ii6.M0(2131747459, null)), ", ", b));
+            v4Var.j(TextUtils.isEmpty(b) ? ki6.M0(2131747459, null) : o40.l(new StringBuilder(ki6.M0(2131747459, null)), ", ", b));
         } else {
             Rect bounds = c.l.getBounds();
             rect.set((int) (rectF.left + bounds.left), (int) (rectF.centerY() + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.centerY() + bounds.bottom));
             v4Var.h(rect);
-            v4Var.j(TextUtils.isEmpty(b) ? ii6.M0(2131752000, null) : o40.l(new StringBuilder(ii6.M0(2131752000, null)), ", ", b));
+            v4Var.j(TextUtils.isEmpty(b) ? ki6.M0(2131752000, null) : o40.l(new StringBuilder(ki6.M0(2131752000, null)), ", ", b));
         }
     }
 }

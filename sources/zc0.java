@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract class zc0 extends FrameLayout {
     public final yc0 E;
@@ -17,8 +17,8 @@ public abstract class zc0 extends FrameLayout {
     public qm b;
     public mf0 c;
     public mf0 d;
-    public k75 e;
-    public k75 f;
+    public m75 e;
+    public m75 f;
     public final TextView h;
     public final TLRPC.TL_emojiList n;
     public final int r;
@@ -29,7 +29,7 @@ public abstract class zc0 extends FrameLayout {
 
     public zc0(Context context) {
         super(context);
-        int i = glc.t0;
+        int i = ilc.t0;
         this.r = i;
         this.s = 0;
         this.w = 0;
@@ -39,8 +39,8 @@ public abstract class zc0 extends FrameLayout {
         this.n = a;
         this.c = new mf0(context);
         this.d = new mf0(context);
-        addView(this.c, j3f.e(50, 50, 1));
-        addView(this.d, j3f.e(50, 50, 1));
+        addView(this.c, l3f.e(50, 50, 1));
+        addView(this.d, l3f.e(50, 50, 1));
         if (!a.document_id.isEmpty()) {
             qm qmVar = new qm(4, i, a.document_id.get(0).longValue());
             this.a = qmVar;
@@ -52,28 +52,28 @@ public abstract class zc0 extends FrameLayout {
         int i3 = iArr[1];
         int i4 = iArr[2];
         int i5 = iArr[3];
-        k75 k75Var = new k75();
-        this.e = k75Var;
-        k75Var.d(i2, i3, i4, i5);
+        m75 m75Var = new m75();
+        this.e = m75Var;
+        m75Var.d(i2, i3, i4, i5);
         TextView textView = new TextView(context);
         this.h = textView;
         textView.setTextSize(1, 12.0f);
-        gzb.X(textView, eyb.D7, null);
+        izb.X(textView, gyb.D7, null);
         textView.setTypeface(bm.o());
         textView.setGravity(17);
-        textView.setText(ii6.M0(2131743355, null));
-        addView(textView, j3f.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
+        textView.setText(ki6.M0(2131743355, null));
+        addView(textView, l3f.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
     }
 
     public static TLRPC.TL_emojiList a(int i) {
-        TLRPC.TL_emojiList tL_emojiList = qy6.d0(i).N1;
+        TLRPC.TL_emojiList tL_emojiList = sy6.d0(i).N1;
         if (tL_emojiList != null && !tL_emojiList.document_id.isEmpty()) {
             return tL_emojiList;
         }
-        ArrayList t0 = qy6.d0(i).t0(5);
+        ArrayList t0 = sy6.d0(i).t0(5);
         TLRPC.TL_emojiList tL_emojiList2 = new TLRPC.TL_emojiList();
         if (t0.isEmpty()) {
-            ArrayList arrayList = qy6.d0(i).t0[1];
+            ArrayList arrayList = sy6.d0(i).t0[1];
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
                 TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i2);
                 TLRPC.Document document = stickerSetCovered.cover;
@@ -115,17 +115,17 @@ public abstract class zc0 extends FrameLayout {
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        k75 k75Var = this.e;
-        if (k75Var != null) {
-            k75Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        m75 m75Var = this.e;
+        if (m75Var != null) {
+            m75Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
         }
-        k75 k75Var2 = this.f;
-        if (k75Var2 != null) {
-            k75Var2.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        m75 m75Var2 = this.f;
+        if (m75Var2 != null) {
+            m75Var2.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
         }
         float f = this.x;
         if (f == 1.0f) {
-            this.e.c.setAlpha(sv7.d4);
+            this.e.c.setAlpha(uv7.d4);
             canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
             this.c.setAlpha(1.0f);
             this.c.setScaleX(1.0f);
@@ -133,7 +133,7 @@ public abstract class zc0 extends FrameLayout {
             this.d.setAlpha(0.0f);
         } else {
             float interpolation = f73.f.getInterpolation(f);
-            this.e.c.setAlpha(sv7.d4);
+            this.e.c.setAlpha(uv7.d4);
             canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
             this.f.c.setAlpha((int) (255.0f * interpolation));
             canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.f.c);

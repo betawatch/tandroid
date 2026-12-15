@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import android.content.ContentValues;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-final class zzgy extends dqb implements hw4 {
+final class zzgy extends fqb implements jw4 {
     final /* synthetic */ zzgz zza;
     final /* synthetic */ zzzm zzb;
 
@@ -21,9 +21,9 @@ final class zzgy extends dqb implements hw4 {
         return new zzgy(this.zza, this.zzb, qz2Var);
     }
 
-    @Override // hw4
+    @Override // jw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzgy) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
+        return ((zzgy) create((l03) obj, (qz2) obj2)).invokeSuspend(qjc.a);
     }
 
     @Override // yg0
@@ -34,7 +34,7 @@ final class zzgy extends dqb implements hw4 {
         zzgo zzgoVar4;
         zzgo zzgoVar5;
         zzgo zzgoVar6;
-        c9f.b(obj);
+        e9f.b(obj);
         zzzm zzzmVar = this.zzb;
         zzgz zzgzVar = this.zza;
         synchronized (zzgs.class) {
@@ -61,6 +61,6 @@ final class zzgy extends dqb implements hw4 {
                 }
             }
         }
-        return ojc.a;
+        return qjc.a;
     }
 }

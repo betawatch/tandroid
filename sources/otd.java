@@ -1,51 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class otd extends wpd {
-    public static final otd r = new otd(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public abstract class otd {
+    public static final Object a = new Object();
+    public static int b;
+    public static boolean c;
 
-    public otd(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        xif.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // wpd, tod
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // tod
-    public final int i() {
-        return this.n;
-    }
-
-    @Override // tod
-    public final int j() {
-        return 0;
-    }
-
-    @Override // tod
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public static void a() {
+        synchronized (a) {
+            if (c) {
+                return;
+            }
+            c = true;
+            Thread thread = new Thread(new jxa((byte) 24), "widget-engine-memory");
+            thread.setDaemon(true);
+            thread.start();
+        }
     }
 }

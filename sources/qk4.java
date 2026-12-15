@@ -6,9 +6,9 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class qk4 extends View implements xxb {
+public final class qk4 extends View implements zxb {
     public final io a;
     public rm0 b;
     public String c;
@@ -45,7 +45,7 @@ public final class qk4 extends View implements xxb {
         this.a.setBounds(0, 0, i, i2);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         rm0 rm0Var = this.b;
         if (rm0Var != null) {
@@ -59,7 +59,7 @@ public final class qk4 extends View implements xxb {
         return super.verifyDrawable(drawable) || drawable == this.a;
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

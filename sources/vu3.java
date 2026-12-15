@@ -15,7 +15,7 @@ import java.lang.reflect.InvocationTargetException;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class vu3 extends ListView {
     public final Rect a;
@@ -28,7 +28,7 @@ public class vu3 extends ListView {
     public boolean n;
     public final boolean r;
     public boolean s;
-    public ne6 w;
+    public pe6 w;
     public p1 x;
 
     public vu3(Context context, boolean z) {
@@ -114,19 +114,19 @@ public class vu3 extends ListView {
                             childAt2.setPressed(false);
                         }
                     }
-                    ne6 ne6Var = this.w;
+                    pe6 pe6Var = this.w;
                     if (!z) {
-                        if (ne6Var == null) {
-                            ne6Var = new ne6(this);
-                            this.w = ne6Var;
+                        if (pe6Var == null) {
+                            pe6Var = new pe6(this);
+                            this.w = pe6Var;
                         }
-                        ne6Var.F = true;
-                        ne6Var.onTouch(this, motionEvent);
-                    } else if (ne6Var != null) {
-                        if (ne6Var.F) {
-                            ne6Var.d();
+                        pe6Var.F = true;
+                        pe6Var.onTouch(this, motionEvent);
+                    } else if (pe6Var != null) {
+                        if (pe6Var.F) {
+                            pe6Var.d();
                         }
-                        ne6Var.F = false;
+                        pe6Var.F = false;
                     }
                     return z;
                 }
@@ -140,7 +140,7 @@ public class vu3 extends ListView {
                 childAt2 = getChildAt(this.f - getFirstVisiblePosition());
                 if (childAt2 != null) {
                 }
-                ne6 ne6Var2 = this.w;
+                pe6 pe6Var2 = this.w;
                 if (!z) {
                 }
                 return z;
@@ -246,7 +246,7 @@ public class vu3 extends ListView {
             childAt2 = getChildAt(this.f - getFirstVisiblePosition());
             if (childAt2 != null) {
             }
-            ne6 ne6Var22 = this.w;
+            pe6 pe6Var22 = this.w;
             if (!z) {
             }
             return z;
@@ -261,7 +261,7 @@ public class vu3 extends ListView {
         childAt2 = getChildAt(this.f - getFirstVisiblePosition());
         if (childAt2 != null) {
         }
-        ne6 ne6Var222 = this.w;
+        pe6 pe6Var222 = this.w;
         if (!z) {
         }
         return z;

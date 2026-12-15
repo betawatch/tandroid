@@ -25,9 +25,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
+public final class zk4 extends FrameLayout implements zxb, qv7, qb4 {
     public static final SpannableStringBuilder[] t0 = new SpannableStringBuilder[3];
     public ql4 E;
     public long F;
@@ -52,9 +52,9 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
     public final wk4 a0;
     public final cv b;
     public final uk4 b0;
-    public final xcb c;
+    public final zcb c;
     public final uk4 c0;
-    public dg9 d;
+    public fg9 d;
     public final ArrayList d0;
     public ik4 e;
     public final ArrayList e0;
@@ -64,8 +64,8 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
     public final SparseArray h;
     public final lk4 h0;
     public pk4 i0;
-    public g6a j0;
-    public final ob6 k0;
+    public i6a j0;
+    public final qb6 k0;
     public final mk4 l0;
     public final qo m0;
     public final ArrayList n;
@@ -99,14 +99,14 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
         this.M = eVar;
         Activity parentActivity = eVar.getParentActivity();
         this.L = parentActivity;
-        gzb.h(eyb.X5, null, this);
+        izb.h(gyb.X5, null, this);
         cv cvVar = new cv((byte) 20, (Context) parentActivity, (Object) this);
         this.b = cvVar;
         cvVar.setOnItemClickListener(new u(this, (byte) 29));
         cvVar.setOnItemLongClickListener(new w64(this));
-        ob6 ob6Var = new ob6();
-        this.k0 = ob6Var;
-        cvVar.setLayoutManager(ob6Var);
+        qb6 qb6Var = new qb6();
+        this.k0 = qb6Var;
+        cvVar.setLayoutManager(qb6Var);
         mk4 mk4Var = new mk4((byte) 0, parentActivity, this);
         this.l0 = mk4Var;
         addView(mk4Var);
@@ -116,31 +116,31 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
         cvVar.setOnScrollListener(new nk4(this));
         qk4 qk4Var = new qk4(parentActivity);
         this.n0 = qk4Var;
-        String u = ii6.u((int) (System.currentTimeMillis() / 1000), false);
+        String u = ki6.u((int) (System.currentTimeMillis() / 1000), false);
         if (!TextUtils.equals(qk4Var.c, u)) {
             qk4Var.c = u;
             qk4Var.a.t(u, true, true);
         }
-        addView(qk4Var, j3f.d(-1, 33.0f, 49, 0.0f, -2.0f, 0.0f, 0.0f));
+        addView(qk4Var, l3f.d(-1, 33.0f, 49, 0.0f, -2.0f, 0.0f, 0.0f));
         this.U = new sk4(this);
         this.V = new xk4(this, getContext());
         this.W = new uk4(this, getContext(), 1);
         this.a0 = new wk4(this, getContext());
         this.b0 = new uk4(this, getContext(), 4);
         this.c0 = new uk4(this, getContext(), 2);
-        xcb xcbVar = new xcb(parentActivity, mk4Var, 1, null);
-        this.c = xcbVar;
-        addView(xcbVar);
-        cvVar.setEmptyView(xcbVar);
-        xcbVar.setVisibility(8);
+        zcb zcbVar = new zcb(parentActivity, mk4Var, 1, null);
+        this.c = zcbVar;
+        addView(zcbVar);
+        cvVar.setEmptyView(zcbVar);
+        zcbVar.setVisibility(8);
         a();
     }
 
-    public static CharSequence b(bb7 bb7Var, boolean z) {
-        return c(bb7Var, z, 0, null);
+    public static CharSequence b(db7 db7Var, boolean z) {
+        return c(db7Var, z, 0, null);
     }
 
-    public static CharSequence c(bb7 bb7Var, boolean z, int i, TextPaint textPaint) {
+    public static CharSequence c(db7 db7Var, boolean z, int i, TextPaint textPaint) {
         TLRPC.Message message;
         TLRPC.Chat M0;
         TLRPC.Chat M02;
@@ -148,16 +148,16 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
         TLRPC.TL_forumTopic f;
         TLRPC.TL_forumTopic f2;
         int i2;
-        if (bb7Var == null || (message = bb7Var.k) == null) {
+        if (db7Var == null || (message = db7Var.k) == null) {
             return "";
         }
-        if (bb7.c4(message)) {
-            da9 c = ea9.f(bb7Var.K1).c(bb7.J1(bb7Var.k));
+        if (db7.c4(message)) {
+            fa9 c = ga9.f(db7Var.K1).c(db7.J1(db7Var.k));
             return c != null ? c.b : "";
         }
         CharSequence charSequence = null;
-        if (bb7Var.s4()) {
-            return bb7Var.b1 ? ii6.M0(2131744818, null) : bb7Var.U0 ? ii6.M0(2131744819, null) : ii6.M0(2131744820, null);
+        if (db7Var.s4()) {
+            return db7Var.b1 ? ki6.M0(2131744818, null) : db7Var.U0 ? ki6.M0(2131744819, null) : ki6.M0(2131744820, null);
         }
         SpannableStringBuilder[] spannableStringBuilderArr = t0;
         if (spannableStringBuilderArr[i] == null) {
@@ -179,13 +179,13 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
             SpannableStringBuilder spannableStringBuilder = spannableStringBuilderArr[i];
             spannableStringBuilder.setSpan(ip2Var, 0, spannableStringBuilder.length(), 0);
         }
-        TLRPC.Message message2 = bb7Var.k;
+        TLRPC.Message message2 = db7Var.k;
         if (message2.saved_peer_id != null) {
-            if (bb7Var.Q1() >= 0) {
-                user = mj7.s1(glc.t0).X1(Long.valueOf(bb7Var.Q1()));
+            if (db7Var.Q1() >= 0) {
+                user = oj7.s1(ilc.t0).X1(Long.valueOf(db7Var.Q1()));
                 M0 = null;
-            } else if (bb7Var.Q1() < 0) {
-                M0 = mj7.s1(glc.t0).M0(Long.valueOf(-bb7Var.Q1()));
+            } else if (db7Var.Q1() < 0) {
+                M0 = oj7.s1(ilc.t0).M0(Long.valueOf(-db7Var.Q1()));
                 user = null;
                 M02 = null;
             } else {
@@ -194,14 +194,14 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
             }
             M02 = M0;
         } else {
-            TLRPC.User X1 = message2.from_id.user_id != 0 ? mj7.s1(glc.t0).X1(Long.valueOf(bb7Var.k.from_id.user_id)) : null;
-            M0 = bb7Var.k.from_id.chat_id != 0 ? mj7.s1(glc.t0).M0(Long.valueOf(bb7Var.k.peer_id.chat_id)) : null;
+            TLRPC.User X1 = message2.from_id.user_id != 0 ? oj7.s1(ilc.t0).X1(Long.valueOf(db7Var.k.from_id.user_id)) : null;
+            M0 = db7Var.k.from_id.chat_id != 0 ? oj7.s1(ilc.t0).M0(Long.valueOf(db7Var.k.peer_id.chat_id)) : null;
             if (M0 == null) {
-                M0 = bb7Var.k.from_id.channel_id != 0 ? mj7.s1(glc.t0).M0(Long.valueOf(bb7Var.k.peer_id.channel_id)) : null;
+                M0 = db7Var.k.from_id.channel_id != 0 ? oj7.s1(ilc.t0).M0(Long.valueOf(db7Var.k.peer_id.channel_id)) : null;
             }
-            M02 = bb7Var.k.peer_id.channel_id != 0 ? mj7.s1(glc.t0).M0(Long.valueOf(bb7Var.k.peer_id.channel_id)) : null;
+            M02 = db7Var.k.peer_id.channel_id != 0 ? oj7.s1(ilc.t0).M0(Long.valueOf(db7Var.k.peer_id.channel_id)) : null;
             if (M02 == null) {
-                M02 = bb7Var.k.peer_id.chat_id != 0 ? mj7.s1(glc.t0).M0(Long.valueOf(bb7Var.k.peer_id.chat_id)) : null;
+                M02 = db7Var.k.peer_id.chat_id != 0 ? oj7.s1(ilc.t0).M0(Long.valueOf(db7Var.k.peer_id.chat_id)) : null;
             }
             if (!bf2.V(M02) && !z) {
                 M02 = null;
@@ -211,19 +211,19 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
         if (user != null) {
             if (M02 != null) {
                 CharSequence charSequence2 = M02.title;
-                if (bf2.c0(M02) && (f2 = mj7.s1(glc.t0).j4.f(M02.id, bb7.c2(bb7Var.K1, bb7Var.k, true, false))) != null) {
+                if (bf2.c0(M02) && (f2 = oj7.s1(ilc.t0).j4.f(M02.id, db7.c2(db7Var.K1, db7Var.k, true, false))) != null) {
                     charSequence2 = ps4.j(f2, null, null);
                 }
                 CharSequence m = ry3.m(charSequence2, textPaint == null ? null : textPaint.getFontMetricsInt(), false, null, 0);
                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-                spannableStringBuilder2.append(ry3.m(tlc.k(user, true), textPaint == null ? null : textPaint.getFontMetricsInt(), false, null, 0)).append((char) 8202).append((CharSequence) spannableStringBuilderArr[i]).append((char) 8202).append(m);
+                spannableStringBuilder2.append(ry3.m(wlc.k(user, true), textPaint == null ? null : textPaint.getFontMetricsInt(), false, null, 0)).append((char) 8202).append((CharSequence) spannableStringBuilderArr[i]).append((char) 8202).append(m);
                 charSequence = spannableStringBuilder2;
             } else {
-                charSequence = ry3.m(tlc.r(user), textPaint == null ? null : textPaint.getFontMetricsInt(), false, null, 0);
+                charSequence = ry3.m(wlc.r(user), textPaint == null ? null : textPaint.getFontMetricsInt(), false, null, 0);
             }
         } else if (M0 != null) {
             CharSequence charSequence3 = M0.title;
-            if (bf2.c0(M0) && (f = mj7.s1(glc.t0).j4.f(M0.id, bb7.c2(bb7Var.K1, bb7Var.k, true, false))) != null) {
+            if (bf2.c0(M0) && (f = oj7.s1(ilc.t0).j4.f(M0.id, db7.c2(db7Var.K1, db7Var.k, true, false))) != null) {
                 charSequence3 = ps4.j(f, null, null);
             }
             charSequence = ry3.m(charSequence3, textPaint == null ? null : textPaint.getFontMetricsInt(), false, null, 0);
@@ -239,59 +239,59 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
         qk4Var.setVisibility(f > 0.0f ? 0 : 4);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.Y6));
-        hashSet.add(Integer.valueOf(eyb.Z6));
-        hashSet.add(Integer.valueOf(eyb.e7));
-        hashSet.add(Integer.valueOf(eyb.N8));
-        hashSet.add(Integer.valueOf(eyb.W8));
-        hashSet.add(Integer.valueOf(eyb.X8));
-        hashSet.add(Integer.valueOf(eyb.w9));
-        hashSet.add(Integer.valueOf(eyb.v9));
-        hashSet.add(Integer.valueOf(eyb.t9));
-        hashSet.add(Integer.valueOf(eyb.u9));
-        hashSet.add(Integer.valueOf(eyb.s9));
-        hashSet.add(Integer.valueOf(eyb.r9));
-        hashSet.add(Integer.valueOf(eyb.q9));
-        hashSet.add(Integer.valueOf(eyb.p9));
-        hashSet.add(Integer.valueOf(eyb.o9));
-        hashSet.add(Integer.valueOf(eyb.n9));
-        hashSet.add(Integer.valueOf(eyb.m9));
-        hashSet.add(Integer.valueOf(eyb.k9));
-        hashSet.add(Integer.valueOf(eyb.j9));
-        hashSet.add(Integer.valueOf(eyb.d9));
-        hashSet.add(Integer.valueOf(eyb.g9));
-        hashSet.add(Integer.valueOf(eyb.a9));
-        hashSet.add(Integer.valueOf(eyb.c9));
-        hashSet.add(Integer.valueOf(eyb.T8));
-        hashSet.add(Integer.valueOf(eyb.R8));
-        hashSet.add(Integer.valueOf(eyb.V8));
-        hashSet.add(Integer.valueOf(eyb.U8));
-        hashSet.add(Integer.valueOf(eyb.Q8));
-        hashSet.add(Integer.valueOf(eyb.P8));
-        hashSet.add(Integer.valueOf(eyb.O8));
-        hashSet.add(Integer.valueOf(eyb.D7));
-        hashSet.add(Integer.valueOf(eyb.A6));
-        hashSet.add(Integer.valueOf(eyb.si));
-        hashSet.add(Integer.valueOf(eyb.ti));
-        hashSet.add(Integer.valueOf(eyb.E6));
-        hashSet.add(Integer.valueOf(eyb.D6));
-        hashSet.add(Integer.valueOf(eyb.t6));
-        hashSet.add(Integer.valueOf(eyb.kj));
-        hashSet.add(Integer.valueOf(eyb.ri));
-        hashSet.add(Integer.valueOf(eyb.u6));
+        hashSet.add(Integer.valueOf(gyb.Y6));
+        hashSet.add(Integer.valueOf(gyb.Z6));
+        hashSet.add(Integer.valueOf(gyb.e7));
+        hashSet.add(Integer.valueOf(gyb.N8));
+        hashSet.add(Integer.valueOf(gyb.W8));
+        hashSet.add(Integer.valueOf(gyb.X8));
+        hashSet.add(Integer.valueOf(gyb.w9));
+        hashSet.add(Integer.valueOf(gyb.v9));
+        hashSet.add(Integer.valueOf(gyb.t9));
+        hashSet.add(Integer.valueOf(gyb.u9));
+        hashSet.add(Integer.valueOf(gyb.s9));
+        hashSet.add(Integer.valueOf(gyb.r9));
+        hashSet.add(Integer.valueOf(gyb.q9));
+        hashSet.add(Integer.valueOf(gyb.p9));
+        hashSet.add(Integer.valueOf(gyb.o9));
+        hashSet.add(Integer.valueOf(gyb.n9));
+        hashSet.add(Integer.valueOf(gyb.m9));
+        hashSet.add(Integer.valueOf(gyb.k9));
+        hashSet.add(Integer.valueOf(gyb.j9));
+        hashSet.add(Integer.valueOf(gyb.d9));
+        hashSet.add(Integer.valueOf(gyb.g9));
+        hashSet.add(Integer.valueOf(gyb.a9));
+        hashSet.add(Integer.valueOf(gyb.c9));
+        hashSet.add(Integer.valueOf(gyb.T8));
+        hashSet.add(Integer.valueOf(gyb.R8));
+        hashSet.add(Integer.valueOf(gyb.V8));
+        hashSet.add(Integer.valueOf(gyb.U8));
+        hashSet.add(Integer.valueOf(gyb.Q8));
+        hashSet.add(Integer.valueOf(gyb.P8));
+        hashSet.add(Integer.valueOf(gyb.O8));
+        hashSet.add(Integer.valueOf(gyb.D7));
+        hashSet.add(Integer.valueOf(gyb.A6));
+        hashSet.add(Integer.valueOf(gyb.si));
+        hashSet.add(Integer.valueOf(gyb.ti));
+        hashSet.add(Integer.valueOf(gyb.E6));
+        hashSet.add(Integer.valueOf(gyb.D6));
+        hashSet.add(Integer.valueOf(gyb.t6));
+        hashSet.add(Integer.valueOf(gyb.kj));
+        hashSet.add(Integer.valueOf(gyb.ri));
+        hashSet.add(Integer.valueOf(gyb.u6));
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:7:0x0028, code lost:
     
-        if (bf2.S(glc.t0, r5) == false) goto L9;
+        if (bf2.S(ilc.t0, r5) == false) goto L9;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void d(ArrayList arrayList, long j) {
-        dg9 dg9Var;
+        fg9 fg9Var;
         int i;
         int i2 = 0;
         boolean z = false;
@@ -300,22 +300,22 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
             if (i2 >= arrayList2.size()) {
                 break;
             }
-            bb7 bb7Var = (bb7) arrayList2.get(i2);
-            TLRPC.Message message = bb7Var.k;
-            String str = bb7Var.Y;
-            long B0 = bb7.B0(message);
+            db7 db7Var = (db7) arrayList2.get(i2);
+            TLRPC.Message message = db7Var.k;
+            String str = db7Var.Y;
+            long B0 = db7.B0(message);
             if (B0 < 0) {
                 i = (int) (-B0);
             }
             i = 0;
             if (i == j) {
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    if (bb7Var.f1() == ((Integer) arrayList.get(i3)).intValue()) {
+                    if (db7Var.f1() == ((Integer) arrayList.get(i3)).intValue()) {
                         arrayList2.remove(i2);
-                        this.h.remove(bb7Var.f1());
+                        this.h.remove(db7Var.f1());
                         HashMap hashMap = this.r;
                         ArrayList arrayList3 = (ArrayList) hashMap.get(str);
-                        arrayList3.remove(bb7Var);
+                        arrayList3.remove(db7Var);
                         if (arrayList3.size() == 0) {
                             this.n.remove(str);
                             hashMap.remove(str);
@@ -328,15 +328,15 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
             }
             i2++;
         }
-        if (!z || (dg9Var = this.d) == null) {
+        if (!z || (fg9Var = this.d) == null) {
             return;
         }
-        dg9Var.f();
+        fg9Var.f();
     }
 
-    @Override // ov7
+    @Override // qv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.n4) {
+        if (i == uv7.n4) {
             cv cvVar = this.b;
             int childCount = cvVar.getChildCount();
             for (int i3 = 0; i3 < childCount; i3++) {
@@ -348,15 +348,15 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
         }
     }
 
-    public final void e(int i, View view, bb7 bb7Var, int i2) {
+    public final void e(int i, View view, db7 db7Var, int i2) {
         String str;
-        if (bb7Var != null) {
+        if (db7Var != null) {
             if (this.p0.u()) {
-                this.p0.i(bb7Var, view, i2);
+                this.p0.i(db7Var, view, i2);
                 return;
             }
             if (view instanceof ki3) {
-                this.p0.p(bb7Var);
+                this.p0.p(db7Var);
                 return;
             }
             byte b = this.E.d;
@@ -370,42 +370,42 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                 return;
             }
             if (b == 3 || b == 5) {
-                if (view instanceof foa) {
-                    ((foa) view).a();
+                if (view instanceof hoa) {
+                    ((hoa) view).a();
                     return;
                 }
                 return;
             }
             if (b == 1) {
-                if (view instanceof joa) {
-                    joa joaVar = (joa) view;
-                    TLRPC.Document F0 = bb7Var.F0();
-                    if (!joaVar.H) {
-                        if (joaVar.G) {
-                            xf4.H(k5.a(glc.t0).a).g(F0);
-                            joaVar.f(true);
+                if (view instanceof loa) {
+                    loa loaVar = (loa) view;
+                    TLRPC.Document F0 = db7Var.F0();
+                    if (!loaVar.H) {
+                        if (loaVar.G) {
+                            xf4.H(k5.a(ilc.t0).a).g(F0);
+                            loaVar.f(true);
                             return;
                         } else {
-                            bb7 message = joaVar.getMessage();
+                            db7 message = loaVar.getMessage();
                             message.P = true;
-                            xf4.H(k5.a(glc.t0).a).Z(F0, message, 0, 0);
-                            joaVar.f(true);
+                            xf4.H(k5.a(ilc.t0).a).Z(F0, message, 0, 0);
+                            loaVar.f(true);
                             return;
                         }
                     }
-                    if (!bb7Var.x()) {
-                        bm.t2(bb7Var, this.L, eVar);
+                    if (!db7Var.x()) {
+                        bm.t2(db7Var, this.L, eVar);
                         return;
                     }
                     PhotoViewer.r0().T1(null, eVar, null);
-                    int indexOf = arrayList.indexOf(bb7Var);
+                    int indexOf = arrayList.indexOf(db7Var);
                     if (indexOf >= 0) {
                         PhotoViewer.r0().T1(null, eVar, null);
                         PhotoViewer.r0().n1(arrayList, indexOf, 0L, 0L, 0L, lk4Var);
                         this.S = PhotoViewer.r0().c;
                         return;
                     } else {
-                        ArrayList t = jo4.t(bb7Var);
+                        ArrayList t = jo4.t(db7Var);
                         PhotoViewer.r0().T1(null, eVar, null);
                         PhotoViewer.r0().n1(t, 0, 0L, 0L, 0L, lk4Var);
                         this.S = PhotoViewer.r0().c;
@@ -416,28 +416,28 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
             }
             if (b == 2) {
                 try {
-                    TLRPC.MessageMedia messageMedia = bb7Var.k.media;
+                    TLRPC.MessageMedia messageMedia = db7Var.k.media;
                     TLRPC.WebPage webPage = messageMedia != null ? messageMedia.webpage : null;
                     if (webPage == null || (webPage instanceof TLRPC.TL_webPageEmpty)) {
                         str = null;
                     } else {
                         if (webPage.cached_page != null) {
                             LaunchActivity launchActivity = LaunchActivity.I1;
-                            if (launchActivity == null || launchActivity.O() == null || LaunchActivity.I1.O().k(bb7Var) == null) {
-                                eVar.createArticleViewer(false).L(bb7Var, null, null, null);
+                            if (launchActivity == null || launchActivity.O() == null || LaunchActivity.I1.O().k(db7Var) == null) {
+                                eVar.createArticleViewer(false).L(db7Var, null, null, null);
                                 return;
                             }
                             return;
                         }
                         String str2 = webPage.embed_url;
                         if (str2 != null && str2.length() != 0) {
-                            ky3.D0(this.M, bb7Var, this.h0, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
+                            ky3.D0(this.M, db7Var, this.h0, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
                             return;
                         }
                         str = webPage.url;
                     }
                     if (str == null) {
-                        ArrayList arrayList2 = ((moa) view).F;
+                        ArrayList arrayList2 = ((ooa) view).F;
                         str = arrayList2.size() > 0 ? ((CharSequence) arrayList2.get(0)).toString() : null;
                     }
                     if (str != null) {
@@ -450,12 +450,12 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
         }
     }
 
-    public final void f(bb7 bb7Var, View view, int i) {
+    public final void f(db7 db7Var, View view, int i) {
         if (!this.p0.u()) {
             this.p0.h();
         }
         if (this.p0.u()) {
-            this.p0.i(bb7Var, view, i);
+            this.p0.i(db7Var, view, i);
         }
     }
 
@@ -467,24 +467,24 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
         }
     }
 
-    public ArrayList<izb> getThemeDescriptions() {
-        ArrayList<izb> arrayList = new ArrayList<>();
-        arrayList.add(new izb(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.b5));
-        arrayList.add(new izb(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.U6));
-        int i = eyb.c7;
+    public ArrayList<kzb> getThemeDescriptions() {
+        ArrayList<kzb> arrayList = new ArrayList<>();
+        arrayList.add(new kzb(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.b5));
+        arrayList.add(new kzb(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.U6));
+        int i = gyb.c7;
         cv cvVar = this.b;
-        arrayList.add(new izb(cvVar, TLObject.FLAG_13, new Class[]{joa.class}, new String[]{"checkBox"}, (Drawable[]) null, (hzb) null, i));
-        int i2 = eyb.e7;
-        arrayList.add(new izb(cvVar, TLObject.FLAG_14, new Class[]{joa.class}, new String[]{"checkBox"}, (Drawable[]) null, (hzb) null, i2));
-        arrayList.add(new izb(cvVar, 8, new Class[]{joa.class}, new String[]{"thumbImageView"}, (Drawable[]) null, (hzb) null, eyb.ij));
-        arrayList.add(new izb(cvVar, 0, new Class[]{nh6.class}, new String[]{"progressBar"}, (Drawable[]) null, (hzb) null, eyb.b6));
-        arrayList.add(new izb(cvVar, TLObject.FLAG_13, new Class[]{foa.class}, new String[]{"checkBox"}, (Drawable[]) null, (hzb) null, i));
-        arrayList.add(new izb(cvVar, TLObject.FLAG_14, new Class[]{foa.class}, new String[]{"checkBox"}, (Drawable[]) null, (hzb) null, i2));
-        arrayList.add(new izb(cvVar, TLObject.FLAG_13, new Class[]{moa.class}, new String[]{"checkBox"}, (Drawable[]) null, (hzb) null, i));
-        arrayList.add(new izb(cvVar, TLObject.FLAG_14, new Class[]{moa.class}, new String[]{"checkBox"}, (Drawable[]) null, (hzb) null, i2));
-        xcb xcbVar = this.c;
-        arrayList.add(new izb(xcbVar.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.A6));
-        arrayList.add(new izb(xcbVar.e, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.s6));
+        arrayList.add(new kzb(cvVar, TLObject.FLAG_13, new Class[]{loa.class}, new String[]{"checkBox"}, (Drawable[]) null, (jzb) null, i));
+        int i2 = gyb.e7;
+        arrayList.add(new kzb(cvVar, TLObject.FLAG_14, new Class[]{loa.class}, new String[]{"checkBox"}, (Drawable[]) null, (jzb) null, i2));
+        arrayList.add(new kzb(cvVar, 8, new Class[]{loa.class}, new String[]{"thumbImageView"}, (Drawable[]) null, (jzb) null, gyb.ij));
+        arrayList.add(new kzb(cvVar, 0, new Class[]{ph6.class}, new String[]{"progressBar"}, (Drawable[]) null, (jzb) null, gyb.b6));
+        arrayList.add(new kzb(cvVar, TLObject.FLAG_13, new Class[]{hoa.class}, new String[]{"checkBox"}, (Drawable[]) null, (jzb) null, i));
+        arrayList.add(new kzb(cvVar, TLObject.FLAG_14, new Class[]{hoa.class}, new String[]{"checkBox"}, (Drawable[]) null, (jzb) null, i2));
+        arrayList.add(new kzb(cvVar, TLObject.FLAG_13, new Class[]{ooa.class}, new String[]{"checkBox"}, (Drawable[]) null, (jzb) null, i));
+        arrayList.add(new kzb(cvVar, TLObject.FLAG_14, new Class[]{ooa.class}, new String[]{"checkBox"}, (Drawable[]) null, (jzb) null, i2));
+        zcb zcbVar = this.c;
+        arrayList.add(new kzb(zcbVar.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.A6));
+        arrayList.add(new kzb(zcbVar.e, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.s6));
         return arrayList;
     }
 
@@ -516,17 +516,17 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
         ArrayList arrayList2 = this.e0;
         final boolean z5 = z3;
         ArrayList arrayList3 = this.d0;
-        xcb xcbVar = this.c;
+        zcb zcbVar = this.c;
         ArrayList arrayList4 = this.f;
         if (z4 || (ql4Var == null && j2 == 0 && j == 0 && j3 == 0 && j4 == 0)) {
             arrayList4.clear();
             this.n.clear();
             this.r.clear();
             this.N = true;
-            xcbVar.setVisibility(0);
-            dg9 dg9Var = this.d;
-            if (dg9Var != null) {
-                dg9Var.f();
+            zcbVar.setVisibility(0);
+            fg9 fg9Var = this.d;
+            if (fg9Var != null) {
+                fg9Var.f();
             }
             this.Q++;
             cv cvVar = this.b;
@@ -547,13 +547,13 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
             arrayList = arrayList4;
         }
         this.N = true;
-        dg9 dg9Var2 = this.d;
-        if (dg9Var2 != null) {
-            dg9Var2.f();
+        fg9 fg9Var2 = this.d;
+        if (fg9Var2 != null) {
+            fg9Var2.f();
         }
         if (!z5) {
             ex3Var.run();
-            xcbVar.e(true, !z2);
+            zcbVar.e(true, !z2);
         }
         if (TextUtils.isEmpty(str2)) {
             arrayList2.clear();
@@ -565,7 +565,7 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
         }
         final int i = this.Q + 1;
         this.Q = i;
-        final int i2 = glc.t0;
+        final int i2 = ilc.t0;
         ?? r0 = new Runnable() { // from class: ik4
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.lang.Runnable
@@ -605,7 +605,7 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                         j5 = j10;
                         i3 = i7;
                         i6 = 1;
-                        am7.a0(i7).P0(0, str5, arrayList7, new ArrayList(), new ArrayList(), null, z7 ? 1 : 0);
+                        cm7.a0(i7).P0(0, str5, arrayList7, new ArrayList(), new ArrayList(), null, z7 ? 1 : 0);
                         i4 = z7 ? 1 : 0;
                         arrayList6 = arrayList7;
                     }
@@ -613,7 +613,7 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                     tL_messages_searchGlobal2.limit = i5;
                     tL_messages_searchGlobal2.q = str5;
                     tL_messages_searchGlobal2.filter = ql4Var2 == null ? new TLRPC.TL_inputMessagesFilterEmpty() : ql4Var2.e;
-                    tL_messages_searchGlobal2.community = mj7.s1(i3).h1(j8);
+                    tL_messages_searchGlobal2.community = oj7.s1(i3).h1(j8);
                     if (j6 > 0) {
                         tL_messages_searchGlobal2.min_date = (int) (j6 / 1000);
                     }
@@ -621,10 +621,10 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                         tL_messages_searchGlobal2.max_date = (int) (j5 / 1000);
                     }
                     if (z6 && str5.equals(zk4Var.x) && !arrayList5.isEmpty()) {
-                        bb7 bb7Var = (bb7) o40.h(i6, arrayList5);
-                        tL_messages_searchGlobal2.offset_id = bb7Var.f1();
+                        db7 db7Var = (db7) o40.h(i6, arrayList5);
+                        tL_messages_searchGlobal2.offset_id = db7Var.f1();
                         tL_messages_searchGlobal2.offset_rate = zk4Var.w;
-                        tL_messages_searchGlobal2.offset_peer = mj7.s1(i3).j1(bb7.C1(bb7Var.k.peer_id));
+                        tL_messages_searchGlobal2.offset_peer = oj7.s1(i3).j1(db7.C1(db7Var.k.peer_id));
                     } else {
                         tL_messages_searchGlobal2.offset_rate = 0;
                         tL_messages_searchGlobal2.offset_id = 0;
@@ -638,7 +638,7 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                     tL_messages_search.q = str5;
                     tL_messages_search.limit = 20;
                     tL_messages_search.filter = ql4Var2 == null ? new TLRPC.TL_inputMessagesFilterEmpty() : ql4Var2.e;
-                    tL_messages_search.peer = mj7.s1(k5.a(i7).a).j1(j7);
+                    tL_messages_search.peer = oj7.s1(k5.a(i7).a).j1(j7);
                     if (j9 > 0) {
                         tL_messages_search.min_date = (int) (j9 / 1000);
                     }
@@ -648,7 +648,7 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                     if (z6) {
                         str5 = str5;
                         if (str5.equals(zk4Var.x) && !arrayList5.isEmpty()) {
-                            tL_messages_search.offset_id = ((bb7) o40.h(1, arrayList5)).f1();
+                            tL_messages_search.offset_id = ((db7) o40.h(1, arrayList5)).f1();
                             i3 = i7;
                             j6 = j9;
                             tL_messages_searchGlobal = tL_messages_search;
@@ -671,8 +671,8 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                 final String str6 = str5;
                 final int i9 = i3;
                 final long j11 = j6;
-                connectionsManager.sendRequestTyped(tL_messages_searchGlobal, new smc() { // from class: jk4
-                    @Override // smc
+                connectionsManager.sendRequestTyped(tL_messages_searchGlobal, new vmc() { // from class: jk4
+                    @Override // vmc
                     public final void a(Object obj, Object obj2) {
                         final TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) obj;
                         final TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
@@ -682,9 +682,9 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                         if (tL_error == null) {
                             int size = messages_messages.messages.size();
                             for (int i11 = 0; i11 < size; i11++) {
-                                bb7 bb7Var2 = new bb7(i10, messages_messages.messages.get(i11), false, true);
-                                bb7Var2.O5(str7, true);
-                                arrayList10.add(bb7Var2);
+                                db7 db7Var2 = new db7(i10, messages_messages.messages.get(i11), false, true);
+                                db7Var2.O5(str7, true);
+                                arrayList10.add(db7Var2);
                             }
                         }
                         final zk4 zk4Var2 = zk4.this;
@@ -729,29 +729,29 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                                 ArrayList arrayList17 = zk4Var3.d0;
                                 ArrayList arrayList18 = zk4Var3.f;
                                 cv cvVar2 = zk4Var3.b;
-                                xcb xcbVar2 = zk4Var3.c;
+                                zcb zcbVar2 = zk4Var3.c;
                                 if (i12 != zk4Var3.Q) {
                                     return;
                                 }
                                 zk4Var3.N = false;
                                 if (tL_error != null) {
-                                    lza lzaVar = xcbVar2.d;
-                                    gd6 gd6Var = xcbVar2.e;
-                                    lzaVar.setText(ii6.M0(2131745440, null));
-                                    gd6Var.setVisibility(0);
-                                    gd6Var.setText(ii6.M0(2131745447, null));
-                                    xcbVar2.e(false, true);
+                                    nza nzaVar = zcbVar2.d;
+                                    id6 id6Var = zcbVar2.e;
+                                    nzaVar.setText(ki6.M0(2131745440, null));
+                                    id6Var.setVisibility(0);
+                                    id6Var.setText(ki6.M0(2131745447, null));
+                                    zcbVar2.e(false, true);
                                     return;
                                 }
-                                xcbVar2.e(false, true);
-                                lza lzaVar2 = xcbVar2.d;
-                                gd6 gd6Var2 = xcbVar2.e;
+                                zcbVar2.e(false, true);
+                                nza nzaVar2 = zcbVar2.d;
+                                id6 id6Var2 = zcbVar2.e;
                                 TLRPC.messages_Messages messages_messages2 = messages_messages;
                                 zk4Var3.w = messages_messages2.next_rate;
                                 int i14 = i10;
-                                am7.a0(i14).q1(messages_messages2.users, messages_messages2.chats, true, true);
-                                mj7.s1(i14).k4(messages_messages2.users, false);
-                                mj7.s1(i14).d4(messages_messages2.chats, false);
+                                cm7.a0(i14).q1(messages_messages2.users, messages_messages2.chats, true, true);
+                                oj7.s1(i14).k4(messages_messages2.users, false);
+                                oj7.s1(i14).d4(messages_messages2.chats, false);
                                 boolean z9 = z8;
                                 if (!z9) {
                                     arrayList18.clear();
@@ -767,9 +767,9 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                                 int i15 = 0;
                                 while (i15 < size2) {
                                     boolean z10 = z9;
-                                    bb7 bb7Var3 = (bb7) arrayList19.get(i15);
+                                    db7 db7Var3 = (db7) arrayList19.get(i15);
                                     ArrayList arrayList20 = arrayList19;
-                                    String str10 = bb7Var3.Y;
+                                    String str10 = db7Var3.Y;
                                     ArrayList arrayList21 = (ArrayList) hashMap.get(str10);
                                     int i16 = i15;
                                     if (arrayList21 == null) {
@@ -779,9 +779,9 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                                     } else {
                                         arrayList13 = arrayList21;
                                     }
-                                    arrayList13.add(bb7Var3);
-                                    arrayList18.add(bb7Var3);
-                                    sparseArray2.put(bb7Var3.f1(), bb7Var3);
+                                    arrayList13.add(db7Var3);
+                                    arrayList18.add(db7Var3);
+                                    sparseArray2.put(db7Var3.f1(), db7Var3);
                                     if (PhotoViewer.r0().V0()) {
                                         PhotoViewer r02 = PhotoViewer.r0();
                                         int i17 = zk4Var3.S;
@@ -790,16 +790,16 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                                         sparseArray = sparseArray2;
                                         SparseArray[] sparseArrayArr = r02.Y6;
                                         if (i17 == r02.c) {
-                                            if (sparseArrayArr[0].indexOfKey(bb7Var3.f1()) < 0) {
+                                            if (sparseArrayArr[0].indexOfKey(db7Var3.f1()) < 0) {
                                                 if (r02.P5) {
-                                                    arrayList22.add(bb7Var3);
+                                                    arrayList22.add(db7Var3);
                                                     c = 0;
                                                 } else {
                                                     c = 0;
-                                                    arrayList22.add(0, bb7Var3);
+                                                    arrayList22.add(0, db7Var3);
                                                 }
                                                 r16 = c;
-                                                sparseArrayArr[c].put(bb7Var3.f1(), bb7Var3);
+                                                sparseArrayArr[c].put(db7Var3.f1(), db7Var3);
                                             } else {
                                                 r16 = 0;
                                             }
@@ -830,22 +830,22 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                                     if (TextUtils.isEmpty(zk4Var3.R)) {
                                         str8 = str9;
                                         if (j12 == 0 && j13 == 0) {
-                                            lzaVar2.setText(ii6.M0(2131745441, null));
+                                            nzaVar2.setText(ki6.M0(2131745441, null));
                                             byte b2 = ql4Var4.d;
-                                            String M0 = b2 == 1 ? ii6.M0(2131745446, null) : b2 == 0 ? ii6.M0(2131745444, null) : b2 == 2 ? ii6.M0(2131745445, null) : b2 == 3 ? ii6.M0(2131745443, null) : ii6.M0(2131745442, null);
-                                            gd6Var2.setVisibility(0);
-                                            gd6Var2.setText(M0);
+                                            String M0 = b2 == 1 ? ki6.M0(2131745446, null) : b2 == 0 ? ki6.M0(2131745444, null) : b2 == 2 ? ki6.M0(2131745445, null) : b2 == 3 ? ki6.M0(2131745443, null) : ki6.M0(2131745442, null);
+                                            id6Var2.setVisibility(0);
+                                            id6Var2.setText(M0);
                                         }
                                     } else {
                                         str8 = str9;
                                     }
-                                    lzaVar2.setText(ii6.M0(2131745440, null));
-                                    gd6Var2.setVisibility(0);
-                                    gd6Var2.setText(ii6.M0(2131745447, null));
+                                    nzaVar2.setText(ki6.M0(2131745440, null));
+                                    id6Var2.setVisibility(0);
+                                    id6Var2.setText(ki6.M0(2131745447, null));
                                 } else {
                                     str8 = str9;
-                                    lzaVar2.setText(ii6.M0(2131745440, null));
-                                    gd6Var2.setVisibility(8);
+                                    nzaVar2.setText(ki6.M0(2131745440, null));
+                                    id6Var2.setVisibility(8);
                                 }
                                 if (ql4Var4 != null) {
                                     byte b3 = ql4Var4.d;
@@ -867,10 +867,10 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                                 } else {
                                     zk4Var3.d = sk4Var;
                                 }
-                                jg9 adapter = cvVar2.getAdapter();
-                                dg9 dg9Var3 = zk4Var3.d;
-                                if (adapter != dg9Var3) {
-                                    cvVar2.setAdapter(dg9Var3);
+                                lg9 adapter = cvVar2.getAdapter();
+                                fg9 fg9Var3 = zk4Var3.d;
+                                if (adapter != fg9Var3) {
+                                    cvVar2.setAdapter(fg9Var3);
                                 }
                                 if (z11) {
                                     view = null;
@@ -881,13 +881,13 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                                     if (arrayList23 != null) {
                                         arrayList17.addAll(arrayList23);
                                     }
-                                    if (str8 != null && str8.length() >= 3 && (ii6.M0(2131745541, null).toLowerCase().startsWith(str8) || "saved messages".startsWith(str8))) {
+                                    if (str8 != null && str8.length() >= 3 && (ki6.M0(2131745541, null).toLowerCase().startsWith(str8) || "saved messages".startsWith(str8))) {
                                         for (int i18 = 0; i18 < arrayList17.size(); i18++) {
-                                            if (!(arrayList17.get(i18) instanceof TLRPC.User) || glc.h(glc.t0).f().id != ((TLRPC.User) arrayList17.get(i18)).id) {
+                                            if (!(arrayList17.get(i18) instanceof TLRPC.User) || ilc.h(ilc.t0).f().id != ((TLRPC.User) arrayList17.get(i18)).id) {
                                             }
                                         }
                                         r12 = 0;
-                                        arrayList17.add(0, glc.h(glc.t0).f());
+                                        arrayList17.add(0, ilc.h(ilc.t0).f());
                                         arrayList16.clear();
                                         arrayList16.addAll(arrayList12);
                                         zk4Var3.f0 = r12;
@@ -895,7 +895,7 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
                                             view = null;
                                         } else {
                                             view = null;
-                                            if (ii6.M0(2131754135, null).toLowerCase().startsWith(str8) || "archive".startsWith(str8)) {
+                                            if (ki6.M0(2131754135, null).toLowerCase().startsWith(str8) || "archive".startsWith(str8)) {
                                                 zk4Var3.f0 = true;
                                             }
                                         }
@@ -999,20 +999,20 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        int i = glc.t0;
+        int i = ilc.t0;
         this.r0 = i;
-        sv7.f(i).b(this, sv7.n4);
+        uv7.f(i).b(this, uv7.n4);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        sv7.f(this.r0).n(this, sv7.n4);
+        uv7.f(this.r0).n(this, uv7.n4);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        dg9 dg9Var;
+        fg9 fg9Var;
         byte b = this.s;
         byte b2 = 3;
         if (bm.R1()) {
@@ -1023,9 +1023,9 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
         } else {
             this.s = (byte) 3;
         }
-        if (b != b2 && (dg9Var = this.d) == this.V) {
+        if (b != b2 && (fg9Var = this.d) == this.V) {
             this.s0 = true;
-            dg9Var.f();
+            fg9Var.f();
             this.s0 = false;
         }
         super.onMeasure(i, i2);
@@ -1054,8 +1054,8 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
         qk4Var.b.r(bm.M(5.0f));
     }
 
-    public void setChatPreviewDelegate(g6a g6aVar) {
-        this.j0 = g6aVar;
+    public void setChatPreviewDelegate(i6a i6aVar) {
+        this.j0 = i6aVar;
     }
 
     public void setUiCallback(yk4 yk4Var) {
@@ -1073,7 +1073,7 @@ public final class zk4 extends FrameLayout implements xxb, ov7, qb4 {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         try {
             qk4 qk4Var = this.n0;

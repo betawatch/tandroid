@@ -1,65 +1,118 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.graphics.Matrix;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RenderNode;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class mlb extends kv8 {
-    public final /* synthetic */ xlb D0;
+public final class mlb extends FrameLayout {
+    public final Rect a;
+    public final Rect b;
+    public RenderNode c;
+    public final /* synthetic */ zlb d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mlb(xlb xlbVar, Activity activity, cn0 cn0Var, v10 v10Var) {
-        super(activity, cn0Var, v10Var);
-        this.D0 = xlbVar;
+    public mlb(zlb zlbVar, Activity activity) {
+        super(activity);
+        this.d = zlbVar;
+        this.a = new Rect();
+        this.b = new Rect();
     }
 
-    @Override // kv8
-    public final void a() {
-        gib gibVar = this.d;
-        if (gibVar != null && !gibVar.u) {
-            if (this.n != null) {
-                Matrix matrix = gibVar.n0;
-                Matrix matrix2 = this.a0;
-                matrix2.set(matrix);
-                float width = 1.0f / getWidth();
-                int i = this.d.k0;
-                if (i < 0) {
-                    i = this.f;
-                }
-                float f = width * i;
-                float height = 1.0f / getHeight();
-                int i2 = this.d.l0;
-                if (i2 < 0) {
-                    i2 = this.h;
-                }
-                matrix2.preScale(f, height * i2);
-                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
-                Matrix matrix3 = this.k0;
-                matrix3.reset();
-                this.j0.invert(matrix3);
-                this.n.setTransform(matrix2);
-                this.n.invalidate();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        Canvas canvas2;
+        int i = Build.VERSION.SDK_INT;
+        if (i < 31 || !canvas.isHardwareAccelerated() || bm.n0) {
+            z = false;
+            canvas2 = canvas;
+        } else {
+            RenderNode renderNode = this.c;
+            if (renderNode == null) {
+                renderNode = new RenderNode("StoryRecorder.PreviewView");
+                this.c = renderNode;
             }
-            invalidate();
+            renderNode.setPosition(0, 0, getWidth(), getHeight());
+            canvas2 = this.c.beginRecording();
+            z = true;
         }
-        this.D0.h();
-    }
-
-    @Override // kv8
-    public final void h() {
-        blb blbVar;
-        xlb xlbVar = this.D0;
-        gib gibVar = xlbVar.L1;
-        if (gibVar == null || !gibVar.u || !gibVar.K || (blbVar = xlbVar.w1) == null || blbVar.s0 == null) {
+        super.dispatchDraw(canvas2);
+        if (!z || i < 31) {
             return;
         }
-        for (int i = 0; i < xlbVar.w1.s0.getChildCount(); i++) {
-            View childAt = xlbVar.w1.s0.getChildAt(i);
-            if (childAt instanceof la7) {
-                ((la7) childAt).s();
-            }
+        this.c.endRecording();
+        cn0 cn0Var = this.d.s0;
+        if (cn0Var != null) {
+            cn0Var.g(this, this.c);
         }
+        canvas.drawRenderNode(this.c);
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        ValueAnimator valueAnimator = this.d.F;
+        if (valueAnimator == null || !valueAnimator.isRunning()) {
+            super.invalidate();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (Build.VERSION.SDK_INT >= 29) {
+            int i5 = i3 - i;
+            int i6 = i4 - i2;
+            int M = i6 - bm.M(120.0f);
+            int M2 = bm.M(40.0f);
+            Rect rect = this.a;
+            rect.set(0, M, M2, i6);
+            int M3 = i5 - bm.M(40.0f);
+            int M4 = i6 - bm.M(120.0f);
+            Rect rect2 = this.b;
+            rect2.set(M3, M4, i5, i6);
+            setSystemGestureExclusionRects(Arrays.asList(rect, rect2));
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        zlb zlbVar = this.d;
+        mh8 mh8Var = zlbVar.G1;
+        if (mh8Var != null) {
+            float measuredWidth = mh8Var.getMeasuredWidth();
+            float measuredHeight = zlbVar.G1.getMeasuredHeight();
+            df9 df9Var = mh8Var.e;
+            df9Var.a = 0.0f;
+            df9Var.b = 0.0f;
+            df9Var.c = measuredWidth;
+            df9Var.d = measuredHeight;
+        }
+        kh8 kh8Var = zlbVar.F1;
+        if (kh8Var != null) {
+            float measuredWidth2 = kh8Var.getMeasuredWidth();
+            float measuredHeight2 = zlbVar.F1.getMeasuredHeight();
+            kwa kwaVar = kh8Var.d;
+            kwaVar.a = measuredWidth2;
+            kwaVar.b = measuredHeight2;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        vlb vlbVar = this.d.w2;
+        if (vlbVar == null) {
+            return super.onTouchEvent(motionEvent);
+        }
+        vlbVar.h(motionEvent);
+        return true;
     }
 }

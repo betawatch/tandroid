@@ -1,37 +1,65 @@
 // default package
 
-import java.io.Serializable;
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import android.os.Process;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class p1a implements x86, Serializable {
-    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(p1a.class, Object.class, "b");
-    public volatile rv4 a;
-    public volatile Object b;
+public final class p1a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final Runnable b;
 
-    @Override // x86
-    public final Object getValue() {
-        Object obj = this.b;
-        am5 am5Var = am5.d;
-        if (obj != am5Var) {
-            return obj;
-        }
-        rv4 rv4Var = this.a;
-        if (rv4Var != null) {
-            Object invoke = rv4Var.invoke();
-            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
-            while (!atomicReferenceFieldUpdater.compareAndSet(this, am5Var, invoke)) {
-                if (atomicReferenceFieldUpdater.get(this) != am5Var) {
+    public /* synthetic */ p1a(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    runnable.run();
+                    break;
+                } catch (Exception e) {
+                    d4f.b("Executor", "Background execution failure.", e);
+                    return;
                 }
-            }
-            this.a = null;
-            return invoke;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                Process.setThreadPriority(0);
+                runnable.run();
+                break;
+            case 3:
+                Deque deque = (Deque) en7.b.get();
+                n7f.h(deque);
+                deque.add(runnable);
+                if (deque.size() <= 1) {
+                    do {
+                        runnable.run();
+                        deque.removeFirst();
+                        runnable = (Runnable) deque.peekFirst();
+                    } while (runnable != null);
+                }
+                break;
+            default:
+                en7.b.set(new ArrayDeque());
+                runnable.run();
+                break;
         }
-        return this.b;
     }
 
     public final String toString() {
-        return this.b != am5.d ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
+        switch (this.a) {
+            case 1:
+                return this.b.toString();
+            default:
+                return super.toString();
+        }
     }
 }

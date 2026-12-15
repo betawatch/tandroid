@@ -1,27 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class us8 {
-    public final String a;
+public final class us8 implements ja3 {
+    public final ja3 a;
 
-    public us8(String str) {
-        str.getClass();
-        this.a = str;
+    public us8(ja3 ja3Var) {
+        this.a = ja3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof us8)) {
-            return false;
-        }
-        return ey5.a(this.a, ((us8) obj).a);
+    @Override // ja3
+    public final Object a(jw4 jw4Var, rz2 rz2Var) {
+        return this.a.a(new ts8(jw4Var, null, (byte) 0), rz2Var);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a;
+    @Override // ja3
+    public final kq4 getData() {
+        return this.a.getData();
     }
 }

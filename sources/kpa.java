@@ -1,30 +1,32 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class kpa extends osa {
-    public final /* synthetic */ rsa H;
+public final /* synthetic */ class kpa implements cnc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tsa b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kpa(rsa rsaVar, Context context) {
-        super(rsaVar, context, 0, true);
-        this.H = rsaVar;
+    public /* synthetic */ kpa(tsa tsaVar, byte b) {
+        this.a = b;
+        this.b = tsaVar;
     }
 
-    @Override // osa, jg9
-    public final void f() {
-        super.f();
-        rsa rsaVar = this.H;
-        lra R = rsaVar.R(9);
-        if (R != null && R.n.getVisibility() == 0) {
-            rsaVar.i0.f();
+    @Override // cnc
+    public final void a(Object obj) {
+        wy9 wy9Var;
+        byte b = this.a;
+        tsa tsaVar = this.b;
+        yfb yfbVar = (yfb) obj;
+        switch (b) {
+            case 0:
+                tsaVar.getClass();
+                wy9Var = new wy9(tsaVar, yfbVar, (byte) 29);
+                break;
+            default:
+                int[] iArr = tsa.y2;
+                wy9Var = new wy9(tsaVar, yfbVar, (byte) 29);
+                break;
         }
-        if (R != null) {
-            gqa gqaVar = R.w;
-            vfb vfbVar = this.s;
-            gqaVar.e(vfbVar != null && (vfbVar.k() || (rsaVar.f0() && this.s.g() > 0)), true);
-        }
+        bm.g3(wy9Var, 100L);
     }
 }

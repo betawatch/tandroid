@@ -1,69 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.res.Configuration;
-import android.content.res.Resources;
-import android.os.Build;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class wte {
-    public static Boolean a;
-    public static Boolean b;
-    public static Boolean c;
-    public static Boolean d;
-    public static Boolean e;
-    public static Boolean f;
-    public static Boolean g;
+public final class wte extends mve {
+    public final boolean a;
 
-    public static boolean a(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = f;
-        if (bool == null) {
-            bool = Boolean.valueOf(Build.VERSION.SDK_INT >= 26 && packageManager.hasSystemFeature("android.hardware.type.automotive"));
-            f = bool;
-        }
-        return bool.booleanValue();
+    public wte(boolean z) {
+        this.a = z;
     }
 
-    public static boolean b(Resources resources) {
-        boolean z = false;
-        if (resources == null) {
-            return false;
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        mve mveVar = (mve) obj;
+        int zza = mveVar.zza();
+        int c = mve.c((byte) -32);
+        if (c != zza) {
+            return c - mveVar.zza();
         }
-        Boolean bool = d;
-        if (bool == null) {
-            Configuration configuration = resources.getConfiguration();
-            if ((configuration.screenLayout & 15) <= 3 && configuration.smallestScreenWidthDp >= 600) {
-                z = true;
-            }
-            bool = Boolean.valueOf(z);
-            d = bool;
-        }
-        return bool.booleanValue();
+        return (true != this.a ? 20 : 21) - (true != ((wte) mveVar).a ? 20 : 21);
     }
 
-    public static boolean c(Context context) {
-        Resources resources = context.getResources();
-        if (resources == null) {
-            return false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        Boolean bool = b;
-        if (bool == null) {
-            bool = Boolean.valueOf((resources.getConfiguration().screenLayout & 15) > 3 || b(resources));
-            b = bool;
-        }
-        return bool.booleanValue();
+        return obj != null && wte.class == obj.getClass() && this.a == ((wte) obj).a;
     }
 
-    public static boolean d(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = g;
-        if (bool == null) {
-            bool = Boolean.valueOf(packageManager.hasSystemFeature("com.google.android.tv") || packageManager.hasSystemFeature("android.hardware.type.television") || packageManager.hasSystemFeature("android.software.leanback"));
-            g = bool;
-        }
-        return bool.booleanValue();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(mve.c((byte) -32)), Boolean.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Boolean.toString(this.a);
+    }
+
+    @Override // mve
+    public final int zza() {
+        return mve.c((byte) -32);
     }
 }

@@ -9,9 +9,9 @@ import org.scilab.forge.jlatexmath.XMLResourceParseException;
 import org.webrtc.DtmfSender;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yc3 implements se6, et2, vd, dzb, ezb, ou3, NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class yc3 implements ue6, et2, vd, fzb, gzb, ou3, NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
 
     public static /* synthetic */ void b(String str, String str2, String str3, String str4) {
@@ -21,17 +21,17 @@ public final /* synthetic */ class yc3 implements se6, et2, vd, dzb, ezb, ou3, N
     @Override // et2
     public final Object H(mo2 mo2Var) {
         Set H = mo2Var.H(jb0.class);
-        s55 s55Var = s55.b;
-        if (s55Var == null) {
-            synchronized (s55.class) {
-                s55Var = s55.b;
-                if (s55Var == null) {
-                    s55Var = new s55((byte) 0);
-                    s55.b = s55Var;
+        u55 u55Var = u55.b;
+        if (u55Var == null) {
+            synchronized (u55.class) {
+                u55Var = u55.b;
+                if (u55Var == null) {
+                    u55Var = new u55((byte) 0);
+                    u55.b = u55Var;
                 }
             }
         }
-        return new ig3(H, s55Var);
+        return new ig3(H, u55Var);
     }
 
     public final Constructor a() {
@@ -64,7 +64,7 @@ public final /* synthetic */ class yc3 implements se6, et2, vd, dzb, ezb, ou3, N
         }
     }
 
-    @Override // ezb
+    @Override // gzb
     public final void e(int i, View view) {
         Drawable background = view.getBackground();
         if (background instanceof lp2) {
@@ -76,7 +76,7 @@ public final /* synthetic */ class yc3 implements se6, et2, vd, dzb, ezb, ou3, N
         }
     }
 
-    @Override // dzb
+    @Override // fzb
     public final int g(View view) {
         Drawable background = view.getBackground();
         if (!(background instanceof lp2)) {
@@ -89,7 +89,7 @@ public final /* synthetic */ class yc3 implements se6, et2, vd, dzb, ezb, ou3, N
         return 0;
     }
 
-    @Override // se6
+    @Override // ue6
     public final void invoke(Object obj) {
         pk pkVar = (pk) obj;
         switch (this.a) {
@@ -136,10 +136,10 @@ public final /* synthetic */ class yc3 implements se6, et2, vd, dzb, ezb, ou3, N
     public final void o(de deVar, int i) {
         switch (this.a) {
             case 17:
-                mj7.f1().edit().putBoolean("askedAboutMiuiLockscreen", true).commit();
+                oj7.f1().edit().putBoolean("askedAboutMiuiLockscreen", true).commit();
                 break;
             default:
-                mj7.f1().edit().putBoolean("askedAboutFSILockscreen", true).commit();
+                oj7.f1().edit().putBoolean("askedAboutFSILockscreen", true).commit();
                 break;
         }
     }

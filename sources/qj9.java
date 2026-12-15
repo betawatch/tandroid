@@ -1,30 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class qj9 {
-    public static final qj9 c = new qj9(0, false);
-    public final byte a;
-    public final boolean b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public interface qj9 {
+    boolean E();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qj9(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-    }
+    void Y();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || qj9.class != obj.getClass()) {
-            return false;
-        }
-        qj9 qj9Var = (qj9) obj;
-        return this.a == qj9Var.a && this.b == qj9Var.b;
-    }
+    void h0();
 
-    public final int hashCode() {
-        return (this.a << 1) + (this.b ? 1 : 0);
-    }
+    void s();
+
+    void u();
+
+    void w();
 }

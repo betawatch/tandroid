@@ -20,7 +20,7 @@ import java.util.Map;
 import org.telegram.tgnet.TLObject;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class FileProvider extends ContentProvider {
     public static final String[] e = {"_display_name", "_size"};
@@ -69,13 +69,13 @@ public class FileProvider extends ContentProvider {
                 }
             }
             if (entry == null) {
-                hi6.j(o40.j("Failed to find configured root that contains ", canonicalPath));
+                ji6.j(o40.j("Failed to find configured root that contains ", canonicalPath));
                 return null;
             }
             String path2 = ((File) entry.getValue()).getPath();
             return new Uri.Builder().scheme("content").authority(b.a).encodedPath(Uri.encode((String) entry.getKey()) + '/' + Uri.encode(path2.endsWith("/") ? canonicalPath.substring(path2.length()) : canonicalPath.substring(path2.length() + 1), "/")).build();
         } catch (IOException unused) {
-            hi6.i(file, "Failed to resolve canonical path for ");
+            ji6.i(file, "Failed to resolve canonical path for ");
             return null;
         }
     }
@@ -85,7 +85,7 @@ public class FileProvider extends ContentProvider {
         kg4 kg4Var = new kg4(str);
         ProviderInfo resolveContentProvider = context.getPackageManager().resolveContentProvider(str, 128);
         if (resolveContentProvider == null) {
-            hi6.j(o40.j("Couldn't find meta-data for provider with authority ", str));
+            ji6.j(o40.j("Couldn't find meta-data for provider with authority ", str));
             return null;
         }
         if (resolveContentProvider.metaData == null && i != 0) {
@@ -95,7 +95,7 @@ public class FileProvider extends ContentProvider {
         }
         XmlResourceParser loadXmlMetaData = resolveContentProvider.loadXmlMetaData(context.getPackageManager(), "android.support.FILE_PROVIDER_PATHS");
         if (loadXmlMetaData == null) {
-            hi6.j("Missing android.support.FILE_PROVIDER_PATHS meta-data");
+            ji6.j("Missing android.support.FILE_PROVIDER_PATHS meta-data");
             return null;
         }
         while (true) {
@@ -144,7 +144,7 @@ public class FileProvider extends ContentProvider {
                         file = new File(file, str2);
                     }
                     if (TextUtils.isEmpty(attributeValue)) {
-                        hi6.j("Name must not be empty");
+                        ji6.j("Name must not be empty");
                         return null;
                     }
                     try {
@@ -244,7 +244,7 @@ public class FileProvider extends ContentProvider {
             i = 939524096;
         } else {
             if (!"rwt".equals(str)) {
-                hi6.j(o40.j("Invalid mode: ", str));
+                ji6.j(o40.j("Invalid mode: ", str));
                 return null;
             }
             i = 1006632960;

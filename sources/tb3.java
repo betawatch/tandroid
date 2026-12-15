@@ -9,9 +9,9 @@ import android.view.View;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class tb3 extends View implements xxb {
+public final class tb3 extends View implements zxb {
     Path a;
     public Paint b;
     public boolean c;
@@ -50,17 +50,17 @@ public final class tb3 extends View implements xxb {
         this.a.addRoundRect(rectF2, M2, M2, Path.Direction.CW);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         try {
-            this.b.setColor(eyb.v0(null, eyb.X5, false));
+            this.b.setColor(gyb.v0(null, gyb.X5, false));
             invalidate();
         } catch (Exception e) {
             cg4.g(e, true);
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

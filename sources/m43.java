@@ -3,7 +3,7 @@
 import android.os.Bundle;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class m43 extends u33 {
     public final String d;
@@ -37,10 +37,10 @@ public final class m43 extends u33 {
                 } catch (Exception unused) {
                 }
             }
-            hi6.j("requestJson must not be empty, and must be a valid JSON");
+            ji6.j("requestJson must not be empty, and must be a valid JSON");
             throw null;
         } catch (Exception unused2) {
-            hi6.j("user.name must be defined in requestJson");
+            ji6.j("user.name must be defined in requestJson");
             throw null;
         }
     }

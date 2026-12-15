@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-final class zzee extends dqb implements hw4 {
+final class zzee extends fqb implements jw4 {
     int zza;
     final /* synthetic */ zzeh zzb;
     final /* synthetic */ long zzc;
@@ -28,9 +28,9 @@ final class zzee extends dqb implements hw4 {
         return zzeeVar;
     }
 
-    @Override // hw4
+    @Override // jw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzee) create((zzhk) obj, (qz2) obj2)).invokeSuspend(ojc.a);
+        return ((zzee) create((zzhk) obj, (qz2) obj2)).invokeSuspend(qjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x003c, code lost:
@@ -55,7 +55,7 @@ final class zzee extends dqb implements hw4 {
         m03 m03Var = m03.a;
         try {
             if (i == 0) {
-                c9f.b(obj);
+                e9f.b(obj);
                 zzhkVar = (zzhk) this.zzg;
                 zzeh zzehVar = this.zzb;
                 long j = this.zzc;
@@ -66,13 +66,13 @@ final class zzee extends dqb implements hw4 {
                 obj = zzdwVar.zzb(j, this);
             } else {
                 if (i != 1) {
-                    c9f.b(obj);
+                    e9f.b(obj);
                     zzeq zzeqVar = new zzeq(this.zzd, this.zze, this.zzf);
                     this.zzb.zzc = zzeqVar;
                     return zzeqVar;
                 }
                 zzhkVar = (zzhk) this.zzg;
-                c9f.b(obj);
+                e9f.b(obj);
             }
             this.zzg = null;
             this.zza = 2;

@@ -13,7 +13,7 @@ import com.google.android.gms.common.api.Status;
 import java.lang.reflect.Modifier;
 import java.util.Set;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class SignInHubActivity extends ht4 {
     public static boolean U = false;
@@ -41,10 +41,10 @@ public class SignInHubActivity extends ht4 {
         if (intent != null) {
             SignInAccount signInAccount = (SignInAccount) intent.getParcelableExtra("signInAccount");
             if (signInAccount != null && (googleSignInAccount = signInAccount.b) != null) {
-                ckd P2 = ckd.P2(this);
+                ekd P2 = ekd.P2(this);
                 GoogleSignInOptions googleSignInOptions = this.Q.b;
                 synchronized (P2) {
-                    ((zeb) P2.a).c(googleSignInAccount, googleSignInOptions);
+                    ((bfb) P2.a).c(googleSignInAccount, googleSignInOptions);
                 }
                 intent.removeExtra("signInAccount");
                 intent.putExtra("googleSignInAccount", googleSignInAccount);
@@ -159,54 +159,54 @@ public class SignInHubActivity extends ht4 {
     }
 
     public final void w() {
-        mh6 mh6Var = (mh6) new lx8(f(), mh6.d).g(mh6.class);
-        cjd cjdVar = new cjd((Object) this, (byte) 1);
-        boolean z = mh6Var.c;
-        bya byaVar = mh6Var.b;
+        oh6 oh6Var = (oh6) new nx8(f(), oh6.d).g(oh6.class);
+        ejd ejdVar = new ejd((Object) this, (byte) 1);
+        boolean z = oh6Var.c;
+        dya dyaVar = oh6Var.b;
         if (z) {
-            trb.b("Called while creating a loader");
+            vrb.b("Called while creating a loader");
             return;
         }
         if (Looper.getMainLooper() != Looper.myLooper()) {
-            trb.b("initLoader must be called on the main thread");
+            vrb.b("initLoader must be called on the main thread");
             return;
         }
-        byaVar.getClass();
-        lh6 lh6Var = (lh6) atd.a(byaVar, 0);
-        if (lh6Var == null) {
+        dyaVar.getClass();
+        nh6 nh6Var = (nh6) ctd.a(dyaVar, 0);
+        if (nh6Var == null) {
             try {
-                mh6Var.c = true;
-                Set set = i65.a;
+                oh6Var.c = true;
+                Set set = k65.a;
                 synchronized (set) {
                 }
-                pjd pjdVar = new pjd(this, set);
-                if (pjd.class.isMemberClass() && !Modifier.isStatic(pjd.class.getModifiers())) {
-                    throw new IllegalArgumentException("Object returned from onCreateLoader must not be a non-static inner member class: " + pjdVar);
+                rjd rjdVar = new rjd(this, set);
+                if (rjd.class.isMemberClass() && !Modifier.isStatic(rjd.class.getModifiers())) {
+                    throw new IllegalArgumentException("Object returned from onCreateLoader must not be a non-static inner member class: " + rjdVar);
                 }
-                lh6 lh6Var2 = new lh6(pjdVar);
-                byaVar.c(0, lh6Var2);
-                mh6Var.c = false;
-                w41 w41Var = new w41(lh6Var2.l, cjdVar);
-                lh6Var2.d(this, w41Var);
-                w41 w41Var2 = lh6Var2.n;
+                nh6 nh6Var2 = new nh6(rjdVar);
+                dyaVar.c(0, nh6Var2);
+                oh6Var.c = false;
+                w41 w41Var = new w41(nh6Var2.l, ejdVar);
+                nh6Var2.d(this, w41Var);
+                w41 w41Var2 = nh6Var2.n;
                 if (w41Var2 != null) {
-                    lh6Var2.h(w41Var2);
+                    nh6Var2.h(w41Var2);
                 }
-                lh6Var2.m = this;
-                lh6Var2.n = w41Var;
+                nh6Var2.m = this;
+                nh6Var2.n = w41Var;
             } catch (Throwable th) {
-                mh6Var.c = false;
+                oh6Var.c = false;
                 throw th;
             }
         } else {
-            w41 w41Var3 = new w41(lh6Var.l, cjdVar);
-            lh6Var.d(this, w41Var3);
-            w41 w41Var4 = lh6Var.n;
+            w41 w41Var3 = new w41(nh6Var.l, ejdVar);
+            nh6Var.d(this, w41Var3);
+            w41 w41Var4 = nh6Var.n;
             if (w41Var4 != null) {
-                lh6Var.h(w41Var4);
+                nh6Var.h(w41Var4);
             }
-            lh6Var.m = this;
-            lh6Var.n = w41Var3;
+            nh6Var.m = this;
+            nh6Var.n = w41Var3;
         }
         U = false;
     }

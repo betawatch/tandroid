@@ -8,7 +8,7 @@ import android.view.Menu;
 import android.view.MotionEvent;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class fx3 extends yw3 {
     public Drawable f2;
@@ -16,8 +16,8 @@ public final class fx3 extends yw3 {
     public final /* synthetic */ mx3 h2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fx3(mx3 mx3Var, Context context, ayb aybVar, int i) {
-        super(context, aybVar);
+    public fx3(mx3 mx3Var, Context context, cyb cybVar, int i) {
+        super(context, cybVar);
         this.h2 = mx3Var;
         this.g2 = i;
         this.f2 = null;
@@ -58,7 +58,7 @@ public final class fx3 extends yw3 {
         mx3 mx3Var = this.h2;
         lx3 lx3Var = mx3Var.Q;
         if (lx3Var != null) {
-            mx3Var.w = z && ((b32) ((ckd) lx3Var).a).G;
+            mx3Var.w = z && ((b32) ((ekd) lx3Var).a).G;
             if (z) {
                 return;
             }
@@ -70,21 +70,21 @@ public final class fx3 extends yw3 {
     public final void onSelectionChanged(int i, int i2) {
         super.onSelectionChanged(i, i2);
         mx3 mx3Var = this.h2;
-        yj9 yj9Var = mx3Var.c;
-        if (yj9Var != null) {
+        ak9 ak9Var = mx3Var.c;
+        if (ak9Var != null) {
             boolean z = false;
             boolean z2 = i2 != i;
             if (mx3Var.a() && z2) {
-                tef.b();
+                vef.b();
                 z = true;
             }
             if (mx3Var.n != z) {
                 mx3Var.n = z;
                 if (z) {
-                    this.f2 = yj9Var.d;
-                    yj9Var.a(R.drawable.msg_edit, true);
+                    this.f2 = ak9Var.d;
+                    ak9Var.a(R.drawable.msg_edit, true);
                 } else {
-                    yj9Var.b(this.f2, true);
+                    ak9Var.b(this.f2, true);
                     this.f2 = null;
                 }
             }

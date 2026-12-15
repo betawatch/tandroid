@@ -19,9 +19,9 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class pd extends LinearLayout implements xxb {
+public final class pd extends LinearLayout implements zxb {
     public boolean a;
     public Paint b;
     public final Rect c;
@@ -180,7 +180,7 @@ public final class pd extends LinearLayout implements xxb {
         int i3;
         int measuredHeight;
         int i4;
-        eb6 eb6Var;
+        gb6 gb6Var;
         ViewGroup viewGroup;
         de deVar = this.w;
         byte b = deVar.g0;
@@ -199,7 +199,7 @@ public final class pd extends LinearLayout implements xxb {
         }
         int paddingTop = (size2 - getPaddingTop()) - getPaddingBottom();
         int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        int f = dt8.f(48.0f, paddingLeft, TLObject.FLAG_30);
+        int f = ft8.f(48.0f, paddingLeft, TLObject.FLAG_30);
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30);
         ViewGroup viewGroup2 = deVar.u0;
         if (viewGroup2 != null) {
@@ -212,7 +212,7 @@ public final class pd extends LinearLayout implements xxb {
                 }
                 View childAt = viewGroup.getChildAt(i6);
                 if (childAt instanceof TextView) {
-                    ((TextView) childAt).setMaxWidth(bm.M(dt8.E(24.0f, paddingLeft, 2)));
+                    ((TextView) childAt).setMaxWidth(bm.M(ft8.E(24.0f, paddingLeft, 2)));
                 }
                 i6++;
             }
@@ -222,9 +222,9 @@ public final class pd extends LinearLayout implements xxb {
         } else {
             i3 = paddingTop;
         }
-        lza lzaVar = deVar.f;
-        if (lzaVar != null) {
-            lzaVar.measure(f, i2);
+        nza nzaVar = deVar.f;
+        if (nzaVar != null) {
+            nzaVar.measure(f, i2);
         }
         FrameLayout frameLayout = deVar.s;
         if (frameLayout != null) {
@@ -238,9 +238,9 @@ public final class pd extends LinearLayout implements xxb {
             LinearLayout.LayoutParams layoutParams3 = (LinearLayout.LayoutParams) deVar.h.getLayoutParams();
             i3 -= (deVar.h.getMeasuredHeight() + layoutParams3.bottomMargin) + layoutParams3.topMargin;
         }
-        hb9 hb9Var = deVar.l0;
-        if (hb9Var != null) {
-            hb9Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(deVar.b0), TLObject.FLAG_30));
+        jb9 jb9Var = deVar.l0;
+        if (jb9Var != null) {
+            jb9Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(deVar.b0), TLObject.FLAG_30));
             i3 -= deVar.l0.getMeasuredHeight();
         }
         View view = deVar.W;
@@ -292,9 +292,9 @@ public final class pd extends LinearLayout implements xxb {
                         i4 = layoutParams6.topMargin;
                     }
                 }
-                eb6Var = deVar.v0;
-                if (eb6Var != null) {
-                    eb6Var.measure(f, View.MeasureSpec.makeMeasureSpec(bm.M(4.0f), TLObject.FLAG_30));
+                gb6Var = deVar.v0;
+                if (gb6Var != null) {
+                    gb6Var.measure(f, View.MeasureSpec.makeMeasureSpec(bm.M(4.0f), TLObject.FLAG_30));
                     LinearLayout.LayoutParams layoutParams7 = (LinearLayout.LayoutParams) deVar.v0.getLayoutParams();
                     int measuredHeight2 = i3 - ((deVar.v0.getMeasuredHeight() + layoutParams7.bottomMargin) + layoutParams7.topMargin);
                     deVar.w0.measure(f, View.MeasureSpec.makeMeasureSpec(measuredHeight2, TLObject.FLAG_31));
@@ -303,8 +303,8 @@ public final class pd extends LinearLayout implements xxb {
                 }
             }
             i3 -= measuredHeight + i4;
-            eb6Var = deVar.v0;
-            if (eb6Var != null) {
+            gb6Var = deVar.v0;
+            if (gb6Var != null) {
             }
         }
         setMeasuredDimension(size, (getPaddingBottom() + (getPaddingTop() + (paddingTop - i3))) - (deVar.X ? bm.M(8.0f) : 0));
@@ -333,7 +333,7 @@ public final class pd extends LinearLayout implements xxb {
         super.requestLayout();
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         int f;
         int f2;
@@ -349,7 +349,7 @@ public final class pd extends LinearLayout implements xxb {
                 }
                 FrameLayout frameLayout = deVar.r;
                 if (frameLayout != null && (frameLayout.getBackground() instanceof ShapeDrawable)) {
-                    eyb.A1(deVar.S0, deVar.r.getBackground());
+                    gyb.A1(deVar.S0, deVar.r.getBackground());
                 }
                 rm0 rm0Var = deVar.E0;
                 if (rm0Var != null) {
@@ -360,32 +360,32 @@ public final class pd extends LinearLayout implements xxb {
                     pdVar.invalidate();
                 }
             }
-            eb6 eb6Var = deVar.v0;
-            if (eb6Var != null) {
-                eb6Var.setProgressColor(deVar.f(eyb.z5));
-                deVar.v0.setBackColor(deVar.f(eyb.A5));
+            gb6 gb6Var = deVar.v0;
+            if (gb6Var != null) {
+                gb6Var.setProgressColor(deVar.f(gyb.z5));
+                deVar.v0.setBackColor(deVar.f(gyb.A5));
                 deVar.v0.invalidate();
             }
-            if (deVar.w != null && (f = deVar.f(eyb.u5)) != deVar.b1) {
+            if (deVar.w != null && (f = deVar.f(gyb.u5)) != deVar.b1) {
                 deVar.b1 = f;
                 bm.x3(deVar.w, f);
             }
             if (deVar.e1) {
                 return;
             }
-            lza lzaVar = deVar.f;
-            if (lzaVar != null && lzaVar.getCurrentTextColor() == deVar.c1) {
-                lza lzaVar2 = deVar.f;
-                int f3 = deVar.f(eyb.d5);
+            nza nzaVar = deVar.f;
+            if (nzaVar != null && nzaVar.getCurrentTextColor() == deVar.c1) {
+                nza nzaVar2 = deVar.f;
+                int f3 = deVar.f(gyb.d5);
                 deVar.c1 = f3;
-                lzaVar2.setTextColor(f3);
+                nzaVar2.setTextColor(f3);
             }
             wx3 wx3Var = deVar.n;
             if (wx3Var == null || wx3Var.getCurrentTextColor() != deVar.d1) {
                 return;
             }
             wx3 wx3Var2 = deVar.n;
-            int f4 = deVar.f(deVar.X ? eyb.s6 : eyb.d5);
+            int f4 = deVar.f(deVar.X ? gyb.s6 : gyb.d5);
             deVar.d1 = f4;
             wx3Var2.setTextColor(f4);
         } catch (Exception e) {
@@ -393,7 +393,7 @@ public final class pd extends LinearLayout implements xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,24 +1,69 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class t97 extends bn {
-    public final /* synthetic */ w97 a;
+public abstract class t97 extends FrameLayout implements zxb {
+    public TLRPC.User a;
+    public id6 b;
+    public ro4 c;
+    public boolean d;
+    public int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t97(w97 w97Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        super(document, fontMetricsInt);
-        this.a = w97Var;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        id6 id6Var = this.b;
+        ro4 ro4Var = this.c;
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(bm.M(36.0f), TLObject.FLAG_30);
+        this.d = true;
+        boolean z = ro4Var.getVisibility() == 0;
+        id6Var.setVisibility(8);
+        if (z) {
+            ro4Var.setVisibility(8);
+        }
+        super.onMeasure(i, makeMeasureSpec);
+        if (z) {
+            ro4Var.getLayoutParams().width = getMeasuredWidth();
+            ro4Var.setVisibility(0);
+        }
+        id6Var.setVisibility(0);
+        id6Var.getLayoutParams().width = getMeasuredWidth() - bm.M(24.0f);
+        this.d = false;
+        super.onMeasure(i, makeMeasureSpec);
     }
 
-    @Override // bn, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6 = i5 + i3;
-        int i7 = this.measuredSize;
-        this.a.c.set((int) f, (i6 - i7) / 2, (int) (f + i7), (i6 + i7) / 2);
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.d) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // zxb
+    public final void updateColors() {
+        try {
+            int v0 = gyb.v0(null, gyb.C5, false);
+            if (v0 != this.e) {
+                this.e = v0;
+                gyb.F1(getBackground(), v0, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
+    }
+
+    @Override // zxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

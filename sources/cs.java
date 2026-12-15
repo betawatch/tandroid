@@ -6,7 +6,7 @@ import android.util.AttributeSet;
 import android.view.View;
 import java.lang.reflect.Constructor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class cs {
     public static final Class[] b = {Context.class, AttributeSet.class};
@@ -15,13 +15,13 @@ public final class cs {
     public static final int[] e = {R.attr.accessibilityPaneTitle};
     public static final int[] f = {R.attr.screenReaderFocusable};
     public static final String[] g = {"android.widget.", "android.view.", "android.webkit."};
-    public static final mva h = new mva(0);
+    public static final ova h = new ova(0);
     public final Object[] a = new Object[2];
 
     public final View a(Context context, String str, String str2) {
         String concat;
-        mva mvaVar = h;
-        Constructor constructor = (Constructor) mvaVar.get(str);
+        ova ovaVar = h;
+        Constructor constructor = (Constructor) ovaVar.get(str);
         if (constructor == null) {
             if (str2 != null) {
                 try {
@@ -33,7 +33,7 @@ public final class cs {
                 concat = str;
             }
             constructor = Class.forName(concat, false, context.getClassLoader()).asSubclass(View.class).getConstructor(b);
-            mvaVar.put(str, constructor);
+            ovaVar.put(str, constructor);
         }
         constructor.setAccessible(true);
         return (View) constructor.newInstance(this.a);

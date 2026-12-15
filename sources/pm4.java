@@ -25,31 +25,31 @@ import java.util.zip.GZIPOutputStream;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class pm4 {
     public static final Pattern d = Pattern.compile("[0-9]+s");
     public static final Charset e = Charset.forName("UTF-8");
     public final Context a;
-    public final b69 b;
+    public final d69 b;
     public final gf1 c;
 
-    public pm4(Context context, b69 b69Var) {
+    public pm4(Context context, d69 d69Var) {
         this.a = context;
-        this.b = b69Var;
+        this.b = d69Var;
         gf1 gf1Var = new gf1();
-        wle wleVar = wle.E;
-        if (wleVar == null) {
-            Pattern pattern = dnc.b;
-            wleVar = new wle();
-            wle.E = wleVar;
+        yle yleVar = yle.E;
+        if (yleVar == null) {
+            Pattern pattern = gnc.b;
+            yleVar = new yle();
+            yle.E = yleVar;
         }
-        dnc dncVar = dnc.c;
-        if (dncVar == null) {
-            dncVar = new dnc(wleVar);
-            dnc.c = dncVar;
+        gnc gncVar = gnc.c;
+        if (gncVar == null) {
+            gncVar = new gnc(yleVar);
+            gnc.c = gncVar;
         }
-        gf1Var.c = dncVar;
+        gf1Var.c = gncVar;
         this.c = gf1Var;
     }
 
@@ -98,7 +98,7 @@ public final class pm4 {
     }
 
     public static long d(String str) {
-        l7f.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
+        n7f.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
         if (str == null || str.length() == 0) {
             return 0L;
         }
@@ -138,7 +138,7 @@ public final class pm4 {
                     }
                 }
                 if (b != 1) {
-                    trb.b("Missing required properties: tokenExpirationTimestamp");
+                    vrb.b("Missing required properties: tokenExpirationTimestamp");
                     return null;
                 }
                 bc0Var = new bc0(str, j, 0);
@@ -177,7 +177,7 @@ public final class pm4 {
         if (b == 1) {
             return new bc0(str, j, 1);
         }
-        trb.b("Missing required properties: tokenExpirationTimestamp");
+        vrb.b("Missing required properties: tokenExpirationTimestamp");
         return null;
     }
 
@@ -190,7 +190,7 @@ public final class pm4 {
             jSONObject.put("sdkVersion", "a:19.1.2");
             i(httpURLConnection, jSONObject.toString().getBytes("UTF-8"));
         } catch (JSONException e2) {
-            kja.l(e2);
+            mja.l(e2);
         }
     }
 
@@ -202,7 +202,7 @@ public final class pm4 {
             jSONObject2.put("installation", jSONObject);
             i(httpURLConnection, jSONObject2.toString().getBytes("UTF-8"));
         } catch (JSONException e2) {
-            kja.l(e2);
+            mja.l(e2);
         }
     }
 
@@ -245,10 +245,10 @@ public final class pm4 {
             httpURLConnection.addRequestProperty("Cache-Control", "no-cache");
             Context context = this.a;
             httpURLConnection.addRequestProperty("X-Android-Package", context.getPackageName());
-            bm5 bm5Var = (bm5) this.b.get();
-            if (bm5Var != null) {
+            dm5 dm5Var = (dm5) this.b.get();
+            if (dm5Var != null) {
                 try {
-                    httpURLConnection.addRequestProperty("x-firebase-client", (String) Tasks.await(((de3) bm5Var).b()));
+                    httpURLConnection.addRequestProperty("x-firebase-client", (String) Tasks.await(((de3) dm5Var).b()));
                 } catch (InterruptedException e2) {
                     Thread.currentThread().interrupt();
                     Log.w("ContentValues", "Failed to get heartbeats header", e2);
@@ -258,7 +258,7 @@ public final class pm4 {
             }
             String str2 = null;
             try {
-                b = jed.a(context).b(64, context.getPackageName());
+                b = led.a(context).b(64, context.getPackageName());
                 signatureArr = b.signatures;
             } catch (PackageManager.NameNotFoundException e4) {
                 Log.e("ContentValues", "No such package: " + context.getPackageName(), e4);
@@ -287,7 +287,7 @@ public final class pm4 {
                         int length = bArr.length;
                         StringBuilder sb = new StringBuilder(length << 1);
                         for (int i2 = 0; i2 < length; i2++) {
-                            char[] cArr = aqd.a;
+                            char[] cArr = cqd.a;
                             sb.append(cArr[(bArr[i2] & 240) >>> 4]);
                             sb.append(cArr[bArr[i2] & 15]);
                         }

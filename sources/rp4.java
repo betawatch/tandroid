@@ -4,9 +4,9 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class rp4 extends kz4 {
+public final class rp4 extends mz4 {
     public float a;
     public float b;
     public final /* synthetic */ int c;
@@ -17,7 +17,7 @@ public final class rp4 extends kz4 {
         this.c = i;
     }
 
-    @Override // kz4
+    @Override // mz4
     public final boolean a() {
         up4 up4Var = this.d;
         return (up4Var.d || up4Var.N || up4Var.K || !up4Var.c()) ? false : true;
@@ -26,12 +26,12 @@ public final class rp4 extends kz4 {
     @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
     public final boolean onDoubleTap(MotionEvent motionEvent) {
         up4 up4Var = this.d;
-        cpc cpcVar = up4Var.I;
-        en8 en8Var = up4Var.b;
+        epc epcVar = up4Var.I;
+        gn8 gn8Var = up4Var.b;
         if (up4Var.b() && up4Var.c()) {
             boolean z = motionEvent.getX() >= ((float) up4Var.A) * 0.5f;
-            long duration = en8Var.getDuration();
-            long n = en8Var.n();
+            long duration = gn8Var.getDuration();
+            long n = gn8Var.n();
             long j = (z ? 10000 : -10000) + n;
             if (j > duration) {
                 j = duration;
@@ -42,13 +42,13 @@ public final class rp4 extends kz4 {
                 return true;
             }
             if (n != j) {
-                cpcVar.c(true);
-                cpcVar.b(!z);
-                long j2 = cpcVar.o + 10000;
-                cpcVar.o = j2;
-                cpcVar.p = ii6.G((int) (j2 / 1000), "Seconds", new Object[0]);
-                en8Var.g(j);
-                cpcVar.e(0L);
+                epcVar.c(true);
+                epcVar.b(!z);
+                long j2 = epcVar.o + 10000;
+                epcVar.o = j2;
+                epcVar.p = ki6.G((int) (j2 / 1000), "Seconds", new Object[0]);
+                gn8Var.g(j);
+                epcVar.e(0L);
                 up4Var.L = j / duration;
                 ls1 ls1Var = up4Var.q;
                 if (ls1Var != null) {
@@ -101,17 +101,17 @@ public final class rp4 extends kz4 {
         if (!up4Var.u || up4Var.v) {
             return false;
         }
-        nza nzaVar = up4Var.G;
-        nzaVar.a = f;
-        nzaVar.b = up4Var.E;
-        nzaVar.c = true;
-        nzaVar.m.i = up4.p((f / 7.0f) + r6, up4Var.A);
+        pza pzaVar = up4Var.G;
+        pzaVar.a = f;
+        pzaVar.b = up4Var.E;
+        pzaVar.c = true;
+        pzaVar.m.i = up4.p((f / 7.0f) + r6, up4Var.A);
         up4Var.G.h();
-        nza nzaVar2 = up4Var.H;
-        nzaVar2.a = f2;
-        nzaVar2.b = up4Var.F;
-        nzaVar2.c = true;
-        nzaVar2.m.i = up4.e((f2 / 10.0f) + r6, up4Var.B);
+        pza pzaVar2 = up4Var.H;
+        pzaVar2.a = f2;
+        pzaVar2.b = up4Var.F;
+        pzaVar2.c = true;
+        pzaVar2.m.i = up4.e((f2 / 10.0f) + r6, up4Var.B);
         up4Var.H.h();
         return true;
     }
@@ -136,9 +136,9 @@ public final class rp4 extends kz4 {
             float rawX = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
             float rawY = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
             up4Var.F = rawY;
-            nza nzaVar = up4Var.G;
-            if (nzaVar.f) {
-                nzaVar.m.i = rawX;
+            pza pzaVar = up4Var.G;
+            if (pzaVar.f) {
+                pzaVar.m.i = rawX;
             } else {
                 up4Var.E = rawX;
                 layoutParams.x = (int) rawX;
@@ -146,7 +146,7 @@ public final class rp4 extends kz4 {
             layoutParams.y = (int) rawY;
             up4Var.v();
             if (up4Var.d) {
-                up4Var.j.setAlpha(1.0f - (o4f.a(up4Var.h() / (up4Var.A / 2.0f), 0.0f, 1.0f) * 0.5f));
+                up4Var.j.setAlpha(1.0f - (q4f.a(up4Var.h() / (up4Var.A / 2.0f), 0.0f, 1.0f) * 0.5f));
             }
         }
         return true;

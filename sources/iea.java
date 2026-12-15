@@ -1,39 +1,34 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class iea implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rga b;
-    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ tga b;
+    public final /* synthetic */ TL_update.TL_updateNewMessage c;
 
-    public /* synthetic */ iea(rga rgaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, long j, byte b) {
+    public /* synthetic */ iea(tga tgaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
         this.a = b;
-        this.b = rgaVar;
-        this.c = tL_updateNewChannelMessage;
-        this.d = j;
+        this.b = tgaVar;
+        this.c = tL_updateNewMessage;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        long j = this.d;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        rga rgaVar = this.b;
+        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
+        tga tgaVar = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                rgaVar.getMessagesStorage().i2(-j, arrayList, true, -1, 0, false, null);
+                tgaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                break;
+            case 1:
+                tgaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
                 break;
             default:
-                ArrayList arrayList2 = new ArrayList();
-                arrayList2.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                rgaVar.getMessagesStorage().i2(-j, arrayList2, true, -1, 0, false, null);
+                tgaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
                 break;
         }
     }

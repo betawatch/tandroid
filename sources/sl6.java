@@ -1,105 +1,189 @@
 // default package
 
-import android.widget.FrameLayout;
+import android.os.Bundle;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sl6 implements Runnable {
+public final /* synthetic */ class sl6 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yl6 b;
+    public final /* synthetic */ am6 b;
+    public final /* synthetic */ Bundle c;
+    public final /* synthetic */ TLRPC.TL_auth_resetLoginEmail d;
 
-    public /* synthetic */ sl6(yl6 yl6Var, byte b) {
+    public /* synthetic */ sl6(am6 am6Var, Bundle bundle, TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail, byte b) {
         this.a = b;
-        this.b = yl6Var;
+        this.b = am6Var;
+        this.c = bundle;
+        this.d = tL_auth_resetLoginEmail;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        int i2 = 0;
-        r4 = false;
-        r4 = false;
-        boolean z = false;
-        yl6 yl6Var = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                yl6Var.o();
-                break;
-            case 1:
-                yl6Var.postDelayed(new sl6(yl6Var, (byte) 2), 150L);
-                sl6 sl6Var = yl6Var.T;
-                yl6Var.removeCallbacks(sl6Var);
-                yl6Var.postDelayed(sl6Var, 3000L);
-                yl6Var.S = true;
-                break;
-            case 2:
-                wl6 wl6Var = yl6Var.a;
-                wl6Var.e = false;
-                wl6Var.f[0].requestFocus();
-                while (true) {
-                    zm2[] zm2VarArr = wl6Var.f;
-                    if (i >= zm2VarArr.length) {
-                        break;
-                    } else {
-                        zm2VarArr[i].B(0.0f);
-                        i++;
-                    }
-                }
-            case 3:
-                yl6Var.postDelayed(new sl6(yl6Var, (byte) 5), 150L);
-                break;
-            case 4:
-                xl6 xl6Var = yl6Var.R;
-                yl6Var.S = false;
-                int i3 = 0;
-                while (true) {
-                    zm2[] zm2VarArr2 = yl6Var.a.f;
-                    if (i3 >= zm2VarArr2.length) {
-                        if (xl6Var.getCurrentView() != yl6Var.e) {
-                            xl6Var.showNext();
-                            FrameLayout frameLayout = yl6Var.h;
-                            if (yl6Var.f.getVisibility() != 0 && yl6Var.a0.G != 3 && !yl6Var.Q) {
-                                z = true;
-                            }
-                            bm.W3(frameLayout, z, 1.0f, true, true);
-                            break;
+                final byte b = 0;
+                final am6 am6Var = this.b;
+                final Bundle bundle = this.c;
+                final TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail = this.d;
+                bm.f3(new Runnable() { // from class: vl6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        String str;
+                        int i;
+                        String str2;
+                        int i2;
+                        byte b2 = b;
+                        TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail2 = tL_auth_resetLoginEmail;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        Bundle bundle2 = bundle;
+                        TLObject tLObject2 = tLObject;
+                        am6 am6Var2 = am6Var;
+                        switch (b2) {
+                            case 0:
+                                no6 no6Var = am6Var2.a0;
+                                if (no6Var.getParentActivity() != null) {
+                                    am6Var2.W = false;
+                                    if (!(tLObject2 instanceof TLRPC.TL_auth_sentCode)) {
+                                        if (tL_error2 != null && (str = tL_error2.text) != null) {
+                                            if (!str.contains("TASK_ALREADY_EXISTS")) {
+                                                if (!tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
+                                                    i = ((e) no6Var).currentAccount;
+                                                    dk.c0(i, tL_error2, no6Var, tL_auth_resetLoginEmail2, new Object[0]);
+                                                    break;
+                                                } else {
+                                                    no6Var.L1(0, true, null, true);
+                                                    no6Var.A1(ki6.M0(2131745710, null), ki6.M0(2131751980, "CodeExpired"));
+                                                    break;
+                                                }
+                                            } else {
+                                                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(am6Var2.getContext());
+                                                String M0 = ki6.M0(2131748447, null);
+                                                de deVar = alertDialog$Builder.a;
+                                                deVar.S = M0;
+                                                deVar.U = bm.V2(ki6.a0(null, null, 2131748448, ki6.a(yf8.g().f("+" + am6Var2.M))));
+                                                o40.v(null, 2131747473, alertDialog$Builder, null);
+                                                break;
+                                            }
+                                        }
+                                    } else {
+                                        no6Var.r1(bundle2, (TLRPC.TL_auth_sentCode) tLObject2, true);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                no6 no6Var2 = am6Var2.a0;
+                                if (!(tLObject2 instanceof TLRPC.TL_auth_sentCode)) {
+                                    if (tL_error2 != null && (str2 = tL_error2.text) != null) {
+                                        if (!str2.contains("PHONE_CODE_EXPIRED")) {
+                                            i2 = ((e) no6Var2).currentAccount;
+                                            dk.c0(i2, tL_error2, no6Var2, tL_auth_resetLoginEmail2, new Object[0]);
+                                            break;
+                                        } else {
+                                            no6Var2.L1(0, true, null, true);
+                                            no6Var2.A1(ki6.M0(2131745710, null), ki6.M0(2131751980, "CodeExpired"));
+                                            break;
+                                        }
+                                    }
+                                } else {
+                                    TLRPC.TL_auth_sentCode tL_auth_sentCode = (TLRPC.TL_auth_sentCode) tLObject2;
+                                    TLRPC.auth_SentCodeType auth_sentcodetype = tL_auth_sentCode.type;
+                                    if (auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeEmailCode) {
+                                        auth_sentcodetype.email_pattern = am6Var2.E.getString("emailPattern");
+                                        am6Var2.y = true;
+                                    }
+                                    no6Var2.r1(bundle2, tL_auth_sentCode, true);
+                                    break;
+                                }
+                                break;
                         }
-                    } else {
-                        zm2VarArr2[i3].B(0.0f);
-                        i3++;
                     }
-                }
-                break;
-            case 5:
-                wl6 wl6Var2 = yl6Var.a;
-                wl6Var2.e = false;
-                wl6Var2.f[0].requestFocus();
-                while (true) {
-                    zm2[] zm2VarArr3 = wl6Var2.f;
-                    if (i2 >= zm2VarArr3.length) {
-                        break;
-                    } else {
-                        zm2VarArr3[i2].B(0.0f);
-                        i2++;
-                    }
-                }
-            case 6:
-                yl6Var.p(true);
-                break;
-            case 7:
-                yl6Var.q();
+                });
                 break;
             default:
-                hb9 hb9Var = yl6Var.x;
-                hb9Var.getAnimatedDrawable().J(0, false, false);
-                hb9Var.d();
-                wl6 wl6Var3 = yl6Var.a;
-                if (wl6Var3 != null && wl6Var3.f != null) {
-                    wl6Var3.setText("");
-                    wl6Var3.f[0].requestFocus();
-                    break;
-                }
+                final byte b2 = 1;
+                final am6 am6Var2 = this.b;
+                final Bundle bundle2 = this.c;
+                final TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail2 = this.d;
+                bm.f3(new Runnable() { // from class: vl6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        String str;
+                        int i;
+                        String str2;
+                        int i2;
+                        byte b22 = b2;
+                        TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail22 = tL_auth_resetLoginEmail2;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        Bundle bundle22 = bundle2;
+                        TLObject tLObject2 = tLObject;
+                        am6 am6Var22 = am6Var2;
+                        switch (b22) {
+                            case 0:
+                                no6 no6Var = am6Var22.a0;
+                                if (no6Var.getParentActivity() != null) {
+                                    am6Var22.W = false;
+                                    if (!(tLObject2 instanceof TLRPC.TL_auth_sentCode)) {
+                                        if (tL_error2 != null && (str = tL_error2.text) != null) {
+                                            if (!str.contains("TASK_ALREADY_EXISTS")) {
+                                                if (!tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
+                                                    i = ((e) no6Var).currentAccount;
+                                                    dk.c0(i, tL_error2, no6Var, tL_auth_resetLoginEmail22, new Object[0]);
+                                                    break;
+                                                } else {
+                                                    no6Var.L1(0, true, null, true);
+                                                    no6Var.A1(ki6.M0(2131745710, null), ki6.M0(2131751980, "CodeExpired"));
+                                                    break;
+                                                }
+                                            } else {
+                                                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(am6Var22.getContext());
+                                                String M0 = ki6.M0(2131748447, null);
+                                                de deVar = alertDialog$Builder.a;
+                                                deVar.S = M0;
+                                                deVar.U = bm.V2(ki6.a0(null, null, 2131748448, ki6.a(yf8.g().f("+" + am6Var22.M))));
+                                                o40.v(null, 2131747473, alertDialog$Builder, null);
+                                                break;
+                                            }
+                                        }
+                                    } else {
+                                        no6Var.r1(bundle22, (TLRPC.TL_auth_sentCode) tLObject2, true);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                no6 no6Var2 = am6Var22.a0;
+                                if (!(tLObject2 instanceof TLRPC.TL_auth_sentCode)) {
+                                    if (tL_error2 != null && (str2 = tL_error2.text) != null) {
+                                        if (!str2.contains("PHONE_CODE_EXPIRED")) {
+                                            i2 = ((e) no6Var2).currentAccount;
+                                            dk.c0(i2, tL_error2, no6Var2, tL_auth_resetLoginEmail22, new Object[0]);
+                                            break;
+                                        } else {
+                                            no6Var2.L1(0, true, null, true);
+                                            no6Var2.A1(ki6.M0(2131745710, null), ki6.M0(2131751980, "CodeExpired"));
+                                            break;
+                                        }
+                                    }
+                                } else {
+                                    TLRPC.TL_auth_sentCode tL_auth_sentCode = (TLRPC.TL_auth_sentCode) tLObject2;
+                                    TLRPC.auth_SentCodeType auth_sentcodetype = tL_auth_sentCode.type;
+                                    if (auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeEmailCode) {
+                                        auth_sentcodetype.email_pattern = am6Var22.E.getString("emailPattern");
+                                        am6Var22.y = true;
+                                    }
+                                    no6Var2.r1(bundle22, tL_auth_sentCode, true);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

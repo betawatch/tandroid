@@ -3,45 +3,49 @@
 import android.graphics.Bitmap;
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class lvf extends c4 {
-    public static final Parcelable.Creator<lvf> CREATOR = new uff(29);
-    public final ArrayList a;
-    public final float[] b;
-    public final Bitmap c;
-    public final ArrayList d;
+    public static final Parcelable.Creator<lvf> CREATOR = new wff((byte) 28);
+    public final float[] a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int h;
 
-    public lvf(ArrayList arrayList, float[] fArr, Bitmap bitmap, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = fArr;
-        this.c = bitmap;
-        this.d = arrayList2;
+    public lvf(float[] fArr, Bitmap bitmap, int i, int i2, int i3, int i4, int i5) {
+        this.a = fArr;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.h = i5;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.p(parcel, 1, this.a);
-        float[] fArr = this.b;
+        int r = q9f.r(parcel, 20293);
+        float[] fArr = this.a;
         if (fArr != null) {
-            int r2 = o9f.r(parcel, 2);
+            int r2 = q9f.r(parcel, 1);
             parcel.writeFloatArray(fArr);
-            o9f.s(parcel, r2);
+            q9f.s(parcel, r2);
         }
-        o9f.k(parcel, 3, this.c, i);
-        ArrayList arrayList = this.d;
-        if (arrayList != null) {
-            int r3 = o9f.r(parcel, 4);
-            int size = arrayList.size();
-            parcel.writeInt(size);
-            for (int i2 = 0; i2 < size; i2++) {
-                parcel.writeFloat(((Float) arrayList.get(i2)).floatValue());
-            }
-            o9f.s(parcel, r3);
-        }
-        o9f.s(parcel, r);
+        q9f.k(parcel, 2, this.b, i);
+        q9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        q9f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        q9f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        q9f.q(parcel, 6, 4);
+        parcel.writeInt(this.f);
+        q9f.q(parcel, 7, 4);
+        parcel.writeInt(this.h);
+        q9f.s(parcel, r);
     }
 }

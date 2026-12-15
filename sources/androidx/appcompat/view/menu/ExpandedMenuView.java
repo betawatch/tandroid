@@ -8,16 +8,16 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ListView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ExpandedMenuView extends ListView implements k87, i97, AdapterView.OnItemClickListener {
+public final class ExpandedMenuView extends ListView implements m87, k97, AdapterView.OnItemClickListener {
     public static final int[] b = {R.attr.background, R.attr.divider};
-    public l87 a;
+    public n87 a;
 
     public ExpandedMenuView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         setOnItemClickListener(this);
-        cn9 v = cn9.v(context, attributeSet, b, R.attr.listViewStyle);
+        en9 v = en9.v(context, attributeSet, b, R.attr.listViewStyle);
         TypedArray typedArray = (TypedArray) v.c;
         if (typedArray.hasValue(0)) {
             setBackgroundDrawable(v.o(0));
@@ -28,14 +28,14 @@ public final class ExpandedMenuView extends ListView implements k87, i97, Adapte
         v.z();
     }
 
-    @Override // k87
-    public final boolean a(p87 p87Var) {
-        return this.a.q(p87Var, null, 0);
+    @Override // m87
+    public final boolean a(r87 r87Var) {
+        return this.a.q(r87Var, null, 0);
     }
 
-    @Override // i97
-    public final void b(l87 l87Var) {
-        this.a = l87Var;
+    @Override // k97
+    public final void b(n87 n87Var) {
+        this.a = n87Var;
     }
 
     public int getWindowAnimations() {
@@ -50,6 +50,6 @@ public final class ExpandedMenuView extends ListView implements k87, i97, Adapte
 
     @Override // android.widget.AdapterView.OnItemClickListener
     public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        a((p87) getAdapter().getItem(i));
+        a((r87) getAdapter().getItem(i));
     }
 }

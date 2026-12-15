@@ -1,41 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ume implements gz7 {
-    public static final ume a = new ume();
-    public static final se4 b = new se4("appId", o40.o(l4c.o(dod.class, new wmd(1))));
-    public static final se4 c = new se4("appVersion", o40.o(l4c.o(dod.class, new wmd(2))));
-    public static final se4 d = new se4("firebaseProjectId", o40.o(l4c.o(dod.class, new wmd(3))));
-    public static final se4 e = new se4("mlSdkVersion", o40.o(l4c.o(dod.class, new wmd(4))));
-    public static final se4 f = new se4("tfliteSchemaVersion", o40.o(l4c.o(dod.class, new wmd(5))));
-    public static final se4 g = new se4("gcmSenderId", o40.o(l4c.o(dod.class, new wmd(6))));
-    public static final se4 h = new se4("apiKey", o40.o(l4c.o(dod.class, new wmd(7))));
-    public static final se4 i = new se4("languages", o40.o(l4c.o(dod.class, new wmd(8))));
-    public static final se4 j = new se4("mlSdkInstanceId", o40.o(l4c.o(dod.class, new wmd(9))));
-    public static final se4 k = new se4("isClearcutClient", o40.o(l4c.o(dod.class, new wmd(10))));
-    public static final se4 l = new se4("isStandaloneMlkit", o40.o(l4c.o(dod.class, new wmd(11))));
-    public static final se4 m = new se4("isJsonLogging", o40.o(l4c.o(dod.class, new wmd(12))));
-    public static final se4 n = new se4("buildLevel", o40.o(l4c.o(dod.class, new wmd(13))));
-    public static final se4 o = new se4("optionalModuleVersion", o40.o(l4c.o(dod.class, new wmd(14))));
+public final class ume extends cnd {
+    public static final ume n = new ume(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-    @Override // m64
-    public final void a(Object obj, Object obj2) {
-        t8f t8fVar = (t8f) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.a(b, t8fVar.a);
-        hz7Var.a(c, t8fVar.b);
-        hz7Var.a(d, null);
-        hz7Var.a(e, t8fVar.c);
-        hz7Var.a(f, t8fVar.d);
-        hz7Var.a(g, null);
-        hz7Var.a(h, null);
-        hz7Var.a(i, t8fVar.e);
-        hz7Var.a(j, t8fVar.f);
-        hz7Var.a(k, t8fVar.g);
-        hz7Var.a(l, t8fVar.h);
-        hz7Var.a(m, t8fVar.i);
-        hz7Var.a(n, t8fVar.j);
-        hz7Var.a(o, t8fVar.k);
+    public ume(Object obj, Object[] objArr, int i) {
+        super((byte) 4);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0096 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0095 A[RETURN] */
+    @Override // cnd, java.util.Map
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(Object obj) {
+        Object obj2;
+        if (obj != null) {
+            int i = this.h;
+            Object[] objArr = this.f;
+            if (i == 1) {
+                Object obj3 = objArr[0];
+                obj3.getClass();
+                if (obj3.equals(obj)) {
+                    obj2 = objArr[1];
+                    obj2.getClass();
+                }
+            } else {
+                Object obj4 = this.e;
+                if (obj4 != null) {
+                    if (obj4 instanceof byte[]) {
+                        byte[] bArr = (byte[]) obj4;
+                        int length = bArr.length - 1;
+                        int a = zhf.a(obj.hashCode());
+                        while (true) {
+                            int i2 = a & length;
+                            int i3 = bArr[i2] & 255;
+                            if (i3 == 255) {
+                                break;
+                            }
+                            if (obj.equals(objArr[i3])) {
+                                obj2 = objArr[i3 ^ 1];
+                                break;
+                            }
+                            a = i2 + 1;
+                        }
+                    } else if (obj4 instanceof short[]) {
+                        short[] sArr = (short[]) obj4;
+                        int length2 = sArr.length - 1;
+                        int a2 = zhf.a(obj.hashCode());
+                        while (true) {
+                            int i4 = a2 & length2;
+                            char c = (char) sArr[i4];
+                            if (c == 65535) {
+                                break;
+                            }
+                            if (obj.equals(objArr[c])) {
+                                obj2 = objArr[c ^ 1];
+                                break;
+                            }
+                            a2 = i4 + 1;
+                        }
+                    } else {
+                        int[] iArr = (int[]) obj4;
+                        int length3 = iArr.length - 1;
+                        int a3 = zhf.a(obj.hashCode());
+                        while (true) {
+                            int i5 = a3 & length3;
+                            int i6 = iArr[i5];
+                            if (i6 == -1) {
+                                break;
+                            }
+                            if (obj.equals(objArr[i6])) {
+                                obj2 = objArr[i6 ^ 1];
+                                break;
+                            }
+                            a3 = i5 + 1;
+                        }
+                    }
+                }
+            }
+            if (obj2 != null) {
+                return null;
+            }
+            return obj2;
+        }
+        obj2 = null;
+        if (obj2 != null) {
+        }
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        return this.h;
     }
 }

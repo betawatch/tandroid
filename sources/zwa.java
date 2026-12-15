@@ -1,41 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zwa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bxa b;
+import java.util.ArrayList;
+import java.util.Collections;
 
-    public /* synthetic */ zwa(bxa bxaVar, byte b) {
-        this.a = b;
-        this.b = bxaVar;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class zwa {
+    public static final qna g = new qna((byte) 3);
+    public static final qna h = new qna((byte) 4);
+    public int d;
+    public int e;
+    public int f;
+    public final ywa[] b = new ywa[5];
+    public final ArrayList a = new ArrayList();
+    public int c = -1;
+
+    public final void a(float f, int i) {
+        ywa ywaVar;
+        int i2 = this.c;
+        ArrayList arrayList = this.a;
+        if (i2 != 1) {
+            Collections.sort(arrayList, g);
+            this.c = 1;
+        }
+        int i3 = this.f;
+        ywa[] ywaVarArr = this.b;
+        if (i3 > 0) {
+            int i4 = i3 - 1;
+            this.f = i4;
+            ywaVar = ywaVarArr[i4];
+        } else {
+            ywaVar = new ywa();
+        }
+        int i5 = this.d;
+        this.d = i5 + 1;
+        ywaVar.a = i5;
+        ywaVar.b = i;
+        ywaVar.c = f;
+        arrayList.add(ywaVar);
+        this.e += i;
+        while (true) {
+            int i6 = this.e;
+            if (i6 <= 2000) {
+                return;
+            }
+            int i7 = i6 - 2000;
+            ywa ywaVar2 = (ywa) arrayList.get(0);
+            int i8 = ywaVar2.b;
+            if (i8 <= i7) {
+                this.e -= i8;
+                arrayList.remove(0);
+                int i9 = this.f;
+                if (i9 < 5) {
+                    this.f = i9 + 1;
+                    ywaVarArr[i9] = ywaVar2;
+                }
+            } else {
+                ywaVar2.b = i8 - i7;
+                this.e -= i7;
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bxa bxaVar = this.b;
-        switch (b) {
-            case 0:
-                bxaVar.W0 = false;
-                if (!bxaVar.Z0 && bxaVar.X0) {
-                    bxaVar.y(true);
-                    break;
-                }
-                break;
-            case 1:
-                bxaVar.W0 = false;
-                break;
-            case 2:
-                bxaVar.Z0 = false;
-                if (!bxaVar.W0 && bxaVar.X0) {
-                    bxaVar.y(true);
-                    break;
-                }
-                break;
-            default:
-                bxaVar.Z0 = false;
-                break;
+    public final float b() {
+        int i = this.c;
+        ArrayList arrayList = this.a;
+        if (i != 0) {
+            Collections.sort(arrayList, h);
+            this.c = 0;
         }
+        float f = 0.5f * this.e;
+        int i2 = 0;
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            ywa ywaVar = (ywa) arrayList.get(i3);
+            i2 += ywaVar.b;
+            if (i2 >= f) {
+                return ywaVar.c;
+            }
+        }
+        if (arrayList.isEmpty()) {
+            return Float.NaN;
+        }
+        return ((ywa) o40.h(1, arrayList)).c;
     }
 }

@@ -14,15 +14,15 @@ import android.view.inputmethod.InputConnection;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class a00 extends yw3 {
     public final /* synthetic */ byte f2;
     public final /* synthetic */ Object g2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a00(Context context, ayb aybVar, Drawable drawable) {
-        super(context, aybVar);
+    public a00(Context context, cyb cybVar, Drawable drawable) {
+        super(context, cybVar);
         this.f2 = (byte) 0;
         this.g2 = drawable;
     }
@@ -57,7 +57,7 @@ public final class a00 extends yw3 {
     public final void invalidate() {
         switch (this.f2) {
             case 3:
-                if (!bp5.b) {
+                if (!dp5.b) {
                     super.invalidate();
                     break;
                 }
@@ -77,7 +77,7 @@ public final class a00 extends yw3 {
                 return onCreateInputConnection;
             case 2:
                 InputConnection onCreateInputConnection2 = super.onCreateInputConnection(editorInfo);
-                if (((uq8) this.g2).s) {
+                if (((wq8) this.g2).s) {
                     editorInfo.imeOptions &= -1073741825;
                 }
                 return onCreateInputConnection2;
@@ -93,12 +93,12 @@ public final class a00 extends yw3 {
         switch (b) {
             case 2:
                 super.onFocusChanged(z, i, rect);
-                ((uq8) obj).j(z);
+                ((wq8) obj).j(z);
                 break;
             case 3:
                 if (z) {
-                    ((d9a) obj).G.p();
-                    bm.g3(new z9a(this, (byte) 0), 200L);
+                    ((f9a) obj).G.p();
+                    bm.g3(new baa(this, (byte) 0), 200L);
                 }
                 super.onFocusChanged(z, i, rect);
                 break;
@@ -142,7 +142,7 @@ public final class a00 extends yw3 {
                     if (!TextUtils.isEmpty(sb)) {
                         arrayList.add(sb);
                     }
-                    if (((uq8) this.g2).m(arrayList)) {
+                    if (((wq8) this.g2).m(arrayList)) {
                     }
                 }
                 break;
@@ -159,16 +159,16 @@ public final class a00 extends yw3 {
             case 2:
                 if (isEnabled()) {
                     if (motionEvent.getAction() == 1) {
-                        ((uq8) obj).l(this);
+                        ((wq8) obj).l(this);
                     }
                     break;
                 }
                 break;
             case 3:
-                if (motionEvent.getAction() != 1 || !((d9a) obj).G.t()) {
+                if (motionEvent.getAction() != 1 || !((f9a) obj).G.t()) {
                     break;
                 } else {
-                    bm.g3(new z9a(this, b2), 200L);
+                    bm.g3(new baa(this, b2), 200L);
                     break;
                 }
                 break;
@@ -181,7 +181,7 @@ public final class a00 extends yw3 {
         switch (this.f2) {
             case 2:
                 ActionMode startActionMode = super.startActionMode(callback, i);
-                ((uq8) this.g2).h(this, startActionMode);
+                ((wq8) this.g2).h(this, startActionMode);
                 return startActionMode;
             default:
                 return super.startActionMode(callback, i);
@@ -189,8 +189,8 @@ public final class a00 extends yw3 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ a00(FrameLayout frameLayout, Context context, ayb aybVar, byte b) {
-        super(context, aybVar);
+    public /* synthetic */ a00(FrameLayout frameLayout, Context context, cyb cybVar, byte b) {
+        super(context, cybVar);
         this.f2 = b;
         this.g2 = frameLayout;
     }
@@ -200,7 +200,7 @@ public final class a00 extends yw3 {
         switch (this.f2) {
             case 2:
                 ActionMode startActionMode = super.startActionMode(callback);
-                ((uq8) this.g2).h(this, startActionMode);
+                ((wq8) this.g2).h(this, startActionMode);
                 return startActionMode;
             default:
                 return super.startActionMode(callback);

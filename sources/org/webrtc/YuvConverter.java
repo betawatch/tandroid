@@ -8,7 +8,7 @@ import org.webrtc.GlGenericDrawer;
 import org.webrtc.ThreadUtils;
 import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class YuvConverter {
     private static final String FRAGMENT_SHADER = "uniform vec2 xUnit;\nuniform vec4 coeffs;\n\nvoid main() {\n  gl_FragColor.r = coeffs.a + dot(coeffs.rgb,\n      sample(tc - 1.5 * xUnit).rgb);\n  gl_FragColor.g = coeffs.a + dot(coeffs.rgb,\n      sample(tc - 0.5 * xUnit).rgb);\n  gl_FragColor.b = coeffs.a + dot(coeffs.rgb,\n      sample(tc + 0.5 * xUnit).rgb);\n  gl_FragColor.a = coeffs.a + dot(coeffs.rgb,\n      sample(tc + 1.5 * xUnit).rgb);\n}\n";
@@ -82,7 +82,7 @@ public final class YuvConverter {
             byteBuffer.limit(i9 + i10);
             ByteBuffer slice3 = byteBuffer.slice();
             textureBuffer2.release();
-            return JavaI420Buffer.wrap(width, height, slice, i3, slice2, i3, slice3, i3, new p16(byteBuffer, (byte) 1));
+            return JavaI420Buffer.wrap(width, height, slice, i3, slice2, i3, slice3, i3, new r16(byteBuffer, (byte) 1));
         }
         try {
             GLES20.glReadPixels(0, 0, this.i420TextureFrameBuffer.getWidth(), this.i420TextureFrameBuffer.getHeight(), 6408, 5121, nativeAllocateByteBuffer);
@@ -105,7 +105,7 @@ public final class YuvConverter {
             byteBuffer.limit(i92 + i102);
             ByteBuffer slice32 = byteBuffer.slice();
             textureBuffer2.release();
-            return JavaI420Buffer.wrap(width, height, slice4, i3, slice22, i3, slice32, i3, new p16(byteBuffer, (byte) 1));
+            return JavaI420Buffer.wrap(width, height, slice4, i3, slice22, i3, slice32, i3, new r16(byteBuffer, (byte) 1));
         }
         try {
             GlUtil.checkNoGLES2Error("YuvConverter.convert");
@@ -127,7 +127,7 @@ public final class YuvConverter {
             byteBuffer.limit(i922 + i1022);
             ByteBuffer slice322 = byteBuffer.slice();
             textureBuffer2.release();
-            return JavaI420Buffer.wrap(width, height, slice42, i3, slice222, i3, slice322, i3, new p16(byteBuffer, (byte) 1));
+            return JavaI420Buffer.wrap(width, height, slice42, i3, slice222, i3, slice322, i3, new r16(byteBuffer, (byte) 1));
         }
         int i7222 = i3 * height;
         int i8222 = i3 / 2;
@@ -143,7 +143,7 @@ public final class YuvConverter {
         byteBuffer.limit(i9222 + i10222);
         ByteBuffer slice3222 = byteBuffer.slice();
         textureBuffer2.release();
-        return JavaI420Buffer.wrap(width, height, slice422, i3, slice2222, i3, slice3222, i3, new p16(byteBuffer, (byte) 1));
+        return JavaI420Buffer.wrap(width, height, slice422, i3, slice2222, i3, slice3222, i3, new r16(byteBuffer, (byte) 1));
     }
 
     public VideoFrame.I420Buffer convert(VideoFrame.TextureBuffer textureBuffer) {
@@ -163,7 +163,7 @@ public final class YuvConverter {
         this.threadChecker.detachThread();
     }
 
-    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
     private static class ShaderCallbacks implements GlGenericDrawer.ShaderCallbacks {
         private float[] coeffs;
         private int coeffsLoc;

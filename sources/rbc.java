@@ -1,48 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class rbc extends hic {
-    public static final /* synthetic */ int b = 0;
+public final class rbc {
+    public static final rbc a;
+    public static final rbc b;
+    public static final rbc c;
+    public static final /* synthetic */ rbc[] d;
 
     static {
-        hic.h(new rbc());
+        rbc rbcVar = new rbc("TOP", 0);
+        a = rbcVar;
+        rbc rbcVar2 = new rbc("LEFT", 1);
+        b = rbcVar2;
+        rbc rbcVar3 = new rbc("BOTTOM", 2);
+        c = rbcVar3;
+        d = new rbc[]{rbcVar, rbcVar2, rbcVar3};
     }
 
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        sbc sbcVar = (sbc) view;
-        boolean z2 = false;
-        if (iicVar.s) {
-            sbcVar.e();
-        } else {
-            Object obj = iicVar.H;
-            if (obj == null) {
-                if (iicVar.C == -2) {
-                    sbcVar.b(iicVar.r, iicVar.e);
-                } else {
-                    sbcVar.c((iicVar.z & 1) != 0, iicVar.r, iicVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                if (iicVar.J) {
-                    sbcVar.a(iicVar.y, (TLRPC.TL_forumTopic) obj, iicVar.e);
-                } else {
-                    sbcVar.f((TLRPC.TL_forumTopic) obj, iicVar.e);
-                }
-            }
-        }
-        if (yjcVar != null && yjcVar.l3 && sbcVar.F) {
-            z2 = true;
-        }
-        sbcVar.setReorder(z2);
+    public static rbc valueOf(String str) {
+        return (rbc) Enum.valueOf(rbc.class, str);
     }
 
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new sbc(i, aybVar, context);
+    public static rbc[] values() {
+        return (rbc[]) d.clone();
     }
 }

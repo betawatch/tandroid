@@ -1,195 +1,138 @@
 // default package
 
-import android.util.SparseIntArray;
+import android.view.MotionEvent;
 import android.view.View;
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class zf9 extends mf9 {
-    public SparseIntArray c;
-    public SparseIntArray d;
-    public SparseIntArray e;
-    public int f;
-    public int h;
-    public final ArrayList n = new ArrayList();
+public final class zf9 extends mz4 {
+    public View a;
+    public final /* synthetic */ w06 b;
 
-    public zf9() {
-        L();
+    public zf9(w06 w06Var) {
+        this.b = w06Var;
     }
 
-    @Override // dg9
-    public final boolean D(fh9 fh9Var) {
-        int b = fh9Var.b();
-        return V(S(b), Q(b), fh9Var);
+    @Override // mz4
+    public final boolean a() {
+        return ((gg9) this.b.b).X0 != null;
     }
 
-    public final void L() {
-        SparseIntArray sparseIntArray = this.d;
-        if (sparseIntArray == null) {
-            this.d = new SparseIntArray();
-            this.c = new SparseIntArray();
-            this.e = new SparseIntArray();
-        } else {
-            sparseIntArray.clear();
-            this.c.clear();
-            this.e.clear();
-        }
-        this.h = -1;
-        this.f = -1;
-    }
-
-    public abstract int M(int i);
-
-    public int N(int i, int i2) {
-        return Objects.hash(Integer.valueOf((-49612) * i), O(i, i2));
-    }
-
-    public Object O(int i, int i2) {
-        return null;
-    }
-
-    public int P(int i, int i2) {
-        if (i == 0) {
-            return 1;
-        }
-        return i == 2 ? 2 : 0;
-    }
-
-    public final int Q(int i) {
-        int i2 = this.c.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID);
-        if (i2 != Integer.MAX_VALUE) {
-            return i2;
-        }
-        int i3 = this.f;
-        if (i3 < 0) {
-            i3 = R();
-            this.f = i3;
-        }
-        int i4 = 0;
-        int i5 = 0;
-        while (i4 < i3) {
-            int U = U(i4) + i5;
-            if (i >= i5 && i < U) {
-                int i6 = i - i5;
-                this.c.put(i, i6);
-                return i6;
+    public final void b(View view, MotionEvent motionEvent) {
+        gg9 gg9Var = (gg9) this.b.b;
+        if (view != null) {
+            if (gg9Var.U0 == null && gg9Var.V0 == null) {
+                return;
             }
-            i4++;
-            i5 = U;
-        }
-        return -1;
-    }
-
-    public int R() {
-        return 3;
-    }
-
-    public final int S(int i) {
-        int i2 = this.d.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID);
-        if (i2 != Integer.MAX_VALUE) {
-            return i2;
-        }
-        int i3 = this.f;
-        if (i3 < 0) {
-            i3 = R();
-            this.f = i3;
-        }
-        int i4 = 0;
-        int i5 = 0;
-        while (i4 < i3) {
-            int U = U(i4) + i5;
-            if (i >= i5 && i < U) {
-                this.d.put(i, i4);
-                return i4;
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            gg9Var.r1(view, x, y, true);
+            int i = gg9Var.N1;
+            if (gg9Var.Q1 && i != -1) {
+                try {
+                    view.playSoundEffect(0);
+                } catch (Exception unused) {
+                }
+                view.sendAccessibilityEvent(1);
+                uf9 uf9Var = gg9Var.U0;
+                if (uf9Var != null) {
+                    uf9Var.c(i, view);
+                } else {
+                    vf9 vf9Var = gg9Var.V0;
+                    if (vf9Var != null) {
+                        vf9Var.g(x - view.getX(), y - view.getY(), i, view);
+                    }
+                }
             }
-            i4++;
-            i5 = U;
-        }
-        return -1;
-    }
-
-    public View T(int i, View view) {
-        return null;
-    }
-
-    public final int U(int i) {
-        int i2 = this.e.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID);
-        if (i2 != Integer.MAX_VALUE) {
-            return i2;
-        }
-        int M = M(i);
-        this.e.put(i, M);
-        return M;
-    }
-
-    public boolean V(int i, int i2, fh9 fh9Var) {
-        int i3 = fh9Var.f;
-        return i3 == 1 || i3 == 4;
-    }
-
-    public abstract void W(int i, int i2, fh9 fh9Var);
-
-    public final void X(boolean z) {
-        ArrayList arrayList = this.n;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        L();
-        arrayList.clear();
-        int i = this.f;
-        if (i < 0) {
-            i = R();
-            this.f = i;
-        }
-        for (int i2 = 0; i2 < i; i2++) {
-            int U = U(i2);
-            for (int i3 = 0; i3 < U; i3++) {
-                arrayList.add(Integer.valueOf(N(i2, i3)));
+            yf9 yf9Var = new yf9(this, view, i, x, y);
+            gg9Var.R1 = yf9Var;
+            bm.g3(yf9Var, ViewConfiguration.getPressedStateDuration());
+            dx4 dx4Var = gg9Var.d1;
+            if (dx4Var != null) {
+                bm.r(dx4Var);
+                gg9Var.d1 = null;
+                gg9Var.M1 = null;
+                gg9Var.O1 = false;
+                gg9Var.u1(view, motionEvent);
             }
         }
-        if (z) {
-            r68.a(new z62(this, arrayList2, (byte) 5), true).c(this);
-        } else {
-            super.f();
-        }
     }
 
-    @Override // jg9
-    public final int b() {
-        int i = this.h;
-        if (i >= 0) {
-            return i;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onDoubleTap(MotionEvent motionEvent) {
+        vf9 vf9Var;
+        gg9 gg9Var = (gg9) this.b.b;
+        View view = this.a;
+        if (view == null || (vf9Var = gg9Var.V0) == null || !vf9Var.z(view)) {
+            return false;
         }
-        int i2 = 0;
-        this.h = 0;
-        int i3 = this.f;
-        if (i3 < 0) {
-            i3 = R();
-            this.f = i3;
+        gg9Var.V0.l(this.a, motionEvent.getX(), motionEvent.getY());
+        this.a = null;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+        int i;
+        gg9 gg9Var = (gg9) this.b.b;
+        View view = gg9Var.M1;
+        if (view == null || (i = gg9Var.N1) == -1) {
+            return;
         }
-        while (true) {
-            int i4 = this.h;
-            if (i2 >= i3) {
-                return i4;
+        wf9 wf9Var = gg9Var.W0;
+        if (wf9Var != null) {
+            if (wf9Var.c(i, view)) {
+                try {
+                    view.performHapticFeedback(0);
+                } catch (Exception unused) {
+                }
+                view.sendAccessibilityEvent(2);
+                return;
             }
-            this.h = U(i2) + i4;
-            i2++;
+            return;
         }
+        xf9 xf9Var = gg9Var.X0;
+        if (xf9Var == null || !xf9Var.g(motionEvent.getX() - gg9Var.M1.getX(), motionEvent.getY() - gg9Var.M1.getY(), i, view)) {
+            return;
+        }
+        try {
+            view.performHapticFeedback(0);
+        } catch (Exception unused2) {
+        }
+        view.sendAccessibilityEvent(2);
+        gg9Var.Y0 = true;
     }
 
-    @Override // jg9
-    public final int d(int i) {
-        return P(S(i), Q(i));
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
+        vf9 vf9Var;
+        View view = this.a;
+        if (view == null || (vf9Var = ((gg9) this.b.b).V0) == null || !vf9Var.z(view)) {
+            return false;
+        }
+        b(this.a, motionEvent);
+        this.a = null;
+        return true;
     }
 
-    @Override // jg9
-    public void f() {
-        X(false);
-    }
-
-    @Override // jg9
-    public final void t(fh9 fh9Var, int i) {
-        W(S(i), Q(i), fh9Var);
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        gg9 gg9Var = (gg9) this.b.b;
+        View view = gg9Var.M1;
+        if (view != null) {
+            vf9 vf9Var = gg9Var.V0;
+            if (vf9Var != null && vf9Var.z(view)) {
+                this.a = gg9Var.M1;
+                return false;
+            }
+            b(gg9Var.M1, motionEvent);
+        }
+        return false;
     }
 }

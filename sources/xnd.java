@@ -1,20 +1,42 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class xnd {
-    public static final xnd a;
-    public static final /* synthetic */ xnd[] b;
+import android.util.Base64;
+import android.util.Log;
+import java.io.IOException;
 
-    static {
-        xnd xndVar = new xnd("DEFAULT", 0);
-        a = xndVar;
-        b = new xnd[]{xndVar, new xnd("SIGNED", 1), new xnd("FIXED", 2)};
+/* loaded from: classes.dex */
+public final class xnd extends dmd {
+    public final Object i;
+    public String j;
+    public are k;
+
+    public xnd(en9 en9Var, String str, are areVar) {
+        super(en9Var, str, areVar);
+        this.i = new Object();
     }
 
-    public static xnd[] values() {
-        return (xnd[]) b.clone();
+    @Override // dmd
+    public final Object d(String str) {
+        are areVar;
+        try {
+            synchronized (this.i) {
+                if (!str.equals(this.j)) {
+                    are g = are.g(Base64.decode(str, 3));
+                    this.j = str;
+                    this.k = g;
+                }
+                areVar = this.k;
+            }
+            return areVar;
+        } catch (IOException | IllegalArgumentException unused) {
+            String str2 = this.b;
+            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
+            sb.append("Invalid byte[] value for ");
+            sb.append(str2);
+            sb.append(": ");
+            sb.append(str);
+            Log.e("PhenotypeFlag", sb.toString());
+            return null;
+        }
     }
 }

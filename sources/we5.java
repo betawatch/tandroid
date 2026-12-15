@@ -1,29 +1,32 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class we5 extends una {
-    public final /* synthetic */ vf5 Q2;
+public final class we5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xf5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public we5(vf5 vf5Var, Context context, String str, String str2, String str3, String str4) {
-        super(context, null, str, str2, false, str3, str4, true);
-        this.Q2 = vf5Var;
+    public /* synthetic */ we5(xf5 xf5Var, byte b) {
+        this.a = b;
+        this.b = xf5Var;
     }
 
-    @Override // una
-    public final void G0(uo6 uo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            int m = uo6Var.m();
-            vf5 vf5Var = this.Q2;
-            if (m == 1) {
-                vf5Var.X0().m(((TLRPC.Dialog) uo6Var.n(0)).id, Integer.valueOf(i), 41);
-            } else {
-                vf5Var.X0().k(0L, 41, Integer.valueOf(i), Integer.valueOf(uo6Var.m()), null, null);
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xf5 xf5Var = this.b;
+        switch (b) {
+            case 0:
+                xf5Var.K1.setVisibility(4);
+                xf5Var.L1.setVisibility(4);
+                xf5Var.J1.setVisibility(4);
+                break;
+            default:
+                xf5Var.W1 = null;
+                break;
         }
     }
 }

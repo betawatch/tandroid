@@ -1,130 +1,131 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
+import j$.util.DesugarCollections;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class gq7 extends FrameLayout {
-    public final FrameLayout a;
-    public final View b;
-    public final ImageView c;
-    public final op0 d;
-    public boolean e;
-    public ValueAnimator f;
-    public boolean h;
-    public float n;
-    public ValueAnimator r;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class gq7 {
+    public final LinkedHashMap a;
+    public final aj9 b;
 
-    public gq7(Context context, km0 km0Var) {
-        super(context);
-        t9f.a(this);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.a = frameLayout;
-        xnb xnbVar = new xnb();
-        xnbVar.a = km0Var;
-        xnbVar.a();
-        xnbVar.g.setColor(-14670806);
-        xnbVar.invalidateSelf();
-        xnbVar.f = bm.M(1.0f);
-        frameLayout.setBackground(xnbVar);
-        addView(frameLayout, j3f.e(40, 40, 17));
-        View view = new View(context);
-        this.b = view;
-        view.setBackground(eyb.H(bm.M(40.0f), -13522392));
-        frameLayout.addView(view, j3f.e(38, 38, 17));
-        view.setAlpha(0.0f);
-        view.setScaleX(0.0f);
-        view.setScaleY(0.0f);
-        op0 op0Var = new op0(context);
-        this.d = op0Var;
-        addView(op0Var, j3f.e(42, 42, 17));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setScaleX(0.75f);
-        imageView.setScaleY(0.75f);
-        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, PorterDuff.Mode.SRC_IN));
-        frameLayout.addView(imageView, j3f.e(40, 40, 17));
-        b(false, false);
+    public gq7(LinkedHashMap linkedHashMap, boolean z) {
+        this.a = linkedHashMap;
+        aj9 aj9Var = new aj9();
+        aj9Var.a = new AtomicBoolean(z);
+        this.b = aj9Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.e == z && z2) {
-            return;
+    public final Map a() {
+        i68 i68Var;
+        Set<Map.Entry> entrySet = this.a.entrySet();
+        int b = qr6.b(go2.c(entrySet, 10));
+        if (b < 16) {
+            b = 16;
         }
-        this.e = z;
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.f = null;
-        }
-        boolean z3 = true;
-        op0 op0Var = this.d;
-        if (z2) {
-            op0Var.setVisibility(0);
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(op0Var.getAlpha(), z ? 0.0f : 1.0f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new fq7(this, (byte) 0));
-            this.f.setDuration(320L);
-            this.f.setInterpolator(f73.h);
-            this.f.start();
-        } else {
-            op0Var.setAlpha(z ? 0.0f : 1.0f);
-            op0Var.setVisibility(z ? 8 : 0);
-        }
-        if (!this.h && z) {
-            z3 = false;
-        }
-        c(z3, z2);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        this.h = z;
-        int i = R.drawable.msg_voice_unmuted;
-        ImageView imageView = this.c;
-        if (z2) {
-            if (z) {
-                i = R.drawable.msg_voice_muted;
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b);
+        for (Map.Entry entry : entrySet) {
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr = (byte[]) value;
+                i68Var = new i68(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
+            } else {
+                i68Var = new i68(entry.getKey(), entry.getValue());
             }
-            imageView.setImageResource(i);
-        } else {
-            if (z) {
-                i = R.drawable.msg_voice_muted;
-            }
-            bm.O3(imageView, i);
+            linkedHashMap.put(i68Var.a, i68Var.b);
         }
-        c(z || !this.e, z2);
+        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
+        unmodifiableMap.getClass();
+        return unmodifiableMap;
     }
 
-    public final void c(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.r;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.r = null;
+    public final void b() {
+        if (((AtomicBoolean) this.b.a).get()) {
+            vrb.b("Do mutate preferences once returned to DataStore.");
         }
-        if (z2) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
-            this.r = ofFloat;
-            ofFloat.addUpdateListener(new fq7(this, (byte) 1));
-            this.r.setInterpolator(f73.h);
-            this.r.setDuration(420L);
-            this.r.start();
-            return;
+    }
+
+    public final void c(ws8 ws8Var, Object obj) {
+        ws8Var.getClass();
+        d(ws8Var, obj);
+    }
+
+    public final void d(ws8 ws8Var, Object obj) {
+        ws8Var.getClass();
+        b();
+        LinkedHashMap linkedHashMap = this.a;
+        if (obj == null) {
+            b();
+            linkedHashMap.remove(ws8Var);
+        } else if (obj instanceof Set) {
+            Set unmodifiableSet = DesugarCollections.unmodifiableSet(eo2.m((Set) obj));
+            unmodifiableSet.getClass();
+            linkedHashMap.put(ws8Var, unmodifiableSet);
+        } else if (!(obj instanceof byte[])) {
+            linkedHashMap.put(ws8Var, obj);
+        } else {
+            byte[] bArr = (byte[]) obj;
+            linkedHashMap.put(ws8Var, Arrays.copyOf(bArr, bArr.length));
         }
-        float f = z ? 1.0f : 0.0f;
-        this.n = f;
-        View view = this.b;
-        view.setAlpha(1.0f - f);
-        view.setScaleX(1.0f - this.n);
-        view.setScaleY(1.0f - this.n);
-        this.c.setColorFilter(new PorterDuffColorFilter(hp2.f(this.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
-        this.a.invalidate();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:23:0x005c A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:24:? A[LOOP:0: B:10:0x0026->B:24:?, LOOP_END, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (obj instanceof gq7) {
+            LinkedHashMap linkedHashMap = ((gq7) obj).a;
+            LinkedHashMap linkedHashMap2 = this.a;
+            if (linkedHashMap != linkedHashMap2) {
+                if (linkedHashMap.size() == linkedHashMap2.size()) {
+                    if (!linkedHashMap.isEmpty()) {
+                        for (Map.Entry entry : linkedHashMap.entrySet()) {
+                            Object obj2 = linkedHashMap2.get(entry.getKey());
+                            if (obj2 != null) {
+                                Object value = entry.getValue();
+                                if (!(value instanceof byte[])) {
+                                    z = gy5.a(value, obj2);
+                                } else if ((obj2 instanceof byte[]) && Arrays.equals((byte[]) value, (byte[]) obj2)) {
+                                    z = true;
+                                }
+                                if (z) {
+                                }
+                            }
+                            z = false;
+                            if (z) {
+                            }
+                        }
+                    }
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        Iterator it = this.a.entrySet().iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object value = ((Map.Entry) it.next()).getValue();
+            i += value instanceof byte[] ? Arrays.hashCode((byte[]) value) : value.hashCode();
+        }
+        return i;
+    }
+
+    public final String toString() {
+        return eo2.f(this.a.entrySet(), ",\n", "{\n", "\n}", ah4.d, 24);
+    }
+
+    public /* synthetic */ gq7(boolean z) {
+        this(new LinkedHashMap(), z);
     }
 }

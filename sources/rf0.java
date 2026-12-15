@@ -8,44 +8,44 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class rf0 extends LinearLayout implements ov7 {
+public final class rf0 extends LinearLayout implements qv7 {
     public final int a;
-    public final ayb b;
+    public final cyb b;
     public final TextView c;
-    public final gd6 d;
+    public final id6 d;
     public jk e;
     public final ip2[] f;
     public boolean h;
     public boolean n;
 
-    public rf0(Context context, int i, jk jkVar, ayb aybVar) {
+    public rf0(Context context, int i, jk jkVar, cyb cybVar) {
         super(context);
         this.f = new ip2[1];
         this.a = i;
-        this.b = aybVar;
+        this.b = cybVar;
         this.e = jkVar;
         setOrientation(1);
         setPadding(bm.M(18.0f), bm.M(9.0f), bm.M(18.0f), bm.M(9.0f));
         int M = bm.M(24.0f);
-        int i2 = eyb.oj;
-        Drawable Y = eyb.Y(M, eyb.u0(i2, aybVar));
-        czb M2 = gzb.M(i2);
+        int i2 = gyb.oj;
+        Drawable Y = gyb.Y(M, gyb.u0(i2, cybVar));
+        ezb M2 = izb.M(i2);
         setBackground(Y);
-        gzb.j(this, Y, M2, null, aybVar);
+        izb.j(this, Y, M2, null, cybVar);
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTextSize(1, 13.0f);
-        gzb.X(textView, eyb.qj, aybVar);
+        izb.X(textView, gyb.qj, cybVar);
         textView.setGravity(17);
-        addView(textView, j3f.q(-2, -2, 0.0f, 17, 0, 0, 0, 0));
-        gd6 gd6Var = new gd6(context, aybVar);
-        this.d = gd6Var;
-        gd6Var.setTextSize(1, 12.0f);
-        gd6Var.setText(bm.H2(bm.Q2(ii6.M0(2131750064, null), -1, 0, new qf0(context, aybVar, (byte) 0), null), true, bm.M(2.6666667f), bm.M(1.0f)));
-        gd6Var.setGravity(17);
-        addView(gd6Var, j3f.q(-2, -2, 0.0f, 17, 0, 1, 0, 0));
+        addView(textView, l3f.q(-2, -2, 0.0f, 17, 0, 0, 0, 0));
+        id6 id6Var = new id6(context, cybVar);
+        this.d = id6Var;
+        id6Var.setTextSize(1, 12.0f);
+        id6Var.setText(bm.H2(bm.Q2(ki6.M0(2131750064, null), -1, 0, new qf0(context, cybVar, (byte) 0), null), true, bm.M(2.6666667f), bm.M(1.0f)));
+        id6Var.setGravity(17);
+        addView(id6Var, l3f.q(-2, -2, 0.0f, 17, 0, 1, 0, 0));
         b();
     }
 
@@ -54,16 +54,16 @@ public final class rf0 extends LinearLayout implements ov7 {
         this.e = jk.b;
         setPadding(bm.M(14.0f), bm.M(7.0f), bm.M(12.0f), bm.M(7.0f));
         int M = bm.M(18.0f);
-        int i = eyb.b5;
-        ayb aybVar = this.b;
-        ShapeDrawable Y = eyb.Y(M, eyb.u0(i, aybVar));
-        czb M2 = gzb.M(i);
+        int i = gyb.b5;
+        cyb cybVar = this.b;
+        ShapeDrawable Y = gyb.Y(M, gyb.u0(i, cybVar));
+        ezb M2 = izb.M(i);
         setBackground(Y);
-        gzb.j(this, Y, M2, null, aybVar);
+        izb.j(this, Y, M2, null, cybVar);
         setElevation(bm.M(2.0f));
-        int i2 = eyb.A6;
+        int i2 = gyb.A6;
         TextView textView = this.c;
-        gzb.X(textView, i2, aybVar);
+        izb.X(textView, i2, cybVar);
         textView.setTextSize(1, 14.0f);
         this.d.setVisibility(8);
         int i3 = this.a;
@@ -75,43 +75,43 @@ public final class rf0 extends LinearLayout implements ov7 {
 
     public final void b() {
         jk jkVar = jk.b;
-        ik j = (this.h || (this.n && this.e == jkVar)) ? ik.j(c.D(this.a).A(), jkVar) : e7b.u(this.a, this.e).p();
+        ik j = (this.h || (this.n && this.e == jkVar)) ? ik.j(c.D(this.a).A(), jkVar) : g7b.u(this.a, this.e).p();
         if (this.h) {
-            this.c.setText(bm.H2(k9b.c1(true, ii6.a0(null, null, 2131749538, "⭐️ ".concat(j.o(2).d())), 0.85f, this.f), true, bm.M(2.0f), bm.M(0.5f)));
+            this.c.setText(bm.H2(m9b.c1(true, ki6.a0(null, null, 2131749538, "⭐️ ".concat(j.o(2).d())), 0.85f, this.f), true, bm.M(2.0f), bm.M(0.5f)));
             return;
         }
         jk jkVar2 = this.e;
         byte b = 10;
         if (jkVar2 == jk.a) {
-            this.c.setText(k9b.c1(false, ii6.a0(null, null, 2131750065, ii6.E(j.a(), ',')), 0.6f, null));
-            gd6 gd6Var = this.d;
-            int i = eyb.pj;
-            gzb.X(gd6Var, i, this.b);
-            gzb.G(this.d, i, this.b);
-            this.d.setText(bm.H2(bm.Q2(ii6.M0(2131750064, null), -1, 0, new uz(this, b), null), true, bm.M(2.6666667f), bm.M(1.0f)));
+            this.c.setText(m9b.c1(false, ki6.a0(null, null, 2131750065, ki6.E(j.a(), ',')), 0.6f, null));
+            id6 id6Var = this.d;
+            int i = gyb.pj;
+            izb.X(id6Var, i, this.b);
+            izb.G(this.d, i, this.b);
+            this.d.setText(bm.H2(bm.Q2(ki6.M0(2131750064, null), -1, 0, new uz(this, b), null), true, bm.M(2.6666667f), bm.M(1.0f)));
             return;
         }
         if (jkVar2 == jkVar) {
-            this.c.setText(k9b.c1(true, bm.V2(ii6.a0(null, null, 2131750063, this.n ? j.o(2).d() : j.b())), 0.6f, this.f));
-            this.f[0].a(eyb.pj);
+            this.c.setText(m9b.c1(true, bm.V2(ki6.a0(null, null, 2131750063, this.n ? j.o(2).d() : j.b())), 0.6f, this.f));
+            this.f[0].a(gyb.pj);
             StringBuilder sb = new StringBuilder(10);
             sb.append('~');
             mj0.h();
-            sb.append(mj0.f("USD", 2, (long) (j.c() * mj7.s1(this.a).n4.k.i * 100.0d), false));
-            gd6 gd6Var2 = this.d;
-            int i2 = eyb.qj;
-            int i3 = eyb.oj;
-            fzb fzbVar = gzb.a;
-            gzb.m(gd6Var2, i2, i3, 3, 0.33f, this.b);
-            gzb.n(this.d, 2, i2, i3, 3, 0.33f, this.b);
+            sb.append(mj0.f("USD", 2, (long) (j.c() * oj7.s1(this.a).n4.k.i * 100.0d), false));
+            id6 id6Var2 = this.d;
+            int i2 = gyb.qj;
+            int i3 = gyb.oj;
+            hzb hzbVar = izb.a;
+            izb.m(id6Var2, i2, i3, 3, 0.33f, this.b);
+            izb.n(this.d, 2, i2, i3, 3, 0.33f, this.b);
             this.d.setText(sb);
         }
     }
 
-    @Override // ov7
+    @Override // qv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != sv7.B3) {
-            if (i != sv7.e4) {
+        if (i != uv7.B3) {
+            if (i != uv7.e4) {
                 return;
             }
             if (!this.h && !this.n) {
@@ -131,21 +131,21 @@ public final class rf0 extends LinearLayout implements ov7 {
         super.onAttachedToWindow();
         b();
         int i = this.a;
-        sv7.f(i).b(this, sv7.B3);
-        sv7.f(i).b(this, sv7.F3);
-        sv7.f(i).b(this, sv7.e4);
+        uv7.f(i).b(this, uv7.B3);
+        uv7.f(i).b(this, uv7.F3);
+        uv7.f(i).b(this, uv7.e4);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         int i = this.a;
-        sv7.f(i).n(this, sv7.B3);
-        sv7.f(i).n(this, sv7.F3);
-        sv7.f(i).n(this, sv7.e4);
+        uv7.f(i).n(this, uv7.B3);
+        uv7.f(i).n(this, uv7.F3);
+        uv7.f(i).n(this, uv7.e4);
     }
 
-    public rf0(int i, ayb aybVar, Context context) {
-        this(context, i, jk.a, aybVar);
+    public rf0(int i, cyb cybVar, Context context) {
+        this(context, i, jk.a, cybVar);
     }
 }

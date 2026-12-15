@@ -1,15 +1,30 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class sj9 {
+    public static final sj9 c = new sj9(0, false);
+    public final byte a;
+    public final boolean b;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class sj9 implements Comparable {
-    public long b = -9223372036854775807L;
-    public final ArrayList a = new ArrayList();
+    /* JADX WARN: Multi-variable type inference failed */
+    public sj9(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+    }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Long.compare(this.b, ((sj9) obj).b);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || sj9.class != obj.getClass()) {
+            return false;
+        }
+        sj9 sj9Var = (sj9) obj;
+        return this.a == sj9Var.a && this.b == sj9Var.b;
+    }
+
+    public final int hashCode() {
+        return (this.a << 1) + (this.b ? 1 : 0);
     }
 }

@@ -1,72 +1,55 @@
 // default package
 
 import android.view.View;
-import java.util.ArrayList;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tx7 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ NotificationsCustomSettingsActivity b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ fy7 c;
+    public final /* synthetic */ View d;
 
-    public /* synthetic */ tx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, View view, int i, byte b) {
+    public /* synthetic */ tx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, fy7 fy7Var, View view, int i, byte b) {
         this.a = b;
         this.b = notificationsCustomSettingsActivity;
-        this.c = view;
-        this.d = i;
+        this.c = fy7Var;
+        this.d = view;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.d;
-        View view = this.c;
+        View view = this.d;
+        fy7 fy7Var = this.c;
         NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = notificationsCustomSettingsActivity.J;
-                if (!(view instanceof evb)) {
-                    notificationsCustomSettingsActivity.r0(true);
-                    break;
-                } else {
-                    if (i >= 0 && i < arrayList.size()) {
-                        ((yx7) arrayList.get(i)).h = notificationsCustomSettingsActivity.h0();
-                    }
-                    ((evb) view).b(notificationsCustomSettingsActivity.h0(), ii6.M0(2131748707, "LedColor"), true);
-                    break;
-                }
+                notificationsCustomSettingsActivity.q0(fy7Var, view, false);
                 break;
             case 1:
-                ArrayList arrayList2 = notificationsCustomSettingsActivity.J;
-                if (!(view instanceof wwb)) {
-                    notificationsCustomSettingsActivity.r0(true);
-                    break;
-                } else {
-                    if (i >= 0 && i < arrayList2.size()) {
-                        ((yx7) arrayList2.get(i)).f = notificationsCustomSettingsActivity.i0();
-                    }
-                    wwb wwbVar = (wwb) view;
-                    wwbVar.c(ii6.M0(2131746740, "PopupNotification"), notificationsCustomSettingsActivity.i0(), true, wwbVar.h);
-                    break;
-                }
+                notificationsCustomSettingsActivity.g0(fy7Var, view);
+                break;
+            case 2:
+                notificationsCustomSettingsActivity.m0(fy7Var, view);
+                break;
+            case 3:
+                notificationsCustomSettingsActivity.n0(fy7Var, view);
+                break;
+            case 4:
+                notificationsCustomSettingsActivity.g0(fy7Var, view);
                 break;
             default:
-                ArrayList arrayList3 = notificationsCustomSettingsActivity.J;
-                if (!(view instanceof wwb)) {
-                    notificationsCustomSettingsActivity.r0(true);
-                    break;
-                } else {
-                    if (i >= 0 && i < arrayList3.size()) {
-                        ((yx7) arrayList3.get(i)).f = notificationsCustomSettingsActivity.j0();
-                    }
-                    wwb wwbVar2 = (wwb) view;
-                    wwbVar2.c(ii6.M0(2131747548, "NotificationsImportance"), notificationsCustomSettingsActivity.j0(), true, wwbVar2.h);
-                    break;
-                }
+                notificationsCustomSettingsActivity.q0(fy7Var, view, true);
                 break;
         }
+    }
+
+    public /* synthetic */ tx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, fy7 fy7Var, View view, boolean z, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = fy7Var;
+        this.d = view;
     }
 }

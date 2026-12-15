@@ -1,30 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class tw9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ww9 b;
+import android.os.SystemClock;
+import java.util.concurrent.atomic.AtomicLong;
 
-    public /* synthetic */ tw9(ww9 ww9Var, byte b) {
-        this.a = b;
-        this.b = ww9Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final class tw9 {
+    public static final AtomicLong c = new AtomicLong(1);
+    public final long a = c.getAndIncrement();
+    public final long b = SystemClock.elapsedRealtime();
+
+    public final void a(String str, Throwable th) {
+        cg4.d(c() + str + ": " + th);
+        cg4.g(th, true);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ww9 ww9Var = this.b;
-        switch (b) {
-            case 0:
-                if (ww9Var.W != 0) {
-                    ww9Var.V = true;
-                    break;
-                }
-                break;
-            default:
-                ww9Var.c();
-                break;
-        }
+    public final void b(String str) {
+        cg4.b(c().concat(str));
+    }
+
+    public final String c() {
+        return "RoundVideo[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] ";
     }
 }

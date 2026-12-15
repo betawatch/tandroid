@@ -22,24 +22,24 @@ import android.view.textclassifier.TextClassifier;
 import android.widget.EditText;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class hq extends EditText implements o08, k3c {
-    public final ry4 a;
+public final class hq extends EditText implements q08, m3c {
+    public final ty4 a;
     public final pr b;
     public final hr c;
-    public final bxb d;
-    public final v37 e;
+    public final dxb d;
+    public final x37 e;
     public gq f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public hq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.editTextStyle);
-        i3c.a(context);
-        l1c.a(getContext(), this);
-        ry4 ry4Var = new ry4(this);
-        this.a = ry4Var;
-        ry4Var.h(attributeSet, R.attr.editTextStyle);
+        k3c.a(context);
+        n1c.a(getContext(), this);
+        ty4 ty4Var = new ty4(this);
+        this.a = ty4Var;
+        ty4Var.h(attributeSet, R.attr.editTextStyle);
         pr prVar = new pr(this);
         this.b = prVar;
         prVar.f(attributeSet, R.attr.editTextStyle);
@@ -47,10 +47,10 @@ public final class hq extends EditText implements o08, k3c {
         hr hrVar = new hr();
         hrVar.a = this;
         this.c = hrVar;
-        this.d = new bxb();
-        v37 v37Var = new v37(this, (byte) 4);
-        this.e = v37Var;
-        v37Var.D(attributeSet, R.attr.editTextStyle);
+        this.d = new dxb();
+        x37 x37Var = new x37(this, (byte) 4);
+        this.e = x37Var;
+        x37Var.D(attributeSet, R.attr.editTextStyle);
         KeyListener keyListener = getKeyListener();
         if (keyListener instanceof NumberKeyListener) {
             return;
@@ -59,7 +59,7 @@ public final class hq extends EditText implements o08, k3c {
         boolean isClickable = isClickable();
         boolean isLongClickable = isLongClickable();
         int inputType = getInputType();
-        KeyListener C = v37Var.C(keyListener);
+        KeyListener C = x37Var.C(keyListener);
         if (C != keyListener) {
             super.setKeyListener(C);
             setRawInputType(inputType);
@@ -79,18 +79,18 @@ public final class hq extends EditText implements o08, k3c {
         return gqVar2;
     }
 
-    @Override // o08
+    @Override // q08
     public final ry2 a(ry2 ry2Var) {
         this.d.getClass();
-        return bxb.a(this, ry2Var);
+        return dxb.a(this, ry2Var);
     }
 
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        ry4 ry4Var = this.a;
-        if (ry4Var != null) {
-            ry4Var.b();
+        ty4 ty4Var = this.a;
+        if (ty4Var != null) {
+            ty4Var.b();
         }
         pr prVar = this.b;
         if (prVar != null) {
@@ -100,21 +100,21 @@ public final class hq extends EditText implements o08, k3c {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return obf.d(super.getCustomSelectionActionModeCallback());
+        return qbf.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        ry4 ry4Var = this.a;
-        if (ry4Var != null) {
-            return ry4Var.f();
+        ty4 ty4Var = this.a;
+        if (ty4Var != null) {
+            return ty4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ry4 ry4Var = this.a;
-        if (ry4Var != null) {
-            return ry4Var.g();
+        ty4 ty4Var = this.a;
+        if (ty4Var != null) {
+            return ty4Var.g();
         }
         return null;
     }
@@ -148,10 +148,10 @@ public final class hq extends EditText implements o08, k3c {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
         this.b.getClass();
         pr.h(editorInfo, onCreateInputConnection, this);
-        f2e.a(editorInfo, onCreateInputConnection, this);
-        if (onCreateInputConnection != null && Build.VERSION.SDK_INT <= 30 && (g = trc.g(this)) != null) {
+        h2e.a(editorInfo, onCreateInputConnection, this);
+        if (onCreateInputConnection != null && Build.VERSION.SDK_INT <= 30 && (g = vrc.g(this)) != null) {
             vx3.b(editorInfo, g);
-            onCreateInputConnection = b1f.a(onCreateInputConnection, editorInfo, new a65((Object) this, (byte) 12));
+            onCreateInputConnection = d1f.a(onCreateInputConnection, editorInfo, new c65((Object) this, (byte) 12));
         }
         return this.e.I(onCreateInputConnection, editorInfo);
     }
@@ -161,7 +161,7 @@ public final class hq extends EditText implements o08, k3c {
         Activity activity;
         int i = Build.VERSION.SDK_INT;
         boolean z = false;
-        if (i < 31 && i >= 24 && dragEvent.getLocalState() == null && trc.g(this) != null) {
+        if (i < 31 && i >= 24 && dragEvent.getLocalState() == null && vrc.g(this) != null) {
             Context context = getContext();
             while (true) {
                 if (!(context instanceof ContextWrapper)) {
@@ -190,7 +190,7 @@ public final class hq extends EditText implements o08, k3c {
     public final boolean onTextContextMenuItem(int i) {
         ny2 ny2Var;
         int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 31 || trc.g(this) == null || !(i == 16908322 || i == 16908337)) {
+        if (i2 >= 31 || vrc.g(this) == null || !(i == 16908322 || i == 16908337)) {
             return super.onTextContextMenuItem(i);
         }
         ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService("clipboard");
@@ -205,7 +205,7 @@ public final class hq extends EditText implements o08, k3c {
                 ny2Var = oy2Var;
             }
             ny2Var.d(i == 16908322 ? 0 : 1);
-            trc.j(this, ny2Var.build());
+            vrc.j(this, ny2Var.build());
         }
         return true;
     }
@@ -213,18 +213,18 @@ public final class hq extends EditText implements o08, k3c {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        ry4 ry4Var = this.a;
-        if (ry4Var != null) {
-            ry4Var.i();
+        ty4 ty4Var = this.a;
+        if (ty4Var != null) {
+            ty4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        ry4 ry4Var = this.a;
-        if (ry4Var != null) {
-            ry4Var.j(i);
+        ty4 ty4Var = this.a;
+        if (ty4Var != null) {
+            ty4Var.j(i);
         }
     }
 
@@ -248,7 +248,7 @@ public final class hq extends EditText implements o08, k3c {
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(obf.e(callback, this));
+        super.setCustomSelectionActionModeCallback(qbf.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -261,27 +261,27 @@ public final class hq extends EditText implements o08, k3c {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ry4 ry4Var = this.a;
-        if (ry4Var != null) {
-            ry4Var.p(colorStateList);
+        ty4 ty4Var = this.a;
+        if (ty4Var != null) {
+            ty4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ry4 ry4Var = this.a;
-        if (ry4Var != null) {
-            ry4Var.q(mode);
+        ty4 ty4Var = this.a;
+        if (ty4Var != null) {
+            ty4Var.q(mode);
         }
     }
 
-    @Override // k3c
+    @Override // m3c
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         pr prVar = this.b;
         prVar.l(colorStateList);
         prVar.b();
     }
 
-    @Override // k3c
+    @Override // m3c
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         pr prVar = this.b;
         prVar.m(mode);

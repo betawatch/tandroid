@@ -5,22 +5,22 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class we implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ long c;
     public final /* synthetic */ long d;
-    public final /* synthetic */ zmc e;
+    public final /* synthetic */ cnc e;
     public final /* synthetic */ long f;
 
-    public /* synthetic */ we(int i, long j, long j2, zmc zmcVar, long j3, byte b) {
+    public /* synthetic */ we(int i, long j, long j2, cnc cncVar, long j3, byte b) {
         this.a = b;
         this.b = i;
         this.c = j;
         this.d = j2;
-        this.e = zmcVar;
+        this.e = cncVar;
         this.f = j3;
     }
 
@@ -30,16 +30,16 @@ public final /* synthetic */ class we implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        ayb s83Var;
+        cyb s83Var;
         switch (this.a) {
             case 0:
                 int i = this.b;
-                long j = e7b.v(i, false).m().amount;
+                long j = g7b.v(i, false).m().amount;
                 long j2 = this.c;
-                zmc zmcVar = this.e;
+                cnc cncVar = this.e;
                 long j3 = this.f;
                 if (j >= j2) {
-                    zmcVar.a(Long.valueOf(j3));
+                    cncVar.a(Long.valueOf(j3));
                     break;
                 } else {
                     Activity v0 = bm.v0();
@@ -50,15 +50,15 @@ public final /* synthetic */ class we implements Runnable {
                         } else if (!S.hasShownSheet()) {
                             s83Var = S.getResourceProvider();
                         }
-                        ayb aybVar = s83Var;
+                        cyb cybVar = s83Var;
                         if (v0 == null) {
                             long j4 = this.d;
-                            new z8b(v0, aybVar, j2, 13, si3.r(i, j4), new qf(zmcVar, j3, (byte) 0), j4).show();
+                            new b9b(v0, cybVar, j2, 13, si3.r(i, j4), new qf(cncVar, j3, (byte) 0), j4).show();
                             break;
                         }
                     }
                     s83Var = new s83();
-                    ayb aybVar2 = s83Var;
+                    cyb cybVar2 = s83Var;
                     if (v0 == null) {
                     }
                 }
@@ -66,8 +66,8 @@ public final /* synthetic */ class we implements Runnable {
             default:
                 int i2 = this.b;
                 we weVar = new we(i2, this.c, this.d, this.e, this.f, (byte) 0);
-                if (!e7b.v(i2, false).e) {
-                    e7b v = e7b.v(i2, false);
+                if (!g7b.v(i2, false).e) {
+                    g7b v = g7b.v(i2, false);
                     v.e = false;
                     v.n(weVar, false, true);
                     v.e = true;

@@ -1,30 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class a0e extends dkc {
-    public static final Object c = new Object();
-    public Object b;
+public final class a0e {
+    public static final a0e a;
+    public static final /* synthetic */ a0e[] b;
 
-    public a0e(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+    static {
+        a0e a0eVar = new a0e("DEFAULT", 0);
+        a = a0eVar;
+        b = new a0e[]{a0eVar, new a0e("SIGNED", 1), new a0e("FIXED", 2)};
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b != c;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        h95.p();
-        return null;
+    public static a0e[] values() {
+        return (a0e[]) b.clone();
     }
 }

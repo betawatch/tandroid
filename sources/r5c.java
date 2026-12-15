@@ -1,48 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public enum r5c extends c7c {
+public enum r5c extends e7c {
     public r5c() {
-        super("AttributeValue_doubleQuoted", 37);
+        super("AfterAttributeName", 35);
     }
 
-    @Override // c7c
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        String g = ul1Var.g(c7c.G0);
-        int length = g.length();
-        g4c g4cVar = m4cVar.i;
-        if (length > 0) {
-            g4cVar.w(g);
-        } else {
-            g4cVar.j = true;
-        }
+    @Override // e7c
+    public final void c(o4c o4cVar, ul1 ul1Var) {
         char d = ul1Var.d();
+        q5c q5cVar = e7c.Y;
         if (d == 0) {
-            m4cVar.m(this);
-            m4cVar.i.v((char) 65533);
+            o4cVar.m(this);
+            o4cVar.i.u((char) 65533);
+            o4cVar.c = q5cVar;
             return;
         }
-        if (d == '\"') {
-            m4cVar.c = c7c.e0;
-            return;
-        }
-        if (d != '&') {
-            if (d != 65535) {
-                m4cVar.i.v(d);
-                return;
-            } else {
-                m4cVar.l(this);
-                m4cVar.c = c7c.a;
+        if (d != ' ') {
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    o4cVar.c = e7c.f0;
+                    return;
+                }
+                z4c z4cVar = e7c.a;
+                if (d == 65535) {
+                    o4cVar.l(this);
+                    o4cVar.c = z4cVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                switch (d) {
+                    case uv7.w0 /* 60 */:
+                        break;
+                    case uv7.x0 /* 61 */:
+                        o4cVar.c = e7c.a0;
+                        break;
+                    case uv7.y0 /* 62 */:
+                        o4cVar.k();
+                        o4cVar.c = z4cVar;
+                        break;
+                    default:
+                        o4cVar.i.A();
+                        ul1Var.q();
+                        o4cVar.c = q5cVar;
+                        break;
+                }
                 return;
             }
-        }
-        int[] c = m4cVar.c('\"', true);
-        g4c g4cVar2 = m4cVar.i;
-        if (c != null) {
-            g4cVar2.x(c);
-        } else {
-            g4cVar2.v('&');
+            o4cVar.m(this);
+            o4cVar.i.A();
+            o4cVar.i.u(d);
+            o4cVar.c = q5cVar;
         }
     }
 }

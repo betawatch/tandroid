@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class kk2 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -31,13 +31,13 @@ public final class kk2 implements ValueAnimator.AnimatorUpdateListener {
                 ok2Var.invalidateSelf();
                 break;
             case 1:
-                tdb tdbVar = (tdb) obj2;
-                tdbVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tdbVar.invalidate();
-                ((v3a) obj).invalidate();
+                vdb vdbVar = (vdb) obj2;
+                vdbVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vdbVar.invalidate();
+                ((x3a) obj).invalidate();
                 break;
             default:
-                ((ftc) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((htc) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

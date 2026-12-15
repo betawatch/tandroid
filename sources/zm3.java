@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_ephemeral;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zm3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -64,18 +64,18 @@ public final /* synthetic */ class zm3 implements Runnable {
                     }
                     if (tLObject instanceof TLRPC.messages_Messages) {
                         TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                        am7.a0(i3).q1(messages_messages.users, messages_messages.chats, true, true);
-                        mj7.s1(i3).k4(messages_messages.users, false);
-                        mj7.s1(i3).d4(messages_messages.chats, false);
+                        cm7.a0(i3).q1(messages_messages.users, messages_messages.chats, true, true);
+                        oj7.s1(i3).k4(messages_messages.users, false);
+                        oj7.s1(i3).d4(messages_messages.chats, false);
                         ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
                         int size = arrayList3.size();
                         int i4 = 0;
                         while (i4 < size) {
                             TLRPC.Message message = arrayList3.get(i4);
                             i4++;
-                            bb7 bb7Var = new bb7(i3, message, false, true);
-                            bb7Var.O5(fn3Var.h0, true);
-                            arrayList2.add(bb7Var);
+                            db7 db7Var = new db7(i3, message, false, true);
+                            db7Var.O5(fn3Var.h0, true);
+                            arrayList2.add(db7Var);
                         }
                         fn3Var.e0 = messages_messages instanceof TLRPC.TL_messages_messagesSlice;
                         arrayList2.size();
@@ -98,18 +98,18 @@ public final /* synthetic */ class zm3 implements Runnable {
                     }
                     if (tLObject2 instanceof TLRPC.messages_Messages) {
                         TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject2;
-                        am7.a0(i5).q1(messages_messages2.users, messages_messages2.chats, true, true);
-                        mj7.s1(i5).k4(messages_messages2.users, false);
-                        mj7.s1(i5).d4(messages_messages2.chats, false);
+                        cm7.a0(i5).q1(messages_messages2.users, messages_messages2.chats, true, true);
+                        oj7.s1(i5).k4(messages_messages2.users, false);
+                        oj7.s1(i5).d4(messages_messages2.chats, false);
                         ArrayList<TLRPC.Message> arrayList5 = messages_messages2.messages;
                         int size2 = arrayList5.size();
                         int i6 = 0;
                         while (i6 < size2) {
                             TLRPC.Message message2 = arrayList5.get(i6);
                             i6++;
-                            bb7 bb7Var2 = new bb7(i5, message2, false, true);
-                            bb7Var2.O5(hn3Var.e0, true);
-                            arrayList4.add(bb7Var2);
+                            db7 db7Var2 = new db7(i5, message2, false, true);
+                            db7Var2.O5(hn3Var.e0, true);
+                            arrayList4.add(db7Var2);
                         }
                         hn3Var.b0 = messages_messages2 instanceof TLRPC.TL_messages_messagesSlice;
                         arrayList4.size();
@@ -120,79 +120,79 @@ public final /* synthetic */ class zm3 implements Runnable {
                 }
                 break;
             case 2:
-                final v47 v47Var = (v47) obj3;
-                final u47 u47Var = (u47) obj;
-                v47Var.j0((w47) obj2, new u47() { // from class: o47
-                    @Override // u47
-                    public final void a(b37 b37Var) {
-                        u47 u47Var2 = u47Var;
-                        v47 v47Var2 = v47.this;
-                        e47 e47Var = v47Var2.j;
-                        w37 w37Var = v47Var2.g;
+                final x47 x47Var = (x47) obj3;
+                final w47 w47Var = (w47) obj;
+                x47Var.j0((y47) obj2, new w47() { // from class: q47
+                    @Override // w47
+                    public final void a(d37 d37Var) {
+                        w47 w47Var2 = w47Var;
+                        x47 x47Var2 = x47.this;
+                        g47 g47Var = x47Var2.j;
+                        y37 y37Var = x47Var2.g;
                         int i7 = i2;
-                        if (!w37Var.Z(b37Var, i7)) {
+                        if (!y37Var.Z(d37Var, i7)) {
                             if (i7 == 1) {
-                                e47Var.t();
-                                if (e47Var.t.s()) {
+                                g47Var.t();
+                                if (g47Var.t.s()) {
                                     return;
                                 }
-                                lqd.f("MediaSessionLegacyStub", "Calling play() omitted due to COMMAND_PLAY_PAUSE not being available. If this play command has started the service for instance for playback resumption, this may prevent the service from being started into the foreground.");
+                                nqd.f("MediaSessionLegacyStub", "Calling play() omitted due to COMMAND_PLAY_PAUSE not being available. If this play command has started the service for instance for playback resumption, this may prevent the service from being started into the foreground.");
                                 return;
                             }
                             return;
                         }
-                        uuf uufVar = e47Var.e;
-                        e47Var.q(b37Var);
-                        uufVar.getClass();
+                        wuf wufVar = g47Var.e;
+                        g47Var.q(d37Var);
+                        wufVar.getClass();
                         try {
-                            u47Var2.a(b37Var);
+                            w47Var2.a(d37Var);
                         } catch (RemoteException e) {
-                            lqd.g("MediaSessionLegacyStub", "Exception in " + b37Var, e);
+                            nqd.g("MediaSessionLegacyStub", "Exception in " + d37Var, e);
                         }
                         if (z) {
-                            to8 to8Var = new to8();
-                            to8Var.a.b(i7);
-                            to8Var.b();
-                            e47Var.n(b37Var);
+                            vo8 vo8Var = new vo8();
+                            vo8Var.a.b(i7);
+                            vo8Var.b();
+                            g47Var.n(d37Var);
                         }
                     }
                 });
                 break;
             case 3:
-                mj7 mj7Var = (mj7) obj3;
+                oj7 oj7Var = (oj7) obj3;
                 TLRPC.Chat chat = (TLRPC.Chat) obj2;
                 final ao1 ao1Var = (ao1) obj;
-                LongSparseIntArray longSparseIntArray = mj7Var.u0;
-                uo6 uo6Var = mj7Var.t0;
-                ArrayList arrayList6 = (ArrayList) uo6Var.f(chat.id);
-                uo6 uo6Var2 = mj7Var.v0;
-                ArrayList arrayList7 = (ArrayList) uo6Var2.f(chat.id);
+                LongSparseIntArray longSparseIntArray = oj7Var.u0;
+                wo6 wo6Var = oj7Var.t0;
+                ArrayList arrayList6 = (ArrayList) wo6Var.f(chat.id);
+                wo6 wo6Var2 = oj7Var.v0;
+                ArrayList arrayList7 = (ArrayList) wo6Var2.f(chat.id);
                 if (z) {
                     if (arrayList6 != null) {
                         arrayList6.remove(Integer.valueOf(i2));
                         break;
                     }
-                    uo6Var.e(chat.id);
+                    wo6Var.e(chat.id);
                     if (chat.megagroup) {
                         if (arrayList7 != null) {
                             arrayList7.remove(Integer.valueOf(i2));
                             if (!arrayList7.isEmpty()) {
                             }
                         }
-                        uo6Var2.e(chat.id);
+                        wo6Var2.e(chat.id);
                         break;
                     }
                 } else {
                     if (arrayList6 == null) {
                         arrayList6 = new ArrayList();
-                        uo6Var.k(chat.id, arrayList6);
+                        wo6Var.k(chat.id, arrayList6);
                     }
                     if (!arrayList6.contains(Integer.valueOf(i2))) {
                         arrayList6.add(Integer.valueOf(i2));
                     }
-                    if (mj7Var.s0.indexOfKey(chat.id) < 0) {
+                    if (oj7Var.s0.indexOfKey(chat.id) < 0) {
                         if (ao1Var != null) {
-                            bm.f3(new Runnable() { // from class: ei7
+                            bm.f3(new Runnable() { // from class: gi7
                                 @Override // java.lang.Runnable
                                 public final void run() {
                                     byte b3 = b2;
@@ -208,10 +208,10 @@ public final /* synthetic */ class zm3 implements Runnable {
                                 }
                             });
                         }
-                        mj7Var.J0(chat.id, 3, 0L, null);
+                        oj7Var.J0(chat.id, 3, 0L, null);
                     } else if (ao1Var != null) {
                         final char c2 = c == true ? 1 : 0;
-                        bm.f3(new Runnable() { // from class: ei7
+                        bm.f3(new Runnable() { // from class: gi7
                             @Override // java.lang.Runnable
                             public final void run() {
                                 byte b3 = c2;
@@ -230,7 +230,7 @@ public final /* synthetic */ class zm3 implements Runnable {
                     if (chat.megagroup && !chat.monoforum) {
                         if (arrayList7 == null) {
                             arrayList7 = new ArrayList();
-                            uo6Var2.k(chat.id, arrayList7);
+                            wo6Var2.k(chat.id, arrayList7);
                         }
                         if (!arrayList7.contains(Integer.valueOf(i2))) {
                             arrayList7.add(Integer.valueOf(i2));
@@ -243,26 +243,26 @@ public final /* synthetic */ class zm3 implements Runnable {
                 }
                 break;
             case 4:
-                c68 c68Var = (c68) obj3;
-                iw5 iw5Var = (iw5) obj;
-                c68Var.d((aa8) obj2, i2, z ? c68Var.h : null);
+                e68 e68Var = (e68) obj3;
+                kw5 kw5Var = (kw5) obj;
+                e68Var.d((ca8) obj2, i2, z ? e68Var.h : null);
                 if (z) {
-                    c68Var.h = null;
+                    e68Var.h = null;
                 }
-                if (iw5Var != null) {
-                    iw5Var.run();
+                if (kw5Var != null) {
+                    kw5Var.run();
                     break;
                 }
                 break;
             case 5:
-                rga rgaVar = (rga) obj3;
+                tga tgaVar = (tga) obj3;
                 TLObject tLObject3 = (TLObject) obj;
-                dga dgaVar = (dga) obj2;
+                fga fgaVar = (fga) obj2;
                 if (tLObject3 instanceof TLRPC.TL_messageMediaDocument) {
                     TLRPC.TL_messageMediaDocument tL_messageMediaDocument = (TLRPC.TL_messageMediaDocument) tLObject3;
                     TLRPC.TL_inputMediaUploadedPhoto tL_inputMediaUploadedPhoto = new TLRPC.TL_inputMediaUploadedPhoto();
                     tL_inputMediaUploadedPhoto.live_photo = true;
-                    tL_inputMediaUploadedPhoto.file = dgaVar.j;
+                    tL_inputMediaUploadedPhoto.file = fgaVar.j;
                     tL_inputMediaUploadedPhoto.spoiler = z;
                     if (i2 != 0) {
                         tL_inputMediaUploadedPhoto.ttl_seconds = i2;
@@ -274,7 +274,7 @@ public final /* synthetic */ class zm3 implements Runnable {
                     tL_inputDocument.id = document2.id;
                     tL_inputDocument.access_hash = document2.access_hash;
                     tL_inputDocument.file_reference = document2.file_reference;
-                    TLObject tLObject4 = dgaVar.c;
+                    TLObject tLObject4 = fgaVar.c;
                     if (tLObject4 instanceof TLRPC.TL_messages_sendMedia) {
                         ((TLRPC.TL_messages_sendMedia) tLObject4).media = tL_inputMediaUploadedPhoto;
                     } else if (tLObject4 instanceof TL_ephemeral.TL_sendMessage) {
@@ -284,23 +284,23 @@ public final /* synthetic */ class zm3 implements Runnable {
                     } else {
                         ((TLRPC.TL_messages_editMessage) tLObject4).media = tL_inputMediaUploadedPhoto;
                     }
-                    rgaVar.M(tLObject4, dgaVar.m, dgaVar.f, dgaVar, dgaVar.K, null, dgaVar.H);
+                    tgaVar.M(tLObject4, fgaVar.m, fgaVar.f, fgaVar, fgaVar.K, null, fgaVar.H);
                     break;
                 } else {
-                    dgaVar.c();
+                    fgaVar.c();
                     break;
                 }
             case 6:
-                v6b v6bVar = (v6b) obj3;
+                x6b x6bVar = (x6b) obj3;
                 TLObject tLObject5 = (TLObject) obj;
-                ArrayList arrayList8 = v6bVar.l;
-                int i7 = v6bVar.a;
-                if (((int[]) obj2)[0] == v6bVar.m) {
-                    v6bVar.i = false;
-                    v6bVar.m = -1;
+                ArrayList arrayList8 = x6bVar.l;
+                int i7 = x6bVar.a;
+                if (((int[]) obj2)[0] == x6bVar.m) {
+                    x6bVar.i = false;
+                    x6bVar.m = -1;
                     if (tLObject5 instanceof TL_stars.TL_payments_savedStarGifts) {
                         TL_stars.TL_payments_savedStarGifts tL_payments_savedStarGifts = (TL_stars.TL_payments_savedStarGifts) tLObject5;
-                        mj7 s1 = mj7.s1(i7);
+                        oj7 s1 = oj7.s1(i7);
                         ArrayList<TLRPC.User> arrayList9 = tL_payments_savedStarGifts.users;
                         if (arrayList9 == null || (i2 != -1 && i2 == s1.A4)) {
                             i = 2;
@@ -328,24 +328,24 @@ public final /* synthetic */ class zm3 implements Runnable {
                             }
                         }
                         s1.k4(arrayList9, false);
-                        mj7.s1(i7).d4(tL_payments_savedStarGifts.chats, false);
+                        oj7.s1(i7).d4(tL_payments_savedStarGifts.chats, false);
                         if (z) {
                             arrayList8.clear();
                         }
                         arrayList8.addAll(tL_payments_savedStarGifts.gifts);
-                        v6bVar.k = tL_payments_savedStarGifts.next_offset;
-                        v6bVar.n = tL_payments_savedStarGifts.count;
-                        v6bVar.h = (tL_payments_savedStarGifts.flags & i) != 0 ? Boolean.valueOf(tL_payments_savedStarGifts.chat_notifications_enabled) : null;
-                        v6bVar.j = arrayList8.size() > v6bVar.n || v6bVar.k == null;
+                        x6bVar.k = tL_payments_savedStarGifts.next_offset;
+                        x6bVar.n = tL_payments_savedStarGifts.count;
+                        x6bVar.h = (tL_payments_savedStarGifts.flags & i) != 0 ? Boolean.valueOf(tL_payments_savedStarGifts.chat_notifications_enabled) : null;
+                        x6bVar.j = arrayList8.size() > x6bVar.n || x6bVar.k == null;
                     } else {
                         i = 2;
-                        v6bVar.j = true;
+                        x6bVar.j = true;
                     }
-                    sv7 f = sv7.f(i7);
+                    uv7 f = uv7.f(i7);
                     Object[] objArr = new Object[i];
-                    objArr[0] = Long.valueOf(v6bVar.b);
-                    objArr[1] = v6bVar;
-                    f.k(sv7.J3, objArr);
+                    objArr[0] = Long.valueOf(x6bVar.b);
+                    objArr[1] = x6bVar;
+                    f.k(uv7.J3, objArr);
                     break;
                 }
                 break;
@@ -354,21 +354,21 @@ public final /* synthetic */ class zm3 implements Runnable {
                 ImageReceiver imageReceiver = (ImageReceiver) obj2;
                 boolean[] zArr = (boolean[]) obj;
                 if (z) {
-                    str = glc.h(i2).d0;
+                    str = ilc.h(i2).d0;
                     if (str == null) {
-                        qy6.d0(i2).E();
+                        sy6.d0(i2).E();
                         break;
                     }
                 } else {
-                    str = glc.h(i2).c0;
+                    str = ilc.h(i2).c0;
                     if (str == null) {
-                        qy6.d0(i2).B();
+                        sy6.d0(i2).B();
                         break;
                     }
                 }
-                TLRPC.TL_messages_stickerSet q0 = qy6.d0(i2).q0(str);
+                TLRPC.TL_messages_stickerSet q0 = sy6.d0(i2).q0(str);
                 if (q0 == null) {
-                    q0 = qy6.d0(i2).o0(str);
+                    q0 = sy6.d0(i2).o0(str);
                 }
                 if (q0 != null) {
                     int i9 = 0;
@@ -396,14 +396,14 @@ public final /* synthetic */ class zm3 implements Runnable {
                 }
                 if (document != null) {
                     imageReceiver.v0 = true;
-                    imageReceiver.h1 = new a09(zArr, (byte) 16);
-                    lqb f2 = ls3.f(document, eyb.U6, 0.3f, null);
-                    TLRPC.PhotoSize x = xf4.x(document.thumbs, sv7.p2, true, null, true);
+                    imageReceiver.h1 = new c09(zArr, (byte) 16);
+                    nqb f2 = ls3.f(document, gyb.U6, 0.3f, null);
+                    TLRPC.PhotoSize x = xf4.x(document.thumbs, uv7.p2, true, null, true);
                     imageReceiver.M(0);
-                    imageReceiver.Z(tt5.b(document), "160_160_nr", tt5.c(x, document), "160_160", f2, document.size, "tgs", q0, 1);
+                    imageReceiver.Z(vt5.b(document), "160_160_nr", vt5.c(x, document), "160_160", f2, document.size, "tgs", q0, 1);
                     break;
                 } else {
-                    qy6.d0(i2).e1(str, false, q0 == null);
+                    sy6.d0(i2).e1(str, false, q0 == null);
                     break;
                 }
                 break;
@@ -411,65 +411,65 @@ public final /* synthetic */ class zm3 implements Runnable {
                 String str3 = (String) obj3;
                 TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj2;
                 g82 g82Var = (g82) obj;
-                l6d[] l6dVarArr = l6d.f;
-                l6d l6dVar = l6dVarArr[i2];
-                if (l6dVar == null) {
-                    l6dVar = new l6d(i2);
-                    l6dVarArr[i2] = l6dVar;
+                n6d[] n6dVarArr = n6d.f;
+                n6d n6dVar = n6dVarArr[i2];
+                if (n6dVar == null) {
+                    n6dVar = new n6d(i2);
+                    n6dVarArr[i2] = n6dVar;
                 }
-                l6dVar.d(str3, this.d, wallPaper.document, wallPaper, g82Var);
+                n6dVar.d(str3, this.d, wallPaper.document, wallPaper, g82Var);
                 break;
         }
     }
 
-    public /* synthetic */ zm3(v47 v47Var, w47 w47Var, int i, u47 u47Var, boolean z) {
+    public /* synthetic */ zm3(x47 x47Var, y47 y47Var, int i, w47 w47Var, boolean z) {
         this.a = (byte) 2;
-        this.f = v47Var;
-        this.c = w47Var;
+        this.f = x47Var;
+        this.c = y47Var;
         this.b = i;
-        this.e = u47Var;
+        this.e = w47Var;
         this.d = z;
     }
 
-    public /* synthetic */ zm3(mj7 mj7Var, TLRPC.Chat chat, boolean z, int i, ao1 ao1Var) {
+    public /* synthetic */ zm3(oj7 oj7Var, TLRPC.Chat chat, boolean z, int i, ao1 ao1Var) {
         this.a = (byte) 3;
-        this.f = mj7Var;
+        this.f = oj7Var;
         this.c = chat;
         this.d = z;
         this.b = i;
         this.e = ao1Var;
     }
 
-    public /* synthetic */ zm3(c68 c68Var, aa8 aa8Var, int i, boolean z, iw5 iw5Var) {
+    public /* synthetic */ zm3(e68 e68Var, ca8 ca8Var, int i, boolean z, kw5 kw5Var) {
         this.a = (byte) 4;
-        this.f = c68Var;
-        this.c = aa8Var;
+        this.f = e68Var;
+        this.c = ca8Var;
         this.b = i;
         this.d = z;
-        this.e = iw5Var;
+        this.e = kw5Var;
     }
 
-    public /* synthetic */ zm3(rga rgaVar, TLObject tLObject, dga dgaVar, boolean z, int i) {
+    public /* synthetic */ zm3(tga tgaVar, TLObject tLObject, fga fgaVar, boolean z, int i) {
         this.a = (byte) 5;
-        this.f = rgaVar;
+        this.f = tgaVar;
         this.e = tLObject;
-        this.c = dgaVar;
+        this.c = fgaVar;
         this.d = z;
         this.b = i;
     }
 
-    public /* synthetic */ zm3(v6b v6bVar, int[] iArr, TLObject tLObject, int i, boolean z) {
+    public /* synthetic */ zm3(x6b x6bVar, int[] iArr, TLObject tLObject, int i, boolean z) {
         this.a = (byte) 6;
-        this.f = v6bVar;
+        this.f = x6bVar;
         this.c = iArr;
         this.e = tLObject;
         this.b = i;
         this.d = z;
     }
 
-    public /* synthetic */ zm3(tjc tjcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
+    public /* synthetic */ zm3(vjc vjcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
         this.a = b;
-        this.f = tjcVar;
+        this.f = vjcVar;
         this.b = i;
         this.c = tL_messages_searchGlobal;
         this.d = z;

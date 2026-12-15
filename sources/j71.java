@@ -10,7 +10,7 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.RadialGradient;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class j71 {
     public float A;
@@ -80,7 +80,7 @@ public final class j71 {
     }
 
     public final void a(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10) {
-        if (f10 <= 0.0f || !ze6.e(360928)) {
+        if (f10 <= 0.0f || !bf6.e(360928)) {
             return;
         }
         long currentTimeMillis = System.currentTimeMillis();
@@ -104,14 +104,14 @@ public final class j71 {
                 float f15 = 1.4142135f * f12;
                 float f16 = f11;
                 double U1 = bm.U1(f7 - f15, f8 + f15, sin);
-                float d = (float) dt8.d(l71.f(f14), U1, f);
+                float d = (float) ft8.d(l71.f(f14), U1, f);
                 float sin2 = (float) ((Math.sin(l71.f(f14)) * U1) + f2);
                 int i = width;
                 float f17 = O;
-                int max = (int) (Math.max(0.0f, Math.min(1.0f, bm.U1(1.0f, Math.min(n4f.a(d, sin2, f3, f4) / bm.O(64.0f), 1.0f), f9) * l4c.f((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10))) * 255.0f);
+                int max = (int) (Math.max(0.0f, Math.min(1.0f, bm.U1(1.0f, Math.min(p4f.a(d, sin2, f3, f4) / bm.O(64.0f), 1.0f), f9) * n4c.f((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10))) * 255.0f);
                 Paint paint = this.a;
                 paint.setAlpha(max);
-                float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * l4c.f((float) (Math.sin(r10) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
+                float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * n4c.f((float) (Math.sin(r10) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
                 canvas.save();
                 canvas.translate(d, sin2);
                 canvas.scale(sin3, sin3);

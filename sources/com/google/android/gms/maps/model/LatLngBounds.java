@@ -5,19 +5,19 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class LatLngBounds extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<LatLngBounds> CREATOR = new k5e(29);
+    public static final Parcelable.Creator<LatLngBounds> CREATOR = new m5e(29);
     public final LatLng a;
     public final LatLng b;
 
     public LatLngBounds(LatLng latLng, LatLng latLng2) {
-        l7f.i(latLng, "southwest must not be null.");
-        l7f.i(latLng2, "northeast must not be null.");
+        n7f.i(latLng, "southwest must not be null.");
+        n7f.i(latLng2, "northeast must not be null.");
         double d = latLng2.a;
         double d2 = latLng.a;
-        l7f.c(d >= d2, "southern latitude exceeds northern latitude (%s > %s)", Double.valueOf(d2), Double.valueOf(d));
+        n7f.c(d >= d2, "southern latitude exceeds northern latitude (%s > %s)", Double.valueOf(d2), Double.valueOf(d));
         this.a = latLng;
         this.b = latLng2;
     }
@@ -46,9 +46,9 @@ public final class LatLngBounds extends c4 implements ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.k(parcel, 2, this.a, i);
-        o9f.k(parcel, 3, this.b, i);
-        o9f.s(parcel, r);
+        int r = q9f.r(parcel, 20293);
+        q9f.k(parcel, 2, this.a, i);
+        q9f.k(parcel, 3, this.b, i);
+        q9f.s(parcel, r);
     }
 }

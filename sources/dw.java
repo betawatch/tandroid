@@ -16,10 +16,10 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class dw extends FrameLayout implements gwb, ax {
-    public final hp5 a;
+public final class dw extends FrameLayout implements iwb, ax {
+    public final jp5 a;
     public final ay b;
     public yw c;
     public final bw d;
@@ -30,16 +30,16 @@ public final class dw extends FrameLayout implements gwb, ax {
     public int r;
     public final Paint s;
 
-    public dw(Activity activity, hp5 hp5Var, ay ayVar) {
+    public dw(Activity activity, jp5 jp5Var, ay ayVar) {
         super(activity);
         this.s = new Paint();
-        this.a = hp5Var;
+        this.a = jp5Var;
         this.b = ayVar;
-        bw bwVar = new bw(this, activity, hp5Var);
+        bw bwVar = new bw(this, activity, jp5Var);
         this.d = bwVar;
         bwVar.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        addView(bwVar, j3f.c(-2.0f, -1));
-        cw cwVar = new cw(this, activity, hp5Var, ayVar);
+        addView(bwVar, l3f.c(-2.0f, -1));
+        cw cwVar = new cw(this, activity, jp5Var, ayVar);
         this.e = cwVar;
         FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -1);
         int M = bm.M(16.0f);
@@ -48,9 +48,9 @@ public final class dw extends FrameLayout implements gwb, ax {
         int M2 = bm.M(12.0f);
         layoutParams.bottomMargin = M2;
         layoutParams.topMargin = M2;
-        sv7.i(cwVar);
+        uv7.i(cwVar);
         bwVar.addView(cwVar, layoutParams);
-        bwVar.setOnScrollChangeListener(new aw(hp5Var, (byte) 0));
+        bwVar.setOnScrollChangeListener(new aw(jp5Var, (byte) 0));
         setWillNotDraw(false);
     }
 
@@ -61,7 +61,7 @@ public final class dw extends FrameLayout implements gwb, ax {
             if (indexOf < 0) {
                 indexOf = spannableString.length();
             }
-            int e = vr6.e(i, spannableString);
+            int e = xr6.e(i, spannableString);
             if (e == 1) {
                 spannableString.setSpan(new qm2(19), i, i + 1, 33);
             } else if (e == 2) {
@@ -76,12 +76,12 @@ public final class dw extends FrameLayout implements gwb, ax {
     public final SpannableString a(CharSequence charSequence, String str) {
         SpannableString spannableString = new SpannableString(charSequence);
         setDiffMarkerSpans(spannableString);
-        Pattern pattern = vr6.a;
+        Pattern pattern = xr6.a;
         char[] cArr = new char[spannableString.length()];
         int i = 0;
         for (int i2 = 0; i2 <= spannableString.length(); i2++) {
             if (i2 >= spannableString.length() || spannableString.charAt(i2) == '\n') {
-                int e = vr6.e(i, spannableString);
+                int e = xr6.e(i, spannableString);
                 int i3 = i;
                 while (i3 < i2) {
                     cArr[i3] = (e == 3 || i3 == i) ? ' ' : spannableString.charAt(i3);
@@ -95,9 +95,9 @@ public final class dw extends FrameLayout implements gwb, ax {
         }
         String str2 = new String(cArr);
         ch2 ch2Var = new ch2(this, spannableString, (byte) 28);
-        uv8 uv8Var = xm2.a;
+        wv8 wv8Var = xm2.a;
         if (str2.length() == spannableString.length()) {
-            String b = uv8.b(str);
+            String b = wv8.b(str);
             if (!b.isEmpty() && !str2.isEmpty()) {
                 xm2.a.d(str2, b, new l92((Object) spannableString, (Object) ch2Var, (byte) 7));
             }
@@ -118,7 +118,7 @@ public final class dw extends FrameLayout implements gwb, ax {
         if (this.c == null) {
             return -1;
         }
-        return dt8.h(this.a, 18.0f, this.c.m() + bm.M(16.0f));
+        return ft8.h(this.a, 18.0f, this.c.m() + bm.M(16.0f));
     }
 
     @Override // ax
@@ -126,7 +126,7 @@ public final class dw extends FrameLayout implements gwb, ax {
         if (this.c == null) {
             return -1;
         }
-        return dt8.D(this.a, 18.0f, this.c.n() + bm.M(16.0f));
+        return ft8.D(this.a, 18.0f, this.c.n() + bm.M(16.0f));
     }
 
     @Override // ax
@@ -134,20 +134,20 @@ public final class dw extends FrameLayout implements gwb, ax {
         if (this.c == null) {
             return -1;
         }
-        return dt8.D(this.a, 18.0f, this.c.o() + bm.M(16.0f));
+        return ft8.D(this.a, 18.0f, this.c.o() + bm.M(16.0f));
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return dt8.a(this);
+        return ft8.a(this);
     }
 
-    @Override // android.view.View, owb
+    @Override // android.view.View, qwb
     public final void invalidate() {
         this.e.invalidate();
         super.invalidate();
     }
 
-    @Override // gwb
+    @Override // iwb
     public final void j(ArrayList arrayList) {
         yw ywVar = this.c;
         if (ywVar != null) {
@@ -191,7 +191,7 @@ public final class dw extends FrameLayout implements gwb, ax {
             int lineCount = staticLayout.getLineCount();
             int i = 0;
             while (i < lineCount) {
-                int e = vr6.e(staticLayout.getLineStart(i), text);
+                int e = xr6.e(staticLayout.getLineStart(i), text);
                 Paint paint = this.s;
                 if (e == 1) {
                     paint.setColor(640993113);

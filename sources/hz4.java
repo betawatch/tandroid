@@ -1,19 +1,42 @@
 // default package
 
-import android.view.MotionEvent;
+import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public interface hz4 {
-    void B();
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class hz4 extends js5 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    boolean onDown(MotionEvent motionEvent);
+    public hz4(String str, byte[] bArr, String str2, String str3) {
+        super("GEOB");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = bArr;
+    }
 
-    boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || hz4.class != obj.getClass()) {
+            return false;
+        }
+        hz4 hz4Var = (hz4) obj;
+        return Objects.equals(this.b, hz4Var.b) && this.c.equals(hz4Var.c) && this.d.equals(hz4Var.d) && Arrays.equals(this.e, hz4Var.e);
+    }
 
-    void onLongPress(MotionEvent motionEvent);
+    public final int hashCode() {
+        String str = this.b;
+        return Arrays.hashCode(this.e) + zu2.h(zu2.h((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.c), 31, this.d);
+    }
 
-    boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
-
-    boolean onSingleTapUp(MotionEvent motionEvent);
+    @Override // js5
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
+    }
 }

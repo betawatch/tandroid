@@ -1,127 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class vte extends kve {
-    public final iqe a;
+public final class vte implements iz7 {
+    public static final vte a = new vte();
 
-    public vte(iqe iqeVar) {
-        this.a = iqeVar;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)));
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        kve kveVar = (kve) obj;
-        int zza = kveVar.zza();
-        int c = kve.c((byte) 64);
-        if (c != zza) {
-            return c - kveVar.zza();
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        iqe iqeVar = ((vte) kveVar).a;
-        iqe iqeVar2 = this.a;
-        byte[] bArr = iqeVar2.b;
-        int length = bArr.length;
-        byte[] bArr2 = iqeVar.b;
-        if (length != bArr2.length) {
-            return bArr.length - bArr2.length;
-        }
-        return joe.a.compare(iqeVar2.p(), iqeVar.p());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || vte.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((vte) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(kve.c((byte) 64)), this.a});
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final String toString() {
-        hme hmeVar;
-        int i;
-        boolean z;
-        nme nmeVar = ene.d;
-        ene eneVar = nmeVar.c;
-        if (eneVar == null) {
-            hme hmeVar2 = nmeVar.a;
-            char[] cArr = hmeVar2.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= cArr.length) {
-                    hmeVar = hmeVar2;
-                    break;
-                }
-                char c = cArr[i2];
-                if (c < 'a' || c > 'z') {
-                    i2++;
-                } else {
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= cArr.length) {
-                            z = false;
-                            break;
-                        }
-                        char c2 = cArr[i3];
-                        if (c2 >= 'A' && c2 <= 'Z') {
-                            z = true;
-                            break;
-                        }
-                        i3++;
-                    }
-                    if (z) {
-                        trb.b("Cannot call upperCase() on a mixed-case alphabet");
-                        return null;
-                    }
-                    char[] cArr2 = new char[cArr.length];
-                    for (int i4 = 0; i4 < cArr.length; i4++) {
-                        char c3 = cArr[i4];
-                        if (c3 >= 97 && c3 <= 122) {
-                            c3 ^= 32;
-                        }
-                        cArr2[i4] = (char) c3;
-                    }
-                    hmeVar = new hme(hmeVar2.a.concat(".upperCase()"), cArr2);
-                    byte[] bArr = hmeVar.g;
-                    if (hmeVar2.h && !hmeVar.h) {
-                        byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
-                        for (i = 65; i <= 90; i++) {
-                            int i5 = i | 32;
-                            byte b = bArr[i];
-                            byte b2 = bArr[i5];
-                            if (b == -1) {
-                                copyOf[i] = b2;
-                            } else {
-                                char c4 = (char) i;
-                                char c5 = (char) i5;
-                                if (b2 != -1) {
-                                    trb.b(ngf.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
-                                    return null;
-                                }
-                                copyOf[i5] = b;
-                            }
-                        }
-                        hmeVar = new hme(hmeVar.a.concat(".ignoreCase()"), hmeVar.b, copyOf, true);
-                    }
-                }
-            }
-            eneVar = hmeVar == hmeVar2 ? nmeVar : new nme(hmeVar);
-            nmeVar.c = eneVar;
-        }
-        byte[] p = this.a.p();
-        return jo4.x("h'", eneVar.c(p.length, p), "'");
-    }
-
-    @Override // kve
-    public final int zza() {
-        return kve.c((byte) 64);
+        throw null;
     }
 }

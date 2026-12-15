@@ -1,116 +1,25 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class jke extends cfd implements Set, j$.util.Set {
-    public static final /* synthetic */ int r = 0;
-    public transient nje n;
+public final class jke implements iz7 {
+    public static final jke a = new jke();
+    public static final se4 b = new se4("maxMs", o40.o(n4c.q(g0e.class, new yyd(1))));
+    public static final se4 c = new se4("minMs", o40.o(n4c.q(g0e.class, new yyd(2))));
+    public static final se4 d = new se4("avgMs", o40.o(n4c.q(g0e.class, new yyd(3))));
+    public static final se4 e = new se4("firstQuartileMs", o40.o(n4c.q(g0e.class, new yyd(4))));
+    public static final se4 f = new se4("medianMs", o40.o(n4c.q(g0e.class, new yyd(5))));
+    public static final se4 g = new se4("thirdQuartileMs", o40.o(n4c.q(g0e.class, new yyd(6))));
 
-    public static int y(int i) {
-        int max = Math.max(i, 2);
-        if (max < 751619276) {
-            int highestOneBit = Integer.highestOneBit(max - 1);
-            do {
-                highestOneBit <<= 1;
-            } while (highestOneBit * 0.7d < max);
-            return highestOneBit;
-        }
-        if (max < 1073741824) {
-            return TLObject.FLAG_30;
-        }
-        hi6.j("collection too large");
-        return 0;
-    }
-
-    public static jke z(int i, Object... objArr) {
-        if (i == 0) {
-            return yme.G;
-        }
-        if (i == 1) {
-            Object obj = objArr[0];
-            obj.getClass();
-            return new kne(obj);
-        }
-        int y = y(i);
-        Object[] objArr2 = new Object[y];
-        int i2 = y - 1;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < i; i5++) {
-            Object obj2 = objArr[i5];
-            if (obj2 == null) {
-                zad.f(qs9.j(i5, "at index "));
-                return null;
-            }
-            int hashCode = obj2.hashCode();
-            int a = xhf.a(hashCode);
-            while (true) {
-                int i6 = a & i2;
-                Object obj3 = objArr2[i6];
-                if (obj3 == null) {
-                    objArr[i4] = obj2;
-                    objArr2[i6] = obj2;
-                    i3 += hashCode;
-                    i4++;
-                    break;
-                }
-                if (!obj3.equals(obj2)) {
-                    a++;
-                }
-            }
-        }
-        Arrays.fill(objArr, i4, i, (Object) null);
-        if (i4 == 1) {
-            Object obj4 = objArr[0];
-            obj4.getClass();
-            return new kne(obj4);
-        }
-        if (y(i4) < y / 2) {
-            return z(i4, objArr);
-        }
-        int length = objArr.length;
-        if (i4 < (length >> 1) + (length >> 2)) {
-            objArr = Arrays.copyOf(objArr, i4);
-        }
-        return new yme(i3, i2, i4, objArr, objArr2);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof jke) && (this instanceof yme) && (((jke) obj) instanceof yme) && hashCode() != obj.hashCode()) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
-        }
-        return i;
+    @Override // m64
+    public final void a(Object obj, Object obj2) {
+        n5f n5fVar = (n5f) obj;
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.a(b, n5fVar.a);
+        jz7Var.a(c, n5fVar.b);
+        jz7Var.a(d, n5fVar.c);
+        jz7Var.a(e, n5fVar.d);
+        jz7Var.a(f, n5fVar.e);
+        jz7Var.a(g, n5fVar.f);
     }
 }

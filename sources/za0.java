@@ -2,29 +2,29 @@
 
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class za0 {
     public Object a;
     public Object b;
     public Object c;
     public Object d;
-    public Object e = new g2c();
+    public Object e = new i2c();
     public Object f;
     public Object g;
     public Object h;
     public Object i;
     public Object j;
 
-    public za0(r94 r94Var, m94 m94Var, arb arbVar, int i, int i2, int i3, int i4) {
+    public za0(r94 r94Var, m94 m94Var, crb crbVar, int i, int i2, int i3, int i4) {
         this.a = r94Var;
         this.c = m94Var;
-        this.d = arbVar;
-        this.f = arbVar.a(r94Var.t, new qr3(this, (byte) 2));
-        this.g = new znb(this, i);
-        this.h = new aob(this, i2);
-        this.i = new bob(this, i3);
-        this.j = new cob(this, i4);
+        this.d = crbVar;
+        this.f = crbVar.a(r94Var.t, new qr3(this, (byte) 2));
+        this.g = new bob(this, i);
+        this.h = new cob(this, i2);
+        this.i = new dob(this, i3);
+        this.j = new eob(this, i4);
         j40 j40Var = new j40(this, (byte) 3);
         this.b = j40Var;
         r94Var.m.a(j40Var);
@@ -35,7 +35,7 @@ public final class za0 {
         if (hashMap != null) {
             hashMap.put(str, str2);
         } else {
-            trb.b("Property \"autoMetadata\" has not been set");
+            vrb.b("Property \"autoMetadata\" has not been set");
         }
     }
 
@@ -56,7 +56,7 @@ public final class za0 {
         if (str.isEmpty()) {
             return new ab0((String) this.a, (Integer) this.c, (k64) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
         }
-        trb.b("Missing required properties:".concat(str));
+        vrb.b("Missing required properties:".concat(str));
         return null;
     }
 }

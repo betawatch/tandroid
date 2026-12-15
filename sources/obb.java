@@ -1,74 +1,461 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.tgnet.tl.TL_stats;
+import android.content.DialogInterface;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class obb {
-    public String A;
-    public boolean B;
-    public boolean C;
-    public String D;
-    public String E;
-    public String F;
-    public boolean G;
-    public boolean H;
-    public String a;
+    public TLRPC.User a;
     public String b;
-    public String c;
-    public boolean d;
-    public String e;
-    public String f;
-    public String g;
-    public boolean h;
-    public String i;
-    public String j;
-    public String k;
-    public boolean l;
-    public String m;
-    public String n;
-    public String o;
-    public String p;
-    public String q;
-    public boolean r;
-    public boolean s;
-    public String t;
-    public String u;
-    public String v;
-    public boolean w;
-    public boolean x;
-    public String y;
-    public String z;
 
-    public static aia a(TL_stats.TL_statsAbsValueAndPrev tL_statsAbsValueAndPrev) {
-        String str;
-        double d = tL_statsAbsValueAndPrev.current;
-        double d2 = tL_statsAbsValueAndPrev.previous;
-        int i = (int) (d - d2);
-        float abs = d2 == 0.0d ? 0.0f : Math.abs((i / ((float) d2)) * 100.0f);
-        String p0 = bm.p0((int) tL_statsAbsValueAndPrev.current, 0);
-        boolean z = true;
-        if (i != 0 && abs != 0.0f) {
-            int i2 = (int) abs;
-            if (abs == i2) {
-                Locale locale = Locale.ENGLISH;
-                str = ((i > 0 ? "+" : "") + bm.p0(i, 0)) + " (" + i2 + "%)";
-            } else {
-                str = String.format(Locale.ENGLISH, "%s (%.1f%s)", (i > 0 ? "+" : "") + bm.p0(i, 0), Float.valueOf(abs), "%");
+    public static TLRPC.User a(ArrayList arrayList, long j) {
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TLRPC.User user = (TLRPC.User) obj;
+            if (user.id == j) {
+                return user;
             }
         }
-        boolean z2 = i >= 0;
-        if (i == 0 && tL_statsAbsValueAndPrev.current == 0.0d) {
-            z = false;
+        return null;
+    }
+
+    public final void b(e eVar) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", this.a.id);
+        oj7.s1(ilc.t0).j4(this.a, false, false);
+        eVar.presentFragment(new ProfileActivity(bundle, null));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:71:0x01be A[LOOP:1: B:70:0x01bc->B:71:0x01be, LOOP_END] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(final TLRPC.ChatFull chatFull, final vbb vbbVar, final de[] deVarArr, boolean z) {
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant;
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant2;
+        boolean z2;
+        int size;
+        String str;
+        int i;
+        ArrayList<TLRPC.ChatParticipant> arrayList;
+        oj7.s1(ilc.t0).j4(this.a, false, false);
+        ArrayList arrayList2 = new ArrayList();
+        final ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = new ArrayList();
+        if (!z || (arrayList = chatFull.participants.participants) == null) {
+            tL_chatChannelParticipant = null;
+            tL_chatChannelParticipant2 = null;
+        } else {
+            int size2 = arrayList.size();
+            tL_chatChannelParticipant = null;
+            tL_chatChannelParticipant2 = null;
+            for (int i2 = 0; i2 < size2; i2++) {
+                TLRPC.ChatParticipant chatParticipant = chatFull.participants.participants.get(i2);
+                long j = chatParticipant.user_id;
+                if (j == this.a.id && (chatParticipant instanceof TLRPC.TL_chatChannelParticipant)) {
+                    tL_chatChannelParticipant = (TLRPC.TL_chatChannelParticipant) chatParticipant;
+                }
+                if (j == ilc.h(ilc.t0).n && (chatParticipant instanceof TLRPC.TL_chatChannelParticipant)) {
+                    tL_chatChannelParticipant2 = (TLRPC.TL_chatChannelParticipant) chatParticipant;
+                }
+            }
         }
-        Boolean valueOf = Boolean.valueOf(z2);
-        Boolean valueOf2 = Boolean.valueOf(z);
-        aia aiaVar = new aia((byte) 16, false);
-        aiaVar.b = p0;
-        aiaVar.e = str;
-        aiaVar.c = valueOf;
-        aiaVar.d = valueOf2;
-        return aiaVar;
+        o40.t("StatisticOpenProfile", 2131744456, arrayList2, R.drawable.msg_openprofile, arrayList4);
+        arrayList3.add(2);
+        arrayList2.add(ki6.M0(2131744454, "StatisticSearchUserHistory"));
+        arrayList4.add(Integer.valueOf(R.drawable.msg_msgbubble3));
+        arrayList3.add(1);
+        if (z) {
+            if (tL_chatChannelParticipant == null) {
+                if (deVarArr[0] == null) {
+                    de deVar = new de(3, null, vbbVar.getFragmentView().getContext());
+                    deVarArr[0] = deVar;
+                    deVar.r(300L);
+                }
+                TLRPC.TL_channels_getParticipant tL_channels_getParticipant = new TLRPC.TL_channels_getParticipant();
+                tL_channels_getParticipant.channel = oj7.s1(ilc.t0).h1(chatFull.id);
+                tL_channels_getParticipant.participant = oj7.n1(this.a);
+                final byte b = 0;
+                ConnectionsManager.getInstance(ilc.t0).sendRequest(tL_channels_getParticipant, new RequestDelegate(this) { // from class: jbb
+                    public final /* synthetic */ obb b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // org.telegram.tgnet.RequestDelegate
+                    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+                        switch (b) {
+                            case 0:
+                                final byte b2 = 0;
+                                final obb obbVar = this.b;
+                                final vbb vbbVar2 = vbbVar;
+                                final de[] deVarArr2 = deVarArr;
+                                final TLRPC.ChatFull chatFull2 = chatFull;
+                                bm.f3(new Runnable() { // from class: lbb
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b3 = b2;
+                                        TLRPC.ChatFull chatFull3 = chatFull2;
+                                        TLObject tLObject2 = tLObject;
+                                        TLRPC.TL_error tL_error2 = tL_error;
+                                        de[] deVarArr3 = deVarArr2;
+                                        vbb vbbVar3 = vbbVar2;
+                                        obb obbVar2 = obbVar;
+                                        switch (b3) {
+                                            case 0:
+                                                if (!vbbVar3.isFinishing() && vbbVar3.getFragmentView() != null && deVarArr3[0] != null) {
+                                                    if (tL_error2 != null) {
+                                                        obbVar2.c(chatFull3, vbbVar3, deVarArr3, false);
+                                                        break;
+                                                    } else {
+                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant3 = new TLRPC.TL_chatChannelParticipant();
+                                                        tL_chatChannelParticipant3.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
+                                                        tL_chatChannelParticipant3.user_id = obbVar2.a.id;
+                                                        chatFull3.participants.participants.add(0, tL_chatChannelParticipant3);
+                                                        obbVar2.c(chatFull3, vbbVar3, deVarArr3, true);
+                                                        break;
+                                                    }
+                                                }
+                                                break;
+                                            default:
+                                                if (!vbbVar3.isFinishing() && vbbVar3.getFragmentView() != null && deVarArr3[0] != null) {
+                                                    if (tL_error2 != null) {
+                                                        obbVar2.c(chatFull3, vbbVar3, deVarArr3, false);
+                                                        break;
+                                                    } else {
+                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant4 = new TLRPC.TL_chatChannelParticipant();
+                                                        tL_chatChannelParticipant4.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
+                                                        tL_chatChannelParticipant4.user_id = ilc.h(ilc.t0).n;
+                                                        chatFull3.participants.participants.add(0, tL_chatChannelParticipant4);
+                                                        obbVar2.c(chatFull3, vbbVar3, deVarArr3, true);
+                                                        break;
+                                                    }
+                                                }
+                                                break;
+                                        }
+                                    }
+                                });
+                                break;
+                            default:
+                                final byte b3 = 1;
+                                final obb obbVar2 = this.b;
+                                final vbb vbbVar3 = vbbVar;
+                                final de[] deVarArr3 = deVarArr;
+                                final TLRPC.ChatFull chatFull3 = chatFull;
+                                bm.f3(new Runnable() { // from class: lbb
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b32 = b3;
+                                        TLRPC.ChatFull chatFull32 = chatFull3;
+                                        TLObject tLObject2 = tLObject;
+                                        TLRPC.TL_error tL_error2 = tL_error;
+                                        de[] deVarArr32 = deVarArr3;
+                                        vbb vbbVar32 = vbbVar3;
+                                        obb obbVar22 = obbVar2;
+                                        switch (b32) {
+                                            case 0:
+                                                if (!vbbVar32.isFinishing() && vbbVar32.getFragmentView() != null && deVarArr32[0] != null) {
+                                                    if (tL_error2 != null) {
+                                                        obbVar22.c(chatFull32, vbbVar32, deVarArr32, false);
+                                                        break;
+                                                    } else {
+                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant3 = new TLRPC.TL_chatChannelParticipant();
+                                                        tL_chatChannelParticipant3.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
+                                                        tL_chatChannelParticipant3.user_id = obbVar22.a.id;
+                                                        chatFull32.participants.participants.add(0, tL_chatChannelParticipant3);
+                                                        obbVar22.c(chatFull32, vbbVar32, deVarArr32, true);
+                                                        break;
+                                                    }
+                                                }
+                                                break;
+                                            default:
+                                                if (!vbbVar32.isFinishing() && vbbVar32.getFragmentView() != null && deVarArr32[0] != null) {
+                                                    if (tL_error2 != null) {
+                                                        obbVar22.c(chatFull32, vbbVar32, deVarArr32, false);
+                                                        break;
+                                                    } else {
+                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant4 = new TLRPC.TL_chatChannelParticipant();
+                                                        tL_chatChannelParticipant4.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
+                                                        tL_chatChannelParticipant4.user_id = ilc.h(ilc.t0).n;
+                                                        chatFull32.participants.participants.add(0, tL_chatChannelParticipant4);
+                                                        obbVar22.c(chatFull32, vbbVar32, deVarArr32, true);
+                                                        break;
+                                                    }
+                                                }
+                                                break;
+                                        }
+                                    }
+                                });
+                                break;
+                        }
+                    }
+                });
+                return;
+            }
+            if (tL_chatChannelParticipant2 == null) {
+                if (deVarArr[0] == null) {
+                    de deVar2 = new de(3, null, vbbVar.getFragmentView().getContext());
+                    deVarArr[0] = deVar2;
+                    deVar2.r(300L);
+                }
+                TLRPC.TL_channels_getParticipant tL_channels_getParticipant2 = new TLRPC.TL_channels_getParticipant();
+                tL_channels_getParticipant2.channel = oj7.s1(ilc.t0).h1(chatFull.id);
+                tL_channels_getParticipant2.participant = oj7.s1(ilc.t0).j1(ilc.h(ilc.t0).n);
+                final byte b2 = 1;
+                ConnectionsManager.getInstance(ilc.t0).sendRequest(tL_channels_getParticipant2, new RequestDelegate(this) { // from class: jbb
+                    public final /* synthetic */ obb b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // org.telegram.tgnet.RequestDelegate
+                    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+                        switch (b2) {
+                            case 0:
+                                final byte b22 = 0;
+                                final obb obbVar = this.b;
+                                final vbb vbbVar2 = vbbVar;
+                                final de[] deVarArr2 = deVarArr;
+                                final TLRPC.ChatFull chatFull2 = chatFull;
+                                bm.f3(new Runnable() { // from class: lbb
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b32 = b22;
+                                        TLRPC.ChatFull chatFull32 = chatFull2;
+                                        TLObject tLObject2 = tLObject;
+                                        TLRPC.TL_error tL_error2 = tL_error;
+                                        de[] deVarArr32 = deVarArr2;
+                                        vbb vbbVar32 = vbbVar2;
+                                        obb obbVar22 = obbVar;
+                                        switch (b32) {
+                                            case 0:
+                                                if (!vbbVar32.isFinishing() && vbbVar32.getFragmentView() != null && deVarArr32[0] != null) {
+                                                    if (tL_error2 != null) {
+                                                        obbVar22.c(chatFull32, vbbVar32, deVarArr32, false);
+                                                        break;
+                                                    } else {
+                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant3 = new TLRPC.TL_chatChannelParticipant();
+                                                        tL_chatChannelParticipant3.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
+                                                        tL_chatChannelParticipant3.user_id = obbVar22.a.id;
+                                                        chatFull32.participants.participants.add(0, tL_chatChannelParticipant3);
+                                                        obbVar22.c(chatFull32, vbbVar32, deVarArr32, true);
+                                                        break;
+                                                    }
+                                                }
+                                                break;
+                                            default:
+                                                if (!vbbVar32.isFinishing() && vbbVar32.getFragmentView() != null && deVarArr32[0] != null) {
+                                                    if (tL_error2 != null) {
+                                                        obbVar22.c(chatFull32, vbbVar32, deVarArr32, false);
+                                                        break;
+                                                    } else {
+                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant4 = new TLRPC.TL_chatChannelParticipant();
+                                                        tL_chatChannelParticipant4.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
+                                                        tL_chatChannelParticipant4.user_id = ilc.h(ilc.t0).n;
+                                                        chatFull32.participants.participants.add(0, tL_chatChannelParticipant4);
+                                                        obbVar22.c(chatFull32, vbbVar32, deVarArr32, true);
+                                                        break;
+                                                    }
+                                                }
+                                                break;
+                                        }
+                                    }
+                                });
+                                break;
+                            default:
+                                final byte b3 = 1;
+                                final obb obbVar2 = this.b;
+                                final vbb vbbVar3 = vbbVar;
+                                final de[] deVarArr3 = deVarArr;
+                                final TLRPC.ChatFull chatFull3 = chatFull;
+                                bm.f3(new Runnable() { // from class: lbb
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b32 = b3;
+                                        TLRPC.ChatFull chatFull32 = chatFull3;
+                                        TLObject tLObject2 = tLObject;
+                                        TLRPC.TL_error tL_error2 = tL_error;
+                                        de[] deVarArr32 = deVarArr3;
+                                        vbb vbbVar32 = vbbVar3;
+                                        obb obbVar22 = obbVar2;
+                                        switch (b32) {
+                                            case 0:
+                                                if (!vbbVar32.isFinishing() && vbbVar32.getFragmentView() != null && deVarArr32[0] != null) {
+                                                    if (tL_error2 != null) {
+                                                        obbVar22.c(chatFull32, vbbVar32, deVarArr32, false);
+                                                        break;
+                                                    } else {
+                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant3 = new TLRPC.TL_chatChannelParticipant();
+                                                        tL_chatChannelParticipant3.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
+                                                        tL_chatChannelParticipant3.user_id = obbVar22.a.id;
+                                                        chatFull32.participants.participants.add(0, tL_chatChannelParticipant3);
+                                                        obbVar22.c(chatFull32, vbbVar32, deVarArr32, true);
+                                                        break;
+                                                    }
+                                                }
+                                                break;
+                                            default:
+                                                if (!vbbVar32.isFinishing() && vbbVar32.getFragmentView() != null && deVarArr32[0] != null) {
+                                                    if (tL_error2 != null) {
+                                                        obbVar22.c(chatFull32, vbbVar32, deVarArr32, false);
+                                                        break;
+                                                    } else {
+                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant4 = new TLRPC.TL_chatChannelParticipant();
+                                                        tL_chatChannelParticipant4.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
+                                                        tL_chatChannelParticipant4.user_id = ilc.h(ilc.t0).n;
+                                                        chatFull32.participants.participants.add(0, tL_chatChannelParticipant4);
+                                                        obbVar22.c(chatFull32, vbbVar32, deVarArr32, true);
+                                                        break;
+                                                    }
+                                                }
+                                                break;
+                                        }
+                                    }
+                                });
+                                break;
+                        }
+                    }
+                });
+                return;
+            }
+        }
+        de deVar3 = deVarArr[0];
+        if (deVar3 != null) {
+            deVar3.dismiss();
+            deVarArr[0] = null;
+        }
+        if (tL_chatChannelParticipant2 != null && tL_chatChannelParticipant != null && tL_chatChannelParticipant2.user_id != tL_chatChannelParticipant.user_id) {
+            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
+            TLRPC.TL_chatAdminRights tL_chatAdminRights = tL_chatChannelParticipant2.channelParticipant.admin_rights;
+            boolean z3 = tL_chatAdminRights != null && tL_chatAdminRights.add_admins;
+            if (z3 && ((channelParticipant instanceof TLRPC.TL_channelParticipantCreator) || ((channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) && !channelParticipant.can_edit))) {
+                z3 = false;
+            }
+            if (z3) {
+                z2 = channelParticipant.admin_rights == null;
+                if (z2) {
+                    str = "SetAsAdmin";
+                    i = 2131745181;
+                } else {
+                    str = "EditAdminRights";
+                    i = 2131751263;
+                }
+                arrayList2.add(ki6.M0(i, str));
+                arrayList4.add(Integer.valueOf(z2 ? R.drawable.msg_admins : R.drawable.msg_permissions));
+                arrayList3.add(0);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(vbbVar.getParentActivity());
+                CharSequence[] charSequenceArr = (CharSequence[]) arrayList2.toArray(new CharSequence[arrayList3.size()]);
+                Typeface typeface = bm.a;
+                size = arrayList4.size();
+                int[] iArr = new int[size];
+                for (int i3 = 0; i3 < size; i3++) {
+                    iArr[i3] = ((Integer) arrayList4.get(i3)).intValue();
+                }
+                final boolean z4 = z2;
+                final TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant3 = tL_chatChannelParticipant;
+                DialogInterface.OnClickListener onClickListener = new DialogInterface.OnClickListener() { // from class: kbb
+                    @Override // android.content.DialogInterface.OnClickListener
+                    public final void onClick(DialogInterface dialogInterface, int i4) {
+                        ArrayList arrayList5 = arrayList3;
+                        int intValue = ((Integer) arrayList5.get(i4)).intValue();
+                        obb obbVar = obb.this;
+                        TLRPC.ChatFull chatFull2 = chatFull;
+                        vbb vbbVar2 = vbbVar;
+                        if (intValue != 0) {
+                            if (((Integer) arrayList5.get(i4)).intValue() == 2) {
+                                obbVar.b(vbbVar2);
+                                return;
+                            }
+                            Bundle bundle = new Bundle();
+                            bundle.putLong("chat_id", chatFull2.id);
+                            bundle.putLong("search_from_user_id", obbVar.a.id);
+                            vbbVar2.presentFragment(new gw1(bundle));
+                            return;
+                        }
+                        boolean[] zArr = new boolean[1];
+                        long j2 = obbVar.a.id;
+                        long j3 = chatFull2.id;
+                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant4 = tL_chatChannelParticipant3;
+                        TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant4.channelParticipant;
+                        TLRPC.TL_chatAdminRights tL_chatAdminRights2 = channelParticipant2.admin_rights;
+                        TLRPC.TL_chatBannedRights tL_chatBannedRights = channelParticipant2.banned_rights;
+                        String str2 = channelParticipant2.rank;
+                        boolean z5 = z4;
+                        mbb mbbVar = new mbb(obbVar, j2, j3, tL_chatAdminRights2, tL_chatBannedRights, str2, z5, zArr, vbbVar2);
+                        mbbVar.Y0 = new nbb(tL_chatChannelParticipant4, z5, zArr);
+                        vbbVar2.presentFragment(mbbVar);
+                    }
+                };
+                de deVar4 = alertDialog$Builder.a;
+                deVar4.Q = charSequenceArr;
+                deVar4.R = iArr;
+                deVar4.N = onClickListener;
+                vbbVar.showDialog(deVar4);
+            }
+        }
+        z2 = false;
+        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(vbbVar.getParentActivity());
+        CharSequence[] charSequenceArr2 = (CharSequence[]) arrayList2.toArray(new CharSequence[arrayList3.size()]);
+        Typeface typeface2 = bm.a;
+        size = arrayList4.size();
+        int[] iArr2 = new int[size];
+        while (i3 < size) {
+        }
+        final boolean z42 = z2;
+        final TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant32 = tL_chatChannelParticipant;
+        DialogInterface.OnClickListener onClickListener2 = new DialogInterface.OnClickListener() { // from class: kbb
+            @Override // android.content.DialogInterface.OnClickListener
+            public final void onClick(DialogInterface dialogInterface, int i4) {
+                ArrayList arrayList5 = arrayList3;
+                int intValue = ((Integer) arrayList5.get(i4)).intValue();
+                obb obbVar = obb.this;
+                TLRPC.ChatFull chatFull2 = chatFull;
+                vbb vbbVar2 = vbbVar;
+                if (intValue != 0) {
+                    if (((Integer) arrayList5.get(i4)).intValue() == 2) {
+                        obbVar.b(vbbVar2);
+                        return;
+                    }
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", chatFull2.id);
+                    bundle.putLong("search_from_user_id", obbVar.a.id);
+                    vbbVar2.presentFragment(new gw1(bundle));
+                    return;
+                }
+                boolean[] zArr = new boolean[1];
+                long j2 = obbVar.a.id;
+                long j3 = chatFull2.id;
+                TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant4 = tL_chatChannelParticipant32;
+                TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant4.channelParticipant;
+                TLRPC.TL_chatAdminRights tL_chatAdminRights2 = channelParticipant2.admin_rights;
+                TLRPC.TL_chatBannedRights tL_chatBannedRights = channelParticipant2.banned_rights;
+                String str2 = channelParticipant2.rank;
+                boolean z5 = z42;
+                mbb mbbVar = new mbb(obbVar, j2, j3, tL_chatAdminRights2, tL_chatBannedRights, str2, z5, zArr, vbbVar2);
+                mbbVar.Y0 = new nbb(tL_chatChannelParticipant4, z5, zArr);
+                vbbVar2.presentFragment(mbbVar);
+            }
+        };
+        de deVar42 = alertDialog$Builder2.a;
+        deVar42.Q = charSequenceArr2;
+        deVar42.R = iArr2;
+        deVar42.N = onClickListener2;
+        vbbVar.showDialog(deVar42);
     }
 }

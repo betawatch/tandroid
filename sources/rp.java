@@ -5,9 +5,9 @@ import android.view.ViewGroup;
 import android.widget.PopupWindow;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class rp extends ntc {
+public final class rp extends ptc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -16,7 +16,7 @@ public final class rp extends ntc {
         this.b = obj;
     }
 
-    @Override // ntc, mtc
+    @Override // ptc, otc
     public final void b() {
         byte b = this.a;
         Object obj = this.b;
@@ -29,15 +29,15 @@ public final class rp extends ntc {
                 bqVar.E.setVisibility(0);
                 if (bqVar.E.getParent() instanceof View) {
                     View view = (View) bqVar.E.getParent();
-                    WeakHashMap weakHashMap = trc.a;
-                    jrc.c(view);
+                    WeakHashMap weakHashMap = vrc.a;
+                    lrc.c(view);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // mtc
+    @Override // otc
     public final void c() {
         byte b = this.a;
         Object obj = this.b;
@@ -62,15 +62,15 @@ public final class rp extends ntc {
                     popupWindow.dismiss();
                 } else if (bqVar3.E.getParent() instanceof View) {
                     View view = (View) bqVar3.E.getParent();
-                    WeakHashMap weakHashMap = trc.a;
-                    jrc.c(view);
+                    WeakHashMap weakHashMap = vrc.a;
+                    lrc.c(view);
                 }
                 bqVar3.E.e();
                 bqVar3.H.d(null);
                 bqVar3.H = null;
                 ViewGroup viewGroup = bqVar3.K;
-                WeakHashMap weakHashMap2 = trc.a;
-                jrc.c(viewGroup);
+                WeakHashMap weakHashMap2 = vrc.a;
+                lrc.c(viewGroup);
                 break;
         }
     }

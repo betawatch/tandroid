@@ -3,11 +3,11 @@
 import android.net.Uri;
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class zj2 {
     public final String a;
-    public final sz6 b;
+    public final uz6 b;
     public final Uri c;
     public final String d;
     public final int e;
@@ -27,7 +27,7 @@ public final class zj2 {
     public zj2(yj2 yj2Var) {
         String str;
         int i;
-        sz6 sz6Var;
+        uz6 uz6Var;
         Bundle bundle;
         StringBuilder sb;
         StringBuilder sb2;
@@ -42,9 +42,9 @@ public final class zj2 {
             case "image/jpeg":
             case "image/png":
                 i = 4;
-                sz6Var = (sz6) yj2Var.h;
-                sz6Var = sz6Var == null ? new sz6(i) : sz6Var;
-                bundle = sz6Var.b;
+                uz6Var = (uz6) yj2Var.h;
+                uz6Var = uz6Var == null ? new uz6(i) : uz6Var;
+                bundle = uz6Var.b;
                 sb = new StringBuilder();
                 sb2 = new StringBuilder();
                 str2 = (String) yj2Var.e;
@@ -57,10 +57,10 @@ public final class zj2 {
                 }
                 i2 = yj2Var.a;
                 if (i2 != 0 && yj2Var.b != 0) {
-                    sz6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
+                    uz6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
                     bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
                     int i3 = yj2Var.b;
-                    sz6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
+                    uz6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
                     bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i3);
                     if (sb2.length() > 0) {
                         sb2.append(' ');
@@ -72,22 +72,22 @@ public final class zj2 {
                     sb2.append(")");
                 }
                 if (sb.length() > 0) {
-                    sz6Var.b("com.google.android.gms.cast.metadata.TITLE", sb.toString());
+                    uz6Var.b("com.google.android.gms.cast.metadata.TITLE", sb.toString());
                 } else {
-                    sz6Var.b("com.google.android.gms.cast.metadata.TITLE", "No Title");
+                    uz6Var.b("com.google.android.gms.cast.metadata.TITLE", "No Title");
                 }
                 if (sb2.length() > 0) {
-                    sz6Var.b("com.google.android.gms.cast.metadata.SUBTITLE", sb2.toString());
+                    uz6Var.b("com.google.android.gms.cast.metadata.SUBTITLE", sb2.toString());
                     break;
                 }
                 break;
             case "application/x-mpegURL":
             case "video/mp4":
                 i = 1;
-                sz6Var = (sz6) yj2Var.h;
-                if (sz6Var == null) {
+                uz6Var = (uz6) yj2Var.h;
+                if (uz6Var == null) {
                 }
-                bundle = sz6Var.b;
+                bundle = uz6Var.b;
                 sb = new StringBuilder();
                 sb2 = new StringBuilder();
                 str2 = (String) yj2Var.e;
@@ -98,10 +98,10 @@ public final class zj2 {
                 }
                 i2 = yj2Var.a;
                 if (i2 != 0) {
-                    sz6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
+                    uz6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
                     bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
                     int i32 = yj2Var.b;
-                    sz6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
+                    uz6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
                     bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i32);
                     if (sb2.length() > 0) {
                     }
@@ -119,13 +119,13 @@ public final class zj2 {
                 break;
             default:
                 if (!str.startsWith("audio/")) {
-                    sz6Var = null;
+                    uz6Var = null;
                     break;
                 }
-                sz6Var = (sz6) yj2Var.h;
-                if (sz6Var == null) {
+                uz6Var = (uz6) yj2Var.h;
+                if (uz6Var == null) {
                 }
-                bundle = sz6Var.b;
+                bundle = uz6Var.b;
                 sb = new StringBuilder();
                 sb2 = new StringBuilder();
                 str2 = (String) yj2Var.e;
@@ -143,7 +143,7 @@ public final class zj2 {
                 }
                 break;
         }
-        this.b = sz6Var;
+        this.b = uz6Var;
         this.c = (Uri) yj2Var.g;
         this.d = (String) yj2Var.d;
         this.e = yj2Var.a;

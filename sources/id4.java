@@ -11,28 +11,28 @@ import android.text.style.LeadingMarginSpan;
 import android.text.style.LineHeightSpan;
 import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class id4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
     public final um2 a;
     public final boolean b;
     public final boolean c;
-    public final ya7 d;
+    public final ab7 d;
 
     public id4(um2 um2Var, boolean z, boolean z2, boolean z3, TextPaint textPaint) {
-        ya7 ya7Var = new ya7();
-        this.d = ya7Var;
+        ab7 ab7Var = new ab7();
+        this.d = ab7Var;
         this.a = um2Var;
         this.b = z;
         this.c = z2;
-        ya7Var.p(um2Var.a, z3);
+        ab7Var.p(um2Var.a, z3);
         TextPaint textPaint2 = new TextPaint(textPaint);
         a(textPaint2);
-        ya7Var.e = StaticLayout.Builder.obtain("M", 0, 1, textPaint2, bm.M(100.0f)).setIncludePad(false).build();
+        ab7Var.e = StaticLayout.Builder.obtain("M", 0, 1, textPaint2, bm.M(100.0f)).setIncludePad(false).build();
     }
 
     public final void a(TextPaint textPaint) {
-        textPaint.setTextSize(bm.M(hoa.S0 - this.a.c));
+        textPaint.setTextSize(bm.M(joa.S0 - this.a.c));
         textPaint.setTypeface(Typeface.MONOSPACE);
     }
 

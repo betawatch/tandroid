@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class e51 {
     public static final ArrayMap a;
@@ -253,7 +253,7 @@ public abstract class e51 {
                     c51Var2.close();
                     return obj;
                 case 10:
-                    obj = sf8.a(bundle);
+                    obj = uf8.a(bundle);
                     c51Var2.close();
                     return obj;
                 default:
@@ -469,8 +469,8 @@ public abstract class e51 {
                     if (obj.getClass().isArray()) {
                         throw new d51("Object serializing contains an array, use a list or a set instead", c51Var2);
                     }
-                    if (obj instanceof sf8) {
-                        n = ((sf8) obj).b();
+                    if (obj instanceof uf8) {
+                        n = ((uf8) obj).b();
                         n.putInt("tag_class_type", 10);
                     } else {
                         n = m(obj, c51Var2);

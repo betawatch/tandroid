@@ -6,7 +6,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.PathInterpolator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class qo3 extends GestureDetector.SimpleOnGestureListener {
     public final /* synthetic */ byte a;
@@ -21,21 +21,21 @@ public final class qo3 extends GestureDetector.SimpleOnGestureListener {
     public final boolean onDoubleTap(MotionEvent motionEvent) {
         switch (this.a) {
             case 2:
-                a1c a1cVar = (a1c) this.b;
-                int i = a1cVar.d6;
+                c1c c1cVar = (c1c) this.b;
+                int i = c1cVar.d6;
                 boolean z = false;
-                if (a1cVar.me == 2 && qy6.d0(i).S() != null) {
-                    boolean L5 = a1cVar.getMessageObject().L5(yd9.b(qy6.d0(i).S()), false);
-                    a1cVar.B3(a1cVar.getMessageObject(), null, false, false, false, false);
-                    a1cVar.requestLayout();
-                    ud9.b(false);
+                if (c1cVar.me == 2 && sy6.d0(i).S() != null) {
+                    boolean L5 = c1cVar.getMessageObject().L5(ae9.b(sy6.d0(i).S()), false);
+                    c1cVar.B3(c1cVar.getMessageObject(), null, false, false, false, false);
+                    c1cVar.requestLayout();
+                    wd9.b(false);
                     z = true;
                     if (L5) {
-                        d1c d1cVar = a1cVar.ne;
-                        ud9.d(d1cVar.y, null, d1cVar.r[1], null, motionEvent.getX(), motionEvent.getY(), yd9.b(qy6.d0(i).S()), a1cVar.d6, 0);
-                        ud9.f();
+                        f1c f1cVar = c1cVar.ne;
+                        wd9.d(f1cVar.y, null, f1cVar.r[1], null, motionEvent.getX(), motionEvent.getY(), ae9.b(sy6.d0(i).S()), c1cVar.d6, 0);
+                        wd9.f();
                     }
-                    a1cVar.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 10));
+                    c1cVar.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 10));
                 }
                 return z;
             default:
@@ -62,9 +62,9 @@ public final class qo3 extends GestureDetector.SimpleOnGestureListener {
     public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
         switch (this.a) {
             case 0:
-                xw4 xw4Var = ((ro3) this.b).a;
-                xw4Var.d -= f * 0.5f;
-                xw4Var.i -= f2 * 0.05f;
+                zw4 zw4Var = ((ro3) this.b).a;
+                zw4Var.d -= f * 0.5f;
+                zw4Var.i -= f2 * 0.05f;
                 return true;
             default:
                 return super.onScroll(motionEvent, motionEvent2, f, f2);
@@ -78,14 +78,14 @@ public final class qo3 extends GestureDetector.SimpleOnGestureListener {
         switch (b) {
             case 0:
                 ro3 ro3Var = (ro3) view;
-                xw4 xw4Var = ro3Var.a;
-                if (Math.abs(xw4Var.d) <= 10.0f) {
+                zw4 zw4Var = ro3Var.a;
+                if (Math.abs(zw4Var.d) <= 10.0f) {
                     float max = Math.max(1.0f, ro3Var.getWidth() / 2.0f);
                     float x = ((max - motionEvent.getX()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
                     float y = ((max - motionEvent.getY()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
                     ro3Var.a();
-                    float f = xw4Var.d;
-                    float f2 = xw4Var.i;
+                    float f = zw4Var.d;
+                    float f2 = zw4Var.i;
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
                     ro3Var.d = ofFloat;
                     ofFloat.setDuration(220L);
@@ -97,9 +97,9 @@ public final class qo3 extends GestureDetector.SimpleOnGestureListener {
                 }
                 break;
             case 1:
-                j77 j77Var = ((i77) view).e;
-                if (!j77Var.c.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY()) && (j77Var.f.getLeft() >= motionEvent.getX() || motionEvent.getX() >= j77Var.f.getRight() || j77Var.f.getTop() >= motionEvent.getY() || motionEvent.getY() >= j77Var.f.getBottom())) {
-                    j77Var.e(false);
+                l77 l77Var = ((k77) view).e;
+                if (!l77Var.c.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY()) && (l77Var.f.getLeft() >= motionEvent.getX() || motionEvent.getX() >= l77Var.f.getRight() || l77Var.f.getTop() >= motionEvent.getY() || motionEvent.getY() >= l77Var.f.getBottom())) {
+                    l77Var.e(false);
                 }
                 break;
         }

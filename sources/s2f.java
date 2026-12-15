@@ -1,26 +1,16 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class s2f extends ved implements y7f {
-    public s2f() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
+public final class s2f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ s2f(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // ved
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            zze();
-            return true;
-        }
-        ple pleVar = (ple) kwd.a(parcel, ple.CREATOR);
-        kwd.b(parcel);
-        t(pleVar);
-        return true;
+    private final void a(int i) {
     }
 }

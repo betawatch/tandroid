@@ -1,82 +1,77 @@
 // default package
 
-import java.util.ArrayList;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nab implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tbb b;
-    public final /* synthetic */ ArrayList c;
+public abstract class nab {
+    public static final Layout.Alignment[] a = Layout.Alignment.values();
 
-    public /* synthetic */ nab(tbb tbbVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = tbbVar;
-        this.c = arrayList;
+    public static Layout.Alignment a() {
+        Layout.Alignment[] alignmentArr = a;
+        return alignmentArr.length >= 5 ? alignmentArr[4] : Layout.Alignment.ALIGN_OPPOSITE;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        byte b = this.a;
-        int i = 0;
-        ArrayList arrayList = this.c;
-        tbb tbbVar = this.b;
-        switch (b) {
-            case 0:
-                vfb vfbVar = tbbVar.D0;
-                vfbVar.getClass();
-                int size = arrayList.size();
-                int i2 = 0;
+    public static StaticLayout b(CharSequence charSequence, TextPaint textPaint, int i, float f, int i2, int i3) {
+        return c(charSequence, textPaint, i, Layout.Alignment.ALIGN_NORMAL, f, TextUtils.TruncateAt.END, i2, i3, true);
+    }
+
+    public static StaticLayout c(CharSequence charSequence, TextPaint textPaint, int i, Layout.Alignment alignment, float f, TextUtils.TruncateAt truncateAt, int i2, int i3, boolean z) {
+        boolean z2;
+        CharSequence charSequence2 = charSequence;
+        if (i3 == 1) {
+            try {
+                int indexOf = TextUtils.indexOf(charSequence2, "\n") - 1;
+                if (indexOf > 0) {
+                    charSequence2 = SpannableStringBuilder.valueOf(charSequence2.subSequence(0, indexOf)).append((CharSequence) "…");
+                }
+                CharSequence ellipsize = TextUtils.ellipsize(charSequence2, textPaint, i2, TextUtils.TruncateAt.END);
+                return new StaticLayout(ellipsize, 0, ellipsize.length(), textPaint, i, alignment, 1.0f, f, false);
+            } catch (Exception e) {
+                e = e;
+                z2 = true;
+            }
+        } else {
+            try {
+                StaticLayout build = StaticLayout.Builder.obtain(charSequence2, 0, charSequence2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(1).setHyphenationFrequency(0).build();
+                int i4 = 0;
                 while (true) {
-                    if (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        if (!vfbVar.j.containsKey((Integer) obj)) {
-                            z = true;
-                        }
-                    } else {
-                        z = false;
+                    if (i4 >= build.getLineCount()) {
+                        break;
                     }
-                }
-                if (!vfbVar.q(0, arrayList, z)) {
-                    tbbVar.n0();
-                    tbbVar.s0();
-                    break;
-                }
-                break;
-            default:
-                ArrayList arrayList2 = tbbVar.w0;
-                ArrayList arrayList3 = tbbVar.v0;
-                tbbVar.A0 = false;
-                if (!arrayList.isEmpty()) {
-                    int size2 = arrayList.size();
-                    for (int i3 = 0; i3 < size2; i3++) {
-                        bb7 bb7Var = (bb7) arrayList.get(i3);
-                        int i4 = tbbVar.t0.get(bb7Var.f1(), -1);
-                        if (i4 >= 0 && ((qbb) arrayList3.get(i4)).b() == bb7Var.f1()) {
-                            ((qbb) arrayList3.get(i4)).b = bb7Var;
-                        }
+                    if (build.getLineRight(i4) > i) {
+                        build = StaticLayout.Builder.obtain(charSequence2, 0, charSequence2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(0).setHyphenationFrequency(0).build();
+                        break;
                     }
-                    arrayList2.clear();
-                    int size3 = arrayList3.size();
-                    while (true) {
-                        if (i < size3) {
-                            qbb qbbVar = (qbb) arrayList3.get(i);
-                            if (qbbVar.b == null) {
-                                tbbVar.s0 = qbbVar.b();
-                            } else {
-                                arrayList2.add(qbbVar);
-                                i++;
-                            }
-                        }
-                    }
-                    tbbVar.s0();
-                    tbbVar.T.setItemAnimator(null);
-                    tbbVar.C0.e();
-                    break;
+                    i4++;
                 }
-                break;
+                if (build.getLineCount() <= i3) {
+                    return build;
+                }
+                int i5 = i3 - 1;
+                float lineLeft = build.getLineLeft(i5);
+                float lineWidth = build.getLineWidth(i5);
+                int offsetForHorizontal = lineLeft != 0.0f ? build.getOffsetForHorizontal(i5, lineLeft) : build.getOffsetForHorizontal(i5, lineWidth);
+                if (lineWidth < i2 - bm.M(10.0f)) {
+                    offsetForHorizontal += 3;
+                }
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence2.subSequence(0, Math.max(0, offsetForHorizontal - 3)));
+                spannableStringBuilder.append((CharSequence) "…");
+                return StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(((bn[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), bn.class)).length > 0 ? null : truncateAt).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(z ? 1 : 0).setHyphenationFrequency(0).build();
+            } catch (Exception e2) {
+                e = e2;
+                z2 = true;
+            }
         }
+        cg4.g(e, z2);
+        return null;
+    }
+
+    public static StaticLayout d(CharSequence charSequence, TextPaint textPaint, boolean z, int i, int i2) {
+        return StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, i).setAlignment(Layout.Alignment.ALIGN_CENTER).setLineSpacing(0.0f, 1.0f).setIncludePad(z).setEllipsize(TextUtils.TruncateAt.END).setEllipsizedWidth(i).setMaxLines(i2).setBreakStrategy(1).setHyphenationFrequency(0).build();
     }
 }

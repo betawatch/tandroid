@@ -3,195 +3,137 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Collections;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class av8 extends eg9 implements ov7, i38 {
-    public final ArrayList g3;
-    public final ob6 h3;
-    public boolean i3;
-    public boolean j3;
-    public final int k3;
-    public boolean l3;
-    public boolean m3;
-    public final hd7 n3;
-    public final f73 o3;
-    public final ArrayList p3;
-    public final os7 q3;
-    public View r3;
-    public boolean s3;
-    public int t3;
-    public int u3;
-    public boolean v3;
-    public boolean w3;
+public final class av8 extends View {
+    public final /* synthetic */ bv8 a;
 
-    public av8(Context context, int i) {
-        super(context, null);
-        ArrayList arrayList = new ArrayList();
-        this.g3 = arrayList;
-        this.i3 = true;
-        this.j3 = true;
-        mt8 mt8Var = (mt8) this;
-        this.n3 = new hd7(mt8Var, (byte) 10);
-        this.o3 = new f73(0.0f, 0.5f, 0.5f, 1.0f);
-        this.p3 = new ArrayList();
-        this.q3 = new os7((byte) 9);
-        this.u3 = -1;
-        this.k3 = i;
-        ob6 ob6Var = new ob6();
-        this.h3 = ob6Var;
-        setLayoutManager(ob6Var);
-        setAdapter(new xu8(mt8Var));
-        setClipChildren(false);
-        setOnScrollListener(new ap7(mt8Var, (byte) 7));
-        setOnItemClickListener(new al4(mt8Var, (byte) 24));
-        qy6.d0(i).q1();
-        arrayList.clear();
-        arrayList.addAll(qy6.d0(i).C0);
-        getAdapter().f();
-        invalidate();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public av8(bv8 bv8Var, Context context) {
+        super(context);
+        this.a = bv8Var;
     }
 
-    public final void G1(View view, boolean z) {
-        this.l3 = view != null;
-        for (int i = 0; i < getChildCount(); i++) {
-            zu8 zu8Var = (zu8) getChildAt(i);
-            if (zu8Var == view) {
-                zu8Var.a(true, true, z);
-            } else {
-                zu8Var.a(!this.l3, false, z);
-            }
-        }
-    }
-
-    public final void H1() {
-        if (this.w3) {
-            hd7 hd7Var = this.n3;
-            bm.r(hd7Var);
-            bm.g3(hd7Var, 2700L);
-        }
-    }
-
-    @Override // ov7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.q5) {
-            ArrayList arrayList = this.g3;
-            arrayList.clear();
-            arrayList.addAll(qy6.d0(this.k3).C0);
-            getAdapter().f();
-            invalidate();
-        }
-    }
-
-    @Override // eg9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.v3) {
-            ArrayList arrayList = this.p3;
-            arrayList.clear();
-            for (int i = 0; i < getChildCount(); i++) {
-                zu8 zu8Var = (zu8) getChildAt(i);
-                float measuredHeight = ((zu8Var.getMeasuredHeight() + zu8Var.getTop()) + (zu8Var.getMeasuredHeight() >> 1)) / (zu8Var.getMeasuredHeight() + (getMeasuredHeight() >> 1));
-                if (measuredHeight > 1.0f) {
-                    measuredHeight = 2.0f - measuredHeight;
-                }
-                float i2 = Utilities.i(measuredHeight, 1.0f, 0.0f);
-                zu8Var.a = i2;
-                zu8Var.b.setTranslationX((1.0f - this.o3.getInterpolation(i2)) * (-getMeasuredWidth()) * 2.0f);
-                arrayList.add(zu8Var);
-            }
-            Collections.sort(arrayList, this.q3);
-            if ((this.j3 || this.s3) && arrayList.size() > 0 && !this.g3.isEmpty()) {
-                View view = (View) o40.h(1, arrayList);
-                this.r3 = view;
-                G1(view, !this.j3);
-                this.j3 = false;
-                this.s3 = false;
-            } else if (this.r3 != o40.h(1, arrayList)) {
-                this.r3 = (View) o40.h(1, arrayList);
-                if (this.m3) {
-                    try {
-                        performHapticFeedback(3);
-                    } catch (Exception unused) {
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00a6  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00ca  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00ed  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0148  */
+    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00f8  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d5  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00b4  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0095  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0051  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        ImageReceiver imageReceiver;
+        boolean z;
+        boolean z2;
+        super.draw(canvas);
+        bv8 bv8Var = this.a;
+        ot8 ot8Var = bv8Var.w;
+        ImageReceiver imageReceiver2 = bv8Var.c;
+        ImageReceiver imageReceiver3 = bv8Var.d;
+        if (bv8Var.s) {
+            imageReceiver2.d0(vt5.b(bv8Var.r), null, ls3.f(bv8Var.r, gyb.U6, 0.5f, null), "webp", null, 1);
+            if (db7.Y3(bv8Var.r)) {
+                imageReceiver = imageReceiver3;
+                imageReceiver.b0(vt5.d(db7.G1(bv8Var.r), bv8Var.r), "140_140", null, null, "tgs", null, 1);
+                if (!bv8Var.e) {
+                    if (bv8Var.h == 0.0f) {
+                        bv8Var.h = 1.0f;
+                        if (imageReceiver.y() != null) {
+                            imageReceiver.y().J(0, false, false);
+                        }
                     }
+                    if (imageReceiver.y() != null) {
+                        imageReceiver.y().start();
+                    }
+                    if (imageReceiver.y() != null && imageReceiver.y().w() && ot8Var.w3) {
+                        bm.r(ot8Var.n3);
+                        bm.g3(ot8Var.n3, 0L);
+                    }
+                } else if (imageReceiver.y() != null) {
+                    imageReceiver.y().stop();
                 }
-            }
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                canvas.save();
-                canvas.translate(((zu8) arrayList.get(i3)).getX(), ((zu8) arrayList.get(i3)).getY());
-                ((zu8) arrayList.get(i3)).draw(canvas);
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return true;
-    }
-
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        sv7.f(this.k3).b(this, sv7.q5);
-        H1();
-    }
-
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        sv7.f(this.k3).n(this, sv7.q5);
-    }
-
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.i3 && !this.g3.isEmpty() && getChildCount() > 0) {
-            this.i3 = false;
-            bm.f3(new hl8(this, (byte) 16));
-        }
-        int i5 = this.u3;
-        if (i5 > 0) {
-            fh9 M = M(i5);
-            if (M != null) {
-                G1(M.a, false);
-            }
-            this.u3 = -1;
-        }
-    }
-
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (View.MeasureSpec.getSize(i2) > View.MeasureSpec.getSize(i)) {
-            this.t3 = View.MeasureSpec.getSize(i);
-        } else {
-            this.t3 = View.MeasureSpec.getSize(i2);
-        }
-        super.onMeasure(i, i2);
-    }
-
-    public void setAutoPlayEnabled(boolean z) {
-        if (this.w3 != z) {
-            this.w3 = z;
-            if (!z) {
-                bm.r(this.n3);
-                G1(null, true);
-            } else {
-                H1();
-                this.s3 = true;
-                invalidate();
+                if (bv8Var.f) {
+                    if (imageReceiver2.y() != null) {
+                        imageReceiver2.y().stop();
+                    }
+                } else if (imageReceiver2.y() != null) {
+                    imageReceiver2.y().start();
+                }
+                z = bv8Var.f;
+                float f = bv8Var.n;
+                if (z) {
+                    if (f != 0.0f) {
+                        bv8Var.n = f - 0.10666667f;
+                        invalidate();
+                    }
+                } else if (f != 1.0f) {
+                    bv8Var.n = f + 0.10666667f;
+                    invalidate();
+                }
+                bv8Var.n = Utilities.i(bv8Var.n, 1.0f, 0.0f);
+                z2 = bv8Var.e;
+                float f2 = bv8Var.h;
+                if (z2) {
+                    if (f2 != 0.0f) {
+                        bv8Var.h = f2 - 0.10666667f;
+                        invalidate();
+                    }
+                } else if (f2 != 1.0f) {
+                    bv8Var.h = f2 + 0.10666667f;
+                    invalidate();
+                }
+                bv8Var.h = Utilities.i(bv8Var.h, 1.0f, 0.0f);
+                float f3 = ot8Var.t3 * 0.45f;
+                float f4 = 1.499267f * f3;
+                float measuredWidth = getMeasuredWidth() - f4;
+                float measuredHeight = (getMeasuredHeight() - f4) / 2.0f;
+                float f5 = f4 - f3;
+                imageReceiver2.i0((f5 - (0.02f * f4)) + measuredWidth, (f5 / 2.0f) + measuredHeight, f3, f3);
+                imageReceiver2.setAlpha((bv8Var.n * 0.7f) + 0.3f);
+                imageReceiver2.h(canvas, null);
+                if (bv8Var.h == 0.0f) {
+                    imageReceiver.i0(measuredWidth, measuredHeight, f4, f4);
+                    imageReceiver.setAlpha(bv8Var.h);
+                    imageReceiver.h(canvas, null);
+                    return;
+                }
+                return;
             }
         }
-    }
-
-    @Override // i38
-    public void setOffset(float f) {
-        boolean z = Math.abs(f / ((float) getMeasuredWidth())) < 1.0f;
-        if (this.v3 != z) {
-            this.v3 = z;
-            invalidate();
+        imageReceiver = imageReceiver3;
+        if (!bv8Var.e) {
+        }
+        if (bv8Var.f) {
+        }
+        z = bv8Var.f;
+        float f6 = bv8Var.n;
+        if (z) {
+        }
+        bv8Var.n = Utilities.i(bv8Var.n, 1.0f, 0.0f);
+        z2 = bv8Var.e;
+        float f22 = bv8Var.h;
+        if (z2) {
+        }
+        bv8Var.h = Utilities.i(bv8Var.h, 1.0f, 0.0f);
+        float f32 = ot8Var.t3 * 0.45f;
+        float f42 = 1.499267f * f32;
+        float measuredWidth2 = getMeasuredWidth() - f42;
+        float measuredHeight2 = (getMeasuredHeight() - f42) / 2.0f;
+        float f52 = f42 - f32;
+        imageReceiver2.i0((f52 - (0.02f * f42)) + measuredWidth2, (f52 / 2.0f) + measuredHeight2, f32, f32);
+        imageReceiver2.setAlpha((bv8Var.n * 0.7f) + 0.3f);
+        imageReceiver2.h(canvas, null);
+        if (bv8Var.h == 0.0f) {
         }
     }
 }

@@ -1,101 +1,82 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.graphics.Paint;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class fi8 extends FrameLayout {
-    public mf0 a;
-    public FrameLayout b;
-    public yi2 c;
-    public TextView d;
-    public ei8 e;
-    public int f;
-    public int h;
+    public di8[] a;
+    public lu6[] b;
+    public int c;
+    public ei8 d;
+    public Paint e;
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.b(eyb.Q9, eyb.R9, eyb.P9);
+    public final void a(int i, lu6 lu6Var) {
+        this.b[i] = lu6Var;
+        di8[] di8VarArr = this.a;
+        if (lu6Var == null) {
+            di8VarArr[i].setVisibility(4);
+            return;
+        }
+        wu6 wu6Var = lu6Var.d;
+        di8 di8Var = di8VarArr[i];
+        mf0 mf0Var = (mf0) di8Var.b;
+        mf0Var.r();
+        if (wu6Var == null || wu6Var.I == null) {
+            mf0Var.setImageDrawable(gyb.L4);
+        } else {
+            mf0Var.s(wu6Var.J, wu6Var.K, true);
+            boolean z = wu6Var.b;
+            int i2 = wu6Var.C;
+            if (z) {
+                StringBuilder l = ss9.l(i2, "vthumb://", ":");
+                l.append(wu6Var.I);
+                mf0Var.p(l.toString(), null, gyb.L4);
+            } else {
+                StringBuilder l2 = ss9.l(i2, "thumb://", ":");
+                l2.append(wu6Var.I);
+                mf0Var.p(l2.toString(), null, gyb.L4);
+            }
+        }
+        ((TextView) di8Var.c).setText(lu6Var.c);
+        ((TextView) di8Var.d).setText(String.format("%d", Integer.valueOf(lu6Var.e.size())));
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f + this.h, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.f, TLObject.FLAG_30));
+        View[] viewArr = this.a;
+        int M = bm.R1() ? ((bm.M(490.0f) - bm.M(12.0f)) - (bm.M(4.0f) * (this.c - 1))) / this.c : ((bm.q.x - bm.M(12.0f)) - (bm.M(4.0f) * (this.c - 1))) / this.c;
+        for (int i3 = 0; i3 < this.c; i3++) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
+            layoutParams.topMargin = bm.M(4.0f);
+            layoutParams.leftMargin = (bm.M(4.0f) + M) * i3;
+            layoutParams.width = M;
+            layoutParams.height = M;
+            layoutParams.gravity = 51;
+            viewArr[i3].setLayoutParams(layoutParams);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(4.0f) + M, TLObject.FLAG_30));
     }
 
-    public void setImage(uu6 uu6Var) {
-        ei8 ei8Var = this.e;
-        mf0 mf0Var = this.a;
-        Drawable drawable = getResources().getDrawable(R.drawable.nophotos);
-        String str = uu6Var.c;
-        int i = uu6Var.C;
-        if (str != null) {
-            mf0Var.p(str, null, drawable);
-            return;
+    public void setAlbumsCount(int i) {
+        int i2 = 0;
+        while (true) {
+            di8[] di8VarArr = this.a;
+            if (i2 >= di8VarArr.length) {
+                this.c = i;
+                return;
+            } else {
+                di8VarArr[i2].setVisibility(i2 < i ? 0 : 4);
+                i2++;
+            }
         }
-        if (uu6Var.I == null) {
-            mf0Var.setImageDrawable(drawable);
-            return;
-        }
-        mf0Var.s(uu6Var.J, uu6Var.K, true);
-        if (uu6Var.d()) {
-            ei8Var.setVisibility(4);
-            setContentDescription(ii6.M0(2131753947, null));
-            StringBuilder l = qs9.l(i, "thumb://", ":");
-            l.append(uu6Var.I);
-            mf0Var.p(l.toString(), null, drawable);
-            return;
-        }
-        if (!uu6Var.b) {
-            ei8Var.setVisibility(4);
-            setContentDescription(ii6.M0(2131753933, null));
-            StringBuilder l2 = qs9.l(i, "thumb://", ":");
-            l2.append(uu6Var.I);
-            mf0Var.p(l2.toString(), null, drawable);
-            return;
-        }
-        ei8Var.setVisibility(0);
-        this.d.setText(bm.h0(uu6Var.E, false, false));
-        setContentDescription(ii6.M0(2131753918, null) + ", " + ii6.z(uu6Var.E));
-        mf0Var.p("vthumb://" + i + ":" + uu6Var.I, null, drawable);
     }
 
-    public void setNum(int i) {
-        this.c.setNum(i);
-    }
-
-    public void setImage(yu6 yu6Var) {
-        mf0 mf0Var = this.a;
-        Drawable drawable = getResources().getDrawable(R.drawable.nophotos);
-        TLRPC.PhotoSize photoSize = yu6Var.M;
-        if (photoSize != null) {
-            mf0Var.n(tt5.i(photoSize, yu6Var.K), null, drawable, yu6Var);
-            return;
-        }
-        TLRPC.PhotoSize photoSize2 = yu6Var.L;
-        if (photoSize2 != null) {
-            mf0Var.n(tt5.i(photoSize2, yu6Var.K), "80_80", drawable, yu6Var);
-            return;
-        }
-        String str = yu6Var.c;
-        if (str != null) {
-            mf0Var.p(str, null, drawable);
-            return;
-        }
-        String str2 = yu6Var.D;
-        if (str2 != null && str2.length() > 0) {
-            mf0Var.p(yu6Var.D, null, drawable);
-        } else if (bb7.Y2(yu6Var.J)) {
-            mf0Var.n(tt5.c(xf4.x(yu6Var.J.thumbs, sv7.q5, false, null, false), yu6Var.J), null, drawable, yu6Var);
-        } else {
-            mf0Var.setImageDrawable(drawable);
-        }
+    public void setDelegate(ei8 ei8Var) {
+        this.d = ei8Var;
     }
 }

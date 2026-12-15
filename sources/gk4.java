@@ -23,7 +23,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract class gk4 extends FrameLayout {
     public sp0 A0;
@@ -53,7 +53,7 @@ public abstract class gk4 extends FrameLayout {
     public int U;
     public final GradientDrawable V;
     public int W;
-    public final ayb a;
+    public final cyb a;
     public int a0;
     public final TextPaint b;
     public int b0;
@@ -93,7 +93,7 @@ public abstract class gk4 extends FrameLayout {
     public float y0;
     public final c30 z0;
 
-    public gk4(Context context, ayb aybVar) {
+    public gk4(Context context, cyb cybVar) {
         super(context);
         TextPaint textPaint = new TextPaint(1);
         this.b = textPaint;
@@ -108,11 +108,11 @@ public abstract class gk4 extends FrameLayout {
         this.S = -1;
         this.T = -1;
         this.U = -1;
-        this.W = eyb.E8;
-        this.a0 = eyb.C8;
-        this.b0 = eyb.D8;
-        this.c0 = eyb.F8;
-        this.d0 = eyb.m8;
+        this.W = gyb.E8;
+        this.a0 = gyb.C8;
+        this.b0 = gyb.D8;
+        this.c0 = gyb.F8;
+        this.d0 = gyb.m8;
         this.e0 = -1;
         this.f0 = -1;
         this.g0 = -1;
@@ -128,7 +128,7 @@ public abstract class gk4 extends FrameLayout {
         byte b = 3;
         this.z0 = new c30(this, b);
         this.H0 = new Path();
-        this.a = aybVar;
+        this.a = cybVar;
         textPaint2.setTextSize(bm.O(11.0f));
         textPaint2.setTypeface(bm.o());
         textPaint.setTextSize(bm.O(14.0f));
@@ -140,7 +140,7 @@ public abstract class gk4 extends FrameLayout {
         this.V = gradientDrawable;
         float O = bm.O(14.0f);
         gradientDrawable.setCornerRadii(new float[]{O, O, O, O, O, O, O, O});
-        gradientDrawable.setColor(eyb.u0(this.W, aybVar));
+        gradientDrawable.setColor(gyb.u0(this.W, cybVar));
         setHorizontalScrollBarEnabled(false);
         cv cvVar = new cv((byte) 19, context, (Object) this);
         this.G = cvVar;
@@ -151,11 +151,11 @@ public abstract class gk4 extends FrameLayout {
         cvVar.setItemAnimator(yj4Var);
         cvVar.setSelectorType(9);
         cvVar.setSelectorRadius(6);
-        gzb.l(cvVar, 20, this.c0, aybVar);
+        izb.l(cvVar, 20, this.c0, cybVar);
         wh2 wh2Var = new wh2((ViewGroup) this, (byte) 1);
         this.I = wh2Var;
         cvVar.setLayoutManager(wh2Var);
-        new z06(new fk4(this)).h(cvVar);
+        new b16(new fk4(this)).h(cvVar);
         int max = Math.max(0, bm.M(11.5f));
         this.H = max;
         cvVar.setPadding(max, 0, max, 0);
@@ -170,7 +170,7 @@ public abstract class gk4 extends FrameLayout {
         cvVar.setOnScrollListener(new br2(this, (byte) 12));
         cvVar.z2 = true;
         cvVar.setOverScrollMode(2);
-        addView(cvVar, j3f.e(-1, 36, 48));
+        addView(cvVar, l3f.e(-1, 36, 48));
     }
 
     private void setUnreadOnlyBannerProgress(float f) {
@@ -207,7 +207,7 @@ public abstract class gk4 extends FrameLayout {
         ck4 ck4Var = new ck4(this, i, str, false);
         ck4Var.e = false;
         ck4Var.f = false;
-        this.N = qs9.v(24.0f, ck4Var.a(true), this.N);
+        this.N = ss9.v(24.0f, ck4Var.a(true), this.N);
         arrayList.add(ck4Var);
     }
 
@@ -226,10 +226,10 @@ public abstract class gk4 extends FrameLayout {
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
         TextPaint textPaint = this.b;
-        ck4 ck4Var = new ck4(this, i, bb7.E5(ry3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0), arrayList, textPaint.getFontMetricsInt(), false), z);
+        ck4 ck4Var = new ck4(this, i, db7.E5(ry3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0), arrayList, textPaint.getFontMetricsInt(), false), z);
         ck4Var.e = z2;
         ck4Var.f = z3;
-        this.N = qs9.v(24.0f, ck4Var.a(true), this.N);
+        this.N = ss9.v(24.0f, ck4Var.a(true), this.N);
         arrayList2.add(ck4Var);
     }
 
@@ -243,7 +243,7 @@ public abstract class gk4 extends FrameLayout {
         this.g0 = i3;
         this.h0 = i5;
         this.c0 = i4;
-        gzb.J(this.G, i4, this.a);
+        izb.J(this.G, i4, this.a);
         AnimatorSet animatorSet2 = new AnimatorSet();
         this.y = animatorSet2;
         animatorSet2.playTogether(ObjectAnimator.ofFloat(this, this.z0, 0.0f, 1.0f));
@@ -270,10 +270,10 @@ public abstract class gk4 extends FrameLayout {
                     this.N = 0;
                     ck4 e = e();
                     if (e != null) {
-                        e.b(ii6.M0(2131750766, null));
+                        e.b(ki6.M0(2131750766, null));
                     }
                     for (int i2 = 0; i2 < size; i2++) {
-                        this.N = qs9.v(24.0f, ((ck4) arrayList.get(i2)).a(true), this.N);
+                        this.N = ss9.v(24.0f, ((ck4) arrayList.get(i2)).a(true), this.N);
                     }
                     z = true;
                     if (z) {
@@ -299,12 +299,12 @@ public abstract class gk4 extends FrameLayout {
         if (this.C0 <= 0.0f || this.A0 == null) {
             canvas2 = canvas;
         } else {
-            int alpha = eyb.h0.getAlpha();
-            eyb.h0.setAlpha((int) (alpha * this.C0));
+            int alpha = gyb.h0.getAlpha();
+            gyb.h0.setAlpha((int) (alpha * this.C0));
             float top = this.A0.getTop();
             canvas2 = canvas;
-            canvas2.drawLine(bm.M(9.0f), top, getMeasuredWidth() - bm.M(9.0f), top, eyb.h0);
-            eyb.h0.setAlpha(alpha);
+            canvas2.drawLine(bm.M(9.0f), top, getMeasuredWidth() - bm.M(9.0f), top, gyb.h0);
+            gyb.h0.setAlpha(alpha);
         }
         canvas2.restore();
     }
@@ -314,7 +314,7 @@ public abstract class gk4 extends FrameLayout {
         float f;
         float f2;
         float f3;
-        fh9 M;
+        hh9 M;
         int i;
         int i2;
         boolean drawChild = super.drawChild(canvas, view, j);
@@ -353,7 +353,7 @@ public abstract class gk4 extends FrameLayout {
                     f2 = M2;
                 }
             } else {
-                fh9 M3 = cvVar.M(this.L);
+                hh9 M3 = cvVar.M(this.L);
                 if (M3 != null) {
                     ek4 ek4Var = (ek4) M3.a;
                     f3 = Math.max(bm.M(16.0f), ek4Var.a0 ? bm.U1(ek4Var.j0, ek4Var.d, ek4Var.y) : ek4Var.d);
@@ -484,7 +484,7 @@ public abstract class gk4 extends FrameLayout {
         return this.l0.get(getTabsCount() - 1, 0);
     }
 
-    public eg9 getListView() {
+    public gg9 getListView() {
         return this.G;
     }
 
@@ -496,7 +496,7 @@ public abstract class gk4 extends FrameLayout {
         return this.V;
     }
 
-    public eg9 getTabsContainer() {
+    public gg9 getTabsContainer() {
         return this.G;
     }
 
@@ -605,7 +605,7 @@ public abstract class gk4 extends FrameLayout {
         if (z && this.A0 == null) {
             sp0 sp0Var = new sp0(this, getContext());
             this.A0 = sp0Var;
-            addView(sp0Var, j3f.d(-1, 48.0f, 48, 0.0f, 36.0f, 0.0f, 0.0f));
+            addView(sp0Var, l3f.d(-1, 48.0f, 48, 0.0f, 36.0f, 0.0f, 0.0f));
         }
         ValueAnimator valueAnimator = this.D0;
         if (valueAnimator != null) {
@@ -699,16 +699,16 @@ public abstract class gk4 extends FrameLayout {
             t82 t82Var = this.J;
             cv cvVar = this.G;
             if (e != null) {
-                e.b(ii6.M0(2131750766, null));
+                e.b(ki6.M0(2131750766, null));
                 int a = e.a(false);
-                e.b(ii6.M0(this.N > size ? 2131750765 : 2131750766, null));
+                e.b(ki6.M0(this.N > size ? 2131750765 : 2131750766, null));
                 int a2 = e.a(false) + (this.N - a);
                 int i3 = this.O;
                 int size2 = a2 < size ? (size - a2) / arrayList.size() : 0;
                 this.O = size2;
                 if (i3 != size2) {
                     this.F = true;
-                    og9 itemAnimator = cvVar.getItemAnimator();
+                    qg9 itemAnimator = cvVar.getItemAnimator();
                     cvVar.setItemAnimator(null);
                     t82Var.f();
                     cvVar.setItemAnimator(itemAnimator);
@@ -722,7 +722,7 @@ public abstract class gk4 extends FrameLayout {
                 if (i4 != i5) {
                     this.O = i5;
                     this.F = true;
-                    og9 itemAnimator2 = cvVar.getItemAnimator();
+                    qg9 itemAnimator2 = cvVar.getItemAnimator();
                     cvVar.setItemAnimator(null);
                     t82Var.f();
                     cvVar.setItemAnimator(itemAnimator2);
@@ -788,23 +788,23 @@ public abstract class gk4 extends FrameLayout {
         if (this.n || !this.E) {
             return;
         }
-        am7.a0(glc.t0).C1();
+        cm7.a0(ilc.t0).C1();
         TLRPC.TL_messages_updateDialogFiltersOrder tL_messages_updateDialogFiltersOrder = new TLRPC.TL_messages_updateDialogFiltersOrder();
-        ArrayList T0 = mj7.s1(glc.t0).T0();
+        ArrayList T0 = oj7.s1(ilc.t0).T0();
         int size = T0.size();
         byte b = 0;
         for (int i = 0; i < size; i++) {
-            ri7 ri7Var = (ri7) T0.get(i);
-            boolean d = ri7Var.d();
+            ti7 ti7Var = (ti7) T0.get(i);
+            boolean d = ti7Var.d();
             ArrayList<Integer> arrayList = tL_messages_updateDialogFiltersOrder.order;
             if (d) {
                 arrayList.add(0);
             } else {
-                arrayList.add(Integer.valueOf(ri7Var.a));
+                arrayList.add(Integer.valueOf(ti7Var.a));
             }
         }
-        mj7.s1(glc.t0).q3();
-        ConnectionsManager.getInstance(glc.t0).sendRequest(tL_messages_updateDialogFiltersOrder, new eh2(b));
+        oj7.s1(ilc.t0).q3();
+        ConnectionsManager.getInstance(ilc.t0).sendRequest(tL_messages_updateDialogFiltersOrder, new eh2(b));
         this.E = false;
     }
 

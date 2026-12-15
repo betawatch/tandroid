@@ -1,17 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class pxf {
-    public final Integer a;
-    public final long b = System.currentTimeMillis();
-    public final Boolean c;
-    public long d;
-    public final byte e;
+import java.io.Serializable;
 
-    public pxf(kn8 kn8Var) {
-        this.e = kn8Var.a;
-        this.a = (Integer) kn8Var.b;
-        this.c = (Boolean) kn8Var.c;
-    }
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class pxf extends ixf implements Serializable, dtd {
+    public transient wr2 c;
 }

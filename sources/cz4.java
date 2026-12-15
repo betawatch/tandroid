@@ -1,75 +1,204 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.nio.charset.Charset;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class cz4 {
-    public static final cz4 h = new cz4(4201, TLObject.FLAG_12, 1);
-    public static final cz4 i = new cz4(1033, 1024, 1);
-    public static final cz4 j = new cz4(67, 64, 1);
-    public static final cz4 k = new cz4(19, 16, 1);
-    public static final cz4 l = new cz4(sv7.H4, 256, 0);
-    public static final cz4 m = new cz4(sv7.X4, 256, 1);
-    public final int[] a;
-    public final int[] b;
-    public final dz4 c;
-    public final dz4 d;
-    public final short e;
-    public final short f;
-    public final boolean g;
+public abstract class cz4 extends p3 {
+    private static final int MEMOIZED_SERIALIZED_SIZE_MASK = Integer.MAX_VALUE;
+    private static final int MUTABLE_FLAG_MASK = Integer.MIN_VALUE;
+    static final int UNINITIALIZED_HASH_CODE = 0;
+    static final int UNINITIALIZED_SERIALIZED_SIZE = Integer.MAX_VALUE;
+    private static Map<Object, cz4> defaultInstanceMap = new ConcurrentHashMap();
+    private int memoizedSerializedSize;
+    protected ckc unknownFields;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public cz4(int i2, int i3, int i4) {
-        this.f = i2;
-        this.e = i3;
-        this.g = i4;
-        this.a = new int[i3];
-        this.b = new int[i3];
-        int i5 = 1;
-        for (int i6 = 0; i6 < i3; i6++) {
-            this.a[i6] = i5;
-            i5 <<= 1;
-            if (i5 >= i3) {
-                i5 = (i5 ^ i2) & (i3 - 1);
+    public cz4() {
+        this.memoizedHashCode = 0;
+        this.memoizedSerializedSize = -1;
+        this.unknownFields = ckc.f;
+    }
+
+    public static cz4 d(Class cls) {
+        cz4 cz4Var = defaultInstanceMap.get(cls);
+        if (cz4Var == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                cz4Var = defaultInstanceMap.get(cls);
+            } catch (ClassNotFoundException e) {
+                wu3.f("Class initialization cannot fail.", e);
+                return null;
             }
         }
-        for (int i7 = 0; i7 < i3 - 1; i7++) {
-            this.b[this.a[i7]] = i7;
+        if (cz4Var != null) {
+            return cz4Var;
         }
-        this.c = new dz4(this, new int[]{0});
-        this.d = new dz4(this, new int[]{1});
-    }
-
-    public final dz4 a(int i2, int i3) {
-        if (i2 < 0) {
-            jd8.h();
+        try {
+            cz4 cz4Var2 = (cz4) ((cz4) nkc.a.allocateInstance(cls)).c(6);
+            if (cz4Var2 != null) {
+                defaultInstanceMap.put(cls, cz4Var2);
+                return cz4Var2;
+            }
+            vrb.a();
+            return null;
+        } catch (InstantiationException e2) {
+            mja.l(e2);
             return null;
         }
-        if (i3 == 0) {
-            return this.c;
-        }
-        int[] iArr = new int[i2 + 1];
-        iArr[0] = i3;
-        return new dz4(this, iArr);
     }
 
-    public final int b(int i2) {
-        if (i2 == 0) {
-            throw new ArithmeticException();
+    public static Object e(Method method, cz4 cz4Var, Object... objArr) {
+        try {
+            return method.invoke(cz4Var, objArr);
+        } catch (IllegalAccessException e) {
+            rfc.h("Couldn't use Java reflection to implement protocol message reflection.", e);
+            return null;
+        } catch (InvocationTargetException e2) {
+            Throwable cause = e2.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
+            }
+            if (cause instanceof Error) {
+                throw ((Error) cause);
+            }
+            rfc.h("Unexpected exception thrown by generated accessor method.", cause);
+            return null;
         }
-        return this.a[(this.e - this.b[i2]) - 1];
     }
 
-    public final int c(int i2, int i3) {
-        if (i2 == 0 || i3 == 0) {
+    public static final boolean f(cz4 cz4Var, boolean z) {
+        byte byteValue = ((Byte) cz4Var.c(1)).byteValue();
+        if (byteValue == 1) {
+            return true;
+        }
+        if (byteValue == 0) {
+            return false;
+        }
+        w59 w59Var = w59.c;
+        w59Var.getClass();
+        boolean d = w59Var.a(cz4Var.getClass()).d(cz4Var);
+        if (z) {
+            cz4Var.c(2);
+        }
+        return d;
+    }
+
+    public static void j(Class cls, cz4 cz4Var) {
+        cz4Var.h();
+        defaultInstanceMap.put(cls, cz4Var);
+    }
+
+    @Override // p3
+    public final int a(f3a f3aVar) {
+        int g;
+        int g2;
+        if (g()) {
+            if (f3aVar == null) {
+                w59 w59Var = w59.c;
+                w59Var.getClass();
+                g2 = w59Var.a(getClass()).g(this);
+            } else {
+                g2 = f3aVar.g(this);
+            }
+            if (g2 >= 0) {
+                return g2;
+            }
+            vrb.b(ss9.j(g2, "serialized size must be non-negative, was "));
             return 0;
         }
-        int[] iArr = this.b;
-        return this.a[(iArr[i2] + iArr[i3]) % (this.e - 1)];
+        int i = this.memoizedSerializedSize;
+        if ((i & ConnectionsManager.DEFAULT_DATACENTER_ID) != Integer.MAX_VALUE) {
+            return i & ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        if (f3aVar == null) {
+            w59 w59Var2 = w59.c;
+            w59Var2.getClass();
+            g = w59Var2.a(getClass()).g(this);
+        } else {
+            g = f3aVar.g(this);
+        }
+        k(g);
+        return g;
+    }
+
+    @Override // p3
+    public final void b(jn2 jn2Var) {
+        w59 w59Var = w59.c;
+        w59Var.getClass();
+        f3a a = w59Var.a(getClass());
+        aj9 aj9Var = jn2Var.a;
+        if (aj9Var == null) {
+            aj9Var = new aj9();
+            Charset charset = by5.a;
+            aj9Var.a = jn2Var;
+            jn2Var.a = aj9Var;
+        }
+        a.i(this, aj9Var);
+    }
+
+    public abstract Object c(int i);
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        w59 w59Var = w59.c;
+        w59Var.getClass();
+        return w59Var.a(getClass()).e(this, (cz4) obj);
+    }
+
+    public final boolean g() {
+        return (this.memoizedSerializedSize & Integer.MIN_VALUE) != 0;
+    }
+
+    public final void h() {
+        this.memoizedSerializedSize &= ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    public final int hashCode() {
+        if (g()) {
+            w59 w59Var = w59.c;
+            w59Var.getClass();
+            return w59Var.a(getClass()).f(this);
+        }
+        int i = this.memoizedHashCode;
+        if (i != 0) {
+            return i;
+        }
+        w59 w59Var2 = w59.c;
+        w59Var2.getClass();
+        int f = w59Var2.a(getClass()).f(this);
+        this.memoizedHashCode = f;
+        return f;
+    }
+
+    public final cz4 i() {
+        return (cz4) c(4);
+    }
+
+    public final void k(int i) {
+        if (i >= 0) {
+            this.memoizedSerializedSize = (this.memoizedSerializedSize & Integer.MIN_VALUE) | (i & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        } else {
+            vrb.b(ss9.j(i, "serialized size must be non-negative, was "));
+        }
     }
 
     public final String toString() {
-        return "GF(0x" + Integer.toHexString(this.f) + ',' + ((int) this.e) + ')';
+        String obj = super.toString();
+        char[] cArr = qa7.a;
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        qa7.c(this, sb, 0);
+        return sb.toString();
     }
 }

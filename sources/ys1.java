@@ -6,10 +6,10 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ys1 extends sw1 {
-    public xv9 e;
+    public zv9 e;
     public int f;
     public final /* synthetic */ boolean h;
     public final /* synthetic */ gw1 n;
@@ -24,13 +24,13 @@ public final class ys1 extends sw1 {
     @Override // sw1
     public final void d() {
         try {
-            int themedColor = this.n.getThemedColor(eyb.gf);
+            int themedColor = this.n.getThemedColor(gyb.gf);
             if (this.e != null) {
                 Drawable background = getBackground();
                 Drawable drawable = this.e;
                 if (background == drawable) {
                     if (themedColor != this.f) {
-                        eyb.F1(drawable, 436207615 & themedColor, true);
+                        gyb.F1(drawable, 436207615 & themedColor, true);
                     }
                     if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
                         getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
@@ -42,7 +42,7 @@ public final class ys1 extends sw1 {
                     return;
                 }
             }
-            xv9 T = eyb.T(bm.M(19.0f), themedColor & 436207615, this.h ? bm.M(4.0f) : 0, bm.M(3.0f), 0, bm.M(3.0f));
+            zv9 T = gyb.T(bm.M(19.0f), themedColor & 436207615, this.h ? bm.M(4.0f) : 0, bm.M(3.0f), 0, bm.M(3.0f));
             this.e = T;
             setBackground(T);
             if (getImageView() != null) {

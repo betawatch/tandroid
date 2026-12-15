@@ -11,7 +11,7 @@ import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class qb implements ca3 {
     public final ca3 a;
@@ -26,9 +26,9 @@ public final class qb implements ca3 {
     }
 
     @Override // ca3
-    public final void addTransferListener(ddc ddcVar) {
-        ddcVar.getClass();
-        this.a.addTransferListener(ddcVar);
+    public final void addTransferListener(fdc fdcVar) {
+        fdcVar.getClass();
+        this.a.addTransferListener(fdcVar);
     }
 
     @Override // ca3
@@ -64,11 +64,11 @@ public final class qb implements ca3 {
                 ga3Var.d = true;
                 return -1L;
             } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
-                trb.c(e);
+                vrb.c(e);
                 return 0L;
             }
         } catch (NoSuchAlgorithmException | NoSuchPaddingException e2) {
-            trb.c(e2);
+            vrb.c(e2);
             return 0L;
         }
     }

@@ -33,7 +33,7 @@ import java.util.LinkedList;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class jq4 {
     public static final vp4 p = new vp4();
@@ -45,7 +45,7 @@ public final class jq4 {
     public final int i;
     public Runnable j;
     public gh0 k;
-    public final ayb n;
+    public final cyb n;
     public final tm0 o;
     public final Rect c = new Rect();
     public final Rect d = new Rect();
@@ -69,11 +69,11 @@ public final class jq4 {
         r = Arrays.asList(valueOf2, valueOf3, valueOf4, valueOf8, valueOf5, valueOf6, valueOf7, valueOf9);
     }
 
-    public jq4(Context context, View view, int i, ayb aybVar, tm0 tm0Var) {
+    public jq4(Context context, View view, int i, cyb cybVar, tm0 tm0Var) {
         this.a = view;
         this.i = i;
         this.o = tm0Var;
-        this.n = aybVar;
+        this.n = cybVar;
         this.b = new hq4(this, context, view);
     }
 
@@ -146,14 +146,14 @@ public final class jq4 {
         textView.setFocusable(false);
         textView.setImportantForAccessibility(2);
         textView.setFocusableInTouchMode(false);
-        int i4 = eyb.c6;
-        ayb aybVar = this.n;
-        int u02 = eyb.u0(i4, aybVar);
+        int i4 = gyb.c6;
+        cyb cybVar = this.n;
+        int u02 = gyb.u0(i4, cybVar);
         int i5 = this.i;
         if (i5 == 0) {
-            i = eyb.d5;
-            u0 = eyb.u0(i, aybVar);
-            gzb.X(textView, i, aybVar);
+            i = gyb.d5;
+            u0 = gyb.u0(i, cybVar);
+            izb.X(textView, i, cybVar);
         } else {
             if (i5 == 2) {
                 textView.setTextColor(-328966);
@@ -164,7 +164,7 @@ public final class jq4 {
                     i3 = 12;
                 } else {
                     if (!z3) {
-                        linearLayout.setBackground(eyb.c0(u02, 2, -1));
+                        linearLayout.setBackground(gyb.c0(u02, 2, -1));
                         textView.setPaddingRelative(bm.M(11.0f), 0, 0, 0);
                         linearLayout.addView(textView, new LinearLayout.LayoutParams(-2, bm.M(z ? 42.0f : 48.0f)));
                         linearLayout.addView(new Space(context), new LinearLayout.LayoutParams(-1, 1, 1.0f));
@@ -172,23 +172,23 @@ public final class jq4 {
                         k.setScaleType(ImageView.ScaleType.CENTER);
                         if (i5 != 2) {
                             if (i < 0) {
-                                i = eyb.A6;
+                                i = gyb.A6;
                             }
-                            czb K = gzb.K(0.4f, i);
+                            ezb K = izb.K(0.4f, i);
                             PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
                             int i6 = K.a;
                             float f = K.d;
-                            int P = gzb.P(i6, -1, 2, f, aybVar);
+                            int P = izb.P(i6, -1, 2, f, cybVar);
                             PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(P, mode);
                             k.setColorFilter(porterDuffColorFilter);
                             imageView = k;
-                            gzb.N(imageView, 5, i6, -1, 2, f, aybVar, P, porterDuffColorFilter).h = mode;
+                            izb.N(imageView, 5, i6, -1, 2, f, cybVar, P, porterDuffColorFilter).h = mode;
                         } else {
                             imageView = k;
-                            imageView.setColorFilter(new PorterDuffColorFilter(eyb.p1(0.4f, i2), PorterDuff.Mode.SRC_IN));
+                            imageView.setColorFilter(new PorterDuffColorFilter(gyb.p1(0.4f, i2), PorterDuff.Mode.SRC_IN));
                         }
                         imageView.setVisibility(8);
-                        linearLayout.addView(imageView, j3f.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
+                        linearLayout.addView(imageView, l3f.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
                         if (menuItem != null) {
                             e(linearLayout, menuItem, this.j != null);
                         }
@@ -197,7 +197,7 @@ public final class jq4 {
                     i3 = 0;
                 }
                 int i7 = !z3 ? 12 : 0;
-                linearLayout.setBackground(eyb.X(u02, i3, i7, i7, !z2 ? 12 : 0));
+                linearLayout.setBackground(gyb.X(u02, i3, i7, i7, !z2 ? 12 : 0));
                 textView.setPaddingRelative(bm.M(11.0f), 0, 0, 0);
                 linearLayout.addView(textView, new LinearLayout.LayoutParams(-2, bm.M(z ? 42.0f : 48.0f)));
                 linearLayout.addView(new Space(context), new LinearLayout.LayoutParams(-1, 1, 1.0f));
@@ -206,17 +206,17 @@ public final class jq4 {
                 if (i5 != 2) {
                 }
                 imageView.setVisibility(8);
-                linearLayout.addView(imageView, j3f.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
+                linearLayout.addView(imageView, l3f.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
                 if (menuItem != null) {
                 }
                 return linearLayout;
             }
             if (i5 == 1) {
-                i = eyb.A6;
-                u0 = eyb.u0(i, aybVar);
-                gzb.X(textView, i, aybVar);
+                i = gyb.A6;
+                u0 = gyb.u0(i, cybVar);
+                izb.X(textView, i, cybVar);
             } else {
-                u0 = eyb.u0(eyb.A6, aybVar);
+                u0 = gyb.u0(gyb.A6, cybVar);
                 i = -1;
             }
         }
@@ -225,7 +225,7 @@ public final class jq4 {
         }
         if (!z3) {
         }
-        linearLayout.setBackground(eyb.X(u02, i3, i7, i7, !z2 ? 12 : 0));
+        linearLayout.setBackground(gyb.X(u02, i3, i7, i7, !z2 ? 12 : 0));
         textView.setPaddingRelative(bm.M(11.0f), 0, 0, 0);
         linearLayout.addView(textView, new LinearLayout.LayoutParams(-2, bm.M(z ? 42.0f : 48.0f)));
         linearLayout.addView(new Space(context), new LinearLayout.LayoutParams(-1, 1, 1.0f));
@@ -234,7 +234,7 @@ public final class jq4 {
         if (i5 != 2) {
         }
         imageView.setVisibility(8);
-        linearLayout.addView(imageView, j3f.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
+        linearLayout.addView(imageView, l3f.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
         if (menuItem != null) {
         }
         return linearLayout;
@@ -291,9 +291,9 @@ public final class jq4 {
         hq4Var.J = null;
         hq4Var.N = false;
         hq4Var.n();
-        syb sybVar = hq4Var.g;
-        sybVar.removeAllViews();
-        sybVar.setPaddingRelative(0, 0, 0, 0);
+        uyb uybVar = hq4Var.g;
+        uybVar.removeAllViews();
+        uybVar.setPaddingRelative(0, 0, 0, 0);
         fq4 fq4Var = hq4Var.h;
         ArrayAdapter arrayAdapter = (ArrayAdapter) fq4Var.getAdapter();
         arrayAdapter.clear();
@@ -334,7 +334,7 @@ public final class jq4 {
                 }
                 b.setTag(menuItem3);
                 b.setOnClickListener(hq4Var.L);
-                sybVar.addView(b);
+                uybVar.addView(b);
                 ViewGroup.LayoutParams layoutParams = b.getLayoutParams();
                 layoutParams.width = min2;
                 b.setLayoutParams(layoutParams);
@@ -350,10 +350,10 @@ public final class jq4 {
             i = 0;
         } else {
             i = 0;
-            sybVar.setPaddingRelative(0, 0, size2.getWidth(), 0);
+            uybVar.setPaddingRelative(0, 0, size2.getWidth(), 0);
         }
-        sybVar.measure(i, i);
-        hq4Var.J = new Size(sybVar.getMeasuredWidth(), sybVar.getMeasuredHeight());
+        uybVar.measure(i, i);
+        hq4Var.J = new Size(uybVar.getMeasuredWidth(), uybVar.getMeasuredHeight());
         if (!linkedList.isEmpty()) {
             ArrayAdapter arrayAdapter2 = (ArrayAdapter) fq4Var.getAdapter();
             arrayAdapter2.clear();
@@ -361,7 +361,7 @@ public final class jq4 {
                 Collections.sort(linkedList, new v23((byte) 19));
             }
             int size3 = linkedList.size();
-            boolean N3 = mj7.s1(glc.t0).N3();
+            boolean N3 = oj7.s1(ilc.t0).N3();
             int i6 = 0;
             while (i6 < size3) {
                 MenuItem menuItem4 = (MenuItem) linkedList.get(i6);

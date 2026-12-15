@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class e84 implements jm7 {
+public final class e84 implements lm7 {
     public static final is4 g;
     public static final is4 h;
     public final String a;
@@ -17,10 +17,10 @@ public final class e84 implements jm7 {
 
     static {
         hs4 hs4Var = new hs4();
-        hs4Var.s = um7.n("application/id3");
+        hs4Var.s = wm7.n("application/id3");
         g = new is4(hs4Var);
         hs4 hs4Var2 = new hs4();
-        hs4Var2.s = um7.n("application/x-scte35");
+        hs4Var2.s = wm7.n("application/x-scte35");
         h = new is4(hs4Var2);
     }
 
@@ -32,7 +32,7 @@ public final class e84 implements jm7 {
         this.e = bArr;
     }
 
-    @Override // jm7
+    @Override // lm7
     public final is4 a() {
         String str = this.a;
         str.getClass();
@@ -47,7 +47,7 @@ public final class e84 implements jm7 {
         }
     }
 
-    @Override // jm7
+    @Override // lm7
     public final byte[] c() {
         if (a() != null) {
             return this.e;
@@ -85,7 +85,7 @@ public final class e84 implements jm7 {
         return "EMSG: scheme=" + this.a + ", id=" + this.d + ", durationMs=" + this.c + ", value=" + this.b;
     }
 
-    @Override // jm7
-    public final void b(rz6 rz6Var) {
+    @Override // lm7
+    public final void b(tz6 tz6Var) {
     }
 }

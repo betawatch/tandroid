@@ -1,55 +1,16 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class t1c extends vb9 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+public final class t1c implements lq4 {
+    public final Throwable a;
 
-    static {
-        String str = pmc.a;
-        d = "1";
-        e = "2";
+    public t1c(Throwable th) {
+        this.a = th;
     }
 
-    public t1c() {
-        this.b = false;
-        this.c = false;
-    }
-
-    @Override // vb9
-    public final boolean b() {
-        return this.b;
-    }
-
-    @Override // vb9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(vb9.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof t1c)) {
-            return false;
-        }
-        t1c t1cVar = (t1c) obj;
-        return this.c == t1cVar.c && this.b == t1cVar.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public t1c(boolean z) {
-        this.b = true;
-        this.c = z;
+    @Override // lq4
+    public final Object c(Object obj, qz2 qz2Var) {
+        throw this.a;
     }
 }

@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.ImageView;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y6 implements View.OnKeyListener {
     public final /* synthetic */ byte a;
@@ -57,20 +57,20 @@ public final /* synthetic */ class y6 implements View.OnKeyListener {
                 }
                 break;
             case 4:
-                s98 s98Var = (s98) obj;
-                if (i == 67 && s98Var.Z[2].length() == 0) {
-                    s98Var.Z[1].requestFocus();
-                    EditTextBoldCursor editTextBoldCursor3 = s98Var.Z[1];
+                u98 u98Var = (u98) obj;
+                if (i == 67 && u98Var.Z[2].length() == 0) {
+                    u98Var.Z[1].requestFocus();
+                    EditTextBoldCursor editTextBoldCursor3 = u98Var.Z[1];
                     editTextBoldCursor3.setSelection(editTextBoldCursor3.length());
-                    s98Var.Z[1].dispatchKeyEvent(keyEvent);
+                    u98Var.Z[1].dispatchKeyEvent(keyEvent);
                     break;
                 }
                 break;
             default:
-                oq8 oq8Var = (oq8) obj;
+                qq8 qq8Var = (qq8) obj;
                 EditTextBoldCursor editTextBoldCursor4 = (EditTextBoldCursor) view;
                 if (i == 67 && keyEvent.getAction() == 0 && editTextBoldCursor4.length() == 0) {
-                    ImageView imageView2 = oq8Var.f;
+                    ImageView imageView2 = qq8Var.f;
                     if (imageView2 != null) {
                         imageView2.callOnClick();
                     }

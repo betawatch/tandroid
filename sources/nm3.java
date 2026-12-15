@@ -4,11 +4,11 @@ import android.content.Context;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class nm3 extends FrameLayout {
     public static final /* synthetic */ int M = 0;
-    public if9 E;
+    public kf9 E;
     public boolean F;
     public el3 G;
     public ym3 H;
@@ -20,11 +20,11 @@ public final class nm3 extends FrameLayout {
     public kq b;
     public pk3 c;
     public tk3 d;
-    public z06 e;
+    public b16 e;
     public mm3 f;
     public int h;
     public sk3 n;
-    public l27 r;
+    public n27 r;
     public int s;
     public byte w;
     public ro4 x;
@@ -74,7 +74,7 @@ public final class nm3 extends FrameLayout {
 
     @Override // android.view.View
     public void setTranslationX(float f) {
-        m45 m45Var;
+        o45 o45Var;
         nm3 nm3Var;
         if (getTranslationX() != f) {
             super.setTranslationX(f);
@@ -82,17 +82,17 @@ public final class nm3 extends FrameLayout {
             if (om3Var.j3 && (nm3Var = om3Var.f0[0]) == this) {
                 om3Var.A0.j(Math.abs(nm3Var.getTranslationX()) / om3Var.f0[0].getMeasuredWidth(), om3Var.f0[1].h);
             }
-            m45Var = ((e) om3Var).glassEngine;
-            m45Var.g();
+            o45Var = ((e) om3Var).glassEngine;
+            o45Var.g();
         }
     }
 
     @Override // android.view.View
     public void setTranslationY(float f) {
-        m45 m45Var;
+        o45 o45Var;
         if (getTranslationY() != f) {
-            m45Var = ((e) this.L).glassEngine;
-            m45Var.g();
+            o45Var = ((e) this.L).glassEngine;
+            o45Var.g();
         }
         super.setTranslationY(f);
     }

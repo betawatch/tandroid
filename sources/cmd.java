@@ -1,80 +1,55 @@
 // default package
 
-import java.util.ListIterator;
+import android.content.Context;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class cmd extends dkc implements ListIterator {
-    public final int b;
-    public int c;
-    public final vmd d;
+public final /* synthetic */ class cmd implements Continuation, se6, et2, ixe {
+    public static final /* synthetic */ cmd b = new cmd(0);
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cmd(vmd vmdVar, int i) {
-        super((byte) 5);
-        int size = vmdVar.size();
-        if (i < 0 || i > size) {
-            wu3.g(jkf.c(i, size, "index"));
-            throw null;
+    public /* synthetic */ cmd(byte b2) {
+        this.a = b2;
+    }
+
+    @Override // et2
+    public final Object H(mo2 mo2Var) {
+        switch (this.a) {
+            case 2:
+                synchronized (ttf.class) {
+                    ttf.a(new esf());
+                }
+                return new yle();
+            default:
+                return new ysa((Context) mo2Var.a(Context.class));
         }
-        this.b = size;
-        this.c = i;
-        this.d = vmdVar;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    @Override // ixe
+    public final byte[] a(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // se6
+    public final void b(Object obj) {
+        ((p65) obj).getClass();
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            h95.p();
-            return null;
+    @Override // com.google.android.gms.tasks.Continuation
+    public final /* synthetic */ Object then(Task task) {
+        if (task.isSuccessful()) {
+            return (Bundle) task.getResult();
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            h95.p();
-            return null;
+        if (Log.isLoggable("Rpc", 3)) {
+            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
     }
 }

@@ -1,108 +1,267 @@
 // default package
 
-import java.io.ByteArrayInputStream;
+import j$.util.DesugarTimeZone;
+import java.io.BufferedWriter;
 import java.io.Closeable;
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.net.ServerSocket;
-import java.net.Socket;
-import java.net.URLDecoder;
-import java.nio.charset.Charset;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.io.PrintWriter;
+import java.io.Writer;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
 import java.util.logging.Level;
-import java.util.logging.Logger;
-import java.util.regex.Pattern;
+import java.util.zip.GZIPOutputStream;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class cr7 {
-    public static final Logger d;
-    public volatile ServerSocket a;
-    public Thread b;
-    public jj2 c;
+public final class cr7 implements Closeable {
+    public final int a;
+    public final String b;
+    public final InputStream c;
+    public final long d;
+    public final m02 e = new m02(this, (byte) 1);
+    public final HashMap f = new HashMap();
+    public int h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    static {
-        Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
-        Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
-        Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
-        d = Logger.getLogger(cr7.class.getName());
+    public cr7(int i, String str, InputStream inputStream, long j) {
+        this.a = i;
+        this.b = str;
+        this.c = inputStream;
+        this.d = j;
+        this.n = j < 0;
+        this.s = true;
     }
 
-    public static String a(String str) {
-        try {
-            return URLDecoder.decode(str, "UTF8");
-        } catch (UnsupportedEncodingException e) {
-            d.log(Level.WARNING, "Encoding not supported, ignored", (Throwable) e);
-            return null;
+    public static void c(PrintWriter printWriter, String str, String str2) {
+        printWriter.append((CharSequence) str).append(": ").append((CharSequence) str2).append("\r\n");
+    }
+
+    public final String a(String str) {
+        return (String) this.f.get(str.toLowerCase());
+    }
+
+    public final boolean b() {
+        return "close".equals(a("connection"));
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        InputStream inputStream = this.c;
+        if (inputStream != null) {
+            inputStream.close();
         }
     }
 
-    public static ar7 b(int i, String str, String str2) {
-        byte[] bArr;
-        vq7 vq7Var = new vq7(str);
-        if (str2 == null) {
-            return new ar7(i, str, new ByteArrayInputStream(new byte[0]), 0L);
-        }
-        String str3 = vq7Var.b;
+    public final void d(OutputStream outputStream) {
+        int i;
+        String str = this.b;
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("E, d MMM yyyy HH:mm:ss 'GMT'", Locale.US);
+        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("GMT"));
+        int i2 = this.a;
         try {
-            if (!Charset.forName(str3 == null ? "US-ASCII" : str3).newEncoder().canEncode(str2) && str3 == null) {
-                vq7Var = new vq7(str + "; charset=UTF-8");
+            if (i2 == 0) {
+                throw new Error("sendResponse(): Status can't be null.");
             }
-            String str4 = vq7Var.b;
-            bArr = str2.getBytes(str4 != null ? str4 : "US-ASCII");
-        } catch (UnsupportedEncodingException e) {
-            d.log(Level.SEVERE, "encoding problem, responding nothing", (Throwable) e);
-            bArr = new byte[0];
-        }
-        return new ar7(i, vq7Var.a, new ByteArrayInputStream(bArr), bArr.length);
-    }
-
-    public static final void c(Object obj) {
-        if (obj != null) {
-            try {
-                if (obj instanceof Closeable) {
-                    ((Closeable) obj).close();
-                } else if (obj instanceof Socket) {
-                    ((Socket) obj).close();
+            String str2 = new xq7(str).b;
+            if (str2 == null) {
+                str2 = "US-ASCII";
+            }
+            PrintWriter printWriter = new PrintWriter((Writer) new BufferedWriter(new OutputStreamWriter(outputStream, str2)), false);
+            PrintWriter append = printWriter.append("HTTP/1.1 ");
+            StringBuilder sb = new StringBuilder("");
+            switch (i2) {
+                case 1:
+                    i = 101;
+                    break;
+                case 2:
+                    i = uv7.d3;
+                    break;
+                case 3:
+                    i = uv7.e3;
+                    break;
+                case 4:
+                    i = uv7.f3;
+                    break;
+                case 5:
+                    i = uv7.h3;
+                    break;
+                case 6:
+                    i = uv7.j3;
+                    break;
+                case 7:
+                    i = uv7.k3;
+                    break;
+                case 8:
+                    i = uv7.X4;
+                    break;
+                case 9:
+                    i = uv7.Y4;
+                    break;
+                case 10:
+                    i = uv7.Z4;
+                    break;
+                case 11:
+                    i = uv7.a5;
+                    break;
+                case 12:
+                    i = uv7.d5;
+                    break;
+                case 13:
+                    i = 400;
+                    break;
+                case 14:
+                    i = 401;
+                    break;
+                case 15:
+                    i = 403;
+                    break;
+                case 16:
+                    i = 404;
+                    break;
+                case 17:
+                    i = 405;
+                    break;
+                case 18:
+                    i = 406;
+                    break;
+                case 19:
+                    i = 408;
+                    break;
+                case 20:
+                    i = 409;
+                    break;
+                case 21:
+                    i = 410;
+                    break;
+                case 22:
+                    i = 411;
+                    break;
+                case 23:
+                    i = 412;
+                    break;
+                case 24:
+                    i = 413;
+                    break;
+                case 25:
+                    i = 415;
+                    break;
+                case 26:
+                    i = 416;
+                    break;
+                case 27:
+                    i = 417;
+                    break;
+                case 28:
+                    i = 429;
+                    break;
+                case 29:
+                    i = 500;
+                    break;
+                case uv7.S /* 30 */:
+                    i = 501;
+                    break;
+                case 31:
+                    i = 503;
+                    break;
+                case 32:
+                    i = 505;
+                    break;
+                default:
+                    throw null;
+            }
+            sb.append(i);
+            sb.append(" ");
+            sb.append(g37.b(i2));
+            append.append(sb.toString()).append(" \r\n");
+            if (str != null) {
+                c(printWriter, "Content-Type", str);
+            }
+            if (a("date") == null) {
+                c(printWriter, "Date", simpleDateFormat.format(new Date()));
+            }
+            for (Map.Entry entry : this.e.entrySet()) {
+                c(printWriter, (String) entry.getKey(), (String) entry.getValue());
+            }
+            if (a("connection") == null) {
+                c(printWriter, "Connection", this.s ? "keep-alive" : "close");
+            }
+            if (a("content-length") != null) {
+                this.r = false;
+            }
+            if (this.r) {
+                c(printWriter, "Content-Encoding", "gzip");
+                this.n = true;
+            }
+            InputStream inputStream = this.c;
+            long j = inputStream != null ? this.d : 0L;
+            if (this.h != 5 && this.n) {
+                c(printWriter, "Transfer-Encoding", "chunked");
+            } else if (!this.r) {
+                j = f(printWriter, j);
+            }
+            printWriter.append("\r\n");
+            printWriter.flush();
+            if (this.h != 5 && this.n) {
+                br7 br7Var = new br7(outputStream);
+                if (this.r) {
+                    GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(br7Var);
+                    e(gZIPOutputStream, -1L);
+                    gZIPOutputStream.finish();
                 } else {
-                    if (!(obj instanceof ServerSocket)) {
-                        throw new IllegalArgumentException("Unknown object to close");
-                    }
-                    ((ServerSocket) obj).close();
+                    e(br7Var, -1L);
                 }
-            } catch (IOException e) {
-                d.log(Level.SEVERE, "Could not close", (Throwable) e);
+                br7Var.a();
+            } else if (this.r) {
+                GZIPOutputStream gZIPOutputStream2 = new GZIPOutputStream(outputStream);
+                e(gZIPOutputStream2, -1L);
+                gZIPOutputStream2.finish();
+            } else {
+                e(outputStream, j);
+            }
+            outputStream.flush();
+            er7.c(inputStream);
+        } catch (IOException e) {
+            er7.d.log(Level.SEVERE, "Could not send response to the client", (Throwable) e);
+        }
+    }
+
+    public final void e(OutputStream outputStream, long j) {
+        byte[] bArr = new byte[TLObject.FLAG_14];
+        boolean z = j == -1;
+        while (true) {
+            if (j <= 0 && !z) {
+                return;
+            }
+            int read = this.c.read(bArr, 0, (int) (z ? 16384L : Math.min(j, 16384L)));
+            if (read <= 0) {
+                return;
+            }
+            outputStream.write(bArr, 0, read);
+            if (!z) {
+                j -= read;
             }
         }
     }
 
-    public static boolean f(ar7 ar7Var) {
-        String str = ar7Var.b;
-        if (str != null) {
-            return str.toLowerCase().contains("text/") || str.toLowerCase().contains("/json");
-        }
-        return false;
-    }
-
-    public abstract ar7 d(yq7 yq7Var);
-
-    public final void e() {
-        this.a = new ServerSocket();
-        this.a.setReuseAddress(true);
-        q6 q6Var = new q6(this);
-        Thread thread = new Thread(q6Var);
-        this.b = thread;
-        thread.setDaemon(true);
-        this.b.setName("NanoHttpd Main Listener");
-        this.b.start();
-        while (!q6Var.b && ((IOException) q6Var.c) == null) {
+    public final long f(PrintWriter printWriter, long j) {
+        String a = a("content-length");
+        if (a != null) {
             try {
-                Thread.sleep(10L);
-            } catch (Throwable unused) {
+                j = Long.parseLong(a);
+            } catch (NumberFormatException unused) {
+                er7.d.severe("content-length was no number ".concat(a));
             }
         }
-        IOException iOException = (IOException) q6Var.c;
-        if (iOException != null) {
-            throw iOException;
-        }
+        printWriter.print("Content-Length: " + j + "\r\n");
+        return j;
     }
 }

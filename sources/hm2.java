@@ -7,9 +7,9 @@ import java.util.EnumMap;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class hm2 implements ned {
+public final class hm2 implements ped {
     static {
         Pattern.compile("[0-9]+");
     }
@@ -31,9 +31,9 @@ public final class hm2 implements ned {
     }
 
     public static boolean[] b(int i, ArrayList arrayList) {
-        int i2 = i % sv7.n1;
+        int i2 = i % uv7.n1;
         if (i2 < 0) {
-            hi6.j("Unable to compute a valid input checksum");
+            ji6.j("Unable to compute a valid input checksum");
             return null;
         }
         int[][] iArr = m93.a;
@@ -95,7 +95,7 @@ public final class hm2 implements ned {
     
         if (r6 == 3) goto L170;
      */
-    @Override // ned
+    @Override // ped
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -113,7 +113,7 @@ public final class hm2 implements ned {
         boolean z;
         Object obj = null;
         if (str.isEmpty()) {
-            hi6.j("Found empty contents");
+            ji6.j("Found empty contents");
             return null;
         }
         Set singleton = Collections.singleton(kg0.b);
@@ -138,14 +138,14 @@ public final class hm2 implements ned {
                     }
                     z = -1;
                     break;
-                case sv7.C0 /* 66 */:
+                case uv7.C0 /* 66 */:
                     if (obj2.equals("B")) {
                         z = true;
                         break;
                     }
                     z = -1;
                     break;
-                case sv7.D0 /* 67 */:
+                case uv7.D0 /* 67 */:
                     if (obj2.equals("C")) {
                         z = 2;
                         break;
@@ -167,7 +167,7 @@ public final class hm2 implements ned {
                     i = 99;
                     break;
                 default:
-                    hi6.j("Unsupported code set hint: ".concat(obj2));
+                    ji6.j("Unsupported code set hint: ".concat(obj2));
                     return null;
             }
         } else {
@@ -177,35 +177,35 @@ public final class hm2 implements ned {
         for (int i12 = 0; i12 < length; i12++) {
             char charAt = str.charAt(i12);
             switch (charAt) {
-                case sv7.P3 /* 241 */:
-                case sv7.Q3 /* 242 */:
-                case sv7.R3 /* 243 */:
-                case sv7.S3 /* 244 */:
+                case uv7.P3 /* 241 */:
+                case uv7.Q3 /* 242 */:
+                case uv7.R3 /* 243 */:
+                case uv7.S3 /* 244 */:
                     break;
                 default:
                     if (charAt > 127) {
-                        hi6.j(qs9.j(charAt, "Bad character in input: ASCII value="));
+                        ji6.j(ss9.j(charAt, "Bad character in input: ASCII value="));
                         return null;
                     }
                     break;
             }
             switch (i) {
-                case sv7.j1 /* 99 */:
+                case uv7.j1 /* 99 */:
                     if (charAt < '0' || ((charAt > '9' && charAt <= 127) || charAt == 242 || charAt == 243 || charAt == 244)) {
-                        hi6.j(qs9.j(charAt, "Bad character in input for forced code set C: ASCII value="));
+                        ji6.j(ss9.j(charAt, "Bad character in input for forced code set C: ASCII value="));
                         return null;
                     }
                     break;
                     break;
-                case sv7.k1 /* 100 */:
+                case uv7.k1 /* 100 */:
                     if (charAt < ' ') {
-                        hi6.j(qs9.j(charAt, "Bad character in input for forced code set B: ASCII value="));
+                        ji6.j(ss9.j(charAt, "Bad character in input for forced code set B: ASCII value="));
                         return null;
                     }
                     break;
                 case 101:
                     if (charAt > '_' && charAt <= 127) {
-                        hi6.j(qs9.j(charAt, "Bad character in input for forced code set A: ASCII value="));
+                        ji6.j(ss9.j(charAt, "Bad character in input for forced code set A: ASCII value="));
                         return null;
                     }
                     break;
@@ -228,8 +228,8 @@ public final class hm2 implements ned {
             i2 = 0;
             int i13 = 4;
             while (i10 < length2) {
-                int i14 = ((int[][]) vj2Var.c)[dt8.F(i13)][i10];
-                int F = dt8.F(i14);
+                int i14 = ((int[][]) vj2Var.c)[ft8.F(i13)][i10];
+                int F = ft8.F(i14);
                 if (F == 0) {
                     vj2.b(arrayList, i10 == 0 ? 103 : 101, iArr2, iArr3, i10);
                     i7 = 1;
@@ -247,16 +247,16 @@ public final class hm2 implements ned {
                 }
                 if (i7 != 3) {
                     switch (str.charAt(i10)) {
-                        case sv7.P3 /* 241 */:
+                        case uv7.P3 /* 241 */:
                             i8 = 102;
                             break;
-                        case sv7.Q3 /* 242 */:
+                        case uv7.Q3 /* 242 */:
                             i8 = 97;
                             break;
-                        case sv7.R3 /* 243 */:
+                        case uv7.R3 /* 243 */:
                             i8 = 96;
                             break;
-                        case sv7.S3 /* 244 */:
+                        case uv7.S3 /* 244 */:
                             if ((i7 != 1 || i14 == 4) && (i7 != 2 || i14 != 4)) {
                                 i8 = 100;
                                 break;
@@ -273,7 +273,7 @@ public final class hm2 implements ned {
                     }
                     vj2.b(arrayList, i8, iArr2, iArr3, i10);
                 } else if (str.charAt(i10) == 241) {
-                    vj2.b(arrayList, sv7.m1, iArr2, iArr3, i10);
+                    vj2.b(arrayList, uv7.m1, iArr2, iArr3, i10);
                 } else {
                     vj2.b(arrayList, Integer.parseInt(str.substring(i10, i10 + 2)), iArr2, iArr3, i10);
                     int i15 = i10 + 1;
@@ -351,19 +351,19 @@ public final class hm2 implements ned {
                 }
                 if (i4 == i19) {
                     switch (str.charAt(i17)) {
-                        case sv7.P3 /* 241 */:
+                        case uv7.P3 /* 241 */:
                             c2 = ' ';
-                            i6 = sv7.m1;
+                            i6 = uv7.m1;
                             break;
-                        case sv7.Q3 /* 242 */:
+                        case uv7.Q3 /* 242 */:
                             c2 = ' ';
                             i6 = 97;
                             break;
-                        case sv7.R3 /* 243 */:
+                        case uv7.R3 /* 243 */:
                             c2 = ' ';
                             i6 = i3;
                             break;
-                        case sv7.S3 /* 244 */:
+                        case uv7.S3 /* 244 */:
                             c2 = ' ';
                             if (i19 == 101) {
                                 i6 = 101;
@@ -377,7 +377,7 @@ public final class hm2 implements ned {
                                 if (i19 != 101) {
                                     int i22 = i17 + 1;
                                     if (i22 == length3) {
-                                        hi6.j("Bad number of characters for digit only encoding.");
+                                        ji6.j("Bad number of characters for digit only encoding.");
                                         return null;
                                     }
                                     i6 = Integer.parseInt(str.substring(i17, i17 + 2));

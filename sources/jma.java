@@ -1,60 +1,177 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class jma extends kma {
-    public final cma f;
-    public final float g;
-    public final float h;
-    public final /* synthetic */ lma i;
+public final class jma extends mma {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ nma g;
 
-    public jma(lma lmaVar, cma cmaVar, boolean z, boolean z2) {
-        this.i = lmaVar;
-        this.b = false;
-        this.f = cmaVar;
-        this.g = z ? -1.0f : 1.0f;
-        this.h = z2 ? -1.0f : 1.0f;
-        a();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jma(nma nmaVar, byte b, boolean z) {
+        super(0);
+        this.f = b;
+        this.g = nmaVar;
     }
 
-    @Override // kma
+    @Override // mma
     public final void a() {
-        cma cmaVar = this.f;
-        if (cmaVar != null) {
-            float f = (this.g * cmaVar.d) + cmaVar.b;
-            float f2 = (this.h * cmaVar.e) + cmaVar.c;
-            lma lmaVar = this.i;
-            lmaVar.c(f, f2, true);
-            float[] fArr = lmaVar.p;
-            float f3 = fArr[0];
-            float f4 = fArr[1];
-            this.d = f3;
-            this.e = f4;
+        byte b = this.f;
+        nma nmaVar = this.g;
+        switch (b) {
+            case 0:
+                ema emaVar = nmaVar.h;
+                double atan2 = Math.atan2(emaVar.c - emaVar.j, emaVar.b - emaVar.i) + 3.141592653589793d;
+                ema emaVar2 = nmaVar.h;
+                double d = emaVar2.k / 5.5f;
+                float cos = emaVar2.b + ((float) (Math.cos(atan2) * d));
+                float sin = nmaVar.h.c + ((float) (Math.sin(atan2) * d));
+                this.d = cos;
+                this.e = sin;
+                break;
+            case 1:
+                ema emaVar3 = nmaVar.h;
+                float f = emaVar3.b + emaVar3.d;
+                float f2 = emaVar3.c;
+                this.d = f;
+                this.e = f2;
+                break;
+            case 2:
+                ema emaVar4 = nmaVar.h;
+                float min = Math.min(emaVar4.d, emaVar4.e);
+                ema emaVar5 = nmaVar.h;
+                float f3 = (0.95105654f * min) + emaVar5.b;
+                float f4 = ((-0.309017f) * min) + emaVar5.c;
+                this.d = f3;
+                this.e = f4;
+                break;
+            case 3:
+                ema emaVar6 = nmaVar.h;
+                float f5 = emaVar6.b;
+                float abs = emaVar6.c - Math.abs(emaVar6.e);
+                this.d = f5;
+                this.e = abs;
+                break;
+            case 4:
+                ema emaVar7 = nmaVar.h;
+                float f6 = emaVar7.i;
+                float f7 = emaVar7.j;
+                emaVar7.i = f6;
+                emaVar7.j = f7;
+                this.d = f6;
+                this.e = f7;
+                break;
+            default:
+                ema emaVar8 = nmaVar.h;
+                this.d = emaVar8.b;
+                this.e = emaVar8.c;
+                break;
         }
     }
 
-    @Override // kma
+    @Override // mma
     public final void b(float f, float f2) {
+        byte b = this.f;
+        int i = 0;
+        nma nmaVar = this.g;
+        switch (b) {
+            case 0:
+                ema emaVar = nmaVar.h;
+                double atan2 = Math.atan2(emaVar.c - emaVar.j, emaVar.b - emaVar.i) + 1.5707963267948966d;
+                ema emaVar2 = nmaVar.h;
+                float a = (p4f.a(emaVar2.b, emaVar2.c, emaVar2.i, emaVar2.j) * 5.5f) / 2.0f;
+                ema emaVar3 = nmaVar.h;
+                float f3 = emaVar3.b;
+                float f4 = emaVar3.c;
+                nmaVar.getClass();
+                emaVar3.k = Math.min(a, Math.max(100.0f, (-((float) ((Math.cos(atan2) * (f4 - f2)) - (Math.sin(atan2) * (f3 - f))))) * 5.5f));
+                a();
+                return;
+            case 1:
+                this.d = f;
+                this.e = f2;
+                ema emaVar4 = nmaVar.h;
+                float a2 = p4f.a(emaVar4.b, emaVar4.c, f, f2);
+                emaVar4.e = a2;
+                emaVar4.d = a2;
+                return;
+            case 2:
+                ema emaVar5 = nmaVar.h;
+                float a3 = p4f.a(emaVar5.b, emaVar5.c, f, f2);
+                emaVar5.e = a3;
+                emaVar5.d = a3;
+                nmaVar.h.h = (float) ((((float) Math.atan2(r0.c - f2, f - r0.b)) - 0.3141592653589793d) + r0.h);
+                a();
+                return;
+            case 3:
+                nmaVar.h.h = (float) ((((float) Math.atan2(r12.c - f2, f - r12.b)) - 1.5707963267948966d) + r12.h);
+                while (i < nmaVar.m.size()) {
+                    mma mmaVar = (mma) nmaVar.m.get(i);
+                    if (mmaVar instanceof lma) {
+                        mmaVar.a();
+                    }
+                    i++;
+                }
+                return;
+            case 4:
+                ema emaVar6 = nmaVar.h;
+                emaVar6.i = f;
+                emaVar6.j = f2;
+                this.d = f;
+                this.e = f2;
+                float f5 = emaVar6.c;
+                float f6 = emaVar6.e;
+                float f7 = f5 - f6;
+                if (f2 > f7 && f2 < f5 + f6) {
+                    float f8 = emaVar6.b;
+                    if (f <= f8) {
+                        float f9 = f8 - emaVar6.d;
+                        if (f > f9) {
+                            this.d = f9;
+                            f = f9;
+                        }
+                    }
+                    if (f > f5) {
+                        float f10 = f8 + emaVar6.d;
+                        if (f < f10) {
+                            this.d = f10;
+                            f = f10;
+                        }
+                    }
+                }
+                float f11 = emaVar6.b;
+                float f12 = emaVar6.d;
+                if (f > f11 - f12 && f < f11 + f12) {
+                    if (f2 <= f5 && f2 > f7) {
+                        this.e = f7;
+                        f2 = f7;
+                    } else if (f2 > f5) {
+                        float f13 = f5 + f6;
+                        if (f2 < f13) {
+                            this.e = f13;
+                            f2 = f13;
+                        }
+                    }
+                }
+                emaVar6.i = f;
+                emaVar6.j = f2;
+                return;
+        }
+        while (i < nmaVar.m.size()) {
+            mma mmaVar2 = (mma) nmaVar.m.get(i);
+            if (mmaVar2 != this) {
+                mmaVar2.a();
+            }
+            i++;
+        }
+        ema emaVar7 = nmaVar.h;
+        emaVar7.b = f;
+        emaVar7.c = f2;
         this.d = f;
         this.e = f2;
-        cma cmaVar = this.f;
-        float f3 = ((-this.g) * cmaVar.d) + cmaVar.b;
-        float f4 = ((-this.h) * cmaVar.e) + cmaVar.c;
-        lma lmaVar = this.i;
-        lmaVar.c(f, f2, false);
-        lmaVar.c(f3, f4, true);
-        float[] fArr = lmaVar.p;
-        float f5 = fArr[0];
-        float f6 = fArr[1];
-        double atan2 = (3.141592653589793d - Math.atan2(f2 - f6, f - f5)) - cmaVar.h;
-        double cos = Math.cos(atan2) * n4f.a(f, f2, f5, f6);
-        double sin = Math.sin(atan2) * n4f.a(f, f2, f5, f6);
-        cmaVar.d = ((float) Math.abs(cos)) / 2.0f;
-        cmaVar.e = ((float) Math.abs(sin)) / 2.0f;
-        cmaVar.b = (f + f5) / 2.0f;
-        cmaVar.c = (f2 + f6) / 2.0f;
-        for (int i = 0; i < lmaVar.m.size(); i++) {
-            ((kma) lmaVar.m.get(i)).a();
-        }
+    }
+
+    public /* synthetic */ jma(nma nmaVar, byte b) {
+        this.f = b;
+        this.g = nmaVar;
     }
 }

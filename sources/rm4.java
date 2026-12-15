@@ -26,18 +26,18 @@ import java.util.regex.Pattern;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class rm4 implements sm4 {
     public static final Object l = new Object();
     public final jm4 a;
     public final pm4 b;
     public final rq4 c;
-    public final dnc d;
-    public final y86 e;
+    public final gnc d;
+    public final a96 e;
     public final Object f;
     public final ExecutorService g;
-    public final oha h;
+    public final qha h;
     public String i;
     public final HashSet j;
     public final ArrayList k;
@@ -46,36 +46,36 @@ public final class rm4 implements sm4 {
         new AtomicInteger(1);
     }
 
-    public rm4(jm4 jm4Var, b69 b69Var, ExecutorService executorService, oha ohaVar) {
+    public rm4(jm4 jm4Var, d69 d69Var, ExecutorService executorService, qha qhaVar) {
         jm4Var.a();
-        pm4 pm4Var = new pm4(jm4Var.a, b69Var);
+        pm4 pm4Var = new pm4(jm4Var.a, d69Var);
         rq4 rq4Var = new rq4(jm4Var);
-        wle wleVar = wle.E;
-        if (wleVar == null) {
-            wleVar = new wle();
-            wle.E = wleVar;
+        yle yleVar = yle.E;
+        if (yleVar == null) {
+            yleVar = new yle();
+            yle.E = yleVar;
         }
-        dnc dncVar = dnc.c;
-        if (dncVar == null) {
-            dncVar = new dnc(wleVar);
-            dnc.c = dncVar;
+        gnc gncVar = gnc.c;
+        if (gncVar == null) {
+            gncVar = new gnc(yleVar);
+            gnc.c = gncVar;
         }
-        y86 y86Var = new y86(new dt2(jm4Var, (byte) 2));
+        a96 a96Var = new a96(new dt2(jm4Var, (byte) 2));
         this.f = new Object();
         this.j = new HashSet();
         this.k = new ArrayList();
         this.a = jm4Var;
         this.b = pm4Var;
         this.c = rq4Var;
-        this.d = dncVar;
-        this.e = y86Var;
+        this.d = gncVar;
+        this.e = a96Var;
         this.g = executorService;
-        this.h = ohaVar;
+        this.h = qhaVar;
     }
 
-    public final void a(jab jabVar) {
+    public final void a(lab labVar) {
         synchronized (this.f) {
-            this.k.add(jabVar);
+            this.k.add(labVar);
         }
     }
 
@@ -109,7 +109,7 @@ public final class rm4 implements sm4 {
         synchronized (l) {
             jm4 jm4Var = this.a;
             jm4Var.a();
-            v37 d = v37.d(jm4Var.a);
+            x37 d = x37.d(jm4Var.a);
             try {
                 B = this.c.B();
                 int i = B.b;
@@ -221,7 +221,7 @@ public final class rm4 implements sm4 {
                     throw th;
                 }
             }
-            int F = dt8.F(bc0Var.c);
+            int F = ft8.F(bc0Var.c);
             if (F != 0) {
                 if (F == 1) {
                     qb0 a2 = rb0Var.a();
@@ -262,7 +262,7 @@ public final class rm4 implements sm4 {
             return Tasks.forResult(str);
         }
         TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        a(new uz4(taskCompletionSource));
+        a(new wz4(taskCompletionSource));
         Task task = taskCompletionSource.getTask();
         this.g.execute(new qm4(this, (byte) 0));
         return task;
@@ -271,7 +271,7 @@ public final class rm4 implements sm4 {
     public final Task f() {
         h();
         TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        a(new lz4(this.d, taskCompletionSource));
+        a(new nz4(this.d, taskCompletionSource));
         Task task = taskCompletionSource.getTask();
         this.g.execute(new qm4(this, (byte) 1));
         return task;
@@ -281,7 +281,7 @@ public final class rm4 implements sm4 {
         synchronized (l) {
             jm4 jm4Var = this.a;
             jm4Var.a();
-            v37 d = v37.d(jm4Var.a);
+            x37 d = x37.d(jm4Var.a);
             try {
                 this.c.x(rb0Var);
             } finally {
@@ -295,17 +295,17 @@ public final class rm4 implements sm4 {
     public final void h() {
         jm4 jm4Var = this.a;
         jm4Var.a();
-        l7f.g(jm4Var.c.b, "Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
+        n7f.g(jm4Var.c.b, "Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
         jm4Var.a();
-        l7f.g(jm4Var.c.h, "Please set your Project ID. A valid Firebase Project ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
+        n7f.g(jm4Var.c.h, "Please set your Project ID. A valid Firebase Project ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
         jm4Var.a();
-        l7f.g(jm4Var.c.a, "Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.");
+        n7f.g(jm4Var.c.a, "Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.");
         jm4Var.a();
         String str = jm4Var.c.b;
-        Pattern pattern = dnc.b;
-        l7f.a("Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.", str.contains(":"));
+        Pattern pattern = gnc.b;
+        n7f.a("Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.", str.contains(":"));
         jm4Var.a();
-        l7f.a("Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.", dnc.b.matcher(jm4Var.c.a).matches());
+        n7f.a("Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.", gnc.b.matcher(jm4Var.c.a).matches());
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:4:0x0018, code lost:
@@ -324,13 +324,13 @@ public final class rm4 implements sm4 {
             jm4Var.a();
         }
         if (rb0Var.b == 1) {
-            o16 o16Var = ((ns5) this.e.get()).a;
+            q16 q16Var = ((ps5) this.e.get()).a;
             String str2 = null;
-            String str3 = (String) o16Var.b(ns5.d, null);
+            String str3 = (String) q16Var.b(ps5.d, null);
             if (str3 != null) {
                 str2 = str3;
             } else {
-                String str4 = (String) o16Var.b(ns5.c, null);
+                String str4 = (String) q16Var.b(ps5.c, null);
                 if (str4 != null) {
                     try {
                         publicKey = KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(Base64.decode(str4, 8)));
@@ -341,7 +341,7 @@ public final class rm4 implements sm4 {
                     if (publicKey != null) {
                         try {
                             byte[] digest = MessageDigest.getInstance("SHA1").digest(publicKey.getEncoded());
-                            digest[0] = (byte) (((digest[0] & 15) + sv7.w1) & sv7.d4);
+                            digest[0] = (byte) (((digest[0] & 15) + uv7.w1) & uv7.d4);
                             str2 = Base64.encodeToString(digest, 0, 8, 11);
                         } catch (NoSuchAlgorithmException unused) {
                             Log.w("ContentValues", "Unexpected error, device missing required algorithms");
@@ -349,9 +349,9 @@ public final class rm4 implements sm4 {
                     }
                 }
             }
-            return TextUtils.isEmpty(str2) ? glf.V() : str2;
+            return TextUtils.isEmpty(str2) ? ilf.V() : str2;
         }
-        return glf.V();
+        return ilf.V();
     }
 
     public final rb0 j(rb0 rb0Var) {
@@ -360,16 +360,16 @@ public final class rm4 implements sm4 {
         String str = rb0Var.a;
         String str2 = null;
         if (str != null && str.length() == 11) {
-            ns5 ns5Var = (ns5) this.e.get();
-            ns5Var.getClass();
-            String[] strArr = ns5.e;
+            ps5 ps5Var = (ps5) this.e.get();
+            ps5Var.getClass();
+            String[] strArr = ps5.e;
             int length = strArr.length;
             int i = 0;
             while (true) {
                 if (i >= length) {
                     break;
                 }
-                String str3 = (String) ns5Var.a.b(new us8(jo4.q("|T|", ns5Var.b, "|", strArr[i])), null);
+                String str3 = (String) ps5Var.a.b(new ws8(jo4.q("|T|", ps5Var.b, "|", strArr[i])), null);
                 if (str3 == null || str3.isEmpty()) {
                     i++;
                 } else if (str3.startsWith("{")) {
@@ -432,7 +432,7 @@ public final class rm4 implements sm4 {
                     TrafficStats.clearThreadStatsTag();
                 }
             }
-            int F = dt8.F(e.e);
+            int F = ft8.F(e.e);
             if (F != 0) {
                 if (F != 1) {
                     throw new tm4("Firebase Installations Service is unavailable. Please try again later.");
@@ -467,7 +467,7 @@ public final class rm4 implements sm4 {
         synchronized (this.f) {
             Iterator it = this.k.iterator();
             while (it.hasNext()) {
-                if (((jab) it.next()).a(exc)) {
+                if (((lab) it.next()).a(exc)) {
                     it.remove();
                 }
             }
@@ -478,7 +478,7 @@ public final class rm4 implements sm4 {
         synchronized (this.f) {
             Iterator it = this.k.iterator();
             while (it.hasNext()) {
-                if (((jab) it.next()).b(rb0Var)) {
+                if (((lab) it.next()).b(rb0Var)) {
                     it.remove();
                 }
             }

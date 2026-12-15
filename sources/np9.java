@@ -1,188 +1,87 @@
 // default package
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
-import android.view.View;
+import android.text.Editable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.StickersActivity;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class np9 implements q44 {
-    public final /* synthetic */ up9 a;
+public final class np9 implements v22 {
+    public final /* synthetic */ b32 a;
+    public final /* synthetic */ wp9 b;
 
-    public np9(up9 up9Var) {
-        this.a = up9Var;
+    public np9(wp9 wp9Var, b32 b32Var) {
+        this.b = wp9Var;
+        this.a = b32Var;
     }
 
-    @Override // q44
-    public final boolean A() {
-        return false;
+    @Override // v22
+    public final void A(p1 p1Var) {
+        uv7.f(this.b.getCurrentAccount()).d(p1Var);
     }
 
-    @Override // q44
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // q44
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // q44
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // q44
-    public final int f() {
-        return 0;
-    }
-
-    @Override // q44
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // q44
-    public final void j(int i) {
-        zo9 focusedEditTextOrNull;
-        up9 up9Var = this.a;
-        if (i != 0 && (focusedEditTextOrNull = up9Var.Q.getFocusedEditTextOrNull()) != null) {
-            up9Var.S0 = focusedEditTextOrNull;
-            up9Var.T0 = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
-        }
-        boolean z = i != 0;
-        up9Var.D0 = z;
-        up9Var.c0(z);
-    }
-
-    @Override // q44
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // q44
-    public final boolean l() {
-        zo9 u0 = this.a.u0();
-        if (u0 == null || u0.length() == 0) {
-            return false;
-        }
-        u0.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override // q44
-    public final void m(String str) {
-        up9 up9Var = this.a;
-        zo9 u0 = up9Var.u0();
-        if (u0 != null) {
-            int v0 = up9Var.v0(u0);
-            try {
-                CharSequence m = ry3.m(str, u0.getPaint().getFontMetricsInt(), false, null, 0);
-                u0.setText(u0.getText().insert(v0, m));
-                int length = v0 + m.length();
-                u0.setSelection(length, length);
-                if (u0 == up9Var.S0) {
-                    up9Var.T0 = length;
+    @Override // v22
+    public final void C1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        b32 b32Var = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
+        wp9 wp9Var = this.b;
+        if (i == 7 || i == 8) {
+            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            mr9 mr9Var = wp9Var.Q;
+            wl0 wl0Var = mr9Var.k4;
+            mr9Var.k4 = null;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= selectedPhotosOrder.size()) {
+                    break;
                 }
-            } catch (Exception unused) {
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                if (obj instanceof wu6) {
+                    mr9 mr9Var2 = wp9Var.Q;
+                    if (wl0Var != null) {
+                        mr9Var2.W1(wl0Var, (wu6) obj);
+                    } else {
+                        mr9Var2.h2((wu6) obj);
+                    }
+                } else {
+                    i4++;
+                }
             }
         }
+        wp9Var.Q.k4 = null;
+        b32Var.W(true);
     }
 
-    @Override // q44
-    public final float o() {
-        return 0.0f;
+    @Override // v22
+    public final boolean U1() {
+        return false;
     }
 
-    @Override // q44
-    public final void s(ArrayList arrayList) {
-        this.a.presentFragment(new StickersActivity(5, arrayList));
+    @Override // v22
+    public final boolean V() {
+        return false;
     }
 
-    @Override // q44
-    public final void v() {
-        this.a.presentFragment(new StickersActivity(0, null));
+    @Override // v22
+    public final void B0() {
     }
 
-    @Override // q44
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        up9 up9Var = this.a;
-        zo9 u0 = up9Var.u0();
-        if (u0 != null) {
-            int v0 = up9Var.v0(u0);
-            try {
-                if (str == null) {
-                    str = "😀";
-                }
-                SpannableString spannableString = new SpannableString(str);
-                bn bnVar = document != null ? new bn(document, u0.getPaint().getFontMetricsInt()) : new bn(j, u0.getPaint().getFontMetricsInt());
-                bnVar.cacheType = qm.f();
-                spannableString.setSpan(bnVar, 0, spannableString.length(), 33);
-                u0.setText(u0.getText().insert(v0, spannableString));
-                int length = v0 + spannableString.length();
-                u0.setSelection(length, length);
-                if (u0 == up9Var.S0) {
-                    up9Var.T0 = length;
-                }
-            } catch (Exception unused) {
-            }
-        }
+    @Override // v22
+    public final void M0() {
     }
 
-    @Override // q44
-    public final boolean z() {
-        return this.a.D0;
+    @Override // v22
+    public final void T0(Object obj) {
     }
 
-    @Override // q44
-    public final void n() {
+    @Override // v22
+    public final void i1(TLRPC.User user) {
     }
 
-    @Override // q44
-    public final void p() {
-    }
-
-    @Override // q44
-    public final void t() {
-    }
-
-    @Override // q44
-    public final void g(mgc mgcVar) {
-    }
-
-    @Override // q44
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // q44
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // q44
-    public final void r(int i) {
-    }
-
-    @Override // q44
-    public final void y(long j) {
-    }
-
-    @Override // q44
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // q44
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // q44
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // q44
-    public final void x(View view, TLRPC.Document document, String str, Object obj, xa7 xa7Var, boolean z, int i) {
+    @Override // v22
+    public final void V0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

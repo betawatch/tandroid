@@ -1,42 +1,48 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class ud8 extends lp2 {
-    public final /* synthetic */ byte E;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ud8 implements cnc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hf8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ud8(Drawable drawable, Drawable drawable2, int i, int i2) {
-        super(drawable, drawable2, i, i2);
-        this.E = (byte) 3;
+    public /* synthetic */ ud8(hf8 hf8Var, byte b) {
+        this.a = b;
+        this.b = hf8Var;
     }
 
-    @Override // lp2, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.E;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ud8(Drawable drawable, Drawable drawable2, byte b) {
-        super(drawable, drawable2);
-        this.E = b;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    private final void e(ColorFilter colorFilter) {
+    @Override // cnc
+    public final void a(Object obj) {
+        byte b = this.a;
+        hf8 hf8Var = this.b;
+        switch (b) {
+            case 0:
+                hf8Var.getClass();
+                hf8Var.l3 = ((Long) obj).longValue();
+                ae8 ae8Var = hf8Var.C1;
+                if (ae8Var != null) {
+                    ae8Var.Q(true);
+                    hf8Var.C1.H2();
+                }
+                hf8Var.b0(true);
+                break;
+            default:
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus != null) {
+                    hf8Var.j3 = tL_premium_boostsStatus;
+                    oj7.s1(hf8Var.d2).G0().b(hf8Var.c1, tL_premium_boostsStatus, new o85(hf8Var, tL_premium_boostsStatus, (byte) 21));
+                    break;
+                } else {
+                    smb smbVar = hf8Var.k0;
+                    if (smbVar != null) {
+                        smbVar.k1 = false;
+                        smbVar.U();
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

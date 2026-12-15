@@ -6,7 +6,7 @@ import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class pp3 {
     public boolean a;
@@ -18,22 +18,22 @@ public final class pp3 {
     public Object g;
     public Object h;
 
-    public pp3(Context context, fpc fpcVar) {
+    public pp3(Context context, hpc hpcVar) {
         this.d = context.getApplicationContext();
-        this.e = fpcVar;
+        this.e = hpcVar;
         this.c = 15000L;
-        this.h = new gpc();
-        this.g = arb.a;
+        this.h = new ipc();
+        this.g = crb.a;
     }
 
-    public static pp3 c(lp3 lp3Var, kf6 kf6Var) {
+    public static pp3 c(lp3 lp3Var, mf6 mf6Var) {
         long nativeSessionNew;
         jp3 jp3Var = (jp3) lp3Var.b;
         long h = DictationAsr.h(jp3Var);
         if (h == 0) {
             return null;
         }
-        pp3 pp3Var = new pp3(lp3Var, kf6Var);
+        pp3 pp3Var = new pp3(lp3Var, mf6Var);
         String a = jp3Var.a((String) lp3Var.c);
         nativeSessionNew = DictationAsr.nativeSessionNew(h, a, a.split(",")[0], DictationAsr.F() ? 4 : 2, !DictationAsr.F());
         pp3Var.c = nativeSessionNew;
@@ -70,7 +70,7 @@ public final class pp3 {
         boolean z2;
         boolean z3;
         int i;
-        kf6 kf6Var = (kf6) this.f;
+        mf6 mf6Var = (mf6) this.f;
         StringBuilder sb = (StringBuilder) this.g;
         if (str == null || str.length() <= 2) {
             return;
@@ -134,35 +134,35 @@ public final class pp3 {
             String sb3 = sb.toString();
             String str2 = (String) this.h;
             boolean z5 = this.a;
-            kf6Var.w++;
-            if (kf6Var.g > sb3.length()) {
-                kf6Var.g = 0;
+            mf6Var.w++;
+            if (mf6Var.g > sb3.length()) {
+                mf6Var.g = 0;
             }
-            kf6Var.h = sb3.length();
-            kf6Var.i = str2.isEmpty();
-            String trim = sb3.substring(kf6Var.g).trim();
+            mf6Var.h = sb3.length();
+            mf6Var.i = str2.isEmpty();
+            String trim = sb3.substring(mf6Var.g).trim();
             if (trim.length() > 180 && str2.isEmpty()) {
-                bm.f3(new v71((Object) kf6Var, kf6Var.f, (Object) trim, z, (byte) 2));
-                lf6 lf6Var = kf6Var.x;
-                long j = lf6Var.f;
-                lf6Var.f = 1 + j;
-                kf6Var.f = j;
-                kf6Var.g = sb3.length();
-                kf6Var.q.reset();
+                bm.f3(new v71((Object) mf6Var, mf6Var.f, (Object) trim, z, (byte) 2));
+                nf6 nf6Var = mf6Var.x;
+                long j = nf6Var.f;
+                nf6Var.f = 1 + j;
+                mf6Var.f = j;
+                mf6Var.g = sb3.length();
+                mf6Var.q.reset();
                 trim = "";
             }
             String q = DictationAsr.q(trim, str2, z5);
-            if (!q.equals(kf6Var.j)) {
-                kf6Var.j = q;
+            if (!q.equals(mf6Var.j)) {
+                mf6Var.j = q;
                 boolean z6 = 0;
-                bm.f3(new v71((Object) kf6Var, kf6Var.f, (Object) q, z6, (byte) 2));
+                bm.f3(new v71((Object) mf6Var, mf6Var.f, (Object) q, z6, (byte) 2));
                 i = z6;
                 this.b = (z3 || ((String) this.h).isEmpty()) ? i : z;
                 if (z3 && ((String) this.h).isEmpty() && sb.length() > 0) {
                     sb.setLength(i);
-                    kf6Var.b();
-                    kf6Var.h = i;
-                    kf6Var.g = i;
+                    mf6Var.b();
+                    mf6Var.h = i;
+                    mf6Var.g = i;
                     return;
                 }
                 return;
@@ -174,11 +174,11 @@ public final class pp3 {
         }
     }
 
-    public pp3(lp3 lp3Var, kf6 kf6Var) {
+    public pp3(lp3 lp3Var, mf6 mf6Var) {
         this.g = new StringBuilder();
         this.h = "";
         this.d = lp3Var;
         this.e = (jp3) lp3Var.b;
-        this.f = kf6Var;
+        this.f = mf6Var;
     }
 }

@@ -6,7 +6,7 @@ import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
 import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ai4 implements PopupWindow.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -36,10 +36,10 @@ public final class ai4 implements PopupWindow.OnDismissListener {
                 n91Var.animate().alpha(0.0f).setDuration(150L).setListener(new zi2(this, (byte) 26));
                 break;
             default:
-                ((ac6) viewGroup).s = null;
+                ((cc6) viewGroup).s = null;
                 n91 n91Var2 = (n91) view;
                 n91Var2.animate().cancel();
-                n91Var2.animate().alpha(0.0f).setDuration(150L).setListener(new qx4(this, (byte) 19));
+                n91Var2.animate().alpha(0.0f).setDuration(150L).setListener(new sx4(this, (byte) 19));
                 break;
         }
     }

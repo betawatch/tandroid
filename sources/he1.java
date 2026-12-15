@@ -8,7 +8,7 @@ import java.nio.charset.CharsetEncoder;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class he1 implements zv3 {
     public static final he1 c = new he1(new int[]{1, 2});
@@ -35,37 +35,37 @@ public final class he1 implements zv3 {
             return;
         }
         int length = str.length();
-        vm7[][] vm7VarArr = (vm7[][]) Array.newInstance((Class<?>) vm7.class, length + 1, charsetEncoderArr.length);
-        c(str, yv3Var, vm7VarArr, 0, null);
+        xm7[][] xm7VarArr = (xm7[][]) Array.newInstance((Class<?>) xm7.class, length + 1, charsetEncoderArr.length);
+        c(str, yv3Var, xm7VarArr, 0, null);
         for (int i4 = 1; i4 <= length; i4++) {
             for (int i5 = 0; i5 < charsetEncoderArr.length; i5++) {
-                vm7 vm7Var = vm7VarArr[i4][i5];
-                if (vm7Var != null && i4 < length) {
-                    c(str, yv3Var, vm7VarArr, i4, vm7Var);
+                xm7 xm7Var = xm7VarArr[i4][i5];
+                if (xm7Var != null && i4 < length) {
+                    c(str, yv3Var, xm7VarArr, i4, xm7Var);
                 }
             }
             for (int i6 = 0; i6 < charsetEncoderArr.length; i6++) {
-                vm7VarArr[i4 - 1][i6] = null;
+                xm7VarArr[i4 - 1][i6] = null;
             }
         }
         int i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
         for (int i8 = 0; i8 < charsetEncoderArr.length; i8++) {
-            vm7 vm7Var2 = vm7VarArr[length][i8];
-            if (vm7Var2 != null && (i = vm7Var2.d) < i7) {
+            xm7 xm7Var2 = xm7VarArr[length][i8];
+            if (xm7Var2 != null && (i = xm7Var2.d) < i7) {
                 i3 = i8;
                 i7 = i;
             }
         }
         if (i3 < 0) {
-            trb.b(jo4.x("Failed to encode \"", str, "\""));
+            vrb.b(jo4.x("Failed to encode \"", str, "\""));
             throw null;
         }
         ArrayList arrayList = new ArrayList();
-        vm7 vm7Var3 = vm7VarArr[length][i3];
-        while (vm7Var3 != null) {
-            vm7 vm7Var4 = vm7Var3.c;
-            int i9 = vm7Var3.b;
-            char c2 = vm7Var3.a;
+        xm7 xm7Var3 = xm7VarArr[length][i3];
+        while (xm7Var3 != null) {
+            xm7 xm7Var4 = xm7Var3.c;
+            int i9 = xm7Var3.b;
+            char c2 = xm7Var3.a;
             if (c2 == 1000) {
                 arrayList.add(0, 1000);
             } else {
@@ -74,10 +74,10 @@ public final class he1 implements zv3 {
                     arrayList.add(0, Integer.valueOf(bytes[length2] & 255));
                 }
             }
-            if ((vm7Var4 == null ? 0 : vm7Var4.b) != i9) {
+            if ((xm7Var4 == null ? 0 : xm7Var4.b) != i9) {
                 arrayList.add(0, Integer.valueOf(vl1.a(charsetEncoderArr[i9].charset()).a[0] + 256));
             }
-            vm7Var3 = vm7Var4;
+            xm7Var3 = xm7Var4;
         }
         int size = arrayList.size();
         int[] iArr2 = new int[size];
@@ -88,7 +88,7 @@ public final class he1 implements zv3 {
         this.b = iArr2;
     }
 
-    public static void c(String str, yv3 yv3Var, vm7[][] vm7VarArr, int i, vm7 vm7Var) {
+    public static void c(String str, yv3 yv3Var, xm7[][] xm7VarArr, int i, xm7 xm7Var) {
         char charAt = str.charAt(i);
         CharsetEncoder[] charsetEncoderArr = yv3Var.a;
         int length = charsetEncoderArr.length;
@@ -100,11 +100,11 @@ public final class he1 implements zv3 {
         }
         while (i2 < length) {
             if (charAt == 65535 || charsetEncoderArr[i2].canEncode(String.valueOf(charAt))) {
-                vm7 vm7Var2 = new vm7(charAt, yv3Var, i2, vm7Var);
-                vm7[] vm7VarArr2 = vm7VarArr[i + 1];
-                vm7 vm7Var3 = vm7VarArr2[i2];
-                if (vm7Var3 == null || vm7Var3.d > vm7Var2.d) {
-                    vm7VarArr2[i2] = vm7Var2;
+                xm7 xm7Var2 = new xm7(charAt, yv3Var, i2, xm7Var);
+                xm7[] xm7VarArr2 = xm7VarArr[i + 1];
+                xm7 xm7Var3 = xm7VarArr2[i2];
+                if (xm7Var3 == null || xm7Var3.d > xm7Var2.d) {
+                    xm7VarArr2[i2] = xm7Var2;
                 }
             }
             i2++;
@@ -118,7 +118,7 @@ public final class he1 implements zv3 {
                 if (b(i)) {
                     return r0[i] - 256;
                 }
-                hi6.j(jo4.n(i, "value at ", " is not an ECI but a character"));
+                ji6.j(jo4.n(i, "value at ", " is not an ECI but a character"));
                 return 0;
             }
         }
@@ -145,7 +145,7 @@ public final class he1 implements zv3 {
             int[] iArr = this.b;
             if (i < iArr.length) {
                 if (b(i)) {
-                    hi6.j(jo4.n(i, "value at ", " is not a character but an ECI"));
+                    ji6.j(jo4.n(i, "value at ", " is not a character but an ECI"));
                     return (char) 0;
                 }
                 if (i < 0 || i >= iArr.length) {
@@ -169,7 +169,7 @@ public final class he1 implements zv3 {
         }
         IconCompat icon = carIcon.getIcon();
         if (icon == null) {
-            trb.b("Custom icon does not have a backing IconCompat");
+            vrb.b("Custom icon does not have a backing IconCompat");
             return;
         }
         int i = icon.i();
@@ -178,11 +178,11 @@ public final class he1 implements zv3 {
                 if (i != 4 || "content".equalsIgnoreCase(icon.j().getScheme())) {
                     return;
                 }
-                hi6.i(icon, "Unsupported URI scheme for: ");
+                ji6.i(icon, "Unsupported URI scheme for: ");
                 return;
             }
         }
-        hi6.j(qs9.j(i, "Custom icon type is not allowed: "));
+        ji6.j(ss9.j(i, "Custom icon type is not allowed: "));
     }
 
     @Override // zv3
@@ -199,7 +199,7 @@ public final class he1 implements zv3 {
         StringBuilder sb = new StringBuilder();
         while (i < i2) {
             if (b(i)) {
-                hi6.j(jo4.n(i, "value at ", " is not a character but an ECI"));
+                ji6.j(jo4.n(i, "value at ", " is not a character but an ECI"));
                 return null;
             }
             sb.append(charAt(i));

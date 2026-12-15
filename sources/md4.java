@@ -25,10 +25,10 @@ import java.util.Collections;
 import java.util.Stack;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class md4 extends gd6 {
-    public final ayb M;
+public final class md4 extends id6 {
+    public final cyb M;
     public kd4 N;
     public int O;
     public ArrayList P;
@@ -48,13 +48,13 @@ public final class md4 extends gd6 {
     public int g0;
     public byte h0;
     public jd4 i0;
-    public lic j0;
+    public nic j0;
     public float k0;
     public float l0;
     public boolean m0;
 
-    public md4(Context context, ayb aybVar) {
-        super(context, aybVar);
+    public md4(Context context, cyb cybVar) {
+        super(context, cybVar);
         this.Q = new ArrayList();
         this.R = new ArrayList();
         this.S = new Stack();
@@ -63,7 +63,7 @@ public final class md4 extends gd6 {
         this.d0 = new Path();
         this.e0 = new float[8];
         this.h0 = (byte) 0;
-        this.M = aybVar;
+        this.M = cybVar;
     }
 
     public final void e(SpannableStringBuilder spannableStringBuilder) {
@@ -104,7 +104,7 @@ public final class md4 extends gd6 {
             md4Var = this;
         } else {
             ArrayList arrayList2 = this.P;
-            short s = dza.A;
+            short s = fza.A;
             int measuredWidth = getMeasuredWidth();
             Layout layout = getLayout();
             if (measuredWidth <= 0) {
@@ -112,7 +112,7 @@ public final class md4 extends gd6 {
             }
             int i = measuredWidth;
             md4Var = this;
-            dza.a(md4Var, layout, 0, i, (Spanned) getText(), stack, arrayList, arrayList2);
+            fza.a(md4Var, layout, 0, i, (Spanned) getText(), stack, arrayList, arrayList2);
         }
         md4Var.invalidate();
     }
@@ -146,12 +146,12 @@ public final class md4 extends gd6 {
         return false;
     }
 
-    @Override // gd6, android.widget.TextView, android.view.View
+    @Override // id6, android.widget.TextView, android.view.View
     public final void onDraw(Canvas canvas) {
         ArrayList arrayList;
         float f;
         boolean z;
-        ua9[] ua9VarArr;
+        wa9[] wa9VarArr;
         int i;
         float f2;
         float f3;
@@ -164,7 +164,7 @@ public final class md4 extends gd6 {
         ArrayList arrayList2 = this.Q;
         if (layout != layout2) {
             this.W = layout;
-            this.P = ua9.g(layout, this.P);
+            this.P = wa9.g(layout, this.P);
             arrayList2.clear();
             if (layout != null && (layout.getText() instanceof Spanned)) {
                 Spanned spanned = (Spanned) layout.getText();
@@ -191,14 +191,14 @@ public final class md4 extends gd6 {
             canvas2.save();
             canvas2.translate(totalPaddingLeft, totalPaddingTop);
             boolean z2 = layout3.getText() instanceof Spanned;
-            ayb aybVar = this.M;
+            cyb cybVar = this.M;
             if (z2) {
                 Spanned spanned2 = (Spanned) layout3.getText();
-                ua9[] ua9VarArr2 = (ua9[]) spanned2.getSpans(0, spanned2.length(), ua9.class);
-                if (ua9VarArr2.length != 0) {
+                wa9[] wa9VarArr2 = (wa9[]) spanned2.getSpans(0, spanned2.length(), wa9.class);
+                if (wa9VarArr2.length != 0) {
                     int i3 = this.O;
                     if (i3 == 0) {
-                        i3 = eyb.u0(eyb.Fd, aybVar);
+                        i3 = gyb.u0(gyb.Fd, cybVar);
                     }
                     Drawable drawable = this.f0;
                     if (drawable == null) {
@@ -211,20 +211,20 @@ public final class md4 extends gd6 {
                     }
                     float width = layout3.getWidth();
                     float M = bm.M(5.0f);
-                    int length = ua9VarArr2.length;
+                    int length = wa9VarArr2.length;
                     int i4 = 0;
                     while (i4 < length) {
-                        ua9 ua9Var = ua9VarArr2[i4];
-                        int spanStart2 = spanned2.getSpanStart(ua9Var);
-                        int spanEnd2 = spanned2.getSpanEnd(ua9Var);
+                        wa9 wa9Var = wa9VarArr2[i4];
+                        int spanStart2 = spanned2.getSpanStart(wa9Var);
+                        int spanEnd2 = spanned2.getSpanEnd(wa9Var);
                         if (spanStart2 < 0 || spanEnd2 <= spanStart2) {
-                            ua9VarArr = ua9VarArr2;
+                            wa9VarArr = wa9VarArr2;
                             i = i3;
                             f2 = width;
                             f3 = M;
                             i2 = length;
                         } else {
-                            ua9VarArr = ua9VarArr2;
+                            wa9VarArr = wa9VarArr2;
                             int lineForOffset3 = layout3.getLineForOffset(spanStart2);
                             int lineForOffset4 = layout3.getLineForOffset(Math.max(spanStart2, spanEnd2 - 1));
                             float M2 = bm.M(4.0f) + layout3.getLineTop(lineForOffset3);
@@ -249,7 +249,7 @@ public final class md4 extends gd6 {
                             path.addRoundRect(rectF, fArr, Path.Direction.CW);
                             canvas2.save();
                             canvas2.clipPath(this.d0);
-                            int p1 = eyb.p1(0.1f, i3);
+                            int p1 = gyb.p1(0.1f, i3);
                             int i6 = length;
                             Paint paint = this.c0;
                             paint.setColor(p1);
@@ -264,15 +264,15 @@ public final class md4 extends gd6 {
                         }
                         i4++;
                         length = i2;
-                        ua9VarArr2 = ua9VarArr;
+                        wa9VarArr2 = wa9VarArr;
                         M = f3;
                         width = f2;
                         i3 = i;
                     }
                 }
             }
-            int u0 = eyb.u0(eyb.gl, aybVar);
-            int p12 = eyb.p1(0.5f, eyb.u0(eyb.Pc, aybVar));
+            int u0 = gyb.u0(gyb.gl, cybVar);
+            int p12 = gyb.p1(0.5f, gyb.u0(gyb.Pc, cybVar));
             int size = arrayList2.size();
             int i7 = 0;
             while (i7 < size) {
@@ -280,7 +280,7 @@ public final class md4 extends gd6 {
                 jd4 jd4Var2 = (jd4) arrayList2.get(i7);
                 canvas2.save();
                 canvas2.translate(0.0f, jd4Var2.b);
-                ya7 ya7Var = jd4Var2.a.d;
+                ab7 ab7Var = jd4Var2.a.d;
                 float width2 = layout3.getWidth();
                 if (this.i0 == jd4Var2) {
                     f = width2;
@@ -290,7 +290,7 @@ public final class md4 extends gd6 {
                     z = false;
                 }
                 Canvas canvas3 = canvas2;
-                ya7Var.k(canvas3, f, u0, p12, z, 1.0f);
+                ab7Var.k(canvas3, f, u0, p12, z, 1.0f);
                 canvas2 = canvas3;
                 canvas2.restore();
                 i7 = i8;
@@ -309,22 +309,22 @@ public final class md4 extends gd6 {
         while (i9 < size2) {
             Object obj = arrayList3.get(i9);
             i9++;
-            Rect bounds = ((dza) obj).getBounds();
+            Rect bounds = ((fza) obj).getBounds();
             this.V.addRect(bounds.left + totalPaddingLeft, bounds.top + totalPaddingTop, bounds.right + totalPaddingLeft, bounds.bottom + totalPaddingTop, Path.Direction.CW);
         }
         canvas2.clipPath(this.V, Region.Op.DIFFERENCE);
         super.onDraw(canvas);
         canvas2.restore();
-        if (((dza) arrayList3.get(0)).f()) {
+        if (((fza) arrayList3.get(0)).f()) {
             canvas2.save();
             canvas2.clipPath(this.V);
             this.V.rewind();
-            ((dza) arrayList3.get(0)).e(this.V);
+            ((fza) arrayList3.get(0)).e(this.V);
             canvas2.clipPath(this.V);
             super.onDraw(canvas);
             canvas2.restore();
         }
-        boolean z3 = ((dza) arrayList3.get(0)).n != -1.0f;
+        boolean z3 = ((fza) arrayList3.get(0)).n != -1.0f;
         if (z3) {
             canvas2.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), null, 31);
         } else {
@@ -336,25 +336,25 @@ public final class md4 extends gd6 {
         while (i10 < size3) {
             Object obj2 = arrayList3.get(i10);
             i10++;
-            dza dzaVar = (dza) obj2;
-            dzaVar.h(getPaint().getColor());
-            dzaVar.draw(canvas2);
+            fza fzaVar = (fza) obj2;
+            fzaVar.h(getPaint().getColor());
+            fzaVar.draw(canvas2);
         }
         if (z3) {
             this.V.rewind();
-            ((dza) arrayList3.get(0)).e(this.V);
-            canvas2.drawPath(this.V, eyb.ym);
+            ((fza) arrayList3.get(0)).e(this.V);
+            canvas2.drawPath(this.V, gyb.ym);
         }
         canvas2.restore();
     }
 
-    @Override // gd6, android.widget.TextView, android.view.View
+    @Override // id6, android.widget.TextView, android.view.View
     public final void onMeasure(int i, int i2) {
         int size = (View.MeasureSpec.getSize(i) - getCompoundPaddingLeft()) - getCompoundPaddingRight();
         if (this.a0 != null && size > 0 && size != this.b0) {
             this.b0 = size;
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.a0);
-            if ((h(spannableStringBuilder, ua9.class, size - bm.M(26.0f)) | h(spannableStringBuilder, id4.class, size - bm.M(14.0f))) || getText() == null || getText().length() != this.a0.length()) {
+            if ((h(spannableStringBuilder, wa9.class, size - bm.M(26.0f)) | h(spannableStringBuilder, id4.class, size - bm.M(14.0f))) || getText() == null || getText().length() != this.a0.length()) {
                 e(spannableStringBuilder);
             }
         }
@@ -376,17 +376,17 @@ public final class md4 extends gd6 {
 
     /* JADX WARN: Removed duplicated region for block: B:56:0x01e6  */
     /* JADX WARN: Removed duplicated region for block: B:58:0x01e9  */
-    @Override // gd6, android.widget.TextView, android.view.View
+    @Override // id6, android.widget.TextView, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         String str;
-        lic licVar;
+        nic nicVar;
         kd4 kd4Var;
         fd4 fd4Var;
         bd4 bd4Var;
-        bb7 bb7Var;
+        db7 db7Var;
         int actionMasked = motionEvent.getActionMasked();
         byte b = 3;
         if ((this.m0 || this.h0 != 0) && actionMasked == 2) {
@@ -420,25 +420,25 @@ public final class md4 extends gd6 {
                 float totalPaddingTop = (y - getTotalPaddingTop()) + getScrollY();
                 if (!this.T && !this.U && !arrayList.isEmpty()) {
                     this.U = true;
-                    ((dza) arrayList.get(0)).q = new hd4(this, (byte) 1);
+                    ((fza) arrayList.get(0)).q = new hd4(this, (byte) 1);
                     float hypot = (float) Math.hypot(getWidth(), getHeight());
                     int size = arrayList.size();
                     int i = 0;
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        ((dza) obj).j(totalPaddingLeft, totalPaddingTop, hypot, false);
+                        ((fza) obj).j(totalPaddingLeft, totalPaddingTop, hypot, false);
                     }
                 }
             } else if (b3 == 2) {
                 jd4 jd4Var = this.i0;
                 if (jd4Var != null && (str = jd4Var.a.a.b) != null) {
                     bm.g(str);
-                    m41.Y().i(ii6.M0(2131751981, null)).j();
+                    m41.Y().i(ki6.M0(2131751981, null)).j();
                     performHapticFeedback(3);
                 }
-            } else if (b3 == 3 && (licVar = this.j0) != null && (kd4Var = this.N) != null && (bd4Var = (fd4Var = ((uc4) kd4Var).a).P) != null && (bb7Var = fd4Var.Q) != null) {
-                ((it7) bd4Var).s3.b(bb7Var, licVar);
+            } else if (b3 == 3 && (nicVar = this.j0) != null && (kd4Var = this.N) != null && (bd4Var = (fd4Var = ((uc4) kd4Var).a).P) != null && (db7Var = fd4Var.Q) != null) {
+                ((kt7) bd4Var).s3.b(db7Var, nicVar);
             }
             f();
             return true;
@@ -467,7 +467,7 @@ public final class md4 extends gd6 {
                     if (i2 < size2) {
                         Object obj2 = arrayList.get(i2);
                         i2++;
-                        if (((dza) obj2).getBounds().contains((int) totalPaddingLeft2, (int) totalPaddingTop2)) {
+                        if (((fza) obj2).getBounds().contains((int) totalPaddingLeft2, (int) totalPaddingTop2)) {
                             b = 1;
                             break;
                         }
@@ -490,9 +490,9 @@ public final class md4 extends gd6 {
                                 if (totalPaddingLeft2 >= layout.getLineLeft(lineForVertical) && totalPaddingLeft2 <= layout.getLineRight(lineForVertical)) {
                                     int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, totalPaddingLeft2);
                                     if (layout.getText() instanceof Spanned) {
-                                        lic[] licVarArr = (lic[]) ((Spanned) layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, lic.class);
-                                        if (licVarArr.length > 0 && this.N != null) {
-                                            this.j0 = licVarArr[0];
+                                        nic[] nicVarArr = (nic[]) ((Spanned) layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, nic.class);
+                                        if (nicVarArr.length > 0 && this.N != null) {
+                                            this.j0 = nicVarArr[0];
                                         }
                                     }
                                 }

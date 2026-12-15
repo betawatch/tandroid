@@ -5,20 +5,20 @@ import android.media.AudioRouting;
 import android.media.AudioTrack;
 import android.os.Handler;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class o50 {
     public final AudioTrack a;
-    public final yi9 b;
+    public final aj9 b;
     public final Handler c;
     public m50 d;
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v0, types: [android.media.AudioRouting$OnRoutingChangedListener, m50] */
-    public o50(AudioTrack audioTrack, yi9 yi9Var) {
+    public o50(AudioTrack audioTrack, aj9 aj9Var) {
         this.a = audioTrack;
-        this.b = yi9Var;
-        Handler q = pmc.q(null);
+        this.b = aj9Var;
+        Handler q = smc.q(null);
         this.c = q;
         ?? r0 = new AudioRouting.OnRoutingChangedListener() { // from class: m50
             @Override // android.media.AudioRouting.OnRoutingChangedListener

@@ -1,58 +1,58 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.locks.LockSupport;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class rgc extends dr4 implements RunnableFuture {
-    public volatile qgc n;
+public final class rgc {
+    public final byte[] a = new byte[10];
+    public boolean b;
+    public int c;
+    public long d;
+    public int e;
+    public int f;
+    public int g;
 
-    public rgc(Callable callable) {
-        this.n = new qgc(this, callable);
+    public final void a(hcc hccVar, gcc gccVar) {
+        if (this.c > 0) {
+            hccVar.a(this.d, this.e, this.f, this.g, gccVar);
+            this.c = 0;
+        }
     }
 
-    @Override // u2
-    public final void d() {
-        qgc qgcVar;
-        Object obj = this.a;
-        if ((obj instanceof i2) && ((i2) obj).a && (qgcVar = this.n) != null) {
-            pw pwVar = qgc.e;
-            pw pwVar2 = qgc.d;
-            Runnable runnable = (Runnable) qgcVar.get();
-            if (runnable instanceof Thread) {
-                dy5 dy5Var = new dy5(qgcVar);
-                dy5Var.a(Thread.currentThread());
-                if (qgcVar.compareAndSet(runnable, dy5Var)) {
-                    try {
-                        ((Thread) runnable).interrupt();
-                    } finally {
-                        if (((Runnable) qgcVar.getAndSet(pwVar2)) == pwVar) {
-                            LockSupport.unpark((Thread) runnable);
-                        }
-                    }
-                }
+    public final void b(hcc hccVar, long j, int i, int i2, int i3, gcc gccVar) {
+        o7f.o("TrueHD chunk samples must be contiguous in the sample queue.", this.g <= i2 + i3);
+        if (this.b) {
+            int i4 = this.c;
+            int i5 = i4 + 1;
+            this.c = i5;
+            if (i4 == 0) {
+                this.d = j;
+                this.e = i;
+                this.f = 0;
+            }
+            this.f += i2;
+            this.g = i3;
+            if (i5 >= 16) {
+                a(hccVar, gccVar);
             }
         }
-        this.n = null;
     }
 
-    @Override // u2
-    public final String j() {
-        qgc qgcVar = this.n;
-        if (qgcVar == null) {
-            return super.j();
+    public final void c(db4 db4Var) {
+        if (this.b) {
+            return;
         }
-        return "task=[" + qgcVar + "]";
-    }
-
-    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
-    public final void run() {
-        qgc qgcVar = this.n;
-        if (qgcVar != null) {
-            qgcVar.run();
+        byte[] bArr = this.a;
+        db4Var.b(0, 10, bArr);
+        db4Var.i();
+        if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
+            byte b = bArr[7];
+            if ((b & 254) == 186) {
+                r1 = 40 << ((bArr[((b & 255) == 187 ? 1 : 0) != 0 ? '\t' : '\b'] >> 4) & 7);
+            }
         }
-        this.n = null;
+        if (r1 == 0) {
+            return;
+        }
+        this.b = true;
     }
 }

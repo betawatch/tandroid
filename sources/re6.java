@@ -1,21 +1,28 @@
 // default package
 
-import android.os.Looper;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class re6 {
-    public final xk5 a;
-    public volatile pe6 b;
+    public final Object a;
+    public final String b;
 
-    public re6(Looper looper, Object obj, String str) {
-        this.a = new xk5(looper);
-        l7f.i(obj, "Listener must not be null");
-        l7f.f(str);
-        this.b = new pe6(obj, str);
+    public re6(Object obj, String str) {
+        this.a = obj;
+        this.b = str;
     }
 
-    public final void a(qe6 qe6Var) {
-        this.a.execute(new ww4((Object) this, (Object) qe6Var, (byte) 15));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof re6)) {
+            return false;
+        }
+        re6 re6Var = (re6) obj;
+        return this.a == re6Var.a && this.b.equals(re6Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
     }
 }

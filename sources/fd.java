@@ -6,7 +6,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fd implements Runnable {
     public final /* synthetic */ byte a;
@@ -66,7 +66,7 @@ public final /* synthetic */ class fd implements Runnable {
                 deVar.dismiss();
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    e41 Q = m41.b0(S).Q(R.raw.error, 36, ii6.M0(2131748270, null));
+                    e41 Q = m41.b0(S).Q(R.raw.error, 36, ki6.M0(2131748270, null));
                     Q.u = true;
                     Q.j();
                     break;

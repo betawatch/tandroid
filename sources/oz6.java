@@ -1,52 +1,26 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class oz6 extends c4 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final boolean d;
-    public static final cl6 e = new cl6("MediaLiveSeekableRange", null);
-    public static final Parcelable.Creator<oz6> CREATOR = new bwd((byte) 1);
+public abstract class oz6 {
+    public static final HashSet a = new HashSet();
+    public static String b = "media3.common";
 
-    public oz6(long j, long j2, boolean z, boolean z2) {
-        this.a = Math.max(j, 0L);
-        this.b = Math.max(j2, 0L);
-        this.c = z;
-        this.d = z2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static synchronized void a(String str) {
+        synchronized (oz6.class) {
+            if (a.add(str)) {
+                b += ", " + str;
+            }
         }
-        if (!(obj instanceof oz6)) {
-            return false;
+    }
+
+    public static synchronized String b() {
+        String str;
+        synchronized (oz6.class) {
+            str = b;
         }
-        oz6 oz6Var = (oz6) obj;
-        return this.a == oz6Var.a && this.b == oz6Var.b && this.c == oz6Var.c && this.d == oz6Var.d;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        o9f.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        o9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        o9f.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        o9f.s(parcel, r);
+        return str;
     }
 }

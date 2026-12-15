@@ -3,9 +3,9 @@
 import java.io.File;
 import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class oa3 extends o56 implements rv4 {
+public final class oa3 extends q56 implements tv4 {
     public final /* synthetic */ byte b;
     public final /* synthetic */ jb3 c;
 
@@ -16,7 +16,7 @@ public final class oa3 extends o56 implements rv4 {
         this.c = jb3Var;
     }
 
-    @Override // rv4
+    @Override // tv4
     public final Object invoke() {
         switch (this.b) {
             case 0:
@@ -33,7 +33,7 @@ public final class oa3 extends o56 implements rv4 {
                     absolutePath.getClass();
                     linkedHashSet.add(absolutePath);
                 }
-                return new fh4(canonicalFile, ch4Var.a, (xx5) ch4Var.b.invoke(canonicalFile), new bh4(canonicalFile, (byte) 0));
+                return new fh4(canonicalFile, ch4Var.a, (zx5) ch4Var.b.invoke(canonicalFile), new bh4(canonicalFile, (byte) 0));
         }
     }
 }

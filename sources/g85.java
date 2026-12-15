@@ -1,120 +1,106 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.b;
+import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class g85 implements umc {
-    public final /* synthetic */ c a;
-    public final /* synthetic */ kp1 b;
-    public final /* synthetic */ rga c;
-    public final /* synthetic */ bb7 d;
-    public final /* synthetic */ TL_wallet.walletTransaction e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ b g;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ TLRPC.User i;
-    public final /* synthetic */ x85 j;
+public final /* synthetic */ class g85 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c b;
+    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ vmc d;
+    public final /* synthetic */ hb5 e;
 
-    public /* synthetic */ g85(c cVar, kp1 kp1Var, rga rgaVar, bb7 bb7Var, TL_wallet.walletTransaction wallettransaction, String str, b bVar, long j, TLRPC.User user, x85 x85Var) {
-        this.a = cVar;
-        this.b = kp1Var;
-        this.c = rgaVar;
-        this.d = bb7Var;
-        this.e = wallettransaction;
-        this.f = str;
-        this.g = bVar;
-        this.h = j;
-        this.i = user;
-        this.j = x85Var;
+    public /* synthetic */ g85(c cVar, boolean[] zArr, vmc vmcVar, hb5 hb5Var, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = zArr;
+        this.d = vmcVar;
+        this.e = hb5Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00b1  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00dd  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00b3  */
-    @Override // umc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj, Object obj2, Object obj3) {
-        boolean z;
-        c cVar = this.a;
-        kp1 kp1Var = this.b;
-        rga rgaVar = this.c;
-        bb7 bb7Var = this.d;
-        TL_wallet.walletTransaction wallettransaction = this.e;
-        String str = this.f;
-        b bVar = this.g;
-        long j = this.h;
-        TLRPC.User user = this.i;
-        x85 x85Var = this.j;
-        TL_wallet.sendTransfer sendtransfer = (TL_wallet.sendTransfer) obj;
-        String str2 = (String) obj2;
-        String str3 = (String) obj3;
-        if (sendtransfer == null) {
-            kp1Var.run();
-            rgaVar.k(bb7Var, null, false);
-            if (str3 == null) {
-                str3 = "NULL_ERROR";
-            }
-            c.m("failed sending: ".concat(str3));
-            return;
-        }
-        if (str2 != null) {
-            wallettransaction.comment = str2;
-            wallettransaction.comment_encrypted = true;
-        }
-        if (c.b(cVar.y(), str)) {
-            sendtransfer.data_gasless = null;
-        }
-        wallettransaction.comment_encrypted_preparing = false;
-        String str4 = wallettransaction.comment;
-        boolean z2 = wallettransaction.comment_encrypted;
-        if (bb7Var != null) {
-            TLRPC.MessageAction messageAction = bb7Var.k.action;
-            if (messageAction instanceof TLRPC.TL_messageActionGramTransfer) {
-                TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) messageAction;
-                tL_messageActionGramTransfer.comment = str4;
-                tL_messageActionGramTransfer.comment_encrypted = z2;
-                tL_messageActionGramTransfer.comment_encrypted_preparing = false;
-                bb7Var.M1 = true;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(bb7Var.k);
-                rgaVar.getMessagesStorage().n1(arrayList, false, true, false, 0, false, 0, 0L);
-                z = false;
-                rgaVar.getNotificationCenter().k(sv7.o0, Long.valueOf(bb7.B0(bb7Var.k)), jo4.t(bb7Var));
-                wallettransaction.gasless = sendtransfer.data_gasless == null ? true : z;
-                wallettransaction.gaslessMessageBodyHash = sendtransfer.gaslessMessageBodyHash;
-                wallettransaction.normalMessageBodyHash = sendtransfer.normalMessageBodyHash;
-                bVar.l();
-                bVar.j();
-                sendtransfer.random_id = j;
-                sendtransfer.user_id = mj7.s1(cVar.a).q1(user);
-                cVar.d0();
-                c.S("prepared sendTransfer, sending");
-                if (x85Var != null) {
-                    x85Var.m = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hb5 hb5Var = this.e;
+        final vmc vmcVar = this.d;
+        final boolean[] zArr = this.c;
+        c cVar = this.b;
+        final byte b2 = 0;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine2 = cVar.b;
+                    if (walletEngine2 != null) {
+                        walletEngine2.previewTonConnect(hb5Var, new vmc() { // from class: l85
+                            @Override // vmc
+                            public final void a(Object obj, Object obj2) {
+                                byte b3 = b2;
+                                vmc vmcVar2 = vmcVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b3) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            vmcVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            vmcVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        vmcVar.a(null, "NULL_ENGINE");
+                        break;
+                    }
                 }
-                ConnectionsManager.getInstance(cVar.a).sendRequestTyped(sendtransfer, new tc(z ? (byte) 1 : (byte) 0), new xn1(cVar, wallettransaction, rgaVar, bb7Var, kp1Var, (byte) 4));
-            }
+                break;
+            default:
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine22 = cVar.b;
+                    if (walletEngine22 != null) {
+                        final byte b3 = 1;
+                        walletEngine22.previewTonConnect(hb5Var, new vmc() { // from class: l85
+                            @Override // vmc
+                            public final void a(Object obj, Object obj2) {
+                                byte b32 = b3;
+                                vmc vmcVar2 = vmcVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b32) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            vmcVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            vmcVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        vmcVar.a(null, "NULL_ENGINE");
+                        break;
+                    }
+                }
+                break;
         }
-        z = false;
-        wallettransaction.gasless = sendtransfer.data_gasless == null ? true : z;
-        wallettransaction.gaslessMessageBodyHash = sendtransfer.gaslessMessageBodyHash;
-        wallettransaction.normalMessageBodyHash = sendtransfer.normalMessageBodyHash;
-        bVar.l();
-        bVar.j();
-        sendtransfer.random_id = j;
-        sendtransfer.user_id = mj7.s1(cVar.a).q1(user);
-        cVar.d0();
-        c.S("prepared sendTransfer, sending");
-        if (x85Var != null) {
-        }
-        ConnectionsManager.getInstance(cVar.a).sendRequestTyped(sendtransfer, new tc(z ? (byte) 1 : (byte) 0), new xn1(cVar, wallettransaction, rgaVar, bb7Var, kp1Var, (byte) 4));
     }
 }

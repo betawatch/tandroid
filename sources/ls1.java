@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ls1 extends View {
     public final /* synthetic */ byte a = 4;
@@ -64,9 +64,9 @@ public final class ls1 extends View {
                 int backgroundSizeY = gw1Var.m1.getBackgroundSizeY();
                 float x = getX();
                 float j7 = gw1Var.j7(getY());
-                yha yhaVar = (yha) this.c;
-                yhaVar.c(measuredWidth, backgroundSizeY, x, j7);
-                canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), yhaVar.b(1.0f, 1));
+                aia aiaVar = (aia) this.c;
+                aiaVar.c(measuredWidth, backgroundSizeY, x, j7);
+                canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), aiaVar.b(1.0f, 1));
                 super.dispatchDraw(canvas);
                 break;
             case 1:
@@ -77,27 +77,27 @@ public final class ls1 extends View {
             case 2:
                 int[] iArr = (int[]) obj;
                 wb wbVar = (wb) this.c;
-                if5 if5Var = (if5) this.d;
-                Matrix matrix = if5Var.f;
-                if (if5Var.h <= 0.0f || if5Var.d == null) {
+                kf5 kf5Var = (kf5) this.d;
+                Matrix matrix = kf5Var.f;
+                if (kf5Var.h <= 0.0f || kf5Var.d == null) {
                     canvas2 = canvas;
                 } else {
                     matrix.reset();
-                    float width = getWidth() / if5Var.c.getWidth();
+                    float width = getWidth() / kf5Var.c.getWidth();
                     matrix.postScale(width, width);
-                    if5Var.e.setLocalMatrix(matrix);
-                    if5Var.d.setAlpha((int) (if5Var.h * 255.0f));
+                    kf5Var.e.setLocalMatrix(matrix);
+                    kf5Var.d.setAlpha((int) (kf5Var.h * 255.0f));
                     canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), if5Var.d);
+                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), kf5Var.d);
                 }
                 if (!wbVar.isAttachedToWindow() || wbVar.getAlpha() <= 0.5f) {
-                    if5Var.dismiss();
+                    kf5Var.dismiss();
                 } else {
                     wbVar.getLocationInWindow(iArr);
                 }
                 canvas2.save();
                 canvas2.translate(iArr[0] - ((1.0f - wbVar.getScaleX()) * wbVar.getMeasuredWidth()), iArr[1] - ((1.0f - wbVar.getScaleY()) * wbVar.getMeasuredHeight()));
-                if (((jf5) wbVar.b).a(canvas2, wbVar.getMeasuredWidth(), if5Var.h)) {
+                if (((lf5) wbVar.b).a(canvas2, wbVar.getMeasuredWidth(), kf5Var.h)) {
                     invalidate();
                 }
                 canvas2.restore();
@@ -105,19 +105,19 @@ public final class ls1 extends View {
             case 3:
                 super.dispatchDraw(canvas);
                 int M = bm.M(48.0f);
-                cj5 cj5Var = (cj5) this.d;
-                int i = M + ((int) cj5Var.b.f);
+                ej5 ej5Var = (ej5) this.d;
+                int i = M + ((int) ej5Var.b.f);
                 Paint paint = (Paint) this.c;
-                paint.setColor(cj5Var.getThemedColor(eyb.m8));
+                paint.setColor(ej5Var.getThemedColor(gyb.m8));
                 RectF rectF2 = (RectF) obj;
                 float measuredWidth2 = getMeasuredWidth();
-                aVar = ((e) cj5Var).actionBar;
+                aVar = ((e) ej5Var).actionBar;
                 rectF2.set(0.0f, 0.0f, measuredWidth2, aVar.getMeasuredHeight() + i);
-                cj5Var.o0(canvas, rectF2, paint);
+                ej5Var.o0(canvas, rectF2, paint);
                 break;
             case 5:
-                obc obcVar = (obc) this.d;
-                io ioVar = obcVar.e;
+                qbc qbcVar = (qbc) this.d;
+                io ioVar = qbcVar.e;
                 float i2 = ioVar.i();
                 if (i2 > 0.0f) {
                     float U1 = bm.U1(0.6f, 1.0f, i2);
@@ -129,14 +129,14 @@ public final class ls1 extends View {
                     float M2 = bm.M(8.33f);
                     float M3 = bm.M(8.33f);
                     rn rnVar = (rn) obj;
-                    rnVar.setColor(rnVar.b.a(eyb.u0(obcVar.J, rnVar.a), false));
-                    textColor = obcVar.getTextColor();
-                    rnVar.setColor(hp2.f(obcVar.G, rnVar.getColor(), textColor));
+                    rnVar.setColor(rnVar.b.a(gyb.u0(qbcVar.J, rnVar.a), false));
+                    textColor = qbcVar.getTextColor();
+                    rnVar.setColor(hp2.f(qbcVar.G, rnVar.getColor(), textColor));
                     rnVar.setAlpha((int) (rnVar.getAlpha() * i2));
                     canvas.drawRoundRect(rectF3, M2, M3, rnVar);
                     ioVar.p(rectF3);
                     ioVar.C = (int) (i2 * 255.0f);
-                    ioVar.u(eyb.u0(eyb.Q8, (ayb) this.c));
+                    ioVar.u(gyb.u0(gyb.Q8, (cyb) this.c));
                     ioVar.draw(canvas);
                     canvas.restore();
                 }
@@ -152,12 +152,12 @@ public final class ls1 extends View {
                 super.onAttachedToWindow();
                 ViewTreeObserver viewTreeObserver = getViewTreeObserver();
                 this.d = viewTreeObserver;
-                viewTreeObserver.addOnDrawListener((jv4) this.c);
+                viewTreeObserver.addOnDrawListener((lv4) this.c);
                 break;
             case 7:
                 super.onAttachedToWindow();
-                if (((v79) this.c) != null) {
-                    postDelayed((toc) this.d, 200L);
+                if (((x79) this.c) != null) {
+                    postDelayed((tlc) this.d, 200L);
                     break;
                 }
                 break;
@@ -174,15 +174,15 @@ public final class ls1 extends View {
                 super.onDetachedFromWindow();
                 ViewTreeObserver viewTreeObserver = (ViewTreeObserver) this.d;
                 if (viewTreeObserver != null && viewTreeObserver.isAlive()) {
-                    ((ViewTreeObserver) this.d).removeOnDrawListener((jv4) this.c);
+                    ((ViewTreeObserver) this.d).removeOnDrawListener((lv4) this.c);
                 }
                 this.d = null;
                 break;
             case 7:
                 super.onDetachedFromWindow();
-                toc tocVar = (toc) this.d;
-                removeCallbacks(tocVar);
-                tocVar.run();
+                tlc tlcVar = (tlc) this.d;
+                removeCallbacks(tlcVar);
+                tlcVar.run();
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -226,18 +226,18 @@ public final class ls1 extends View {
             case 6:
                 Trace.beginSection("OnPostDraw");
                 try {
-                    Iterator it = ((rh9) obj).iterator();
+                    Iterator it = ((th9) obj).iterator();
                     while (it.hasNext()) {
-                        ((e45) it.next()).b();
+                        ((g45) it.next()).b();
                     }
                     return;
                 } finally {
                     Trace.endSection();
                 }
             case 7:
-                w79 w79Var = (w79) obj;
-                w79Var.e(canvas, 0.0f, 0.0f, getWidth());
-                if (w79Var.o < 1.0f || w79Var.l > 0) {
+                y79 y79Var = (y79) obj;
+                y79Var.e(canvas, 0.0f, 0.0f, getWidth());
+                if (y79Var.o < 1.0f || y79Var.l > 0) {
                     invalidate();
                     return;
                 }
@@ -249,7 +249,7 @@ public final class ls1 extends View {
     public final void onMeasure(int i, int i2) {
         switch (this.a) {
             case 5:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) Math.max(bm.M(16.66f), ((obc) this.d).e.d + bm.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(16.66f), TLObject.FLAG_30));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) Math.max(bm.M(16.66f), ((qbc) this.d).e.d + bm.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(16.66f), TLObject.FLAG_30));
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -277,7 +277,7 @@ public final class ls1 extends View {
     public final boolean verifyDrawable(Drawable drawable) {
         switch (this.a) {
             case 5:
-                return ((obc) this.d).e == drawable || super.verifyDrawable(drawable);
+                return ((qbc) this.d).e == drawable || super.verifyDrawable(drawable);
             default:
                 return super.verifyDrawable(drawable);
         }
@@ -291,38 +291,38 @@ public final class ls1 extends View {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ls1(cj5 cj5Var, Context context) {
+    public ls1(ej5 ej5Var, Context context) {
         super(context);
-        this.d = cj5Var;
+        this.d = ej5Var;
         this.b = new RectF();
         this.c = new Paint(1);
     }
 
     public ls1(Context context) {
         super(context);
-        this.b = new rh9(0, false);
-        this.c = new jv4(this, (byte) 1);
+        this.b = new th9(0, false);
+        this.c = new lv4(this, (byte) 1);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ls1(obc obcVar, Context context, ayb aybVar) {
+    public ls1(qbc qbcVar, Context context, cyb cybVar) {
         super(context);
-        this.d = obcVar;
-        this.c = aybVar;
-        this.b = new rn(this, aybVar);
-        obcVar.e.setCallback(this);
+        this.d = qbcVar;
+        this.c = cybVar;
+        this.b = new rn(this, cybVar);
+        qbcVar.e.setCallback(this);
     }
 
-    public ls1(Context context, v79 v79Var) {
+    public ls1(Context context, x79 x79Var) {
         super(context);
-        w79 w79Var = new w79();
-        this.b = w79Var;
-        this.d = new toc(this, (byte) 27);
-        if (w79Var.y != -16777216 || w79Var.z == null) {
-            w79Var.y = -16777216;
-            w79Var.z = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_IN);
+        y79 y79Var = new y79();
+        this.b = y79Var;
+        this.d = new tlc(this, (byte) 28);
+        if (y79Var.y != -16777216 || y79Var.z == null) {
+            y79Var.y = -16777216;
+            y79Var.z = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_IN);
         }
-        this.c = v79Var;
+        this.c = x79Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -330,13 +330,13 @@ public final class ls1 extends View {
         super(context);
         this.d = gw1Var;
         this.b = new RectF();
-        this.c = new yha(gw1Var.Ga);
+        this.c = new aia(gw1Var.Ga);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ls1(if5 if5Var, LaunchActivity launchActivity, wb wbVar) {
+    public ls1(kf5 kf5Var, LaunchActivity launchActivity, wb wbVar) {
         super(launchActivity);
-        this.d = if5Var;
+        this.d = kf5Var;
         this.c = wbVar;
         this.b = new int[2];
     }

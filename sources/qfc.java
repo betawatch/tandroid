@@ -1,44 +1,25 @@
 // default package
 
-import java.util.HashMap;
+import java.util.Set;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class qfc {
-    public final cc0 a;
-    public final String b;
-    public final o64 c;
-    public final gdc d;
-    public final rfc e;
+public final class qfc implements pfc {
+    public final Set a;
+    public final cc0 b;
+    public final tfc c;
 
-    public qfc(cc0 cc0Var, String str, o64 o64Var, gdc gdcVar, rfc rfcVar) {
-        this.a = cc0Var;
-        this.b = str;
-        this.c = o64Var;
-        this.d = gdcVar;
-        this.e = rfcVar;
+    public qfc(Set set, cc0 cc0Var, tfc tfcVar) {
+        this.a = set;
+        this.b = cc0Var;
+        this.c = tfcVar;
     }
 
-    public final void a(ya0 ya0Var, sfc sfcVar) {
-        gdc gdcVar = this.d;
-        if (gdcVar == null) {
-            zad.f("Null transformer");
-            return;
+    public final sfc a(String str, o64 o64Var, idc idcVar) {
+        Set set = this.a;
+        if (set.contains(o64Var)) {
+            return new sfc(this.b, str, o64Var, idcVar, this.c);
         }
-        rfc rfcVar = this.e;
-        nf3 nf3Var = rfcVar.c;
-        cc0 b = this.a.b(ya0Var.c);
-        za0 za0Var = new za0();
-        za0Var.h = new HashMap();
-        za0Var.f = Long.valueOf(rfcVar.a.c());
-        za0Var.g = Long.valueOf(rfcVar.b.c());
-        za0Var.a = this.b;
-        za0Var.e = new k64(this.c, (byte[]) gdcVar.apply(ya0Var.b));
-        za0Var.c = ya0Var.a;
-        sb0 sb0Var = ya0Var.d;
-        if (sb0Var != null) {
-            za0Var.d = sb0Var.a;
-        }
-        nf3Var.b.execute(new kp1(nf3Var, b, sfcVar, za0Var.b(), (byte) 12));
+        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", o64Var, set));
     }
 }

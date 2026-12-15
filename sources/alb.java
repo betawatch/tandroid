@@ -1,29 +1,24 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class alb implements ValueAnimator.AnimatorUpdateListener {
+public final class alb extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xlb b;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ zlb c;
 
-    public /* synthetic */ alb(xlb xlbVar, byte b) {
-        this.a = b;
-        this.b = xlbVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public alb(zlb zlbVar, int i, int i2) {
+        this.c = zlbVar;
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        xlb xlbVar = this.b;
-        switch (b) {
-            case 0:
-                xlbVar.d1.m();
-                break;
-            default:
-                xlbVar.n0();
-                break;
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.c.M(this.a, this.b);
     }
 }

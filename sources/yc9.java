@@ -1,56 +1,49 @@
 // default package
 
-import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class yc9 extends pg9 {
+public final /* synthetic */ class yc9 implements cnc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kd9 b;
+    public final /* synthetic */ md9 b;
 
-    public /* synthetic */ yc9(kd9 kd9Var, byte b) {
+    public /* synthetic */ yc9(md9 md9Var, byte b) {
         this.a = b;
-        this.b = kd9Var;
+        this.b = md9Var;
     }
 
-    @Override // pg9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ch9 ch9Var) {
+    @Override // cnc
+    public final void a(Object obj) {
         byte b = this.a;
-        kd9 kd9Var = this.b;
+        md9 md9Var = this.b;
+        View view = (View) obj;
         switch (b) {
             case 0:
-                super.d(rect, view, recyclerView, ch9Var);
-                if (!kd9Var.n()) {
-                    int T = RecyclerView.T(view);
-                    if (T == 0) {
-                        rect.left = bm.M(6.0f);
-                    }
-                    rect.right = bm.M(4.0f);
-                    if (T == kd9Var.b0.b() - 1) {
-                        if ((!kd9Var.V.isEmpty() && !mj7.s1(kd9Var.K).N3()) || kd9Var.n()) {
-                            rect.right = bm.M(2.0f);
-                            break;
-                        } else {
-                            rect.right = bm.M(6.0f);
-                            break;
-                        }
-                    }
-                } else {
-                    rect.left = 0;
-                    rect.right = 0;
+                ArrayList arrayList = md9Var.d;
+                md9Var.b.getClass();
+                int T = RecyclerView.T(view);
+                if (T >= 0 && T < arrayList.size() && (view instanceof kd9)) {
+                    ((kd9) view).f(((dd9) arrayList.get(T)).c, true);
                     break;
                 }
                 break;
             default:
-                int T2 = RecyclerView.T(view);
-                if (T2 == 0) {
-                    rect.left = bm.M(8.0f);
-                }
-                if (T2 == kd9Var.b0.b() - 1) {
-                    rect.right = bm.M(8.0f);
-                    break;
+                if (view instanceof kd9) {
+                    kd9 kd9Var = (kd9) view;
+                    jd9 jd9Var = kd9Var.b;
+                    kd9Var.O = false;
+                    jd9Var.setAlpha(1.0f);
+                    if (!md9Var.O0) {
+                        kd9Var.c();
+                        break;
+                    } else {
+                        jd9Var.setScaleX(kd9Var.J * (kd9Var.x ? 0.76f : 1.0f));
+                        jd9Var.setScaleY(kd9Var.J * (kd9Var.x ? 0.76f : 1.0f));
+                        break;
+                    }
                 }
                 break;
         }

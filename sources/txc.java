@@ -1,286 +1,209 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Rect;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-import java.util.zip.Inflater;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class txc implements wob {
-    public static final k73 e;
-    public final t68 a = new t68();
-    public final t68 b = new t68();
-    public final sxc c;
-    public Inflater d;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class txc extends FrameLayout {
+    public final wtc a;
+    public sxc b;
+    public int c;
+    public final TextView d;
+    public final TextView e;
+    public int f;
 
-    static {
-        xu5 xu5Var = zu5.b;
-        e = new k73(-9223372036854775807L, -9223372036854775807L, ji9.e);
+    public txc(Activity activity, wtc wtcVar) {
+        super(activity);
+        this.a = wtcVar;
+        setWillNotDraw(true);
+        sxc sxcVar = new sxc(activity, wtcVar);
+        this.b = sxcVar;
+        addView(sxcVar, l3f.a(53.5f, 53.5f, 1));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setGravity(1);
+        textView.setTextSize(1, 11.0f);
+        textView.setTextColor(-1);
+        textView.setImportantForAccessibility(2);
+        addView(textView, l3f.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setGravity(1);
+        textView2.setTextSize(1, 11.0f);
+        textView2.setTextColor(-1);
+        textView2.setImportantForAccessibility(2);
+        addView(textView2, l3f.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        textView.setVisibility(8);
+        textView2.setVisibility(8);
     }
 
-    public txc(List list) {
-        int i;
-        sxc sxcVar = new sxc();
-        this.c = sxcVar;
-        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
-        String str = pmc.a;
-        for (String str2 : trim.split("\\r?\\n", -1)) {
-            if (str2.startsWith("palette: ")) {
-                String[] split = str2.substring(9).split(",", -1);
-                sxcVar.f = new int[split.length];
-                for (int i2 = 0; i2 < split.length; i2++) {
-                    int[] iArr = sxcVar.f;
-                    try {
-                        i = Integer.parseInt(split[i2].trim(), 16);
-                    } catch (RuntimeException e2) {
-                        lqd.g("VobsubParser", "Parsing color failed", e2);
-                        i = 0;
-                    }
-                    iArr[i2] = i;
-                }
-            } else if (str2.startsWith("size: ")) {
-                String[] split2 = str2.substring(6).trim().split("x", -1);
-                if (split2.length != 2) {
-                    lqd.f("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
-                } else {
-                    try {
-                        sxcVar.g = Integer.parseInt(split2[0]);
-                        sxcVar.h = Integer.parseInt(split2[1]);
-                        sxcVar.d = true;
-                    } catch (RuntimeException e3) {
-                        lqd.g("VobsubParser", "Parsing IDX failed", e3);
-                    }
-                }
-            }
+    public final void a(int i) {
+        this.b.a = new gb9(R.raw.bt_to_speaker, i, i, true, null);
+        this.b.b = new gb9(R.raw.bt_to_speaker, i, i, true, null);
+        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    }
+
+    public final void b(int i, int i2, int i3, boolean z) {
+        sxc sxcVar = new sxc(getContext(), this.a);
+        if (i == R.raw.camera_flip2) {
+            gb9 gb9Var = new gb9(i, i2, i2, true, null);
+            sxcVar.c = gb9Var;
+            gb9Var.N(sxcVar);
+        } else {
+            sxcVar.a = new gb9(i, i2, i2, true, null);
+            gb9 gb9Var2 = new gb9(i, i2, i2, true, null);
+            sxcVar.b = gb9Var2;
+            gb9Var2.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
         }
+        sxcVar.a(i3, z, false);
+        sxcVar.setAlpha(0.0f);
+        sxcVar.setOnBtnClickedListener(this.b.y);
+        addView(sxcVar, l3f.a(53.5f, 53.5f, 1));
+        sxc sxcVar2 = this.b;
+        this.b = sxcVar;
+        sxcVar.animate().alpha(1.0f).setDuration(250L).start();
+        sxcVar2.animate().alpha(0.0f).setDuration(250L).setListener(new c98((Object) this, (Object) sxcVar2, (byte) 26)).start();
     }
 
-    @Override // wob
-    public final /* synthetic */ mob j(int i, int i2, byte[] bArr) {
-        return qs9.c(this, bArr, i2);
+    public final void c(int i) {
+        this.b.a = new gb9(R.raw.speaker_to_bt, i, i, true, null);
+        this.b.b = new gb9(R.raw.speaker_to_bt, i, i, true, null);
+        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Failed to find 'out' block for switch in B:76:0x00b7. Please report as an issue. */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x0269  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x027c  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0282  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0276  */
-    @Override // wob
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0134  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0149  */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x017e  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void m(byte[] bArr, int i, int i2, vob vobVar, ew2 ew2Var) {
-        k73 k73Var;
-        boolean z;
-        long j;
-        boolean z2;
+    public final void d(int i, boolean z, boolean z2) {
         boolean z3;
-        h73 h73Var;
-        long j2;
-        long j3;
-        ji9 ji9Var;
-        Rect rect;
-        t68 t68Var = this.a;
-        t68Var.L(i + i2, bArr);
-        t68Var.N(i);
-        Inflater inflater = this.d;
-        if (inflater == null) {
-            inflater = new Inflater();
-            this.d = inflater;
+        String M0;
+        TextView textView;
+        int visibility;
+        TextView textView2;
+        if (this.c == i && z == this.b.w) {
+            if (getVisibility() != 0) {
+                setVisibility(0);
+                return;
+            }
+            return;
         }
-        t68 t68Var2 = this.b;
-        if (pmc.R(t68Var, t68Var2, inflater)) {
-            t68Var.L(t68Var2.c, t68Var2.a);
+        if (getVisibility() != 0) {
+            setVisibility(0);
         }
-        sxc sxcVar = this.c;
-        long j4 = -9223372036854775807L;
-        sxcVar.b = -9223372036854775807L;
-        sxcVar.c = -9223372036854775807L;
-        boolean z4 = false;
-        sxcVar.e = false;
-        sxcVar.i = null;
-        sxcVar.j = -1;
-        sxcVar.k = -1;
-        int a = t68Var.a();
-        if (a < 2 || t68Var.H() != a) {
-            k73Var = e;
-        } else {
-            if (sxcVar.f == null) {
-                lqd.f("VobsubParser", "Skipping SPU (no palette)");
-            } else if (sxcVar.d) {
-                int i3 = t68Var.b - 2;
-                t68Var.N(t68Var.H() + i3);
-                while (true) {
-                    if (t68Var.a() < 4) {
-                        j = j4;
-                        z2 = z4;
-                        z = z2;
-                    } else {
-                        int i4 = t68Var.b;
-                        int H = t68Var.H() * 10000;
-                        int H2 = t68Var.H() + i3;
-                        z = (H2 == i4 || H2 >= t68Var.c) ? z4 : true;
-                        int i5 = z ? H2 : t68Var.c;
-                        j = j4;
-                        boolean z5 = true;
-                        while (t68Var.b < i5 && z5) {
-                            long j5 = H;
-                            int[] iArr = sxcVar.a;
-                            boolean z6 = z4;
-                            int A = t68Var.A();
-                            if (A != 255) {
-                                switch (A) {
-                                    case 0:
-                                        z3 = true;
-                                        break;
-                                    case 1:
-                                        sxcVar.b = j5;
-                                        z3 = true;
-                                        break;
-                                    case 2:
-                                        sxcVar.c = j5;
-                                        z3 = true;
-                                        break;
-                                    case 3:
-                                        if (t68Var.a() >= 2) {
-                                            int A2 = t68Var.A();
-                                            int A3 = t68Var.A();
-                                            iArr[3] = sxc.a(sxcVar.f, A2 >> 4);
-                                            iArr[2] = sxc.a(sxcVar.f, A2 & 15);
-                                            iArr[1] = sxc.a(sxcVar.f, A3 >> 4);
-                                            iArr[z6 ? 1 : 0] = sxc.a(sxcVar.f, A3 & 15);
-                                            sxcVar.e = true;
-                                            z3 = true;
-                                            break;
-                                        } else {
-                                            lqd.f("VobsubParser", "Incomplete color command");
-                                            break;
-                                        }
-                                    case 4:
-                                        if (t68Var.a() >= 2) {
-                                            if (!sxcVar.e) {
-                                                lqd.f("VobsubParser", "Ignoring alpha command before color command");
-                                                break;
-                                            } else {
-                                                int A4 = t68Var.A();
-                                                int A5 = t68Var.A();
-                                                iArr[3] = sxc.c(iArr[3], A4 >> 4);
-                                                iArr[2] = sxc.c(iArr[2], A4 & 15);
-                                                iArr[1] = sxc.c(iArr[1], A5 >> 4);
-                                                iArr[z6 ? 1 : 0] = sxc.c(iArr[z6 ? 1 : 0], A5 & 15);
-                                                z3 = true;
-                                                break;
-                                            }
-                                        } else {
-                                            lqd.f("VobsubParser", "Incomplete alpha command");
-                                            break;
-                                        }
-                                    case 5:
-                                        if (t68Var.a() >= 6) {
-                                            int A6 = t68Var.A();
-                                            int A7 = t68Var.A();
-                                            int i6 = (A6 << 4) | (A7 >> 4);
-                                            int A8 = ((A7 & 15) << 8) | t68Var.A();
-                                            int A9 = t68Var.A();
-                                            int A10 = t68Var.A();
-                                            sxcVar.i = new Rect(i6, (A9 << 4) | (A10 >> 4), A8 + 1, (((A10 & 15) << 8) | t68Var.A()) + 1);
-                                            z3 = true;
-                                            break;
-                                        } else {
-                                            lqd.f("VobsubParser", "Incomplete area command");
-                                            break;
-                                        }
-                                    case 6:
-                                        if (t68Var.a() >= 4) {
-                                            sxcVar.j = t68Var.H();
-                                            sxcVar.k = t68Var.H();
-                                            z3 = true;
-                                            break;
-                                        } else {
-                                            lqd.f("VobsubParser", "Incomplete offsets command");
-                                            break;
-                                        }
-                                    default:
-                                        dt8.q(A, "Unrecognized command: ", "VobsubParser");
-                                        break;
-                                }
-                                z4 = z6 ? 1 : 0;
-                                z5 = z3;
-                            }
-                            z3 = z6 ? 1 : 0;
-                            z4 = z6 ? 1 : 0;
-                            z5 = z3;
-                        }
-                        z2 = z4;
-                        if (z) {
-                            t68Var.N(H2);
-                        }
+        int M = bm.M(53.5f);
+        int F = ft8.F(i);
+        if (F != 0) {
+            if (F == 1) {
+                int i2 = this.c;
+                if (i2 == 5 || i2 == 4) {
+                    b(R.raw.camera_flip2, M, i, z);
+                    z3 = true;
+                } else if (i2 != 2) {
+                    this.b.c = new gb9(R.raw.camera_flip2, M, M, true, null);
+                    sxc sxcVar = this.b;
+                    sxcVar.c.N(sxcVar);
+                }
+            } else if (F != 2) {
+                if (F == 3) {
+                    int i3 = this.c;
+                    if (i3 == 5) {
+                        sxc sxcVar2 = this.b;
+                        z3 = z == sxcVar2.w;
+                        gb9 gb9Var = z ? sxcVar2.b : sxcVar2.a;
+                        gb9Var.N(sxcVar2);
+                        gb9Var.u0 = new oxc(this, M, (byte) 1);
+                        gb9Var.start();
+                    } else if (i3 == 2) {
+                        b(R.raw.bt_to_speaker, M, i, z);
+                        z3 = true;
+                    } else if (i3 != 4) {
+                        a(M);
                     }
-                    if (z) {
-                        j4 = j;
-                        z4 = z2;
-                    } else {
-                        if (sxcVar.f != null || !sxcVar.d || !sxcVar.e || (rect = sxcVar.i) == null || sxcVar.j == -1 || sxcVar.k == -1 || rect.width() < 2 || sxcVar.i.height() < 2) {
-                            h73Var = null;
-                        } else {
-                            Rect rect2 = sxcVar.i;
-                            int[] iArr2 = new int[rect2.height() * rect2.width()];
-                            nf1 nf1Var = new nf1();
-                            t68Var.N(sxcVar.j);
-                            nf1Var.k(t68Var);
-                            sxcVar.b(nf1Var, true, rect2, iArr2);
-                            t68Var.N(sxcVar.k);
-                            nf1Var.k(t68Var);
-                            sxcVar.b(nf1Var, z2, rect2, iArr2);
-                            h73Var = new h73(null, null, null, Bitmap.createBitmap(iArr2, rect2.width(), rect2.height(), Bitmap.Config.ARGB_8888), rect2.top / sxcVar.h, 0, 0, rect2.left / sxcVar.g, 0, TLObject.FLAG_31, -3.4028235E38f, rect2.width() / sxcVar.g, rect2.height() / sxcVar.h, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
-                        }
-                        j2 = sxcVar.c;
-                        if (j2 == j) {
-                            long j6 = sxcVar.b;
-                            if (j6 != j && j2 > j6) {
-                                j2 -= j6;
-                            }
-                            j3 = j2;
-                        } else {
-                            j3 = j;
-                        }
-                        if (h73Var == null) {
-                            ji9Var = zu5.u(h73Var);
-                        } else {
-                            xu5 xu5Var = zu5.b;
-                            ji9Var = ji9.e;
-                        }
-                        k73Var = new k73(sxcVar.b, j3, ji9Var);
+                } else if (F == 4) {
+                    int i4 = this.c;
+                    if (i4 == 4) {
+                        sxc sxcVar3 = this.b;
+                        z3 = z == sxcVar3.w;
+                        gb9 gb9Var2 = z ? sxcVar3.b : sxcVar3.a;
+                        gb9Var2.N(sxcVar3);
+                        gb9Var2.u0 = new oxc(this, M, (byte) 0);
+                        gb9Var2.start();
+                    } else if (i4 == 2) {
+                        b(R.raw.speaker_to_bt, M, i, z);
+                        z3 = true;
+                    } else if (i4 != 5) {
+                        c(M);
                     }
                 }
-            } else {
-                lqd.f("VobsubParser", "Skipping SPU (no plane)");
+            } else if (this.c != 3) {
+                this.b.a = new gb9(R.raw.video_stop, M, M, true, null);
+                this.b.b = new gb9(R.raw.video_stop, M, M, true, null);
+                this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+                sxc sxcVar4 = this.b;
+                sxcVar4.b.N(sxcVar4);
             }
-            j = -9223372036854775807L;
-            z2 = false;
-            if (sxcVar.f != null) {
+            if (!z3) {
+                this.b.a(i, z, (this.c == 0 || z2) ? false : true);
             }
-            h73Var = null;
-            j2 = sxcVar.c;
-            if (j2 == j) {
+            int F2 = ft8.F(i);
+            M0 = F2 == 0 ? F2 != 1 ? F2 != 2 ? F2 != 3 ? F2 != 4 ? "" : ki6.M0(2131742793, null) : ki6.M0(2131743057, null) : z ? ki6.M0(2131742792, null) : ki6.M0(2131742791, null) : ki6.M0(2131742960, null) : z ? ki6.M0(2131742784, null) : ki6.M0(2131742847, null);
+            setContentDescription(M0);
+            textView = this.d;
+            visibility = textView.getVisibility();
+            textView2 = this.e;
+            if (visibility != 8 && textView2.getVisibility() == 8) {
+                textView.setVisibility(0);
+                textView.setText(M0);
+                textView2.setText(M0);
+            } else if (textView2.getText().equals(M0) || !textView.getText().equals(M0)) {
+                textView.animate().alpha(0.0f).translationY(-bm.M(4.0f)).setDuration(140L).setListener(new c98(this, M0, (byte) 25)).start();
+                textView2.setText(M0);
+                textView2.setVisibility(0);
+                textView2.setAlpha(0.0f);
+                textView2.setTranslationY(bm.M(5.0f));
+                textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new exc(this, (byte) 2)).start();
             }
-            if (h73Var == null) {
-            }
-            k73Var = new k73(sxcVar.b, j3, ji9Var);
+            this.c = i;
         }
-        ew2Var.accept(k73Var);
+        if (this.c != 1) {
+            this.b.a = new gb9(R.raw.call_mute, M, M, true, null);
+            this.b.b = new gb9(R.raw.call_mute, M, M, true, null);
+            this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+            sxc sxcVar5 = this.b;
+            sxcVar5.b.N(sxcVar5);
+        }
+        z3 = false;
+        if (!z3) {
+        }
+        int F22 = ft8.F(i);
+        if (F22 == 0) {
+        }
+        setContentDescription(M0);
+        textView = this.d;
+        visibility = textView.getVisibility();
+        textView2 = this.e;
+        if (visibility != 8) {
+        }
+        if (textView2.getText().equals(M0)) {
+        }
+        textView.animate().alpha(0.0f).translationY(-bm.M(4.0f)).setDuration(140L).setListener(new c98(this, M0, (byte) 25)).start();
+        textView2.setText(M0);
+        textView2.setVisibility(0);
+        textView2.setAlpha(0.0f);
+        textView2.setTranslationY(bm.M(5.0f));
+        textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new exc(this, (byte) 2)).start();
+        this.c = i;
     }
 
-    @Override // wob
-    public final int p() {
-        return 2;
-    }
-
-    @Override // wob
-    public final void reset() {
+    public void setOnBtnClickedListener(rxc rxcVar) {
+        this.b.setOnBtnClickedListener(rxcVar);
     }
 }

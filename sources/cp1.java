@@ -3,7 +3,7 @@
 import org.telegram.messenger.MediaController;
 import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cp1 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -50,7 +50,7 @@ public final /* synthetic */ class cp1 implements Runnable {
                             if (lVar != null) {
                                 lVar.E.f(1, true, false);
                             }
-                            qy6 d0 = qy6.d0(ws1Var.R);
+                            sy6 d0 = sy6.d0(ws1Var.R);
                             long j2 = ws1Var.F3;
                             gw1 gw1Var2 = ws1Var.E3;
                             d0.h2(j2, (gw1Var2 == null || !gw1Var2.x4) ? 0L : gw1Var2.c(), true);

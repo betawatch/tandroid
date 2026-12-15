@@ -2,7 +2,7 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class Place {
     private final CarLocation mLocation;
@@ -42,7 +42,7 @@ public final class Place {
         return "[ location: " + this.mLocation + ", marker: " + this.mMarker + "]";
     }
 
-    public Place(tn8 tn8Var) {
+    public Place(vn8 vn8Var) {
         throw null;
     }
 }

@@ -7,7 +7,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class rs0 extends LinearLayout {
     public final TextView a;
@@ -21,22 +21,22 @@ public final class rs0 extends LinearLayout {
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setTextSize(1, 16.0f);
-        gzb.X(textView, eyb.d5, null);
-        textView.setGravity(ii6.a0 ? 5 : 3);
-        addView(textView, j3f.t(-1, -2, 51, 0, 7, 0, 0));
+        izb.X(textView, gyb.d5, null);
+        textView.setGravity(ki6.a0 ? 5 : 3);
+        addView(textView, l3f.t(-1, -2, 51, 0, 7, 0, 0));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         textView2.setTextSize(1, 13.0f);
-        gzb.X(textView2, eyb.k5, null);
-        textView2.setGravity(ii6.a0 ? 5 : 3);
-        addView(textView2, j3f.t(-1, -2, 51, 0, 4, 0, 0));
+        izb.X(textView2, gyb.k5, null);
+        textView2.setGravity(ki6.a0 ? 5 : 3);
+        addView(textView2, l3f.t(-1, -2, 51, 0, 4, 0, 0));
     }
 
     @Override // android.widget.LinearLayout, android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.c) {
-            canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth(), getHeight(), eyb.h0);
+            canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth(), getHeight(), gyb.h0);
         }
     }
 

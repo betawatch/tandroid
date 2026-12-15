@@ -1,40 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class os5 extends sp6 {
-    public final /* synthetic */ byte g;
-    public final String h;
-    public final String i;
-
-    public /* synthetic */ os5(String str, String str2, byte b) {
-        this.g = b;
-        this.h = str;
-        this.i = str2;
+public final class os5 extends b65 {
+    @Override // rh0
+    public final yb4[] f() {
+        return mud.c;
     }
 
-    @Override // sp6
-    public final void a(l1e l1eVar) {
-        switch (this.g) {
-            case 0:
-                l1eVar.i(this);
-                break;
-            default:
-                l1eVar.s(this);
-                break;
-        }
+    @Override // rh0
+    public final boolean p() {
+        return true;
     }
 
-    @Override // sp6
-    public final String f() {
-        byte b = this.g;
-        String str = this.i;
-        String str2 = this.h;
-        switch (b) {
-            case 0:
-                return "destination=" + str2 + ", title=" + str;
-            default:
-                return "destination=" + str2 + ", title=" + str;
-        }
+    @Override // rh0
+    public final boolean x() {
+        return true;
     }
 }

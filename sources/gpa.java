@@ -1,34 +1,61 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gpa implements vd, yl7 {
-    public final /* synthetic */ rsa a;
-    public final /* synthetic */ TL_stories.StoryItem b;
+public final /* synthetic */ class gpa implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ tsa b;
+    public final /* synthetic */ cyb c;
+    public final /* synthetic */ db7 d;
+    public final /* synthetic */ int e;
 
-    public /* synthetic */ gpa(rsa rsaVar, TL_stories.StoryItem storyItem) {
-        this.a = rsaVar;
-        this.b = storyItem;
+    public /* synthetic */ gpa(tsa tsaVar, cyb cybVar, int i, db7 db7Var) {
+        this.b = tsaVar;
+        this.c = cybVar;
+        this.e = i;
+        this.d = db7Var;
     }
 
-    @Override // yl7
-    public final void a(String str) {
-        this.a.C0(this.b, str);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                de[] deVarArr = {new de(3, this.c, this.b.getContext())};
+                int i = this.e;
+                int v0 = tga.B(i).v0(this.d, null, new gj0(deVarArr, (byte) 10));
+                if (v0 != 0) {
+                    bm.g3(new lpa(deVarArr, i, v0, (byte) 0), 500L);
+                    break;
+                }
+                break;
+            default:
+                tsa tsaVar = this.b;
+                Context context = tsaVar.getContext();
+                cyb cybVar = this.c;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar, context);
+                de deVar = alertDialog$Builder.a;
+                deVar.N0 = false;
+                db7 db7Var = this.d;
+                if (db7Var.d4()) {
+                    deVar.S = ki6.M0(2131744384, null);
+                    deVar.U = ki6.M0(2131744385, null);
+                } else {
+                    deVar.S = ki6.M0(2131744389, null);
+                    deVar.U = ki6.M0(2131744390, null);
+                }
+                alertDialog$Builder.j(ki6.M0(2131744401, null), new ao(tsaVar, cybVar, db7Var, this.e, (byte) 10));
+                ft8.z(null, 2131752564, alertDialog$Builder, null);
+                break;
+        }
     }
 
-    @Override // vd
-    public final void o(de deVar, int i) {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(this.b);
-        rsa rsaVar = this.a;
-        e eVar = rsaVar.y1;
-        eVar.getMessagesController().O1().r(arrayList, rsaVar.m1);
-        m41.b0(eVar).Q(R.raw.ic_delete, 36, ii6.G(1, "StoriesDeleted", new Object[0])).j();
-        rsaVar.F(false);
+    public /* synthetic */ gpa(tsa tsaVar, cyb cybVar, db7 db7Var, int i) {
+        this.b = tsaVar;
+        this.c = cybVar;
+        this.d = db7Var;
+        this.e = i;
     }
 }

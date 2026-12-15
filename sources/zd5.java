@@ -1,48 +1,24 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class zd5 implements eg5 {
-    public final /* synthetic */ vf5 a;
+public final class zd5 extends View {
+    public final /* synthetic */ xf5 a;
 
-    public zd5(vf5 vf5Var) {
-        this.a = vf5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zd5(xf5 xf5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a = xf5Var;
     }
 
-    public final void a(GroupCallMessage groupCallMessage) {
-        e Q = LaunchActivity.Q();
-        if (Q == null) {
-            return;
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.a.D0();
         }
-        boolean z = Q instanceof ProfileActivity;
-        vf5 vf5Var = this.a;
-        if (z && ((ProfileActivity) Q).a() == groupCallMessage.fromId) {
-            vf5Var.dismiss();
-            return;
-        }
-        int A0 = vf5Var.A0();
-        Bundle bundle = new Bundle();
-        long j = groupCallMessage.fromId;
-        if (j > 0) {
-            bundle.putLong("user_id", j);
-        } else {
-            bundle.putLong("chat_id", -j);
-        }
-        boolean z2 = true;
-        if (groupCallMessage.fromId == glc.h(vf5Var.j1.a).e()) {
-            bundle.putBoolean("my_profile", true);
-        }
-        ProfileActivity profileActivity = new ProfileActivity(bundle, null);
-        if (A0 > 0 && A0 != Integer.MAX_VALUE) {
-            z2 = false;
-        }
-        Q.presentFragment(profileActivity, false, z2);
-        vf5Var.dismiss();
     }
 }

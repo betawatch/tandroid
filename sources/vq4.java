@@ -3,16 +3,16 @@
 import java.io.Serializable;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class vq4 implements lq4 {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ lq4 b;
     public final /* synthetic */ Serializable c;
 
-    public vq4(lq4 lq4Var, ph9 ph9Var) {
+    public vq4(lq4 lq4Var, rh9 rh9Var) {
         this.b = lq4Var;
-        this.c = ph9Var;
+        this.c = rh9Var;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:24:0x006a, code lost:
@@ -50,7 +50,7 @@ public final class vq4 implements lq4 {
         ?? r9;
         vq4 vq4Var;
         byte b = this.a;
-        Object obj3 = ojc.a;
+        Object obj3 = qjc.a;
         Object obj4 = m03.a;
         boolean z = true;
         switch (b) {
@@ -64,7 +64,7 @@ public final class vq4 implements lq4 {
                             Object obj5 = uq4Var.b;
                             i = uq4Var.d;
                             if (i != 0) {
-                                c9f.b(obj5);
+                                e9f.b(obj5);
                                 lq4 lq4Var = this.b;
                                 uq4Var.a = this;
                                 uq4Var.d = 1;
@@ -76,11 +76,11 @@ public final class vq4 implements lq4 {
                                 }
                             } else {
                                 if (i != 1) {
-                                    trb.b("call to 'resume' before 'invoke' with coroutine");
+                                    vrb.b("call to 'resume' before 'invoke' with coroutine");
                                     return null;
                                 }
                                 vq4 vq4Var2 = uq4Var.a;
-                                c9f.b(obj5);
+                                e9f.b(obj5);
                                 this = vq4Var2;
                             }
                             return obj3;
@@ -90,7 +90,7 @@ public final class vq4 implements lq4 {
                     }
                     return obj3;
                 } catch (Throwable th) {
-                    ((ph9) this.c).a = th;
+                    ((rh9) this.c).a = th;
                     throw th;
                 }
                 uq4Var = new uq4(this, qz2Var);
@@ -105,7 +105,7 @@ public final class vq4 implements lq4 {
                         obj2 = zq4Var.b;
                         i2 = zq4Var.c;
                         if (i2 != 0) {
-                            c9f.b(obj2);
+                            e9f.b(obj2);
                             qa3 qa3Var = (qa3) this.c;
                             zq4Var.a = this;
                             zq4Var.e = obj;
@@ -116,11 +116,11 @@ public final class vq4 implements lq4 {
                         } else {
                             if (i2 != 1) {
                                 if (i2 != 2) {
-                                    trb.b("call to 'resume' before 'invoke' with coroutine");
+                                    vrb.b("call to 'resume' before 'invoke' with coroutine");
                                     return null;
                                 }
                                 vq4 vq4Var3 = zq4Var.a;
-                                c9f.b(obj2);
+                                e9f.b(obj2);
                                 vq4Var = vq4Var3;
                                 if (z) {
                                     return obj3;
@@ -129,7 +129,7 @@ public final class vq4 implements lq4 {
                             }
                             obj = zq4Var.e;
                             vq4 vq4Var4 = zq4Var.a;
-                            c9f.b(obj2);
+                            e9f.b(obj2);
                             r9 = vq4Var4;
                         }
                         if (!((Boolean) obj2).booleanValue()) {

@@ -8,9 +8,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LanguageSelectActivity;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ke implements vd, s78 {
+public final /* synthetic */ class ke implements vd, u78 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ LaunchActivity b;
 
@@ -19,10 +19,10 @@ public final /* synthetic */ class ke implements vd, s78 {
         this.b = launchActivity;
     }
 
-    @Override // s78
-    public final void b(u78 u78Var) {
+    @Override // u78
+    public final void b(w78 w78Var) {
         String str = LaunchActivity.D1;
-        hoa.B = false;
+        joa.B = false;
         LaunchActivity launchActivity = this.b;
         Intent intent = launchActivity.K0;
         if (intent != null) {
@@ -50,9 +50,9 @@ public final /* synthetic */ class ke implements vd, s78 {
                 launchActivity.r0.getView().setVisibility(0);
             }
         }
-        sv7.e().k(sv7.q0, u78Var);
+        uv7.e().k(uv7.q0, w78Var);
         try {
-            qx7.n(glc.t0).Y();
+            sx7.n(ilc.t0).Y();
         } catch (Exception e) {
             cg4.g(e, true);
         }
@@ -81,7 +81,7 @@ public final /* synthetic */ class ke implements vd, s78 {
                 break;
             default:
                 String str = LaunchActivity.D1;
-                mj7.s1(launchActivity.P).K3(2);
+                oj7.s1(launchActivity.P).K3(2);
                 break;
         }
     }

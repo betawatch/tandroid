@@ -3,9 +3,9 @@
 import android.view.View;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class si2 implements vd, xmc {
+public final /* synthetic */ class si2 implements vd, anc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ wi2 b;
 
@@ -14,9 +14,9 @@ public final /* synthetic */ class si2 implements vd, xmc {
         this.b = wi2Var;
     }
 
-    @Override // xmc
+    @Override // anc
     public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.b.f0((iic) obj, (View) obj2);
+        this.b.f0((kic) obj, (View) obj2);
     }
 
     @Override // vd

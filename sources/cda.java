@@ -1,48 +1,87 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class cda extends h38 {
-    public final /* synthetic */ qmb c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ fda e;
+public final class cda extends rsc {
+    public boolean x0;
+    public final /* synthetic */ hda y0;
+    public final /* synthetic */ hda z0;
 
-    public cda(fda fdaVar, qmb qmbVar, Context context) {
-        this.e = fdaVar;
-        this.c = qmbVar;
-        this.d = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cda(hda hdaVar, Context context) {
+        super(context);
+        this.z0 = hdaVar;
+        this.y0 = hdaVar;
     }
 
-    @Override // h38
-    public final void a(psc pscVar, Object obj) {
-        pscVar.removeView((View) obj);
-        this.e.H.remove(obj);
+    public final boolean A(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
+        }
+        if (this.x0 && this.y0.y <= 0) {
+            try {
+                return super.onInterceptTouchEvent(motionEvent);
+            } catch (Exception unused) {
+            }
+        }
+        return false;
     }
 
-    @Override // h38
-    public final int b() {
-        return this.e.G.size();
+    public final boolean B(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
+        }
+        if (!this.x0 || this.y0.y > 0) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
-    @Override // h38
-    public final Object e(psc pscVar, int i) {
-        fda fdaVar = this.e;
-        bda bdaVar = new bda(this, this.c, this.d, fdaVar.I, new ip9(this, (byte) 6));
-        bdaVar.setTag(Integer.valueOf(i));
-        bdaVar.setShadowDrawable(fdaVar.s);
-        bdaVar.setPadding(0, bm.M(16.0f), 0, 0);
-        bdaVar.f(fdaVar.E, (eda) fdaVar.G.get(i));
-        bdaVar.setListBottomPadding(fdaVar.d);
-        pscVar.addView(bdaVar);
-        fdaVar.H.add(bdaVar);
-        return bdaVar;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float y = motionEvent.getY();
+        currentTopOffset = this.z0.getCurrentTopOffset();
+        if (y >= currentTopOffset || motionEvent.getAction() != 0) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
     }
 
-    @Override // h38
-    public final boolean f(View view, Object obj) {
-        return view == obj;
+    @Override // rsc, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        hda hdaVar = this.z0;
+        currentTopOffset = hdaVar.getCurrentTopOffset();
+        if (y < currentTopOffset) {
+            return false;
+        }
+        currentTopOffset2 = hdaVar.getCurrentTopOffset();
+        if (Math.abs(currentTopOffset2 - hdaVar.d) > bm.M(1.0f)) {
+            return false;
+        }
+        return A(motionEvent);
+    }
+
+    @Override // rsc, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        hda hdaVar = this.z0;
+        currentTopOffset = hdaVar.getCurrentTopOffset();
+        if (y < currentTopOffset) {
+            return false;
+        }
+        currentTopOffset2 = hdaVar.getCurrentTopOffset();
+        if (Math.abs(currentTopOffset2 - hdaVar.d) > bm.M(1.0f)) {
+            return false;
+        }
+        return B(motionEvent);
     }
 }

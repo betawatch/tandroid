@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class s3e implements gz7 {
-    public static final s3e a = new s3e();
-
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)));
+public final class s3e extends p2e {
+    @Override // p2e
+    public final void a(long j, Object obj) {
+        ((bqd) ((i0e) pfe.l(j, obj))).a = false;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // p2e
+    public final void b(ryd rydVar, ryd rydVar2, long j) {
+        i0e i0eVar = (i0e) pfe.l(j, rydVar);
+        i0e i0eVar2 = (i0e) pfe.l(j, rydVar2);
+        int size = i0eVar.size();
+        int size2 = i0eVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((bqd) i0eVar).a) {
+                i0eVar = i0eVar.f(size2 + size);
+            }
+            i0eVar.addAll(i0eVar2);
         }
-        throw null;
+        if (size > 0) {
+            i0eVar2 = i0eVar;
+        }
+        pfe.d(j, rydVar, i0eVar2);
     }
 }

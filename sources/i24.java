@@ -7,9 +7,9 @@ import android.util.Pair;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i24 implements i45, uf9, t3a, qb4 {
+public final /* synthetic */ class i24 implements k45, wf9, v3a, qb4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ p54 b;
 
@@ -18,7 +18,7 @@ public final /* synthetic */ class i24 implements i45, uf9, t3a, qb4 {
         this.b = p54Var;
     }
 
-    @Override // t3a
+    @Override // v3a
     public final void a(int i) {
         int i2;
         c54 c54Var;
@@ -42,13 +42,13 @@ public final /* synthetic */ class i24 implements i45, uf9, t3a, qb4 {
                             v44Var.g1(i2, -bm.M(4.0f));
                         }
                         if (i == p54Var.t0) {
-                            ArrayList arrayList = mj7.s1(i3).A3;
+                            ArrayList arrayList = oj7.s1(i3).A3;
                             if (!arrayList.isEmpty()) {
                                 x44Var.a((String) arrayList.get(0), true);
                             }
                         }
                     } else {
-                        ArrayList arrayList2 = mj7.s1(i3).A3;
+                        ArrayList arrayList2 = oj7.s1(i3).A3;
                         p54Var.k0.H((String) arrayList2.get(i - p54Var.u0));
                         int i4 = i - p54Var.u0;
                         if (i4 > 0) {
@@ -121,7 +121,7 @@ public final /* synthetic */ class i24 implements i45, uf9, t3a, qb4 {
                             break;
                         }
                     } else {
-                        p54Var.u1.g(new mgc(p54Var.getContext(), new k34(p54Var), p54Var.y1, p54Var.z1, p54Var.A1, null, p54Var.a2));
+                        p54Var.u1.g(new ogc(p54Var.getContext(), new k34(p54Var), p54Var.y1, p54Var.z1, p54Var.A1, null, p54Var.a2));
                         break;
                     }
                 }
@@ -129,7 +129,7 @@ public final /* synthetic */ class i24 implements i45, uf9, t3a, qb4 {
         }
     }
 
-    @Override // uf9
+    @Override // wf9
     public final boolean c(int i, View view) {
         String str;
         int i2;
@@ -142,7 +142,7 @@ public final /* synthetic */ class i24 implements i45, uf9, t3a, qb4 {
             y44 y44Var = (y44) view;
             if (y44Var.c) {
                 View H = c44Var.H(view);
-                fh9 V = H != null ? c44Var.V(H) : null;
+                hh9 V = H != null ? c44Var.V(H) : null;
                 if (V != null && V.b() <= p54Var.getRecentEmoji().size()) {
                     p54Var.u1.n();
                 }
@@ -246,14 +246,14 @@ public final /* synthetic */ class i24 implements i45, uf9, t3a, qb4 {
         return false;
     }
 
-    @Override // i45
+    @Override // k45
     public final void q(int i) {
         p54 p54Var = this.b;
         tt3 tt3Var = p54Var.k2;
         if (Build.VERSION.SDK_INT < 31 || tt3Var == null) {
             return;
         }
-        if (l4e.a(i, 4)) {
+        if (n4e.a(i, 4)) {
             tt3Var.h(p54Var.n2.e());
         }
         tt3Var.e(p54Var.l2, p54Var.getWidth(), p54Var.getHeight());

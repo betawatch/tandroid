@@ -1,24 +1,23 @@
 // default package
 
-import android.os.Build;
-import java.lang.reflect.Method;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class on7 {
-    public Method a;
-    public Method b;
-    public Method c;
+public final class on7 extends c4 {
+    public static final Parcelable.Creator<on7> CREATOR = new vgd((byte) 1);
+    public final PendingIntent a;
 
-    public on7(Method method, Method method2, Method method3) {
-        this.a = method;
-        this.b = method2;
-        this.c = method3;
+    public on7(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
     }
 
-    public static void a() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.k(parcel, 1, this.a, i);
+        q9f.s(parcel, r);
     }
 }

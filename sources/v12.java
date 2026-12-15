@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class v12 extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -82,15 +82,15 @@ public final class v12 extends FrameLayout {
                 p22 p22Var = b32Var.H1;
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
                 if (p22Var == chatAttachAlertPhotoLayout) {
-                    accessibilityNodeInfo.setText(ii6.G(chatAttachAlertPhotoLayout.getSelectedItemsCount(), "AccDescrSendPhotos", new Object[0]));
+                    accessibilityNodeInfo.setText(ki6.G(chatAttachAlertPhotoLayout.getSelectedItemsCount(), "AccDescrSendPhotos", new Object[0]));
                 } else {
                     h52 h52Var = b32Var.v1;
                     if (p22Var == h52Var) {
-                        accessibilityNodeInfo.setText(ii6.G(h52Var.getSelectedItemsCount(), "AccDescrSendFiles", new Object[0]));
+                        accessibilityNodeInfo.setText(ki6.G(h52Var.getSelectedItemsCount(), "AccDescrSendFiles", new Object[0]));
                     } else {
                         l32 l32Var = b32Var.r1;
                         if (p22Var == l32Var) {
-                            accessibilityNodeInfo.setText(ii6.G(l32Var.getSelectedItemsCount(), "AccDescrSendAudio", new Object[0]));
+                            accessibilityNodeInfo.setText(ki6.G(l32Var.getSelectedItemsCount(), "AccDescrSendAudio", new Object[0]));
                         }
                     }
                 }

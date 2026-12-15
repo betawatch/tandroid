@@ -1,60 +1,37 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class co9 implements rwb {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ eo9 d;
+public final class co9 extends jic {
+    public static final /* synthetic */ int b = 0;
 
-    public co9(eo9 eo9Var, Layout layout, int i, int i2) {
-        this.d = eo9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    static {
+        jic.h(new co9());
     }
 
-    @Override // rwb
-    public final Layout a() {
-        return this.a;
+    @Override // jic
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        do9 do9Var = (do9) view;
+        wl0 wl0Var = (wl0) kicVar.H;
+        bo9 bo9Var = (bo9) kicVar.I;
+        do9Var.a = wl0Var;
+        do9Var.F = bo9Var;
+        do9Var.c(wl0Var);
+        do9Var.h();
     }
 
-    @Override // rwb
-    public final Rect c() {
-        return null;
+    @Override // jic
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        do9 do9Var = new do9(i, cybVar, context);
+        do9Var.setBackground(new tp9(gyb.u0(gyb.X5, cybVar)));
+        return do9Var;
     }
 
-    @Override // rwb
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override // rwb
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override // rwb
-    public final CharSequence getText() {
-        TL_iv.PageBlock pageBlock;
-        TL_iv.PageCaption pageCaption;
-        TL_iv.RichText richText;
-        wl0 V0 = this.d.c.V0();
-        return (V0 == null || (pageBlock = V0.b) == null || (pageCaption = pageBlock.caption) == null || (richText = pageCaption.text) == null) ? "" : iv9.r(richText, null, true);
-    }
-
-    @Override // rwb
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override // rwb
-    public final int getY() {
-        return this.c;
+    @Override // jic
+    public final boolean f() {
+        return false;
     }
 }

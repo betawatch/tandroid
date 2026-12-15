@@ -1,40 +1,57 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class pwf {
-    public static final cl6 a = new cl6("MediaSessionUtils", null);
+public final class pwf extends nsf {
+    public final transient cnd h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public static ArrayList a(x8e x8eVar) {
-        try {
-            Parcel T = x8eVar.T(x8eVar.R(), 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(ev7.CREATOR);
-            T.recycle();
-            return createTypedArrayList;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getNotificationActions", x8e.class.getSimpleName()};
-            cl6 cl6Var = a;
-            Log.e(cl6Var.a, cl6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
-        }
+    public pwf(cnd cndVar, Object[] objArr) {
+        super((byte) 2);
+        this.h = cndVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    public static int[] b(x8e x8eVar) {
-        try {
-            Parcel T = x8eVar.T(x8eVar.R(), 4);
-            int[] createIntArray = T.createIntArray();
-            T.recycle();
-            return createIntArray;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getCompactViewActionIndices", x8e.class.getSimpleName()};
-            cl6 cl6Var = a;
-            Log.e(cl6Var.a, cl6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    @Override // vod
+    public final int h(Object[] objArr) {
+        zmf zmfVar = this.f;
+        if (zmfVar == null) {
+            zmfVar = new dwf(this);
+            this.f = zmfVar;
+        }
+        return zmfVar.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        zmf zmfVar = this.f;
+        if (zmfVar == null) {
+            zmfVar = new dwf(this);
+            this.f = zmfVar;
+        }
+        return zmfVar.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

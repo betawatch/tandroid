@@ -4,9 +4,9 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ig2 implements hzb {
+public final class ig2 implements jzb {
     public boolean a = false;
     public final /* synthetic */ vg2 b;
 
@@ -14,7 +14,7 @@ public final class ig2 implements hzb {
         this.b = vg2Var;
     }
 
-    @Override // hzb
+    @Override // jzb
     public final void a(float f) {
         ArrayList arrayList;
         vg2 vg2Var = this.b;
@@ -36,12 +36,12 @@ public final class ig2 implements hzb {
             }
             this.a = true;
         }
-        eb9 eb9Var = vg2Var.u1;
-        int i3 = eyb.xi;
-        int u0 = eyb.u0(i3, vg2Var.H0);
+        gb9 gb9Var = vg2Var.u1;
+        int i3 = gyb.xi;
+        int u0 = gyb.u0(i3, vg2Var.H0);
         vg2Var.Z1 = u0;
-        eb9Var.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
-        vg2Var.t0(eyb.u0(eyb.U6, vg2Var.H0));
+        gb9Var.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
+        vg2Var.t0(gyb.u0(gyb.U6, vg2Var.H0));
         if (vg2Var.E1) {
             for (int i4 = 0; i4 < tg2Var.b(); i4++) {
                 ((ug2) tg2Var.d.get(i4)).getClass();
@@ -52,23 +52,23 @@ public final class ig2 implements hzb {
             this.a = false;
         }
         vg2Var.O0();
-        n7a n7aVar = vg2Var.O1;
-        if (n7aVar != null) {
+        p7a p7aVar = vg2Var.O1;
+        if (p7aVar != null) {
             int M = bm.M(0.0f);
-            int u02 = eyb.u0(eyb.X5, vg2Var.H0);
-            int o = hp2.o(eyb.u0(i3, vg2Var.H0), 76);
-            n7aVar.setBackground(eyb.g0(M, M, M, M, u02, o, o));
+            int u02 = gyb.u0(gyb.X5, vg2Var.H0);
+            int o = hp2.o(gyb.u0(i3, vg2Var.H0), 76);
+            p7aVar.setBackground(gyb.g0(M, M, M, M, u02, o, o));
         }
         jo joVar = vg2Var.P1;
         if (joVar != null) {
-            joVar.setTextColor(eyb.u0(i3, vg2Var.H0));
+            joVar.setTextColor(gyb.u0(i3, vg2Var.H0));
         }
-        int u03 = eyb.u0(eyb.b5, vg2Var.H0);
+        int u03 = gyb.u0(gyb.b5, vg2Var.H0);
         vg2Var.a2 = u03;
         vg2Var.o0(u03);
     }
 
-    @Override // hzb
+    @Override // jzb
     public final void b() {
         this.b.C0();
     }

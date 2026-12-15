@@ -1,112 +1,101 @@
 // default package
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import androidx.appcompat.widget.ActionBarContextView;
-import java.lang.ref.WeakReference;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class l0b extends i9 implements j87 {
-    public Context c;
-    public ActionBarContextView d;
-    public vj2 e;
-    public WeakReference f;
-    public boolean h;
-    public l87 n;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class l0b implements TextWatcher {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ b38 d;
+    public final /* synthetic */ int[] e;
+    public final /* synthetic */ TextView f;
 
-    @Override // j87
-    public final boolean C(l87 l87Var, MenuItem menuItem) {
-        return ((q9d) this.e.b).n(this, menuItem);
+    public l0b(int i, EditTextBoldCursor editTextBoldCursor, b38 b38Var, int[] iArr, TextView textView) {
+        this.b = i;
+        this.c = editTextBoldCursor;
+        this.d = b38Var;
+        this.e = iArr;
+        this.f = textView;
     }
 
-    @Override // j87
-    public final void R1(l87 l87Var) {
-        h();
-        e9 e9Var = this.d.d;
-        if (e9Var != null) {
-            e9Var.l();
-        }
-    }
-
-    @Override // i9
-    public final void b() {
-        if (this.h) {
+    /* JADX WARN: Removed duplicated region for block: B:15:0x00f5  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0107  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        double d;
+        if (this.a) {
             return;
         }
-        this.h = true;
-        this.e.A(this);
-    }
-
-    @Override // i9
-    public final View c() {
-        WeakReference weakReference = this.f;
-        if (weakReference != null) {
-            return (View) weakReference.get();
+        try {
+            d = TextUtils.isEmpty(editable) ? 0.0d : Double.parseDouble(editable.toString());
+            try {
+                if (d > oj7.s1(this.b).n4.W2.f() / 1.0E9d) {
+                    this.a = true;
+                    d = oj7.s1(this.b).n4.W2.f() / 1.0E9d;
+                    this.c.setText(Double.toString(d));
+                    EditTextBoldCursor editTextBoldCursor = this.c;
+                    editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
+                    b38 b38Var = this.d;
+                    int[] iArr = this.e;
+                    int i = -iArr[0];
+                    iArr[0] = i;
+                    bm.D3(i, b38Var, null);
+                } else if (d > 0.0d && d < oj7.s1(this.b).n4.V2.f() / 1.0E9d) {
+                    this.a = true;
+                    d = oj7.s1(this.b).n4.V2.f() / 1.0E9d;
+                    this.c.setText(Double.toString(d));
+                    EditTextBoldCursor editTextBoldCursor2 = this.c;
+                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                    b38 b38Var2 = this.d;
+                    int[] iArr2 = this.e;
+                    int i2 = -iArr2[0];
+                    iArr2[0] = i2;
+                    bm.D3(i2, b38Var2, null);
+                }
+            } catch (Exception unused) {
+                this.a = true;
+                this.c.setText(d <= 0.0d ? "" : Double.toString(d));
+                EditTextBoldCursor editTextBoldCursor3 = this.c;
+                editTextBoldCursor3.setSelection(editTextBoldCursor3.getText().length());
+                this.a = false;
+                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+                TextView textView = this.f;
+                if (d != 0.0d) {
+                }
+            }
+        } catch (Exception unused2) {
+            d = 0.0d;
         }
-        return null;
+        this.a = false;
+        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+        TextView textView2 = this.f;
+        if (d != 0.0d) {
+            textView2.animate().alpha(0.0f).start();
+            this.f.setText("");
+            return;
+        }
+        textView2.animate().alpha(1.0f).start();
+        TextView textView3 = this.f;
+        StringBuilder sb = new StringBuilder("≈");
+        mj0.h();
+        sb.append(mj0.f("USD", 2, (long) (d * oj7.s1(this.b).n4.k.i * 100.0d), false));
+        textView3.setText(sb.toString());
     }
 
-    @Override // i9
-    public final l87 d() {
-        return this.n;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    @Override // i9
-    public final ypb e() {
-        return new ypb(this.d.getContext());
-    }
-
-    @Override // i9
-    public final CharSequence f() {
-        return this.d.getSubtitle();
-    }
-
-    @Override // i9
-    public final CharSequence g() {
-        return this.d.getTitle();
-    }
-
-    @Override // i9
-    public final void h() {
-        this.e.I(this, this.n);
-    }
-
-    @Override // i9
-    public final boolean i() {
-        return this.d.J;
-    }
-
-    @Override // i9
-    public final void l(View view) {
-        this.d.setCustomView(view);
-        this.f = view != null ? new WeakReference(view) : null;
-    }
-
-    @Override // i9
-    public final void m(int i) {
-        n(this.c.getString(i));
-    }
-
-    @Override // i9
-    public final void n(CharSequence charSequence) {
-        this.d.setSubtitle(charSequence);
-    }
-
-    @Override // i9
-    public final void o(int i) {
-        p(this.c.getString(i));
-    }
-
-    @Override // i9
-    public final void p(CharSequence charSequence) {
-        this.d.setTitle(charSequence);
-    }
-
-    @Override // i9
-    public final void q(boolean z) {
-        this.a = z;
-        this.d.setTitleOptional(z);
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,133 +1,147 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.Arrays;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zy7 implements Runnable {
-    public final /* synthetic */ ayb E;
-    public final /* synthetic */ boolean F;
-    public final /* synthetic */ String G;
-    public final /* synthetic */ zw0 H;
-    public final /* synthetic */ o61 a;
-    public final /* synthetic */ o61 b;
-    public final /* synthetic */ TLRPC.TL_urlAuthResultRequest c;
-    public final /* synthetic */ TL_wallet.inputTonConnectOauthSession[] d;
-    public final /* synthetic */ TLRPC.TL_messages_requestUrlAuth e;
-    public final /* synthetic */ String[] f;
-    public final /* synthetic */ cvb h;
-    public final /* synthetic */ boolean[] n;
-    public final /* synthetic */ boolean[] r;
-    public final /* synthetic */ int[] s;
-    public final /* synthetic */ boolean[] w;
-    public final /* synthetic */ vy0 x;
-    public final /* synthetic */ String y;
+public final /* synthetic */ class zy7 implements cnc {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ cyb d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ TLObject f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ zy7(o61 o61Var, o61 o61Var2, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String[] strArr, cvb cvbVar, boolean[] zArr, boolean[] zArr2, int[] iArr, boolean[] zArr3, vy0 vy0Var, String str, ayb aybVar, boolean z, String str2, zw0 zw0Var) {
-        this.a = o61Var;
-        this.b = o61Var2;
-        this.c = tL_urlAuthResultRequest;
-        this.d = inputtonconnectoauthsessionArr;
-        this.e = tL_messages_requestUrlAuth;
-        this.f = strArr;
-        this.h = cvbVar;
-        this.n = zArr;
-        this.r = zArr2;
-        this.s = iArr;
-        this.w = zArr3;
-        this.x = vy0Var;
-        this.y = str;
-        this.E = aybVar;
-        this.F = z;
-        this.G = str2;
-        this.H = zw0Var;
+    public /* synthetic */ zy7(Context context, int i, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer, TL_stars.TL_payments_starGiftOnchainOfferTx tL_payments_starGiftOnchainOfferTx, z85 z85Var, cyb cybVar, m41 m41Var) {
+        this.b = context;
+        this.c = i;
+        this.e = tL_messageActionStarGiftOnchainOffer;
+        this.f = tL_payments_starGiftOnchainOfferTx;
+        this.g = z85Var;
+        this.d = cybVar;
+        this.h = m41Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        final o61 o61Var = this.a;
-        if (o61Var.R || this.b.R) {
-            return;
-        }
-        final TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest = this.c;
-        boolean z = tL_urlAuthResultRequest.request_wallet;
-        TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr = this.d;
-        byte b = 0;
-        if (z && inputtonconnectoauthsessionArr[0] == null) {
-            return;
-        }
-        o61Var.setLoading(true);
-        final TLRPC.TL_messages_acceptUrlAuth tL_messages_acceptUrlAuth = new TLRPC.TL_messages_acceptUrlAuth();
-        final TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth = this.e;
-        if (TLObject.hasFlag(tL_messages_requestUrlAuth.flags, 2)) {
-            tL_messages_acceptUrlAuth.flags |= 2;
-            tL_messages_acceptUrlAuth.peer = tL_messages_requestUrlAuth.peer;
-            tL_messages_acceptUrlAuth.msg_id = tL_messages_requestUrlAuth.msg_id;
-            tL_messages_acceptUrlAuth.button_id = tL_messages_requestUrlAuth.button_id;
-        }
-        if (TLObject.hasFlag(tL_messages_requestUrlAuth.flags, 4)) {
-            tL_messages_acceptUrlAuth.flags |= 4;
-            tL_messages_acceptUrlAuth.url = tL_messages_requestUrlAuth.url;
-        }
-        String str = this.f[0];
-        if (str != null) {
-            tL_messages_acceptUrlAuth.match_code = str;
-        }
-        cvb cvbVar = this.h;
-        tL_messages_acceptUrlAuth.write_allowed = cvbVar != null && cvbVar.e.h;
-        tL_messages_acceptUrlAuth.share_phone_number = this.n[0];
-        TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession = inputtonconnectoauthsessionArr[0];
-        tL_messages_acceptUrlAuth.tonconnect_session = inputtonconnectoauthsession;
-        inputtonconnectoauthsessionArr[0] = null;
-        if (this.r[0]) {
-            if (inputtonconnectoauthsession != null) {
-                Arrays.fill(inputtonconnectoauthsession.challenge_answer, (byte) 0);
-                return;
-            }
-            return;
-        }
-        final int[] iArr = this.s;
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(iArr[0]);
-        tc tcVar = new tc(b);
-        final boolean[] zArr = this.w;
-        final vy0 vy0Var = this.x;
-        final String str2 = this.y;
-        final ayb aybVar = this.E;
-        final boolean z2 = this.F;
-        final String str3 = this.G;
-        final zw0 zw0Var = this.H;
-        connectionsManager.sendRequestTyped(tL_messages_acceptUrlAuth, tcVar, new smc() { // from class: wy7
-            @Override // smc
-            public final void a(Object obj, Object obj2) {
-                TLRPC.UrlAuthResult urlAuthResult = (TLRPC.UrlAuthResult) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                o61.this.setLoading(false);
-                TLRPC.TL_messages_acceptUrlAuth tL_messages_acceptUrlAuth2 = tL_messages_acceptUrlAuth;
-                TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession2 = tL_messages_acceptUrlAuth2.tonconnect_session;
-                if (inputtonconnectoauthsession2 != null) {
-                    Arrays.fill(inputtonconnectoauthsession2.challenge_answer, (byte) 0);
+    @Override // cnc
+    public final void a(Object obj) {
+        byte b;
+        String a0;
+        String M0;
+        byte b2 = this.a;
+        Object obj2 = this.h;
+        Object obj3 = this.g;
+        TLObject tLObject = this.f;
+        Object obj4 = this.e;
+        switch (b2) {
+            case 0:
+                String str = (String) obj;
+                de deVar = new de(3, null, this.b);
+                deVar.r(200L);
+                TLRPC.TL_messages_checkUrlAuthMatchCode tL_messages_checkUrlAuthMatchCode = new TLRPC.TL_messages_checkUrlAuthMatchCode();
+                ((String[]) obj4)[0] = str;
+                tL_messages_checkUrlAuthMatchCode.match_code = str;
+                tL_messages_checkUrlAuthMatchCode.url = ((TLRPC.TL_messages_requestUrlAuth) tLObject).url;
+                ConnectionsManager.getInstance(this.c).sendRequestTyped(tL_messages_checkUrlAuthMatchCode, new tc((byte) 0), new wv0(deVar, (ea5) obj3, (String) obj2, this.d, (byte) 14));
+                break;
+            default:
+                final TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj4;
+                TL_stars.TL_payments_starGiftOnchainOfferTx tL_payments_starGiftOnchainOfferTx = (TL_stars.TL_payments_starGiftOnchainOfferTx) tLObject;
+                final z85 z85Var = (z85) obj3;
+                final m41 m41Var = (m41) obj2;
+                final long longValue = ((Long) obj).longValue();
+                long j = tL_payments_starGiftOnchainOfferTx.fine;
+                if (j <= 0) {
+                    j = 0;
                 }
-                zArr[0] = true;
-                vy0Var.dismiss();
-                if (tL_error == null) {
-                    bz7.b(z2, iArr[0], tL_messages_requestUrlAuth, urlAuthResult, str3, tL_urlAuthResultRequest, null, tL_messages_acceptUrlAuth2.share_phone_number, zw0Var);
-                    return;
+                long max = Math.max(0L, tL_messageActionStarGiftOnchainOffer.amount - j);
+                if (j > 0) {
+                    b = 0;
+                    a0 = ki6.a0(null, null, 2131749478, y18.n(j), y18.n(max));
+                } else {
+                    b = 0;
+                    a0 = ki6.a0(null, null, 2131749476, y18.n(max));
                 }
-                if (!"URL_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    bz7.a().g0(tL_error, false);
-                    return;
+                SpannableStringBuilder V2 = bm.V2(a0);
+                if (j > 0) {
+                    String n = y18.n(j);
+                    Object[] objArr = new Object[1];
+                    objArr[b] = n;
+                    M0 = ki6.a0(null, null, 2131749477, objArr);
+                } else {
+                    M0 = ki6.M0(2131749480, null);
                 }
-                m41 a = bz7.a();
-                String M0 = ii6.M0(2131753115, null);
-                String str4 = str2;
-                a.I(R.raw.error, M0, TextUtils.isEmpty(str4) ? ii6.M0(2131753116, null) : bm.O2(eyb.u0(eyb.pj, aybVar), ii6.a0(null, null, 2131753117, str4))).j();
-            }
-        });
+                TL_wallet.walletOnchainGiftActionOfferCancel walletonchaingiftactionoffercancel = new TL_wallet.walletOnchainGiftActionOfferCancel();
+                walletonchaingiftactionoffercancel.offer_address = tL_messageActionStarGiftOnchainOffer.offer_address;
+                int i = walletonchaingiftactionoffercancel.flags;
+                walletonchaingiftactionoffercancel.flags = i | 2;
+                walletonchaingiftactionoffercancel.price = tL_messageActionStarGiftOnchainOffer.amount;
+                walletonchaingiftactionoffercancel.refund_amount = max;
+                long j2 = tL_payments_starGiftOnchainOfferTx.fine;
+                if (j2 > 0) {
+                    walletonchaingiftactionoffercancel.flags = i | 6;
+                    walletonchaingiftactionoffercancel.fine = j2;
+                }
+                TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
+                z85Var.h = walletonchaingiftactionoffercancel;
+                z85Var.i = starGift;
+                final long j3 = tL_messageActionStarGiftOnchainOffer.offer_id;
+                final boolean[] zArr = new boolean[1];
+                g18.j(j3, Long.MAX_VALUE);
+                final cyb cybVar = this.d;
+                final Context context = this.b;
+                byte b3 = b;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(b3, cybVar, context);
+                a18 a18Var = new a18(zArr, j3, b3);
+                de deVar2 = alertDialog$Builder.a;
+                deVar2.setOnDismissListener(a18Var);
+                deVar2.S = ki6.M0(2131749474, null);
+                deVar2.U = V2;
+                alertDialog$Builder.g(ki6.M0(2131752564, null), null);
+                final int i2 = this.c;
+                alertDialog$Builder.j(M0, new vd() { // from class: b18
+                    @Override // vd
+                    public final void o(de deVar3, int i3) {
+                        z85 z85Var2 = z85Var;
+                        long j4 = z85Var2.b + longValue;
+                        Context context2 = context;
+                        int i4 = i2;
+                        cyb cybVar2 = cybVar;
+                        if (x08.T0(context2, i4, cybVar2, j4, 2131749543)) {
+                            u11 h = deVar3.h(i3, true, true);
+                            h.d();
+                            ij7 ij7Var = new ij7(new boolean[1], h, deVar3, (byte) 23);
+                            zArr[0] = true;
+                            HashSet hashSet = g18.b;
+                            long j5 = j3;
+                            hashSet.add(Long.valueOf(j5));
+                            g18.j(j5, 300000L);
+                            c.D(i4).t0(z85Var2, new ph1(j5, ij7Var, context2, i4, cybVar2, m41Var), new zec((Object) ij7Var, j5, (TLObject) tL_messageActionStarGiftOnchainOffer, (byte) 5), new hu(j5, ij7Var, (byte) 22));
+                        }
+                    }
+                });
+                alertDialog$Builder.o();
+                break;
+        }
+    }
+
+    public /* synthetic */ zy7(Context context, String[] strArr, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, int i, ea5 ea5Var, String str, cyb cybVar) {
+        this.b = context;
+        this.e = strArr;
+        this.f = tL_messages_requestUrlAuth;
+        this.c = i;
+        this.g = ea5Var;
+        this.h = str;
+        this.d = cybVar;
     }
 }

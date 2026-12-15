@@ -1,98 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class iy4 extends by4 {
-    public final /* synthetic */ byte n0 = 0;
-    public final /* synthetic */ Object o0;
+public final /* synthetic */ class iy4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ly4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iy4(int i, Context context, s83 s83Var, float f, String str) {
-        super(i, context, s83Var, null, true, f, false, false);
-        this.o0 = str;
+    public /* synthetic */ iy4(ly4 ly4Var, byte b) {
+        this.a = b;
+        this.b = ly4Var;
     }
 
-    @Override // by4
-    public final void a() {
-        switch (this.n0) {
-            case 1:
-                xlb xlbVar = (xlb) this.o0;
-                xlbVar.N0.setTranslationY(xlbVar.n.getMeasuredHeight() - xlbVar.N0.h());
-                ikb ikbVar = xlbVar.r2;
-                if (ikbVar != null) {
-                    ikbVar.run();
-                    xlbVar.r2 = null;
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // by4
-    public final void c(boolean z) {
-        switch (this.n0) {
-            case 1:
-                if (((xlb) this.o0).g0 == 0 && z) {
-                    bm.f3(new y8b((Object) this, (byte) 21));
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.n0) {
-            case 1:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= h()) {
-                    return super.dispatchTouchEvent(motionEvent);
-                }
-                xlb xlbVar = (xlb) this.o0;
-                xlbVar.M0 = true;
-                xlbVar.d(false);
-                return true;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // by4
-    public final String getTitle() {
-        switch (this.n0) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ly4 ly4Var = this.b;
+        switch (b) {
             case 0:
-                return (String) this.o0;
-            default:
-                return super.getTitle();
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.n0) {
-            case 1:
-                super.setTranslationY(f);
-                xlb xlbVar = (xlb) this.o0;
-                if (xlbVar.l2) {
-                    float i = Utilities.i(1.0f - (f / (xlbVar.n.getMeasuredHeight() - xlbVar.N0.h())), 1.0f, 0.0f);
-                    xlbVar.r.b(bm.M(-32.0f) * i);
-                    xlbVar.r.setAlpha(1.0f - (0.6f * i));
-                    xlbVar.j0.setAlpha(1.0f - i);
-                    break;
-                }
+                ly4Var.dismiss();
                 break;
             default:
-                super.setTranslationY(f);
+                ly4Var.z0();
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iy4(xlb xlbVar, int i, Context context, s83 s83Var, ju6 ju6Var, boolean z, boolean z2, boolean z3) {
-        super(i, context, s83Var, ju6Var, z, 1.39f, z2, z3);
-        this.o0 = xlbVar;
     }
 }

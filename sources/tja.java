@@ -1,38 +1,38 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.SessionsActivity;
+import android.media.session.MediaSession;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tja implements zmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SessionsActivity b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class tja {
+    public static final String b;
+    public static final String c;
+    public final uja a;
 
-    public /* synthetic */ tja(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    static {
+        oz6.a("media3.session");
+        String str = smc.a;
+        b = "0";
+        c = "1";
     }
 
-    @Override // zmc
-    public final void a(Object obj) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
-                if (connectedbots != null) {
-                    sessionsActivity.f = connectedbots.connected_bots;
-                    if (sessionsActivity.a != null) {
-                        sessionsActivity.s0();
-                        sessionsActivity.a.f();
-                        break;
-                    }
-                }
-                break;
-            default:
-                sessionsActivity.o0((Boolean) obj);
-                break;
+    public tja(int i, String str, z57 z57Var, Bundle bundle, MediaSession.Token token) {
+        this.a = new uja(i, str, z57Var, bundle, token);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof tja) {
+            return this.a.equals(((tja) obj).a);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

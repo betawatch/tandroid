@@ -11,7 +11,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class qi2 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -43,7 +43,7 @@ public final /* synthetic */ class qi2 implements RequestDelegate {
                 boolean z = this.c;
                 TLRPC.User user = (TLRPC.User) this.f;
                 wi2Var.getClass();
-                bm.f3(new dfa(wi2Var, tL_error, tLObject, iArr, arrayList, z, user));
+                bm.f3(new ffa(wi2Var, tL_error, tLObject, iArr, arrayList, z, user));
                 break;
             case 1:
                 by2 by2Var = (by2) this.d;
@@ -53,7 +53,7 @@ public final /* synthetic */ class qi2 implements RequestDelegate {
                 String str = (String) this.f;
                 if (tL_error == null) {
                     by2Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    am7 messagesStorage = by2Var.getMessagesStorage();
+                    cm7 messagesStorage = by2Var.getMessagesStorage();
                     messagesStorage.getClass();
                     if (!arrayList2.isEmpty()) {
                         messagesStorage.a.b(new z51(messagesStorage, arrayList2, (byte) 22));
@@ -74,37 +74,37 @@ public final /* synthetic */ class qi2 implements RequestDelegate {
                 }
                 break;
             case 2:
-                k77 k77Var = (k77) this.d;
+                m77 m77Var = (m77) this.d;
                 TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) this.e;
                 boolean z3 = this.c;
                 TLRPC.User user3 = (TLRPC.User) this.f;
                 TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest = (TLRPC.TL_messages_hideChatJoinRequest) this.b;
                 if (tL_error == null) {
-                    mj7.s1(k77Var.k).Z3((TLRPC.TL_updates) tLObject, false);
+                    oj7.s1(m77Var.k).Z3((TLRPC.TL_updates) tLObject, false);
                 }
-                bm.f3(new dfa(k77Var, tL_error, tLObject, tL_chatInviteImporter, z3, user3, tL_messages_hideChatJoinRequest));
+                bm.f3(new ffa(m77Var, tL_error, tLObject, tL_chatInviteImporter, z3, user3, tL_messages_hideChatJoinRequest));
                 break;
             case 3:
-                bm.f3(new yfa(this.d, (Object) tLObject, this.e, this.b, (Serializable) this.f, this.c, (byte) 0));
+                bm.f3(new aga(this.d, (Object) tLObject, this.e, this.b, (Serializable) this.f, this.c, (byte) 0));
                 break;
             case 4:
-                rga rgaVar = (rga) this.d;
+                tga tgaVar = (tga) this.d;
                 boolean z4 = this.c;
-                bb7 bb7Var = (bb7) this.e;
+                db7 db7Var = (db7) this.e;
                 TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) this.b;
                 e eVar = (e) this.f;
                 if (tL_error == null) {
-                    if (z4 && bb7Var != null) {
-                        bb7Var.A2 = true;
+                    if (z4 && db7Var != null) {
+                        db7Var.A2 = true;
                     }
-                    rgaVar.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    bm.f3(new iu1(rgaVar, bb7Var));
+                    tgaVar.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    bm.f3(new iu1(tgaVar, db7Var));
                     break;
                 } else {
                     if (yg4.r(tL_error.text)) {
                         String str2 = tL_error.text;
-                        jh7 jh7Var = new jh7(rgaVar, tL_messages_editMessage, bb7Var, eVar, z4);
-                        if (bb7Var != null && (tL_inputRichMessage = tL_messages_editMessage.rich_message) != null) {
+                        lh7 lh7Var = new lh7(tgaVar, tL_messages_editMessage, db7Var, eVar, z4);
+                        if (db7Var != null && (tL_inputRichMessage = tL_messages_editMessage.rich_message) != null) {
                             ArrayList arrayList4 = new ArrayList(tL_inputRichMessage.documents.size() + tL_inputRichMessage.photos.size());
                             arrayList4.addAll(tL_inputRichMessage.photos);
                             arrayList4.addAll(tL_inputRichMessage.documents);
@@ -113,20 +113,20 @@ public final /* synthetic */ class qi2 implements RequestDelegate {
                                 if (c < 0 || c >= arrayList4.size()) {
                                     c = 0;
                                 }
-                                rgaVar.getFileRefController().u(new Object[]{arrayList4.get(c), jh7Var}, bb7Var);
+                                tgaVar.getFileRefController().u(new Object[]{arrayList4.get(c), lh7Var}, db7Var);
                                 break;
                             }
                         }
                     }
-                    bm.f3(new uy9((Object) rgaVar, (Object) bb7Var, (byte) 19));
+                    bm.f3(new wy9((Object) tgaVar, (Object) db7Var, (byte) 19));
                     if (eVar != null) {
-                        bm.f3(new zfa(rgaVar, tL_error, eVar, tL_messages_editMessage, (byte) 0));
+                        bm.f3(new bga(tgaVar, tL_error, eVar, tL_messages_editMessage, (byte) 0));
                         break;
                     }
                 }
                 break;
             default:
-                bm.f3(new dfa((vhc) this.d, tL_error, this.c, tLObject, (byte[]) this.e, (String) this.b, (TL_account.passwordInputSettings) this.f));
+                bm.f3(new ffa((xhc) this.d, tL_error, this.c, tLObject, (byte[]) this.e, (String) this.b, (TL_account.passwordInputSettings) this.f));
                 break;
         }
     }
@@ -140,18 +140,18 @@ public final /* synthetic */ class qi2 implements RequestDelegate {
         this.f = str;
     }
 
-    public /* synthetic */ qi2(k77 k77Var, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest) {
+    public /* synthetic */ qi2(m77 m77Var, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest) {
         this.a = (byte) 2;
-        this.d = k77Var;
+        this.d = m77Var;
         this.e = tL_chatInviteImporter;
         this.c = z;
         this.f = user;
         this.b = tL_messages_hideChatJoinRequest;
     }
 
-    public /* synthetic */ qi2(rga rgaVar, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, gw1 gw1Var, String str, boolean z) {
+    public /* synthetic */ qi2(tga tgaVar, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, gw1 gw1Var, String str, boolean z) {
         this.a = (byte) 3;
-        this.d = rgaVar;
+        this.d = tgaVar;
         this.e = tL_messages_requestUrlAuth;
         this.b = gw1Var;
         this.f = str;

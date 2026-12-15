@@ -1,27 +1,12 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class lo7 {
-    public final xbc a;
-    public final gcc b;
-    public final fcc c;
-    public final pgc d;
-    public final boolean e;
-    public final boolean f;
-    public int g;
-    public is4 h;
+public final class lo7 extends y06 {
+    public final v68 e;
 
-    public lo7(xbc xbcVar, gcc gccVar, fcc fccVar) {
-        this.a = xbcVar;
-        this.b = gccVar;
-        this.c = fccVar;
-        int i = xbcVar.b;
-        is4 is4Var = xbcVar.g;
-        this.e = i == 2;
-        this.f = Objects.equals(is4Var.t, "application/x-itut-t35");
-        this.d = "audio/true-hd".equals(is4Var.t) ? new pgc() : null;
+    public lo7(int i, v68 v68Var) {
+        super(i, (byte) 1);
+        this.e = v68Var;
     }
 }

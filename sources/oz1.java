@@ -4,7 +4,7 @@ import android.animation.ValueAnimator;
 import android.view.ViewTreeObserver;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class oz1 implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ az1 a;
@@ -21,12 +21,12 @@ public final class oz1 implements ViewTreeObserver.OnPreDrawListener {
 
     @Override // android.view.ViewTreeObserver.OnPreDrawListener
     public final boolean onPreDraw() {
-        dha dhaVar;
+        fha fhaVar;
         az1 az1Var = this.a;
         az1Var.getViewTreeObserver().removeOnPreDrawListener(this);
         ChatActivityEnterView chatActivityEnterView = this.d;
         by1 by1Var = chatActivityEnterView.R0;
-        if (chatActivityEnterView.F0 == az1Var && (dhaVar = chatActivityEnterView.q0) != null && dhaVar.getVisibility() != 0) {
+        if (chatActivityEnterView.F0 == az1Var && (fhaVar = chatActivityEnterView.q0) != null && fhaVar.getVisibility() != 0) {
             float left = (this.b - az1Var.getLeft()) - chatActivityEnterView.I;
             float left2 = this.c - by1Var.getLeft();
             ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);

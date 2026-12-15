@@ -5,7 +5,7 @@ import java.io.InterruptedIOException;
 import java.util.Arrays;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class yd3 implements db4 {
     public final u93 b;
@@ -17,7 +17,7 @@ public final class yd3 implements db4 {
     public final byte[] a = new byte[TLObject.FLAG_12];
 
     static {
-        mz6.a("media3.extractor");
+        oz6.a("media3.extractor");
     }
 
     public yd3(u93 u93Var, long j, long j2) {
@@ -55,7 +55,7 @@ public final class yd3 implements db4 {
         int i2 = this.f + i;
         byte[] bArr = this.e;
         if (i2 > bArr.length) {
-            this.e = Arrays.copyOf(this.e, pmc.i(bArr.length << 1, 65536 + i2, i2 + TLObject.FLAG_19));
+            this.e = Arrays.copyOf(this.e, smc.i(bArr.length << 1, 65536 + i2, i2 + TLObject.FLAG_19));
         }
     }
 

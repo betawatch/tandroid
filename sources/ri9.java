@@ -1,21 +1,43 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ri9 implements Executor {
-    public final /* synthetic */ ExecutorService a;
-    public final /* synthetic */ h95 b;
+public final class ri9 extends lv5 {
+    public static final ri9 n;
+    public final transient fz7 e;
+    public final transient int f;
+    public transient kv5 h;
 
-    public ri9(ExecutorService executorService, h95 h95Var) {
-        this.a = executorService;
-        this.b = h95Var;
+    static {
+        fz7 fz7Var = new fz7();
+        fz7Var.d(3);
+        n = new ri9(fz7Var);
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
+    public ri9(fz7 fz7Var) {
+        this.e = fz7Var;
+        long j = 0;
+        int i = 0;
+        while (true) {
+            int i2 = fz7Var.c;
+            if (i >= i2) {
+                this.f = j1f.d(j);
+                return;
+            } else {
+                o7f.j(i, i2);
+                j += fz7Var.b[i];
+                i++;
+            }
+        }
+    }
+
+    @Override // vu5
+    public final boolean m() {
+        throw null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final int size() {
+        return this.f;
     }
 }

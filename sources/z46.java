@@ -1,46 +1,49 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class z46 extends gw1 {
-    public final /* synthetic */ k56 Yd;
+public final class z46 implements w58 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ awb b;
+    public final /* synthetic */ float c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z46(k56 k56Var) {
-        super(null);
-        this.Yd = k56Var;
+    public /* synthetic */ z46(awb awbVar, float f, byte b) {
+        this.a = b;
+        this.b = awbVar;
+        this.c = f;
     }
 
-    @Override // gw1
-    public final boolean U7() {
-        return false;
+    @Override // w58
+    public final void K1(float f) {
+        byte b = this.a;
+        float f2 = this.c;
+        awb awbVar = this.b;
+        switch (b) {
+            case 0:
+                awbVar.B0 = true;
+                awbVar.setBaseFontSize((int) (f2 * f));
+                break;
+            default:
+                awbVar.B0 = true;
+                awbVar.setBaseFontSize((int) (f2 * f));
+                break;
+        }
     }
 
-    @Override // gw1, r02
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final Activity getParentActivity() {
-        return bm.X(this.Yd.getContext());
-    }
-
-    @Override // gw1, org.telegram.ui.ActionBar.e
-    public final ayb getResourceProvider() {
-        return this.Yd.r1;
-    }
-
-    @Override // gw1, r02
-    public final TLRPC.User h() {
-        return glc.h(this.currentAccount).f();
-    }
-
-    @Override // gw1, org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return false;
+    @Override // w58
+    public final float get() {
+        float baseFontSize;
+        float f;
+        switch (this.a) {
+            case 0:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+            default:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+        }
+        return baseFontSize / f;
     }
 }

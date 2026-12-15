@@ -1,24 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ug3 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ wg3 b;
     public final /* synthetic */ Runnable c;
-    public final /* synthetic */ yi9 d;
+    public final /* synthetic */ aj9 d;
 
-    public /* synthetic */ ug3(wg3 wg3Var, Runnable runnable, yi9 yi9Var, byte b) {
+    public /* synthetic */ ug3(wg3 wg3Var, Runnable runnable, aj9 aj9Var, byte b) {
         this.a = b;
         this.b = wg3Var;
         this.c = runnable;
-        this.d = yi9Var;
+        this.d = aj9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        final yi9 yi9Var = this.d;
+        final aj9 aj9Var = this.d;
         final Runnable runnable = this.c;
         wg3 wg3Var = this.b;
         switch (b) {
@@ -28,7 +28,7 @@ public final /* synthetic */ class ug3 implements Runnable {
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b3 = b2;
-                        yi9 yi9Var2 = yi9Var;
+                        aj9 aj9Var2 = aj9Var;
                         Runnable runnable2 = runnable;
                         switch (b3) {
                             case 0:
@@ -36,7 +36,7 @@ public final /* synthetic */ class ug3 implements Runnable {
                                     runnable2.run();
                                     return;
                                 } catch (Exception e) {
-                                    ((yg3) yi9Var2.a).l(e);
+                                    ((yg3) aj9Var2.a).l(e);
                                     throw e;
                                 }
                             case 1:
@@ -44,11 +44,11 @@ public final /* synthetic */ class ug3 implements Runnable {
                                     runnable2.run();
                                     return;
                                 } catch (Exception e2) {
-                                    ((yg3) yi9Var2.a).l(e2);
+                                    ((yg3) aj9Var2.a).l(e2);
                                     return;
                                 }
                             default:
-                                yg3 yg3Var = (yg3) yi9Var2.a;
+                                yg3 yg3Var = (yg3) aj9Var2.a;
                                 try {
                                     runnable2.run();
                                     yg3Var.k(null);
@@ -67,7 +67,7 @@ public final /* synthetic */ class ug3 implements Runnable {
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b32 = b3;
-                        yi9 yi9Var2 = yi9Var;
+                        aj9 aj9Var2 = aj9Var;
                         Runnable runnable2 = runnable;
                         switch (b32) {
                             case 0:
@@ -75,7 +75,7 @@ public final /* synthetic */ class ug3 implements Runnable {
                                     runnable2.run();
                                     return;
                                 } catch (Exception e) {
-                                    ((yg3) yi9Var2.a).l(e);
+                                    ((yg3) aj9Var2.a).l(e);
                                     throw e;
                                 }
                             case 1:
@@ -83,11 +83,11 @@ public final /* synthetic */ class ug3 implements Runnable {
                                     runnable2.run();
                                     return;
                                 } catch (Exception e2) {
-                                    ((yg3) yi9Var2.a).l(e2);
+                                    ((yg3) aj9Var2.a).l(e2);
                                     return;
                                 }
                             default:
-                                yg3 yg3Var = (yg3) yi9Var2.a;
+                                yg3 yg3Var = (yg3) aj9Var2.a;
                                 try {
                                     runnable2.run();
                                     yg3Var.k(null);
@@ -106,7 +106,7 @@ public final /* synthetic */ class ug3 implements Runnable {
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b32 = b4;
-                        yi9 yi9Var2 = yi9Var;
+                        aj9 aj9Var2 = aj9Var;
                         Runnable runnable2 = runnable;
                         switch (b32) {
                             case 0:
@@ -114,7 +114,7 @@ public final /* synthetic */ class ug3 implements Runnable {
                                     runnable2.run();
                                     return;
                                 } catch (Exception e) {
-                                    ((yg3) yi9Var2.a).l(e);
+                                    ((yg3) aj9Var2.a).l(e);
                                     throw e;
                                 }
                             case 1:
@@ -122,11 +122,11 @@ public final /* synthetic */ class ug3 implements Runnable {
                                     runnable2.run();
                                     return;
                                 } catch (Exception e2) {
-                                    ((yg3) yi9Var2.a).l(e2);
+                                    ((yg3) aj9Var2.a).l(e2);
                                     return;
                                 }
                             default:
-                                yg3 yg3Var = (yg3) yi9Var2.a;
+                                yg3 yg3Var = (yg3) aj9Var2.a;
                                 try {
                                     runnable2.run();
                                     yg3Var.k(null);

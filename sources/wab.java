@@ -1,15 +1,10 @@
 // default package
 
-import android.graphics.Canvas;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class wab extends wbb {
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (getTranslationY() != 0.0f) {
-            canvas.drawColor(eyb.v0(null, eyb.X5, false));
-        }
-        super.onDraw(canvas);
+public final class wab extends ve3 {
+    @Override // ve3
+    public final long K(long j, long j2, long j3) {
+        return j;
     }
 }

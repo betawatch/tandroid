@@ -1,748 +1,1225 @@
 // default package
 
-import android.animation.TimeInterpolator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
+import android.app.ActivityManager;
+import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
+import android.os.Build;
+import android.os.SystemClock;
 import android.text.TextUtils;
-import android.transition.ChangeBounds;
-import android.transition.Fade;
-import android.transition.TransitionManager;
-import android.transition.TransitionSet;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.util.Base64;
+import android.webkit.WebView;
+import j$.util.Objects;
 import java.io.File;
+import java.io.RandomAccessFile;
 import java.util.ArrayList;
-import java.util.Date;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.Locale;
+import org.json.JSONObject;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
-import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class joa extends FrameLayout implements xxb, jt3 {
-    public final int E;
-    public bb7 F;
-    public boolean G;
-    public boolean H;
-    public final byte I;
-    public final SpannableStringBuilder J;
-    public CharSequence K;
-    public final eb9 L;
-    public final ayb M;
-    public ro4 N;
-    public long O;
-    public boolean P;
-    public float Q;
-    public boolean R;
-    public float S;
-    public final ImageView a;
-    public final vc0 b;
-    public final TextView c;
-    public final TextView d;
-    public final an e;
-    public final hb9 f;
-    public final eb6 h;
-    public final yi2 n;
-    public final TextView r;
-    public final TextView s;
-    public boolean w;
-    public boolean x;
-    public final int y;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class joa {
+    public static int A;
+    public static boolean A0;
+    public static boolean B;
+    public static boolean B0;
+    public static boolean C;
+    public static boolean C0;
+    public static int D;
+    public static boolean D0;
+    public static boolean E;
+    public static boolean E0;
+    public static int F;
+    public static boolean F0;
+    public static int G;
+    public static boolean G0;
+    public static int H;
+    public static boolean H0;
+    public static int I;
+    public static boolean I0;
+    public static int J;
+    public static boolean J0;
+    public static long K;
+    public static boolean K0;
+    public static int L;
+    public static boolean L0;
+    public static long M;
+    public static boolean M0;
+    public static int N;
+    public static boolean N0;
+    public static boolean O;
+    public static int O0;
+    public static boolean P;
+    public static boolean P0;
+    public static boolean Q;
+    public static boolean Q0;
+    public static int R;
+    public static boolean R0;
+    public static boolean S;
+    public static int S0;
+    public static boolean T;
+    public static boolean T0;
+    public static boolean U;
+    public static int U0;
+    public static boolean V;
+    public static int V0;
+    public static boolean W;
+    public static boolean W0;
+    public static boolean X;
+    public static int X0;
+    public static boolean Y;
+    public static int Y0;
+    public static boolean Z;
+    public static int Z0;
+    public static boolean a;
+    public static int a0;
+    public static int a1;
+    public static Boolean b;
+    public static int b0;
+    public static int b1;
+    public static String c;
+    public static boolean c0;
+    public static boolean c1;
+    public static final HashSet d;
+    public static String d0;
+    public static boolean d1;
+    public static int e;
+    public static String e0;
+    public static boolean e1;
+    public static String f;
+    public static HashMap f0;
+    public static TLRPC.TL_help_appUpdate f1;
+    public static String g;
+    public static int g0;
+    public static int g1;
+    public static long h;
+    public static boolean h0;
+    public static long h1;
+    public static long i;
+    public static final Object i0;
+    public static boolean i1;
+    public static boolean j;
+    public static final Object j0;
+    public static int j1;
+    public static byte[] k;
+    public static int k0;
+    public static int k1;
+    public static byte[] l;
+    public static int l0;
+    public static boolean l1;
+    public static boolean m;
+    public static final boolean m0;
+    public static boolean m1;
+    public static boolean n;
+    public static boolean n0;
+    public static int n1;
+    public static boolean o;
+    public static boolean o0;
+    public static int o1;
+    public static String p;
+    public static boolean p0;
+    public static int p1;
+    public static int q;
+    public static boolean q0;
+    public static int q1;
+    public static String r;
+    public static boolean r0;
+    public static int r1;
+    public static long s;
+    public static boolean s0;
+    public static boolean s1;
+    public static long t;
+    public static boolean t0;
+    public static boolean t1;
+    public static int u;
+    public static boolean u0;
+    public static final int[] u1;
+    public static byte[] v;
+    public static boolean v0;
+    public static final ArrayList v1;
+    public static boolean w;
+    public static boolean w0;
+    public static boolean w1;
+    public static int x;
+    public static boolean x0;
+    public static ioa x1;
+    public static boolean y;
+    public static boolean y0;
+    public static Boolean y1;
+    public static boolean z;
+    public static boolean z0;
+    public static boolean z1;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public joa(int i, ayb aybVar, Context context) {
-        super(context);
-        float f;
-        this.w = true;
-        int i2 = glc.t0;
-        this.y = i2;
-        this.S = 1.0f;
-        this.M = aybVar;
-        this.I = i;
-        this.E = lt3.q(i2).k();
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        boolean z = ii6.a0;
-        if (i == 1) {
-            addView(imageView, j3f.d(42, 42.0f, (z ? 5 : 3) | 48, z ? 0.0f : 15.0f, 12.0f, z ? 15.0f : 0.0f, 0.0f));
-        } else {
-            addView(imageView, j3f.d(40, 40.0f, (z ? 5 : 3) | 48, z ? 0.0f : 12.0f, 8.0f, z ? 12.0f : 0.0f, 0.0f));
+    static {
+        HashSet hashSet = new HashSet();
+        d = hashSet;
+        hashSet.add("c2.exynos.hevc.encoder");
+        hashSet.add("OMX.Exynos.HEVC.Encoder".toLowerCase());
+        e = 2;
+        f = "";
+        g = "";
+        n = false;
+        r = "";
+        v = new byte[0];
+        x = 3600;
+        C = true;
+        F = 1;
+        W = true;
+        Y = true;
+        a0 = 2;
+        b0 = -210000;
+        c0 = true;
+        e0 = "";
+        i0 = new Object();
+        j0 = new Object();
+        k0 = 2;
+        l0 = 0;
+        m0 = Build.VERSION.SDK_INT >= 30;
+        n0 = false;
+        o0 = true;
+        p0 = true;
+        q0 = false;
+        r0 = true;
+        s0 = false;
+        t0 = true;
+        u0 = true;
+        v0 = false;
+        w0 = true;
+        x0 = false;
+        y0 = false;
+        z0 = true;
+        A0 = false;
+        B0 = false;
+        C0 = false;
+        D0 = false;
+        G0 = true;
+        M0 = true;
+        N0 = false;
+        S0 = 16;
+        U0 = 17;
+        V0 = 16;
+        p1 = 3;
+        q1 = 3;
+        r1 = 3;
+        u1 = new int[]{-1775228513, 802464304, 802464333, 802464302, 2067362118, 2067362060, 2067362084, 2067362241, 2067362117, 2067361998, -1853602818};
+        s();
+        v1 = new ArrayList();
+        z1 = true;
+    }
+
+    public static void A(int i2) {
+        if (p1 != i2) {
+            p1 = i2;
+            a.b.getSharedPreferences("mainconfig", 0).edit().putInt("mediaColumnsCount", p1).apply();
         }
-        TextView textView = new TextView(context);
-        this.d = textView;
-        zu2.s(textView, eyb.kj, aybVar, 1, 14.0f);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(17);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setImportantForAccessibility(2);
-        boolean z2 = ii6.a0;
-        if (i == 1) {
-            addView(textView, j3f.d(32, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 20.0f, 28.0f, z2 ? 20.0f : 0.0f, 0.0f));
-        } else {
-            addView(textView, j3f.d(32, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 16.0f, 22.0f, z2 ? 16.0f : 0.0f, 0.0f));
+    }
+
+    public static void B(boolean z2) {
+        s1 = z2;
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        edit.putBoolean("multipleReactionsPromoShowed", s1);
+        edit.apply();
+    }
+
+    public static void C(boolean z2) {
+        if (v0 == z2) {
+            return;
         }
-        vc0 vc0Var = new vc0((byte) 9, context, this);
-        this.b = vc0Var;
-        vc0Var.setRoundRadius(bm.M(4.0f));
-        boolean z3 = ii6.a0;
-        if (i == 1) {
-            addView(vc0Var, j3f.d(42, 42.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 16.0f, 12.0f, z3 ? 16.0f : 0.0f, 0.0f));
-        } else {
-            addView(vc0Var, j3f.d(40, 40.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 12.0f, 8.0f, z3 ? 12.0f : 0.0f, 0.0f));
+        v0 = z2;
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        edit.putBoolean("noSoundHintShowed", v0);
+        edit.apply();
+    }
+
+    public static void D(int i2) {
+        O0 = i2;
+        if (i2 < 0 || i2 > 2) {
+            O0 = 0;
         }
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        int i3 = eyb.A6;
-        zu2.s(textView2, i3, aybVar, 1, 16.0f);
-        textView2.setEllipsize(truncateAt);
-        textView2.setGravity((ii6.a0 ? 5 : 3) | 16);
-        if (i == 1) {
-            textView2.setLines(1);
-            textView2.setMaxLines(1);
-            textView2.setSingleLine(true);
-            boolean z4 = ii6.a0;
-            addView(textView2, j3f.d(-1, -2.0f, (z4 ? 5 : 3) | 48, z4 ? 8.0f : 72.0f, 9.0f, z4 ? 72.0f : 8.0f, 0.0f));
-            f = 14.0f;
-        } else if (i == 2) {
-            LinearLayout i4 = qs9.i(context, 0);
-            boolean z5 = ii6.a0;
-            addView(i4, j3f.d(-1, -2.0f, (z5 ? 5 : 3) | 48, z5 ? 16.0f : 72.0f, 5.0f, z5 ? 72.0f : 16.0f, 0.0f));
-            TextView textView3 = new TextView(context);
-            this.r = textView3;
-            gzb.X(textView3, eyb.u6, aybVar);
-            textView3.setTextSize(1, 14.0f);
-            f = 14.0f;
-            if (ii6.a0) {
-                i4.addView(textView3, j3f.l(0.0f, -2, -2));
-                i4.addView(textView2, j3f.m(1.0f, -2, -2, 0, 4, 0));
-            } else {
-                i4.addView(textView2, j3f.l(1.0f, -2, -2));
-                i4.addView(textView3, j3f.m(0.0f, -2, -2, 4, 0, 0));
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        edit.putInt("repeatMode", O0);
+        edit.apply();
+    }
+
+    public static void E(int i2) {
+        if (q1 != i2) {
+            q1 = i2;
+            a.b.getSharedPreferences("mainconfig", 0).edit().putInt("storiesColumnsCount", q1).apply();
+        }
+    }
+
+    public static void F(boolean z2) {
+        T = z2;
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        edit.putBoolean("storiesIntroShown", T);
+        edit.apply();
+    }
+
+    public static void G(boolean z2) {
+        S = z2;
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        edit.putBoolean("storyReactionsLongPressHint", S);
+        edit.apply();
+    }
+
+    public static void H(int i2) {
+        D = i2;
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        edit.putInt("suggestStickers", D);
+        edit.apply();
+    }
+
+    public static void I() {
+        r0 = !r0;
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        edit.putBoolean("adaptableBrowser", r0);
+        edit.apply();
+    }
+
+    public static void J() {
+        boolean z2 = !F0;
+        F0 = z2;
+        WebView.setWebContentsDebuggingEnabled(z2);
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        edit.putBoolean("debugWebView", F0);
+        edit.apply();
+    }
+
+    public static void K() {
+        Z = !Z;
+        a.b.getSharedPreferences("mainconfig", 0).edit().putBoolean("payByInvoice", Z).apply();
+    }
+
+    public static void L() {
+        Y = !Y;
+        a.b.getSharedPreferences("mainconfig", 0).edit().putBoolean("photoViewerBlur", Y).apply();
+    }
+
+    public static void M() {
+        X = !X;
+        a.b.getSharedPreferences("mainconfig", 0).edit().putBoolean("useSurfaceInStories", X).apply();
+    }
+
+    public static void N() {
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        boolean z2 = !W;
+        W = z2;
+        edit.putBoolean("updateStickersOrderOnSend", z2);
+        edit.apply();
+    }
+
+    public static void O(int i2) {
+        Y0 = i2;
+        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("messageSeenCount", Y0).apply();
+    }
+
+    public static void P(int i2) {
+        a0 = i2;
+        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("stealthModeSendMessageConfirm", a0).apply();
+    }
+
+    public static boolean Q(String str, String str2) {
+        String[] split = str.split("\\.");
+        String[] split2 = str2.split("\\.");
+        for (int i2 = 0; i2 < Math.min(split.length, split2.length); i2++) {
+            int parseInt = Integer.parseInt(split[i2]);
+            int parseInt2 = Integer.parseInt(split2[i2]);
+            if (parseInt < parseInt2) {
+                return false;
             }
-            textView2.setMaxLines(2);
-            TextView textView4 = new TextView(context);
-            this.s = textView4;
-            gzb.X(textView4, i3, aybVar);
-            textView4.setLines(1);
-            textView4.setMaxLines(1);
-            textView4.setSingleLine(true);
-            textView4.setEllipsize(truncateAt);
-            textView4.setGravity((ii6.a0 ? 5 : 3) | 16);
-            textView4.setTextSize(1, 13.0f);
-            boolean z6 = ii6.a0;
-            addView(textView4, j3f.d(-1, -2.0f, (z6 ? 5 : 3) | 48, z6 ? 8.0f : 72.0f, 30.0f, z6 ? 72.0f : 8.0f, 0.0f));
-            textView4.setVisibility(8);
-        } else {
-            f = 14.0f;
-            textView2.setMaxLines(1);
-            boolean z7 = ii6.a0;
-            addView(textView2, j3f.d(-1, -2.0f, (z7 ? 5 : 3) | 48, z7 ? 8.0f : 72.0f, 5.0f, z7 ? 72.0f : 8.0f, 0.0f));
+            if (parseInt > parseInt2) {
+                return true;
+            }
         }
-        eb9 eb9Var = new eb9(R.raw.download_arrow, bm.M(f), bm.M(f), true, null);
-        this.L = eb9Var;
-        hb9 hb9Var = new hb9(context);
-        this.f = hb9Var;
-        hb9Var.setAnimation(eb9Var);
-        hb9Var.setVisibility(4);
-        int i5 = eyb.ri;
-        gzb.s(hb9Var, i5, aybVar, PorterDuff.Mode.SRC_IN);
-        boolean z8 = ii6.a0;
-        if (i == 1) {
-            addView(hb9Var, j3f.d(14, 14.0f, (z8 ? 5 : 3) | 48, z8 ? 8.0f : 70.0f, 37.0f, z8 ? 72.0f : 8.0f, 0.0f));
-        } else {
-            addView(hb9Var, j3f.d(14, 14.0f, (z8 ? 5 : 3) | 48, z8 ? 8.0f : 70.0f, 33.0f, z8 ? 72.0f : 8.0f, 0.0f));
-        }
-        an anVar = new an(context);
-        this.e = anVar;
-        gzb.X(anVar, eyb.u6, aybVar);
-        anVar.setLines(1);
-        anVar.setMaxLines(1);
-        anVar.setSingleLine(true);
-        anVar.setEllipsize(truncateAt);
-        anVar.setGravity((ii6.a0 ? 5 : 3) | 16);
-        sv7.i(anVar);
-        if (i == 1) {
-            anVar.setTextSize(1, 13.0f);
-            boolean z9 = ii6.a0;
-            addView(anVar, j3f.d(-1, -2.0f, (z9 ? 5 : 3) | 48, z9 ? 8.0f : 72.0f, 34.0f, z9 ? 72.0f : 8.0f, 0.0f));
-        } else {
-            anVar.setTextSize(1, 13.0f);
-            boolean z10 = ii6.a0;
-            addView(anVar, j3f.d(-1, -2.0f, (z10 ? 5 : 3) | 48, z10 ? 8.0f : 72.0f, 30.0f, z10 ? 72.0f : 8.0f, 0.0f));
-        }
-        eb6 eb6Var = new eb6(context);
-        this.h = eb6Var;
-        eb6Var.setProgressColor(eyb.u0(i5, aybVar));
-        boolean z11 = ii6.a0;
-        addView(eb6Var, j3f.d(-1, 2.0f, (z11 ? 5 : 3) | 48, z11 ? 0.0f : 72.0f, 54.0f, z11 ? 72.0f : 0.0f, 0.0f));
-        yi2 yi2Var = new yi2(21, aybVar, context);
-        this.n = yi2Var;
-        yi2Var.setVisibility(4);
-        yi2Var.b(-1, eyb.X5, eyb.e7);
-        yi2Var.setDrawUnchecked(false);
-        yi2Var.setDrawBackgroundAsArc(2);
-        boolean z12 = ii6.a0;
-        if (i == 1) {
-            addView(yi2Var, j3f.d(24, 24.0f, (z12 ? 5 : 3) | 48, z12 ? 0.0f : 38.0f, 36.0f, z12 ? 38.0f : 0.0f, 0.0f));
-        } else {
-            addView(yi2Var, j3f.d(24, 24.0f, (z12 ? 5 : 3) | 48, z12 ? 0.0f : 33.0f, 28.0f, z12 ? 33.0f : 0.0f, 0.0f));
-        }
-        if (i == 2) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(".");
-            this.J = spannableStringBuilder;
-            spannableStringBuilder.setSpan(new ns3(), 0, 1, 0);
-        }
+        return true;
     }
 
-    @Override // jt3
-    public final void C(boolean z) {
-        f(true);
-        this.O = 0L;
-        e();
-    }
-
-    @Override // jt3
-    public final void O(String str) {
-        this.h.a(true, 1.0f);
-        f(true);
-        this.O = 0L;
-        e();
-    }
-
-    public final void a(Canvas canvas) {
-        if (this.x) {
-            canvas.drawLine(bm.M(72.0f), getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, eyb.T0(this.M));
+    public static ioa a(ioa ioaVar) {
+        t();
+        ArrayList arrayList = v1;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            ioa ioaVar2 = (ioa) arrayList.get(i2);
+            if (Objects.equals(ioaVar.a, ioaVar2.a)) {
+                return ioaVar2;
+            }
         }
+        arrayList.add(0, ioaVar);
+        y();
+        return ioaVar;
     }
 
-    public final void b(boolean z, boolean z2) {
-        yi2 yi2Var = this.n;
-        if (yi2Var.getVisibility() != 0) {
-            yi2Var.setVisibility(0);
-        }
-        yi2Var.a(z, z2);
-    }
-
-    public final void c(bb7 bb7Var, boolean z) {
-        String str;
-        String str2;
-        String str3;
-        String str4;
-        bb7 bb7Var2 = this.F;
-        boolean z2 = (bb7Var2 == null || bb7Var == null || bb7Var2.f1() == bb7Var.f1()) ? false : true;
-        this.x = z;
-        this.F = bb7Var;
-        this.H = false;
-        this.G = false;
-        if (!z2) {
-            this.O = 0L;
-        }
-        TLRPC.Document F0 = bb7Var.F0();
-        TextView textView = this.c;
-        TextView textView2 = this.s;
-        ImageView imageView = this.a;
-        TextView textView3 = this.d;
-        vc0 vc0Var = this.b;
-        if (F0 != null) {
-            if (bb7Var.K3()) {
-                str = null;
-                for (int i = 0; i < F0.attributes.size(); i++) {
-                    TLRPC.DocumentAttribute documentAttribute = F0.attributes.get(i);
-                    if ((documentAttribute instanceof TLRPC.TL_documentAttributeAudio) && (((str3 = documentAttribute.performer) != null && str3.length() != 0) || ((str4 = documentAttribute.title) != null && str4.length() != 0))) {
-                        str = bb7Var.x1(true) + " - " + bb7Var.z1(true);
+    public static boolean b() {
+        Boolean bool = b;
+        if (bool == null) {
+            int codecCount = MediaCodecList.getCodecCount();
+            int i2 = 0;
+            for (int i3 = 0; i3 < codecCount; i3++) {
+                MediaCodecInfo codecInfoAt = MediaCodecList.getCodecInfoAt(i3);
+                if (!codecInfoAt.isEncoder()) {
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 >= codecInfoAt.getSupportedTypes().length) {
+                            break;
+                        }
+                        if (codecInfoAt.getSupportedTypes()[i4].contains("video/hevc")) {
+                            int maxSupportedInstances = codecInfoAt.getCapabilitiesForType("video/hevc").getMaxSupportedInstances();
+                            if (maxSupportedInstances > i2) {
+                                i2 = maxSupportedInstances;
+                            }
+                        } else {
+                            i4++;
+                        }
                     }
                 }
-            } else {
-                str = null;
             }
-            String C = (bb7.N4(bb7Var.k) || (bb7Var.k.media instanceof TLRPC.TL_messageMediaPhoto) || bb7.u3(F0, false)) ? null : xf4.C(F0);
-            if (TextUtils.isEmpty(C) && (str2 = F0.mime_type) != null) {
-                C = str2.startsWith(MediaStreamTrack.VIDEO_TRACK_KIND) ? bb7.u3(F0, false) ? ii6.M0(2131753956, null) : ii6.M0(2131753918, null) : F0.mime_type.startsWith("image") ? bb7.u3(F0, false) ? ii6.M0(2131753956, null) : ii6.M0(2131753933, null) : F0.mime_type.startsWith(MediaStreamTrack.AUDIO_TRACK_KIND) ? ii6.M0(2131753967, null) : ii6.M0(2131753960, null);
-            }
-            String str5 = str == null ? C : str;
-            ArrayList arrayList = bb7Var.a2;
-            ayb aybVar = this.M;
-            CharSequence y1 = bm.y1(str5, arrayList, aybVar);
-            if (y1 != null) {
-                textView.setText(y1);
-            } else {
-                textView.setText(str5);
-            }
-            imageView.setVisibility(0);
-            textView3.setVisibility(0);
-            imageView.setImageResource(bm.o1(C, false));
-            int lastIndexOf = C.lastIndexOf(46);
-            textView3.setText(lastIndexOf != -1 ? C.substring(lastIndexOf + 1).toLowerCase() : "");
-            TLRPC.PhotoSize x = xf4.x(F0.thumbs, sv7.q5, false, null, false);
-            TLRPC.PhotoSize x2 = xf4.x(F0.thumbs, 40, false, null, false);
-            if (x2 == x) {
-                x = null;
-            }
-            if ((x2 instanceof TLRPC.TL_photoSizeEmpty) || x2 == null) {
-                vc0Var.setVisibility(4);
-                vc0Var.setImageBitmap(null);
-                textView3.setAlpha(1.0f);
-                imageView.setAlpha(1.0f);
-            } else {
-                vc0Var.getImageReceiver().G0 = x == null;
-                vc0Var.getImageReceiver().H0 = x == null;
-                vc0Var.setVisibility(0);
-                if (bb7Var.I1 != null) {
-                    vc0Var.l(tt5.c(x, F0), "40_40", null, null, bb7Var.I1, null, 1, bb7Var);
-                } else {
-                    vc0Var.h(1, 0L, tt5.c(x, F0), tt5.c(x2, F0), bb7Var, "40_40", "40_40_b", null);
-                }
-            }
-            e();
-            if (bb7Var.s2() && !TextUtils.isEmpty(this.F.k.message)) {
-                CharSequence y12 = bm.y1(this.F.k.message.replace("\n", " ").replaceAll(" +", " ").trim(), this.F.a2, aybVar);
-                this.K = y12;
-                if (textView2 != null) {
-                    textView2.setVisibility(y12 == null ? 8 : 0);
-                }
-            } else if (textView2 != null) {
-                textView2.setVisibility(8);
-            }
-        } else {
-            textView.setText("");
-            textView3.setText("");
-            this.e.setText("");
-            imageView.setVisibility(0);
-            textView3.setVisibility(0);
-            textView3.setAlpha(1.0f);
-            imageView.setAlpha(1.0f);
-            vc0Var.setVisibility(4);
-            vc0Var.setImageBitmap(null);
-            this.K = null;
-            if (textView2 != null) {
-                textView2.setVisibility(8);
-            }
+            bool = Boolean.valueOf(i2 >= 8);
+            b = bool;
         }
-        setWillNotDraw(!this.x);
-        this.h.a(false, 0.0f);
-        f(z2);
+        return bool.booleanValue();
     }
 
-    public final void d(String str, String str2, String str3, String str4, int i, boolean z) {
+    public static boolean c() {
+        Boolean bool = y1;
+        if (bool == null) {
+            bool = Boolean.valueOf(oj7.e1().getBoolean("view_animations", true));
+            y1 = bool;
+        }
+        return bool.booleanValue();
+    }
+
+    public static int d() {
+        try {
+            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
+        } catch (Exception e2) {
+            cg4.g(e2, true);
+            return 0;
+        }
+    }
+
+    public static boolean e() {
+        if (Build.VERSION.SDK_INT < 31) {
+            return false;
+        }
+        if (o() >= 1) {
+            return true;
+        }
+        boolean z2 = o21.a;
+        return false;
+    }
+
+    public static boolean f() {
+        return e() && bf6.e(256);
+    }
+
+    public static boolean g(String str) {
+        if (v.length != 0) {
+            try {
+                byte[] bytes = str.getBytes("UTF-8");
+                int length = bytes.length + 32;
+                byte[] bArr = new byte[length];
+                System.arraycopy(v, 0, bArr, 0, 16);
+                System.arraycopy(bytes, 0, bArr, 16, bytes.length);
+                System.arraycopy(v, 0, bArr, bytes.length + 16, 16);
+                return r.equals(Utilities.f(Utilities.o(length, bArr)));
+            } catch (Exception e2) {
+                cg4.g(e2, true);
+                return false;
+            }
+        }
+        boolean equals = Utilities.a(str).equals(r);
+        if (equals) {
+            try {
+                v = new byte[16];
+                Utilities.b.nextBytes(v);
+                byte[] bytes2 = str.getBytes("UTF-8");
+                int length2 = bytes2.length + 32;
+                byte[] bArr2 = new byte[length2];
+                System.arraycopy(v, 0, bArr2, 0, 16);
+                System.arraycopy(bytes2, 0, bArr2, 16, bytes2.length);
+                System.arraycopy(v, 0, bArr2, bytes2.length + 16, 16);
+                r = Utilities.f(Utilities.o(length2, bArr2));
+                x();
+                return equals;
+            } catch (Exception e3) {
+                cg4.g(e3, true);
+            }
+        }
+        return equals;
+    }
+
+    public static void h(File file) {
+        if (file == null || d0 == null || a || !file.getPath().startsWith(d0)) {
+            return;
+        }
+        bm.f3(new nn6((byte) 27));
+    }
+
+    public static void i(ioa ioaVar) {
+        if (x1 == ioaVar) {
+            x1 = null;
+            SharedPreferences e12 = oj7.e1();
+            boolean z2 = e12.getBoolean("proxy_enabled", false);
+            SharedPreferences.Editor edit = e12.edit();
+            edit.putString("proxy_ip", "");
+            edit.putString("proxy_pass", "");
+            edit.putString("proxy_user", "");
+            edit.putString("proxy_secret", "");
+            edit.putInt("proxy_type", 0);
+            edit.putInt("proxy_port", 1080);
+            edit.putBoolean("proxy_enabled", false);
+            edit.apply();
+            if (z2) {
+                ConnectionsManager.setProxySettings(false, null);
+            }
+        }
+        v1.remove(ioaVar);
+        y();
+    }
+
+    public static boolean j() {
+        return o() >= 2;
+    }
+
+    public static boolean k(boolean z2) {
+        if (o0) {
+            return !z2 || n0;
+        }
+        return false;
+    }
+
+    public static String l() {
+        String str = c;
+        if (str == null) {
+            int codecCount = MediaCodecList.getCodecCount();
+            for (int i2 = 0; i2 < codecCount; i2++) {
+                MediaCodecInfo codecInfoAt = MediaCodecList.getCodecInfoAt(i2);
+                if (codecInfoAt.isEncoder()) {
+                    for (int i3 = 0; i3 < codecInfoAt.getSupportedTypes().length; i3++) {
+                        if (codecInfoAt.getSupportedTypes()[i3].contains("video/hevc") && codecInfoAt.isHardwareAccelerated()) {
+                            boolean z2 = o21.a;
+                            if (d.contains(codecInfoAt.getName().toLowerCase())) {
+                                String name = codecInfoAt.getName();
+                                c = name;
+                                return name;
+                            }
+                        }
+                    }
+                }
+            }
+            str = "";
+            c = "";
+        }
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        return c;
+    }
+
+    public static int m(int i2) {
+        int i3 = n1;
+        if (i3 < 0) {
+            return !oj7.s1(i2).I0.isEmpty() ? 5 : 2;
+        }
+        if (i3 == 5 && oj7.s1(i2).I0.isEmpty()) {
+            return 2;
+        }
+        return n1;
+    }
+
+    public static HashMap n() {
+        if (f0 == null) {
+            f0 = new HashMap();
+            try {
+                JSONObject jSONObject = new JSONObject(e0);
+                Iterator<String> keys = jSONObject.keys();
+                while (keys.hasNext()) {
+                    String next = keys.next();
+                    f0.put(next.toUpperCase(), jSONObject.getString(next).toUpperCase());
+                }
+            } catch (Throwable th) {
+                cg4.g(th, true);
+            }
+        }
+        return f0;
+    }
+
+    public static int o() {
+        int i2 = k1;
+        if (i2 != -1) {
+            return i2;
+        }
+        int i3 = j1;
+        if (i3 != -1) {
+            return i3;
+        }
+        int u2 = u();
+        j1 = u2;
+        return u2;
+    }
+
+    public static int p() {
+        int i2;
+        synchronized (j0) {
+            i2 = b0;
+            b0 = i2 - 1;
+        }
+        return i2;
+    }
+
+    public static SharedPreferences q() {
+        return a.b.getSharedPreferences("userconfing", 0);
+    }
+
+    public static void r() {
+        int i2 = u + 1;
+        u = i2;
+        if (i2 >= 3) {
+            if (i2 == 3) {
+                s = 5000L;
+            } else if (i2 == 4) {
+                s = 10000L;
+            } else if (i2 == 5) {
+                s = 15000L;
+            } else if (i2 == 6) {
+                s = 20000L;
+            } else if (i2 != 7) {
+                s = 30000L;
+            } else {
+                s = 25000L;
+            }
+            t = SystemClock.elapsedRealtime();
+        }
+        x();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:35:0x022f A[Catch: all -> 0x04b1, TryCatch #2 {, blocks: (B:4:0x0003, B:6:0x0007, B:8:0x000b, B:10:0x00e2, B:11:0x00e8, B:13:0x00f0, B:15:0x00f4, B:16:0x0101, B:18:0x010f, B:19:0x011a, B:21:0x0126, B:23:0x012e, B:25:0x0140, B:26:0x0154, B:57:0x0158, B:60:0x016a, B:62:0x0177, B:64:0x017d, B:65:0x017f, B:67:0x0183, B:69:0x0189, B:71:0x018f, B:72:0x0192, B:75:0x0171, B:28:0x01a3, B:30:0x0202, B:33:0x020d, B:35:0x022f, B:37:0x0233, B:42:0x024b, B:44:0x02a2, B:45:0x02a4, B:48:0x044b, B:49:0x04ab, B:79:0x01a0, B:80:0x0116, B:81:0x04ad), top: B:3:0x0003, inners: #1 }] */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x02a2 A[Catch: all -> 0x04b1, TryCatch #2 {, blocks: (B:4:0x0003, B:6:0x0007, B:8:0x000b, B:10:0x00e2, B:11:0x00e8, B:13:0x00f0, B:15:0x00f4, B:16:0x0101, B:18:0x010f, B:19:0x011a, B:21:0x0126, B:23:0x012e, B:25:0x0140, B:26:0x0154, B:57:0x0158, B:60:0x016a, B:62:0x0177, B:64:0x017d, B:65:0x017f, B:67:0x0183, B:69:0x0189, B:71:0x018f, B:72:0x0192, B:75:0x0171, B:28:0x01a3, B:30:0x0202, B:33:0x020d, B:35:0x022f, B:37:0x0233, B:42:0x024b, B:44:0x02a2, B:45:0x02a4, B:48:0x044b, B:49:0x04ab, B:79:0x01a0, B:80:0x0116, B:81:0x04ad), top: B:3:0x0003, inners: #1 }] */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0448  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x044a  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0177 A[Catch: Exception -> 0x019f, all -> 0x04b1, TryCatch #1 {Exception -> 0x019f, blocks: (B:21:0x0126, B:23:0x012e, B:25:0x0140, B:26:0x0154, B:62:0x0177, B:64:0x017d, B:65:0x017f, B:67:0x0183, B:69:0x0189, B:71:0x018f, B:72:0x0192, B:75:0x0171), top: B:20:0x0126, outer: #2 }] */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x017d A[Catch: Exception -> 0x019f, all -> 0x04b1, TryCatch #1 {Exception -> 0x019f, blocks: (B:21:0x0126, B:23:0x012e, B:25:0x0140, B:26:0x0154, B:62:0x0177, B:64:0x017d, B:65:0x017f, B:67:0x0183, B:69:0x0189, B:71:0x018f, B:72:0x0192, B:75:0x0171), top: B:20:0x0126, outer: #2 }] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void s() {
         int i2;
         int i3;
-        this.c.setText(str);
-        this.e.setText(str2);
-        TextView textView = this.d;
-        if (str3 != null) {
-            textView.setVisibility(0);
-            textView.setText(str3.toLowerCase());
-        } else {
-            textView.setVisibility(4);
-        }
-        this.x = z;
-        ImageView imageView = this.a;
-        if (i == 0) {
-            imageView.setImageResource(bm.o1(str, false));
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(4);
-        }
-        byte b = this.I;
-        vc0 vc0Var = this.b;
-        if (str4 == null) {
-            if (i == 0) {
-                textView.setAlpha(1.0f);
-                imageView.setAlpha(1.0f);
-                if (b != 3) {
-                    vc0Var.setImageBitmap(null);
-                    vc0Var.setVisibility(4);
-                }
-                setWillNotDraw(!this.x);
-            }
-            lp2 J = eyb.J(bm.M(42.0f), i);
-            if (i == R.drawable.files_storage) {
-                i2 = eyb.ha;
-                i3 = eyb.ca;
-            } else if (i == R.drawable.files_gallery) {
-                i2 = eyb.fa;
-                i3 = eyb.ca;
-            } else if (i == R.drawable.files_music) {
-                i2 = eyb.ea;
-                i3 = eyb.ca;
-            } else if (i == R.drawable.files_internal) {
-                i2 = eyb.da;
-                i3 = eyb.ca;
-            } else {
-                i2 = eyb.jj;
-                i3 = eyb.ij;
-            }
-            ayb aybVar = this.M;
-            eyb.z1(J, eyb.u0(i2, aybVar), false);
-            eyb.z1(J, eyb.u0(i3, aybVar), true);
-            vc0Var.setImageDrawable(J);
-        } else if (b != 3) {
-            vc0Var.p(str4, "42_42", null);
-        }
-        vc0Var.setVisibility(0);
-        setWillNotDraw(!this.x);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.S == 1.0f || this.N == null) {
-            super.dispatchDraw(canvas);
-            a(canvas);
-        } else {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) ((1.0f - this.S) * 255.0f), 31);
-            this.N.setViewType(3);
-            this.N.updateColors();
-            this.N.f();
-            this.N.draw(canvas);
-            canvas.restore();
-            canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (this.S * 255.0f), 31);
-            super.dispatchDraw(canvas);
-            a(canvas);
-            canvas.restore();
-        }
-        boolean z = this.P;
-        float f = this.Q;
-        if (z) {
-            if (f != 1.0f) {
-                this.Q = f + 0.10666667f;
-                invalidate();
-            }
-        } else {
-            if (f == 0.0f) {
+        String str;
+        String str2;
+        PackageInfo packageInfo;
+        synchronized (i0) {
+            if (h0 || a.b == null) {
                 return;
             }
-            if (f != 0.0f) {
-                this.Q = f - 0.10666667f;
-                invalidate();
+            haf.a = a.b.getSharedPreferences("background_activity", 0);
+            SharedPreferences sharedPreferences = a.b.getSharedPreferences("userconfing", 0);
+            y = sharedPreferences.getBoolean("saveIncomingPhotos", false);
+            r = sharedPreferences.getString("passcodeHash1", "");
+            w = sharedPreferences.getBoolean("appLocked", false);
+            q = sharedPreferences.getInt("passcodeType", 0);
+            s = sharedPreferences.getLong("passcodeRetryInMs", 0L);
+            t = sharedPreferences.getLong("lastUptimeMillis", 0L);
+            u = sharedPreferences.getInt("badPasscodeTries", 0);
+            x = sharedPreferences.getInt("autoLockIn", 3600);
+            A = sharedPreferences.getInt("lastPauseTime", 0);
+            C = sharedPreferences.getBoolean("useFingerprint", true);
+            c0 = sharedPreferences.getBoolean("walletUseFingerprintLock", true);
+            z = sharedPreferences.getBoolean("allowScreenCapture", false);
+            b0 = sharedPreferences.getInt("lastLocalId", -210000);
+            f = sharedPreferences.getString("pushString2", "");
+            e = sharedPreferences.getInt("pushType", 2);
+            j = sharedPreferences.getBoolean("pushStatSent", false);
+            e0 = sharedPreferences.getString("passportConfigJson", "");
+            g0 = sharedPreferences.getInt("passportConfigHash", 0);
+            d0 = sharedPreferences.getString("storageCacheDir", null);
+            W0 = sharedPreferences.getBoolean("proxyRotationEnabled", false);
+            X0 = sharedPreferences.getInt("proxyRotationTimeout", 1);
+            String string = sharedPreferences.getString("pushAuthKey", null);
+            if (!TextUtils.isEmpty(string)) {
+                k = Base64.decode(string, 0);
             }
-        }
-        this.Q = Utilities.i(this.Q, 1.0f, 0.0f);
-        int measuredWidth = (getMeasuredWidth() - bm.M(12.0f)) - eyb.W0.getIntrinsicWidth();
-        int measuredHeight = (getMeasuredHeight() - eyb.W0.getIntrinsicHeight()) >> 1;
-        canvas.save();
-        float f2 = this.Q;
-        canvas.scale(f2, f2, (eyb.W0.getIntrinsicWidth() / 2.0f) + measuredWidth, (eyb.W0.getIntrinsicHeight() / 2.0f) + measuredHeight);
-        Drawable drawable = eyb.W0;
-        drawable.setBounds(measuredWidth, measuredHeight, drawable.getIntrinsicWidth() + measuredWidth, eyb.W0.getIntrinsicHeight() + measuredHeight);
-        eyb.W0.draw(canvas);
-        canvas.restore();
-    }
-
-    public final void e() {
-        String x;
-        bb7 bb7Var = this.F;
-        if (bb7Var == null || bb7Var.F0() == null) {
-            return;
-        }
-        bb7 bb7Var2 = this.F;
-        long j = bb7Var2.k.date * 1000;
-        long j2 = this.O;
-        if (j2 == 0) {
-            x = bm.j0(bb7Var2.F0().size, false, false);
-        } else {
-            Locale locale = Locale.ENGLISH;
-            x = jo4.x(bm.j0(j2, false, false), " / ", bm.j0(this.F.F0().size, false, false));
-        }
-        byte b = this.I;
-        an anVar = this.e;
-        if (b == 2) {
-            anVar.setText(new SpannableStringBuilder().append((CharSequence) x).append(' ').append((CharSequence) this.J).append(' ').append(zk4.c(this.F, true, 2, anVar.getPaint())));
-            this.r.setText(ii6.e1(this.F.k.date));
-            return;
-        }
-        anVar.setText(x + ", " + ii6.a0("formatDateAtTime", null, 2131742240, ii6.D0().B0().format(new Date(j)), ii6.D0().o0().format(new Date(j))));
-    }
-
-    public final void f(boolean z) {
-        if (z) {
-            TransitionSet transitionSet = new TransitionSet();
-            ChangeBounds changeBounds = new ChangeBounds();
-            changeBounds.setDuration(150L);
-            transitionSet.addTransition(new Fade().setDuration(150L)).addTransition(changeBounds);
-            transitionSet.setOrdering(0);
-            transitionSet.setInterpolator((TimeInterpolator) f73.f);
-            TransitionManager.beginDelayedTransition(this, transitionSet);
-        }
-        bb7 bb7Var = this.F;
-        int i = this.y;
-        eb6 eb6Var = this.h;
-        hb9 hb9Var = this.f;
-        an anVar = this.e;
-        if (bb7Var == null || bb7Var.k.media == null) {
-            this.G = false;
-            this.H = true;
-            eb6Var.setVisibility(4);
-            eb6Var.a(false, 0.0f);
-            hb9Var.setVisibility(4);
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) anVar.getLayoutParams();
-            if (layoutParams != null) {
-                layoutParams.leftMargin = bm.M(ii6.a0 ? 8.0f : 72.0f);
-                layoutParams.rightMargin = bm.M(ii6.a0 ? 72.0f : 8.0f);
-                anVar.requestLayout();
+            if (r.length() > 0 && A == 0) {
+                A = (int) ((SystemClock.elapsedRealtime() / 1000) - 600);
             }
-            lt3.q(i).v(this);
-            return;
-        }
-        this.H = false;
-        if (bb7Var.y0 || bb7Var.z0 || !this.w) {
-            hb9Var.setVisibility(4);
-            eb6Var.setVisibility(4);
-            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) anVar.getLayoutParams();
-            if (layoutParams2 != null) {
-                layoutParams2.leftMargin = bm.M(ii6.a0 ? 8.0f : 72.0f);
-                layoutParams2.rightMargin = bm.M(ii6.a0 ? 72.0f : 8.0f);
-                anVar.requestLayout();
-            }
-            this.G = false;
-            this.H = true;
-            lt3.q(i).v(this);
-            return;
-        }
-        String s = xf4.s(null, bb7Var.F0());
-        lt3.q(i).a(s, this.F, this);
-        this.G = xf4.H(i).U(s);
-        hb9Var.setVisibility(0);
-        int i2 = this.G ? 15 : 0;
-        eb9 eb9Var = this.L;
-        eb9Var.L(i2);
-        eb9Var.h = true;
-        if (z) {
-            hb9Var.d();
-        } else {
-            eb9Var.I(this.G ? 15 : 0);
-            hb9Var.invalidate();
-        }
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) anVar.getLayoutParams();
-        if (layoutParams3 != null) {
-            layoutParams3.leftMargin = bm.M(ii6.a0 ? 8.0f : 86.0f);
-            layoutParams3.rightMargin = bm.M(ii6.a0 ? 86.0f : 8.0f);
-            anVar.requestLayout();
-        }
-        if (!this.G) {
-            eb6Var.setVisibility(4);
-            return;
-        }
-        eb6Var.setVisibility(0);
-        Float s2 = st5.z().s(s);
-        if (s2 == null) {
-            s2 = Float.valueOf(0.0f);
-        }
-        eb6Var.a(false, s2.floatValue());
-    }
-
-    public mf0 getImageView() {
-        return this.b;
-    }
-
-    public bb7 getMessage() {
-        return this.F;
-    }
-
-    @Override // jt3
-    public int getObserverTag() {
-        return this.E;
-    }
-
-    @Override // jt3
-    public final void i(long j, long j2) {
-        eb6 eb6Var = this.h;
-        if (eb6Var.getVisibility() != 0) {
-            f(true);
-        }
-        this.O = j;
-        e();
-        eb6Var.a(true, Math.min(1.0f, j / j2));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.h.getVisibility() == 0) {
-            f(false);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        lt3.q(this.y).v(this);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        yi2 yi2Var = this.n;
-        if (yi2Var.a.q) {
-            accessibilityNodeInfo.setCheckable(true);
-            accessibilityNodeInfo.setChecked(yi2Var.a.q);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.I != 1) {
-            TextView textView = this.c;
-            int lineCount = textView.getLineCount();
-            TextView textView2 = this.s;
-            if (lineCount > 1 || (textView2 != null && textView2.getVisibility() == 0)) {
-                int measuredHeight = textView.getMeasuredHeight() - bm.M(22.0f);
-                if (textView2 != null && textView2.getVisibility() == 0) {
-                    textView2.layout(textView2.getLeft(), textView2.getTop() + measuredHeight, textView2.getRight(), textView2.getBottom() + measuredHeight);
-                    measuredHeight = qs9.v(3.0f, textView2.getMeasuredHeight(), measuredHeight);
-                }
-                an anVar = this.e;
-                anVar.layout(anVar.getLeft(), anVar.getTop() + measuredHeight, anVar.getRight(), anVar.getBottom() + measuredHeight);
-                hb9 hb9Var = this.f;
-                hb9Var.layout(hb9Var.getLeft(), hb9Var.getTop() + measuredHeight, hb9Var.getRight(), hb9Var.getBottom() + measuredHeight);
-                eb6 eb6Var = this.h;
-                eb6Var.layout(eb6Var.getLeft(), (getMeasuredHeight() - eb6Var.getMeasuredHeight()) - (this.x ? 1 : 0), eb6Var.getRight(), getMeasuredHeight() - (this.x ? 1 : 0));
-            }
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        TextView textView;
-        byte b = this.I;
-        if (b == 1) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(64.0f) + (this.x ? 1 : 0), TLObject.FLAG_30));
-            return;
-        }
-        if (b == 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), TLObject.FLAG_30));
-            return;
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), TLObject.FLAG_30));
-        int measuredHeight = this.c.getMeasuredHeight() + bm.M(34.0f) + (this.x ? 1 : 0);
-        if (this.K != null && (textView = this.s) != null && this.F.s2()) {
-            this.R = true;
-            textView.setText(bm.R(this.K, (String) this.F.a2.get(0), textView.getMeasuredWidth(), textView.getPaint()));
-            this.R = false;
-            measuredHeight = qs9.v(3.0f, textView.getMeasuredHeight(), measuredHeight);
-        }
-        setMeasuredDimension(getMeasuredWidth(), measuredHeight);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.R) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setDrawDownloadIcon(boolean z) {
-        this.w = z;
-    }
-
-    public void setEnterAnimationAlpha(float f) {
-        if (this.S != f) {
-            this.S = f;
-            invalidate();
-        }
-    }
-
-    public void setGlobalGradientView(ro4 ro4Var) {
-        this.N = ro4Var;
-    }
-
-    public void setPhoto(String str) {
-        boolean endsWith = str.endsWith("mp4");
-        vc0 vc0Var = this.b;
-        if (endsWith) {
-            vc0Var.p("vthumb://0:".concat(str), null, null);
-            vc0Var.setVisibility(0);
-        } else if (!str.endsWith(".jpg") && !str.endsWith(".jpeg") && !str.endsWith(".png") && !str.endsWith(".gif")) {
-            vc0Var.setVisibility(8);
-        } else {
-            vc0Var.p("thumb://0:".concat(str), null, null);
-            vc0Var.setVisibility(0);
-        }
-    }
-
-    public void setPhotoEntry(uu6 uu6Var) {
-        String str;
-        String str2 = uu6Var.c;
-        int i = uu6Var.C;
-        vc0 vc0Var = this.b;
-        if (str2 != null) {
-            vc0Var.p(str2, null, eyb.L4);
-            str = uu6Var.c;
-        } else if (uu6Var.I != null) {
-            if (uu6Var.b) {
-                vc0Var.r();
-                vc0Var.p("vthumb://" + i + ":" + uu6Var.I, null, eyb.L4);
+            String string2 = sharedPreferences.getString("passcodeSalt", "");
+            if (string2.length() > 0) {
+                v = Base64.decode(string2, 0);
             } else {
-                vc0Var.s(uu6Var.J, uu6Var.K, true);
-                vc0Var.p("thumb://" + i + ":" + uu6Var.I, null, eyb.L4);
+                v = new byte[0];
             }
-            str = uu6Var.I;
-        } else {
-            vc0Var.setImageDrawable(eyb.L4);
-            str = "";
-        }
-        File file = new File(str);
-        this.c.setText(file.getName());
-        xf4.E(file);
-        this.d.setVisibility(8);
-        StringBuilder sb = new StringBuilder();
-        if (uu6Var.F != 0 && uu6Var.G != 0) {
-            if (sb.length() > 0) {
-                sb.append(", ");
+            h1 = sharedPreferences.getLong("appUpdateCheckTime", System.currentTimeMillis());
+            try {
+                String string3 = sharedPreferences.getString("appUpdate", null);
+                if (string3 != null) {
+                    g1 = sharedPreferences.getInt("appUpdateBuild", d());
+                    byte[] decode = Base64.decode(string3, 0);
+                    if (decode != null) {
+                        SerializedData serializedData = new SerializedData(decode);
+                        f1 = (TLRPC.TL_help_appUpdate) TLRPC.help_AppUpdate.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                        serializedData.cleanup();
+                    }
+                }
+                if (f1 != null) {
+                    try {
+                        packageInfo = a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0);
+                        i3 = packageInfo.versionCode;
+                    } catch (Exception e2) {
+                        e = e2;
+                        i3 = 0;
+                    }
+                    try {
+                        str = packageInfo.versionName;
+                    } catch (Exception e3) {
+                        e = e3;
+                        cg4.g(e, true);
+                        str = null;
+                        if (i3 == 0) {
+                        }
+                        if (str == null) {
+                        }
+                        if (g1 == i3) {
+                        }
+                        f1 = null;
+                        bm.f3(new nn6((byte) 25));
+                        SharedPreferences sharedPreferences2 = a.b.getSharedPreferences("mainconfig", 0);
+                        t9f.b(sharedPreferences2);
+                        k0 = sharedPreferences2.getInt("mapPreviewType", 2);
+                        l0 = sharedPreferences2.getInt("searchEngineType", 0);
+                        o0 = sharedPreferences2.getBoolean("raise_to_listen", true);
+                        n0 = sharedPreferences2.getBoolean("raise_to_speak", false);
+                        p0 = sharedPreferences2.getBoolean("next_media_on_tap", true);
+                        q0 = sharedPreferences2.getBoolean("record_via_sco", false);
+                        r0 = sharedPreferences2.getBoolean("adaptableBrowser", false);
+                        boolean z2 = o21.a;
+                        s0 = sharedPreferences2.getBoolean("onlyLocalInstantView", false);
+                        t0 = sharedPreferences2.getBoolean("direct_share", true);
+                        boolean z3 = sharedPreferences2.getBoolean("shuffleMusic", false);
+                        J0 = z3;
+                        K0 = z3 && sharedPreferences2.getBoolean("playOrderReversed", false);
+                        u0 = sharedPreferences2.getBoolean("inappCamera", true);
+                        L0 = sharedPreferences2.contains("cameraCache");
+                        O0 = sharedPreferences2.getInt("repeatMode", 0);
+                        if (bm.R1()) {
+                        }
+                        i2 = 16;
+                        S0 = sharedPreferences2.getInt("fons_size", i2);
+                        T0 = !sharedPreferences2.contains("fons_size");
+                        U0 = sharedPreferences2.getInt("bubbleRadius", 17);
+                        V0 = sharedPreferences2.getInt("iv_font_size", S0);
+                        P0 = sharedPreferences2.getBoolean("allowBigEmoji", true);
+                        Q0 = sharedPreferences2.getBoolean("useSystemEmoji", false);
+                        R0 = sharedPreferences2.getBoolean("useSystemBoldFont", false);
+                        m = sharedPreferences2.getBoolean("forceForumTabs", false);
+                        n = sharedPreferences2.getBoolean("profileNewDesign", false);
+                        o = sharedPreferences2.getBoolean("frameMetricsEnabled", false);
+                        if (R0) {
+                        }
+                        w0 = sharedPreferences2.getBoolean("streamMedia", true);
+                        z0 = sharedPreferences2.getBoolean("saveStreamMedia", true);
+                        A0 = sharedPreferences2.getBoolean("pauseMusicOnRecord", true);
+                        B0 = sharedPreferences2.getBoolean("pauseMusicOnMedia", false);
+                        C0 = sharedPreferences2.getBoolean("compactMode", false);
+                        D0 = sharedPreferences2.getBoolean("agentBubbles", false);
+                        V = sharedPreferences2.getBoolean("forceDisableTabletMode", false);
+                        x0 = sharedPreferences2.getBoolean("streamAllVideo", true);
+                        y0 = sharedPreferences2.getBoolean("streamMkv", false);
+                        D = sharedPreferences2.getInt("suggestStickers", 0);
+                        E = sharedPreferences2.getBoolean("suggestAnimatedEmoji", true);
+                        k1 = sharedPreferences2.getInt("overrideDevicePerformanceClass", -1);
+                        j1 = sharedPreferences2.getInt("devicePerformanceClass", -1);
+                        H0 = sharedPreferences2.getBoolean("sortContactsByName", false);
+                        I0 = sharedPreferences2.getBoolean("sortFilesByName", false);
+                        v0 = sharedPreferences2.getBoolean("noSoundHintShowed", false);
+                        p = sharedPreferences2.getString("directShareHash2", null);
+                        l1 = sharedPreferences2.getBoolean("useThreeLinesLayout", false);
+                        m1 = sharedPreferences2.getBoolean("archiveHidden", false);
+                        o1 = sharedPreferences2.getInt("distanceSystemType", 0);
+                        F = sharedPreferences2.getInt("keep_media", 1);
+                        F0 = sharedPreferences2.getBoolean("debugWebView", false);
+                        G0 = sharedPreferences2.getBoolean("widgetStaticLayers", true);
+                        G = sharedPreferences2.getInt("lastKeepMediaCheckTime", 0);
+                        H = sharedPreferences2.getInt("lastLogsCheckTime", 0);
+                        sharedPreferences2.getBoolean("searchMessagesAsListUsed", false);
+                        Q = sharedPreferences2.getBoolean("stickersReorderingHintUsed", false);
+                        S = sharedPreferences2.getBoolean("storyReactionsLongPressHint", false);
+                        T = sharedPreferences2.getBoolean("storiesIntroShown", false);
+                        I = sharedPreferences2.getInt("textSelectionHintShows", 0);
+                        J = sharedPreferences2.getInt("scheduledOrNoSoundHintShows", 0);
+                        K = sharedPreferences2.getLong("scheduledOrNoSoundHintSeenAt", 0L);
+                        L = sharedPreferences2.getInt("scheduledHintShows", 0);
+                        M = sharedPreferences2.getLong("scheduledHintSeenAt", 0L);
+                        O = sharedPreferences2.getBoolean("forwardingOptionsHintShown", false);
+                        P = sharedPreferences2.getBoolean("replyingOptionsHintShown", false);
+                        N = sharedPreferences2.getInt("lockRecordAudioVideoHint", 0);
+                        U = sharedPreferences2.getBoolean("disableVoiceAudioEffects", false);
+                        E0 = sharedPreferences2.getBoolean("noiseSupression", false);
+                        n1 = sharedPreferences2.getInt("ChatSwipeAction", -1);
+                        Y0 = sharedPreferences2.getInt("messageSeenCount", 3);
+                        Z0 = sharedPreferences2.getInt("emojiInteractionsHintCount", 3);
+                        a1 = sharedPreferences2.getInt("dayNightThemeSwitchHintCount", 3);
+                        a0 = sharedPreferences2.getInt("stealthModeSendMessageConfirm", 2);
+                        p1 = sharedPreferences2.getInt("mediaColumnsCount", 3);
+                        q1 = sharedPreferences2.getInt("storiesColumnsCount", 3);
+                        r1 = sharedPreferences2.getInt("fastScrollHintCount", 3);
+                        sharedPreferences2.getBoolean("dontAskManageStorage", false);
+                        i1 = sharedPreferences2.getBoolean("hasEmailLogin", false);
+                        t1 = sharedPreferences2.getBoolean("floatingDebugActive", false);
+                        W = sharedPreferences2.getBoolean("updateStickersOrderOnSend", true);
+                        R = sharedPreferences2.getInt("dayNightWallpaperSwitchHint", 0);
+                        X = sharedPreferences2.getBoolean("useSurfaceInStories", Build.VERSION.SDK_INT >= 30);
+                        Z = sharedPreferences2.getBoolean("payByInvoice", false);
+                        Y = sharedPreferences2.getBoolean("photoViewerBlur", true);
+                        s1 = sharedPreferences2.getBoolean("multipleReactionsPromoShowed", false);
+                        b1 = sharedPreferences2.getInt("callEncryptionHintDisplayedCount", 0);
+                        N0 = sharedPreferences2.getBoolean("debugVideoQualities", false);
+                        c1 = sharedPreferences2.getBoolean("debugViewMetrics", false);
+                        d1 = sharedPreferences2.getBoolean("photoHighQualityDefault", false);
+                        e1 = sharedPreferences2.getBoolean("photoLiveDefault", false);
+                        z1 = sharedPreferences2.getBoolean("drawActionBarShadow", true);
+                        M0 = a.b.getSharedPreferences("Notifications", 0).getBoolean("AllAccounts", true);
+                        h0 = true;
+                    }
+                    if (i3 == 0) {
+                        i3 = d();
+                    }
+                    if (str == null) {
+                        str = o21.c;
+                    }
+                    if (g1 == i3 || (str2 = f1.version) == null || str.compareTo(str2) >= 0) {
+                        f1 = null;
+                        bm.f3(new nn6((byte) 25));
+                    } else {
+                        boolean z4 = o21.a;
+                    }
+                }
+            } catch (Exception e4) {
+                cg4.g(e4, true);
             }
-            Locale locale = Locale.US;
-            sb.append(uu6Var.F + "x" + uu6Var.G);
-        }
-        if (uu6Var.b) {
-            if (sb.length() > 0) {
-                sb.append(", ");
+            SharedPreferences sharedPreferences22 = a.b.getSharedPreferences("mainconfig", 0);
+            t9f.b(sharedPreferences22);
+            k0 = sharedPreferences22.getInt("mapPreviewType", 2);
+            l0 = sharedPreferences22.getInt("searchEngineType", 0);
+            o0 = sharedPreferences22.getBoolean("raise_to_listen", true);
+            n0 = sharedPreferences22.getBoolean("raise_to_speak", false);
+            p0 = sharedPreferences22.getBoolean("next_media_on_tap", true);
+            q0 = sharedPreferences22.getBoolean("record_via_sco", false);
+            r0 = sharedPreferences22.getBoolean("adaptableBrowser", false);
+            boolean z22 = o21.a;
+            s0 = sharedPreferences22.getBoolean("onlyLocalInstantView", false);
+            t0 = sharedPreferences22.getBoolean("direct_share", true);
+            boolean z32 = sharedPreferences22.getBoolean("shuffleMusic", false);
+            J0 = z32;
+            K0 = z32 && sharedPreferences22.getBoolean("playOrderReversed", false);
+            u0 = sharedPreferences22.getBoolean("inappCamera", true);
+            L0 = sharedPreferences22.contains("cameraCache");
+            O0 = sharedPreferences22.getInt("repeatMode", 0);
+            if (bm.R1()) {
+                if (!(a.b != null && a.b.getPackageManager().hasSystemFeature("android.hardware.sensor.hinge_angle"))) {
+                    i2 = 18;
+                    S0 = sharedPreferences22.getInt("fons_size", i2);
+                    T0 = !sharedPreferences22.contains("fons_size");
+                    U0 = sharedPreferences22.getInt("bubbleRadius", 17);
+                    V0 = sharedPreferences22.getInt("iv_font_size", S0);
+                    P0 = sharedPreferences22.getBoolean("allowBigEmoji", true);
+                    Q0 = sharedPreferences22.getBoolean("useSystemEmoji", false);
+                    R0 = sharedPreferences22.getBoolean("useSystemBoldFont", false);
+                    m = sharedPreferences22.getBoolean("forceForumTabs", false);
+                    n = sharedPreferences22.getBoolean("profileNewDesign", false);
+                    o = sharedPreferences22.getBoolean("frameMetricsEnabled", false);
+                    if (R0) {
+                        bm.a = null;
+                    }
+                    w0 = sharedPreferences22.getBoolean("streamMedia", true);
+                    z0 = sharedPreferences22.getBoolean("saveStreamMedia", true);
+                    A0 = sharedPreferences22.getBoolean("pauseMusicOnRecord", true);
+                    B0 = sharedPreferences22.getBoolean("pauseMusicOnMedia", false);
+                    C0 = sharedPreferences22.getBoolean("compactMode", false);
+                    D0 = sharedPreferences22.getBoolean("agentBubbles", false);
+                    V = sharedPreferences22.getBoolean("forceDisableTabletMode", false);
+                    x0 = sharedPreferences22.getBoolean("streamAllVideo", true);
+                    y0 = sharedPreferences22.getBoolean("streamMkv", false);
+                    D = sharedPreferences22.getInt("suggestStickers", 0);
+                    E = sharedPreferences22.getBoolean("suggestAnimatedEmoji", true);
+                    k1 = sharedPreferences22.getInt("overrideDevicePerformanceClass", -1);
+                    j1 = sharedPreferences22.getInt("devicePerformanceClass", -1);
+                    H0 = sharedPreferences22.getBoolean("sortContactsByName", false);
+                    I0 = sharedPreferences22.getBoolean("sortFilesByName", false);
+                    v0 = sharedPreferences22.getBoolean("noSoundHintShowed", false);
+                    p = sharedPreferences22.getString("directShareHash2", null);
+                    l1 = sharedPreferences22.getBoolean("useThreeLinesLayout", false);
+                    m1 = sharedPreferences22.getBoolean("archiveHidden", false);
+                    o1 = sharedPreferences22.getInt("distanceSystemType", 0);
+                    F = sharedPreferences22.getInt("keep_media", 1);
+                    F0 = sharedPreferences22.getBoolean("debugWebView", false);
+                    G0 = sharedPreferences22.getBoolean("widgetStaticLayers", true);
+                    G = sharedPreferences22.getInt("lastKeepMediaCheckTime", 0);
+                    H = sharedPreferences22.getInt("lastLogsCheckTime", 0);
+                    sharedPreferences22.getBoolean("searchMessagesAsListUsed", false);
+                    Q = sharedPreferences22.getBoolean("stickersReorderingHintUsed", false);
+                    S = sharedPreferences22.getBoolean("storyReactionsLongPressHint", false);
+                    T = sharedPreferences22.getBoolean("storiesIntroShown", false);
+                    I = sharedPreferences22.getInt("textSelectionHintShows", 0);
+                    J = sharedPreferences22.getInt("scheduledOrNoSoundHintShows", 0);
+                    K = sharedPreferences22.getLong("scheduledOrNoSoundHintSeenAt", 0L);
+                    L = sharedPreferences22.getInt("scheduledHintShows", 0);
+                    M = sharedPreferences22.getLong("scheduledHintSeenAt", 0L);
+                    O = sharedPreferences22.getBoolean("forwardingOptionsHintShown", false);
+                    P = sharedPreferences22.getBoolean("replyingOptionsHintShown", false);
+                    N = sharedPreferences22.getInt("lockRecordAudioVideoHint", 0);
+                    U = sharedPreferences22.getBoolean("disableVoiceAudioEffects", false);
+                    E0 = sharedPreferences22.getBoolean("noiseSupression", false);
+                    n1 = sharedPreferences22.getInt("ChatSwipeAction", -1);
+                    Y0 = sharedPreferences22.getInt("messageSeenCount", 3);
+                    Z0 = sharedPreferences22.getInt("emojiInteractionsHintCount", 3);
+                    a1 = sharedPreferences22.getInt("dayNightThemeSwitchHintCount", 3);
+                    a0 = sharedPreferences22.getInt("stealthModeSendMessageConfirm", 2);
+                    p1 = sharedPreferences22.getInt("mediaColumnsCount", 3);
+                    q1 = sharedPreferences22.getInt("storiesColumnsCount", 3);
+                    r1 = sharedPreferences22.getInt("fastScrollHintCount", 3);
+                    sharedPreferences22.getBoolean("dontAskManageStorage", false);
+                    i1 = sharedPreferences22.getBoolean("hasEmailLogin", false);
+                    t1 = sharedPreferences22.getBoolean("floatingDebugActive", false);
+                    W = sharedPreferences22.getBoolean("updateStickersOrderOnSend", true);
+                    R = sharedPreferences22.getInt("dayNightWallpaperSwitchHint", 0);
+                    X = sharedPreferences22.getBoolean("useSurfaceInStories", Build.VERSION.SDK_INT >= 30);
+                    Z = sharedPreferences22.getBoolean("payByInvoice", false);
+                    Y = sharedPreferences22.getBoolean("photoViewerBlur", true);
+                    s1 = sharedPreferences22.getBoolean("multipleReactionsPromoShowed", false);
+                    b1 = sharedPreferences22.getInt("callEncryptionHintDisplayedCount", 0);
+                    N0 = sharedPreferences22.getBoolean("debugVideoQualities", false);
+                    c1 = sharedPreferences22.getBoolean("debugViewMetrics", false);
+                    d1 = sharedPreferences22.getBoolean("photoHighQualityDefault", false);
+                    e1 = sharedPreferences22.getBoolean("photoLiveDefault", false);
+                    z1 = sharedPreferences22.getBoolean("drawActionBarShadow", true);
+                    M0 = a.b.getSharedPreferences("Notifications", 0).getBoolean("AllAccounts", true);
+                    h0 = true;
+                }
             }
-            sb.append(bm.h0(uu6Var.E, false, false));
-        }
-        if (uu6Var.H != 0) {
-            if (sb.length() > 0) {
-                sb.append(", ");
+            i2 = 16;
+            S0 = sharedPreferences22.getInt("fons_size", i2);
+            T0 = !sharedPreferences22.contains("fons_size");
+            U0 = sharedPreferences22.getInt("bubbleRadius", 17);
+            V0 = sharedPreferences22.getInt("iv_font_size", S0);
+            P0 = sharedPreferences22.getBoolean("allowBigEmoji", true);
+            Q0 = sharedPreferences22.getBoolean("useSystemEmoji", false);
+            R0 = sharedPreferences22.getBoolean("useSystemBoldFont", false);
+            m = sharedPreferences22.getBoolean("forceForumTabs", false);
+            n = sharedPreferences22.getBoolean("profileNewDesign", false);
+            o = sharedPreferences22.getBoolean("frameMetricsEnabled", false);
+            if (R0) {
             }
-            sb.append(bm.j0(uu6Var.H, false, false));
+            w0 = sharedPreferences22.getBoolean("streamMedia", true);
+            z0 = sharedPreferences22.getBoolean("saveStreamMedia", true);
+            A0 = sharedPreferences22.getBoolean("pauseMusicOnRecord", true);
+            B0 = sharedPreferences22.getBoolean("pauseMusicOnMedia", false);
+            C0 = sharedPreferences22.getBoolean("compactMode", false);
+            D0 = sharedPreferences22.getBoolean("agentBubbles", false);
+            V = sharedPreferences22.getBoolean("forceDisableTabletMode", false);
+            x0 = sharedPreferences22.getBoolean("streamAllVideo", true);
+            y0 = sharedPreferences22.getBoolean("streamMkv", false);
+            D = sharedPreferences22.getInt("suggestStickers", 0);
+            E = sharedPreferences22.getBoolean("suggestAnimatedEmoji", true);
+            k1 = sharedPreferences22.getInt("overrideDevicePerformanceClass", -1);
+            j1 = sharedPreferences22.getInt("devicePerformanceClass", -1);
+            H0 = sharedPreferences22.getBoolean("sortContactsByName", false);
+            I0 = sharedPreferences22.getBoolean("sortFilesByName", false);
+            v0 = sharedPreferences22.getBoolean("noSoundHintShowed", false);
+            p = sharedPreferences22.getString("directShareHash2", null);
+            l1 = sharedPreferences22.getBoolean("useThreeLinesLayout", false);
+            m1 = sharedPreferences22.getBoolean("archiveHidden", false);
+            o1 = sharedPreferences22.getInt("distanceSystemType", 0);
+            F = sharedPreferences22.getInt("keep_media", 1);
+            F0 = sharedPreferences22.getBoolean("debugWebView", false);
+            G0 = sharedPreferences22.getBoolean("widgetStaticLayers", true);
+            G = sharedPreferences22.getInt("lastKeepMediaCheckTime", 0);
+            H = sharedPreferences22.getInt("lastLogsCheckTime", 0);
+            sharedPreferences22.getBoolean("searchMessagesAsListUsed", false);
+            Q = sharedPreferences22.getBoolean("stickersReorderingHintUsed", false);
+            S = sharedPreferences22.getBoolean("storyReactionsLongPressHint", false);
+            T = sharedPreferences22.getBoolean("storiesIntroShown", false);
+            I = sharedPreferences22.getInt("textSelectionHintShows", 0);
+            J = sharedPreferences22.getInt("scheduledOrNoSoundHintShows", 0);
+            K = sharedPreferences22.getLong("scheduledOrNoSoundHintSeenAt", 0L);
+            L = sharedPreferences22.getInt("scheduledHintShows", 0);
+            M = sharedPreferences22.getLong("scheduledHintSeenAt", 0L);
+            O = sharedPreferences22.getBoolean("forwardingOptionsHintShown", false);
+            P = sharedPreferences22.getBoolean("replyingOptionsHintShown", false);
+            N = sharedPreferences22.getInt("lockRecordAudioVideoHint", 0);
+            U = sharedPreferences22.getBoolean("disableVoiceAudioEffects", false);
+            E0 = sharedPreferences22.getBoolean("noiseSupression", false);
+            n1 = sharedPreferences22.getInt("ChatSwipeAction", -1);
+            Y0 = sharedPreferences22.getInt("messageSeenCount", 3);
+            Z0 = sharedPreferences22.getInt("emojiInteractionsHintCount", 3);
+            a1 = sharedPreferences22.getInt("dayNightThemeSwitchHintCount", 3);
+            a0 = sharedPreferences22.getInt("stealthModeSendMessageConfirm", 2);
+            p1 = sharedPreferences22.getInt("mediaColumnsCount", 3);
+            q1 = sharedPreferences22.getInt("storiesColumnsCount", 3);
+            r1 = sharedPreferences22.getInt("fastScrollHintCount", 3);
+            sharedPreferences22.getBoolean("dontAskManageStorage", false);
+            i1 = sharedPreferences22.getBoolean("hasEmailLogin", false);
+            t1 = sharedPreferences22.getBoolean("floatingDebugActive", false);
+            W = sharedPreferences22.getBoolean("updateStickersOrderOnSend", true);
+            R = sharedPreferences22.getInt("dayNightWallpaperSwitchHint", 0);
+            X = sharedPreferences22.getBoolean("useSurfaceInStories", Build.VERSION.SDK_INT >= 30);
+            Z = sharedPreferences22.getBoolean("payByInvoice", false);
+            Y = sharedPreferences22.getBoolean("photoViewerBlur", true);
+            s1 = sharedPreferences22.getBoolean("multipleReactionsPromoShowed", false);
+            b1 = sharedPreferences22.getInt("callEncryptionHintDisplayedCount", 0);
+            N0 = sharedPreferences22.getBoolean("debugVideoQualities", false);
+            c1 = sharedPreferences22.getBoolean("debugViewMetrics", false);
+            d1 = sharedPreferences22.getBoolean("photoHighQualityDefault", false);
+            e1 = sharedPreferences22.getBoolean("photoLiveDefault", false);
+            z1 = sharedPreferences22.getBoolean("drawActionBarShadow", true);
+            M0 = a.b.getSharedPreferences("Notifications", 0).getBoolean("AllAccounts", true);
+            h0 = true;
         }
-        if (sb.length() > 0) {
-            sb.append(", ");
-        }
-        sb.append(ii6.D0().y0().format(uu6Var.D));
-        this.e.setText(sb);
-        this.a.setVisibility(8);
     }
 
-    @Override // xxb
-    public final void updateColors() {
+    public static void t() {
+        if (w1) {
+            return;
+        }
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
+        r69 c2 = r69.c(sharedPreferences);
+        w1 = true;
+        v1.clear();
+        x1 = null;
+        String string = sharedPreferences.getString("proxy_list", null);
+        if (!TextUtils.isEmpty(string)) {
+            SerializedData serializedData = new SerializedData(Base64.decode(string, 0));
+            int readInt32 = serializedData.readInt32(false);
+            if (readInt32 == -1) {
+                byte readByte = serializedData.readByte(false);
+                if (readByte == 2 || readByte == 3) {
+                    int readInt322 = serializedData.readInt32(false);
+                    for (int i2 = 0; i2 < readInt322; i2++) {
+                        ioa a2 = ioa.a(readByte, serializedData);
+                        v1.add(0, a2);
+                        if (x1 == null && c2.g() && c2.equals(a2.a)) {
+                            x1 = a2;
+                        }
+                    }
+                } else {
+                    cg4.d("Unknown proxy schema version: " + ((int) readByte));
+                }
+            } else {
+                for (int i3 = 0; i3 < readInt32; i3++) {
+                    ioa a3 = ioa.a(0, serializedData);
+                    v1.add(0, a3);
+                    if (x1 == null && c2.g() && c2.equals(a3.a)) {
+                        x1 = a3;
+                    }
+                }
+            }
+            serializedData.cleanup();
+        }
+        if (x1 == null && c2.g()) {
+            ioa ioaVar = new ioa(c2);
+            x1 = ioaVar;
+            v1.add(0, ioaVar);
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:3:0x0017, code lost:
+    
+        r4 = android.os.Build.SOC_MODEL;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int u() {
+        long j2;
+        String str;
+        int i2 = Build.VERSION.SDK_INT;
+        int i3 = ConnectionsManager.CPU_COUNT;
+        int memoryClass = ((ActivityManager) a.b.getSystemService("activity")).getMemoryClass();
+        int i4 = 0;
+        if (i2 >= 31 && str != null) {
+            int hashCode = str.toUpperCase().hashCode();
+            int i5 = 0;
+            while (true) {
+                int[] iArr = u1;
+                if (i5 >= iArr.length) {
+                    break;
+                }
+                if (iArr[i5] == hashCode) {
+                    return 0;
+                }
+                i5++;
+            }
+        }
+        int i6 = 0;
+        int i7 = 0;
+        for (int i8 = 0; i8 < i3; i8++) {
+            try {
+                Locale locale = Locale.ENGLISH;
+                RandomAccessFile randomAccessFile = new RandomAccessFile("/sys/devices/system/cpu/cpu" + i8 + "/cpufreq/cpuinfo_max_freq", "r");
+                String readLine = randomAccessFile.readLine();
+                if (readLine != null) {
+                    i7 += Utilities.z(readLine).intValue() / 1000;
+                    i6++;
+                }
+                randomAccessFile.close();
+            } catch (Throwable unused) {
+            }
+        }
+        int ceil = i6 == 0 ? -1 : (int) Math.ceil(i7 / i6);
         try {
-            this.h.setProgressColor(eyb.u0(eyb.ri, this.M));
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
+            ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
+            ((ActivityManager) a.b.getSystemService("activity")).getMemoryInfo(memoryInfo);
+            j2 = memoryInfo.totalMem;
+        } catch (Exception unused2) {
+            j2 = -1;
+        }
+        if (i3 > 2 && memoryClass > 100 && ((i3 > 4 || ceil == -1 || ceil > 1250) && ((i3 > 4 || ceil > 1300 || memoryClass > 128 || i2 > 24) && (j2 == -1 || j2 >= 2147483648L)))) {
+            if (i3 >= 8 && memoryClass > 160) {
+                if (ceil == -1) {
+                    i4 = 2;
+                }
+            }
+            i4 = 1;
+        }
+        if (o21.a) {
+            StringBuilder n2 = zu2.n("device performance info selected_class = ", i4, " (cpu_count = ", i3, ", freq = ");
+            zu2.v(n2, ceil, ", memoryClass = ", memoryClass, ", android version ");
+            n2.append(i2);
+            n2.append(", manufacture ");
+            n2.append(Build.MANUFACTURER);
+            n2.append(", screenRefreshRate=");
+            n2.append(bm.r);
+            n2.append(", screenMaxRefreshRate=");
+            n2.append(bm.s);
+            n2.append(")");
+            cg4.b(n2.toString());
+        }
+        return i4;
+    }
+
+    public static void v(int i2) {
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        k1 = i2;
+        edit.putInt("overrideDevicePerformanceClass", i2).remove("lite_mode").apply();
+    }
+
+    public static String w(int i2) {
+        return i2 != 0 ? i2 != 1 ? i2 != 2 ? "UNKNOWN" : "HIGH" : "AVERAGE" : "LOW";
+    }
+
+    public static void x() {
+        synchronized (i0) {
+            try {
+                SharedPreferences.Editor edit = a.b.getSharedPreferences("userconfing", 0).edit();
+                edit.putBoolean("saveIncomingPhotos", y);
+                edit.putString("passcodeHash1", r);
+                byte[] bArr = v;
+                edit.putString("passcodeSalt", bArr.length > 0 ? Base64.encodeToString(bArr, 0) : "");
+                edit.putBoolean("appLocked", w);
+                edit.putInt("passcodeType", q);
+                edit.putLong("passcodeRetryInMs", s);
+                edit.putLong("lastUptimeMillis", t);
+                edit.putInt("badPasscodeTries", u);
+                edit.putInt("autoLockIn", x);
+                edit.putInt("lastPauseTime", A);
+                edit.putBoolean("useFingerprint", C);
+                edit.putBoolean("walletUseFingerprintLock", c0);
+                edit.putBoolean("allowScreenCapture", z);
+                edit.putString("pushString2", f);
+                edit.putInt("pushType", e);
+                edit.putBoolean("pushStatSent", j);
+                byte[] bArr2 = k;
+                edit.putString("pushAuthKey", bArr2 != null ? Base64.encodeToString(bArr2, 0) : "");
+                edit.putInt("lastLocalId", b0);
+                edit.putString("passportConfigJson", e0);
+                edit.putInt("passportConfigHash", g0);
+                edit.putBoolean("sortContactsByName", H0);
+                edit.putBoolean("sortFilesByName", I0);
+                edit.putInt("textSelectionHintShows", I);
+                edit.putInt("scheduledOrNoSoundHintShows", J);
+                edit.putLong("scheduledOrNoSoundHintSeenAt", K);
+                edit.putInt("scheduledHintShows", L);
+                edit.putLong("scheduledHintSeenAt", M);
+                edit.putBoolean("forwardingOptionsHintShown", O);
+                edit.putBoolean("replyingOptionsHintShown", P);
+                edit.putInt("lockRecordAudioVideoHint", N);
+                edit.putString("storageCacheDir", !TextUtils.isEmpty(d0) ? d0 : "");
+                edit.putBoolean("proxyRotationEnabled", W0);
+                edit.putInt("proxyRotationTimeout", X0);
+                TLRPC.TL_help_appUpdate tL_help_appUpdate = f1;
+                if (tL_help_appUpdate != null) {
+                    try {
+                        SerializedData serializedData = new SerializedData(tL_help_appUpdate.getObjectSize());
+                        f1.serializeToStream(serializedData);
+                        edit.putString("appUpdate", Base64.encodeToString(serializedData.toByteArray(), 0));
+                        edit.putInt("appUpdateBuild", g1);
+                        serializedData.cleanup();
+                    } catch (Exception unused) {
+                    }
+                } else {
+                    edit.remove("appUpdate");
+                }
+                edit.putLong("appUpdateCheckTime", h1);
+                edit.apply();
+                SharedPreferences.Editor edit2 = a.b.getSharedPreferences("mainconfig", 0).edit();
+                edit2.putBoolean("hasEmailLogin", i1);
+                edit2.putBoolean("floatingDebugActive", t1);
+                edit2.putBoolean("record_via_sco", q0);
+                edit2.apply();
+            } catch (Exception e2) {
+                cg4.g(e2, true);
+            }
         }
     }
 
-    @Override // xxb
-    public final void addColorKeys(HashSet hashSet) {
+    public static void y() {
+        ArrayList arrayList = new ArrayList(v1);
+        Collections.sort(arrayList, new qna((byte) 1));
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(-1);
+        serializedData.writeByte(3);
+        int size = arrayList.size();
+        serializedData.writeInt32(size);
+        int i2 = size - 1;
+        while (true) {
+            int i3 = 0;
+            if (i2 < 0) {
+                a.b.getSharedPreferences("mainconfig", 0).edit().putString("proxy_list", Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
+                serializedData.cleanup();
+                return;
+            }
+            ioa ioaVar = (ioa) arrayList.get(i2);
+            serializedData.writeString(ioaVar.a.b);
+            serializedData.writeInt32(ioaVar.a.c);
+            serializedData.writeString(ioaVar.a.d);
+            serializedData.writeString(ioaVar.a.e);
+            serializedData.writeString(ioaVar.a.f);
+            serializedData.writeInt64(ioaVar.b);
+            serializedData.writeInt64(ioaVar.e);
+            int F2 = ft8.F(ioaVar.a.a);
+            if (F2 == 1) {
+                i3 = 1;
+            } else if (F2 == 2) {
+                i3 = 2;
+            }
+            serializedData.writeInt32(i3);
+            i2--;
+        }
     }
 
-    @Override // jt3
-    public final void m(long j, long j2) {
+    public static void z(int i2) {
+        F = i2;
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        edit.putInt("keep_media", F);
+        edit.apply();
     }
 }

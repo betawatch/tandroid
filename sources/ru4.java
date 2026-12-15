@@ -3,7 +3,7 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ru4 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final class ru4 extends AnimatorListenerAdapter {
         su4 su4Var = this.b;
         switch (b) {
             case 0:
-                sv7.f(su4Var.r.a).j(su4Var.f);
+                uv7.f(su4Var.r.a).j(su4Var.f);
                 su4Var.requestLayout();
                 break;
             default:

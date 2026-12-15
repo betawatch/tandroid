@@ -1,36 +1,15 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class zx5 {
-    public static final Charset a;
-    public static final byte[] b;
+public interface zx5 {
+    Object a(ib3 ib3Var);
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        try {
-            new fn2(bArr, 0, 0, false).e(0);
-        } catch (my5 e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
+    Object b(qz2 qz2Var);
 
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        zad.f(str);
-    }
+    Object c(vv4 vv4Var, qz2 qz2Var);
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
+    kq4 d();
+
+    Object e(jw4 jw4Var, qz2 qz2Var);
 }

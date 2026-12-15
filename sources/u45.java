@@ -3,68 +3,188 @@
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
-import android.os.SystemClock;
-import java.lang.reflect.Array;
+import android.os.Build;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public abstract class u45 {
-    public static final Paint a;
-    public static final LinearGradient b;
-    public static final Matrix c;
-    public static final RectF d;
-    public static int e;
-    public static int f;
-    public static final ColorFilter[][] g;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final class u45 extends e45 {
+    public v45 E;
+    public v45 F;
+    public v45 G;
+    public l55 H;
+    public int I;
+    public short J;
+    public int K;
+    public short L;
+    public final RectF M;
+    public final g55 f;
+    public final p45 h;
+    public final kze n;
+    public final kze r;
+    public kze s;
+    public boolean w = true;
+    public boolean x = true;
+    public int y = 1;
 
-    static {
-        Paint paint = new Paint(1);
-        a = paint;
-        Paint paint2 = new Paint(1);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
-        b = linearGradient;
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
-        c = new Matrix();
-        d = new RectF();
-        paint.setShader(linearGradient);
-        paint2.setShader(linearGradient2);
-        paint2.setStyle(Paint.Style.STROKE);
-        e = -16733772;
-        f = -14774554;
-        g = (ColorFilter[][]) Array.newInstance((Class<?>) ColorFilter.class, 2, 49);
+    public u45(g55 g55Var) {
+        v45 v45Var = v45.b;
+        this.E = v45Var;
+        this.F = v45Var;
+        this.G = v45Var;
+        this.J = (short) 255;
+        this.L = (short) 255;
+        this.M = new RectF();
+        this.f = g55Var;
+        this.h = g55Var instanceof p45 ? (p45) g55Var : null;
+        char c = g55Var instanceof n55 ? (char) 2 : (char) 1;
+        int i = Build.VERSION.SDK_INT;
+        if (c == 2) {
+            kze r45Var = i >= 29 ? new r45(this) : new q45(this, false);
+            this.n = r45Var;
+            this.r = r45Var;
+        } else if (i >= 33) {
+            this.n = new t45(this);
+            this.r = new r45(this);
+        } else if (i >= 31) {
+            this.n = new s45(this);
+            this.r = new r45(this);
+        } else {
+            this.n = new q45(this, true);
+            this.r = new q45(this, false);
+        }
+        g(this.b);
     }
 
-    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
-        if (f7 <= 0.01f) {
+    public static float k(float f, int i, int i2) {
+        return (((float) Math.floor((f - r3) / r4)) * i2) + i;
+    }
+
+    @Override // e45
+    public final void a() {
+        Rect bounds = getBounds();
+        if (bounds.isEmpty()) {
+            this.s.b();
             return;
         }
-        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
-        ColorFilter[][] colorFilterArr = g;
-        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
-        if (colorFilter == null) {
-            float f9 = round / 48.0f;
-            int e2 = z ? dq3.e(hp2.f(f9, -14717953, -7447553)) : hp2.f(f9, e, f);
-            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
-            colorFilter = new PorterDuffColorFilter(e2, PorterDuff.Mode.SRC_IN);
-            colorFilterArr2[round] = colorFilter;
+        RectF rectF = this.M;
+        rectF.set(bounds);
+        rectF.offset(this.d, this.e);
+        this.s.a(bounds, rectF);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x002a, code lost:
+    
+        if ((r0 instanceof q45) != false) goto L10;
+     */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        if (bounds.isEmpty() || this.c <= 0) {
+            return;
         }
-        Paint paint = a;
-        paint.setColorFilter(colorFilter);
-        float f10 = f5 - f3;
-        Matrix matrix = c;
-        matrix.setScale(1.0f, 0.65f * f10);
-        matrix.postTranslate(0.0f, (f10 * 0.35f) + f3);
-        b.setLocalMatrix(matrix);
-        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + (z ? 0.26f : 0.2f)) * f7 * 255.0f));
-        RectF rectF = d;
-        rectF.set(f2, f3, f4, f5);
-        canvas.drawRoundRect(rectF, f6, f6, paint);
+        canvas.save();
+        canvas.clipRect(bounds);
+        canvas.translate(bounds.left, bounds.top);
+        if (!canvas.isHardwareAccelerated()) {
+            kze kzeVar = this.s;
+            kzeVar.getClass();
+        }
+        this.s.c(canvas);
+        canvas.restore();
+    }
+
+    @Override // e45
+    public final boolean e() {
+        return this.s.d();
+    }
+
+    @Override // e45
+    public final void f(int i) {
+        this.s.e(i / 255.0f);
+        invalidateSelf();
+    }
+
+    @Override // e45
+    public final void g(f55 f55Var) {
+        boolean z = f55Var.a;
+        kze kzeVar = this.r;
+        kze kzeVar2 = z ? this.n : kzeVar;
+        kze kzeVar3 = this.s;
+        if (kzeVar3 != kzeVar2) {
+            if (kzeVar3 != null) {
+                kzeVar3.b();
+            }
+            this.s = kzeVar2;
+            kzeVar2.e(this.c / 255.0f);
+            if (this.s == kzeVar) {
+                this.x = true;
+            } else {
+                this.w = true;
+            }
+            invalidateSelf();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // e45
+    public final boolean j() {
+        this.s.getClass();
+        return !(r0 instanceof q45);
+    }
+
+    public final LinearGradient l(v45 v45Var, float f, float f2, int i, int i2) {
+        int i3 = v45Var == null ? -1 : v45Var.a;
+        float f3 = 0.0f;
+        float f4 = f - 0.0f;
+        float max = Math.max(0.0f, f4 - f2);
+        if (i3 != -1) {
+            max = Math.min(i3, max);
+        }
+        float f5 = 1.0f / i2;
+        int i4 = this.y;
+        boolean z = i4 == 1 || i4 == 2;
+        if (z) {
+            f3 = -0.0f;
+        } else {
+            f4 = 0.0f;
+        }
+        float f6 = (f4 + f3) * f5;
+        float max2 = (Math.max(max * f5, 0.001f) * (z ? -1.0f : 1.0f)) + f6;
+        int[] iArr = new int[8];
+        l75.a(l75.i, i, iArr);
+        int i5 = this.y;
+        return (i5 == 1 || i5 == 4) ? new LinearGradient(0.0f, max2, 0.0f, f6, iArr, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(max2, 0.0f, f6, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.w = true;
+        this.x = true;
+    }
+
+    @Override // e45, zxb
+    public final void updateColors() {
+        l55 l55Var = this.H;
+        if (l55Var != null) {
+            this.I = gyb.p1(this.J / 255.0f, l55Var.b);
+            this.K = gyb.p1(this.L / 255.0f, this.H.b);
+        }
+        this.w = true;
+        this.x = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

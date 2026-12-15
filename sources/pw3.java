@@ -9,13 +9,13 @@ import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class pw3 extends FrameLayout implements xxb {
+public abstract class pw3 extends FrameLayout implements zxb {
     public boolean E;
     public boolean a;
     public final mw3 b;
-    public final ayb c;
+    public final cyb c;
     public final int d;
     public boolean e;
     public int f;
@@ -27,7 +27,7 @@ public abstract class pw3 extends FrameLayout implements xxb {
     public int x;
     public final io y;
 
-    public pw3(Context context, nwa nwaVar, String str, boolean z, int i, ayb aybVar) {
+    public pw3(Context context, pwa pwaVar, String str, boolean z, int i, cyb cybVar) {
         super(context);
         this.f = -1;
         this.r = true;
@@ -38,17 +38,17 @@ public abstract class pw3 extends FrameLayout implements xxb {
         ioVar.w(bm.M(15.33f));
         ioVar.b = 5;
         this.d = i;
-        mw3 mw3Var = new mw3(this, context, nwaVar, aybVar, z);
+        mw3 mw3Var = new mw3(this, context, pwaVar, cybVar, z);
         this.b = mw3Var;
         yw3 editText = mw3Var.getEditText();
-        editText.setDelegate(new v37(this, editText, (byte) 22));
+        editText.setDelegate(new x37(this, editText, (byte) 22));
         mw3Var.setWillNotDraw(false);
         this.w = new fm(mw3Var);
         ioVar.setCallback(mw3Var);
         editText.setTextSize(1, 17.0f);
-        gzb.D(editText, eyb.B6, aybVar);
-        int i2 = eyb.A6;
-        gzb.X(editText, i2, aybVar);
+        izb.D(editText, gyb.B6, cybVar);
+        int i2 = gyb.A6;
+        izb.X(editText, i2, cybVar);
         editText.setBackground(null);
         if (z) {
             editText.setMaxLines(5);
@@ -58,17 +58,17 @@ public abstract class pw3 extends FrameLayout implements xxb {
             editText.setSingleLine(true);
         }
         editText.setPadding(editText.getPaddingLeft(), editText.getPaddingTop(), bm.M(0.0f), editText.getPaddingBottom());
-        editText.setGravity((ii6.a0 ? 5 : 3) | 48);
+        editText.setGravity((ki6.a0 ? 5 : 3) | 48);
         editText.setInputType((z ? 131072 : 0) | 573441);
         editText.setRawInputType(573441);
         editText.setHint(str);
-        gzb.l(editText, 30, i2, aybVar);
-        this.c = aybVar;
+        izb.l(editText, 30, i2, cybVar);
+        this.c = cybVar;
         editText.setCursorSize(bm.M(19.0f));
         editText.setCursorWidth(1.5f);
         editText.addTextChangedListener(new nw3(this, i, editText, z));
         editText.setOnFocusChangeListener(new ow3(this, b));
-        addView(mw3Var, j3f.e(-1, -1, 48));
+        addView(mw3Var, l3f.e(-1, -1, 48));
         c();
     }
 
@@ -94,7 +94,7 @@ public abstract class pw3 extends FrameLayout implements xxb {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.E) {
-            canvas.drawLine(ii6.a0 ? 0.0f : bm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ii6.a0 ? bm.M(22.0f) : 0), getMeasuredHeight() - 1, eyb.h0);
+            canvas.drawLine(ki6.a0 ? 0.0f : bm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? bm.M(22.0f) : 0), getMeasuredHeight() - 1, gyb.h0);
         }
     }
 
@@ -136,13 +136,13 @@ public abstract class pw3 extends FrameLayout implements xxb {
         this.a = false;
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         mw3 mw3Var = this.b;
         if (mw3Var != null) {
             try {
                 if (mw3Var.getEditText() != null) {
-                    mw3Var.getEditText().setCursorColor(eyb.u0(eyb.A6, this.c));
+                    mw3Var.getEditText().setCursorColor(gyb.u0(gyb.A6, this.c));
                 }
             } catch (Exception e) {
                 cg4.g(e, true);
@@ -150,7 +150,7 @@ public abstract class pw3 extends FrameLayout implements xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 

@@ -2,22 +2,33 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class e79 extends c4 {
-    public static final Parcelable.Creator<e79> CREATOR = new okd((byte) 29);
-    public final String a;
-    public final String b;
-    public final String c;
+    public static final Parcelable.Creator<e79> CREATOR;
+    public final i79 a;
+    public final kqe b;
+    public final ArrayList c;
 
-    public e79(String str, String str2, String str3) {
-        l7f.h(str);
-        this.a = str;
-        l7f.h(str2);
-        this.b = str2;
-        this.c = str3;
+    static {
+        iyd.y(2, vzd.a, vzd.b);
+        CREATOR = new qkd((byte) 27);
+    }
+
+    public e79(String str, byte[] bArr, ArrayList arrayList) {
+        kqe kqeVar = kqe.c;
+        kqe o = kqe.o(bArr.length, bArr);
+        n7f.h(str);
+        try {
+            this.a = i79.a(str);
+            this.b = o;
+            this.c = arrayList;
+        } catch (h79 e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
     public final boolean equals(Object obj) {
@@ -25,7 +36,12 @@ public final class e79 extends c4 {
             return false;
         }
         e79 e79Var = (e79) obj;
-        return j6f.a(this.a, e79Var.a) && j6f.a(this.b, e79Var.b) && j6f.a(this.c, e79Var.c);
+        ArrayList arrayList = e79Var.c;
+        if (!this.a.equals(e79Var.a) || !l6f.a(this.b, e79Var.b)) {
+            return false;
+        }
+        ArrayList arrayList2 = this.c;
+        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
     }
 
     public final int hashCode() {
@@ -33,20 +49,18 @@ public final class e79 extends c4 {
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
-        sb.append(this.a);
-        sb.append("', \n name='");
-        sb.append(this.b);
-        sb.append("', \n icon='");
-        return o40.l(sb, this.c, "'}");
+        String valueOf = String.valueOf(this.a);
+        String b = w3e.b(this.b.p());
+        return o40.l(n4c.l("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.l(parcel, 2, this.a);
-        o9f.l(parcel, 3, this.b);
-        o9f.l(parcel, 4, this.c);
-        o9f.s(parcel, r);
+        int r = q9f.r(parcel, 20293);
+        this.a.getClass();
+        q9f.l(parcel, 2, "public-key");
+        q9f.c(parcel, 3, this.b.p());
+        q9f.p(parcel, 4, this.c);
+        q9f.s(parcel, r);
     }
 }

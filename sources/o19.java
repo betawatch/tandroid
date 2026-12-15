@@ -1,46 +1,36 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.content.Context;
+import android.view.View;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class o19 {
-    public Bitmap a;
-    public Bitmap b;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public boolean o;
-    public float p;
-    public final Paint c = new Paint(2);
-    public final Paint d = new Paint(2);
-    public final RectF e = new RectF();
-    public final Matrix f = new Matrix();
-    public final Matrix g = new Matrix();
-    public final i55 h = new i55();
-    public final float[] i = new float[7];
-    public final int[] j = new int[3];
-    public final RectF q = new RectF();
-    public final lx8 r = new lx8(this, (byte) 2);
+public final class o19 extends TextView implements zxb {
+    public final /* synthetic */ ProfileActivity a;
 
-    public final void a(Canvas canvas, float f) {
-        if (this.a == null || f <= 0.0f) {
-            return;
-        }
-        float f2 = (-this.p) / 2.0f;
-        float width = (r0.getWidth() - 0.5f) * this.p;
-        float height = (this.a.getHeight() - 0.5f) * this.p;
-        RectF rectF = this.e;
-        rectF.set(f2, f2, width, height);
-        int round = Math.round(Math.min(1.0f, f) * 255.0f);
-        Paint paint = this.c;
-        paint.setAlpha(round);
-        canvas.drawBitmap(this.a, (Rect) null, rectF, paint);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o19(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.a = profileActivity;
+        updateColors();
+    }
+
+    @Override // zxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(gyb.A6));
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // zxb
+    public final void updateColors() {
+        setTextColor(gyb.u0(gyb.A6, this.a.O5));
     }
 }

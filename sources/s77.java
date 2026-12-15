@@ -1,50 +1,50 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Comparator;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class s77 implements Comparator {
-    public final /* synthetic */ uo6 a;
-    public final /* synthetic */ ArrayList b;
+public final class s77 implements Runnable {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ oj7 c;
+    public final /* synthetic */ cm7 d;
+    public final /* synthetic */ z77 e;
 
-    public s77(uo6 uo6Var, ArrayList arrayList) {
-        this.a = uo6Var;
-        this.b = arrayList;
+    public s77(z77 z77Var, String str, String str2, oj7 oj7Var, cm7 cm7Var) {
+        this.e = z77Var;
+        this.a = str;
+        this.b = str2;
+        this.c = oj7Var;
+        this.d = cm7Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        TLObject tLObject = (TLObject) obj;
-        TLObject tLObject2 = (TLObject) obj2;
-        long j = tLObject instanceof TLRPC.User ? ((TLRPC.User) tLObject).id : -((TLRPC.Chat) tLObject).id;
-        long j2 = tLObject2 instanceof TLRPC.User ? ((TLRPC.User) tLObject2).id : -((TLRPC.Chat) tLObject2).id;
-        uo6 uo6Var = this.a;
-        if (uo6Var.h(j) >= 0 && uo6Var.h(j2) >= 0) {
-            return 0;
-        }
-        if (uo6Var.h(j) < 0) {
-            if (uo6Var.h(j2) >= 0) {
-                return 1;
-            }
-            Long valueOf = Long.valueOf(j);
-            ArrayList arrayList = this.b;
-            int indexOf = arrayList.indexOf(valueOf);
-            int indexOf2 = arrayList.indexOf(Long.valueOf(j2));
-            if (indexOf == -1) {
-                return indexOf2 != -1 ? 1 : 0;
-            }
-            if (indexOf2 != -1) {
-                if (indexOf >= indexOf2) {
-                    return indexOf == indexOf2 ? 0 : 1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        z77 z77Var = this.e;
+        if (z77Var.z0 == this) {
+            z77Var.z0 = null;
+            TLRPC.User user = z77Var.x0;
+            if (user != null || z77Var.w0) {
+                if (z77Var.w0) {
+                    return;
                 }
-            } else if (indexOf2 != -1) {
-                return 0;
+                z77Var.T(true, user, this.a, "");
+                return;
             }
+            String str = this.b;
+            z77Var.r0 = str;
+            oj7 oj7Var = this.c;
+            TLObject c2 = oj7Var.c2(str);
+            if (c2 instanceof TLRPC.User) {
+                z77Var.R((TLRPC.User) c2);
+                return;
+            }
+            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
+            tL_contacts_resolveUsername.username = z77Var.r0;
+            z77Var.u0 = ConnectionsManager.getInstance(z77Var.f).sendRequest(tL_contacts_resolveUsername, new jv0((Object) this, str, (Object) oj7Var, (Object) this.d, (byte) 9));
         }
-        return -1;
     }
 }

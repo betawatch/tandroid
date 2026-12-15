@@ -1,32 +1,59 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class oxf extends c4 {
-    public static final Parcelable.Creator<oxf> CREATOR = new okd((byte) 7);
-    public final boolean a;
+public final class oxf {
+    public final /* synthetic */ af1 a;
 
-    public oxf(boolean z) {
-        this.a = z;
+    public oxf(af1 af1Var) {
+        this.a = af1Var;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof oxf) && this.a == ((oxf) obj).a;
+    public final void a() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((oxf) it.next()).a();
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    public final void b(int i) {
+        af1 af1Var = this.a;
+        af1.g(af1Var, i);
+        af1Var.d(i);
+        Iterator it = new HashSet(af1Var.d).iterator();
+        while (it.hasNext()) {
+            ((oxf) it.next()).b(i);
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        o9f.s(parcel, r);
+    public final void c() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((oxf) it.next()).c();
+        }
+    }
+
+    public final void d() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((oxf) it.next()).d();
+        }
+    }
+
+    public final void e() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((oxf) it.next()).e();
+        }
+    }
+
+    public final void f() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((oxf) it.next()).f();
+        }
     }
 }

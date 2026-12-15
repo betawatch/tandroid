@@ -1,36 +1,311 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.ViewGroup;
+import java.io.File;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class mk8 extends ViewOutlineProvider {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
+public final class mk8 implements gz2 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ bpc b;
+    public final /* synthetic */ wu6 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ PhotoViewer n;
 
-    public /* synthetic */ mk8(Object obj, float f, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = f;
+    public mk8(PhotoViewer photoViewer, String str, bpc bpcVar, wu6 wu6Var, boolean z, int i, int i2, boolean z2) {
+        this.n = photoViewer;
+        this.a = str;
+        this.b = bpcVar;
+        this.c = wu6Var;
+        this.d = z;
+        this.e = i;
+        this.f = i2;
+        this.h = z2;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / f) * bm.M(10.0f) * ((Float) ((ValueAnimator) obj).getAnimatedValue()).floatValue());
-                break;
-            default:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / f) * bm.M(10.0f) * (1.0f - ((PhotoViewer) obj).X));
-                break;
+    @Override // gz2
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // gz2
+    public final boolean B(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // gz2
+    public final String D(boolean z) {
+        return null;
+    }
+
+    @Override // gz2
+    public final boolean F() {
+        return false;
+    }
+
+    @Override // gz2
+    public final v06 G(ViewGroup viewGroup) {
+        return null;
+    }
+
+    public final void H() {
+        iz2 e = iz2.e();
+        ImageReceiver imageReceiver = e.A;
+        wu6 wu6Var = this.c;
+        if (wu6Var.c != null) {
+            try {
+                new File(wu6Var.c).delete();
+            } catch (Exception e2) {
+                cg4.g(e2, true);
+            }
+            wu6Var.c = null;
         }
+        Bitmap createBitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        imageReceiver.setAlpha(1.0f);
+        imageReceiver.i0(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
+        imageReceiver.h(canvas, null);
+        if (e.C != null) {
+            canvas.save();
+            canvas.scale(createBitmap.getWidth() / e.C.getWidth(), createBitmap.getHeight() / e.C.getHeight());
+            e.C.setAlpha(1.0f);
+            Path path = new Path();
+            path.rewind();
+            RectF rectF = bm.P;
+            rectF.set(0.0f, 0.0f, e.C.getWidth(), e.C.getHeight());
+            path.addRoundRect(rectF, e.C.getWidth() / 8.0f, e.C.getHeight() / 8.0f, Path.Direction.CW);
+            canvas.clipPath(path);
+            e.C.draw(canvas);
+            canvas.restore();
+        }
+        Drawable[] drawableArr = PhotoViewer.f9;
+        PhotoViewer photoViewer = this.n;
+        TLRPC.PhotoSize W = ut5.W(createBitmap, photoViewer.e0(), 512.0f, 512.0f, 83);
+        xf4.H(photoViewer.U);
+        wu6Var.c = xf4.L(W, null, true, true).toString();
+    }
+
+    @Override // gz2
+    public final boolean L() {
+        return this.n.A7 != null;
+    }
+
+    @Override // gz2
+    public final boolean Q(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // gz2
+    public final void R(String str) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.D7 = true;
+        H();
+        photoViewer.o5.p(this.a, this.b, str, null, true, 0L, null, null, photoViewer.t0(), this.c.c, null, null);
+    }
+
+    @Override // gz2
+    public final Boolean S(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override // gz2
+    public final boolean T() {
+        return true;
+    }
+
+    @Override // gz2
+    public final long a() {
+        return this.n.D5;
+    }
+
+    @Override // gz2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // gz2
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // gz2
+    public final TLRPC.TL_messageMediaPoll d() {
+        return null;
+    }
+
+    @Override // gz2
+    public final boolean e(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // gz2
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // gz2
+    public final TLRPC.PollAnswer g() {
+        return null;
+    }
+
+    @Override // gz2
+    public final boolean h() {
+        return true;
+    }
+
+    @Override // gz2
+    public final void i(CharSequence charSequence, String str, ux1 ux1Var) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.D7 = true;
+        H();
+        photoViewer.o5.p(this.a, this.b, str, charSequence, false, 0L, null, null, photoViewer.t0(), this.c.c, ux1Var, null);
+    }
+
+    @Override // gz2
+    public final boolean j() {
+        return false;
+    }
+
+    @Override // gz2
+    public final boolean k(int i) {
+        return false;
+    }
+
+    @Override // gz2
+    public final void m(String str) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.D7 = true;
+        H();
+        photoViewer.o5.p(this.a, this.b, str, null, false, 0L, null, null, photoViewer.t0(), this.c.c, null, photoViewer.E7);
+    }
+
+    @Override // gz2
+    public final boolean o() {
+        return true;
+    }
+
+    @Override // gz2
+    public final void t(TLRPC.StickerSet stickerSet, String str) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.D7 = true;
+        H();
+        photoViewer.o5.p(this.a, this.b, str, null, false, 0L, stickerSet, photoViewer.A7, photoViewer.t0(), this.c.c, null, null);
+    }
+
+    @Override // gz2
+    public final boolean u() {
+        am8 am8Var;
+        TLRPC.Chat chat;
+        PhotoViewer photoViewer = this.n;
+        gw1 gw1Var = photoViewer.k4;
+        if ((gw1Var == null || (chat = gw1Var.e) == null || bf2.t(chat)) && (am8Var = photoViewer.d) != null) {
+            return (am8Var.Q() && photoViewer.k4 == null) ? false : true;
+        }
+        return false;
+    }
+
+    @Override // gz2
+    public final void w(String str) {
+        PhotoViewer photoViewer = this.n;
+        am8 am8Var = photoViewer.d;
+        if (am8Var != null) {
+            boolean Q = am8Var.Q();
+            wu6 wu6Var = this.c;
+            if (Q) {
+                if (photoViewer.k4 == null) {
+                    return;
+                }
+                photoViewer.D7 = true;
+                H();
+                photoViewer.o5.p(this.a, this.b, str, null, false, photoViewer.k4.a(), null, null, photoViewer.t0(), wu6Var.c, null, null);
+                return;
+            }
+            photoViewer.D7 = true;
+            H();
+            wu6Var.h = this.a;
+            photoViewer.d.L(photoViewer.O4, this.b, this.d, this.e, this.f, this.h);
+            uv7.f(ilc.t0).m(uv7.v3, Boolean.TRUE);
+        }
+    }
+
+    @Override // gz2
+    public final db7 x() {
+        return null;
+    }
+
+    @Override // gz2
+    public final boolean y() {
+        return this.n.E7 != null;
+    }
+
+    @Override // gz2
+    public final void C(TLRPC.Document document) {
+    }
+
+    @Override // gz2
+    public final void E(TLRPC.Document document) {
+    }
+
+    @Override // gz2
+    public final void J(mga mgaVar) {
+    }
+
+    @Override // gz2
+    public final void M() {
+    }
+
+    @Override // gz2
+    public final void O() {
+    }
+
+    @Override // gz2
+    public final void n(TLRPC.Document document) {
+    }
+
+    @Override // gz2
+    public final void p(TLRPC.Document document) {
+    }
+
+    @Override // gz2
+    public final void q() {
+    }
+
+    @Override // gz2
+    public final void r() {
+    }
+
+    @Override // gz2
+    public final void s(TLRPC.Document document) {
+    }
+
+    @Override // gz2
+    public final void z(TLRPC.Document document) {
+    }
+
+    @Override // gz2
+    public final void K(Object obj, Object obj2) {
+    }
+
+    @Override // gz2
+    public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // gz2
+    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override // gz2
+    public final void l(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

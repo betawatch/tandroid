@@ -1,94 +1,28 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.style.ImageSpan;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class kla {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final ls5 e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public final byte i;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class kla extends ImageSpan {
-    public static bdc b;
-    public final /* synthetic */ byte a = 1;
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public kla() {
-        super(r0, 0);
-        bdc bdcVar = b;
-        if (bdcVar == null) {
-            bdcVar = new bdc(eyb.i2);
-            b = bdcVar;
-        }
-        float textSize = eyb.i2.getTextSize() * 0.89f;
-        int i = (int) (0.02f * textSize);
-        getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
-    }
-
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        switch (this.a) {
-            case 0:
-                Drawable drawable = getDrawable();
-                canvas.save();
-                int i6 = paint.getFontMetricsInt().descent;
-                canvas.translate(f, ((i4 + i6) - ((i6 - r3.ascent) / 2)) - ((drawable.getBounds().bottom - drawable.getBounds().top) / 2));
-                if (ii6.a0) {
-                    canvas.scale(-1.0f, 1.0f, drawable.getIntrinsicWidth() / 2, drawable.getIntrinsicHeight() / 2);
-                }
-                drawable.draw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-                break;
-        }
-    }
-
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                Rect bounds = getDrawable().getBounds();
-                if (fontMetricsInt != null) {
-                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
-                    int i3 = fontMetricsInt2.descent;
-                    int i4 = fontMetricsInt2.ascent;
-                    int i5 = ((i3 - i4) / 2) + i4;
-                    int i6 = (bounds.bottom - bounds.top) / 2;
-                    int i7 = i5 - i6;
-                    fontMetricsInt.ascent = i7;
-                    fontMetricsInt.top = i7;
-                    int i8 = i5 + i6;
-                    fontMetricsInt.bottom = i8;
-                    fontMetricsInt.descent = i8;
-                }
-                return bounds.right;
-            default:
-                return getDrawable().getBounds().width();
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 1:
-                float textSize = textPaint.getTextSize() * 0.89f;
-                int i = (int) (0.02f * textSize);
-                getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
-                super.updateDrawState(textPaint);
-                break;
-            default:
-                super.updateDrawState(textPaint);
-                break;
-        }
-    }
-
-    public /* synthetic */ kla(Drawable drawable) {
-        super(drawable);
+    /* JADX WARN: Multi-variable type inference failed */
+    public kla(String str, String str2, String str3, String str4, ls5 ls5Var, String str5, String str6, String str7, int i) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = ls5Var;
+        this.f = str5;
+        this.g = str6;
+        this.h = str7;
+        this.i = i;
     }
 }

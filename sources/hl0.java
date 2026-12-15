@@ -6,9 +6,9 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class hl0 extends qva {
+public final class hl0 extends sva {
     public final Context r;
     public final int s;
 
@@ -18,7 +18,7 @@ public final class hl0 extends qva {
         this.s = -1;
     }
 
-    @Override // qva
+    @Override // sva
     public final pc3 g() {
         return new fl0(this);
     }
@@ -28,19 +28,19 @@ public final class hl0 extends qva {
         return "BitmapFactoryImageDecoder";
     }
 
-    @Override // qva
+    @Override // sva
     public final lc3 i(nc3 nc3Var, pc3 pc3Var, boolean z) {
         fl0 fl0Var = (fl0) pc3Var;
         ByteBuffer byteBuffer = nc3Var.c;
         byteBuffer.getClass();
-        m7f.p(byteBuffer.hasArray());
-        m7f.f(byteBuffer.arrayOffset() == 0);
+        o7f.p(byteBuffer.hasArray());
+        o7f.f(byteBuffer.arrayOffset() == 0);
         try {
             int i = this.s;
             if (i == -1) {
                 Context context = this.r;
                 if (context != null) {
-                    Point y = pmc.y(context);
+                    Point y = smc.y(context);
                     int i2 = y.x;
                     int i3 = y.y;
                     is4 is4Var = nc3Var.a;
@@ -62,10 +62,10 @@ public final class hl0 extends qva {
             fl0Var.a = fz.h(byteBuffer.remaining(), i, byteBuffer.array());
             fl0Var.timeUs = nc3Var.e;
             return null;
-        } catch (w68 e) {
-            return new ps5("Could not decode image data with BitmapFactory.", e);
+        } catch (y68 e) {
+            return new rs5("Could not decode image data with BitmapFactory.", e);
         } catch (IOException e2) {
-            return new ps5(e2);
+            return new rs5(e2);
         }
     }
 }

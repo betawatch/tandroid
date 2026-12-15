@@ -8,7 +8,7 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public class lj4 extends ReplacementSpan {
     public final TextPaint a;
@@ -20,7 +20,7 @@ public class lj4 extends ReplacementSpan {
     public final int h;
     public boolean n;
     public int r;
-    public ayb s;
+    public cyb s;
     public String w;
 
     public lj4(int i) {
@@ -48,7 +48,7 @@ public class lj4 extends ReplacementSpan {
     public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         a();
         if (this.n) {
-            this.f = eyb.u0(this.r, this.s);
+            this.f = gyb.u0(this.r, this.s);
         }
         int i6 = this.f;
         if (i6 == 0) {

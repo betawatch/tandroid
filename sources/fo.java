@@ -5,7 +5,7 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class fo {
     public final xm a;
@@ -36,9 +36,9 @@ public final class fo {
         io ioVar = this.i;
         int i = ioVar.C;
         TextPaint textPaint = ioVar.a;
-        int max = Math.max(0, Math.min(sv7.d4, (int) (i * f)));
+        int max = Math.max(0, Math.min(uv7.d4, (int) (i * f)));
         if (max != 0) {
-            textPaint.setAlpha(sv7.d4);
+            textPaint.setAlpha(uv7.d4);
             if (ioVar.V) {
                 textPaint.setShadowLayer(ioVar.W, 0.0f, ioVar.X, ioVar.Y);
             }

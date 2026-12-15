@@ -1,20 +1,25 @@
 // default package
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class zfd implements zm4 {
-    public static final vi0 b = new vi0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
-    public final ued a;
+public final class zfd extends c4 {
+    public static final Parcelable.Creator<zfd> CREATOR = new t37((byte) 24);
+    public final ArrayList a;
 
-    public zfd(Context context, ued uedVar, b53 b53Var, sfd sfdVar, String str, String str2) {
-        context.getClass();
-        str.getClass();
-        str2.getClass();
-        this.a = uedVar;
-        qpb qpbVar = new qpb();
-        mf3 mf3Var = bs3.a;
-        zoe.c(qpbVar, tp6.a);
+    public zfd(ArrayList arrayList) {
+        arrayList.getClass();
+        this.a = arrayList;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = q9f.r(parcel, 20293);
+        q9f.p(parcel, 1, this.a);
+        q9f.s(parcel, r);
     }
 }

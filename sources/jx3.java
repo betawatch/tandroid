@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class jx3 implements q44 {
     public final /* synthetic */ mx3 a;
@@ -53,9 +53,9 @@ public final class jx3 implements q44 {
         if (mx3Var.b()) {
             mx3Var.y = i != 0;
             mx3Var.C();
-            nwa nwaVar = mx3Var.f;
-            if (nwaVar != null) {
-                nwaVar.K();
+            pwa pwaVar = mx3Var.f;
+            if (pwaVar != null) {
+                pwaVar.K();
             }
         }
     }
@@ -96,12 +96,12 @@ public final class jx3 implements q44 {
     public final void n() {
         mx3 mx3Var = this.a;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, mx3Var.M, mx3Var.getContext());
-        String M0 = ii6.M0(2131752027, null);
+        String M0 = ki6.M0(2131752027, null);
         de deVar = alertDialog$Builder.a;
         deVar.S = M0;
-        deVar.U = ii6.M0(2131752028, null);
-        alertDialog$Builder.j(ii6.M0(2131752058, null), new hx3(this, (byte) 0));
-        alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+        deVar.U = ki6.M0(2131752028, null);
+        alertDialog$Builder.j(ki6.M0(2131752058, null), new hx3(this, (byte) 0));
+        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
         e eVar = mx3Var.h;
         if (eVar != null) {
             eVar.showDialog(deVar);
@@ -119,9 +119,9 @@ public final class jx3 implements q44 {
     public final void p() {
         e eVar = this.a.h;
         if (eVar == null) {
-            new st8((e) new zv0(this, (byte) 2), 11, false).show();
+            new ut8((e) new zv0(this, (byte) 2), 11, false).show();
         } else {
-            eVar.showDialog(new st8(eVar, 11, false));
+            eVar.showDialog(new ut8(eVar, 11, false));
         }
     }
 
@@ -152,7 +152,7 @@ public final class jx3 implements q44 {
     }
 
     @Override // q44
-    public final void g(mgc mgcVar) {
+    public final void g(ogc ogcVar) {
     }
 
     @Override // q44
@@ -196,6 +196,6 @@ public final class jx3 implements q44 {
     }
 
     @Override // q44
-    public final void x(View view, TLRPC.Document document, String str, Object obj, xa7 xa7Var, boolean z, int i) {
+    public final void x(View view, TLRPC.Document document, String str, Object obj, za7 za7Var, boolean z, int i) {
     }
 }

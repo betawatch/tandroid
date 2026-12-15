@@ -19,7 +19,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class wv3 {
     public static Boolean d = null;
@@ -27,14 +27,14 @@ public final class wv3 {
     public static boolean f = false;
     public static int g = -1;
     public static Boolean h;
-    public static enf l;
-    public static cpf m;
+    public static gnf l;
+    public static epf m;
     public final Context a;
     public static final ThreadLocal i = new ThreadLocal();
     public static final tb4 j = new tb4((byte) 4);
-    public static final kkd k = new kkd();
-    public static final mod b = new mod();
-    public static final hrd c = new hrd(3);
+    public static final mkd k = new mkd();
+    public static final ood b = new ood();
+    public static final jrd c = new jrd(3);
 
     public wv3(Context context) {
         this.a = context;
@@ -50,7 +50,7 @@ public final class wv3 {
             Class<?> loadClass = classLoader.loadClass(sb.toString());
             Field declaredField = loadClass.getDeclaredField("MODULE_ID");
             Field declaredField2 = loadClass.getDeclaredField("MODULE_VERSION");
-            if (j6f.a(declaredField.get(null), str)) {
+            if (l6f.a(declaredField.get(null), str)) {
                 return declaredField2.getInt(null);
             }
             String valueOf = String.valueOf(declaredField.get(null));
@@ -90,18 +90,18 @@ public final class wv3 {
         int i2;
         wv3 wv3Var;
         int i3;
-        kr5 Z;
-        cpf cpfVar;
+        mr5 Z;
+        epf epfVar;
         boolean z;
-        kr5 Z2;
+        mr5 Z2;
         Context applicationContext = context.getApplicationContext();
         if (applicationContext == null) {
             throw new tv3("null application Context");
         }
         ThreadLocal threadLocal = i;
-        qif qifVar = (qif) threadLocal.get();
-        qif qifVar2 = new qif();
-        threadLocal.set(qifVar2);
+        sif sifVar = (sif) threadLocal.get();
+        sif sifVar2 = new sif();
+        threadLocal.set(sifVar2);
         ?? r7 = j;
         Long l2 = (Long) r7.get();
         long longValue = l2.longValue();
@@ -136,11 +136,11 @@ public final class wv3 {
                         } else {
                             r7.set(l2);
                         }
-                        Cursor cursor = qifVar2.a;
+                        Cursor cursor = sifVar2.a;
                         if (cursor != null) {
                             cursor.close();
                         }
-                        threadLocal.set(qifVar);
+                        threadLocal.set(sifVar);
                         return wv3Var2;
                     }
                     if (i6 != 1) {
@@ -201,20 +201,20 @@ public final class wv3 {
                                             Log.i("DynamiteModule", sb4.toString());
                                             synchronized (wv3.class) {
                                                 try {
-                                                    cpfVar = m;
+                                                    epfVar = m;
                                                 } finally {
                                                 }
                                             }
-                                            if (cpfVar == null) {
+                                            if (epfVar == null) {
                                                 throw new tv3("DynamiteLoaderV2 was not cached.");
                                             }
-                                            qif qifVar3 = (qif) threadLocal.get();
-                                            if (qifVar3 == null || qifVar3.a == null) {
+                                            sif sifVar3 = (sif) threadLocal.get();
+                                            if (sifVar3 == null || sifVar3.a == null) {
                                                 throw new tv3("No result cursor");
                                             }
                                             Context applicationContext2 = context.getApplicationContext();
-                                            Cursor cursor2 = qifVar3.a;
-                                            new iz7(null);
+                                            Cursor cursor2 = sifVar3.a;
+                                            new kz7(null);
                                             synchronized (wv3.class) {
                                                 try {
                                                     z = g >= 2;
@@ -223,12 +223,12 @@ public final class wv3 {
                                             }
                                             if (z) {
                                                 Log.v("DynamiteModule", "Dynamite loader version >= 2, using loadModule2NoCrashUtils");
-                                                Z2 = cpfVar.a0(new iz7(applicationContext2), str, i3, new iz7(cursor2));
+                                                Z2 = epfVar.a0(new kz7(applicationContext2), str, i3, new kz7(cursor2));
                                             } else {
                                                 Log.w("DynamiteModule", "Dynamite loader version < 2, falling back to loadModule2");
-                                                Z2 = cpfVar.Z(new iz7(applicationContext2), str, i3, new iz7(cursor2));
+                                                Z2 = epfVar.Z(new kz7(applicationContext2), str, i3, new kz7(cursor2));
                                             }
-                                            Context context2 = (Context) iz7.U(Z2);
+                                            Context context2 = (Context) kz7.U(Z2);
                                             if (context2 == null) {
                                                 throw new tv3("Failed to get module context");
                                             }
@@ -240,7 +240,7 @@ public final class wv3 {
                                             sb5.append(", version >= ");
                                             sb5.append(i3);
                                             Log.i("DynamiteModule", sb5.toString());
-                                            enf h2 = h(context);
+                                            gnf h2 = h(context);
                                             if (h2 == null) {
                                                 throw new tv3("Failed to create IDynamiteLoader.");
                                             }
@@ -248,19 +248,19 @@ public final class wv3 {
                                             int readInt = P.readInt();
                                             P.recycle();
                                             if (readInt >= 3) {
-                                                qif qifVar4 = (qif) threadLocal.get();
-                                                if (qifVar4 == null) {
+                                                sif sifVar4 = (sif) threadLocal.get();
+                                                if (sifVar4 == null) {
                                                     throw new tv3("No cached result cursor holder");
                                                 }
-                                                Z = h2.c0(new iz7(context), str, i3, new iz7(qifVar4.a));
+                                                Z = h2.c0(new kz7(context), str, i3, new kz7(sifVar4.a));
                                             } else if (readInt == 2) {
                                                 Log.w("DynamiteModule", "IDynamite loader version = 2");
-                                                Z = h2.a0(new iz7(context), str, i3);
+                                                Z = h2.a0(new kz7(context), str, i3);
                                             } else {
                                                 Log.w("DynamiteModule", "Dynamite loader version < 2, falling back to createModuleContext");
-                                                Z = h2.Z(new iz7(context), str, i3);
+                                                Z = h2.Z(new kz7(context), str, i3);
                                             }
-                                            Object U = iz7.U(Z);
+                                            Object U = kz7.U(Z);
                                             if (U == null) {
                                                 throw new tv3("Failed to load remote module.");
                                             }
@@ -313,11 +313,11 @@ public final class wv3 {
             } else {
                 tb4Var.set(l2);
             }
-            Cursor cursor3 = qifVar2.a;
+            Cursor cursor3 = sifVar2.a;
             if (cursor3 != null) {
                 cursor3.close();
             }
-            i.set(qifVar);
+            i.set(sifVar);
         }
     }
 
@@ -373,17 +373,17 @@ public final class wv3 {
                                         if (str2 == null || str2.isEmpty()) {
                                             return f2;
                                         }
-                                        ClassLoader a = xqd.a();
+                                        ClassLoader a = zqd.a();
                                         if (a == null) {
                                             if (Build.VERSION.SDK_INT >= 29) {
                                                 sv3.b();
                                                 String str3 = e;
-                                                l7f.h(str3);
+                                                n7f.h(str3);
                                                 a = sv3.a(ClassLoader.getSystemClassLoader(), str3);
                                             } else {
                                                 String str4 = e;
-                                                l7f.h(str4);
-                                                a = new i3e(str4, ClassLoader.getSystemClassLoader());
+                                                n7f.h(str4);
+                                                a = new k3e(str4, ClassLoader.getSystemClassLoader());
                                             }
                                         }
                                         g(a);
@@ -414,7 +414,7 @@ public final class wv3 {
                         return 0;
                     }
                 }
-                enf h2 = h(context);
+                gnf h2 = h(context);
                 try {
                     if (h2 == null) {
                         return 0;
@@ -425,21 +425,21 @@ public final class wv3 {
                         P.recycle();
                         if (readInt2 >= 3) {
                             ThreadLocal threadLocal = i;
-                            qif qifVar = (qif) threadLocal.get();
-                            if (qifVar != null && (cursor = qifVar.a) != null) {
+                            sif sifVar = (sif) threadLocal.get();
+                            if (sifVar != null && (cursor = sifVar.a) != null) {
                                 return cursor.getInt(0);
                             }
-                            Cursor cursor3 = (Cursor) iz7.U(h2.b0(new iz7(context), str, z, ((Long) j.get()).longValue()));
+                            Cursor cursor3 = (Cursor) kz7.U(h2.b0(new kz7(context), str, z, ((Long) j.get()).longValue()));
                             if (cursor3 != null) {
                                 try {
                                     if (cursor3.moveToFirst()) {
                                         readInt = cursor3.getInt(0);
                                         if (readInt > 0) {
-                                            qif qifVar2 = (qif) threadLocal.get();
-                                            if (qifVar2 == null || qifVar2.a != null) {
+                                            sif sifVar2 = (sif) threadLocal.get();
+                                            if (sifVar2 == null || sifVar2.a != null) {
                                                 z2 = false;
                                             } else {
-                                                qifVar2.a = cursor3;
+                                                sifVar2.a = cursor3;
                                             }
                                         }
                                         cursor2 = cursor3;
@@ -479,9 +479,9 @@ public final class wv3 {
                         }
                         if (readInt2 == 2) {
                             Log.w("DynamiteModule", "IDynamite loader version = 2, no high precision latency measurement.");
-                            iz7 iz7Var = new iz7(context);
+                            kz7 kz7Var = new kz7(context);
                             Parcel R = h2.R();
-                            fwd.b(R, iz7Var);
+                            hwd.b(R, kz7Var);
                             R.writeString(str);
                             R.writeInt(z ? 1 : 0);
                             Parcel P2 = h2.P(R, 5);
@@ -489,9 +489,9 @@ public final class wv3 {
                             P2.recycle();
                         } else {
                             Log.w("DynamiteModule", "IDynamite loader version < 2, falling back to getModuleVersion2");
-                            iz7 iz7Var2 = new iz7(context);
+                            kz7 kz7Var2 = new kz7(context);
                             Parcel R2 = h2.R();
-                            fwd.b(R2, iz7Var2);
+                            hwd.b(R2, kz7Var2);
                             R2.writeString(str);
                             R2.writeInt(z ? 1 : 0);
                             Parcel P3 = h2.P(R2, 3);
@@ -519,11 +519,11 @@ public final class wv3 {
         boolean z = false;
         if (h == null) {
             ProviderInfo resolveContentProvider = context.getPackageManager().resolveContentProvider("com.google.android.gms.chimera", Build.VERSION.SDK_INT >= 29 ? TLObject.FLAG_28 : 0);
-            if (f65.b.c(context, 10000000) == 0 && resolveContentProvider != null && "com.google.android.gms".equals(resolveContentProvider.packageName)) {
+            if (h65.b.c(context, 10000000) == 0 && resolveContentProvider != null && "com.google.android.gms".equals(resolveContentProvider.packageName)) {
                 z = true;
             }
             h = Boolean.valueOf(z);
-            if (z && (applicationInfo = resolveContentProvider.applicationInfo) != null && (applicationInfo.flags & sv7.M1) == 0) {
+            if (z && (applicationInfo = resolveContentProvider.applicationInfo) != null && (applicationInfo.flags & uv7.M1) == 0) {
                 Log.i("DynamiteModule", "Non-system-image GmsCore APK, forcing V1");
                 f = true;
             }
@@ -613,11 +613,11 @@ public final class wv3 {
                                                     z3 = false;
                                                 }
                                             }
-                                            qif qifVar = (qif) i.get();
-                                            if (qifVar == null || qifVar.a != null) {
+                                            sif sifVar = (sif) i.get();
+                                            if (sifVar == null || sifVar.a != null) {
                                                 z4 = false;
                                             } else {
-                                                qifVar.a = matrixCursor;
+                                                sifVar.a = matrixCursor;
                                             }
                                             z5 = z3;
                                         }
@@ -672,36 +672,36 @@ public final class wv3 {
 
     public static void g(ClassLoader classLoader) {
         try {
-            cpf cpfVar = null;
+            epf epfVar = null;
             IBinder iBinder = (IBinder) classLoader.loadClass("com.google.android.gms.dynamiteloader.DynamiteLoaderV2").getConstructor(null).newInstance(null);
             if (iBinder != null) {
                 IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoaderV2");
-                cpfVar = queryLocalInterface instanceof cpf ? (cpf) queryLocalInterface : new cpf(iBinder, "com.google.android.gms.dynamite.IDynamiteLoaderV2", (byte) 4);
+                epfVar = queryLocalInterface instanceof epf ? (epf) queryLocalInterface : new epf(iBinder, "com.google.android.gms.dynamite.IDynamiteLoaderV2", (byte) 4);
             }
-            m = cpfVar;
+            m = epfVar;
         } catch (ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | InvocationTargetException e2) {
             throw new tv3("Failed to instantiate dynamite loader", e2);
         }
     }
 
-    public static enf h(Context context) {
-        enf enfVar;
+    public static gnf h(Context context) {
+        gnf gnfVar;
         synchronized (wv3.class) {
-            enf enfVar2 = l;
-            if (enfVar2 != null) {
-                return enfVar2;
+            gnf gnfVar2 = l;
+            if (gnfVar2 != null) {
+                return gnfVar2;
             }
             try {
                 IBinder iBinder = (IBinder) context.createPackageContext("com.google.android.gms", 3).getClassLoader().loadClass("com.google.android.gms.chimera.container.DynamiteLoaderImpl").newInstance();
                 if (iBinder == null) {
-                    enfVar = null;
+                    gnfVar = null;
                 } else {
                     IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoader");
-                    enfVar = queryLocalInterface instanceof enf ? (enf) queryLocalInterface : new enf(iBinder, "com.google.android.gms.dynamite.IDynamiteLoader", (byte) 4);
+                    gnfVar = queryLocalInterface instanceof gnf ? (gnf) queryLocalInterface : new gnf(iBinder, "com.google.android.gms.dynamite.IDynamiteLoader", (byte) 4);
                 }
-                if (enfVar != null) {
-                    l = enfVar;
-                    return enfVar;
+                if (gnfVar != null) {
+                    l = gnfVar;
+                    return gnfVar;
                 }
             } catch (Exception e2) {
                 String message = e2.getMessage();

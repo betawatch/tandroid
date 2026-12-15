@@ -11,26 +11,26 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ji4 extends dg9 {
+public final class ji4 extends fg9 {
     public final /* synthetic */ ki4 c;
 
     public ji4(ki4 ki4Var) {
         this.c = ki4Var;
     }
 
-    @Override // dg9
-    public final boolean D(fh9 fh9Var) {
-        return fh9Var.f == 4;
+    @Override // fg9
+    public final boolean D(hh9 hh9Var) {
+        return hh9Var.f == 4;
     }
 
-    @Override // jg9
+    @Override // lg9
     public final int b() {
         return this.c.H;
     }
 
-    @Override // jg9
+    @Override // lg9
     public final int d(int i) {
         if (i == 0) {
             return 0;
@@ -48,33 +48,33 @@ public final class ji4 extends dg9 {
         return 4;
     }
 
-    @Override // jg9
-    public final void t(fh9 fh9Var, int i) {
+    @Override // lg9
+    public final void t(hh9 hh9Var, int i) {
         String str;
         String str2;
         TLRPC.Chat chat;
         ki4 ki4Var = this.c;
         ArrayList arrayList = ki4Var.f;
         TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = ki4Var.d;
-        int i2 = fh9Var.f;
-        View view = fh9Var.a;
+        int i2 = hh9Var.f;
+        View view = hh9Var.a;
         if (i2 == 0) {
             ki4Var.Q = (yh4) view;
             ki4Var.m0();
             return;
         }
         if (i2 == 2) {
-            ovb ovbVar = (ovb) view;
+            qvb qvbVar = (qvb) view;
             if (i != ki4Var.O) {
-                ovbVar.setFixedSize(12);
+                qvbVar.setFixedSize(12);
                 return;
             }
-            ovbVar.setFixedSize(0);
+            qvbVar.setFixedSize(0);
             if (tL_exportedChatlistInvite == null || arrayList.isEmpty()) {
-                ovbVar.setText(ii6.M0(2131750705, null));
+                qvbVar.setText(ki6.M0(2131750705, null));
                 return;
             } else {
-                ovbVar.setText(ii6.M0(2131750706, null));
+                qvbVar.setText(ki6.M0(2131750706, null));
                 return;
             }
         }
@@ -82,7 +82,7 @@ public final class ji4 extends dg9 {
             ci4 ci4Var = (ci4) view;
             String str3 = tL_exportedChatlistInvite == null ? null : tL_exportedChatlistInvite.url;
             TextView textView = ci4Var.n;
-            wva wvaVar = ci4Var.c;
+            yva yvaVar = ci4Var.c;
             ImageView imageView = ci4Var.d;
             ac acVar = ci4Var.f;
             ac acVar2 = ci4Var.h;
@@ -95,7 +95,7 @@ public final class ji4 extends dg9 {
                     str3 = str3.substring(8);
                 }
             }
-            wvaVar.l(str3, false);
+            yvaVar.l(str3, false);
             if (ci4Var.w != (str3 == null ? 0 : 1)) {
                 ValueAnimator valueAnimator = ci4Var.x;
                 if (valueAnimator != null) {
@@ -111,7 +111,7 @@ public final class ji4 extends dg9 {
                 acVar2.setAlpha(ci4Var.w);
                 imageView.setAlpha(ci4Var.w);
                 ci4Var.n.setAlpha(1.0f - ci4Var.w);
-                wvaVar.setAlpha(ci4Var.w);
+                yvaVar.setAlpha(ci4Var.w);
                 ci4Var.b.setAlpha(1.0f - ci4Var.w);
                 if (str3 == null) {
                     textView.setVisibility(0);
@@ -135,7 +135,7 @@ public final class ji4 extends dg9 {
                     ki4Var.P = null;
                 }
                 if (i == ki4Var.J) {
-                    kr4Var.b(ii6.M0(2131748870, null), false);
+                    kr4Var.b(ki6.M0(2131748870, null), false);
                     kr4Var.a("", null);
                     return;
                 }
@@ -144,19 +144,19 @@ public final class ji4 extends dg9 {
                     ki4Var.l0(false);
                     return;
                 } else {
-                    kr4Var.b(ii6.M0(2131750712, null), false);
+                    kr4Var.b(ki6.M0(2131750712, null), false);
                     kr4Var.a("", null);
                     return;
                 }
             }
             return;
         }
-        kj5 kj5Var = (kj5) view;
+        mj5 mj5Var = (mj5) view;
         Long l = (Long) ki4Var.h.get(i - ki4Var.M);
         long longValue = l.longValue();
         if (longValue >= 0) {
             TLRPC.User X1 = ki4Var.getMessagesController().X1(l);
-            str = X1 != null ? tlc.r(X1) : null;
+            str = X1 != null ? wlc.r(X1) : null;
             str2 = null;
             chat = X1;
         } else {
@@ -167,17 +167,17 @@ public final class ji4 extends dg9 {
                     boolean V = bf2.V(M0);
                     int i3 = M0.participants_count;
                     if (V) {
-                        str2 = ii6.H(',', "Subscribers", i3);
+                        str2 = ki6.H(',', "Subscribers", i3);
                         chat = M0;
                     } else {
-                        str2 = ii6.H(',', "Members", i3);
+                        str2 = ki6.H(',', "Members", i3);
                         chat = M0;
                     }
                 } else if (bf2.V(M0)) {
-                    str2 = ii6.N0("ChannelPublic");
+                    str2 = ki6.N0("ChannelPublic");
                     chat = M0;
                 } else {
-                    str2 = ii6.N0("MegaPublic");
+                    str2 = ki6.N0("MegaPublic");
                     chat = M0;
                 }
             } else {
@@ -187,62 +187,62 @@ public final class ji4 extends dg9 {
             }
         }
         if (arrayList.contains(l)) {
-            kj5Var.setForbiddenCheck(false);
-            kj5Var.c(ki4Var.e.contains(l), false);
+            mj5Var.setForbiddenCheck(false);
+            mj5Var.c(ki4Var.e.contains(l), false);
         } else {
-            kj5Var.setForbiddenCheck(true);
-            kj5Var.c(false, false);
+            mj5Var.setForbiddenCheck(true);
+            mj5Var.c(false, false);
             if (chat instanceof TLRPC.User) {
-                str2 = ((TLRPC.User) chat).bot ? ii6.M0(2131750730, null) : ii6.M0(2131750698, null);
+                str2 = ((TLRPC.User) chat).bot ? ki6.M0(2131750730, null) : ki6.M0(2131750698, null);
             } else if (chat instanceof TLRPC.Chat) {
-                str2 = bf2.V(chat) ? ii6.M0(2131750728, null) : ii6.M0(2131750717, null);
+                str2 = bf2.V(chat) ? ki6.M0(2131750728, null) : ki6.M0(2131750717, null);
             }
         }
-        kj5Var.setTag(l);
-        kj5Var.d(chat, str, str2);
+        mj5Var.setTag(l);
+        mj5Var.d(chat, str, str2);
     }
 
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    @Override // lg9
+    public final hh9 x(ViewGroup viewGroup, int i) {
         View view;
         ki4 ki4Var = this.c;
         View view2 = null;
         if (i != 0) {
             if (i == 2) {
-                view2 = new ovb(ki4Var.getParentActivity());
+                view2 = new qvb(ki4Var.getParentActivity());
             } else if (i == 3) {
                 View ii4Var = new ii4(this, ki4Var.getParentActivity(), ki4Var);
-                ii4Var.setLayoutParams(new rg9(-1, -2));
-                gzb.h(eyb.X5, null, ii4Var);
+                ii4Var.setLayoutParams(new tg9(-1, -2));
+                izb.h(gyb.X5, null, ii4Var);
                 view2 = ii4Var;
             } else if (i == 4) {
-                View kj5Var = new kj5(ki4Var.getParentActivity(), 1, 0, false);
-                gzb.h(eyb.X5, null, kj5Var);
-                view = kj5Var;
+                View mj5Var = new mj5(ki4Var.getParentActivity(), 1, 0, false);
+                izb.h(gyb.X5, null, mj5Var);
+                view = mj5Var;
             } else if (i == 5) {
                 View kr4Var = new kr4(ki4Var.getParentActivity());
-                gzb.h(eyb.X5, null, kr4Var);
+                izb.h(gyb.X5, null, kr4Var);
                 view = kr4Var;
             }
-            return new of9(view2);
+            return new qf9(view2);
         }
         Activity parentActivity = ki4Var.getParentActivity();
         yh4 yh4Var = new yh4(parentActivity);
-        hb9 hb9Var = new hb9(parentActivity);
-        hb9Var.f(R.raw.folder_share, 90, 90, null);
-        hb9Var.setScaleType(ImageView.ScaleType.CENTER);
-        hb9Var.d();
-        hb9Var.setImportantForAccessibility(2);
-        yh4Var.addView(hb9Var, j3f.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
-        lza lzaVar = new lza(parentActivity);
-        yh4Var.a = lzaVar;
-        gzb.X(lzaVar, eyb.v6, null);
-        lzaVar.setTextSize(1, 14.0f);
-        lzaVar.setGravity(17);
-        lzaVar.setLines(2);
-        yh4Var.addView(lzaVar, j3f.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
+        jb9 jb9Var = new jb9(parentActivity);
+        jb9Var.f(R.raw.folder_share, 90, 90, null);
+        jb9Var.setScaleType(ImageView.ScaleType.CENTER);
+        jb9Var.d();
+        jb9Var.setImportantForAccessibility(2);
+        yh4Var.addView(jb9Var, l3f.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
+        nza nzaVar = new nza(parentActivity);
+        yh4Var.a = nzaVar;
+        izb.X(nzaVar, gyb.v6, null);
+        nzaVar.setTextSize(1, 14.0f);
+        nzaVar.setGravity(17);
+        nzaVar.setLines(2);
+        yh4Var.addView(nzaVar, l3f.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
         view = yh4Var;
         view2 = view;
-        return new of9(view2);
+        return new qf9(view2);
     }
 }

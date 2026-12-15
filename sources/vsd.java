@@ -1,171 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ResolveInfo;
+import android.content.res.XmlResourceParser;
+import android.os.Bundle;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class vsd {
-    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
+    public static volatile ArrayList a;
+    public static final Object b = new Object();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x014c  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x0146 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static lxa a(db4 db4Var, boolean z) {
-        lxa lxaVar;
-        boolean z2;
-        int i;
-        long j;
-        int i2;
-        int i3;
-        long j2;
-        boolean z3;
-        int[] iArr;
-        long length = db4Var.getLength();
-        long j3 = -1;
-        long j4 = 4096;
-        if (length != -1 && length <= 4096) {
-            j4 = length;
-        }
-        int i4 = (int) j4;
-        t68 t68Var = new t68(64);
-        int i5 = 0;
-        int i6 = 0;
-        boolean z4 = false;
-        while (i6 < i4) {
-            t68Var.K(8);
-            if (!db4Var.f(t68Var.a, i5, 8, true)) {
+    public static String a(XmlResourceParser xmlResourceParser, String str) {
+        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        return attributeValue == null ? xmlResourceParser.getAttributeValue(null, str) : attributeValue;
+    }
+
+    public static coa b(XmlResourceParser xmlResourceParser) {
+        String a2 = a(xmlResourceParser, "targetClass");
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        while (true) {
+            int next = xmlResourceParser.next();
+            if (next != 1) {
+                if (next != 2) {
+                    if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
+                        break;
+                    }
+                } else {
+                    String name = xmlResourceParser.getName();
+                    name.getClass();
+                    if (name.equals("data")) {
+                        a(xmlResourceParser, "scheme");
+                        a(xmlResourceParser, "host");
+                        a(xmlResourceParser, "port");
+                        a(xmlResourceParser, "path");
+                        a(xmlResourceParser, "pathPattern");
+                        a(xmlResourceParser, "pathPrefix");
+                        arrayList.add(new boa(a(xmlResourceParser, "mimeType")));
+                    } else if (name.equals("category")) {
+                        arrayList2.add(a(xmlResourceParser, "name"));
+                    }
+                }
+            } else {
                 break;
             }
-            long C = t68Var.C();
-            int m = t68Var.m();
-            if (C == 1) {
-                db4Var.b(8, 8, t68Var.a);
-                i2 = 16;
-                t68Var.M(16);
-                i = i6;
-                j = t68Var.u();
-            } else {
-                if (C == 0) {
-                    long length2 = db4Var.getLength();
-                    if (length2 != j3) {
-                        C = (length2 - db4Var.g()) + 8;
+        }
+        if (arrayList.isEmpty() || a2 == null || arrayList2.isEmpty()) {
+            return null;
+        }
+        return new coa((boa[]) arrayList.toArray(new boa[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
+    }
+
+    public static ArrayList c(Context context) {
+        coa b2;
+        ArrayList arrayList = new ArrayList();
+        Intent intent = new Intent("android.intent.action.MAIN");
+        intent.addCategory("android.intent.category.LAUNCHER");
+        intent.setPackage(context.getPackageName());
+        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
+        if (queryIntentActivities != null) {
+            Iterator<ResolveInfo> it = queryIntentActivities.iterator();
+            while (it.hasNext()) {
+                ActivityInfo activityInfo = it.next().activityInfo;
+                Bundle bundle = activityInfo.metaData;
+                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
+                    ArrayList arrayList2 = new ArrayList();
+                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
+                    if (loadXmlMetaData == null) {
+                        p32.c(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
+                        return null;
                     }
-                }
-                i = i6;
-                j = C;
-                i2 = 8;
-            }
-            long j5 = i2;
-            if (j < j5) {
-                lxaVar = null;
-                if (m != 1718773093 || i2 != 8) {
-                    return new uy(m, j, i2);
-                }
-                j = j5;
-            } else {
-                lxaVar = null;
-            }
-            int i7 = i + i2;
-            if (m == 1836019574 || m == 1970628964) {
-                i4 += (int) j;
-                i3 = m;
-                if (length != -1 && i4 > length) {
-                    i4 = (int) length;
-                }
-                if (i3 == 1836019574) {
-                    i6 = i7;
-                    j3 = -1;
-                    i5 = 0;
-                }
-            } else {
-                i3 = m;
-            }
-            if (i3 != 1953653099 && i3 != 1835297121 && i3 != 1835626086) {
-                if (i3 == 1836019558 || i3 == 1836475768) {
-                    z2 = true;
-                    break;
-                }
-                if (i3 == 1835295092) {
-                    z4 = true;
-                }
-                if (i3 == 1937007212 && j > 1000000) {
-                    break;
-                }
-                j2 = length;
-                if ((i7 + j) - j5 >= i4) {
-                    break;
-                }
-                int i8 = (int) (j - j5);
-                i6 = i7 + i8;
-                if (i3 == 1718909296) {
-                    if (i8 < 8) {
-                        return new uy(i3, i8, 8);
-                    }
-                    t68Var.K(i8);
-                    int i9 = 0;
-                    db4Var.b(0, i8, t68Var.a);
-                    int m2 = t68Var.m();
-                    int i10 = m2 >>> 8;
-                    int[] iArr2 = a;
-                    if (i10 != 3368816) {
-                        for (int i11 = 0; i11 < 29; i11++) {
-                            if (iArr2[i11] != m2) {
-                            }
-                        }
-                        t68Var.O(4);
-                        int a2 = t68Var.a() / 4;
-                        if (!z4 || a2 <= 0) {
-                            z3 = z4;
-                            iArr = lxaVar;
-                        } else {
-                            int[] iArr3 = new int[a2];
-                            int i12 = 0;
-                            while (i12 < a2) {
-                                int m3 = t68Var.m();
-                                iArr3[i12] = m3;
-                                if ((m3 >>> 8) != 3368816) {
-                                    for (int i13 = i9; i13 < 29; i13++) {
-                                        if (iArr2[i13] != m3) {
-                                        }
-                                    }
-                                    i12++;
-                                    i9 = 0;
-                                }
-                                iArr = iArr3;
-                                z3 = true;
+                    while (true) {
+                        try {
+                            int next = loadXmlMetaData.next();
+                            if (next == 1) {
                                 break;
                             }
-                            iArr = iArr3;
-                            z3 = z4;
+                            if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
+                                arrayList2.add(b2);
+                            }
+                        } catch (Exception e) {
+                            Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
                         }
-                        if (z3) {
-                            return new qd(iArr, m2);
-                        }
-                        z4 = z3;
                     }
-                    z4 = true;
-                    t68Var.O(4);
-                    int a22 = t68Var.a() / 4;
-                    if (z4) {
-                    }
-                    z3 = z4;
-                    iArr = lxaVar;
-                    if (z3) {
-                    }
-                } else if (i8 != 0) {
-                    db4Var.h(i8);
+                    loadXmlMetaData.close();
+                    arrayList.addAll(arrayList2);
                 }
-            } else {
-                j2 = length;
-                i6 = i7;
             }
-            length = j2;
-            j3 = -1;
-            i5 = 0;
         }
-        lxaVar = null;
-        z2 = false;
-        return !z4 ? glf.d : z != z2 ? z2 ? tv5.c : tv5.d : lxaVar;
+        return arrayList;
     }
 }

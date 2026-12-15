@@ -9,16 +9,16 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public class yi2 extends View {
     public final CheckBoxBase a;
     public Drawable b;
     public int c;
 
-    public yi2(int i, ayb aybVar, Context context) {
+    public yi2(int i, cyb cybVar, Context context) {
         super(context);
-        this.a = new CheckBoxBase(i, aybVar, this);
+        this.a = new CheckBoxBase(i, cybVar, this);
     }
 
     public final void a(boolean z, boolean z2) {
@@ -67,7 +67,7 @@ public class yi2 extends View {
         Paint paint = new Paint();
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(bm.M(1.2f));
-        paint.setColor(eyb.v0(null, eyb.O6, false));
+        paint.setColor(gyb.v0(null, gyb.O6, false));
         canvas.drawCircle(measuredWidth, measuredHeight, measuredWidth - bm.M(1.5f), paint);
     }
 
@@ -85,12 +85,12 @@ public class yi2 extends View {
         this.a.e(0, 0, i3 - i, i4 - i2);
     }
 
-    public void setCirclePaintProvider(ez4 ez4Var) {
+    public void setCirclePaintProvider(gz4 gz4Var) {
         CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.G == ez4Var) {
+        if (checkBoxBase.G == gz4Var) {
             return;
         }
-        checkBoxBase.G = ez4Var;
+        checkBoxBase.G = gz4Var;
         checkBoxBase.b();
     }
 
@@ -134,7 +134,7 @@ public class yi2 extends View {
             }
             Drawable mutate = getContext().getDrawable(i).mutate();
             this.b = mutate;
-            gzb.x(this, mutate, eyb.O6, null, PorterDuff.Mode.MULTIPLY);
+            izb.x(this, mutate, gyb.O6, null, PorterDuff.Mode.MULTIPLY);
         }
     }
 

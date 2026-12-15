@@ -8,7 +8,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ap3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -90,7 +90,7 @@ public final /* synthetic */ class ap3 implements Runnable {
                 }
                 jp3Var2.m = false;
                 if (z5) {
-                    mj7.e1().edit().putLong("tinyasr_checked_" + jp3Var2.a, System.currentTimeMillis()).apply();
+                    oj7.e1().edit().putLong("tinyasr_checked_" + jp3Var2.a, System.currentTimeMillis()).apply();
                 }
                 boolean D = DictationAsr.D(jp3Var2);
                 synchronized (jp3Var2.p) {

@@ -1,13 +1,22 @@
 // default package
 
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class h2f {
-    public static final /* synthetic */ int a = 0;
-
-    static {
-        Logger.getLogger(h2f.class.getName());
+    public static asc a(Class cls) {
+        try {
+            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
+            newInstance.getClass();
+            return (asc) newInstance;
+        } catch (IllegalAccessException e) {
+            jy9.d("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            jy9.d("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            jy9.d("Cannot create an instance of ", cls, e3);
+            return null;
+        }
     }
 }

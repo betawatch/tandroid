@@ -1,30 +1,40 @@
 // default package
 
-import java.nio.ByteBuffer;
-import org.webrtc.JniCommon;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class p16 extends fqb implements jw4 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ ws8 b;
+    public final /* synthetic */ Long c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class p16 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ByteBuffer b;
-
-    public /* synthetic */ p16(ByteBuffer byteBuffer, byte b) {
-        this.a = b;
-        this.b = byteBuffer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p16(ws8 ws8Var, Long l, qz2 qz2Var) {
+        super(2, qz2Var);
+        this.b = ws8Var;
+        this.c = l;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ByteBuffer byteBuffer = this.b;
-        switch (b) {
-            case 0:
-                JniCommon.nativeFreeByteBuffer(byteBuffer);
-                break;
-            default:
-                JniCommon.nativeFreeByteBuffer(byteBuffer);
-                break;
-        }
+    @Override // yg0
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        p16 p16Var = new p16(this.b, this.c, qz2Var);
+        p16Var.a = obj;
+        return p16Var;
+    }
+
+    @Override // jw4
+    public final Object invoke(Object obj, Object obj2) {
+        p16 p16Var = (p16) create((gq7) obj, (qz2) obj2);
+        qjc qjcVar = qjc.a;
+        p16Var.invokeSuspend(qjcVar);
+        return qjcVar;
+    }
+
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        e9f.b(obj);
+        gq7 gq7Var = (gq7) this.a;
+        gq7Var.getClass();
+        gq7Var.d(this.b, this.c);
+        return qjc.a;
     }
 }

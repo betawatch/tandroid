@@ -1,69 +1,130 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.graphics.Paint;
+import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class it8 extends FrameLayout {
-    public final /* synthetic */ byte a = 1;
-    public final jt8 b;
+public final class it8 extends FrameLayout implements l38 {
+    public final cyb a;
+    public final ArrayList b;
+    public final ht8 c;
+    public final ht8 d;
+    public final ht8 e;
+    public final boolean f;
 
-    public it8(Context context, ayb aybVar) {
+    public it8(Context context, cyb cybVar) {
         super(context);
-        LinearLayout linearLayout = new LinearLayout(context);
-        addView(linearLayout, j3f.e(-1, -2, 80));
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(context);
-        gzb.Y(textView, gzb.g(eyb.A6, 100), aybVar);
-        textView.setTextSize(1, 13.0f);
-        qs9.p(textView, 17, null, 2131743414);
-        linearLayout.addView(textView, j3f.t(-1, -2, 0, 16, 17, 17, 16));
-        jt8 jt8Var = new jt8(aybVar, context, false);
-        this.b = jt8Var;
-        String M0 = ii6.M0(2131743415, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "d ").setSpan(new ip2(0, context.getDrawable(R.drawable.msg_premium_normal)), 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) M0);
-        jt8Var.f.setText(spannableStringBuilder);
-        linearLayout.addView(jt8Var, j3f.t(-1, 48, 0, 16, 0, 16, 16));
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        ht8 ht8Var;
-        ht8 ht8Var2;
-        switch (this.a) {
-            case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName("android.widget.Button");
-                jt8 jt8Var = this.b;
-                CharSequence text = (!jt8Var.r || (ht8Var2 = jt8Var.h) == null) ? null : ht8Var2.getText();
-                if (text == null && (ht8Var = jt8Var.f) != null) {
-                    text = ht8Var.getText();
-                }
-                if (text != null) {
-                    accessibilityNodeInfo.setText(text);
-                    if (getContentDescription() == null) {
-                        accessibilityNodeInfo.setContentDescription(text);
-                        break;
-                    }
-                }
+        this.b = new ArrayList();
+        this.a = cybVar;
+        for (y86 y86Var : y86.values()) {
+            if (y86Var.e) {
+                this.b.add(y86Var);
+            }
+            if (this.b.size() == 3) {
                 break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
+            }
+        }
+        if (this.b.size() < 3) {
+            cg4.g(new IllegalArgumentException("There should be at least 3 premium icons!"), true);
+            this.f = true;
+        } else {
+            this.c = a(context, 0);
+            this.d = a(context, 1);
+            this.e = a(context, 2);
+            setClipChildren(false);
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public it8(jt8 jt8Var, Context context) {
-        super(context);
-        this.b = jt8Var;
+    public final ht8 a(Context context, int i) {
+        y86 y86Var = (y86) this.b.get(i);
+        ht8 ht8Var = new ht8(context);
+        b5b b5bVar = new b5b(20);
+        ht8Var.e = b5bVar;
+        Paint paint = new Paint(1);
+        ht8Var.f = paint;
+        b5bVar.r = (byte) 12;
+        b5bVar.s = (byte) 8;
+        b5bVar.t = (byte) 6;
+        if (i == 1) {
+            b5bVar.N = 1001;
+        }
+        if (i == 0) {
+            b5bVar.N = 1002;
+        }
+        b5bVar.O = this.a;
+        b5bVar.P = gyb.Ik;
+        b5bVar.c();
+        paint.setColor(-1);
+        ht8Var.setLayoutParams(l3f.d(-2, -2.0f, 17, 0.0f, 52.0f, 0.0f, 0.0f));
+        ht8Var.setForeground(y86Var.c);
+        ht8Var.setBackgroundResource(y86Var.b);
+        ht8Var.setPadding(bm.M(8.0f));
+        ht8Var.setBackgroundOuterPadding(bm.M(32.0f));
+        addView(ht8Var);
+        return ht8Var;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (this.f) {
+            return;
+        }
+        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        int M = bm.M(76.0f);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c.getLayoutParams();
+        layoutParams.height = M;
+        layoutParams.width = M;
+        float f = M;
+        layoutParams.bottomMargin = (int) ((min * 0.1f) + f);
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.d.getLayoutParams();
+        layoutParams2.height = M;
+        layoutParams2.width = M;
+        int i3 = (int) (f * 0.95f);
+        layoutParams2.rightMargin = i3;
+        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) this.e.getLayoutParams();
+        layoutParams3.height = M;
+        layoutParams3.width = M;
+        layoutParams3.leftMargin = i3;
+    }
+
+    @Override // l38
+    public void setOffset(float f) {
+        if (this.f) {
+            return;
+        }
+        float abs = Math.abs(f / getMeasuredWidth());
+        float interpolation = f73.i.getInterpolation(abs);
+        int right = getRight();
+        ht8 ht8Var = this.e;
+        ht8Var.setTranslationX(((ht8Var.getWidth() * 1.5f) + (right - ht8Var.getRight()) + bm.M(32.0f)) * interpolation);
+        ht8Var.setTranslationY(bm.M(16.0f) * interpolation);
+        float i = Utilities.i(bm.U1(1.0f, 1.5f, interpolation), 1.0f, 0.0f);
+        ht8Var.setScaleX(i);
+        ht8Var.setScaleY(i);
+        int top = getTop();
+        ht8 ht8Var2 = this.c;
+        ht8Var2.setTranslationY((((top - ht8Var2.getTop()) - (ht8Var2.getHeight() * 1.8f)) - bm.M(32.0f)) * abs);
+        ht8Var2.setTranslationX(bm.M(16.0f) * abs);
+        float i2 = Utilities.i(bm.U1(1.0f, 1.8f, abs), 1.0f, 0.0f);
+        ht8Var2.setScaleX(i2);
+        ht8Var2.setScaleY(i2);
+        float interpolation2 = f73.g.getInterpolation(abs);
+        int left = getLeft();
+        ht8 ht8Var3 = this.d;
+        ht8Var3.setTranslationX((((left - ht8Var3.getLeft()) - (ht8Var3.getWidth() * 2.5f)) + bm.M(32.0f)) * interpolation2);
+        ht8Var3.setTranslationY(((ht8Var3.getHeight() * 2.5f) + (getBottom() - ht8Var3.getBottom()) + bm.M(32.0f)) * interpolation2);
+        float i3 = Utilities.i(bm.U1(1.0f, 2.5f, abs), 1.0f, 0.0f);
+        ht8Var3.setScaleX(i3);
+        ht8Var3.setScaleY(i3);
+        float f2 = abs < 0.4f ? abs / 0.4f : 1.0f;
+        ht8Var.h = f2;
+        ht8Var2.h = f2;
+        ht8Var3.h = f2;
     }
 }

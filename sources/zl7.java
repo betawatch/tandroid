@@ -1,38 +1,17 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
 public final class zl7 {
-    public long a;
-    public long b;
+    public final long a;
+    public final TLRPC.TL_messageReactions b;
+    public final TLRPC.TL_messageReactions c;
 
-    public static zl7 a(long j, long j2) {
-        zl7 zl7Var = new zl7();
-        zl7Var.a = j;
-        zl7Var.b = j2;
-        return zl7Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && zl7.class == obj.getClass()) {
-            zl7 zl7Var = (zl7) obj;
-            if (this.a == zl7Var.a && this.b == zl7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
-    }
-
-    public final String toString() {
-        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
+    public zl7(long j, TLRPC.Message message, TLRPC.Message message2) {
+        this.a = db7.R1(j, message2);
+        this.b = message.reactions;
+        this.c = message2.reactions;
     }
 }

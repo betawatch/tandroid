@@ -1,47 +1,82 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class wma extends vg9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ una b;
+public final class wma extends gg9 {
+    public final /* synthetic */ byte g3;
+    public final /* synthetic */ wna h3;
 
-    public /* synthetic */ wma(una unaVar, byte b) {
-        this.a = b;
-        this.b = unaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ wma(wna wnaVar, Context context, cyb cybVar, byte b) {
+        super(context, cybVar);
+        this.g3 = b;
+        this.h3 = wnaVar;
     }
 
-    @Override // vg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        i31 i31Var;
-        byte b = this.a;
-        una unaVar = this.b;
+    @Override // gg9
+    public final boolean K0(float f) {
+        byte b = this.g3;
+        float f2 = 58.0f;
+        wna wnaVar = this.h3;
         switch (b) {
             case 0:
-                if (i2 != 0) {
-                    unaVar.P0();
-                    unaVar.h2 = unaVar.g2;
+                if (wnaVar.Y1 && wnaVar.f2[1] != null) {
+                    f2 = 111.0f;
                 }
-                e41 e41Var = e41.x;
-                if (e41Var != null && (i31Var = e41Var.e) != null && (i31Var.getParent() instanceof View) && ((View) e41.x.e.getParent()).getParent() == unaVar.s1) {
-                    e41.e();
-                    break;
-                }
-                break;
-            case 1:
-                if (i2 != 0) {
-                    unaVar.P0();
-                    unaVar.h2 = unaVar.g2;
+                if (f >= bm.M(f2) + wnaVar.x2.b) {
                     break;
                 }
                 break;
             default:
-                if (i2 != 0) {
-                    unaVar.P0();
-                    unaVar.h2 = unaVar.g2;
+                if (wnaVar.Y1 && wnaVar.f2[1] != null) {
+                    f2 = 111.0f;
+                }
+                if (f >= bm.M(f2) + wnaVar.x2.b) {
+                    break;
+                }
+                break;
+        }
+        return true;
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        byte b = this.g3;
+        float f = 58.0f;
+        wna wnaVar = this.h3;
+        switch (b) {
+            case 0:
+                gg9 gg9Var = wnaVar.v1;
+                if (gg9Var.getVisibility() != 8) {
+                    canvas.save();
+                    int i = wnaVar.g2;
+                    if (wnaVar.Y1 && wnaVar.f2[1] != null) {
+                        f = 111.0f;
+                    }
+                    canvas.clipRect(0, bm.M(f) + i, getWidth(), getHeight());
+                }
+                super.draw(canvas);
+                if (gg9Var.getVisibility() != 8) {
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                gg9 gg9Var2 = wnaVar.v1;
+                if (gg9Var2.getVisibility() != 8) {
+                    canvas.save();
+                    int i2 = wnaVar.g2;
+                    if (wnaVar.Y1 && wnaVar.f2[1] != null) {
+                        f = 111.0f;
+                    }
+                    canvas.clipRect(0, bm.M(f) + i2, getWidth(), getHeight());
+                }
+                super.draw(canvas);
+                if (gg9Var2.getVisibility() != 8) {
+                    canvas.restore();
                     break;
                 }
                 break;

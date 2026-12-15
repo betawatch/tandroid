@@ -19,13 +19,13 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class v72 extends p22 {
     public static final HashMap k0 = new HashMap();
-    public ayb J;
+    public cyb J;
     public cv K;
-    public ob6 L;
+    public qb6 L;
     public u72 M;
     public UndoView N;
     public TextView O;
@@ -101,7 +101,7 @@ public final class v72 extends p22 {
 
     @Override // p22
     public final void C() {
-        uu6 uu6Var;
+        wu6 wu6Var;
         this.V = null;
         UndoView undoView = this.N;
         if (undoView != null) {
@@ -120,8 +120,8 @@ public final class v72 extends p22 {
                 Object obj2 = arrayList2.get(i2);
                 i2++;
                 s72 s72Var = (s72) obj2;
-                if (s72Var.e && (uu6Var = s72Var.b) != null) {
-                    uu6Var.R = false;
+                if (s72Var.e && (wu6Var = s72Var.b) != null) {
+                    wu6Var.R = false;
                 }
             }
         }
@@ -281,7 +281,7 @@ public final class v72 extends p22 {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
         if (chatAttachAlertPhotoLayout != null) {
             chatAttachAlertPhotoLayout.D1.setIcon(R.drawable.msg_view_file);
-            b32Var.p1.D1.setText(ii6.M0(2131753942, null));
+            b32Var.p1.D1.setText(ki6.M0(2131753942, null));
             b32Var.p1.D1.setRightIcon(R.drawable.msg_arrowright);
         }
     }
@@ -294,10 +294,10 @@ public final class v72 extends p22 {
             return ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
         View childAt = cvVar.getChildAt(0);
-        of9 of9Var = (of9) cvVar.I(childAt);
+        qf9 qf9Var = (qf9) cvVar.I(childAt);
         int top = childAt.getTop();
         int M = bm.M(8.0f);
-        if (top < bm.M(8.0f) || of9Var == null || of9Var.b() != 0) {
+        if (top < bm.M(8.0f) || qf9Var == null || qf9Var.b() != 0) {
             top = M;
         }
         cvVar.setTopGlowOffset(top);

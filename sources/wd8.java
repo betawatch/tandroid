@@ -1,54 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class wd8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ff8 b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class wd8 extends lp2 {
+    public final /* synthetic */ byte E;
 
-    public /* synthetic */ wd8(ff8 ff8Var, byte b) {
-        this.a = b;
-        this.b = ff8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ wd8(Drawable drawable, Drawable drawable2, int i, int i2) {
+        super(drawable, drawable2, i, i2);
+        this.E = (byte) 3;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ae8 ae8Var;
-        Runnable runnable;
-        byte b = this.a;
-        ff8 ff8Var = this.b;
-        switch (b) {
-            case 0:
-                ff8Var.U2 = 0.0f;
-                ff8Var.S2.setAlpha(1.0f);
-                ff8Var.S2.setVisibility(8);
-                ff8Var.S2.k();
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                ff8Var.o2.e();
-                ff8Var.i2 = ff8Var.P1;
-                yd8 yd8Var = ff8Var.C1;
-                if (yd8Var != null && (runnable = yd8Var.x) != null) {
-                    runnable.run();
-                    yd8Var.x = null;
-                }
-                if (ff8Var.l1 && !ff8Var.W1) {
-                    qmb qmbVar = ((hmb) ff8Var.r1).d;
-                    if (qmbVar.y) {
-                        qmbVar.y = false;
-                        qmbVar.U();
-                    }
-                }
-                if (!ff8Var.W1 && (ae8Var = ff8Var.E2) != null) {
-                    ae8Var.setVisibility(8);
-                }
-                ff8Var.w2 = true;
-                ff8Var.invalidate();
-                break;
-        }
+    @Override // lp2, android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.E;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ wd8(Drawable drawable, Drawable drawable2, byte b) {
+        super(drawable, drawable2);
+        this.E = b;
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
+    }
+
+    private final void e(ColorFilter colorFilter) {
     }
 }

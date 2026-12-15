@@ -5,7 +5,7 @@ import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
 import android.graphics.Shader;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class rt3 {
     public final RenderNode a = iw1.k();
@@ -59,7 +59,7 @@ public final class rt3 {
         float f7 = b;
         float f8 = (f * f7) / f3;
         float f9 = (f2 * f7) / f5;
-        long r = qy6.r(qy6.r(qy6.r(qy6.r(qy6.r(0L, renderNode.getUniqueId()), round), round2), width), height);
+        long r = sy6.r(sy6.r(sy6.r(sy6.r(sy6.r(0L, renderNode.getUniqueId()), round), round2), width), height);
         boolean z2 = (this.a.hasDisplayList() && this.b[0].hasDisplayList()) ? false : true;
         int i2 = 0;
         while (true) {

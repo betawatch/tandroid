@@ -1,599 +1,350 @@
 // default package
 
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
+import android.os.Bundle;
+import android.os.Parcelable;
+import androidx.versionedparcelable.ParcelImpl;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class t68 {
-    public static final char[] d = {'\r', '\n'};
-    public static final char[] e = {'\n'};
-    public static final lv5 f = lv5.p(5, StandardCharsets.US_ASCII, StandardCharsets.UTF_8, StandardCharsets.UTF_16, StandardCharsets.UTF_16BE, StandardCharsets.UTF_16LE);
-    public static final AtomicReference g = new AtomicReference();
-    public byte[] a;
-    public int b;
-    public int c;
+public abstract class t68 {
+    public static final v07 a = new v07((byte) 5);
 
-    public t68(int i) {
-        this.a = new byte[i];
-        this.c = i;
-    }
-
-    public static int b(int i, int i2, int i3, int i4) {
-        byte b = (byte) i3;
-        return h1f.c((byte) 0, pdf.a(((i & 7) << 2) | ((i2 & 48) >> 4)), pdf.a(((((byte) i2) & 15) << 4) | ((b & 60) >> 2)), pdf.a(((b & 3) << 6) | (((byte) i4) & 63)));
-    }
-
-    public static int d(Charset charset) {
-        m7f.h(f.contains(charset), "Unsupported charset: %s", charset);
-        return (charset.equals(StandardCharsets.UTF_8) || charset.equals(StandardCharsets.US_ASCII)) ? 1 : 2;
-    }
-
-    public static boolean e(byte b) {
-        return (b & 192) == 128;
-    }
-
-    public final int A() {
-        f(1);
-        byte[] bArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        return bArr[i] & 255;
-    }
-
-    public final int B() {
-        f(4);
-        byte[] bArr = this.a;
-        int i = this.b;
-        int i2 = i + 1;
-        this.b = i2;
-        int i3 = (bArr[i] & 255) << 8;
-        this.b = i + 2;
-        int i4 = i3 | (bArr[i2] & 255);
-        this.b = i + 4;
-        return i4;
-    }
-
-    public final long C() {
-        f(4);
-        byte[] bArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        this.b = i + 2;
-        long j = ((bArr[i] & 255) << 24) | ((bArr[r3] & 255) << 16);
-        this.b = i + 3;
-        long j2 = j | ((bArr[r8] & 255) << 8);
-        this.b = i + 4;
-        return j2 | (bArr[r3] & 255);
-    }
-
-    public final int D() {
-        f(3);
-        byte[] bArr = this.a;
-        int i = this.b;
-        int i2 = i + 1;
-        this.b = i2;
-        int i3 = (bArr[i] & 255) << 16;
-        int i4 = i + 2;
-        this.b = i4;
-        int i5 = i3 | ((bArr[i2] & 255) << 8);
-        this.b = i + 3;
-        return i5 | (bArr[i4] & 255);
-    }
-
-    public final int E() {
-        int m = m();
-        if (m >= 0) {
-            return m;
-        }
-        trb.b(qs9.j(m, "Top bit not zero: "));
-        return 0;
-    }
-
-    public final int F() {
-        long j = 0;
-        for (int i = 0; i < 9; i++) {
-            if (this.b == this.c) {
-                trb.b("Attempting to read a byte over the limit.");
-                return 0;
-            }
-            long A = A();
-            j |= (127 & A) << (i * 7);
-            if ((A & 128) == 0) {
-                break;
-            }
-        }
-        return h1f.b(j);
-    }
-
-    public final long G() {
-        long u = u();
-        if (u >= 0) {
-            return u;
-        }
-        trb.b(e37.n(u, "Top bit not zero: "));
-        return 0L;
-    }
-
-    public final int H() {
-        f(2);
-        byte[] bArr = this.a;
-        int i = this.b;
-        int i2 = i + 1;
-        this.b = i2;
-        int i3 = (bArr[i] & 255) << 8;
-        this.b = i + 2;
-        return i3 | (bArr[i2] & 255);
-    }
-
-    public final long I() {
+    /* JADX WARN: Code restructure failed: missing block: B:100:0x016c, code lost:
+    
+        r14 = new lr3();
+        r14.a = r10;
+        r14.b = r10 - r5;
+        r14.c = r0 - r10;
+        r14.d = r11;
+        r14.e = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:102:0x0181, code lost:
+    
+        r0 = r26 + 2;
+        r18 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:107:0x015c, code lost:
+    
+        r26 = r0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:109:0x0138, code lost:
+    
+        r10 = r23[(r19 + r5) - 1];
+        r11 = false;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:111:0x0186, code lost:
+    
+        r8 = r8 + 1;
+        r0 = r20;
+        r10 = r21;
+        r5 = r22;
+        r2 = r23;
+        r11 = r25;
+        r18 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0094, code lost:
+    
+        if (r5[r21 - 1] < r22[r21 + 1]) goto L24;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:76:0x010b, code lost:
+    
+        r23 = r2;
+        r22 = r5;
+        r21 = r10;
+        r25 = r11;
+        r0 = r6;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:78:0x0115, code lost:
+    
+        if (r0 > r8) goto L114;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:79:0x0117, code lost:
+    
+        r5 = r0 + r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:80:0x011b, code lost:
+    
+        if (r5 == (r8 + r15)) goto L52;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:82:0x011f, code lost:
+    
+        if (r5 == (r6 + r15)) goto L51;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:83:0x0121, code lost:
+    
+        r10 = r19 + r5;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:84:0x012b, code lost:
+    
+        if (r23[r10 - 1] < r23[r10 + 1]) goto L52;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:85:0x012d, code lost:
+    
+        r10 = r23[(r19 + r5) + 1] - 1;
+        r11 = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:86:0x013f, code lost:
+    
+        r16 = r10 - r5;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:87:0x0141, code lost:
+    
+        if (r10 <= 0) goto L119;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:88:0x0143, code lost:
+    
+        if (r16 <= 0) goto L121;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:89:0x0145, code lost:
+    
+        r26 = r0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x0153, code lost:
+    
+        if (r28.b((r21 + r10) - 1, (r12 + r16) - 1) == false) goto L120;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:91:0x0155, code lost:
+    
+        r10 = r10 - 1;
+        r16 = r16 - 1;
+        r0 = r26;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x015e, code lost:
+    
+        r0 = r19 + r5;
+        r23[r0] = r10;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x0162, code lost:
+    
+        if (r20 != 0) goto L115;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:95:0x0164, code lost:
+    
+        if (r5 < r6) goto L116;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:96:0x0166, code lost:
+    
+        if (r5 > r8) goto L117;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:97:0x0168, code lost:
+    
+        r0 = r22[r0];
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:98:0x016a, code lost:
+    
+        if (r0 < r10) goto L118;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00cb A[LOOP:3: B:20:0x00b9->B:24:0x00cb, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00d4 A[EDGE_INSN: B:25:0x00d4->B:26:0x00d4 BREAK  A[LOOP:3: B:20:0x00b9->B:24:0x00cb], SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0208  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0225  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static mp2 a(fue fueVar, boolean z) {
         int i;
-        f(1);
-        long j = this.a[this.b];
-        int i2 = 7;
-        while (true) {
-            if (i2 < 0) {
-                break;
-            }
-            if (((1 << i2) & j) != 0) {
-                i2--;
-            } else if (i2 < 6) {
-                j &= r6 - 1;
-                i = 7 - i2;
-            } else if (i2 == 7) {
-                i = 1;
-            }
-        }
-        i = 0;
-        if (i == 0) {
-            throw new NumberFormatException(e37.n(j, "Invalid UTF-8 sequence first byte: "));
-        }
-        f(i);
-        for (int i3 = 1; i3 < i; i3++) {
-            if ((this.a[this.b + i3] & 192) != 128) {
-                throw new NumberFormatException(e37.n(j, "Invalid UTF-8 sequence continuation byte: "));
-            }
-            j = (j << 6) | (r4 & 63);
-        }
-        this.b += i;
-        return j;
-    }
-
-    public final Charset J() {
-        if (a() >= 3) {
-            byte[] bArr = this.a;
-            int i = this.b;
-            if (bArr[i] == -17 && bArr[i + 1] == -69 && bArr[i + 2] == -65) {
-                this.b = i + 3;
-                return StandardCharsets.UTF_8;
-            }
-        }
-        if (a() < 2) {
-            return null;
-        }
-        byte[] bArr2 = this.a;
-        int i2 = this.b;
-        byte b = bArr2[i2];
-        if (b == -2 && bArr2[i2 + 1] == -1) {
-            this.b = i2 + 2;
-            return StandardCharsets.UTF_16BE;
-        }
-        if (b != -1 || bArr2[i2 + 1] != -2) {
-            return null;
-        }
-        this.b = i2 + 2;
-        return StandardCharsets.UTF_16LE;
-    }
-
-    public final void K(int i) {
-        byte[] bArr = this.a;
-        if (bArr.length < i) {
-            bArr = new byte[i];
-        }
-        L(i, bArr);
-    }
-
-    public final void L(int i, byte[] bArr) {
-        this.a = bArr;
-        this.c = i;
-        this.b = 0;
-    }
-
-    public final void M(int i) {
-        m7f.f(i >= 0 && i <= this.a.length);
-        this.c = i;
-    }
-
-    public final void N(int i) {
-        m7f.f(i >= 0 && i <= this.c);
-        this.b = i;
-    }
-
-    public final void O(int i) {
-        N(this.b + i);
-    }
-
-    public final int a() {
-        return Math.max(this.c - this.b, 0);
-    }
-
-    public final void c(int i) {
-        byte[] bArr = this.a;
-        if (i > bArr.length) {
-            this.a = Arrays.copyOf(bArr, i);
-        }
-    }
-
-    public final void f(int i) {
-        Boolean bool = (Boolean) g.get();
-        if (!(bool != null ? bool.booleanValue() : s68.a) || a() >= i) {
-            return;
-        }
-        hi6.h(a(), qs9.l(i, "bytesNeeded= ", ", bytesLeft="));
-    }
-
-    public final char g(int i, ByteOrder byteOrder) {
-        byte b;
-        byte b2;
-        f(2);
-        ByteOrder byteOrder2 = ByteOrder.BIG_ENDIAN;
-        byte[] bArr = this.a;
-        int i2 = this.b + i;
-        if (byteOrder == byteOrder2) {
-            b = bArr[i2];
-            b2 = bArr[i2 + 1];
-        } else {
-            b = bArr[i2 + 1];
-            b2 = bArr[i2];
-        }
-        return (char) ((b << 8) | (b2 & 255));
-    }
-
-    public final int h(Charset charset) {
-        int i;
-        m7f.h(f.contains(charset), "Unsupported charset: %s", charset);
-        if (a() < d(charset)) {
-            h95.k("position=", this.b, ", limit=", this.c);
-            return 0;
-        }
-        int i2 = 1;
-        if (charset.equals(StandardCharsets.US_ASCII)) {
-            byte b = this.a[this.b];
-            if ((b & 128) == 0) {
-                i = b & 255;
-                return (i << 8) | i2;
-            }
-            return 0;
-        }
-        if (charset.equals(StandardCharsets.UTF_8)) {
-            byte b2 = this.a[this.b];
-            int i3 = (b2 & 128) == 0 ? 1 : ((b2 & 224) == 192 && a() >= 2 && e(this.a[this.b + 1])) ? 2 : ((this.a[this.b] & 240) == 224 && a() >= 3 && e(this.a[this.b + 1]) && e(this.a[this.b + 2])) ? 3 : ((this.a[this.b] & 248) == 240 && a() >= 4 && e(this.a[this.b + 1]) && e(this.a[this.b + 2]) && e(this.a[this.b + 3])) ? 4 : 0;
-            if (i3 == 1) {
-                i = this.a[this.b] & 255;
-            } else if (i3 == 2) {
-                byte[] bArr = this.a;
-                int i4 = this.b;
-                i = b(0, 0, bArr[i4], bArr[i4 + 1]);
-            } else {
-                if (i3 != 3) {
-                    if (i3 == 4) {
-                        byte[] bArr2 = this.a;
-                        int i5 = this.b;
-                        i = b(bArr2[i5], bArr2[i5 + 1], bArr2[i5 + 2], bArr2[i5 + 3]);
-                    }
-                    return 0;
-                }
-                byte[] bArr3 = this.a;
-                int i6 = this.b;
-                i = b(0, bArr3[i6] & 15, bArr3[i6 + 1], bArr3[i6 + 2]);
-            }
-            i2 = i3;
-        } else {
-            ByteOrder byteOrder = charset.equals(StandardCharsets.UTF_16LE) ? ByteOrder.LITTLE_ENDIAN : ByteOrder.BIG_ENDIAN;
-            char g2 = g(0, byteOrder);
-            if (!Character.isHighSurrogate(g2) || a() < 4) {
-                i = g2;
-                i2 = 2;
-            } else {
-                i = Character.toCodePoint(g2, g(2, byteOrder));
-                i2 = 4;
-            }
-        }
-        return (i << 8) | i2;
-    }
-
-    public final int i() {
-        if (a() < 4) {
-            h95.k("position=", this.b, ", limit=", this.c);
-            return 0;
-        }
-        int m = m();
-        this.b -= 4;
-        return m;
-    }
-
-    public final int j() {
-        f(1);
-        return this.a[this.b] & 255;
-    }
-
-    public final void k(int i, int i2, byte[] bArr) {
-        f(i2);
-        System.arraycopy(this.a, this.b, bArr, i, i2);
-        this.b += i2;
-    }
-
-    public final char l(Charset charset, char[] cArr) {
-        int h;
-        if (a() >= d(charset) && (h = h(charset)) != 0) {
-            long j = h >>> 8;
-            m7f.d(j, "out of range: %s", (j >> 32) == 0);
-            int i = (int) j;
-            if (!Character.isSupplementaryCodePoint(i)) {
-                long j2 = i;
-                char c = (char) j2;
-                m7f.d(j2, "Out of range: %s", ((long) c) == j2);
-                for (char c2 : cArr) {
-                    if (c2 == c) {
-                        this.b = h1f.b(h & sv7.d4) + this.b;
-                        return c;
+        int[] iArr;
+        int[] iArr2;
+        lr3 lr3Var;
+        int i2;
+        boolean z2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int d = fueVar.d();
+        int c = fueVar.c();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        kr3 kr3Var = new kr3();
+        int i8 = 0;
+        kr3Var.a = 0;
+        kr3Var.b = d;
+        kr3Var.c = 0;
+        kr3Var.d = c;
+        arrayList2.add(kr3Var);
+        int abs = Math.abs(d - c) + d + c;
+        int i9 = abs << 1;
+        int[] iArr3 = new int[i9];
+        int[] iArr4 = new int[i9];
+        ArrayList arrayList3 = new ArrayList();
+        while (!arrayList2.isEmpty()) {
+            kr3 kr3Var2 = (kr3) jo4.l(1, arrayList2);
+            int i10 = kr3Var2.a;
+            int i11 = kr3Var2.b;
+            int i12 = kr3Var2.c;
+            int i13 = i11 - i10;
+            int i14 = kr3Var2.d - i12;
+            if (i13 >= 1 && i14 >= 1) {
+                int i15 = i13 - i14;
+                int i16 = ((i13 + i14) + 1) / 2;
+                boolean z3 = true;
+                int i17 = (abs - i16) - 1;
+                i = abs;
+                int i18 = abs + i16 + 1;
+                Arrays.fill(iArr3, i17, i18, i8);
+                Arrays.fill(iArr4, i17 + i15, i18 + i15, i13);
+                int i19 = i15 % 2 != 0 ? 1 : i8;
+                int i20 = i8;
+                while (i20 <= i16) {
+                    int i21 = -i20;
+                    int i22 = i19;
+                    int i23 = i21;
+                    while (true) {
+                        if (i23 > i20) {
+                            break;
+                        }
+                        if (i23 != i21) {
+                            if (i23 != i20) {
+                                int i24 = i + i23;
+                                iArr = iArr4;
+                                iArr2 = iArr3;
+                            } else {
+                                iArr = iArr4;
+                                iArr2 = iArr3;
+                            }
+                            i2 = iArr2[(i + i23) - 1] + 1;
+                            z2 = z3;
+                            i3 = i10;
+                            i4 = i2 - i23;
+                            while (i2 < i13 && i4 < i14) {
+                                i7 = i4;
+                                i5 = i13;
+                                if (fueVar.b(i3 + i2, i12 + i7)) {
+                                    break;
+                                }
+                                i2++;
+                                i4 = i7 + 1;
+                                i13 = i5;
+                            }
+                            i5 = i13;
+                            int i25 = i + i23;
+                            iArr2[i25] = i2;
+                            if (i22 == 0 && i23 >= (i15 - i20) + 1 && i23 <= (i15 + i20) - 1 && i2 >= (i6 = iArr[i25])) {
+                                lr3Var = new lr3();
+                                lr3Var.a = i6;
+                                lr3Var.b = i6 - i23;
+                                lr3Var.c = i2 - i6;
+                                lr3Var.d = z2;
+                                lr3Var.e = false;
+                                break;
+                            }
+                            i23 += 2;
+                            i10 = i3;
+                            iArr3 = iArr2;
+                            iArr4 = iArr;
+                            i13 = i5;
+                        } else {
+                            iArr = iArr4;
+                            iArr2 = iArr3;
+                        }
+                        i2 = iArr2[i + i23 + 1];
+                        z2 = false;
+                        i3 = i10;
+                        i4 = i2 - i23;
+                        while (i2 < i13) {
+                            i7 = i4;
+                            i5 = i13;
+                            if (fueVar.b(i3 + i2, i12 + i7)) {
+                            }
+                        }
+                        i5 = i13;
+                        int i252 = i + i23;
+                        iArr2[i252] = i2;
+                        if (i22 == 0) {
+                        }
+                        i23 += 2;
+                        i10 = i3;
+                        iArr3 = iArr2;
+                        iArr4 = iArr;
+                        i13 = i5;
                     }
                 }
-            }
-        }
-        return (char) 0;
-    }
-
-    public final int m() {
-        f(4);
-        byte[] bArr = this.a;
-        int i = this.b;
-        int i2 = i + 1;
-        this.b = i2;
-        int i3 = (bArr[i] & 255) << 24;
-        int i4 = i + 2;
-        this.b = i4;
-        int i5 = i3 | ((bArr[i2] & 255) << 16);
-        int i6 = i + 3;
-        this.b = i6;
-        int i7 = i5 | ((bArr[i4] & 255) << 8);
-        this.b = i + 4;
-        return i7 | (bArr[i6] & 255);
-    }
-
-    public final String n(Charset charset) {
-        int i;
-        m7f.h(f.contains(charset), "Unsupported charset: %s", charset);
-        if (a() == 0) {
-            return null;
-        }
-        Charset charset2 = StandardCharsets.US_ASCII;
-        if (!charset.equals(charset2)) {
-            J();
-        }
-        if (charset.equals(StandardCharsets.UTF_8) || charset.equals(charset2)) {
-            i = 1;
-        } else {
-            if (!charset.equals(StandardCharsets.UTF_16) && !charset.equals(StandardCharsets.UTF_16LE) && !charset.equals(StandardCharsets.UTF_16BE)) {
-                hi6.i(charset, "Unsupported charset: ");
+                vrb.b("DiffUtil hit an unexpected case while trying to calculate the optimal path. Please make sure your data is not changing during the diff calculation.");
                 return null;
             }
-            i = 2;
-        }
-        int i2 = this.b;
-        while (true) {
-            int i3 = this.c;
-            if (i2 >= i3 - (i - 1)) {
-                i2 = i3;
-                break;
-            }
-            if ((charset.equals(StandardCharsets.UTF_8) || charset.equals(StandardCharsets.US_ASCII)) && pmc.P(this.a[i2])) {
-                break;
-            }
-            if (charset.equals(StandardCharsets.UTF_16) || charset.equals(StandardCharsets.UTF_16BE)) {
-                byte[] bArr = this.a;
-                if (bArr[i2] == 0 && pmc.P(bArr[i2 + 1])) {
-                    break;
+            i = abs;
+            iArr = iArr4;
+            iArr2 = iArr3;
+            lr3Var = null;
+            if (lr3Var != null) {
+                if (lr3Var.c > 0) {
+                    arrayList.add(lr3Var);
                 }
-            }
-            if (charset.equals(StandardCharsets.UTF_16LE)) {
-                byte[] bArr2 = this.a;
-                if (bArr2[i2 + 1] == 0 && pmc.P(bArr2[i2])) {
-                    break;
+                lr3Var.a += kr3Var2.a;
+                lr3Var.b += kr3Var2.c;
+                kr3 kr3Var3 = arrayList3.isEmpty() ? new kr3() : (kr3) jo4.l(1, arrayList3);
+                kr3Var3.a = kr3Var2.a;
+                kr3Var3.c = kr3Var2.c;
+                if (lr3Var.e) {
+                    kr3Var3.b = lr3Var.a;
+                    kr3Var3.d = lr3Var.b;
+                } else {
+                    boolean z4 = lr3Var.d;
+                    int i26 = lr3Var.a;
+                    if (z4) {
+                        kr3Var3.b = i26 - 1;
+                        kr3Var3.d = lr3Var.b;
+                    } else {
+                        kr3Var3.b = i26;
+                        kr3Var3.d = lr3Var.b - 1;
+                        arrayList2.add(kr3Var3);
+                        if (lr3Var.e) {
+                            int i27 = lr3Var.a;
+                            int i28 = lr3Var.c;
+                            kr3Var2.a = i27 + i28;
+                            kr3Var2.c = lr3Var.b + i28;
+                        } else {
+                            boolean z5 = lr3Var.d;
+                            int i29 = lr3Var.a;
+                            int i30 = lr3Var.c;
+                            int i31 = i29 + i30;
+                            if (z5) {
+                                kr3Var2.a = i31 + 1;
+                                kr3Var2.c = lr3Var.b + i30;
+                            } else {
+                                kr3Var2.a = i31;
+                                kr3Var2.c = lr3Var.b + i30 + 1;
+                            }
+                        }
+                        arrayList2.add(kr3Var2);
+                    }
                 }
+                arrayList2.add(kr3Var3);
+                if (lr3Var.e) {
+                }
+                arrayList2.add(kr3Var2);
+            } else {
+                arrayList3.add(kr3Var2);
             }
-            i2 += i;
+            abs = i;
+            iArr3 = iArr2;
+            iArr4 = iArr;
+            i8 = 0;
         }
-        String y = y(i2 - this.b, charset);
-        if (this.b != this.c && l(charset, d) == '\r') {
-            l(charset, e);
-        }
-        return y;
+        int[] iArr5 = iArr3;
+        Collections.sort(arrayList, a);
+        return new mp2(fueVar, arrayList, iArr5, iArr4, z);
     }
 
-    public final int o() {
-        f(4);
-        byte[] bArr = this.a;
-        int i = this.b;
-        int i2 = i + 1;
-        this.b = i2;
-        int i3 = bArr[i] & 255;
-        int i4 = i + 2;
-        this.b = i4;
-        int i5 = i3 | ((bArr[i2] & 255) << 8);
-        int i6 = i + 3;
-        this.b = i6;
-        int i7 = i5 | ((bArr[i4] & 255) << 16);
-        this.b = i + 4;
-        return i7 | ((bArr[i6] & 255) << 24);
-    }
-
-    public final long p() {
-        f(8);
-        byte[] bArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        this.b = i + 2;
-        long j = (bArr[i] & 255) | ((bArr[r3] & 255) << 8);
-        this.b = i + 3;
-        long j2 = j | ((bArr[r8] & 255) << 16);
-        this.b = i + 4;
-        long j3 = j2 | ((bArr[r3] & 255) << 24);
-        this.b = i + 5;
-        long j4 = j3 | ((bArr[r8] & 255) << 32);
-        this.b = i + 6;
-        long j5 = j4 | ((bArr[r3] & 255) << 40);
-        this.b = i + 7;
-        long j6 = j5 | ((bArr[r8] & 255) << 48);
-        this.b = i + 8;
-        return j6 | ((bArr[r3] & 255) << 56);
-    }
-
-    public final short q() {
-        f(2);
-        byte[] bArr = this.a;
-        int i = this.b;
-        int i2 = i + 1;
-        this.b = i2;
-        int i3 = bArr[i] & 255;
-        this.b = i + 2;
-        return (short) (i3 | ((bArr[i2] & 255) << 8));
-    }
-
-    public final long r() {
-        f(4);
-        byte[] bArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        this.b = i + 2;
-        long j = (bArr[i] & 255) | ((bArr[r3] & 255) << 8);
-        this.b = i + 3;
-        long j2 = j | ((bArr[r8] & 255) << 16);
-        this.b = i + 4;
-        return j2 | ((bArr[r3] & 255) << 24);
-    }
-
-    public final int s() {
-        int o = o();
-        if (o >= 0) {
-            return o;
-        }
-        trb.b(qs9.j(o, "Top bit not zero: "));
-        return 0;
-    }
-
-    public final int t() {
-        f(2);
-        byte[] bArr = this.a;
-        int i = this.b;
-        int i2 = i + 1;
-        this.b = i2;
-        int i3 = bArr[i] & 255;
-        this.b = i + 2;
-        return i3 | ((bArr[i2] & 255) << 8);
-    }
-
-    public final long u() {
-        f(8);
-        byte[] bArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        this.b = i + 2;
-        long j = ((bArr[i] & 255) << 56) | ((bArr[r3] & 255) << 48);
-        this.b = i + 3;
-        long j2 = j | ((bArr[r8] & 255) << 40);
-        this.b = i + 4;
-        long j3 = j2 | ((bArr[r3] & 255) << 32);
-        this.b = i + 5;
-        long j4 = j3 | ((bArr[r8] & 255) << 24);
-        this.b = i + 6;
-        long j5 = j4 | ((bArr[r3] & 255) << 16);
-        this.b = i + 7;
-        long j6 = j5 | ((bArr[r8] & 255) << 8);
-        this.b = i + 8;
-        return j6 | (bArr[r3] & 255);
-    }
-
-    public final String v() {
-        if (a() == 0) {
+    public static noc b(Bundle bundle) {
+        try {
+            Bundle bundle2 = (Bundle) bundle.getParcelable("android.support.v4.media.session.SESSION_TOKEN2");
+            if (bundle2 == null) {
+                return null;
+            }
+            bundle2.setClassLoader(t68.class.getClassLoader());
+            Parcelable parcelable = bundle2.getParcelable("a");
+            if (parcelable instanceof ParcelImpl) {
+                return ((ParcelImpl) parcelable).a;
+            }
+            throw new IllegalArgumentException("Invalid parcel");
+        } catch (RuntimeException unused) {
             return null;
         }
-        int i = this.b;
-        while (i < this.c && this.a[i] != 0) {
-            i++;
-        }
-        byte[] bArr = this.a;
-        int i2 = this.b;
-        String str = pmc.a;
-        String str2 = new String(bArr, i2, i - i2, StandardCharsets.UTF_8);
-        this.b = i;
-        if (i < this.c) {
-            this.b = i + 1;
-        }
-        return str2;
-    }
-
-    public final String w(int i) {
-        Boolean bool = (Boolean) g.get();
-        if ((bool != null ? bool.booleanValue() : s68.a) && a() < i) {
-            StringBuilder l = qs9.l(i, "bytesNeeded= ", ", bytesLeft=");
-            l.append(a());
-            throw new StringIndexOutOfBoundsException(l.toString());
-        }
-        if (i == 0) {
-            return "";
-        }
-        int i2 = this.b;
-        int i3 = (i2 + i) - 1;
-        int i4 = (i3 >= this.c || this.a[i3] != 0) ? i : i - 1;
-        byte[] bArr = this.a;
-        String str = pmc.a;
-        String str2 = new String(bArr, i2, i4, StandardCharsets.UTF_8);
-        this.b += i;
-        return str2;
-    }
-
-    public final short x() {
-        f(2);
-        byte[] bArr = this.a;
-        int i = this.b;
-        int i2 = i + 1;
-        this.b = i2;
-        int i3 = (bArr[i] & 255) << 8;
-        this.b = i + 2;
-        return (short) (i3 | (bArr[i2] & 255));
-    }
-
-    public final String y(int i, Charset charset) {
-        Boolean bool = (Boolean) g.get();
-        if (!(bool != null ? bool.booleanValue() : s68.a) || a() >= i) {
-            String str = new String(this.a, this.b, i, charset);
-            this.b += i;
-            return str;
-        }
-        StringBuilder l = qs9.l(i, "bytesNeeded= ", ", bytesLeft=");
-        l.append(a());
-        throw new StringIndexOutOfBoundsException(l.toString());
-    }
-
-    public final int z() {
-        return (A() << 21) | (A() << 14) | (A() << 7) | A();
-    }
-
-    public t68() {
-        this.a = pmc.b;
-    }
-
-    public t68(byte[] bArr) {
-        this.a = bArr;
-        this.c = bArr.length;
-    }
-
-    public t68(int i, byte[] bArr) {
-        this.a = bArr;
-        this.c = i;
     }
 }

@@ -3,35 +3,35 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class g58 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ s58 b;
+    public final /* synthetic */ md9 b;
 
-    public /* synthetic */ g58(s58 s58Var, byte b) {
+    public /* synthetic */ g58(md9 md9Var, byte b) {
         this.a = b;
-        this.b = s58Var;
+        this.b = md9Var;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        s58 s58Var = this.b;
+        md9 md9Var = this.b;
         switch (b) {
             case 0:
-                s58Var.C1 = 0.0f;
-                s58Var.A1.setAlpha(1.0f);
-                s58Var.A1.setVisibility(8);
-                s58Var.A1.k();
+                bm.E2(md9Var);
                 break;
             case 1:
-                s58Var.U1.setTranslationY(0.0f);
+                super.onAnimationEnd(animator);
+                md9Var.M0.e();
                 break;
             default:
-                s58Var.X1 = false;
-                s58Var.U1.setTranslationY(0.0f);
-                s58Var.n0();
+                super.onAnimationEnd(animator);
+                md9Var.R = null;
+                md9Var.o0 = 0.0f;
+                md9Var.m0 = null;
+                md9Var.invalidate();
                 break;
         }
     }

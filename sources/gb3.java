@@ -2,9 +2,9 @@
 
 import java.io.File;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class gb3 extends o56 implements tv4 {
+public final class gb3 extends q56 implements vv4 {
     public final /* synthetic */ byte b;
     public final /* synthetic */ Object c;
 
@@ -15,7 +15,7 @@ public final class gb3 extends o56 implements tv4 {
         this.c = obj;
     }
 
-    @Override // tv4
+    @Override // vv4
     public final Object invoke(Object obj) {
         switch (this.b) {
             case 0:
@@ -24,14 +24,14 @@ public final class gb3 extends o56 implements tv4 {
                 if (th != null) {
                     jb3Var.h.W(new tl4(th));
                 }
-                if (jb3Var.j.b != am5.d) {
+                if (jb3Var.j.b != cm5.d) {
                     ((fh4) jb3Var.j.getValue()).close();
                 }
-                return ojc.a;
+                return qjc.a;
             default:
                 File file = (File) obj;
                 file.getClass();
-                return new np7(((oz2) this.c).a, file);
+                return new pp7(((oz2) this.c).a, file);
         }
     }
 }

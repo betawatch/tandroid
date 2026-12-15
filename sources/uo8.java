@@ -1,54 +1,51 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import android.content.Context;
+import android.util.Pair;
+import android.util.SparseArray;
+import java.util.concurrent.CopyOnWriteArraySet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class uo8 {
-    public static final uo8 b = new to8().b();
-    public static final String c;
-    public final io4 a;
+    public static final tc q = new tc(2);
+    public final Context a;
+    public final so8 b;
+    public final SparseArray c;
+    public final boolean d;
+    public final lg3 e;
+    public final crb f;
+    public final CopyOnWriteArraySet g;
+    public final long h;
+    public final ipc i;
+    public ir j = new ir();
+    public erb k;
+    public Pair l;
+    public int m;
+    public byte n;
+    public long o;
+    public int p;
 
-    static {
-        String str = pmc.a;
-        c = "0";
-    }
-
-    public uo8(io4 io4Var) {
-        this.a = io4Var;
-    }
-
-    public final boolean a(int i) {
-        return this.a.a.get(i);
-    }
-
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        ArrayList<Integer> arrayList = new ArrayList<>();
-        int i = 0;
-        while (true) {
-            io4 io4Var = this.a;
-            if (i >= io4Var.a.size()) {
-                bundle.putIntegerArrayList(c, arrayList);
-                return bundle;
-            }
-            arrayList.add(Integer.valueOf(io4Var.a(i)));
-            i++;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof uo8) {
-            return this.a.equals(((uo8) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    public uo8(pp3 pp3Var) {
+        this.a = (Context) pp3Var.d;
+        so8 so8Var = (so8) pp3Var.f;
+        so8Var.getClass();
+        this.b = so8Var;
+        this.c = new SparseArray();
+        zu5 zu5Var = bv5.b;
+        li9 li9Var = li9.e;
+        this.d = pp3Var.a;
+        crb crbVar = (crb) pp3Var.g;
+        this.f = crbVar;
+        long j = pp3Var.c;
+        this.h = j != -9223372036854775807L ? -j : -9223372036854775807L;
+        ipc ipcVar = (ipc) pp3Var.h;
+        this.i = ipcVar;
+        this.e = new lg3((hpc) pp3Var.e, ipcVar, crbVar);
+        this.g = new CopyOnWriteArraySet();
+        new is4(new hs4());
+        this.o = -9223372036854775807L;
+        this.p = -1;
+        this.n = (byte) 0;
     }
 }

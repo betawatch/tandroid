@@ -2,7 +2,7 @@
 
 import android.location.Location;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class c62 implements fw2 {
     public final /* synthetic */ byte a;
@@ -19,7 +19,7 @@ public final /* synthetic */ class c62 implements fw2 {
         i62 i62Var = this.b;
         switch (b) {
             case 0:
-                i62Var.i0((t65) obj);
+                i62Var.i0((v65) obj);
                 break;
             default:
                 i62Var.p0((Location) obj);

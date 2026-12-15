@@ -1,34 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cka implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dka b;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.SessionsActivity;
 
-    public /* synthetic */ cka(dka dkaVar, byte b) {
-        this.a = b;
-        this.b = dkaVar;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class cka extends UndoView {
+    public final /* synthetic */ SessionsActivity k0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cka(SessionsActivity sessionsActivity, Context context) {
+        super(context);
+        this.k0 = sessionsActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        String str;
-        byte b = this.a;
-        dka dkaVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = dkaVar.b.text;
-                if (str2 == null || !str2.equals("AUTH_TOKEN_EXCEPTION")) {
-                    str = ii6.M0(2131751064, null) + "\n" + dkaVar.b.text;
-                } else {
-                    str = ii6.M0(2131754704, null);
-                }
-                dk.r0(dkaVar.c, ii6.M0(2131753880, null), str, null);
-                break;
-            default:
-                dk.r0(dkaVar.c, ii6.M0(2131753880, null), ii6.M0(2131751064, null), null);
-                break;
+    @Override // org.telegram.ui.Components.UndoView
+    public final void d(int i, boolean z) {
+        int i2;
+        if (!z && getCurrentInfoObject() != null) {
+            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
+            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
+            resetauthorization.hash = tL_authorization.hash;
+            i2 = ((e) this.k0).currentAccount;
+            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new fs7(this, tL_authorization, (byte) 21));
         }
+        super.d(i, z);
     }
 }

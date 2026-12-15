@@ -7,9 +7,9 @@ import java.io.IOException;
 import java.util.Calendar;
 import java.util.ConcurrentModificationException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vg implements ly7, vd, ny7, mg3, ez4, OnSuccessListener {
+public final /* synthetic */ class vg implements ny7, vd, py7, mg3, gz4, OnSuccessListener {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ vg(nk nkVar) {
@@ -28,7 +28,7 @@ public final /* synthetic */ class vg implements ly7, vd, ny7, mg3, ez4, OnSucce
         throw new IOException(str + obj);
     }
 
-    @Override // ly7
+    @Override // ny7
     public final String c(int i) {
         switch (this.a) {
             case 1:
@@ -89,7 +89,7 @@ public final /* synthetic */ class vg implements ly7, vd, ny7, mg3, ez4, OnSucce
                 }
                 break;
             case 9:
-                boolean z = ii6.c0;
+                boolean z = ki6.c0;
                 String format = String.format("%02d", Integer.valueOf((i % 12 != 0 || z) ? i % (z ? 24 : 12) : 12));
                 if (i >= 24) {
                     break;
@@ -103,15 +103,15 @@ public final /* synthetic */ class vg implements ly7, vd, ny7, mg3, ez4, OnSucce
     }
 
     @Override // mg3
-    public final void d(b69 b69Var) {
+    public final void d(d69 d69Var) {
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
         }
-        b69Var.get().getClass();
+        d69Var.get().getClass();
         throw new ClassCastException();
     }
 
-    @Override // ez4
+    @Override // gz4
     public final Object n(Object obj) {
         Integer num = (Integer) obj;
         switch (this.a) {
@@ -147,7 +147,7 @@ public final /* synthetic */ class vg implements ly7, vd, ny7, mg3, ez4, OnSucce
         this.a = b;
     }
 
-    @Override // ny7
-    public final void k(py7 py7Var, int i) {
+    @Override // py7
+    public final void k(ry7 ry7Var, int i) {
     }
 }

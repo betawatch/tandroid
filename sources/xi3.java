@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class xi3 extends e {
     public static final ui3 y = new ui3((byte) 0);
@@ -39,11 +39,11 @@ public final class xi3 extends e {
     @Override // org.telegram.ui.ActionBar.e
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(eyb.n8));
-        hashSet.add(Integer.valueOf(eyb.u8));
-        hashSet.add(Integer.valueOf(eyb.p8));
-        hashSet.add(Integer.valueOf(eyb.m8));
-        hashSet.add(Integer.valueOf(eyb.X5));
+        hashSet.add(Integer.valueOf(gyb.n8));
+        hashSet.add(Integer.valueOf(gyb.u8));
+        hashSet.add(Integer.valueOf(gyb.p8));
+        hashSet.add(Integer.valueOf(gyb.m8));
+        hashSet.add(Integer.valueOf(gyb.X5));
         om3 om3Var = this.a;
         if (om3Var != null) {
             om3Var.addThemeColorKeys(hashSet);
@@ -61,9 +61,9 @@ public final class xi3 extends e {
         om3 om3Var = this.a;
         wi3[] wi3VarArr = this.f;
         this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.actionBar.setTitle(ii6.M0(2131753673, null));
-        gr5 gr5Var = this.parentLayout;
-        if (gr5Var != null && ((ActionBarLayout) gr5Var).T0) {
+        this.actionBar.setTitle(ki6.M0(2131753673, null));
+        ir5 ir5Var = this.parentLayout;
+        if (ir5Var != null && ((ActionBarLayout) ir5Var).T0) {
             this.actionBar.setOccupyStatusBar(false);
         }
         float f2 = 44.0f;
@@ -77,12 +77,12 @@ public final class xi3 extends e {
         a.N();
         a.I = new y20(this, (byte) 9);
         this.c = a;
-        a.setSearchFieldHint(ii6.M0(2131745476, null));
+        a.setSearchFieldHint(ki6.M0(2131745476, null));
         ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(context, null);
         this.e = scrollSlidingTextTabStrip;
         scrollSlidingTextTabStrip.setUseSameWidth(true);
-        this.actionBar.addView(this.e, j3f.e(-1, 44, 83));
-        this.e.setDelegate(new yi9(this));
+        this.actionBar.addView(this.e, l3f.e(-1, 44, 83));
+        this.e.setDelegate(new aj9(this));
         this.w = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
         vi3 vi3Var = new vi3(this, context);
         this.fragmentView = vi3Var;
@@ -93,7 +93,7 @@ public final class xi3 extends e {
         while (i < wi3VarArr.length) {
             wi3 wi3Var = new wi3(this, context);
             wi3VarArr[i] = wi3Var;
-            vi3Var.addView(wi3Var, j3f.c(-1.0f, -1));
+            vi3Var.addView(wi3Var, l3f.c(-1.0f, -1));
             if (i == 0) {
                 wi3 wi3Var2 = wi3VarArr[i];
                 wi3Var2.a = om3Var;
@@ -117,17 +117,17 @@ public final class xi3 extends e {
             wi3 wi3Var5 = wi3VarArr[i];
             wi3Var5.c = wi3Var5.a.getActionBar() != null ? wi3VarArr[i].a.getActionBar() : wi3VarArr[i].a.getSimpleActionBar();
             wi3 wi3Var6 = wi3VarArr[i];
-            wi3Var6.addView(wi3Var6.b, j3f.c(-1.0f, -1));
+            wi3Var6.addView(wi3Var6.b, l3f.c(-1.0f, -1));
             bm.E2(wi3VarArr[i].c);
             wi3 wi3Var7 = wi3VarArr[i];
-            wi3Var7.addView(wi3Var7.c, j3f.c(-2.0f, -1));
+            wi3Var7.addView(wi3Var7.c, l3f.c(-2.0f, -1));
             wi3VarArr[i].c.setVisibility(8);
             int i2 = 0;
             while (i2 < 2) {
-                eg9 eg9Var = i2 == 0 ? wi3VarArr[i].d : wi3VarArr[i].e;
-                if (eg9Var != null) {
-                    eg9Var.setClipToPadding(false);
-                    eg9Var.setOnScrollListener(new ok1(this, eg9Var.getOnScrollListener(), (byte) 3));
+                gg9 gg9Var = i2 == 0 ? wi3VarArr[i].d : wi3VarArr[i].e;
+                if (gg9Var != null) {
+                    gg9Var.setClipToPadding(false);
+                    gg9Var.setOnScrollListener(new ok1(this, gg9Var.getOnScrollListener(), (byte) 3));
                 }
                 i2++;
             }
@@ -135,11 +135,11 @@ public final class xi3 extends e {
             f2 = f;
         }
         float f3 = f2;
-        vi3Var.addView(this.actionBar, j3f.c(-2.0f, -1));
+        vi3Var.addView(this.actionBar, l3f.c(-2.0f, -1));
         ScrollSlidingTextTabStrip scrollSlidingTextTabStrip2 = this.e;
         if (scrollSlidingTextTabStrip2 != null) {
-            scrollSlidingTextTabStrip2.a(0, ii6.M0(2131753676, null), null);
-            this.e.a(1, ii6.M0(2131753675, null), null);
+            scrollSlidingTextTabStrip2.a(0, ki6.M0(2131753676, null), null);
+            this.e.a(1, ki6.M0(2131753675, null), null);
             this.e.setVisibility(0);
             this.actionBar.setExtraHeight(bm.M(f3));
             int currentTabId = this.e.getCurrentTabId();
@@ -156,10 +156,10 @@ public final class xi3 extends e {
     @Override // org.telegram.ui.ActionBar.e
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new izb(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (hzb) null, eyb.C8));
-        arrayList.add(new izb(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (hzb) null, eyb.D8));
-        arrayList.add(new izb(this.e.getTabsContainer(), 65568, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (hzb) null, eyb.E8));
-        arrayList.add(new izb((View) null, 0, (Class[]) null, (Paint) null, new Drawable[]{this.e.getSelectorDrawable()}, (hzb) null, eyb.F8));
+        arrayList.add(new kzb(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (jzb) null, gyb.C8));
+        arrayList.add(new kzb(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (jzb) null, gyb.D8));
+        arrayList.add(new kzb(this.e.getTabsContainer(), 65568, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (jzb) null, gyb.E8));
+        arrayList.add(new kzb((View) null, 0, (Class[]) null, (Paint) null, new Drawable[]{this.e.getSelectorDrawable()}, (jzb) null, gyb.F8));
         arrayList.addAll(this.a.getThemeDescriptions());
         arrayList.addAll(this.b.getThemeDescriptions());
         return arrayList;
@@ -232,11 +232,11 @@ public final class xi3 extends e {
     }
 
     public final void p0(TLRPC.User user) {
-        if (mj7.K2(user)) {
-            dk.t0(ii6.M0(2131751064, null), this);
+        if (oj7.K2(user)) {
+            dk.t0(ki6.M0(2131751064, null), this);
         } else {
-            mj7.s1(this.currentAccount).u(user.id);
-            dk.t0(ii6.M0(2131743319, null), this);
+            oj7.s1(this.currentAccount).u(user.id);
+            dk.t0(ki6.M0(2131743319, null), this);
         }
         finishFragment();
     }
@@ -247,9 +247,9 @@ public final class xi3 extends e {
         for (int i = 0; i < wi3VarArr.length; i++) {
             int i2 = (int) f;
             wi3VarArr[i].d.setPinnedSectionOffsetY(i2);
-            xc9 xc9Var = wi3VarArr[i].e;
-            if (xc9Var != null) {
-                xc9Var.setPinnedSectionOffsetY(i2);
+            zc9 zc9Var = wi3VarArr[i].e;
+            if (zc9Var != null) {
+                zc9Var.setPinnedSectionOffsetY(i2);
             }
         }
         this.fragmentView.invalidate();
@@ -258,16 +258,16 @@ public final class xi3 extends e {
     public final void r0(TLRPC.User user) {
         if (user != null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ii6.M0(2131753678, null);
+            String M0 = ki6.M0(2131753678, null);
             de deVar = alertDialog$Builder.a;
             deVar.S = M0;
-            deVar.U = bm.V2(ii6.a0("AreYouSureBlockContact2", null, 2131754104, by2.m(0, user.first_name, user.last_name)));
-            alertDialog$Builder.j(ii6.M0(2131753679, null), new l92((Object) this, (Object) user, (byte) 23));
-            alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+            deVar.U = bm.V2(ki6.a0("AreYouSureBlockContact2", null, 2131754104, by2.m(0, user.first_name, user.last_name)));
+            alertDialog$Builder.j(ki6.M0(2131753679, null), new l92((Object) this, (Object) user, (byte) 23));
+            alertDialog$Builder.g(ki6.M0(2131752564, null), null);
             showDialog(deVar);
             TextView textView = (TextView) deVar.d(-1);
             if (textView != null) {
-                gzb.X(textView, eyb.k7, null);
+                izb.X(textView, gyb.k7, null);
             }
         }
     }
@@ -276,19 +276,19 @@ public final class xi3 extends e {
         wi3[] wi3VarArr = this.f;
         for (int i = 0; i < wi3VarArr.length; i++) {
             wi3VarArr[i].d.H0();
-            xc9 xc9Var = wi3VarArr[i].e;
-            if (xc9Var != null) {
-                xc9Var.H0();
+            zc9 zc9Var = wi3VarArr[i].e;
+            if (zc9Var != null) {
+                zc9Var.H0();
             }
         }
         int i2 = 0;
         while (i2 < 2) {
-            eg9 eg9Var = i2 == 0 ? wi3VarArr[z ? 1 : 0].d : wi3VarArr[z ? 1 : 0].e;
-            if (eg9Var != null) {
-                eg9Var.getAdapter();
-                eg9Var.setPinnedHeaderShadowDrawable(null);
+            gg9 gg9Var = i2 == 0 ? wi3VarArr[z ? 1 : 0].d : wi3VarArr[z ? 1 : 0].e;
+            if (gg9Var != null) {
+                gg9Var.getAdapter();
+                gg9Var.setPinnedHeaderShadowDrawable(null);
                 if (this.actionBar.getTranslationY() != 0.0f) {
-                    ((ob6) eg9Var.getLayoutManager()).g1(0, (int) this.actionBar.getTranslationY());
+                    ((qb6) gg9Var.getLayoutManager()).g1(0, (int) this.actionBar.getTranslationY());
                 }
             }
             i2++;

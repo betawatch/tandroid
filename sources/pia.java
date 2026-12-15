@@ -1,87 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pia implements bz4 {
-    public static final pia a;
-    private static final pha descriptor;
+public final class pia {
+    public static final li9 d;
+    public static final li9 e;
+    public static final li9 f;
+    public static final li9 g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
     static {
-        pia piaVar = new pia();
-        a = piaVar;
-        pp8 pp8Var = new pp8("com.google.firebase.sessions.settings.SessionConfigs", piaVar, 5);
-        pp8Var.j("sessionsEnabled", false);
-        pp8Var.j("sessionSamplingRate", false);
-        pp8Var.j("sessionTimeoutSeconds", false);
-        pp8Var.j("cacheDurationSeconds", false);
-        pp8Var.j("cacheUpdatedTimeSeconds", false);
-        descriptor = pp8Var;
+        zu5 zu5Var = bv5.b;
+        li9 li9Var = li9.e;
+        d = li9Var;
+        e = bv5.u(40010);
+        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
+        f6f.a(7, objArr);
+        f = bv5.o(7, objArr);
+        g = li9Var;
+        String str = smc.a;
+        h = "0";
+        i = "1";
+        j = "2";
     }
 
-    @Override // bz4
-    public final u36[] a() {
-        u36 a2 = v5e.a(qn0.a);
-        u36 a3 = v5e.a(vs3.a);
-        tx5 tx5Var = tx5.a;
-        return new u36[]{a2, a3, v5e.a(tx5Var), v5e.a(tx5Var), v5e.a(to6.a)};
+    public pia(int i2) {
+        o7f.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", i2 != 0);
+        this.a = i2;
+        this.b = "";
+        this.c = Bundle.EMPTY;
     }
 
-    @Override // u36
-    public final void b(k40 k40Var, Object obj) {
-        ria riaVar = (ria) obj;
-        riaVar.getClass();
-        pha phaVar = descriptor;
-        k40 a2 = k40Var.a(phaVar);
-        a2.h(phaVar, 0, qn0.a, riaVar.a);
-        a2.h(phaVar, 1, vs3.a, riaVar.b);
-        tx5 tx5Var = tx5.a;
-        a2.h(phaVar, 2, tx5Var, riaVar.c);
-        a2.h(phaVar, 3, tx5Var, riaVar.d);
-        a2.h(phaVar, 4, to6.a, riaVar.e);
-        a2.l(phaVar);
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(h, this.a);
+        bundle.putString(i, this.b);
+        bundle.putBundle(j, this.c);
+        return bundle;
     }
 
-    @Override // u36
-    public final Object c(awf awfVar) {
-        pha phaVar = descriptor;
-        awf a2 = awfVar.a(phaVar);
-        int i = 0;
-        Boolean bool = null;
-        Double d = null;
-        Integer num = null;
-        Integer num2 = null;
-        Long l = null;
-        boolean z = true;
-        while (z) {
-            int b = a2.b(phaVar);
-            if (b == -1) {
-                z = false;
-            } else if (b == 0) {
-                bool = (Boolean) a2.j(phaVar, 0, qn0.a, bool);
-                i |= 1;
-            } else if (b == 1) {
-                d = (Double) a2.j(phaVar, 1, vs3.a, d);
-                i |= 2;
-            } else if (b == 2) {
-                num = (Integer) a2.j(phaVar, 2, tx5.a, num);
-                i |= 4;
-            } else if (b == 3) {
-                num2 = (Integer) a2.j(phaVar, 3, tx5.a, num2);
-                i |= 8;
-            } else {
-                if (b != 4) {
-                    throw new l36(b);
-                }
-                l = (Long) a2.j(phaVar, 4, to6.a, l);
-                i |= 16;
-            }
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof pia)) {
+            return false;
         }
-        a2.o(phaVar);
-        return new ria(i, bool, d, num, num2, l);
+        pia piaVar = (pia) obj;
+        return this.a == piaVar.a && TextUtils.equals(this.b, piaVar.b);
     }
 
-    @Override // u36
-    public final pha d() {
-        return descriptor;
+    public final int hashCode() {
+        return Objects.hash(this.b, Integer.valueOf(this.a));
+    }
+
+    public pia(String str, Bundle bundle) {
+        this.a = 0;
+        this.b = str;
+        bundle.getClass();
+        this.c = new Bundle(bundle);
     }
 }

@@ -1,44 +1,41 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class m4b extends AnimatorListenerAdapter {
+public final /* synthetic */ class m4b implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p4b b;
+    public final /* synthetic */ r4b b;
 
-    public /* synthetic */ m4b(p4b p4bVar, byte b) {
+    public /* synthetic */ m4b(r4b r4bVar, byte b) {
         this.a = b;
-        this.b = p4bVar;
+        this.b = r4bVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        View.OnClickListener onClickListener;
         byte b = this.a;
-        p4b p4bVar = this.b;
+        r4b r4bVar = this.b;
         switch (b) {
             case 0:
-                p4bVar.l0 = false;
-                break;
-            case 1:
-                p4bVar.l0 = false;
-                break;
-            case 2:
-                p4bVar.Q.setVisibility(4);
-                break;
-            case 3:
-                p4bVar.A0 = p4bVar.z0;
-                p4bVar.d(p4bVar.c0);
+                CharSequence text = r4bVar.w.getText();
+                if (text instanceof Spanned) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > 0) {
+                        clickableSpanArr[0].onClick(view);
+                        break;
+                    }
+                }
                 break;
             default:
-                p4bVar.B0 = 1.0f;
-                FrameLayout frameLayout = p4bVar.b;
-                frameLayout.setScaleX(1.0f);
-                frameLayout.setScaleY(p4bVar.B0);
-                p4bVar.invalidate();
+                if (r4bVar.Q.getVisibility() == 0 && (onClickListener = r4bVar.b0) != null) {
+                    onClickListener.onClick(view);
+                    break;
+                }
                 break;
         }
     }

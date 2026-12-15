@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class zoe {
-    public static b03 a(b03 b03Var, c03 c03Var) {
-        c03Var.getClass();
-        if (ey5.a(b03Var.getKey(), c03Var)) {
-            return b03Var;
+public final class zoe implements iz7 {
+    public static final zoe a = new zoe();
+
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return null;
-    }
-
-    public static d03 b(b03 b03Var, c03 c03Var) {
-        c03Var.getClass();
-        return ey5.a(b03Var.getKey(), c03Var) ? v54.a : b03Var;
-    }
-
-    public static d03 c(b03 b03Var, d03 d03Var) {
-        d03Var.getClass();
-        return d03Var == v54.a ? b03Var : (d03) d03Var.fold(b03Var, new jp2((byte) 1));
+        throw null;
     }
 }

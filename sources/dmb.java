@@ -1,58 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class dmb implements a31 {
-    public final float[] a = new float[2];
-    public final /* synthetic */ emb b;
+public final /* synthetic */ class dmb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gmb b;
 
-    public dmb(emb embVar) {
-        this.b = embVar;
+    public /* synthetic */ dmb(gmb gmbVar, byte b) {
+        this.a = b;
+        this.b = gmbVar;
     }
 
-    @Override // a31
-    public final boolean a() {
-        return true;
-    }
-
-    @Override // a31
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // a31
-    public final int e(int i) {
-        qmb qmbVar = this.b.j0;
-        ff8 w = qmbVar.w();
-        if (w == null) {
-            return 0;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        gmb gmbVar = this.b;
+        switch (b) {
+            case 0:
+                smb smbVar = gmbVar.j0;
+                smbVar.Y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                smbVar.V();
+                break;
+            default:
+                smb smbVar2 = gmbVar.j0;
+                smbVar2.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                smbVar2.V();
+                break;
         }
-        le8 le8Var = w.D0;
-        emb embVar = qmbVar.s;
-        float[] fArr = this.a;
-        bm.s1(le8Var, embVar, fArr);
-        return (int) (r3.getMeasuredHeight() - (fArr[1] + le8Var.getMeasuredHeight()));
-    }
-
-    @Override // a31
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override // a31
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override // a31
-    public final void b(float f) {
-    }
-
-    @Override // a31
-    public final void c(e41 e41Var) {
-    }
-
-    @Override // a31
-    public final void g(e41 e41Var) {
     }
 }

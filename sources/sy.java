@@ -6,7 +6,7 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class sy extends MediaCodec.Callback {
     public final HandlerThread b;
@@ -87,7 +87,7 @@ public final class sy extends MediaCodec.Callback {
         synchronized (this.a) {
             this.d.a(i);
             w64 w64Var = this.o;
-            if (w64Var != null && (v94Var = ((kt6) w64Var.a).Y) != null) {
+            if (w64Var != null && (v94Var = ((mt6) w64Var.a).Y) != null) {
                 v94Var.a();
             }
         }
@@ -106,7 +106,7 @@ public final class sy extends MediaCodec.Callback {
             this.e.a(i);
             this.f.add(bufferInfo);
             w64 w64Var = this.o;
-            if (w64Var != null && (v94Var = ((kt6) w64Var.a).Y) != null) {
+            if (w64Var != null && (v94Var = ((mt6) w64Var.a).Y) != null) {
                 v94Var.a();
             }
         }

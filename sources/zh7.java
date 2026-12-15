@@ -1,122 +1,183 @@
 // default package
 
-import android.content.Context;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.messenger.voip.VoIPGroupNotification;
+import java.util.HashMap;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zh7 implements Runnable {
-    public final /* synthetic */ byte a = 0;
+public final /* synthetic */ class zh7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ zh7(mj7 mj7Var, long j, int i, int i2, long j2, TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory, boolean z, oo1 oo1Var) {
-        this.h = mj7Var;
-        this.c = j;
+    public /* synthetic */ zh7(pt7 pt7Var, lt7 lt7Var, int i) {
+        this.a = (byte) 11;
+        this.c = pt7Var;
+        this.d = lt7Var;
         this.b = i;
-        this.e = i2;
-        this.d = j2;
-        this.n = tL_messages_affectedHistory;
-        this.f = z;
-        this.r = oo1Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x008b, code lost:
-    
-        if (0 == 0) goto L20;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Object obj = this.r;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
+        int i = 0;
+        int i2 = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                final mj7 mj7Var = (mj7) obj3;
-                final long j = this.c;
-                final int i = this.b;
-                final int i2 = this.e;
-                final TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) obj2;
-                final oo1 oo1Var = (oo1) obj;
-                am7 messagesStorage = mj7Var.getMessagesStorage();
-                messagesStorage.getClass();
-                final ArrayList arrayList = new ArrayList();
-                SQLiteCursor sQLiteCursor = null;
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = messagesStorage.b;
-                        Locale locale = Locale.US;
-                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT mid FROM messages_v2 WHERE uid = " + j + " AND date >= " + i + " AND date <= " + i2, new Object[0]);
-                        while (sQLiteCursor.next()) {
-                            try {
-                                arrayList.add(Integer.valueOf(sQLiteCursor.intValue(0)));
-                            } catch (Exception e) {
-                                messagesStorage.p(e, true);
-                            }
-                        }
-                        sQLiteCursor.dispose();
-                    } catch (Throwable th) {
-                        if (0 != 0) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th;
+                oj7 oj7Var = (oj7) obj2;
+                String str = (String) obj;
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    if (o21.a) {
+                        cg4.b("account " + oj7Var.currentAccount + " registered for push, push type: " + i2);
                     }
-                } catch (Exception e2) {
-                    messagesStorage.p(e2, true);
+                    oj7Var.getUserConfig().d = true;
+                    joa.f = str;
+                    joa.e = i2;
+                    oj7Var.getUserConfig().u(false);
+                }
+                bm.f3(new ah7(oj7Var, (byte) 19));
+                break;
+            case 1:
+                TLRPC.Chat chat = (TLRPC.Chat) obj2;
+                cnc cncVar = (cnc) obj;
+                if (tLObject instanceof Vector) {
+                    Vector vector = (Vector) tLObject;
+                    ArrayList arrayList = new ArrayList();
+                    ArrayList arrayList2 = new ArrayList();
+                    while (i < vector.objects.size()) {
+                        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) vector.objects.get(i);
+                        arrayList.add(tL_premiumGiftCodeOption);
+                        String str2 = tL_premiumGiftCodeOption.store_product;
+                        if (str2 != null) {
+                            s33 s33Var = new s33();
+                            s33Var.b = "inapp";
+                            s33Var.a = str2;
+                            arrayList2.add(s33Var.a());
+                        }
+                        i++;
+                    }
+                    boolean isEmpty = arrayList2.isEmpty();
+                    int i3 = this.b;
+                    if (!isEmpty && xo0.j()) {
+                        mj0.h().o(arrayList2, new ao(arrayList, chat, i3, cncVar));
+                        break;
+                    } else {
+                        bm.f3(new po0(chat, i3, arrayList, cncVar, (byte) 1));
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                bm.f3(new pv6((e) obj2, tLObject, this.b, obj, (byte) 9));
+                break;
+            case 3:
+                bm.f3(new de7((Object) tLObject, this.b, obj2, (Object) tL_error, obj, (byte) 6));
+                break;
+            case 4:
+                f6a f6aVar = (f6a) obj2;
+                f6aVar.getClass();
+                bm.f3(new pv6((fg9) f6aVar, this.b, tLObject, (String) obj, (byte) 21));
+                break;
+            case 5:
+                bm.f3(new zd4((int[]) obj2, i2));
+                ((RequestDelegate) obj).run(tLObject, tL_error);
+                break;
+            case 6:
+                hf4 hf4Var = (hf4) obj2;
+                gf4 gf4Var = (gf4) obj;
+                hf4Var.z0 = false;
+                if (!(tLObject instanceof Vector)) {
+                    if (tL_error != null) {
+                        if (!tL_error.text.equals("FILE_TOKEN_INVALID") && !tL_error.text.equals("REQUEST_TOKEN_INVALID")) {
+                            hf4Var.h(0, false);
+                            break;
+                        } else {
+                            hf4Var.u0 = false;
+                            hf4Var.c(gf4Var, false, false);
+                            hf4Var.q(i2);
+                            break;
+                        }
+                    }
+                } else {
+                    Vector vector2 = (Vector) tLObject;
+                    if (!vector2.objects.isEmpty()) {
+                        if (hf4Var.q0 == null) {
+                            hf4Var.q0 = new HashMap();
+                        }
+                        while (i < vector2.objects.size()) {
+                            TLRPC.TL_fileHash tL_fileHash = (TLRPC.TL_fileHash) vector2.objects.get(i);
+                            hf4Var.q0.put(Long.valueOf(tL_fileHash.offset), tL_fileHash);
+                            i++;
+                        }
+                    }
+                    hf4Var.q(i2);
                     break;
                 }
-                sQLiteCursor.dispose();
-                mj7Var.getMessagesStorage().S0(j, arrayList, false, true, 0, 0);
-                mj7Var.getMessagesStorage().W1(j, 0L, arrayList, null);
-                final long j2 = this.d;
-                final boolean z = this.f;
-                bm.f3(new Runnable() { // from class: ci7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        mj7 mj7Var2 = mj7.this;
-                        sv7 notificationCenter = mj7Var2.getNotificationCenter();
-                        long j3 = j2;
-                        notificationCenter.k(sv7.v, arrayList, Long.valueOf(j3), Boolean.FALSE);
-                        int i3 = tL_messages_affectedHistory.offset;
-                        oo1 oo1Var2 = oo1Var;
-                        if (i3 > 0) {
-                            mj7Var2.b0(j, j3, i, i2, z, oo1Var2);
-                        } else {
-                            oo1Var2.run();
-                        }
-                    }
-                });
-                return;
+                break;
+            case 7:
+                bm.f3(new pv6((e) obj2, tLObject, this.b, obj, (byte) 24));
+                break;
+            case 8:
+                bm.f3(new pv6((fg9) obj2, this.b, tLObject, (String) obj, (byte) 28));
+                break;
+            case 9:
+                sy6 sy6Var = (sy6) obj2;
+                cnc cncVar2 = (cnc) obj;
+                boolean z = tLObject instanceof TLRPC.TL_messages_stickerSet;
+                int i4 = this.b;
+                if (!z) {
+                    sy6Var.B1(i4, null, false, (int) (System.currentTimeMillis() / 1000), 0L, new so0(cncVar2, (byte) 8));
+                    break;
+                } else {
+                    ArrayList arrayList3 = new ArrayList();
+                    arrayList3.add((TLRPC.TL_messages_stickerSet) tLObject);
+                    sy6Var.B1(i4, arrayList3, false, (int) (System.currentTimeMillis() / 1000), sy6.s(arrayList3), new so0(cncVar2, (byte) 7));
+                    break;
+                }
+            case 10:
+                bm.f3(new qa6(obj2, (Object) tLObject, this.b, obj, (byte) 11));
+                break;
+            case 11:
+                bm.f3(new qa6(obj2, (Object) tLObject, obj, this.b, (byte) 13));
+                break;
+            case 12:
+                bm.f3(new qa6((Object) tLObject, this.b, obj2, obj, (byte) 15));
+                break;
+            case 13:
+                bm.f3(new qa6(obj2, this.b, (Object) tLObject, obj, (byte) 27));
+                break;
+            case 14:
+                bm.f3(new sla(obj2, this.b, (Object) tLObject, obj, (byte) 2));
+                break;
+            case 15:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$37(i2, (String) obj, tLObject, tL_error);
+                break;
             default:
-                VoIPGroupNotification.lambda$request$0((TLObject) obj3, this.b, this.c, this.d, this.e, this.f, (Context) obj2, (String) obj);
-                return;
+                ((VoIPService) obj2).lambda$editCallMember$87(i2, (Runnable) obj, tLObject, tL_error);
+                break;
         }
     }
 
-    public /* synthetic */ zh7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
-        this.h = tLObject;
+    public /* synthetic */ zh7(int i, Object obj, Object obj2, byte b) {
+        this.a = b;
         this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.e = i2;
-        this.f = z;
-        this.n = context;
-        this.r = str;
+        this.c = obj;
+        this.d = obj2;
+    }
+
+    public /* synthetic */ zh7(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
     }
 }

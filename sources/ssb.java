@@ -1,31 +1,56 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ssb extends wsb {
+public final class ssb {
+    public int a;
+    public int b;
+    public int c;
     public int d;
+    public int e;
+    public float[] f;
+    public boolean g;
 
-    @Override // wsb
-    public final int a(ftb ftbVar, ysb ysbVar, rsb rsbVar, int i, boolean z) {
-        return Math.max(0, this.a - rsbVar.a(ysbVar, i));
+    public final int a(int i) {
+        if (i <= 0) {
+            return ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        int i2 = 0;
+        for (float f : this.f) {
+            i2 = f <= i ? i2 + 1 : i2 + ((int) Math.ceil((r3 * 1.12f) / r4));
+        }
+        return Math.max(1, i2);
     }
 
-    @Override // wsb
-    public final void b(int i, int i2) {
-        super.b(i, i2);
-        this.d = Math.max(this.d, i + i2);
-    }
-
-    @Override // wsb
-    public final void c() {
-        super.c();
-        this.d = TLObject.FLAG_31;
-    }
-
-    @Override // wsb
-    public final int d(boolean z) {
-        return Math.max(super.d(z), this.d);
+    public final int b(int i) {
+        int i2;
+        int i3;
+        if (!this.g && i > 1 && this.f != null) {
+            int i4 = this.d;
+            int i5 = this.e;
+            if (i4 < i5) {
+                if (a(i5) > i) {
+                    i2 = this.c;
+                    i3 = this.e;
+                    return i2 + i3;
+                }
+                int i6 = this.d;
+                int i7 = this.e;
+                while (i6 < i7) {
+                    int i8 = (i6 + i7) >>> 1;
+                    if (a(i8) <= i) {
+                        i7 = i8;
+                    } else {
+                        i6 = i8 + 1;
+                    }
+                }
+                return this.c + i6;
+            }
+        }
+        i2 = this.c;
+        i3 = this.e;
+        return i2 + i3;
     }
 }

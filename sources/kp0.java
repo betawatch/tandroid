@@ -2,7 +2,7 @@
 
 import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kp0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -31,7 +31,7 @@ public final /* synthetic */ class kp0 implements Runnable {
                     countDownLatch.await();
                 } catch (InterruptedException unused) {
                 }
-                sv7.f(up0Var.T).d(new kp0(up0Var, (byte) 4));
+                uv7.f(up0Var.T).d(new kp0(up0Var, (byte) 4));
                 break;
             case 2:
                 up0Var.h0 = false;

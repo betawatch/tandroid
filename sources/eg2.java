@@ -2,7 +2,7 @@
 
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class eg2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -26,7 +26,7 @@ public final /* synthetic */ class eg2 implements Runnable {
                 break;
             case 2:
                 gw1 gw1Var = vg2Var.q1;
-                e f0 = tbb.f0(gw1Var.getMessagesController().M0(Long.valueOf(-gw1Var.a())), true);
+                e f0 = vbb.f0(gw1Var.getMessagesController().M0(Long.valueOf(-gw1Var.a())), true);
                 kh0 kh0Var = new kh0();
                 kh0Var.a = true;
                 f0.setResourceProvider(gw1Var.getResourceProvider());

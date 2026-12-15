@@ -7,7 +7,7 @@ import java.util.Iterator;
 import org.telegram.messenger.AnimatedFileDrawableStream;
 import org.telegram.ui.Components.AnimatedFileNative;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dn implements Runnable {
     public final /* synthetic */ byte a;
@@ -60,13 +60,13 @@ public final /* synthetic */ class dn implements Runnable {
                     return;
                 }
                 fnVar3.h0 = System.currentTimeMillis();
-                if (eb9.U0 == null) {
-                    eb9.k();
+                if (gb9.U0 == null) {
+                    gb9.k();
                 }
                 fnVar3.D0 = true;
                 fnVar3.e = null;
                 ol0.A++;
-                ur3 ur3Var = eb9.U0;
+                ur3 ur3Var = gb9.U0;
                 dn dnVar = new dn(fnVar3, (byte) 9);
                 fnVar3.E0 = dnVar;
                 ur3Var.postRunnable(dnVar);
@@ -272,14 +272,14 @@ public final /* synthetic */ class dn implements Runnable {
                 return;
             case 8:
                 fn fnVar6 = this.b;
-                rh9 rh9Var = fnVar6.t0;
-                Iterator it2 = rh9Var.iterator();
+                th9 th9Var = fnVar6.t0;
+                Iterator it2 = th9Var.iterator();
                 while (it2.hasNext()) {
                     ((View) it2.next()).invalidate();
                 }
                 WeakReference weakReference = fnVar6.s0;
                 View view = weakReference != null ? (View) weakReference.get() : null;
-                if ((rh9Var.isEmpty() || fnVar6.S) && view != null) {
+                if ((th9Var.isEmpty() || fnVar6.S) && view != null) {
                     view.invalidate();
                     return;
                 }

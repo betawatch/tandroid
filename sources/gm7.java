@@ -1,35 +1,32 @@
 // default package
 
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.p;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class gm7 {
+    public final long a;
+    public final String b;
+    public final String c;
+    public final em7 d;
+    public final String e;
+    public final String f;
+    public final byte g;
+    public final int h;
+    public final String i;
+    public final String j;
+    public final String k;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class gm7 extends JSONObject {
-    public gm7(p pVar, byte b) {
-        switch (b) {
-            case 4:
-                put(TeXSymbolParser.TYPE_ATTR, "PAYMENT_GATEWAY");
-                Object obj = pVar.N0;
-                if (obj == null) {
-                    gm7 gm7Var = new gm7();
-                    gm7Var.put("gateway", "stripe");
-                    gm7Var.put("stripe:publishableKey", pVar.k0);
-                    gm7Var.put("stripe:version", "3.5.0");
-                    put("parameters", gm7Var);
-                    break;
-                } else {
-                    put("parameters", obj);
-                    break;
-                }
-            default:
-                put(TeXSymbolParser.TYPE_ATTR, "DIRECT");
-                gm7 gm7Var2 = new gm7();
-                gm7Var2.put("protocolVersion", "ECv2");
-                gm7Var2.put("publicKey", pVar.L0);
-                put("parameters", gm7Var2);
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public gm7(long j, String str, String str2, em7 em7Var, String str3, String str4, int i, int i2, String str5, String str6, String str7) {
+        this.a = j;
+        this.b = str;
+        this.c = str2;
+        this.d = em7Var;
+        this.e = str3;
+        this.f = str4;
+        this.g = i;
+        this.h = i2;
+        this.i = str5;
+        this.j = str6;
+        this.k = str7;
     }
 }

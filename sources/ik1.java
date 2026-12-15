@@ -5,7 +5,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ik1 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -30,13 +30,13 @@ public final /* synthetic */ class ik1 implements RequestDelegate {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                bm.f3(new jh7(obj2, (Object) tL_error, (Object) tLObject, obj, this.b, (byte) 6));
+                bm.f3(new lh7(obj2, (Object) tL_error, (Object) tLObject, obj, this.b, (byte) 6));
                 break;
             case 1:
                 bm.f3(new fh(obj2, this.b, (Object) tLObject, obj, (byte) 12));
                 break;
             case 2:
-                bm.f3(new jh7(obj2, (Object) tL_error, (Object) tLObject, obj, this.b, (byte) 8));
+                bm.f3(new lh7(obj2, (Object) tL_error, (Object) tLObject, obj, this.b, (byte) 8));
                 break;
             case 3:
                 bm.f3(new fh(obj2, (Object) tLObject, obj, this.b, (byte) 16));
@@ -45,7 +45,7 @@ public final /* synthetic */ class ik1 implements RequestDelegate {
                 bm.f3(new fh(obj2, (Object) tLObject, obj, this.b, (byte) 20));
                 break;
             case 5:
-                wq6 wq6Var = (wq6) obj2;
+                yq6 yq6Var = (yq6) obj2;
                 TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) obj;
                 if (tL_error == null) {
                     TLRPC.TL_messages_exportedChatInvites tL_messages_exportedChatInvites = (TLRPC.TL_messages_exportedChatInvites) tLObject;
@@ -53,7 +53,7 @@ public final /* synthetic */ class ik1 implements RequestDelegate {
                         while (i < tL_messages_exportedChatInvites.invites.size()) {
                             if (((TLRPC.TL_chatInviteExported) tL_messages_exportedChatInvites.invites.get(i)).link.equals(tL_chatInviteExported2.link)) {
                                 tL_chatInviteExported = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInvites.invites.remove(i);
-                                bm.f3(new lq6(wq6Var, tL_chatInviteExported, tL_error, tLObject, this.b, (byte) 0));
+                                bm.f3(new nq6(yq6Var, tL_chatInviteExported, tL_error, tLObject, this.b, (byte) 0));
                                 break;
                             } else {
                                 i++;
@@ -62,56 +62,56 @@ public final /* synthetic */ class ik1 implements RequestDelegate {
                     }
                 }
                 tL_chatInviteExported = null;
-                bm.f3(new lq6(wq6Var, tL_chatInviteExported, tL_error, tLObject, this.b, (byte) 0));
+                bm.f3(new nq6(yq6Var, tL_chatInviteExported, tL_error, tLObject, this.b, (byte) 0));
             case 6:
-                bm.f3(new fh((qy6) obj2, tL_error, tLObject, (String) obj, this.b));
+                bm.f3(new fh((sy6) obj2, tL_error, tLObject, (String) obj, this.b));
                 break;
             case 7:
                 bm.f3(new fh(obj2, (Object) tLObject, obj, this.b, (byte) 26));
                 break;
             case 8:
-                mj7 mj7Var = (mj7) obj2;
-                mj7Var.getClass();
-                bm.f3(new fh((Object) mj7Var, (Object) tLObject, this.b, obj, (byte) 28));
+                oj7 oj7Var = (oj7) obj2;
+                oj7Var.getClass();
+                bm.f3(new fh((Object) oj7Var, (Object) tLObject, this.b, obj, (byte) 28));
                 break;
             case 9:
-                bm.f3(new iy6(obj2, z, obj, (byte) 1));
+                bm.f3(new ky6(obj2, z, obj, (byte) 1));
                 break;
             case 10:
-                bm.f3(new oi7(obj2, obj, (Object) tLObject, this.b, (byte) 0));
+                bm.f3(new qi7(obj2, obj, (Object) tLObject, this.b, (byte) 0));
                 break;
             case 11:
-                bm.f3(new oi7(obj2, obj, (Object) tLObject, this.b, (byte) 2));
+                bm.f3(new qi7(obj2, obj, (Object) tLObject, this.b, (byte) 2));
                 break;
             case 12:
-                cu7 cu7Var = (cu7) obj2;
-                cu7Var.getClass();
-                bm.f3(new oi7((Object) cu7Var, tLObject, obj, this.b, (byte) 4));
+                eu7 eu7Var = (eu7) obj2;
+                eu7Var.getClass();
+                bm.f3(new qi7((Object) eu7Var, tLObject, obj, this.b, (byte) 4));
                 break;
             case 13:
-                bm.f3(new jh7(obj2, (Object) tL_error, this.b, (Object) tLObject, obj, (byte) 16));
+                bm.f3(new lh7(obj2, (Object) tL_error, this.b, (Object) tLObject, obj, (byte) 16));
                 break;
             case 14:
-                q4a q4aVar = (q4a) obj2;
+                s4a s4aVar = (s4a) obj2;
                 String str = (String) obj;
-                uo6 uo6Var = q4aVar.h;
-                ArrayList arrayList = q4aVar.g;
-                int i2 = q4aVar.m;
+                wo6 wo6Var = s4aVar.h;
+                ArrayList arrayList = s4aVar.g;
+                int i2 = s4aVar.m;
                 if (tL_error == null) {
                     TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
-                    q4aVar.n = str.toLowerCase();
-                    mj7.s1(i2).k4(tL_channels_channelParticipants.users, false);
-                    mj7.s1(i2).d4(tL_channels_channelParticipants.chats, false);
+                    s4aVar.n = str.toLowerCase();
+                    oj7.s1(i2).k4(tL_channels_channelParticipants.users, false);
+                    oj7.s1(i2).d4(tL_channels_channelParticipants.chats, false);
                     arrayList.clear();
-                    uo6Var.b();
+                    wo6Var.b();
                     arrayList.addAll(tL_channels_channelParticipants.participants);
-                    long e = glc.h(i2).e();
+                    long e = ilc.h(i2).e();
                     int size = tL_channels_channelParticipants.participants.size();
                     while (i < size) {
                         TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
-                        long C1 = bb7.C1(channelParticipant.peer);
+                        long C1 = db7.C1(channelParticipant.peer);
                         if (z || C1 != e) {
-                            uo6Var.k(C1, channelParticipant);
+                            wo6Var.k(C1, channelParticipant);
                         } else {
                             arrayList.remove(channelParticipant);
                         }
@@ -121,7 +121,7 @@ public final /* synthetic */ class ik1 implements RequestDelegate {
                 }
                 break;
             default:
-                bm.f3(new oi7((feb) obj2, tLObject, z, (de) obj));
+                bm.f3(new qi7((heb) obj2, tLObject, z, (de) obj));
                 break;
         }
     }

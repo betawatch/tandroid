@@ -5,7 +5,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class op0 extends View {
     public final /* synthetic */ byte a = 0;
@@ -13,7 +13,7 @@ public final class op0 extends View {
 
     public op0(Activity activity) {
         super(activity);
-        this.b = new nk2(bm.M(30.0f), bm.M(3.0f), eyb.v0(null, eyb.g5, false));
+        this.b = new nk2(bm.M(30.0f), bm.M(3.0f), gyb.v0(null, gyb.g5, false));
     }
 
     @Override // android.view.View
@@ -23,8 +23,8 @@ public final class op0 extends View {
         switch (b) {
             case 0:
                 nk2Var.setBounds(0, 0, getWidth(), getHeight());
-                nk2Var.b(eyb.v0(null, eyb.g5, false));
-                nk2Var.setAlpha(sv7.d4);
+                nk2Var.b(gyb.v0(null, gyb.g5, false));
+                nk2Var.setAlpha(uv7.d4);
                 nk2Var.draw(canvas);
                 invalidate();
                 super.onDraw(canvas);

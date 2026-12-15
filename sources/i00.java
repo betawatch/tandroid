@@ -3,18 +3,18 @@
 import android.content.Context;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class i00 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Context b;
-    public final /* synthetic */ ayb c;
+    public final /* synthetic */ cyb c;
     public final /* synthetic */ TL_stars.StarGift d;
 
-    public /* synthetic */ i00(Context context, ayb aybVar, TL_stars.StarGift starGift, byte b) {
+    public /* synthetic */ i00(Context context, cyb cybVar, TL_stars.StarGift starGift, byte b) {
         this.a = b;
         this.b = context;
-        this.c = aybVar;
+        this.c = cybVar;
         this.d = starGift;
     }
 

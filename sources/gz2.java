@@ -3,7 +3,7 @@
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public interface gz2 {
     boolean A();
@@ -18,9 +18,9 @@ public interface gz2 {
 
     boolean F();
 
-    t06 G(ViewGroup viewGroup);
+    v06 G(ViewGroup viewGroup);
 
-    void J(kga kgaVar);
+    void J(mga mgaVar);
 
     void K(Object obj, Object obj2);
 
@@ -86,7 +86,7 @@ public interface gz2 {
 
     void w(String str);
 
-    bb7 x();
+    db7 x();
 
     boolean y();
 

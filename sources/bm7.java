@@ -1,23 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public enum bm7 implements r59 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF23(2);
+public final class bm7 {
+    public long a;
+    public long b;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    bm7(int i) {
-        this.a = i;
+    public static bm7 a(long j, long j2) {
+        bm7 bm7Var = new bm7();
+        bm7Var.a = j;
+        bm7Var.b = j2;
+        return bm7Var;
     }
 
-    @Override // r59
-    public final int a() {
-        return this.a;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && bm7.class == obj.getClass()) {
+            bm7 bm7Var = (bm7) obj;
+            if (this.a == bm7Var.a && this.b == bm7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
+    }
+
+    public final String toString() {
+        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
     }
 }

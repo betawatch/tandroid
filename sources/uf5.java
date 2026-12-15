@@ -1,83 +1,86 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class uf5 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public Shader g;
-    public final byte i;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
+public final class uf5 extends Drawable {
+    public long b;
+    public boolean d;
+    public final View e;
+    public final Paint a = new Paint(1);
+    public float c = 1.0f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public uf5(int i) {
-        this.i = i;
+    public uf5(View view) {
+        this.e = view;
     }
 
-    public final void a() {
-        byte b = this.i;
-        if (vf5.c1(b)) {
-            this.a = jo4.A(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
-            this.b = 1.0f;
-        } else if (b == 1) {
-            SecureRandom secureRandom = Utilities.b;
-            this.a = jo4.A(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
-            this.b = jo4.A(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int M;
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        View view = this.e;
+        if (view instanceof yva) {
+            M = bm.M(1.0f) + centerY;
+            centerX -= bm.M(3.0f);
         } else {
-            SecureRandom secureRandom2 = Utilities.b;
-            this.a = o40.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
-            this.b = secureRandom2.nextInt(100) / 100.0f;
+            M = bm.M(2.0f) + centerY;
         }
+        Paint paint = this.a;
+        paint.setColor(-1147527);
+        paint.setAlpha((int) (this.c * 255.0f));
+        canvas.drawCircle(centerX, M, bm.M(4.0f), paint);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.b;
+        if (j > 17) {
+            j = 17;
+        }
+        this.b = elapsedRealtime;
+        boolean z = this.d;
+        if (!z) {
+            float f = (j / 2000.0f) + this.c;
+            this.c = f;
+            if (f >= 1.0f) {
+                this.c = 1.0f;
+                this.d = true;
+            }
+        } else if (z) {
+            float f2 = this.c - (j / 2000.0f);
+            this.c = f2;
+            if (f2 < 0.5f) {
+                this.c = 0.5f;
+                this.d = false;
+            }
+        }
+        view.invalidate();
     }
 
-    public final void b(int i, int i2, int i3, long j, float f) {
-        if (this.g == null) {
-            return;
-        }
-        float f2 = this.e;
-        if (f2 == 0.0f || this.f >= f2) {
-            this.e = Utilities.b.nextInt(sv7.d3) + 1500;
-            this.f = 0.0f;
-            if (this.a == -1.0f) {
-                a();
-            }
-            this.c = this.a;
-            this.d = this.b;
-            a();
-        }
-        float f3 = j;
-        float f4 = 1.0f;
-        float f5 = (f3 * 0.02f * f) + (f3 * 1.0f) + this.f;
-        this.f = f5;
-        float f6 = this.e;
-        if (f5 > f6) {
-            this.f = f6;
-            f5 = f6;
-        }
-        float interpolation = f73.g.getInterpolation(f5 / f6);
-        float f7 = i3;
-        float f8 = this.c;
-        float f9 = (((((this.a - f8) * interpolation) + f8) * f7) + i2) - 200.0f;
-        float f10 = this.d;
-        float f11 = (((((this.b - f10) * interpolation) + f10) * f7) + i) - 200.0f;
-        byte b = this.i;
-        if (!vf5.c1(b)) {
-            f4 = b == 1 ? 4.0f : 2.5f;
-        }
-        float M = (bm.M(122.0f) / 400.0f) * f4;
-        Matrix matrix = this.h;
-        matrix.reset();
-        matrix.postTranslate(f9, f11);
-        matrix.postScale(M, M, f9 + 200.0f, f11 + 200.0f);
-        this.g.setLocalMatrix(matrix);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

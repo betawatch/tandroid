@@ -8,9 +8,9 @@ import j$.util.Objects;
 import java.util.ArrayList;
 import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class cg3 extends kcc {
+public final class cg3 extends mcc {
     public static final cg3 F0 = new cg3(new bg3());
     public static final String G0;
     public static final String H0;
@@ -42,7 +42,7 @@ public final class cg3 extends kcc {
     public final boolean z0;
 
     static {
-        String str = pmc.a;
+        String str = smc.a;
         G0 = "rs";
         H0 = "rt";
         I0 = "ru";
@@ -77,12 +77,12 @@ public final class cg3 extends kcc {
         this.E0 = bg3Var.R;
     }
 
-    @Override // kcc
-    public final jcc a() {
+    @Override // mcc
+    public final lcc a() {
         return new bg3(this);
     }
 
-    @Override // kcc
+    @Override // mcc
     public final Bundle c() {
         Bundle c = super.c();
         c.putBoolean(G0, this.w0);
@@ -118,13 +118,13 @@ public final class cg3 extends kcc {
             int keyAt = sparseArray2.keyAt(i);
             for (Map.Entry entry : ((Map) sparseArray2.valueAt(i)).entrySet()) {
                 if (entry.getValue() != null) {
-                    pfc.e();
+                    rfc.e();
                     return null;
                 }
-                arrayList2.add((ccc) entry.getKey());
+                arrayList2.add((ecc) entry.getKey());
                 arrayList.add(Integer.valueOf(keyAt));
             }
-            c.putIntArray(Q0, h1f.e(arrayList));
+            c.putIntArray(Q0, j1f.e(arrayList));
             c.putParcelableArrayList(R0, n41.c(arrayList2, new y41((byte) 5)));
             SparseArray<? extends Parcelable> sparseArray3 = new SparseArray<>(sparseArray.size());
             if (sparseArray.size() > 0) {
@@ -137,7 +137,7 @@ public final class cg3 extends kcc {
         }
     }
 
-    @Override // kcc
+    @Override // mcc
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -163,8 +163,8 @@ public final class cg3 extends kcc {
                                         Map map2 = (Map) sparseArray.valueAt(indexOfKey);
                                         if (map2.size() == map.size()) {
                                             for (Map.Entry entry : map.entrySet()) {
-                                                ccc cccVar = (ccc) entry.getKey();
-                                                if (map2.containsKey(cccVar) && Objects.equals(entry.getValue(), map2.get(cccVar))) {
+                                                ecc eccVar = (ecc) entry.getKey();
+                                                if (map2.containsKey(eccVar) && Objects.equals(entry.getValue(), map2.get(eccVar))) {
                                                 }
                                             }
                                         }
@@ -185,7 +185,7 @@ public final class cg3 extends kcc {
         return false;
     }
 
-    @Override // kcc
+    @Override // mcc
     public final int hashCode() {
         return (((((((((((((((super.hashCode() + 31) * 31) + (this.w0 ? 1 : 0)) * 961) + (this.x0 ? 1 : 0)) * 961) + (this.y0 ? 1 : 0)) * 28629151) + (this.z0 ? 1 : 0)) * 31) + (this.A0 ? 1 : 0)) * 31) + (this.B0 ? 1 : 0)) * 961) + (this.C0 ? 1 : 0)) * 31;
     }

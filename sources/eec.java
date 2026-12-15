@@ -1,156 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public class eec extends FrameLayout implements xxb {
-    public final ayb a;
-    public final LinearLayout b;
-    public final TextView c;
-    public final TextView d;
-    public final TextView e;
-    public final ImageView f;
-    public final LinearLayout h;
-    public final yi2 n;
-    public final LinearLayout r;
-    public final ImageView s;
-    public final TextView w;
+public final /* synthetic */ class eec implements vmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lec b;
 
-    public eec(Context context, ayb aybVar) {
-        super(context);
-        this.a = aybVar;
-        setClipToPadding(false);
-        setPadding(bm.M(20.0f), bm.M(12.0f), bm.M(20.0f), bm.M(6.0f));
-        LinearLayout i = qs9.i(context, 0);
-        addView(i, j3f.e(-2, -2, 19));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(bm.q1("fonts/rextrabold.ttf"));
-        i.addView(textView, j3f.t(-2, -2, 19, 0, 0, 0, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(0);
-        linearLayout.setPadding(bm.M(6.0f), bm.M(1.0f), bm.M(2.0f), bm.M(1.0f));
-        t9f.a(linearLayout);
-        i.addView(linearLayout, j3f.d(-2, -2.0f, 19, -6.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(bm.q1("fonts/rextrabold.ttf"));
-        linearLayout.addView(textView2, j3f.t(-2, -2, 19, 0, 0, 0, 0));
-        ImageView imageView = new ImageView(context);
-        this.f = imageView;
-        imageView.setImageResource(R.drawable.arrows_select);
-        linearLayout.addView(imageView, j3f.t(16, 16, 19, 1, 0, 0, 0));
-        imageView.setTranslationY(bm.M(1.0f));
-        TextView textView3 = new TextView(context);
-        this.e = textView3;
-        textView3.setTextSize(1, 14.0f);
-        textView3.setTypeface(bm.q1("fonts/rextrabold.ttf"));
-        i.addView(textView3, j3f.t(-2, -2, 19, -6, 0, 0, 0));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        this.h = linearLayout2;
-        linearLayout2.setPadding(bm.M(4.0f), bm.M(3.0f), bm.M(4.0f), bm.M(3.0f));
-        linearLayout2.setClipToPadding(false);
-        linearLayout2.setOrientation(0);
-        yi2 yi2Var = new yi2(20, aybVar, context);
-        this.n = yi2Var;
-        yi2Var.b(eyb.b7, eyb.d7, eyb.e7);
-        yi2Var.setDrawUnchecked(true);
-        yi2Var.a(false, false);
-        yi2Var.setDrawBackgroundAsArc(10);
-        linearLayout2.addView(yi2Var, j3f.t(22, 22, 16, 0, 0, 0, 0));
-        TextView textView4 = new TextView(context);
-        zu2.s(textView4, eyb.d5, aybVar, 1, 14.0f);
-        textView4.setText(ii6.M0(2131754992, null));
-        linearLayout2.addView(textView4, j3f.t(-2, -2, 16, 3, -1, 2, 0));
-        addView(linearLayout2, j3f.d(-2, -2.0f, 21, 0.0f, -3.0f, -6.0f, -3.0f));
-        t9f.b(linearLayout2, 0.025f, 1.5f);
-        LinearLayout linearLayout3 = new LinearLayout(context);
-        this.r = linearLayout3;
-        linearLayout3.setPadding(bm.M(6.0f), bm.M(3.0f), bm.M(6.0f), bm.M(3.0f));
-        linearLayout3.setOrientation(0);
-        linearLayout3.setVisibility(8);
-        addView(linearLayout3, j3f.d(-2, -2.0f, 53, 0.0f, 0.0f, -6.0f, 0.0f));
-        t9f.b(linearLayout3, 0.025f, 1.5f);
-        ImageView imageView2 = new ImageView(context);
-        this.s = imageView2;
-        imageView2.setImageResource(R.drawable.mini_replace2);
-        linearLayout3.addView(imageView2, j3f.t(-2, -2, 16, 0, 0, 4, 0));
-        TextView textView5 = new TextView(context);
-        this.w = textView5;
-        textView5.setTextSize(1, 14.0f);
-        textView5.setTypeface(bm.o());
-        textView5.setText(ii6.M0(2131755000, null));
-        linearLayout3.addView(textView5, j3f.r(-2, -2, 16));
-        updateColors();
+    public /* synthetic */ eec(lec lecVar, byte b) {
+        this.a = b;
+        this.b = lecVar;
     }
 
-    public final void a(CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, View.OnClickListener onClickListener3) {
-        this.c.setText(charSequence);
-        this.d.setText(charSequence2);
-        this.e.setText(charSequence3);
-        this.f.setVisibility(onClickListener != null ? 0 : 8);
-        LinearLayout linearLayout = this.b;
-        linearLayout.setOnClickListener(onClickListener);
-        linearLayout.setClickable(onClickListener != null);
-        this.n.a(z, false);
-        int i = onClickListener2 != null ? 0 : 8;
-        LinearLayout linearLayout2 = this.h;
-        linearLayout2.setVisibility(i);
-        linearLayout2.setOnClickListener(onClickListener2);
-        int i2 = onClickListener3 != null ? 0 : 8;
-        LinearLayout linearLayout3 = this.r;
-        linearLayout3.setVisibility(i2);
-        linearLayout3.setOnClickListener(new jsb(this, onClickListener3, (byte) 7));
-        updateColors();
-    }
-
-    @Override // xxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.A6));
-        hashSet.add(Integer.valueOf(eyb.F6));
-        hashSet.add(Integer.valueOf(eyb.c6));
-        hashSet.add(Integer.valueOf(eyb.xi));
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // xxb
-    public void updateColors() {
-        int i = eyb.A6;
-        ayb aybVar = this.a;
-        this.c.setTextColor(eyb.u0(i, aybVar));
-        int i2 = eyb.F6;
-        this.d.setTextColor(eyb.u0(i2, aybVar));
-        this.e.setTextColor(eyb.u0(i, aybVar));
-        this.f.setColorFilter(new PorterDuffColorFilter(eyb.u0(i2, aybVar), PorterDuff.Mode.MULTIPLY));
-        LinearLayout linearLayout = this.b;
-        linearLayout.setBackground(linearLayout.isClickable() ? eyb.V(eyb.p1(0.1f, eyb.v0(null, i2, false)), bm.M(10.0f), bm.M(10.0f)) : null);
-        if (linearLayout.isClickable()) {
-            t9f.a(linearLayout);
-        } else {
-            linearLayout.setStateListAnimator(null);
+    @Override // vmc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        lec lecVar = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                vjc vjcVar = (vjc) obj2;
+                String[] strArr = lecVar.Z1;
+                arrayList.add(kic.E(null));
+                vjcVar.G = true;
+                vjcVar.V();
+                String str = lecVar.V1;
+                arrayList.add(fec.i(3, "", str != null ? bec.A0(bec.F0(str, null, null, false)) : ki6.M0(2131754983, null), null, null));
+                arrayList.add(jec.i(4, lecVar.R1, lecVar.b2, new msb(lecVar, vjcVar, (byte) 6), new bu8(lecVar, b2), null));
+                StringBuilder sb = new StringBuilder();
+                sb.append(bec.F0(lecVar.W1, null, null, false));
+                sb.append((lecVar.X1 == 1 || strArr == null) ? "" : o40.l(new StringBuilder(" ("), strArr[lecVar.X1], ")"));
+                arrayList.add(fec.i(5, "", bec.A0(sb.toString()), null, new dec(lecVar, (byte) 4)));
+                arrayList.add(jec.i(6, lecVar.T1, false, null, new bu8(lecVar, b2), null));
+                vjcVar.U();
+                arrayList.add(kic.E(null));
+                vjcVar.V();
+                arrayList.add(kic.c(1, R.drawable.msg_copy, ki6.M0(2131743516, null)));
+                vjcVar.U();
+                break;
+            default:
+                TLRPC.TL_messages_translateResult tL_messages_translateResult = (TLRPC.TL_messages_translateResult) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                lecVar.c2 = -1;
+                o61 o61Var = lecVar.Q1;
+                o61Var.setLoading(false);
+                if (tL_error == null) {
+                    if (tL_messages_translateResult != null && !tL_messages_translateResult.result.isEmpty()) {
+                        lecVar.T1 = db7.h0(tL_messages_translateResult.result.get(0), false);
+                        lecVar.S1 = false;
+                        lecVar.a2.O(true);
+                        break;
+                    } else {
+                        o61Var.setText(ki6.M0(2131747473, null));
+                        o61Var.setOnClickListener(new dec(lecVar, (byte) 1));
+                        break;
+                    }
+                } else {
+                    ft8.v(lecVar.E, lecVar.H0, tL_error, false);
+                    o61Var.setText(ki6.M0(2131747473, null));
+                    o61Var.setOnClickListener(new dec(lecVar, (byte) 0));
+                    break;
+                }
+                break;
         }
-        this.h.setBackground(eyb.V(eyb.u0(eyb.c6, aybVar), 24, 24));
-        int i3 = eyb.xi;
-        this.s.setColorFilter(new PorterDuffColorFilter(eyb.u0(i3, aybVar), PorterDuff.Mode.SRC_IN));
-        this.w.setTextColor(eyb.u0(i3, aybVar));
-        this.r.setBackground(eyb.V(eyb.p1(0.1f, eyb.u0(i3, aybVar)), bm.M(8.0f), bm.M(8.0f)));
     }
 }

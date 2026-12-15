@@ -5,9 +5,9 @@ import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public class p02 extends hb9 {
+public class p02 extends jb9 {
     public final gn E;
     public final m02 F;
     public n02 r;
@@ -79,30 +79,30 @@ public class p02 extends hb9 {
                 }
                 if (o02Var3 != this.s) {
                     this.s = o02Var3;
-                    eb9 eb9Var = (eb9) m02Var.get(o02Var3);
-                    eb9Var.stop();
+                    gb9 gb9Var = (gb9) m02Var.get(o02Var3);
+                    gb9Var.stop();
                     if (o02Var3 == o02.e) {
-                        eb9Var.L(30);
-                        eb9Var.P(false, 0.0f);
+                        gb9Var.L(30);
+                        gb9Var.P(false, 0.0f);
                     } else if (o02Var3 == o02.d) {
-                        eb9Var.L(60);
-                        eb9Var.P(false, 0.5f);
+                        gb9Var.L(60);
+                        gb9Var.P(false, 0.5f);
                     } else {
-                        eb9Var.P(false, 0.0f);
+                        gb9Var.P(false, 0.0f);
                     }
-                    eb9Var.G(0);
-                    eb9Var.u0 = new hp1(this, (byte) 19);
-                    setAnimation(eb9Var);
-                    bm.f3(new g05(eb9Var, (byte) 8));
+                    gb9Var.G(0);
+                    gb9Var.u0 = new hp1(this, (byte) 19);
+                    setAnimation(gb9Var);
+                    bm.f3(new i05(gb9Var, (byte) 8));
                     ordinal = n02Var.ordinal();
                     if (ordinal != 0) {
-                        setContentDescription(ii6.M0(2131754729, null));
+                        setContentDescription(ki6.M0(2131754729, null));
                         return;
                     } else {
                         if (ordinal != 1) {
                             return;
                         }
-                        setContentDescription(ii6.M0(2131754731, null));
+                        setContentDescription(ki6.M0(2131754731, null));
                         return;
                     }
                 }
@@ -125,10 +125,10 @@ public class p02 extends hb9 {
                 i3++;
             }
         }
-        eb9 eb9Var2 = (eb9) m02Var.get(o02Var);
-        eb9Var2.stop();
-        eb9Var2.P(false, n02Var != n02.a ? 0.0f : 0.5f);
-        setAnimation(eb9Var2);
+        gb9 gb9Var2 = (gb9) m02Var.get(o02Var);
+        gb9Var2.stop();
+        gb9Var2.P(false, n02Var != n02.a ? 0.0f : 0.5f);
+        setAnimation(gb9Var2);
         ordinal = n02Var.ordinal();
         if (ordinal != 0) {
         }

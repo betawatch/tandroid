@@ -1,31 +1,19 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class js7 {
+    public static final is7 a;
+    public static final is7 b;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class js7 implements hf9, wz7 {
-    public final /* synthetic */ nt7 a;
-
-    public /* synthetic */ js7(nt7 nt7Var) {
-        this.a = nt7Var;
-    }
-
-    @Override // hf9
-    public final void e() {
-        this.a.f2();
-    }
-
-    @Override // wz7
-    public final pdd r1(View view, pdd pddVar) {
-        vw5 I0 = bm.I0(pddVar, false);
-        int i = I0.d;
-        nt7 nt7Var = this.a;
-        nt7Var.H = i;
-        nt7Var.Q = pddVar.a.f(8).d;
-        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
-        nt7Var.a2(false);
-        view.post(new ms7(nt7Var, (byte) 2));
-        return pdd.b;
+    static {
+        w59 w59Var = w59.c;
+        is7 is7Var = null;
+        try {
+            is7Var = (is7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = is7Var;
+        b = new is7();
     }
 }

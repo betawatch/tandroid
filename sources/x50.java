@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import java.util.Random;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class x50 {
     public float f;
@@ -38,7 +38,7 @@ public final class x50 {
     }
 
     public final void a(float f, float f2, float f3, int i, Canvas canvas) {
-        if (ze6.e(32)) {
+        if (bf6.e(32)) {
             Paint paint = this.h;
             paint.setColor(i);
             paint.setAlpha((int) (this.n * f3));
@@ -50,7 +50,7 @@ public final class x50 {
         float[] fArr;
         float f3;
         int[] iArr;
-        if (ze6.e(32)) {
+        if (bf6.e(32)) {
             int i = 0;
             int i2 = 0;
             while (true) {
@@ -151,15 +151,15 @@ public final class x50 {
         }
     }
 
-    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, ayb aybVar) {
-        if (ze6.e(32)) {
+    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, cyb cybVar) {
+        if (bf6.e(32)) {
             byte b = this.n;
             Paint paint = this.h;
             if (z) {
-                paint.setColor(eyb.u0(eyb.yc, aybVar));
+                paint.setColor(gyb.u0(gyb.yc, cybVar));
                 paint.setAlpha((int) (b * f3));
             } else {
-                paint.setColor(eyb.u0(eyb.Te, aybVar));
+                paint.setColor(gyb.u0(gyb.Te, cybVar));
                 paint.setAlpha((int) (b * f3));
             }
             b(canvas, f, f2);
@@ -170,7 +170,7 @@ public final class x50 {
         float[] fArr2;
         float[] fArr3;
         float[] fArr4;
-        if (ze6.e(32)) {
+        if (bf6.e(32)) {
             int i = 0;
             boolean z2 = fArr != null && fArr[6] == 0.0f;
             float f = fArr == null ? 0.0f : fArr[6];
@@ -201,7 +201,7 @@ public final class x50 {
                 }
                 float f5 = f4 / 6.0f;
                 if (f5 > 0.52f) {
-                    f3 = e37.z(f5, 0.4f, f2, f3);
+                    f3 = g37.z(f5, 0.4f, f2, f3);
                 }
             }
             while (true) {

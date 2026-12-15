@@ -10,7 +10,7 @@ import android.os.Process;
 import android.util.Log;
 import java.io.File;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class ProfileInstallReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
@@ -19,7 +19,7 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
         if (intent != null) {
             String action = intent.getAction();
             if ("androidx.profileinstaller.action.INSTALL_PROFILE".equals(action)) {
-                esd.b(context, new tc((byte) 1), new w64(this), true);
+                gsd.b(context, new tc((byte) 1), new w64(this), true);
                 return;
             }
             if ("androidx.profileinstaller.action.SKIP_FILE".equals(action)) {
@@ -37,7 +37,7 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
                     }
                     w64 w64Var = new w64(this);
                     try {
-                        esd.a(context.getPackageManager().getPackageInfo(context.getApplicationContext().getPackageName(), 0), context.getFilesDir());
+                        gsd.a(context.getPackageManager().getPackageInfo(context.getApplicationContext().getPackageName(), 0), context.getFilesDir());
                         w64Var.i(10, null);
                         return;
                     } catch (PackageManager.NameNotFoundException e) {
@@ -67,7 +67,7 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
                 w64Var3.i(16, null);
                 return;
             }
-            if (y3e.a(Build.VERSION.SDK_INT >= 24 ? ui0.h(context) : context.getCodeCacheDir())) {
+            if (a4e.a(Build.VERSION.SDK_INT >= 24 ? ui0.h(context) : context.getCodeCacheDir())) {
                 w64Var3.i(14, null);
             } else {
                 w64Var3.i(15, null);

@@ -7,14 +7,14 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class u34 extends y14 {
     public final /* synthetic */ p54 g0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u34(p54 p54Var, Context context, ayb aybVar, boolean z, h24 h24Var, boolean z2) {
-        super(context, aybVar, true, false, true, z, 0, h24Var, eyb.u0(eyb.p6, aybVar), z2);
+    public u34(p54 p54Var, Context context, cyb cybVar, boolean z, h24 h24Var, boolean z2) {
+        super(context, cybVar, true, false, true, z, 0, h24Var, gyb.u0(gyb.p6, cybVar), z2);
         this.g0 = p54Var;
     }
 
@@ -27,10 +27,10 @@ public final class u34 extends y14 {
     public final void e() {
         p54 p54Var = this.g0;
         ArrayList arrayList = p54Var.o1;
-        if (arrayList.size() <= 0 || ((TLRPC.StickerSetCovered) arrayList.get(0)).set == null || mj7.s1(p54Var.d1).b4.getLong("emoji_featured_hidden", 0L) == ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id) {
+        if (arrayList.size() <= 0 || ((TLRPC.StickerSetCovered) arrayList.get(0)).set == null || oj7.s1(p54Var.d1).b4.getLong("emoji_featured_hidden", 0L) == ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id) {
             return;
         }
-        glc.h(glc.t0);
+        ilc.h(ilc.t0);
     }
 
     @Override // y14

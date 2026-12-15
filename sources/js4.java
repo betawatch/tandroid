@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class js4 extends de9 {
+public final class js4 extends fe9 {
     public static final js4 c;
 
     static {
         js4 js4Var = new js4();
         c = js4Var;
-        js4Var.setStackTrace(de9.b);
+        js4Var.setStackTrace(fe9.b);
     }
 
     public static js4 a() {
-        return de9.a ? new js4() : c;
+        return fe9.a ? new js4() : c;
     }
 }

@@ -7,7 +7,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.Crop.CropAreaView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nz1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -38,9 +38,9 @@ public final /* synthetic */ class nz1 implements ValueAnimator.AnimatorUpdateLi
                 break;
             case 1:
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xw4 xw4Var = ((ro3) obj).a;
-                xw4Var.d = f2 * floatValue2;
-                xw4Var.i = f * floatValue2;
+                zw4 zw4Var = ((ro3) obj).a;
+                zw4Var.d = f2 * floatValue2;
+                zw4Var.i = f * floatValue2;
                 break;
             case 2:
                 y14 y14Var = (y14) obj;
@@ -59,12 +59,12 @@ public final /* synthetic */ class nz1 implements ValueAnimator.AnimatorUpdateLi
                 }
                 break;
             case 4:
-                ((j15) obj).w.a(bm.U1(f2, f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                ((l15) obj).w.a(bm.U1(f2, f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 break;
             case 5:
-                gc5 gc5Var = (gc5) obj;
-                if (gc5Var.e == 2) {
-                    gc5Var.k(true, (float) Math.exp((((Float) valueAnimator.getAnimatedValue()).floatValue() * (f - f2)) + f2));
+                ic5 ic5Var = (ic5) obj;
+                if (ic5Var.e == 2) {
+                    ic5Var.k(true, (float) Math.exp((((Float) valueAnimator.getAnimatedValue()).floatValue() * (f - f2)) + f2));
                     break;
                 }
                 break;
@@ -83,34 +83,34 @@ public final /* synthetic */ class nz1 implements ValueAnimator.AnimatorUpdateLi
                 photoViewer.D1.c.b(bm.U1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 break;
             case 7:
-                suc sucVar = (suc) obj;
-                sucVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uuc uucVar = (uuc) obj;
+                uucVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float M = f2 + bm.M(28.0f);
                 float M2 = f + bm.M(52.0f);
-                float f5 = sucVar.E;
-                sucVar.H = M - (M * f5);
-                sucVar.I = M2 - (f5 * M2);
-                sucVar.invalidate();
+                float f5 = uucVar.E;
+                uucVar.H = M - (M * f5);
+                uucVar.I = M2 - (f5 * M2);
+                uucVar.invalidate();
                 break;
             case 8:
-                xlb xlbVar = (xlb) obj;
+                zlb zlbVar = (zlb) obj;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xlbVar.r.setTranslationY(f2 * floatValue5);
-                xlbVar.r.b(f * floatValue5);
+                zlbVar.r.setTranslationY(f2 * floatValue5);
+                zlbVar.r.b(f * floatValue5);
                 break;
             case 9:
-                ozc ozcVar = (ozc) obj;
+                qzc qzcVar = (qzc) obj;
                 float floatValue6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ozcVar.A = (f2 * floatValue6) + ozcVar.p();
-                ozcVar.B = (f * floatValue6) + (ozcVar.k.F * 0.14f);
-                ozcVar.D = floatValue6 > 0.0f;
-                ozcVar.a.invalidate();
+                qzcVar.A = (f2 * floatValue6) + qzcVar.p();
+                qzcVar.B = (f * floatValue6) + (qzcVar.k.F * 0.14f);
+                qzcVar.D = floatValue6 > 0.0f;
+                qzcVar.a.invalidate();
                 break;
             default:
-                q1d q1dVar = (q1d) obj;
+                s1d s1dVar = (s1d) obj;
                 float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q1dVar.O = f2 * floatValue7;
-                q1dVar.P = f * floatValue7;
+                s1dVar.O = f2 * floatValue7;
+                s1dVar.P = f * floatValue7;
                 break;
         }
     }

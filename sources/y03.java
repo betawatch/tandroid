@@ -17,9 +17,9 @@ import java.util.Iterator;
 import java.util.Locale;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class y03 extends zf9 {
+public final class y03 extends bg9 {
     public final Context r;
     public final HashMap s = new HashMap();
     public final ArrayList w = new ArrayList();
@@ -74,7 +74,7 @@ public final class y03 extends zf9 {
             }
         }
         if (Build.VERSION.SDK_INT >= 24) {
-            Collator collator = Collator.getInstance(ii6.D0().y != null ? ii6.D0().y : Locale.getDefault());
+            Collator collator = Collator.getInstance(ki6.D0().y != null ? ki6.D0().y : Locale.getDefault());
             Objects.requireNonNull(collator);
             waVar = new to0(collator, (byte) 0);
         } else {
@@ -87,7 +87,7 @@ public final class y03 extends zf9 {
         }
     }
 
-    @Override // mf9
+    @Override // of9
     public final String F(int i) {
         int S = S(i);
         ArrayList arrayList = this.w;
@@ -97,54 +97,54 @@ public final class y03 extends zf9 {
         return (String) arrayList.get(S);
     }
 
-    @Override // mf9
-    public final void G(eg9 eg9Var, float f, int[] iArr) {
+    @Override // of9
+    public final void G(gg9 gg9Var, float f, int[] iArr) {
         iArr[0] = (int) (b() * f);
         iArr[1] = 0;
     }
 
-    @Override // zf9
+    @Override // bg9
     public final int M(int i) {
         ArrayList arrayList = this.w;
         int size = ((ArrayList) this.s.get(arrayList.get(i))).size();
         return i != arrayList.size() + (-1) ? size + 1 : size;
     }
 
-    @Override // zf9
+    @Override // bg9
     public final int P(int i, int i2) {
         return i2 < ((ArrayList) this.s.get(this.w.get(i))).size() ? 0 : 1;
     }
 
-    @Override // zf9
+    @Override // bg9
     public final int R() {
         return this.w.size();
     }
 
-    @Override // zf9
+    @Override // bg9
     public final View T(int i, View view) {
         return null;
     }
 
-    @Override // zf9
-    public final boolean V(int i, int i2, fh9 fh9Var) {
+    @Override // bg9
+    public final boolean V(int i, int i2, hh9 hh9Var) {
         return i2 < ((ArrayList) this.s.get(this.w.get(i))).size();
     }
 
-    @Override // zf9
-    public final void W(int i, int i2, fh9 fh9Var) {
-        if (fh9Var.f == 0) {
+    @Override // bg9
+    public final void W(int i, int i2, hh9 hh9Var) {
+        if (hh9Var.f == 0) {
             x03 x03Var = (x03) ((ArrayList) this.s.get(this.w.get(i))).get(i2);
-            wwb wwbVar = (wwb) fh9Var.a;
+            ywb ywbVar = (ywb) hh9Var.a;
             String str = null;
-            CharSequence m = ry3.m(b13.b0(x03Var), wwbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
+            CharSequence m = ry3.m(b13.b0(x03Var), ywbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
             if (this.x.h) {
                 str = "+" + x03Var.c;
             }
-            wwbVar.c(m, str, false, false);
+            ywbVar.c(m, str, false, false);
         }
     }
 
-    @Override // zf9
+    @Override // bg9
     /* renamed from: Y, reason: merged with bridge method [inline-methods] */
     public final x03 O(int i, int i2) {
         if (i >= 0) {
@@ -159,8 +159,8 @@ public final class y03 extends zf9 {
         return null;
     }
 
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    @Override // lg9
+    public final hh9 x(ViewGroup viewGroup, int i) {
         View a0;
         Context context = this.r;
         if (i != 0) {
@@ -169,6 +169,6 @@ public final class y03 extends zf9 {
         } else {
             a0 = b13.a0(context);
         }
-        return new of9(a0);
+        return new qf9(a0);
     }
 }

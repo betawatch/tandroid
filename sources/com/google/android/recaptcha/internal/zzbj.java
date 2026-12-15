@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Timer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-final class zzbj extends dqb implements hw4 {
+final class zzbj extends fqb implements jw4 {
     final /* synthetic */ zzbo zza;
     private /* synthetic */ Object zzb;
 
@@ -21,15 +21,15 @@ final class zzbj extends dqb implements hw4 {
         return zzbjVar;
     }
 
-    @Override // hw4
+    @Override // jw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbj) create((zzhk) obj, (qz2) obj2)).invokeSuspend(ojc.a);
+        return ((zzbj) create((zzhk) obj, (qz2) obj2)).invokeSuspend(qjc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
         boolean z;
-        c9f.b(obj);
+        e9f.b(obj);
         zzhk zzhkVar = (zzhk) this.zzb;
         zzbo zzboVar = this.zza;
         z = zzboVar.zzg;
@@ -37,6 +37,6 @@ final class zzbj extends dqb implements hw4 {
             new Timer().schedule(new zzbi(zzboVar, zzhkVar), 28800000L, 28800000L);
             zzboVar.zzg = true;
         }
-        return ojc.a;
+        return qjc.a;
     }
 }

@@ -1,42 +1,24 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class vmb extends xt5 {
-    public final ArrayList a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+public final class vmb extends hk6 {
+    public final /* synthetic */ wmb S;
 
-    public vmb(TL_stories.StoryItem storyItem) {
-        for (int i = 0; i < storyItem.media_areas.size(); i++) {
-            if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new smb(this, (TL_stories.TL_mediaAreaSuggestedReaction) storyItem.media_areas.get(i)));
-            } else if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaWeather) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new umb(this, (TL_stories.TL_mediaAreaWeather) storyItem.media_areas.get(i)));
-            }
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vmb(wmb wmbVar, Context context, float f) {
+        super(context, f);
+        this.S = wmbVar;
     }
 
-    @Override // xt5
-    public final void a(ImageReceiver imageReceiver) {
-        ArrayList arrayList = this.a;
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((rmb) arrayList.get(i)).c(imageReceiver.e);
-                ((rmb) arrayList.get(i)).b(true);
-            }
+    @Override // android.view.View
+    public final void invalidate() {
+        View view = this.S.c;
+        if (view != null) {
+            view.invalidate();
         }
     }
 }

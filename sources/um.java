@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class um implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -49,9 +49,9 @@ public final /* synthetic */ class um implements ValueAnimator.AnimatorUpdateLis
                 int i = ChatActivityEnterView.U7;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float z = jo4.z(f3, f4, floatValue3, f4);
-                dha dhaVar = chatActivityEnterView.q0;
-                if (dhaVar != null) {
-                    dhaVar.setAlpha(((f - f2) * floatValue3) + f2);
+                fha fhaVar = chatActivityEnterView.q0;
+                if (fhaVar != null) {
+                    fhaVar.setAlpha(((f - f2) * floatValue3) + f2);
                     chatActivityEnterView.q0.setTranslationX(z);
                 }
                 chatActivityEnterView.R0.setTranslationX(z);
@@ -60,20 +60,20 @@ public final /* synthetic */ class um implements ValueAnimator.AnimatorUpdateLis
                 break;
             case 3:
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xw4 xw4Var = ((ro3) ((qo3) obj).b).a;
-                xw4Var.d = jo4.z(f3, f4, floatValue4, f4);
-                xw4Var.i = jo4.z(f, f2, floatValue4, f2);
+                zw4 zw4Var = ((ro3) ((qo3) obj).b).a;
+                zw4Var.d = jo4.z(f3, f4, floatValue4, f4);
+                zw4Var.i = jo4.z(f, f2, floatValue4, f2);
                 break;
             default:
                 kd1 kd1Var = (kd1) obj;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mx9 mx9Var = kd1Var.a;
-                mx9Var.setScaleX(bm.U1(f4, f3, floatValue5));
-                mx9Var.setScaleY(bm.U1(f4, f3, floatValue5));
-                mx9Var.setTranslationX(f2 * floatValue5);
-                mx9Var.setTranslationY(f * floatValue5);
+                ox9 ox9Var = kd1Var.a;
+                ox9Var.setScaleX(bm.U1(f4, f3, floatValue5));
+                ox9Var.setScaleY(bm.U1(f4, f3, floatValue5));
+                ox9Var.setTranslationX(f2 * floatValue5);
+                ox9Var.setTranslationY(f * floatValue5);
                 float f5 = 1.0f - floatValue5;
-                mx9Var.setAlpha(f5);
+                ox9Var.setAlpha(f5);
                 kd1Var.s = f5;
                 kd1Var.invalidate();
                 break;

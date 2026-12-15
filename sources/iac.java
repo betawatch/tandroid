@@ -1,47 +1,30 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iac implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uac b;
+public final class iac extends na {
+    public final TLRPC.TL_forumTopic c;
 
-    public /* synthetic */ iac(uac uacVar, byte b) {
-        this.a = b;
-        this.b = uacVar;
+    public iac(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, false);
+        this.c = tL_forumTopic;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        uac uacVar = this.b;
-        switch (b) {
-            case 0:
-                uacVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uacVar.a0 = floatValue;
-                uyb uybVar = uacVar.S;
-                uybVar.setVisibility(floatValue > 0.0f ? 0 : 8);
-                uybVar.setAlpha(floatValue);
-                uybVar.setTranslationY((1.0f - floatValue) * (-bm.M(8.0f)));
-                uacVar.b(floatValue);
-                int M = bm.M(100.0f) + bm.m + ((int) (bm.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) uacVar.r.getLayoutParams()).topMargin = M;
-                View view = uacVar.F;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
-                }
-                uacVar.h.requestLayout();
-                break;
-            default:
-                uacVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    public final boolean equals(Object obj) {
+        TLRPC.TL_forumTopic tL_forumTopic;
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || iac.class != obj.getClass()) {
+            return false;
+        }
+        iac iacVar = (iac) obj;
+        if (this.a != iacVar.a) {
+            return false;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
+        return tL_forumTopic2 == null || (tL_forumTopic = iacVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id;
     }
 }

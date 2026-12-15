@@ -1,45 +1,63 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.PremiumPreviewFragment;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class na6 implements vd, uf9 {
+public final /* synthetic */ class na6 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cb6 b;
+    public final /* synthetic */ eb6 b;
 
-    public /* synthetic */ na6(cb6 cb6Var, byte b) {
+    public /* synthetic */ na6(eb6 eb6Var, byte b) {
         this.a = b;
-        this.b = cb6Var;
+        this.b = eb6Var;
     }
 
-    @Override // uf9
-    public final boolean c(int i, View view) {
-        cb6 cb6Var = this.b;
-        cb6Var.j1.getOnItemClickListener().c(i, view);
-        if (cb6Var.Y1 != 19) {
-            try {
-                view.performHapticFeedback(0);
-            } catch (Exception unused) {
-            }
-        }
-        return false;
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        cb6 cb6Var = this.b;
+        eb6 eb6Var = this.b;
+        byte b2 = 2;
         switch (b) {
             case 0:
-                cb6Var.B2.presentFragment(new PremiumPreviewFragment(0, null));
-                cb6Var.dismiss();
-                deVar.dismiss();
+                bm.f3(new d86(eb6Var, tLObject, b2));
+                break;
+            case 1:
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    bm.f3(eb6Var.y2);
+                    break;
+                }
                 break;
             default:
-                deVar.dismiss();
-                cb6Var.U0();
+                if (tL_error == null) {
+                    TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats = (TLRPC.TL_messages_inactiveChats) tLObject;
+                    ArrayList arrayList = new ArrayList();
+                    int min = Math.min(tL_messages_inactiveChats.chats.size(), tL_messages_inactiveChats.dates.size());
+                    int i = 0;
+                    while (true) {
+                        eb6 eb6Var2 = this.b;
+                        if (i >= min) {
+                            bm.f3(new qa6((Object) eb6Var2, (Object) arrayList, min, (Object) tL_messages_inactiveChats, (byte) 0));
+                            break;
+                        } else {
+                            TLRPC.Chat chat = tL_messages_inactiveChats.chats.get(i);
+                            int currentTime = (ConnectionsManager.getInstance(eb6Var2.a).getCurrentTime() - tL_messages_inactiveChats.dates.get(i).intValue()) / 86400;
+                            String G = currentTime < 30 ? ki6.G(currentTime, "Days", new Object[0]) : currentTime < 365 ? ki6.G(currentTime / 30, "Months", new Object[0]) : ki6.G(currentTime / 365, "Years", new Object[0]);
+                            if (bf2.n0(chat)) {
+                                arrayList.add(ki6.a0("InactiveChatSignature", null, 2131748932, ki6.G(chat.participants_count, "Members", new Object[0]), G));
+                            } else if (bf2.T(chat)) {
+                                arrayList.add(ki6.a0("InactiveChannelSignature", null, 2131748933, G));
+                            } else {
+                                arrayList.add(ki6.a0("InactiveChatSignature", null, 2131748932, ki6.G(chat.participants_count, "Members", new Object[0]), G));
+                            }
+                            i++;
+                        }
+                    }
+                }
                 break;
         }
     }

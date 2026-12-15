@@ -1,66 +1,30 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class a0a implements e55, sm0 {
-    public final RenderNode a;
-    public final un9 b;
-    public boolean c;
+public final class a0a extends wna {
+    public final /* synthetic */ f0a Q2;
 
-    public a0a(un9 un9Var) {
-        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
-        this.a = renderNode;
-        this.b = un9Var;
-        float max = Math.max(0.0f, ((((bm.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
-        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
-        renderNode.setPivotX(0.0f);
-        renderNode.setPivotY(0.0f);
-        renderNode.setScaleX(5.0f);
-        renderNode.setScaleY(5.0f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a0a(f0a f0aVar, Context context, String str, String str2) {
+        super(context, null, str, null, false, str2, null, true);
+        this.Q2 = f0aVar;
     }
 
-    @Override // e55
-    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        if (m45.f().a && canvas.isHardwareAccelerated()) {
-            canvas.drawRenderNode(this.a);
-        } else {
-            canvas.drawColor(-14933463);
+    @Override // wna
+    public final void G0(wo6 wo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            int m = wo6Var.m();
+            UndoView undoView = this.Q2.J;
+            if (m == 1) {
+                undoView.m(((TLRPC.Dialog) wo6Var.n(0)).id, Integer.valueOf(i), 41);
+            } else {
+                undoView.k(0L, 41, Integer.valueOf(i), Integer.valueOf(wo6Var.m()), null, null);
+            }
         }
-        canvas.restore();
-    }
-
-    public final void a(int i, int i2) {
-        if (this.c || i <= 0 || i2 <= 0 || !m45.f().a) {
-            return;
-        }
-        int i3 = (i + 4) / 5;
-        int i4 = (i2 + 4) / 5;
-        this.a.setPosition(0, 0, i3, i4);
-        this.c = true;
-        RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
-        try {
-            beginRecording.scale(0.2f, 0.2f);
-            this.b.k(beginRecording);
-        } finally {
-            this.a.endRecording();
-            this.c = false;
-        }
-    }
-
-    @Override // sm0
-    public final rm0 b() {
-        return new zz9(this);
-    }
-
-    @Override // sm0
-    public final void c(rm0 rm0Var) {
     }
 }

@@ -1,36 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class dz9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
+import java.util.ArrayList;
 
-    public final void a(int i, int i2) {
-        this.c = i;
-        this.d = i2;
-        this.h = true;
-        if (this.g) {
-            if (i2 != Integer.MIN_VALUE) {
-                this.a = i2;
-            }
-            if (i != Integer.MIN_VALUE) {
-                this.b = i;
-                return;
-            }
-            return;
-        }
-        if (i != Integer.MIN_VALUE) {
-            this.a = i;
-        }
-        if (i2 != Integer.MIN_VALUE) {
-            this.b = i2;
-        }
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class dz9 implements l0a {
+    public final /* synthetic */ ez9 a;
+
+    public dz9(ez9 ez9Var) {
+        this.a = ez9Var;
+    }
+
+    @Override // l0a
+    public final void onRejoinRequested() {
+        bm.f3(new du9(this, (byte) 6));
+    }
+
+    @Override // l0a
+    public final void onStreamChannels(ArrayList arrayList) {
+        bm.f3(new wy9(this, arrayList, (byte) 2));
     }
 }

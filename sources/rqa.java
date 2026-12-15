@@ -1,166 +1,62 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.Property;
-import android.util.SparseBooleanArray;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class rqa implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ upa a;
-    public final /* synthetic */ SparseBooleanArray b;
-    public final /* synthetic */ ro4 c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ rsa e;
+public final class rqa extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tsa b;
 
-    public rqa(rsa rsaVar, upa upaVar, SparseBooleanArray sparseBooleanArray, ro4 ro4Var, int i) {
-        this.e = rsaVar;
-        this.a = upaVar;
-        this.b = sparseBooleanArray;
-        this.c = ro4Var;
-        this.d = i;
+    public /* synthetic */ rqa(tsa tsaVar, byte b) {
+        this.a = b;
+        this.b = tsaVar;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        rsa rsaVar = this.e;
-        rsaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-        final upa upaVar = this.a;
-        jg9 adapter = upaVar.getAdapter();
-        final byte b = 2;
-        final byte b2 = 1;
-        final byte b3 = 0;
-        if (adapter == rsaVar.K || adapter == rsaVar.N || adapter == rsaVar.P || adapter == rsaVar.O) {
-            SparseBooleanArray sparseBooleanArray = this.b;
-            if (sparseBooleanArray != null) {
-                int childCount = upaVar.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    int S = rsa.S(upaVar.getChildAt(i));
-                    if (S != 0 && sparseBooleanArray.get(S, false)) {
-                        rsaVar.U1.put(S, Float.valueOf(0.0f));
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        ofFloat.addUpdateListener(new f64(this, S, upaVar, (byte) 4));
-                        ofFloat.addListener(new eo(this, S, (byte) 11));
-                        ofFloat.setStartDelay((int) ((Math.min(upaVar.getMeasuredHeight(), Math.max(0, r10.getTop())) / upaVar.getMeasuredHeight()) * 100.0f));
-                        ofFloat.setDuration(250L);
-                        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: qqa
-                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                                byte b4 = b3;
-                                upa upaVar2 = upaVar;
-                                switch (b4) {
-                                    case 0:
-                                        if (upaVar2.g1()) {
-                                            upaVar2.invalidate();
-                                            break;
-                                        }
-                                        break;
-                                    case 1:
-                                        if (upaVar2.g1()) {
-                                            upaVar2.invalidate();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        if (upaVar2.g1()) {
-                                            upaVar2.invalidate();
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        });
-                        ofFloat.start();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        tsa tsaVar = this.b;
+        switch (b) {
+            case 0:
+                tsaVar.O0 = null;
+                break;
+            default:
+                t7 t7Var = tsaVar.q0;
+                tsaVar.i1 = null;
+                boolean z = tsaVar.l1;
+                nra[] nraVarArr = tsaVar.n0;
+                if (z) {
+                    nraVarArr[1].setVisibility(8);
+                    if (t7Var == null || tsaVar.s()) {
+                        tsaVar.r0 = tsaVar.X(0.0f);
+                        tsaVar.P1(0.0f);
+                    } else {
+                        tsaVar.setSearchItemVisibility(tsaVar.w0() ? 8 : 4);
+                        tsaVar.r0 = 0.0f;
                     }
-                    upaVar.invalidate();
-                }
-            }
-            return true;
-        }
-        int childCount2 = upaVar.getChildCount();
-        AnimatorSet animatorSet = new AnimatorSet();
-        for (int i2 = 0; i2 < childCount2; i2++) {
-            View childAt = upaVar.getChildAt(i2);
-            ro4 ro4Var = this.c;
-            if (childAt != ro4Var && RecyclerView.T(childAt) >= this.d - 1) {
-                childAt.setAlpha(0.0f);
-                int min = (int) ((Math.min(upaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / upaVar.getMeasuredHeight()) * 100.0f);
-                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                ofFloat2.setStartDelay(min);
-                ofFloat2.setDuration(200L);
-                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: qqa
-                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                        byte b4 = b2;
-                        upa upaVar2 = upaVar;
-                        switch (b4) {
-                            case 0:
-                                if (upaVar2.g1()) {
-                                    upaVar2.invalidate();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (upaVar2.g1()) {
-                                    upaVar2.invalidate();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (upaVar2.g1()) {
-                                    upaVar2.invalidate();
-                                    break;
-                                }
-                                break;
-                        }
+                    tsaVar.L1(false);
+                    tsaVar.A0 = (byte) 0;
+                } else {
+                    nra nraVar = nraVarArr[0];
+                    nraVarArr[0] = nraVarArr[1];
+                    nraVarArr[1] = nraVar;
+                    nraVar.setVisibility(8);
+                    if (t7Var != null && tsaVar.A0 == 2) {
+                        tsaVar.setSearchItemVisibility(tsaVar.w0() ? 8 : 4);
                     }
-                });
-                animatorSet.playTogether(ofFloat2);
-            }
-            if (ro4Var != null && ro4Var.getParent() == null) {
-                upaVar.addView(ro4Var);
-                qg9 layoutManager = upaVar.getLayoutManager();
-                if (layoutManager != null) {
-                    layoutManager.L(ro4Var);
-                    ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(ro4Var, (Property<ro4, Float>) View.ALPHA, ro4Var.getAlpha(), 0.0f);
-                    ofFloat3.addListener(new a19(this, layoutManager));
-                    ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: qqa
-                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                            byte b4 = b;
-                            upa upaVar2 = upaVar;
-                            switch (b4) {
-                                case 0:
-                                    if (upaVar2.g1()) {
-                                        upaVar2.invalidate();
-                                        break;
-                                    }
-                                    break;
-                                case 1:
-                                    if (upaVar2.g1()) {
-                                        upaVar2.invalidate();
-                                        break;
-                                    }
-                                    break;
-                                default:
-                                    if (upaVar2.g1()) {
-                                        upaVar2.invalidate();
-                                        break;
-                                    }
-                                    break;
-                            }
-                        }
-                    });
-                    ofFloat3.start();
+                    tsaVar.A0 = (byte) 0;
+                    tsaVar.k1(1.0f, nraVarArr[0].F);
+                    tsaVar.W0();
+                    tsaVar.u1();
                 }
-            }
+                tsaVar.j1 = false;
+                tsaVar.B1 = false;
+                tsaVar.A1 = false;
+                tsaVar.setHeaderEnabled(true);
+                tsaVar.L0.setEnabled(true);
+                break;
         }
-        animatorSet.start();
-        return true;
     }
 }

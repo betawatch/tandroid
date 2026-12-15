@@ -18,9 +18,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class hf2 implements ov7 {
+public final class hf2 implements qv7 {
     public int E;
     public int F;
     public final ImageReceiver G;
@@ -60,8 +60,8 @@ public final class hf2 implements ov7 {
     public final int h0;
     public final long i0;
     public final long j0;
-    public final ayb k0;
-    public final yha l0;
+    public final cyb k0;
+    public final aia l0;
     public qm m0;
     public final Paint n;
     public os4 n0;
@@ -74,7 +74,7 @@ public final class hf2 implements ov7 {
     public StaticLayout x;
     public int y;
 
-    public hf2(int i, View view, long j, int i2, int i3, long j2, ayb aybVar) {
+    public hf2(int i, View view, long j, int i2, int i3, long j2, cyb cybVar) {
         Paint paint = new Paint(1);
         this.e = paint;
         TextPaint textPaint = new TextPaint(1);
@@ -96,9 +96,9 @@ public final class hf2 implements ov7 {
         this.g0 = i2;
         this.h0 = i3;
         this.i0 = j2;
-        this.Y = mj7.s1(i).v2(j);
-        this.k0 = aybVar;
-        this.l0 = new yha(aybVar);
+        this.Y = oj7.s1(i).v2(j);
+        this.k0 = cybVar;
+        this.l0 = new aia(cybVar);
         this.G = new ImageReceiver(view);
         paint.setStrokeWidth(bm.O(2.8f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -116,17 +116,17 @@ public final class hf2 implements ov7 {
         ArrayList W0;
         TLRPC.Dialog c;
         TLRPC.Dialog c2;
-        mj7 s1 = mj7.s1(k5.a(glc.t0).a);
+        oj7 s1 = oj7.s1(k5.a(ilc.t0).a);
         SparseArray sparseArray = s1.w;
         iArr[0] = 0;
         iArr[1] = i;
         iArr[2] = i2;
         if (i2 != 0) {
-            ri7 ri7Var = (ri7) s1.L0.get(i2);
-            if (ri7Var == null) {
+            ti7 ti7Var = (ti7) s1.L0.get(i2);
+            if (ti7Var == null) {
                 return null;
             }
-            W0 = ri7Var.k;
+            W0 = ti7Var.k;
         } else {
             W0 = s1.W0(i);
         }
@@ -142,7 +142,7 @@ public final class hf2 implements ov7 {
         }
         if (i2 != 0) {
             for (int i4 = 0; i4 < s1.I0.size(); i4++) {
-                int i5 = ((ri7) s1.I0.get(i4)).a;
+                int i5 = ((ti7) s1.I0.get(i4)).a;
                 if (i2 != i5 && (c2 = c(j, i, i5, false, iArr)) != null) {
                     iArr[0] = 1;
                     return c2;
@@ -187,7 +187,7 @@ public final class hf2 implements ov7 {
         int i;
         int i2;
         float f5;
-        yha yhaVar;
+        aia aiaVar;
         float f6;
         float f7;
         float f8;
@@ -214,7 +214,7 @@ public final class hf2 implements ov7 {
         TLRPC.TL_forumTopic tL_forumTopic;
         int u02;
         Canvas canvas2 = canvas;
-        ayb aybVar = this.k0;
+        cyb cybVar = this.k0;
         u03 u03Var2 = this.d0;
         RectF rectF3 = u03Var2.f;
         if (this.b0 != es1Var) {
@@ -230,14 +230,14 @@ public final class hf2 implements ov7 {
             return;
         }
         float f18 = f < 0.2f ? 5.0f * f * f2 : f2;
-        yha yhaVar2 = this.l0;
-        yhaVar2.c(this.c, es1Var.getMeasuredHeight(), 0.0f, es1Var.getMeasuredHeight() - M);
+        aia aiaVar2 = this.l0;
+        aiaVar2.c(this.c, es1Var.getMeasuredHeight(), 0.0f, es1Var.getMeasuredHeight() - M);
         try {
-            if (this.n0 != null && (tL_forumTopic = this.I) != null && tL_forumTopic.id == 1 && (u02 = eyb.u0(eyb.ld, aybVar)) != this.o0) {
+            if (this.n0 != null && (tL_forumTopic = this.I) != null && tL_forumTopic.id == 1 && (u02 = gyb.u0(gyb.ld, cybVar)) != this.o0) {
                 this.o0 = u02;
                 this.n0.a(u02);
             }
-            if (this.m0 == null || (u0 = eyb.u0(eyb.Tc, aybVar)) == this.p0) {
+            if (this.m0 == null || (u0 = gyb.u0(gyb.Tc, cybVar)) == this.p0) {
                 f3 = 0.2f;
                 f4 = 8.0f;
             } else {
@@ -249,12 +249,12 @@ public final class hf2 implements ov7 {
                     e = e;
                     f4 = 8.0f;
                     cg4.g(e, true);
-                    int u03 = eyb.u0(eyb.g1(aybVar) ? eyb.Ca : eyb.Tc, aybVar);
+                    int u03 = gyb.u0(gyb.g1(cybVar) ? gyb.Ca : gyb.Tc, cybVar);
                     textPaint = this.f;
                     textPaint.setColor(u03);
                     paint = this.e;
                     paint.setColor(u03);
-                    this.h.setColor(eyb.u0(eyb.Ge, aybVar));
+                    this.h.setColor(gyb.u0(gyb.Ge, cybVar));
                     int alpha2 = textPaint.getAlpha();
                     alpha = paint.getAlpha();
                     this.q0 = f18;
@@ -264,7 +264,7 @@ public final class hf2 implements ov7 {
                     }
                     i2 = alpha;
                     f5 = M;
-                    yhaVar = yhaVar2;
+                    aiaVar = aiaVar2;
                     boolean z2 = this.N;
                     if (f == 1.0f) {
                     }
@@ -284,7 +284,7 @@ public final class hf2 implements ov7 {
                     f10 = f8;
                     float M3 = (this.L * (bm.M(56.0f) + f21)) + ((1.0f - this.L) * (-bm.M(f4)));
                     RectF rectF4 = bm.P;
-                    yha yhaVar3 = yhaVar;
+                    aia aiaVar3 = aiaVar;
                     rectF4.set(f6 - max, f21, f6 + max, M3);
                     if (this.L > 0.0f) {
                     }
@@ -321,7 +321,7 @@ public final class hf2 implements ov7 {
                         float f23 = (r4 - this.y) / 2.0f;
                         rectF5.set(f23, M5, this.c - f23, this.s.getHeight() + M5);
                         rectF5.inset(-bm.M(f4), -bm.M(4.0f));
-                        canvas2.drawRoundRect(rectF5, bm.M(15.0f), bm.M(15.0f), yhaVar.b(f18, 1));
+                        canvas2.drawRoundRect(rectF5, bm.M(15.0f), bm.M(15.0f), aiaVar.b(f18, 1));
                         canvas2.save();
                         canvas2.translate((this.c - this.y) / 2.0f, M5);
                         this.s.draw(canvas2);
@@ -340,7 +340,7 @@ public final class hf2 implements ov7 {
                         float f26 = f13;
                         imageReceiver.i0(f6 - f25, f24, f26, f26);
                         if (this.Y) {
-                            ((i96) ((lp2) imageReceiver.t()).b).i = f;
+                            ((k96) ((lp2) imageReceiver.t()).b).i = f;
                         }
                         if (this.L > 0.0f) {
                         }
@@ -355,12 +355,12 @@ public final class hf2 implements ov7 {
                 } catch (Exception e2) {
                     e = e2;
                     cg4.g(e, true);
-                    int u032 = eyb.u0(eyb.g1(aybVar) ? eyb.Ca : eyb.Tc, aybVar);
+                    int u032 = gyb.u0(gyb.g1(cybVar) ? gyb.Ca : gyb.Tc, cybVar);
                     textPaint = this.f;
                     textPaint.setColor(u032);
                     paint = this.e;
                     paint.setColor(u032);
-                    this.h.setColor(eyb.u0(eyb.Ge, aybVar));
+                    this.h.setColor(gyb.u0(gyb.Ge, cybVar));
                     int alpha22 = textPaint.getAlpha();
                     alpha = paint.getAlpha();
                     this.q0 = f18;
@@ -370,7 +370,7 @@ public final class hf2 implements ov7 {
                     }
                     i2 = alpha;
                     f5 = M;
-                    yhaVar = yhaVar2;
+                    aiaVar = aiaVar2;
                     boolean z22 = this.N;
                     if (f == 1.0f) {
                     }
@@ -390,7 +390,7 @@ public final class hf2 implements ov7 {
                     f10 = f8;
                     float M32 = (this.L * (bm.M(56.0f) + f212)) + ((1.0f - this.L) * (-bm.M(f4)));
                     RectF rectF42 = bm.P;
-                    yha yhaVar32 = yhaVar;
+                    aia aiaVar32 = aiaVar;
                     rectF42.set(f6 - max3, f212, f6 + max3, M32);
                     if (this.L > 0.0f) {
                     }
@@ -432,12 +432,12 @@ public final class hf2 implements ov7 {
             e = e3;
             f3 = 0.2f;
         }
-        int u0322 = eyb.u0(eyb.g1(aybVar) ? eyb.Ca : eyb.Tc, aybVar);
+        int u0322 = gyb.u0(gyb.g1(cybVar) ? gyb.Ca : gyb.Tc, cybVar);
         textPaint = this.f;
         textPaint.setColor(u0322);
         paint = this.e;
         paint.setColor(u0322);
-        this.h.setColor(eyb.u0(eyb.Ge, aybVar));
+        this.h.setColor(gyb.u0(gyb.Ge, cybVar));
         int alpha222 = textPaint.getAlpha();
         alpha = paint.getAlpha();
         this.q0 = f18;
@@ -446,9 +446,9 @@ public final class hf2 implements ov7 {
         if ((f >= 1.0f || this.R >= 1.0f) && (f >= 1.0f || this.R != 1.0f)) {
             i2 = alpha;
             f5 = M;
-            yhaVar = yhaVar2;
+            aiaVar = aiaVar2;
         } else {
-            yhaVar = yhaVar2;
+            aiaVar = aiaVar2;
             long currentTimeMillis = System.currentTimeMillis();
             i2 = alpha;
             f5 = M;
@@ -487,7 +487,7 @@ public final class hf2 implements ov7 {
             f10 = f8;
             float M322 = (this.L * (bm.M(56.0f) + f2122)) + ((1.0f - this.L) * (-bm.M(f4)));
             RectF rectF422 = bm.P;
-            yha yhaVar322 = yhaVar;
+            aia aiaVar322 = aiaVar;
             rectF422.set(f6 - max32, f2122, f6 + max32, M322);
             if (this.L > 0.0f || this.S) {
                 f11 = 1.0f;
@@ -528,17 +528,17 @@ public final class hf2 implements ov7 {
                 this.r.rQuadTo(width, 0.0f, width, f28);
                 this.r.rLineTo(0.0f, -(height - f29));
                 this.r.close();
-                yhaVar = yhaVar322;
-                canvas2.drawPath(this.r, yhaVar.b(this.q0, 1));
+                aiaVar = aiaVar322;
+                canvas2.drawPath(this.r, aiaVar.b(this.q0, 1));
             } else {
                 i3 = alpha222;
                 f12 = f2122;
                 u03Var = u03Var2;
                 rectF = rectF3;
                 f13 = f2022;
-                yhaVar = yhaVar322;
+                aiaVar = aiaVar322;
                 float f35 = this.d;
-                canvas2.drawRoundRect(rectF422, f35, f35, yhaVar.b(this.q0 * f11, 1));
+                canvas2.drawRoundRect(rectF422, f35, f35, aiaVar.b(this.q0 * f11, 1));
             }
             float z322 = jo4.z(1.0f, f, bm.M(f4), f12 + bm.M(24.0f)) - (bm.M(36.0f) * this.L);
             canvas2.save();
@@ -627,7 +627,7 @@ public final class hf2 implements ov7 {
             float f232 = (r4 - this.y) / 2.0f;
             rectF52.set(f232, M52, this.c - f232, this.s.getHeight() + M52);
             rectF52.inset(-bm.M(f4), -bm.M(4.0f));
-            canvas2.drawRoundRect(rectF52, bm.M(15.0f), bm.M(15.0f), yhaVar.b(f18, 1));
+            canvas2.drawRoundRect(rectF52, bm.M(15.0f), bm.M(15.0f), aiaVar.b(f18, 1));
             canvas2.save();
             canvas2.translate((this.c - this.y) / 2.0f, M52);
             this.s.draw(canvas2);
@@ -645,15 +645,15 @@ public final class hf2 implements ov7 {
             imageReceiver.q0((int) f252);
             float f262 = f13;
             imageReceiver.i0(f6 - f252, f242, f262, f262);
-            if (this.Y && imageReceiver.t() != null && (imageReceiver.t() instanceof lp2) && (((lp2) imageReceiver.t()).b instanceof i96)) {
-                ((i96) ((lp2) imageReceiver.t()).b).i = f;
+            if (this.Y && imageReceiver.t() != null && (imageReceiver.t() instanceof lp2) && (((lp2) imageReceiver.t()).b instanceof k96)) {
+                ((k96) ((lp2) imageReceiver.t()).b).i = f;
             }
             if (this.L > 0.0f || !this.c0) {
                 imageReceiver.h(canvas2, null);
             } else {
                 float f44 = imageReceiver.L0;
                 float f45 = imageReceiver.M0;
-                canvas2.saveLayerAlpha(f44, f45, imageReceiver.N0 + f44, imageReceiver.O0 + f45, sv7.d4, 31);
+                canvas2.saveLayerAlpha(f44, f45, imageReceiver.N0 + f44, imageReceiver.O0 + f45, uv7.d4, 31);
                 imageReceiver.h(canvas2, null);
                 float f46 = this.L;
                 u03 u03Var3 = u03Var;
@@ -708,7 +708,7 @@ public final class hf2 implements ov7 {
                 u03Var3.e(u03Var3.r);
                 canvas2.scale(f52, f52, (u03Var3.r / 2.0f) + u03Var3.z + bm.M(12.0f) + f6, (f242 - bm.M(f16)) + bm.M(f17));
                 canvas2.translate(f6 + bm.M(12.0f), f242 - bm.M(f16));
-                u03Var3.d = yhaVar.b(f18, 1);
+                u03Var3.d = aiaVar.b(f18, 1);
                 u03Var3.a(canvas2);
                 canvas2.restore();
             }
@@ -719,14 +719,14 @@ public final class hf2 implements ov7 {
     }
 
     public final void b(Canvas canvas, int i, int i2) {
-        int i3 = eyb.Gl;
-        ayb aybVar = this.k0;
-        int u0 = eyb.u0(i3, aybVar);
+        int i3 = gyb.Gl;
+        cyb cybVar = this.k0;
+        int u0 = gyb.u0(i3, cybVar);
         TextPaint textPaint = this.h;
         textPaint.setColor(u0);
-        Paint c = aybVar != null ? aybVar.c("paintChatComposeBackground") : null;
+        Paint c = cybVar != null ? cybVar.c("paintChatComposeBackground") : null;
         if (c == null) {
-            c = eyb.U0("paintChatComposeBackground");
+            c = gyb.U0("paintChatComposeBackground");
         }
         int alpha = c.getAlpha();
         int alpha2 = textPaint.getAlpha();
@@ -992,10 +992,10 @@ public final class hf2 implements ov7 {
         this.K.start();
     }
 
-    @Override // ov7
+    @Override // qv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TLRPC.Dialog dialog;
-        if (this.a0 == 0 || (dialog = (TLRPC.Dialog) mj7.s1(this.f0).T.f(this.a0)) == null) {
+        if (this.a0 == 0 || (dialog = (TLRPC.Dialog) oj7.s1(this.f0).T.f(this.a0)) == null) {
             return;
         }
         int i3 = dialog.unread_count;
@@ -1027,15 +1027,15 @@ public final class hf2 implements ov7 {
         this.b = iArr[2];
         this.S = false;
         int i3 = this.f0;
-        TLRPC.Chat M0 = mj7.s1(i3).M0(Long.valueOf(-c.id));
+        TLRPC.Chat M0 = oj7.s1(i3).M0(Long.valueOf(-c.id));
         this.H = M0;
         if (M0 == null) {
-            this.H = mj7.s1(i3).M0(Long.valueOf(c.id));
+            this.H = oj7.s1(i3).M0(Long.valueOf(c.id));
         }
-        ad0 ad0Var = new ad0((ayb) null);
+        ad0 ad0Var = new ad0((cyb) null);
         ad0Var.p(this.H);
-        this.G.d0(tt5.a(1, this.H), "50_50", ad0Var, null, glc.h(0).f(), 0);
-        mj7.s1(i3).r0(c.id, 0, null);
+        this.G.d0(vt5.a(1, this.H), "50_50", ad0Var, null, ilc.h(0).f(), 0);
+        oj7.s1(i3).r0(c.id, 0, null);
         int i4 = c.unread_count;
         this.d0.c(i4, false);
         this.c0 = i4 > 0;
@@ -1053,12 +1053,12 @@ public final class hf2 implements ov7 {
         this.b = iArr[2];
         this.S = false;
         this.H = chat;
-        ad0 ad0Var = new ad0((ayb) null);
+        ad0 ad0Var = new ad0((cyb) null);
         ad0Var.p(this.H);
-        this.G.d0(tt5.a(1, this.H), "50_50", ad0Var, null, glc.h(0).f(), 0);
+        this.G.d0(vt5.a(1, this.H), "50_50", ad0Var, null, ilc.h(0).f(), 0);
         int i = this.f0;
-        mj7.s1(i).r0(-chat.id, 0, null);
-        TLRPC.Dialog S0 = mj7.s1(i).S0(-chat.id);
+        oj7.s1(i).r0(-chat.id, 0, null);
+        TLRPC.Dialog S0 = oj7.s1(i).S0(-chat.id);
         int i2 = S0 == null ? 0 : S0.unread_count;
         this.d0.c(i2, false);
         this.c0 = i2 > 0;
@@ -1082,7 +1082,7 @@ public final class hf2 implements ov7 {
         imageReceiver.f();
         long j = -this.j0;
         int i = this.f0;
-        ArrayList l = mj7.s1(i).j4.l(j);
+        ArrayList l = oj7.s1(i).j4.l(j);
         if (l == null || l.size() <= 1) {
             tL_forumTopic = null;
         } else {
@@ -1102,7 +1102,7 @@ public final class hf2 implements ov7 {
         this.S = false;
         this.I = tL_forumTopic;
         int i3 = tL_forumTopic.id;
-        ayb aybVar = this.k0;
+        cyb cybVar = this.k0;
         if (i3 == 1) {
             es1 es1Var3 = this.b0;
             if (es1Var3 != null && (qmVar2 = this.m0) != null) {
@@ -1110,10 +1110,10 @@ public final class hf2 implements ov7 {
             }
             this.m0 = null;
             Context context = this.U.getContext();
-            int i4 = eyb.ld;
-            os4 c = ps4.c(context, 1.0f, eyb.u0(i4, aybVar), true);
+            int i4 = gyb.ld;
+            os4 c = ps4.c(context, 1.0f, gyb.u0(i4, cybVar), true);
             this.n0 = c != null ? c : null;
-            this.o0 = eyb.u0(i4, aybVar);
+            this.o0 = gyb.u0(i4, cybVar);
             imageReceiver.g0(c);
         } else if (tL_forumTopic.icon_emoji_id != 0) {
             qm qmVar3 = this.m0;
@@ -1124,7 +1124,7 @@ public final class hf2 implements ov7 {
                 }
                 qm qmVar5 = new qm(22, i, tL_forumTopic.icon_emoji_id);
                 this.m0 = qmVar5;
-                int u0 = eyb.u0(eyb.Tc, aybVar);
+                int u0 = gyb.u0(gyb.Tc, cybVar);
                 this.p0 = u0;
                 qmVar5.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
             }

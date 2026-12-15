@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.MotionEvent;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class f34 extends ImageView {
     public final /* synthetic */ p54 a;
@@ -23,7 +23,7 @@ public final class f34 extends ImageView {
         if (action == 0) {
             p54Var.Q1 = true;
             p54Var.R1 = false;
-            bm.g3(new f33((Object) p54Var, sv7.U5, (byte) 6), 350L);
+            bm.g3(new f33((Object) p54Var, uv7.U5, (byte) 6), 350L);
         } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
             p54Var.Q1 = false;
             if (!p54Var.R1 && (q44Var = p54Var.u1) != null && q44Var.l()) {

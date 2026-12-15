@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class qs3 implements a69 {
+public final class qs3 implements c69 {
     public static final Object c = new Object();
-    public volatile a69 a;
+    public volatile c69 a;
     public volatile Object b;
 
-    public static a69 a(a69 a69Var) {
-        if (a69Var instanceof qs3) {
-            return a69Var;
+    public static c69 a(c69 c69Var) {
+        if (c69Var instanceof qs3) {
+            return c69Var;
         }
         qs3 qs3Var = new qs3();
         qs3Var.b = c;
-        qs3Var.a = a69Var;
+        qs3Var.a = c69Var;
         return qs3Var;
     }
 
-    @Override // a69
+    @Override // c69
     public final Object get() {
         Object obj;
         Object obj2 = this.b;

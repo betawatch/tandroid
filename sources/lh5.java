@@ -1,23 +1,36 @@
 // default package
 
-import org.webrtc.RendererCommon;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class lh5 implements RendererCommon.RendererEvents {
-    public final /* synthetic */ mh5 a;
+public final /* synthetic */ class lh5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mh5 b;
 
-    public lh5(mh5 mh5Var) {
-        this.a = mh5Var;
+    public /* synthetic */ lh5(mh5 mh5Var, byte b) {
+        this.a = b;
+        this.b = mh5Var;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        bm.f3(new xb5(this.a, (byte) 8));
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        bm.f3(new xb5(this.a, (byte) 8));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        mh5 mh5Var = this.b;
+        switch (b) {
+            case 0:
+                int width = mh5Var.getWidth();
+                int height = mh5Var.getHeight();
+                if (mh5Var.w && !mh5Var.y && width > 0 && height > 0 && !mh5Var.a.isEmpty() && mh5Var.F > 0.0f && mh5Var.b() && Math.abs(Math.log((width / height) / mh5Var.F)) > 0.06d) {
+                    mh5Var.f(true);
+                    break;
+                }
+                break;
+            default:
+                if (mh5Var.y) {
+                    mh5Var.g();
+                    mh5Var.post(new lh5(mh5Var, (byte) 0));
+                    break;
+                }
+                break;
+        }
     }
 }

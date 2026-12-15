@@ -1,86 +1,106 @@
 // default package
 
-import android.app.Activity;
-import android.app.Fragment;
+import android.app.ActivityManager;
+import android.app.Application;
+import android.content.Context;
 import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
+import android.os.Process;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class kx8 extends s54 {
-    final /* synthetic */ mx8 this$0;
+public final class kx8 {
+    public static final kx8 a = new kx8();
 
-    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-    public static final class a extends s54 {
-        final /* synthetic */ mx8 this$0;
-
-        public a(mx8 mx8Var) {
-            this.this$0 = mx8Var;
+    public static ArrayList a(Context context) {
+        List<ActivityManager.RunningAppProcessInfo> list;
+        context.getClass();
+        int i = context.getApplicationInfo().uid;
+        String str = context.getApplicationInfo().processName;
+        Object systemService = context.getSystemService("activity");
+        ActivityManager activityManager = systemService instanceof ActivityManager ? (ActivityManager) systemService : null;
+        if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
+            list = y54.a;
         }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            this.this$0.a();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            mx8 mx8Var = this.this$0;
-            int i = mx8Var.a + 1;
-            mx8Var.a = i;
-            if (i == 1 && mx8Var.d) {
-                mx8Var.f.e(o96.ON_START);
-                mx8Var.d = false;
+        ArrayList arrayList = new ArrayList();
+        for (Object obj : list) {
+            if (obj != null) {
+                arrayList.add(obj);
             }
         }
-    }
-
-    public kx8(mx8 mx8Var) {
-        this.this$0 = mx8Var;
-    }
-
-    @Override // s54, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        if (Build.VERSION.SDK_INT < 29) {
-            int i = sk9.b;
-            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
-            findFragmentByTag.getClass();
-            ((sk9) findFragmentByTag).a = this.this$0.n;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            if (((ActivityManager.RunningAppProcessInfo) obj2).uid == i) {
+                arrayList2.add(obj2);
+            }
         }
-    }
-
-    @Override // s54, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-        mx8 mx8Var = this.this$0;
-        int i = mx8Var.b - 1;
-        mx8Var.b = i;
-        if (i == 0) {
-            Handler handler = mx8Var.e;
-            handler.getClass();
-            handler.postDelayed(mx8Var.h, 700L);
+        ArrayList arrayList3 = new ArrayList(go2.c(arrayList2, 10));
+        int size2 = arrayList2.size();
+        while (i2 < size2) {
+            Object obj3 = arrayList2.get(i2);
+            i2++;
+            ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
+            mk5 mk5Var = new mk5();
+            String str2 = runningAppProcessInfo.processName;
+            if (str2 == null) {
+                bbd.f("Null processName");
+                return null;
+            }
+            mk5Var.e = str2;
+            mk5Var.a = runningAppProcessInfo.pid;
+            byte b = (byte) (mk5Var.d | 1);
+            mk5Var.b = runningAppProcessInfo.importance;
+            mk5Var.d = (byte) (b | 2);
+            mk5Var.c = gy5.a(str2, str);
+            mk5Var.d = (byte) (mk5Var.d | 4);
+            arrayList3.add(mk5Var.a());
         }
+        return arrayList3;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPreCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        jx8.a(activity, new a(this.this$0));
-    }
-
-    @Override // s54, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
-        mx8 mx8Var = this.this$0;
-        int i = mx8Var.a - 1;
-        mx8Var.a = i;
-        if (i == 0 && mx8Var.c) {
-            mx8Var.f.e(o96.ON_STOP);
-            mx8Var.d = true;
+    public final h23 b(Context context) {
+        Object obj;
+        String str;
+        context.getClass();
+        int myPid = Process.myPid();
+        ArrayList a2 = a(context);
+        int size = a2.size();
+        int i = 0;
+        while (true) {
+            if (i >= size) {
+                obj = null;
+                break;
+            }
+            obj = a2.get(i);
+            i++;
+            if (((ma0) ((h23) obj)).b == myPid) {
+                break;
+            }
         }
+        h23 h23Var = (h23) obj;
+        if (h23Var != null) {
+            return h23Var;
+        }
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 > 33) {
+            str = Process.myProcessName();
+            str.getClass();
+        } else if (i2 < 28 || (str = Application.getProcessName()) == null) {
+            str = "";
+        }
+        mk5 mk5Var = new mk5();
+        mk5Var.e = str;
+        mk5Var.a = myPid;
+        byte b = (byte) (mk5Var.d | 1);
+        mk5Var.b = 0;
+        mk5Var.c = false;
+        mk5Var.d = (byte) (((byte) (b | 2)) | 4);
+        return mk5Var.a();
     }
 }

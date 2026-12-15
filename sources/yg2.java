@@ -13,10 +13,10 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yg2 implements Runnable {
-    public final /* synthetic */ byte a = 4;
+    public final /* synthetic */ byte a = 1;
     public final /* synthetic */ Object b;
     public final /* synthetic */ long c;
     public final /* synthetic */ boolean d;
@@ -44,14 +44,14 @@ public final /* synthetic */ class yg2 implements Runnable {
         TLRPC.UserFull userFull;
         String str;
         Exception exc;
-        z85 z85Var;
-        p95 s;
+        b95 b95Var;
+        r95 s;
         TLRPC.WallPaper wallPaper = null;
         r3 = null;
         SQLiteCursor sQLiteCursor = null;
         r3 = null;
         r3 = null;
-        z85 z85Var2 = null;
+        b95 b95Var2 = null;
         switch (this.a) {
             case 0:
                 hh2 hh2Var = (hh2) this.e;
@@ -63,10 +63,10 @@ public final /* synthetic */ class yg2 implements Runnable {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
                     int i = hh2Var.currentAccount;
                     if (j >= 0) {
-                        userFull = mj7.s1(i).Y1(j);
+                        userFull = oj7.s1(i).Y1(j);
                         N0 = null;
                     } else {
-                        N0 = mj7.s1(i).N0(-j);
+                        N0 = oj7.s1(i).N0(-j);
                         userFull = null;
                     }
                     if (userFull != null) {
@@ -92,14 +92,14 @@ public final /* synthetic */ class yg2 implements Runnable {
                                             userFull.flags |= 16777216;
                                             hh2Var.p(j, wallPaper2);
                                             hh2Var.getMessagesStorage().p2(userFull, false);
-                                            sv7.f(hh2Var.currentAccount).k(70, Long.valueOf(j), userFull);
+                                            uv7.f(hh2Var.currentAccount).k(70, Long.valueOf(j), userFull);
                                         } else if (N0 != null) {
                                             TLRPC.WallPaper wallPaper3 = tL_messageActionSetChatWallPaper.wallpaper;
                                             N0.wallpaper = wallPaper3;
                                             N0.flags2 |= 128;
                                             hh2Var.p(j, wallPaper3);
                                             hh2Var.getMessagesStorage().S1(N0, false);
-                                            sv7 f = sv7.f(hh2Var.currentAccount);
+                                            uv7 f = uv7.f(hh2Var.currentAccount);
                                             Boolean bool = Boolean.FALSE;
                                             f.k(33, N0, 0, bool, bool);
                                         }
@@ -109,8 +109,8 @@ public final /* synthetic */ class yg2 implements Runnable {
                             i2++;
                         }
                     }
-                    mj7.s1(hh2Var.currentAccount).Y3(updates.updates, updates.users, updates.chats, false, updates.date);
-                    sv7.f(hh2Var.currentAccount).k(sv7.z5, new Object[0]);
+                    oj7.s1(hh2Var.currentAccount).Y3(updates.updates, updates.users, updates.chats, false, updates.date);
+                    uv7.f(hh2Var.currentAccount).k(uv7.z5, new Object[0]);
                     return;
                 }
                 return;
@@ -123,14 +123,14 @@ public final /* synthetic */ class yg2 implements Runnable {
                 boolean z2 = this.d;
                 TLRPC.Document document = (TLRPC.Document) this.f;
                 Runnable runnable = (Runnable) this.b;
-                HashSet hashSet = mj7.s1(p30Var.a).G1().b;
+                HashSet hashSet = oj7.s1(p30Var.a).G1().b;
                 if (z2) {
                     hashSet.add(Long.valueOf(j2));
                 } else {
                     hashSet.remove(Long.valueOf(j2));
                 }
-                long e = glc.h(p30Var.a).e();
-                TLRPC.UserFull Y1 = mj7.s1(p30Var.a).Y1(e);
+                long e = ilc.h(p30Var.a).e();
+                TLRPC.UserFull Y1 = oj7.s1(p30Var.a).Y1(e);
                 if (Y1 != null) {
                     if (z2) {
                         Y1.flags2 |= TLObject.FLAG_21;
@@ -142,71 +142,71 @@ public final /* synthetic */ class yg2 implements Runnable {
                             Y1.saved_music = null;
                         }
                     }
-                    am7.a0(p30Var.a).p2(Y1, true);
-                    sv7.f(p30Var.a).k(sv7.Z3, Long.valueOf(e));
+                    cm7.a0(p30Var.a).p2(Y1, true);
+                    uv7.f(p30Var.a).k(uv7.Z3, Long.valueOf(e));
                 }
                 runnable.run();
                 return;
             case 3:
-                q95 q95Var = (q95) this.e;
+                s95 s95Var = (s95) this.e;
                 long j3 = this.c;
                 String str3 = (String) this.b;
                 boolean z3 = this.d;
-                zmc zmcVar = (zmc) this.f;
+                cnc cncVar = (cnc) this.f;
                 try {
-                    q95Var.f = null;
-                    Object obj = q95.g;
+                    s95Var.f = null;
+                    Object obj = s95.g;
                     synchronized (obj) {
-                        q95Var.c(j3);
-                        s = q95Var.s();
+                        s95Var.c(j3);
+                        s = s95Var.s();
                     }
                     if (((LinkedHashMap) s.e).containsKey(str3)) {
-                        z85Var = q95Var.h(s, str3, j3);
+                        b95Var = s95Var.h(s, str3, j3);
                         try {
                             synchronized (obj) {
-                                q95Var.c(j3);
+                                s95Var.c(j3);
                                 if (z3) {
                                     try {
-                                        s.a = ConnectionsManager.getInstance(q95Var.b).getCurrentTime();
-                                        if (q95Var.d.exists()) {
-                                            q95Var.w(s, new LinkedHashMap());
+                                        s.a = ConnectionsManager.getInstance(s95Var.b).getCurrentTime();
+                                        if (s95Var.d.exists()) {
+                                            s95Var.w(s, new LinkedHashMap());
                                         } else {
-                                            if (!q95Var.r().edit().putInt("lastUsageDate", s.a).commit()) {
+                                            if (!s95Var.r().edit().putInt("lastUsageDate", s.a).commit()) {
                                                 throw new IOException("usage write");
                                             }
                                             bm.f3(new fp3((byte) 10));
                                         }
                                     } catch (Exception e2) {
-                                        q95Var.m(e2);
+                                        s95Var.m(e2);
                                     }
                                 }
                             }
-                            z85Var2 = z85Var;
+                            b95Var2 = b95Var;
                         } catch (Exception e3) {
                             exc = e3;
-                            q95Var.m(exc);
-                            if (z85Var != null) {
-                                z85Var.close();
+                            s95Var.m(exc);
+                            if (b95Var != null) {
+                                b95Var.close();
                             }
-                            bm.f3(new sg7(q95Var, z85Var2, zmcVar, j3));
+                            bm.f3(new ug7(s95Var, b95Var2, cncVar, j3));
                             return;
                         }
                     }
                 } catch (Exception e4) {
                     exc = e4;
-                    z85Var = null;
+                    b95Var = null;
                 }
-                bm.f3(new sg7(q95Var, z85Var2, zmcVar, j3));
+                bm.f3(new ug7(s95Var, b95Var2, cncVar, j3));
                 return;
             default:
-                am7 am7Var = (am7) this.e;
+                cm7 cm7Var = (cm7) this.e;
                 boolean z4 = this.d;
                 long j4 = this.c;
                 Integer[] numArr = (Integer[]) this.f;
                 CountDownLatch countDownLatch = (CountDownLatch) this.b;
                 try {
                     try {
-                        SQLiteDatabase sQLiteDatabase = am7Var.b;
+                        SQLiteDatabase sQLiteDatabase = cm7Var.b;
                         if (z4) {
                             sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT outbox_max FROM dialogs WHERE did = " + j4, new Object[0]);
                             if (sQLiteCursor.next()) {
@@ -227,7 +227,7 @@ public final /* synthetic */ class yg2 implements Runnable {
                     } finally {
                     }
                 } catch (Exception e5) {
-                    am7Var.p(e5, true);
+                    cm7Var.p(e5, true);
                     break;
                 }
                 sQLiteCursor.dispose();
@@ -244,16 +244,16 @@ public final /* synthetic */ class yg2 implements Runnable {
         this.b = str;
     }
 
-    public /* synthetic */ yg2(q95 q95Var, long j, String str, boolean z, zmc zmcVar) {
-        this.e = q95Var;
+    public /* synthetic */ yg2(s95 s95Var, long j, String str, boolean z, cnc cncVar) {
+        this.e = s95Var;
         this.c = j;
         this.b = str;
         this.d = z;
-        this.f = zmcVar;
+        this.f = cncVar;
     }
 
-    public /* synthetic */ yg2(am7 am7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
-        this.e = am7Var;
+    public /* synthetic */ yg2(cm7 cm7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
+        this.e = cm7Var;
         this.d = z;
         this.c = j;
         this.f = numArr;

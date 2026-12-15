@@ -2,7 +2,7 @@
 
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class lv2 {
     public static final String f;
@@ -18,7 +18,7 @@ public final class lv2 {
     public final Bundle e;
 
     static {
-        String str = pmc.a;
+        String str = smc.a;
         f = "0";
         g = "1";
         h = "2";
@@ -41,7 +41,7 @@ public final class lv2 {
         String string = bundle.getString(g);
         string.getClass();
         String str = h;
-        m7f.f(bundle.containsKey(str));
+        o7f.f(bundle.containsKey(str));
         int i4 = bundle.getInt(str);
         Bundle bundle2 = bundle.getBundle(i);
         int i5 = bundle.getInt(k, 0);

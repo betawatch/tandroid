@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qd1 implements rhb, wd1 {
+public final /* synthetic */ class qd1 implements thb, wd1 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ sd1 b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class qd1 implements rhb, wd1 {
         this.b = sd1Var;
     }
 
-    @Override // rhb
+    @Override // thb
     public final long get() {
         byte b = this.a;
         return this.b.D();

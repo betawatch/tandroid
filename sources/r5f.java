@@ -1,51 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class r5f extends vhe {
-    private static final r5f zzb;
-    private int zzd;
-    private xye zze;
-    private long zzf;
-
-    static {
-        r5f r5fVar = new r5f();
-        zzb = r5fVar;
-        vhe.k(r5f.class, r5fVar);
+public abstract class r5f {
+    public static int a(nf1 nf1Var, int i, int i2, int i3) {
+        o7f.f(Math.max(Math.max(i, i2), i3) <= 31);
+        int i4 = (1 << i) - 1;
+        int i5 = (1 << i2) - 1;
+        g1f.a(g1f.a(i4, i5), 1 << i3);
+        if (nf1Var.b() < i) {
+            return -1;
+        }
+        int f = nf1Var.f(i);
+        if (f == i4) {
+            if (nf1Var.b() < i2) {
+                return -1;
+            }
+            int f2 = nf1Var.f(i2);
+            f += f2;
+            if (f2 == i5) {
+                if (nf1Var.b() < i3) {
+                    return -1;
+                }
+                return nf1Var.f(i3) + f;
+            }
+        }
+        return f;
     }
 
-    public static /* synthetic */ void n(r5f r5fVar, xye xyeVar) {
-        r5fVar.zze = xyeVar;
-        r5fVar.zzd |= 1;
+    public static void b(nf1 nf1Var) {
+        nf1Var.n(3);
+        nf1Var.n(8);
+        boolean e = nf1Var.e();
+        boolean e2 = nf1Var.e();
+        if (e) {
+            nf1Var.n(5);
+        }
+        if (e2) {
+            nf1Var.n(6);
+        }
     }
 
-    public static /* synthetic */ void o(r5f r5fVar, long j) {
-        r5fVar.zzd |= 2;
-        r5fVar.zzf = j;
-    }
-
-    public static g5f p() {
-        return (g5f) zzb.f();
-    }
-
-    @Override // vhe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static void c(nf1 nf1Var) {
+        int i;
+        int f;
+        int f2 = nf1Var.f(2);
+        int i2 = 6;
+        if (f2 == 0) {
+            nf1Var.n(6);
+            return;
         }
-        if (i2 == 2) {
-            return new nqe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        int i3 = 5;
+        int a = a(nf1Var, 5, 8, 16) + 1;
+        if (f2 == 1) {
+            nf1Var.n(a * 7);
+            return;
         }
-        if (i2 == 3) {
-            return new r5f();
+        if (f2 == 2) {
+            if (nf1Var.e()) {
+                i2 = 8;
+                i = 1;
+                i3 = 7;
+            } else {
+                i = 5;
+            }
+            int i4 = 0;
+            while (i4 < a) {
+                if (nf1Var.e()) {
+                    nf1Var.n(7);
+                    f = 0;
+                } else {
+                    if (nf1Var.f(2) == 3 && nf1Var.f(i3) * i != 0) {
+                        nf1Var.m();
+                    }
+                    f = nf1Var.f(i2) * i;
+                    if (f != 0 && f != 180) {
+                        nf1Var.m();
+                    }
+                    nf1Var.m();
+                }
+                if (f != 0 && f != 180 && nf1Var.e()) {
+                    i4++;
+                }
+                i4++;
+            }
         }
-        if (i2 == 4) {
-            return new g5f(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
     }
 }

@@ -4,7 +4,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class wt2 extends h2 {
     public static final /* synthetic */ yl4 f;
@@ -19,10 +19,10 @@ public final class wt2 extends h2 {
     @Override // h2, z1
     public final void _parseDetails(ByteBuffer byteBuffer) {
         f(byteBuffer);
-        int a = p6e.a(i1f.g(byteBuffer));
+        int a = r6e.a(k1f.g(byteBuffer));
         this.e = new ArrayList(a);
         for (int i = 0; i < a; i++) {
-            this.e.add(new vt2(p6e.a(i1f.g(byteBuffer)), byteBuffer.getInt()));
+            this.e.add(new vt2(r6e.a(k1f.g(byteBuffer)), byteBuffer.getInt()));
         }
     }
 

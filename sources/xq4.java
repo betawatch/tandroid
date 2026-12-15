@@ -2,17 +2,17 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class xq4 implements lq4 {
     public final /* synthetic */ byte a = 1;
     public final Object b;
     public final Object c;
-    public final dqb d;
+    public final fqb d;
 
     public xq4(lq4 lq4Var, d03 d03Var) {
         this.b = d03Var;
-        this.c = gtd.b(d03Var);
+        this.c = itd.b(d03Var);
         this.d = new uj1(lq4Var, null, (byte) 8);
     }
 
@@ -33,9 +33,9 @@ public final class xq4 implements lq4 {
         Object obj2;
         int i;
         byte b = this.a;
-        ojc ojcVar = ojc.a;
+        qjc qjcVar = qjc.a;
         m03 m03Var = m03.a;
-        dqb dqbVar = this.d;
+        fqb fqbVar = this.d;
         Object obj3 = this.c;
         Object obj4 = this.b;
         switch (b) {
@@ -52,39 +52,39 @@ public final class xq4 implements lq4 {
                                 if (i == 2) {
                                     obj = wq4Var.b;
                                     this = wq4Var.a;
-                                    c9f.b(obj2);
+                                    e9f.b(obj2);
                                 } else if (i != 3) {
-                                    trb.b("call to 'resume' before 'invoke' with coroutine");
+                                    vrb.b("call to 'resume' before 'invoke' with coroutine");
                                     return null;
                                 }
                             }
-                            c9f.b(obj2);
-                            return ojcVar;
+                            e9f.b(obj2);
+                            return qjcVar;
                         }
-                        c9f.b(obj2);
-                        if (!((mh9) obj4).a) {
+                        e9f.b(obj2);
+                        if (!((oh9) obj4).a) {
                             wq4Var.a = this;
                             wq4Var.b = obj;
                             wq4Var.e = 2;
-                            obj2 = ((ra3) dqbVar).invoke(obj, wq4Var);
+                            obj2 = ((ra3) fqbVar).invoke(obj, wq4Var);
                             break;
                         } else {
                             wq4Var.e = 1;
                             if (((lq4) obj3).c(obj, wq4Var) != m03Var) {
-                                return ojcVar;
+                                return qjcVar;
                             }
                         }
                         return m03Var;
                         if (!((Boolean) obj2).booleanValue()) {
-                            return ojcVar;
+                            return qjcVar;
                         }
-                        ((mh9) this.b).a = true;
+                        ((oh9) this.b).a = true;
                         lq4 lq4Var = (lq4) this.c;
                         wq4Var.a = null;
                         wq4Var.b = null;
                         wq4Var.e = 3;
                         if (lq4Var.c(obj, wq4Var) != m03Var) {
-                            return ojcVar;
+                            return qjcVar;
                         }
                         return m03Var;
                     }
@@ -97,13 +97,13 @@ public final class xq4 implements lq4 {
                 if (!((Boolean) obj2).booleanValue()) {
                 }
             default:
-                Object a = w6e.a((d03) obj4, obj, obj3, (uj1) dqbVar, qz2Var);
-                return a == m03Var ? a : ojcVar;
+                Object a = y6e.a((d03) obj4, obj, obj3, (uj1) fqbVar, qz2Var);
+                return a == m03Var ? a : qjcVar;
         }
     }
 
-    public xq4(mh9 mh9Var, lq4 lq4Var, ra3 ra3Var) {
-        this.b = mh9Var;
+    public xq4(oh9 oh9Var, lq4 lq4Var, ra3 ra3Var) {
+        this.b = oh9Var;
         this.c = lq4Var;
         this.d = ra3Var;
     }

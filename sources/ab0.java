@@ -3,7 +3,7 @@
 import java.util.Arrays;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ab0 {
     public final String a;
@@ -47,7 +47,7 @@ public final class ab0 {
         za0 za0Var = new za0();
         String str = this.a;
         if (str == null) {
-            zad.f("Null transportName");
+            bbd.f("Null transportName");
             return null;
         }
         za0Var.a = str;
@@ -58,7 +58,7 @@ public final class ab0 {
         za0Var.j = this.j;
         k64 k64Var = this.c;
         if (k64Var == null) {
-            zad.f("Null encodedPayload");
+            bbd.f("Null encodedPayload");
             return null;
         }
         za0Var.e = k64Var;

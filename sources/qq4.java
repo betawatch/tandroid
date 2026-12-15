@@ -9,7 +9,7 @@ public final class qq4 extends rz2 {
     public final /* synthetic */ rq4 c;
     public rq4 d;
     public lq4 e;
-    public e1a f;
+    public g1a f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public qq4(rq4 rq4Var, qz2 qz2Var) {

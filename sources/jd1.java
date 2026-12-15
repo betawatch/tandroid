@@ -1,34 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jd1 implements zmc {
+public final /* synthetic */ class jd1 implements cnc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nlb b;
+    public final /* synthetic */ plb b;
 
-    public /* synthetic */ jd1(nlb nlbVar, byte b) {
+    public /* synthetic */ jd1(plb plbVar, byte b) {
         this.a = b;
-        this.b = nlbVar;
+        this.b = plbVar;
     }
 
-    @Override // zmc
+    @Override // cnc
     public final void a(Object obj) {
         byte b = this.a;
-        nlb nlbVar = this.b;
+        plb plbVar = this.b;
         Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                nlbVar.setPeriod(num.intValue());
-                zmc zmcVar = nlbVar.B1;
-                if (zmcVar != null) {
-                    zmcVar.a(num);
+                plbVar.setPeriod(num.intValue());
+                cnc cncVar = plbVar.B1;
+                if (cncVar != null) {
+                    cncVar.a(num);
                     break;
                 }
                 break;
             default:
-                zmc zmcVar2 = nlbVar.C1;
-                if (zmcVar2 != null) {
-                    zmcVar2.a(num);
+                cnc cncVar2 = plbVar.C1;
+                if (cncVar2 != null) {
+                    cncVar2.a(num);
                     break;
                 }
                 break;

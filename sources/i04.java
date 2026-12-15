@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class i04 {
     public static final Object i = new Object();
@@ -77,7 +77,7 @@ public final class i04 {
 
     public final void c() {
         if (!(this.g)) {
-            trb.b("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
+            vrb.b("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
             return;
         }
         if (b() == 1) {
@@ -123,7 +123,7 @@ public final class i04 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:109:0x0168, code lost:
     
-        ((aya) r13).b();
+        ((cya) r13).b();
      */
     /* JADX WARN: Code restructure failed: missing block: B:110:0x016e, code lost:
     
@@ -139,62 +139,62 @@ public final class i04 {
     */
     public final CharSequence e(int i2, int i3, CharSequence charSequence) {
         int i4;
-        eic[] eicVarArr;
-        fkc fkcVar = null;
+        gic[] gicVarArr;
+        hkc hkcVar = null;
         if (!(b() == 1)) {
-            trb.b("Not initialized yet");
+            vrb.b("Not initialized yet");
             return null;
         }
         if (i2 < 0) {
-            hi6.j("start cannot be negative");
+            ji6.j("start cannot be negative");
             return null;
         }
         if (i3 < 0) {
-            hi6.j("end cannot be negative");
+            ji6.j("end cannot be negative");
             return null;
         }
         if (!(i2 <= i3)) {
-            hi6.j("start should be <= than end");
+            ji6.j("start should be <= than end");
             return null;
         }
         if (charSequence == null) {
             return null;
         }
         if (!(i2 <= charSequence.length())) {
-            hi6.j("start should be < than charSequence length");
+            ji6.j("start should be < than charSequence length");
             return null;
         }
         if (!(i3 <= charSequence.length())) {
-            hi6.j("end should be < than charSequence length");
+            ji6.j("end should be < than charSequence length");
             return null;
         }
         if (charSequence.length() != 0 && i2 != i3) {
             vj2 vj2Var = (vj2) this.e.a;
             vj2Var.getClass();
-            boolean z = charSequence instanceof aya;
+            boolean z = charSequence instanceof cya;
             if (z) {
-                ((aya) charSequence).a();
+                ((cya) charSequence).a();
             } else {
                 try {
                     if (!(charSequence instanceof Spannable)) {
-                        if ((charSequence instanceof Spanned) && ((Spanned) charSequence).nextSpanTransition(i2 - 1, i3 + 1, eic.class) <= i3) {
-                            fkcVar = new fkc(charSequence);
+                        if ((charSequence instanceof Spanned) && ((Spanned) charSequence).nextSpanTransition(i2 - 1, i3 + 1, gic.class) <= i3) {
+                            hkcVar = new hkc(charSequence);
                         }
-                        if (fkcVar != null && (eicVarArr = (eic[]) fkcVar.b.getSpans(i2, i3, eic.class)) != null && eicVarArr.length > 0) {
-                            for (eic eicVar : eicVarArr) {
-                                int spanStart = fkcVar.b.getSpanStart(eicVar);
-                                int spanEnd = fkcVar.b.getSpanEnd(eicVar);
+                        if (hkcVar != null && (gicVarArr = (gic[]) hkcVar.b.getSpans(i2, i3, gic.class)) != null && gicVarArr.length > 0) {
+                            for (gic gicVar : gicVarArr) {
+                                int spanStart = hkcVar.b.getSpanStart(gicVar);
+                                int spanEnd = hkcVar.b.getSpanEnd(gicVar);
                                 if (spanStart != i3) {
-                                    fkcVar.removeSpan(eicVar);
+                                    hkcVar.removeSpan(gicVar);
                                 }
                                 i2 = Math.min(spanStart, i2);
                                 i3 = Math.max(spanEnd, i3);
                             }
                         }
                         if (i2 == i3 && i2 < charSequence.length()) {
-                            p14 p14Var = new p14((rm7) ((q9d) vj2Var.b).c);
+                            p14 p14Var = new p14((tm7) ((s9d) vj2Var.b).c);
                             int codePointAt = Character.codePointAt(charSequence, i2);
-                            fkc fkcVar2 = fkcVar;
+                            hkc hkcVar2 = hkcVar;
                             int i5 = 0;
                             loop1: while (true) {
                                 i4 = i2;
@@ -212,35 +212,35 @@ public final class i04 {
                                             codePointAt = Character.codePointAt(charSequence, i2);
                                         }
                                     } else if (a == 3) {
-                                        if (!vj2Var.v(charSequence, i4, i2, ((rm7) p14Var.f).b)) {
-                                            if (fkcVar2 == null) {
-                                                fkcVar2 = new fkc((Spannable) new SpannableString(charSequence));
+                                        if (!vj2Var.v(charSequence, i4, i2, ((tm7) p14Var.f).b)) {
+                                            if (hkcVar2 == null) {
+                                                hkcVar2 = new hkc((Spannable) new SpannableString(charSequence));
                                             }
-                                            fkcVar2.setSpan(new eic(((rm7) p14Var.f).b), i4, i2, 33);
+                                            hkcVar2.setSpan(new gic(((tm7) p14Var.f).b), i4, i2, 33);
                                             i5++;
                                         }
                                     }
                                 }
                             }
-                            if (p14Var.a == 2 && ((rm7) p14Var.e).b != null && ((p14Var.c > 1 || p14Var.d()) && i5 < Integer.MAX_VALUE && !vj2Var.v(charSequence, i4, i2, ((rm7) p14Var.e).b))) {
-                                if (fkcVar2 == null) {
-                                    fkcVar2 = new fkc(charSequence);
+                            if (p14Var.a == 2 && ((tm7) p14Var.e).b != null && ((p14Var.c > 1 || p14Var.d()) && i5 < Integer.MAX_VALUE && !vj2Var.v(charSequence, i4, i2, ((tm7) p14Var.e).b))) {
+                                if (hkcVar2 == null) {
+                                    hkcVar2 = new hkc(charSequence);
                                 }
-                                fkcVar2.setSpan(new eic(((rm7) p14Var.e).b), i4, i2, 33);
+                                hkcVar2.setSpan(new gic(((tm7) p14Var.e).b), i4, i2, 33);
                             }
-                            if (fkcVar2 != null) {
-                                return fkcVar2.b;
+                            if (hkcVar2 != null) {
+                                return hkcVar2.b;
                             }
                         }
                     }
                 } finally {
                     if (z) {
-                        ((aya) charSequence).b();
+                        ((cya) charSequence).b();
                     }
                 }
             }
-            fkcVar = new fkc((Spannable) charSequence);
-            if (fkcVar != null) {
+            hkcVar = new hkc((Spannable) charSequence);
+            if (hkcVar != null) {
                 while (r6 < r5) {
                 }
             }
@@ -251,7 +251,7 @@ public final class i04 {
     }
 
     public final void f(f04 f04Var) {
-        z7f.a(f04Var, "initCallback cannot be null");
+        b8f.a(f04Var, "initCallback cannot be null");
         this.a.writeLock().lock();
         try {
             if (this.c == 1 || this.c == 2) {

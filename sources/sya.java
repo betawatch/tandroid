@@ -1,23 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public abstract class sya implements jm7 {
-    @Override // jm7
-    public final is4 a() {
-        return null;
+import android.graphics.RectF;
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class sya {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public long e;
+    public float f;
+    public final /* synthetic */ tya g;
+
+    public sya(tya tyaVar) {
+        this.g = tyaVar;
     }
 
-    @Override // jm7
-    public final byte[] c() {
-        return null;
-    }
-
-    public String toString() {
-        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
-    }
-
-    @Override // jm7
-    public final void b(rz6 rz6Var) {
+    public final void a(long j, boolean z) {
+        tya tyaVar = this.g;
+        RectF rectF = tyaVar.a;
+        sed sedVar = Utilities.c;
+        this.e = j + 2000 + sedVar.nextInt(1000);
+        RectF rectF2 = z ? tyaVar.b : rectF;
+        float abs = Math.abs(((int) sedVar.nextLong()) % rectF2.width()) + rectF2.left;
+        float abs2 = Math.abs(((int) sedVar.nextLong()) % rectF2.height()) + rectF2.top;
+        this.a = abs;
+        this.b = abs2;
+        double atan2 = Math.atan2(abs - rectF.centerX(), this.b - rectF.centerY());
+        this.c = (float) Math.sin(atan2);
+        this.d = (float) Math.cos(atan2);
+        sedVar.nextInt(50);
+        this.f = 0.0f;
     }
 }

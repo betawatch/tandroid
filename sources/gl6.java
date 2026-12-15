@@ -1,45 +1,40 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gl6 implements OnSuccessListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ lo6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ TLRPC.auth_SentCode d;
-    public final /* synthetic */ Bundle e;
-    public final /* synthetic */ boolean f;
+public final /* synthetic */ class gl6 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ no6 b;
 
-    public /* synthetic */ gl6(lo6 lo6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
-        this.b = lo6Var;
-        this.e = bundle;
-        this.d = auth_sentcode;
-        this.c = str;
-        this.f = z;
+    public /* synthetic */ gl6(no6 no6Var, byte b) {
+        this.a = b;
+        this.b = no6Var;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        no6 no6Var = this.b;
+        switch (b) {
             case 0:
-                this.b.u1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                no6Var.c.setAlpha(floatValue);
+                no6Var.c.setTranslationY((1.0f - floatValue) * bm.M(230.0f));
+                break;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                no6Var.c.setAlpha(floatValue2);
+                no6Var.c.setTranslationY((1.0f - floatValue2) * bm.M(230.0f));
                 break;
             default:
-                this.b.v1(this.c, this.d, this.e, this.f, (r1a) obj);
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = (0.9f * floatValue3) + 0.1f;
+                no6Var.W.setScaleX(f);
+                no6Var.W.setScaleY(f);
+                no6Var.W.setAlpha(floatValue3);
                 break;
         }
-    }
-
-    public /* synthetic */ gl6(lo6 lo6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
-        this.b = lo6Var;
-        this.c = str;
-        this.d = auth_sentcode;
-        this.e = bundle;
-        this.f = z;
     }
 }

@@ -22,9 +22,9 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class z41 implements u87, jrd {
+public final class z41 implements w87, lrd {
     public static final e31 f = new e31();
     public boolean a;
     public final Object b;
@@ -41,39 +41,39 @@ public final class z41 implements u87, jrd {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public z41(fw7 fw7Var) {
+    public z41(hw7 hw7Var) {
         Notification.Builder builder;
         String str;
         int i;
         Notification.BubbleMetadata bubbleMetadata;
         int i2;
         Notification.BubbleMetadata bubbleMetadata2;
-        tk6 tk6Var;
+        vk6 vk6Var;
         Bundle[] bundleArr;
         ArrayList arrayList;
         int i3;
         ArrayList arrayList2;
         this.e = new Bundle();
-        this.d = fw7Var;
-        Context context = fw7Var.a;
-        ArrayList arrayList3 = fw7Var.G;
-        ArrayList arrayList4 = fw7Var.c;
-        ArrayList arrayList5 = fw7Var.d;
+        this.d = hw7Var;
+        Context context = hw7Var.a;
+        ArrayList arrayList3 = hw7Var.G;
+        ArrayList arrayList4 = hw7Var.c;
+        ArrayList arrayList5 = hw7Var.d;
         this.b = context;
         if (Build.VERSION.SDK_INT >= 26) {
-            builder = zw5.a(context, fw7Var.y);
+            builder = bx5.a(context, hw7Var.y);
             this.c = builder;
         } else {
             builder = new Notification.Builder(context);
             this.c = builder;
         }
-        Notification notification = fw7Var.F;
+        Notification notification = hw7Var.F;
         Context context2 = null;
-        builder.setWhen(notification.when).setSmallIcon(notification.icon, notification.iconLevel).setContent(notification.contentView).setTicker(notification.tickerText, null).setVibrate(notification.vibrate).setLights(notification.ledARGB, notification.ledOnMS, notification.ledOffMS).setOngoing((notification.flags & 2) != 0).setOnlyAlertOnce((notification.flags & 8) != 0).setAutoCancel((notification.flags & 16) != 0).setDefaults(notification.defaults).setContentTitle(fw7Var.e).setContentText(fw7Var.f).setContentInfo(null).setContentIntent(fw7Var.g).setDeleteIntent(notification.deleteIntent).setFullScreenIntent(null, (notification.flags & 128) != 0).setNumber(fw7Var.i).setProgress(fw7Var.n, fw7Var.o, fw7Var.p);
-        IconCompat iconCompat = fw7Var.h;
-        builder.setLargeIcon(iconCompat == null ? null : v0f.a(iconCompat, context));
-        builder.setSubText(fw7Var.m).setUsesChronometer(false).setPriority(fw7Var.j);
-        ArrayList arrayList6 = fw7Var.b;
+        builder.setWhen(notification.when).setSmallIcon(notification.icon, notification.iconLevel).setContent(notification.contentView).setTicker(notification.tickerText, null).setVibrate(notification.vibrate).setLights(notification.ledARGB, notification.ledOnMS, notification.ledOffMS).setOngoing((notification.flags & 2) != 0).setOnlyAlertOnce((notification.flags & 8) != 0).setAutoCancel((notification.flags & 16) != 0).setDefaults(notification.defaults).setContentTitle(hw7Var.e).setContentText(hw7Var.f).setContentInfo(null).setContentIntent(hw7Var.g).setDeleteIntent(notification.deleteIntent).setFullScreenIntent(null, (notification.flags & 128) != 0).setNumber(hw7Var.i).setProgress(hw7Var.n, hw7Var.o, hw7Var.p);
+        IconCompat iconCompat = hw7Var.h;
+        builder.setLargeIcon(iconCompat == null ? null : x0f.a(iconCompat, context));
+        builder.setSubText(hw7Var.m).setUsesChronometer(false).setPriority(hw7Var.j);
+        ArrayList arrayList6 = hw7Var.b;
         int size = arrayList6.size();
         int i4 = 0;
         while (true) {
@@ -83,17 +83,17 @@ public final class z41 implements u87, jrd {
             }
             Object obj = arrayList6.get(i4);
             i4++;
-            uv7 uv7Var = (uv7) obj;
-            IconCompat a = uv7Var.a();
-            byte b = uv7Var.f;
-            boolean z = uv7Var.d;
-            Bundle bundle = uv7Var.a;
+            wv7 wv7Var = (wv7) obj;
+            IconCompat a = wv7Var.a();
+            byte b = wv7Var.f;
+            boolean z = wv7Var.d;
+            Bundle bundle = wv7Var.a;
             ArrayList arrayList7 = arrayList6;
             int i5 = size;
-            Notification.Action.Builder builder2 = new Notification.Action.Builder(a != null ? v0f.a(a, context2) : context2, uv7Var.h, uv7Var.i);
-            ti9[] ti9VarArr = uv7Var.c;
-            if (ti9VarArr != null) {
-                RemoteInput[] a2 = ti9.a(ti9VarArr);
+            Notification.Action.Builder builder2 = new Notification.Action.Builder(a != null ? x0f.a(a, context2) : context2, wv7Var.h, wv7Var.i);
+            vi9[] vi9VarArr = wv7Var.c;
+            if (vi9VarArr != null) {
+                RemoteInput[] a2 = vi9.a(vi9VarArr);
                 int length = a2.length;
                 int i6 = 0;
                 while (i6 < length) {
@@ -119,26 +119,26 @@ public final class z41 implements u87, jrd {
             if (i7 >= 31) {
                 fz.v(builder2);
             }
-            bundle2.putBoolean("android.support.action.showsUserInterface", uv7Var.e);
+            bundle2.putBoolean("android.support.action.showsUserInterface", wv7Var.e);
             builder2.addExtras(bundle2);
             ((Notification.Builder) this.c).addAction(builder2.build());
             arrayList6 = arrayList7;
             size = i5;
             context2 = null;
         }
-        Bundle bundle3 = fw7Var.v;
+        Bundle bundle3 = hw7Var.v;
         if (bundle3 != null) {
             ((Bundle) this.e).putAll(bundle3);
         }
-        ((Notification.Builder) this.c).setShowWhen(fw7Var.k);
-        ((Notification.Builder) this.c).setLocalOnly(fw7Var.t);
-        ((Notification.Builder) this.c).setGroup(fw7Var.q);
-        ((Notification.Builder) this.c).setSortKey(fw7Var.s);
-        ((Notification.Builder) this.c).setGroupSummary(fw7Var.r);
-        this.a = fw7Var.C;
-        ((Notification.Builder) this.c).setCategory(fw7Var.u);
-        ((Notification.Builder) this.c).setColor(fw7Var.w);
-        ((Notification.Builder) this.c).setVisibility(fw7Var.x);
+        ((Notification.Builder) this.c).setShowWhen(hw7Var.k);
+        ((Notification.Builder) this.c).setLocalOnly(hw7Var.t);
+        ((Notification.Builder) this.c).setGroup(hw7Var.q);
+        ((Notification.Builder) this.c).setSortKey(hw7Var.s);
+        ((Notification.Builder) this.c).setGroupSummary(hw7Var.r);
+        this.a = hw7Var.C;
+        ((Notification.Builder) this.c).setCategory(hw7Var.u);
+        ((Notification.Builder) this.c).setColor(hw7Var.w);
+        ((Notification.Builder) this.c).setVisibility(hw7Var.x);
         ((Notification.Builder) this.c).setPublicVersion(null);
         ((Notification.Builder) this.c).setSound(notification.sound, notification.audioAttributes);
         if (Build.VERSION.SDK_INT < 28) {
@@ -151,9 +151,9 @@ public final class z41 implements u87, jrd {
                 while (i8 < size2) {
                     Object obj2 = arrayList4.get(i8);
                     i8++;
-                    sf8 sf8Var = (sf8) obj2;
-                    CharSequence charSequence = sf8Var.a;
-                    String str2 = sf8Var.c;
+                    uf8 uf8Var = (uf8) obj2;
+                    CharSequence charSequence = uf8Var.a;
+                    String str2 = uf8Var.c;
                     if (str2 == null) {
                         if (charSequence != null) {
                             str2 = "name:" + ((Object) charSequence);
@@ -185,10 +185,10 @@ public final class z41 implements u87, jrd {
             }
         }
         if (arrayList5.size() > 0) {
-            Bundle bundle4 = fw7Var.v;
+            Bundle bundle4 = hw7Var.v;
             if (bundle4 == null) {
                 bundle4 = new Bundle();
-                fw7Var.v = bundle4;
+                hw7Var.v = bundle4;
             }
             Bundle bundle5 = bundle4.getBundle("android.car.EXTENSIONS");
             bundle5 = bundle5 == null ? new Bundle() : bundle5;
@@ -197,39 +197,39 @@ public final class z41 implements u87, jrd {
             int i10 = 0;
             while (i10 < arrayList5.size()) {
                 String num = Integer.toString(i10);
-                uv7 uv7Var2 = (uv7) arrayList5.get(i10);
+                wv7 wv7Var2 = (wv7) arrayList5.get(i10);
                 Bundle bundle8 = new Bundle();
-                IconCompat a3 = uv7Var2.a();
-                Bundle bundle9 = uv7Var2.a;
+                IconCompat a3 = wv7Var2.a();
+                Bundle bundle9 = wv7Var2.a;
                 bundle8.putInt("icon", a3 != null ? a3.g() : 0);
-                bundle8.putCharSequence("title", uv7Var2.h);
-                bundle8.putParcelable("actionIntent", uv7Var2.i);
+                bundle8.putCharSequence("title", wv7Var2.h);
+                bundle8.putParcelable("actionIntent", wv7Var2.i);
                 Bundle bundle10 = new Bundle(bundle9);
-                bundle10.putBoolean(str, uv7Var2.d);
+                bundle10.putBoolean(str, wv7Var2.d);
                 bundle8.putBundle("extras", bundle10);
-                ti9[] ti9VarArr2 = uv7Var2.c;
-                if (ti9VarArr2 == null) {
+                vi9[] vi9VarArr2 = wv7Var2.c;
+                if (vi9VarArr2 == null) {
                     arrayList = arrayList5;
                     i3 = i10;
                     bundleArr = null;
                 } else {
-                    bundleArr = new Bundle[ti9VarArr2.length];
+                    bundleArr = new Bundle[vi9VarArr2.length];
                     arrayList = arrayList5;
                     i3 = i10;
                     int i11 = 0;
-                    while (i11 < ti9VarArr2.length) {
-                        ti9 ti9Var = ti9VarArr2[i11];
+                    while (i11 < vi9VarArr2.length) {
+                        vi9 vi9Var = vi9VarArr2[i11];
                         int i12 = i11;
                         Bundle bundle11 = new Bundle();
-                        ti9Var.getClass();
-                        ti9[] ti9VarArr3 = ti9VarArr2;
+                        vi9Var.getClass();
+                        vi9[] vi9VarArr3 = vi9VarArr2;
                         String str3 = str;
                         bundle11.putString("resultKey", "extra_voice_reply");
-                        bundle11.putCharSequence("label", ti9Var.a);
+                        bundle11.putCharSequence("label", vi9Var.a);
                         bundle11.putCharSequenceArray("choices", null);
                         bundle11.putBoolean("allowFreeFormInput", true);
-                        bundle11.putBundle("extras", ti9Var.b);
-                        HashSet hashSet = ti9Var.c;
+                        bundle11.putBundle("extras", vi9Var.b);
+                        HashSet hashSet = vi9Var.c;
                         if (!hashSet.isEmpty()) {
                             ArrayList<String> arrayList8 = new ArrayList<>(hashSet.size());
                             Iterator it = hashSet.iterator();
@@ -240,14 +240,14 @@ public final class z41 implements u87, jrd {
                         }
                         bundleArr[i12] = bundle11;
                         i11 = i12 + 1;
-                        ti9VarArr2 = ti9VarArr3;
+                        vi9VarArr2 = vi9VarArr3;
                         str = str3;
                     }
                 }
                 String str4 = str;
                 bundle8.putParcelableArray("remoteInputs", bundleArr);
-                bundle8.putBoolean("showsUserInterface", uv7Var2.e);
-                bundle8.putInt("semanticAction", uv7Var2.f);
+                bundle8.putBoolean("showsUserInterface", wv7Var2.e);
+                bundle8.putInt("semanticAction", wv7Var2.f);
                 bundle7.putBundle(num, bundle8);
                 i10 = i3 + 1;
                 arrayList5 = arrayList;
@@ -255,11 +255,11 @@ public final class z41 implements u87, jrd {
             }
             bundle5.putBundle("invisible_actions", bundle7);
             bundle6.putBundle("invisible_actions", bundle7);
-            Bundle bundle12 = fw7Var.v;
+            Bundle bundle12 = hw7Var.v;
             Bundle bundle13 = bundle12;
             if (bundle12 == null) {
                 Bundle bundle14 = new Bundle();
-                fw7Var.v = bundle14;
+                hw7Var.v = bundle14;
                 bundle13 = bundle14;
             }
             bundle13.putBundle("android.car.EXTENSIONS", bundle5);
@@ -267,16 +267,16 @@ public final class z41 implements u87, jrd {
         }
         int i13 = Build.VERSION.SDK_INT;
         if (i13 >= 24) {
-            ((Notification.Builder) this.c).setExtras(fw7Var.v);
+            ((Notification.Builder) this.c).setExtras(hw7Var.v);
             ui0.n((Notification.Builder) this.c);
         }
         if (i13 >= 26) {
-            zw5.h((Notification.Builder) this.c);
-            zw5.j((Notification.Builder) this.c);
-            zw5.k((Notification.Builder) this.c, fw7Var.z);
-            zw5.l((Notification.Builder) this.c, fw7Var.B);
-            zw5.i((Notification.Builder) this.c, fw7Var.C ? 1 : 0);
-            if (!TextUtils.isEmpty(fw7Var.y)) {
+            bx5.h((Notification.Builder) this.c);
+            bx5.j((Notification.Builder) this.c);
+            bx5.k((Notification.Builder) this.c, hw7Var.z);
+            bx5.l((Notification.Builder) this.c, hw7Var.B);
+            bx5.i((Notification.Builder) this.c, hw7Var.C ? 1 : 0);
+            if (!TextUtils.isEmpty(hw7Var.y)) {
                 bubbleMetadata = null;
                 i = 0;
                 ((Notification.Builder) this.c).setSound(null).setDefaults(0).setLights(0, 0, 0).setVibrate(null);
@@ -286,37 +286,37 @@ public final class z41 implements u87, jrd {
                     while (i14 < size4) {
                         Object obj4 = arrayList4.get(i14);
                         i14++;
-                        sf8 sf8Var2 = (sf8) obj4;
+                        uf8 uf8Var2 = (uf8) obj4;
                         Notification.Builder builder3 = (Notification.Builder) this.c;
-                        sf8Var2.getClass();
-                        gp.a(builder3, gp.G(sf8Var2));
+                        uf8Var2.getClass();
+                        gp.a(builder3, gp.G(uf8Var2));
                     }
                 }
                 i2 = Build.VERSION.SDK_INT;
                 if (i2 >= 29) {
                     return;
                 }
-                td.p((Notification.Builder) this.c, fw7Var.D);
+                td.p((Notification.Builder) this.c, hw7Var.D);
                 Notification.Builder builder4 = (Notification.Builder) this.c;
-                dw7 dw7Var = fw7Var.E;
-                if (dw7Var != null) {
+                fw7 fw7Var = hw7Var.E;
+                if (fw7Var != null) {
                     if (i2 >= 30) {
-                        bubbleMetadata2 = cw7.a(dw7Var);
+                        bubbleMetadata2 = ew7.a(fw7Var);
                     } else if (i2 == 29) {
-                        bubbleMetadata2 = bw7.a(dw7Var);
+                        bubbleMetadata2 = dw7.a(fw7Var);
                     }
                     td.r(builder4, bubbleMetadata2);
-                    tk6Var = fw7Var.A;
-                    if (tk6Var == null) {
-                        td.v((Notification.Builder) this.c, tk6Var.b);
+                    vk6Var = hw7Var.A;
+                    if (vk6Var == null) {
+                        td.v((Notification.Builder) this.c, vk6Var.b);
                         return;
                     }
                     return;
                 }
                 bubbleMetadata2 = bubbleMetadata;
                 td.r(builder4, bubbleMetadata2);
-                tk6Var = fw7Var.A;
-                if (tk6Var == null) {
+                vk6Var = hw7Var.A;
+                if (vk6Var == null) {
                 }
             }
         }
@@ -335,37 +335,37 @@ public final class z41 implements u87, jrd {
         notification.defaults &= -4;
     }
 
-    @Override // u87
+    @Override // w87
     public final boolean a() {
         return true;
     }
 
-    @Override // u87
-    public final void b(lva lvaVar, t7 t7Var) {
-        this.a = lvaVar != null;
+    @Override // w87
+    public final void b(nva nvaVar, t7 t7Var) {
+        this.a = nvaVar != null;
     }
 
-    @Override // u87
+    @Override // w87
     public final boolean c(t7 t7Var, RectF rectF) {
         LinearLayout linearLayout = (LinearLayout) this.b;
         rectF.set(0.0f, 0.0f, linearLayout.getWidth(), linearLayout.getHeight());
         return true;
     }
 
-    @Override // jrd
-    public final ArrayList d(tw5 tw5Var) {
+    @Override // lrd
+    public final ArrayList d(vw5 vw5Var) {
         Bitmap createBitmap;
-        if (((w2e) this.e) == null) {
+        if (((y2e) this.e) == null) {
             zzb();
         }
-        if (((w2e) this.e) == null) {
-            throw new bn7("Waiting for the image labeling module to be downloaded. Please wait.", 14);
+        if (((y2e) this.e) == null) {
+            throw new dn7("Waiting for the image labeling module to be downloaded. Please wait.", 14);
         }
-        Bitmap bitmap = tw5Var.a;
-        l7f.h(bitmap);
-        int i = tw5Var.d;
-        int i2 = tw5Var.b;
-        int i3 = tw5Var.c;
+        Bitmap bitmap = vw5Var.a;
+        n7f.h(bitmap);
+        int i = vw5Var.d;
+        int i2 = vw5Var.b;
+        int i3 = vw5Var.c;
         if (i == 0) {
             createBitmap = Bitmap.createBitmap(bitmap, 0, 0, i2, i3);
         } else {
@@ -374,202 +374,202 @@ public final class z41 implements u87, jrd {
             createBitmap = Bitmap.createBitmap(bitmap, 0, 0, i2, i3, matrix, true);
         }
         try {
-            w2e w2eVar = (w2e) this.e;
-            l7f.h(w2eVar);
-            iz7 iz7Var = new iz7(createBitmap);
-            Parcel R = w2eVar.R();
-            int i4 = owd.a;
-            R.writeStrongBinder(iz7Var);
+            y2e y2eVar = (y2e) this.e;
+            n7f.h(y2eVar);
+            kz7 kz7Var = new kz7(createBitmap);
+            Parcel R = y2eVar.R();
+            int i4 = qwd.a;
+            R.writeStrongBinder(kz7Var);
             R.writeInt(1);
-            int r = o9f.r(R, 20293);
-            o9f.q(R, 2, 4);
+            int r = q9f.r(R, 20293);
+            q9f.q(R, 2, 4);
             R.writeInt(-1);
-            o9f.s(R, r);
-            Parcel T = w2eVar.T(R, 1);
-            vre[] vreVarArr = (vre[]) T.createTypedArray(vre.CREATOR);
+            q9f.s(R, r);
+            Parcel T = y2eVar.T(R, 1);
+            xre[] xreVarArr = (xre[]) T.createTypedArray(xre.CREATOR);
             T.recycle();
             ArrayList arrayList = new ArrayList();
-            for (vre vreVar : vreVarArr) {
-                arrayList.add(new ss5(vreVar.c, vreVar.d, vreVar.b, vreVar.a));
+            for (xre xreVar : xreVarArr) {
+                arrayList.add(new us5(xreVar.c, xreVar.d, xreVar.b, xreVar.a));
             }
             return arrayList;
         } catch (RemoteException e) {
-            throw new bn7("Failed to run legacy image labeler.", e);
+            throw new dn7("Failed to run legacy image labeler.", e);
         }
     }
 
-    @Override // u87
+    @Override // w87
     public final boolean e() {
         return false;
     }
 
-    @Override // u87
+    @Override // w87
     public final boolean f(t7 t7Var) {
         return false;
     }
 
-    @Override // u87
+    @Override // w87
     public final boolean g() {
         return true;
     }
 
-    @Override // u87
+    @Override // w87
     public final int getButtonsGlassBackgroundColor() {
-        xm0 xm0Var = (xm0) ((i15) this.d).b;
+        xm0 xm0Var = (xm0) ((k15) this.d).b;
         return xm0Var.a(xm0Var.e);
     }
 
-    @Override // u87
+    @Override // w87
     public final jm0 getButtonsGlassColorProvider() {
-        return (i15) this.d;
+        return (k15) this.d;
     }
 
-    @Override // u87
+    @Override // w87
     public final int getMenuAnchorTint() {
         return 0;
     }
 
-    @Override // u87
+    @Override // w87
     public final int getMenuDimAlpha() {
         return -1;
     }
 
-    @Override // u87
+    @Override // w87
     public final int getMenuExtraBelow() {
         return 0;
     }
 
-    @Override // u87
+    @Override // w87
     public final jm0 getMenuGlassColorProvider() {
-        return (i15) this.d;
+        return (k15) this.d;
     }
 
-    @Override // u87
+    @Override // w87
     public final View getMenuHostView() {
         return (LinearLayout) this.b;
     }
 
-    @Override // u87
+    @Override // w87
     public final int getMenuMaxHeight() {
         return 0;
     }
 
-    @Override // u87
-    public final ayb getMenuResourcesProvider() {
-        return ((j15) this.e).d;
+    @Override // w87
+    public final cyb getMenuResourcesProvider() {
+        return ((l15) this.e).d;
     }
 
-    @Override // u87
+    @Override // w87
     public final int getMenuRise() {
         return 0;
     }
 
-    @Override // u87
+    @Override // w87
     public final int getMenuShiftX() {
         return 0;
     }
 
-    @Override // u87
+    @Override // w87
     public final int getMenuShiftY() {
         return 0;
     }
 
-    @Override // u87
+    @Override // w87
     public final View getMenuView() {
         return null;
     }
 
-    @Override // u87
-    public final lva getOpenMenuOverlay() {
+    @Override // w87
+    public final nva getOpenMenuOverlay() {
         if (this.a) {
-            return (lva) this.c;
+            return (nva) this.c;
         }
         return null;
     }
 
-    @Override // u87
+    @Override // w87
     public final boolean h() {
         return true;
     }
 
-    @Override // u87
+    @Override // w87
     public final boolean i() {
         return false;
     }
 
-    @Override // u87
+    @Override // w87
     public final boolean j(t7 t7Var) {
         return true;
     }
 
-    @Override // u87
-    public final rm0 k(lva lvaVar) {
-        rm0 c = ((j15) this.e).c.e.c(lvaVar, null, false);
-        c.q((i15) this.d);
-        dt8.s(c, bm.M(14.0f), 6.0f);
+    @Override // w87
+    public final rm0 k(nva nvaVar) {
+        rm0 c = ((l15) this.e).c.e.c(nvaVar, null, false);
+        c.q((k15) this.d);
+        ft8.s(c, bm.M(14.0f), 6.0f);
         return c;
     }
 
-    @Override // u87
+    @Override // w87
     public final boolean l() {
         return false;
     }
 
-    @Override // u87
+    @Override // w87
     public final void setMenuGlassFrostedProgress(float f2) {
-        k55 k55Var = ((j15) this.e).c.f;
-        if (k55Var != null) {
-            k55Var.j(f2);
+        m55 m55Var = ((l15) this.e).c.f;
+        if (m55Var != null) {
+            m55Var.j(f2);
         }
-        ((i15) this.d).a = f2;
+        ((k15) this.d).a = f2;
     }
 
-    @Override // jrd
+    @Override // lrd
     public final void zzb() {
-        rle z8eVar;
+        tle b9eVar;
         String str = (String) this.d;
         Context context = (Context) this.b;
         Log.d("LegacyLabelDelegate", "Try to load legacy label module.");
-        if (((w2e) this.e) == null) {
+        if (((y2e) this.e) == null) {
             try {
                 IBinder b = wv3.c(context, wv3.b, str).b("com.google.android.gms.vision.label.ChimeraNativeImageLabelerCreator");
-                int i = hee.b;
+                int i = jee.b;
                 if (b == null) {
-                    z8eVar = null;
+                    b9eVar = null;
                 } else {
                     IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabelerCreator");
-                    z8eVar = queryLocalInterface instanceof rle ? (rle) queryLocalInterface : new z8e(b, "com.google.android.gms.vision.label.internal.client.INativeImageLabelerCreator", (byte) 7);
+                    b9eVar = queryLocalInterface instanceof tle ? (tle) queryLocalInterface : new b9e(b, "com.google.android.gms.vision.label.internal.client.INativeImageLabelerCreator", (byte) 7);
                 }
-                w2e Z = ((z8e) z8eVar).Z(new iz7(context), (i2f) this.c);
+                y2e Z = ((b9e) b9eVar).Z(new kz7(context), (k2f) this.c);
                 this.e = Z;
                 if (Z != null || this.a) {
                     return;
                 }
                 Log.d("LegacyLabelDelegate", "Request ICA optional module download.");
-                n28.a(context);
+                q28.a(context);
                 this.a = true;
             } catch (RemoteException e) {
-                throw new bn7("Failed to create legacy image labeler.", e);
+                throw new dn7("Failed to create legacy image labeler.", e);
             } catch (tv3 e2) {
                 if (str.equals("com.google.android.gms.vision.dynamite")) {
-                    throw new bn7("Failed to load deprecated vision dynamite module.", e2);
+                    throw new dn7("Failed to load deprecated vision dynamite module.", e2);
                 }
                 if (this.a) {
                     return;
                 }
                 Log.d("LegacyLabelDelegate", "Request ICA optional module download.");
-                n28.a(context);
+                q28.a(context);
                 this.a = true;
             }
         }
     }
 
-    @Override // jrd
+    @Override // lrd
     public final void zzc() {
-        w2e w2eVar = (w2e) this.e;
-        if (w2eVar != null) {
+        y2e y2eVar = (y2e) this.e;
+        if (y2eVar != null) {
             try {
-                w2eVar.V(w2eVar.R(), 2);
+                y2eVar.V(y2eVar.R(), 2);
             } catch (RemoteException e) {
                 Log.e("LegacyLabelDelegate", "Failed to release legacy image labeler.", e);
             }
@@ -577,26 +577,26 @@ public final class z41 implements u87, jrd {
         }
     }
 
-    public z41(Context context, vs5 vs5Var) {
+    public z41(Context context, xs5 xs5Var) {
         this.b = context;
         Locale.getDefault().getLanguage().equals(Locale.ENGLISH.getLanguage());
-        this.c = new i2f(1, -1, vs5Var.a, 1);
-        f65.b.getClass();
-        this.d = y65.a(context) >= 200400000 ? "com.google.android.gms.vision.ica" : "com.google.android.gms.vision.dynamite";
+        this.c = new k2f(1, -1, xs5Var.a, 1);
+        h65.b.getClass();
+        this.d = a75.a(context) >= 200400000 ? "com.google.android.gms.vision.ica" : "com.google.android.gms.vision.dynamite";
     }
 
-    public z41(cb4 cb4Var, is4 is4Var, e3c e3cVar, wtf wtfVar, boolean z) {
+    public z41(cb4 cb4Var, is4 is4Var, g3c g3cVar, ytf ytfVar, boolean z) {
         this.b = cb4Var;
         this.c = is4Var;
-        this.d = e3cVar;
-        this.e = wtfVar;
+        this.d = g3cVar;
+        this.e = ytfVar;
         this.a = z;
     }
 
-    public z41(j15 j15Var, LinearLayout linearLayout, lva lvaVar) {
-        this.e = j15Var;
-        this.d = new i15(s4e.l(j15Var.d));
+    public z41(l15 l15Var, LinearLayout linearLayout, nva nvaVar) {
+        this.e = l15Var;
+        this.d = new k15(u4e.l(l15Var.d));
         this.b = linearLayout;
-        this.c = lvaVar;
+        this.c = nvaVar;
     }
 }

@@ -1,161 +1,135 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileOutputStream;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.IdentityHashMap;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ls9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ns9 b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final class ls9 implements qv7 {
+    public final int a;
+    public final en9 b;
+    public db7 c;
+    public bpc d;
+    public String e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
 
-    public /* synthetic */ ls9(ns9 ns9Var, byte b) {
-        this.a = b;
-        this.b = ns9Var;
+    public ls9(int i, wu6 wu6Var, en9 en9Var) {
+        this.a = i;
+        this.b = en9Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x00a7, code lost:
-    
-        if (r1.length() >= r2) goto L47;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:70:0x0104, code lost:
-    
-        if (r0.isRecycled() == false) goto L93;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x0177, code lost:
-    
-        r0.recycle();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:82:0x0140, code lost:
-    
-        if (r0.isRecycled() == false) goto L93;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x016b, code lost:
-    
-        if (r0.isRecycled() == false) goto L93;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:97:0x0175, code lost:
-    
-        if (r0.isRecycled() == false) goto L93;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        Bitmap bitmap;
-        byte b = this.a;
-        String str = null;
-        ns9 ns9Var = this.b;
-        switch (b) {
-            case 0:
-                String str2 = ns9Var.b;
-                TLRPC.Document document = ns9Var.r;
-                if (document != null && !TextUtils.isEmpty(str2)) {
-                    try {
-                        String str3 = document.mime_type;
-                        String lowerCase = str3 == null ? "" : str3.toLowerCase();
-                        bitmap = lowerCase.startsWith("image/") ? st5.H(str2, null, 320.0f, 320.0f, true) : lowerCase.equals("video/mp4") ? rga.q(1, str2) : null;
-                        if (bitmap != null) {
-                            try {
-                                ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
-                                int size = arrayList.size();
-                                int i = 0;
-                                while (true) {
-                                    if (i < size) {
-                                        TLRPC.DocumentAttribute documentAttribute = arrayList.get(i);
-                                        i++;
-                                        if (documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) {
-                                        }
-                                    } else {
-                                        TLRPC.TL_documentAttributeImageSize tL_documentAttributeImageSize = new TLRPC.TL_documentAttributeImageSize();
-                                        tL_documentAttributeImageSize.w = bitmap.getWidth();
-                                        tL_documentAttributeImageSize.h = bitmap.getHeight();
-                                        document.attributes.add(tL_documentAttributeImageSize);
-                                    }
-                                }
-                                TLRPC.PhotoSize V = st5.V(bitmap, 320.0f, 320.0f, 80, false);
-                                if (V != null) {
-                                    document.thumbs.clear();
-                                    document.thumbs.add(V);
-                                    document.flags |= 1;
-                                    xf4.H(ns9Var.a);
-                                    File L = xf4.L(V, null, true, true);
-                                    if (L != null && L.exists()) {
-                                        str = L.getAbsolutePath();
-                                    }
-                                    break;
-                                } else {
-                                    break;
-                                }
-                            } catch (Throwable unused) {
-                                if (bitmap != null) {
-                                    break;
-                                }
-                                ns9Var.G = str;
-                                bm.f3(new ls9(ns9Var, (byte) 2));
-                                return;
+    public static boolean c(wu6 wu6Var) {
+        if (!wu6Var.b) {
+            ArrayList arrayList = wu6Var.q;
+            ArrayList arrayList2 = (arrayList == null || arrayList.isEmpty()) ? wu6Var.p : wu6Var.q;
+            if (arrayList2 != null) {
+                int size = arrayList2.size();
+                for (int i = 0; i < size; i++) {
+                    zoc zocVar = (zoc) arrayList2.get(i);
+                    if (zocVar != null) {
+                        if (zocVar.a == 0) {
+                            byte b = zocVar.b;
+                            if ((b & 1) != 0 || (b & 4) != 0) {
+                                return true;
                             }
-                        } else if (bitmap != null) {
-                            break;
                         }
-                    } catch (Throwable unused2) {
-                        bitmap = null;
-                    }
-                }
-                ns9Var.G = str;
-                bm.f3(new ls9(ns9Var, (byte) 2));
-                return;
-            case 1:
-                String str4 = ns9Var.b;
-                try {
-                    BitmapFactory.Options options = new BitmapFactory.Options();
-                    options.inJustDecodeBounds = true;
-                    BitmapFactory.decodeFile(str4, options);
-                    String str5 = options.outMimeType;
-                    boolean z = str5 != null && (str5.equalsIgnoreCase("image/jpeg") || str5.equalsIgnoreCase("image/jpg"));
-                    float a1 = bm.a1(false);
-                    Bitmap H = st5.H(str4, null, a1, a1, true);
-                    if (H == null) {
-                        H = st5.H(str4, null, 800.0f, 800.0f, true);
-                    }
-                    if (H != null) {
-                        File file = new File(xf4.A(4), "rich_jpeg_" + Math.abs(str4.hashCode()) + ".jpg");
-                        try {
-                            FileOutputStream fileOutputStream = new FileOutputStream(file);
-                            try {
-                                boolean compress = H.compress(Bitmap.CompressFormat.JPEG, 89, fileOutputStream);
-                                fileOutputStream.close();
-                                if (compress && file.length() > 0) {
-                                    if (z) {
-                                        long length = new File(str4).length();
-                                        if (length > 0) {
-                                            break;
-                                        }
-                                    }
-                                    str4 = file.getAbsolutePath();
-                                }
-                            } finally {
-                            }
-                        } finally {
-                            H.recycle();
+                        ArrayList arrayList3 = zocVar.k;
+                        if (arrayList3 != null && !arrayList3.isEmpty()) {
+                            return true;
                         }
                     }
-                } catch (Throwable unused3) {
                 }
-                bm.f3(new ek9(ns9Var, str4, (byte) 19));
+            }
+        }
+        return false;
+    }
+
+    public final void a() {
+        if (this.n || this.h) {
+            return;
+        }
+        this.h = true;
+        if (this.c != null && this.d != null) {
+            try {
+                MediaController.y().c(this.c);
+            } catch (Throwable unused) {
+            }
+        }
+        d();
+    }
+
+    public final void b() {
+        if (this.n) {
+            return;
+        }
+        this.n = true;
+        d();
+        en9 en9Var = this.b;
+        mr9 mr9Var = (mr9) en9Var.d;
+        IdentityHashMap identityHashMap = mr9Var.j4;
+        x67 x67Var = (x67) en9Var.b;
+        identityHashMap.remove(x67Var);
+        x67Var.a = (byte) 3;
+        mr9Var.y4((wl0) en9Var.c, x67Var);
+        mr9Var.q3.onContentChanged();
+    }
+
+    public final void d() {
+        uv7 f = uv7.f(this.a);
+        f.n(this, uv7.c2);
+        f.n(this, uv7.d2);
+        f.n(this, uv7.e2);
+    }
+
+    @Override // qv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        en9 en9Var = this.b;
+        wl0 wl0Var = (wl0) en9Var.c;
+        x67 x67Var = (x67) en9Var.b;
+        mr9 mr9Var = (mr9) en9Var.d;
+        if (this.h || this.n || i2 != this.a || objArr.length == 0 || objArr[0] != this.c) {
+            return;
+        }
+        if (i != uv7.d2) {
+            if (i == uv7.e2) {
+                b();
                 return;
-            default:
-                if (ns9Var.x || ns9Var.y) {
-                    return;
-                }
-                ns9Var.a(ns9Var.b);
-                return;
+            }
+            return;
+        }
+        long longValue = ((Long) objArr[3]).longValue();
+        x67Var.f = ((Float) objArr[4]).floatValue();
+        View J1 = mr9Var.J1(wl0Var);
+        if (J1 instanceof js9) {
+            J1.requestLayout();
+            J1.invalidate();
+        }
+        if (longValue > 0) {
+            this.n = true;
+            d();
+            String str = this.e;
+            bpc bpcVar = this.d;
+            int i3 = bpcVar.k;
+            int i4 = bpcVar.l;
+            int ceil = (int) Math.ceil(bpcVar.r / 1000.0d);
+            mr9Var.j4.remove(x67Var);
+            x67Var.b = true;
+            x67Var.e = str;
+            if (i3 > 0) {
+                x67Var.j = i3;
+            }
+            if (i4 > 0) {
+                x67Var.k = i4;
+            }
+            x67Var.l = 0;
+            x67Var.m = 0;
+            x67Var.f = 0.0f;
+            mr9Var.v4(wl0Var);
+            mr9Var.V4((wl0) en9Var.c, x67Var, str, true, x67Var.j, x67Var.k, ceil);
         }
     }
 }

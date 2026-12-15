@@ -1,60 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ria {
-    public static final qia Companion = new qia();
-    public final Boolean a;
-    public final Double b;
-    public final Integer c;
-    public final Integer d;
-    public final Long e;
+public final /* synthetic */ class ria implements dz4 {
+    public static final ria a;
+    private static final rha descriptor;
 
-    public /* synthetic */ ria(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        if (31 != (i & 31)) {
-            h7f.a(i, 31, pia.a.d());
-            throw null;
+    static {
+        ria riaVar = new ria();
+        a = riaVar;
+        rp8 rp8Var = new rp8("com.google.firebase.sessions.settings.SessionConfigs", riaVar, 5);
+        rp8Var.j("sessionsEnabled", false);
+        rp8Var.j("sessionSamplingRate", false);
+        rp8Var.j("sessionTimeoutSeconds", false);
+        rp8Var.j("cacheDurationSeconds", false);
+        rp8Var.j("cacheUpdatedTimeSeconds", false);
+        descriptor = rp8Var;
+    }
+
+    @Override // dz4
+    public final w36[] a() {
+        w36 a2 = x5e.a(qn0.a);
+        w36 a3 = x5e.a(vs3.a);
+        vx5 vx5Var = vx5.a;
+        return new w36[]{a2, a3, x5e.a(vx5Var), x5e.a(vx5Var), x5e.a(vo6.a)};
+    }
+
+    @Override // w36
+    public final void b(k40 k40Var, Object obj) {
+        tia tiaVar = (tia) obj;
+        tiaVar.getClass();
+        rha rhaVar = descriptor;
+        k40 a2 = k40Var.a(rhaVar);
+        a2.h(rhaVar, 0, qn0.a, tiaVar.a);
+        a2.h(rhaVar, 1, vs3.a, tiaVar.b);
+        vx5 vx5Var = vx5.a;
+        a2.h(rhaVar, 2, vx5Var, tiaVar.c);
+        a2.h(rhaVar, 3, vx5Var, tiaVar.d);
+        a2.h(rhaVar, 4, vo6.a, tiaVar.e);
+        a2.l(rhaVar);
+    }
+
+    @Override // w36
+    public final Object c(cwf cwfVar) {
+        rha rhaVar = descriptor;
+        cwf a2 = cwfVar.a(rhaVar);
+        int i = 0;
+        Boolean bool = null;
+        Double d = null;
+        Integer num = null;
+        Integer num2 = null;
+        Long l = null;
+        boolean z = true;
+        while (z) {
+            int b = a2.b(rhaVar);
+            if (b == -1) {
+                z = false;
+            } else if (b == 0) {
+                bool = (Boolean) a2.j(rhaVar, 0, qn0.a, bool);
+                i |= 1;
+            } else if (b == 1) {
+                d = (Double) a2.j(rhaVar, 1, vs3.a, d);
+                i |= 2;
+            } else if (b == 2) {
+                num = (Integer) a2.j(rhaVar, 2, vx5.a, num);
+                i |= 4;
+            } else if (b == 3) {
+                num2 = (Integer) a2.j(rhaVar, 3, vx5.a, num2);
+                i |= 8;
+            } else {
+                if (b != 4) {
+                    throw new n36(b);
+                }
+                l = (Long) a2.j(rhaVar, 4, vo6.a, l);
+                i |= 16;
+            }
         }
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
+        a2.o(rhaVar);
+        return new tia(i, bool, d, num, num2, l);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ria)) {
-            return false;
-        }
-        ria riaVar = (ria) obj;
-        return ey5.a(this.a, riaVar.a) && ey5.a(this.b, riaVar.b) && ey5.a(this.c, riaVar.c) && ey5.a(this.d, riaVar.d) && ey5.a(this.e, riaVar.e);
-    }
-
-    public final int hashCode() {
-        Boolean bool = this.a;
-        int hashCode = (bool == null ? 0 : bool.hashCode()) * 31;
-        Double d = this.b;
-        int hashCode2 = (hashCode + (d == null ? 0 : d.hashCode())) * 31;
-        Integer num = this.c;
-        int hashCode3 = (hashCode2 + (num == null ? 0 : num.hashCode())) * 31;
-        Integer num2 = this.d;
-        int hashCode4 = (hashCode3 + (num2 == null ? 0 : num2.hashCode())) * 31;
-        Long l = this.e;
-        return hashCode4 + (l != null ? l.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
-    }
-
-    public ria(Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
+    @Override // w36
+    public final rha d() {
+        return descriptor;
     }
 }

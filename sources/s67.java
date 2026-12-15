@@ -1,36 +1,40 @@
 // default package
 
-import org.webrtc.AudioTrack;
 import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class s67 implements NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ MediaStream b;
-    public final /* synthetic */ AudioTrack c;
+    public final /* synthetic */ VideoTrack c;
 
-    public /* synthetic */ s67(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
+    public /* synthetic */ s67(MediaStream mediaStream, VideoTrack videoTrack, byte b) {
         this.a = b;
         this.b = mediaStream;
-        this.c = audioTrack;
+        this.c = videoTrack;
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
     public final Object call(long j) {
-        Boolean lambda$addTrack$1;
-        Boolean lambda$removeTrack$7;
+        Boolean lambda$removeTrack$9;
+        Boolean lambda$addPreservedTrack$5;
+        Boolean lambda$addTrack$3;
         byte b = this.a;
-        AudioTrack audioTrack = this.c;
+        VideoTrack videoTrack = this.c;
         MediaStream mediaStream = this.b;
         switch (b) {
             case 0:
-                lambda$addTrack$1 = mediaStream.lambda$addTrack$1(audioTrack, j);
-                return lambda$addTrack$1;
+                lambda$removeTrack$9 = mediaStream.lambda$removeTrack$9(videoTrack, j);
+                return lambda$removeTrack$9;
+            case 1:
+                lambda$addPreservedTrack$5 = mediaStream.lambda$addPreservedTrack$5(videoTrack, j);
+                return lambda$addPreservedTrack$5;
             default:
-                lambda$removeTrack$7 = mediaStream.lambda$removeTrack$7(audioTrack, j);
-                return lambda$removeTrack$7;
+                lambda$addTrack$3 = mediaStream.lambda$addTrack$3(videoTrack, j);
+                return lambda$addTrack$3;
         }
     }
 }

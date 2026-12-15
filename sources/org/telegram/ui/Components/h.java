@@ -3,7 +3,7 @@ package org.telegram.ui.Components;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class h extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
@@ -24,7 +24,7 @@ public final class h extends AnimatorListenerAdapter {
         chatActivityEnterView.Z1.setAlpha(1.0f);
         chatActivityEnterView.Z1.setTranslationX(0.0f);
         l lVar = chatActivityEnterView.D2;
-        if (lVar != null && hoa.N < 3) {
+        if (lVar != null && joa.N < 3) {
             ChatActivityEnterView chatActivityEnterView2 = lVar.W0;
             chatActivityEnterView2.S4 = true;
             chatActivityEnterView2.T4 = System.currentTimeMillis();
@@ -34,9 +34,9 @@ public final class h extends AnimatorListenerAdapter {
             az1Var.setAlpha(chatActivityEnterView.k0() ? 1.0f : 0.0f);
         }
         if (this.a) {
-            ye9 ye9Var = chatActivityEnterView.i1;
-            if (ye9Var != null) {
-                ye9Var.setVisibility(8);
+            af9 af9Var = chatActivityEnterView.i1;
+            if (af9Var != null) {
+                af9Var.setVisibility(8);
             }
             zx1 zx1Var = chatActivityEnterView.f1;
             if (zx1Var != null) {

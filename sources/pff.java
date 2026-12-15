@@ -1,231 +1,59 @@
 // default package
 
-import java.util.AbstractMap;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class pff extends mka {
-    public final /* synthetic */ byte b = 0;
-    public final AbstractMap c;
-
-    public pff(nxf nxfVar, wr2 wr2Var) {
-        super((byte) 1);
-        wr2Var.getClass();
-        this.c = wr2Var;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        switch (this.b) {
-            case 0:
-                ((e3) this.c).clear();
-                break;
-            default:
-                Iterator it = iterator();
-                while (true) {
-                    ymf ymfVar = (ymf) it;
-                    if (!ymfVar.hasNext()) {
-                        break;
-                    } else {
-                        ymfVar.next();
-                        ymfVar.remove();
-                    }
-                }
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                try {
-                    return ((wr2) ((e3) abstractMap).d).entrySet().contains(obj);
-                } catch (ClassCastException | NullPointerException unused) {
-                    return false;
-                }
-            default:
-                return ((wr2) abstractMap).containsKey(obj);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        switch (this.b) {
-            case 1:
-                return ((wr2) this.c).keySet().containsAll(collection);
-            default:
-                return super.containsAll(collection);
-        }
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        switch (this.b) {
-            case 1:
-                return this == obj || ((wr2) this.c).keySet().equals(obj);
-            default:
-                return super.equals(obj);
-        }
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        switch (this.b) {
-            case 1:
-                return ((wr2) this.c).keySet().hashCode();
-            default:
-                return super.hashCode();
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                return ((e3) abstractMap).isEmpty();
-            default:
-                return ((wr2) abstractMap).isEmpty();
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                return new d3((e3) abstractMap, (byte) 0);
-            default:
-                return new ymf(this, ((wr2) abstractMap).entrySet().iterator());
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        Object obj2;
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                if (contains(obj)) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    entry.getClass();
-                    Object key = entry.getKey();
-                    wr2 wr2Var = ((nxf) ((e3) abstractMap).e).c;
-                    wr2Var.getClass();
-                    try {
-                        obj2 = wr2Var.remove(key);
-                    } catch (ClassCastException | NullPointerException unused) {
-                        obj2 = null;
-                    }
-                    Collection collection = (Collection) obj2;
-                    if (collection != null) {
-                        collection.size();
-                        collection.clear();
-                    }
-                    break;
-                }
-                break;
-            default:
-                Collection collection2 = (Collection) ((wr2) abstractMap).remove(obj);
-                if (collection2 != null) {
-                    int size = collection2.size();
-                    collection2.clear();
-                    if (size > 0) {
+public abstract class pff {
+    public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
+        int i2;
+        int i3;
+        int a = bgf.a(obj);
+        int i4 = a & i;
+        int b = b(i4, obj3);
+        if (b != 0) {
+            int i5 = ~i;
+            int i6 = a & i5;
+            int i7 = -1;
+            while (true) {
+                i2 = b - 1;
+                int i8 = iArr[i2];
+                i3 = i8 & i;
+                if ((i8 & i5) != i6 || !phf.a(obj, objArr[i2]) || (objArr2 != null && !phf.a(obj2, objArr2[i2]))) {
+                    if (i3 == 0) {
                         break;
                     }
+                    i7 = i2;
+                    b = i3;
                 }
-                break;
+            }
+            if (i7 == -1) {
+                d(i4, i3, obj3);
+                return i2;
+            }
+            iArr[i7] = (iArr[i7] & i5) | (i3 & i);
+            return i2;
         }
-        return true;
+        return -1;
     }
 
-    @Override // mka, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean removeAll(Collection collection) {
-        switch (this.b) {
-            case 0:
-                try {
-                    if (collection != null) {
-                        return qgf.a(this, collection);
-                    }
-                    throw null;
-                } catch (UnsupportedOperationException unused) {
-                    Iterator it = collection.iterator();
-                    boolean z = false;
-                    while (it.hasNext()) {
-                        z |= remove(it.next());
-                    }
-                    return z;
-                }
-            default:
-                return super.removeAll(collection);
-        }
+    public static int b(int i, Object obj) {
+        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? (char) ((short[]) obj)[i] : ((int[]) obj)[i];
     }
 
-    @Override // mka, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean retainAll(Collection collection) {
-        int ceil;
-        switch (this.b) {
-            case 0:
-                try {
-                    if (collection != null) {
-                        return super.retainAll(collection);
-                    }
-                    throw null;
-                } catch (UnsupportedOperationException unused) {
-                    int size = collection.size();
-                    if (size >= 3) {
-                        ceil = size < 1073741824 ? (int) Math.ceil(size / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
-                    } else {
-                        if (size < 0) {
-                            hi6.j(qs9.j(size, "expectedSize cannot be negative but was: "));
-                            return false;
-                        }
-                        ceil = size + 1;
-                    }
-                    HashSet hashSet = new HashSet(ceil);
-                    for (Object obj : collection) {
-                        if (contains(obj) && (obj instanceof Map.Entry)) {
-                            hashSet.add(((Map.Entry) obj).getKey());
-                        }
-                    }
-                    nxf nxfVar = (nxf) ((e3) this.c).e;
-                    pff pffVar = nxfVar.a;
-                    if (pffVar == null) {
-                        pffVar = new pff(nxfVar, nxfVar.c);
-                        nxfVar.a = pffVar;
-                    }
-                    return pffVar.retainAll(hashSet);
-                }
-            default:
-                return super.retainAll(collection);
+    public static Object c(int i) {
+        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
+            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
         }
+        ji6.j(ss9.j(i, "must be power of 2 between 2^1 and 2^30: "));
+        return null;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                return ((wr2) ((e3) abstractMap).d).size();
-            default:
-                return ((wr2) abstractMap).size();
+    public static void d(int i, int i2, Object obj) {
+        if (obj instanceof byte[]) {
+            ((byte[]) obj)[i] = (byte) i2;
+        } else if (obj instanceof short[]) {
+            ((short[]) obj)[i] = (short) i2;
+        } else {
+            ((int[]) obj)[i] = i2;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pff(e3 e3Var) {
-        super((byte) 1);
-        this.c = e3Var;
     }
 }

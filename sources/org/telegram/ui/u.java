@@ -10,7 +10,7 @@ import android.util.Property;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class u extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -35,9 +35,9 @@ public final class u extends AnimatorListenerAdapter {
         photoViewer.f1.setVisibility(8);
         photoViewer.g1.setVisibility(8);
         photoViewer.h1.setVisibility(8);
-        bh8 bh8Var = photoViewer.D1;
-        if (bh8Var != null) {
-            bh8Var.setVisibility(4);
+        dh8 dh8Var = photoViewer.D1;
+        if (dh8Var != null) {
+            dh8Var.setVisibility(4);
         }
         photoViewer.p1.setVisibility(8);
         photoViewer.p1.setAlpha(0.0f);
@@ -71,8 +71,8 @@ public final class u extends AnimatorListenerAdapter {
                 min = photoViewer.j0(false);
             } else {
                 photoViewer.c6 = (-bm.M(93.0f)) + (!photoViewer.s ? bm.m / 2 : 0);
-                lu6 lu6Var = photoViewer.W4.c;
-                min = (lu6Var == null || !((i = lu6Var.k) == 90 || i == 270)) ? Math.min(photoViewer.i0(photoViewer.t4) / q, photoViewer.g0() / o) : Math.min(photoViewer.i0(photoViewer.t4) / o, photoViewer.g0() / q);
+                nu6 nu6Var = photoViewer.W4.c;
+                min = (nu6Var == null || !((i = nu6Var.k) == 90 || i == 270)) ? Math.min(photoViewer.i0(photoViewer.t4) / q, photoViewer.g0() / o) : Math.min(photoViewer.i0(photoViewer.t4) / o, photoViewer.g0() / q);
             }
             photoViewer.d6 = min2 / min;
             Rect rect = photoViewer.t2;
@@ -84,7 +84,7 @@ public final class u extends AnimatorListenerAdapter {
         photoViewer.o6 = animatorSet;
         animatorSet.playTogether(ObjectAnimator.ofFloat(photoViewer, to.g, 0.0f, 1.0f), ObjectAnimator.ofFloat(photoViewer.J1.getToolsView(), (Property<FrameLayout, Float>) View.TRANSLATION_Y, bm.M(186.0f), 0.0f));
         photoViewer.o6.setDuration(200L);
-        photoViewer.o6.addListener(new c48(this, (byte) 14));
+        photoViewer.o6.addListener(new e48(this, (byte) 14));
         photoViewer.o6.start();
     }
 }

@@ -1,44 +1,33 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class vkb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xkb b;
+public final class vkb extends bq7 {
+    private final Path O;
+    public final /* synthetic */ zlb P;
 
-    public /* synthetic */ vkb(xkb xkbVar, byte b) {
-        this.a = b;
-        this.b = xkbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vkb(zlb zlbVar, Activity activity, s83 s83Var, cn0 cn0Var) {
+        super(activity, s83Var, cn0Var);
+        this.P = zlbVar;
+        this.O = new Path();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xkb xkbVar = this.b;
-        switch (b) {
-            case 0:
-                xlb xlbVar = xkbVar.a;
-                ud1 ud1Var = xlbVar.D0;
-                if (ud1Var != null) {
-                    ud1Var.h(false);
-                }
-                if (xlbVar.R1 && xlbVar.S1 && xlbVar.C0 != null) {
-                    xlbVar.j0(false);
-                    CameraController.getInstance().stopVideoRecording(xlbVar.C0.getCameraSessionRecording(), false, false);
-                    break;
-                }
-                break;
-            case 1:
-                xkbVar.a.J(1, true);
-                break;
-            case 2:
-                xkbVar.a.J(1, true);
-                break;
-            default:
-                xkbVar.a.J(1, true);
-                break;
+    @Override // bq7
+    public final void a(gn0 gn0Var, Canvas canvas, RectF rectF, float f) {
+        if (canvas.isHardwareAccelerated()) {
+            canvas.save();
+            this.O.rewind();
+            this.O.addRoundRect(rectF, f, f, Path.Direction.CW);
+            canvas.clipPath(this.O);
+            canvas.translate(0.0f, 0.0f);
+            gn0Var.b(canvas, true);
+            canvas.restore();
         }
     }
 }

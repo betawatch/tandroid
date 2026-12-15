@@ -4,7 +4,7 @@ import android.content.Intent;
 import android.net.Uri;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r8 implements vd {
     public final /* synthetic */ byte a;
@@ -31,9 +31,9 @@ public final /* synthetic */ class r8 implements vd {
                     return;
                 }
             default:
-                lo6 lo6Var = new lo6();
-                lo6Var.G = (byte) 2;
-                x8Var.presentFragment(lo6Var, true);
+                no6 no6Var = new no6();
+                no6Var.G = (byte) 2;
+                x8Var.presentFragment(no6Var, true);
                 break;
         }
     }

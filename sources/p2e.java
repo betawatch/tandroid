@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import j$.util.DesugarCollections;
+import java.util.List;
+
 /* loaded from: classes.dex */
-public final class p2e implements gz7 {
-    public static final p2e a = new p2e();
+public abstract class p2e {
+    public static final r3e a = new r3e();
+    public static final s3e b = new s3e();
 
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) pfe.l(j, obj);
+        if (list instanceof k2e) {
+            unmodifiableList = ((k2e) list).g();
+        } else if (r3e.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        throw null;
+        pfe.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(ryd rydVar, ryd rydVar2, long j);
 }

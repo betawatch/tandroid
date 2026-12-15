@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class db3 extends dqb implements hw4 {
+public final class db3 extends fqb implements jw4 {
     public final /* synthetic */ byte a;
     public byte b;
     public /* synthetic */ boolean c;
@@ -35,16 +35,16 @@ public final class db3 extends dqb implements hw4 {
         }
     }
 
-    @Override // hw4
+    @Override // jw4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        ojc ojcVar = ojc.a;
+        qjc qjcVar = qjc.a;
         Boolean bool = (Boolean) obj;
         bool.booleanValue();
         qz2 qz2Var = (qz2) obj2;
         switch (b) {
         }
-        return ((db3) create(bool, qz2Var)).invokeSuspend(ojcVar);
+        return ((db3) create(bool, qz2Var)).invokeSuspend(qjcVar);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -61,7 +61,7 @@ public final class db3 extends dqb implements hw4 {
     */
     public final Object invokeSuspend(Object obj) {
         Throwable th;
-        fab fabVar;
+        hab habVar;
         boolean z;
         boolean z2;
         Object obj2;
@@ -76,7 +76,7 @@ public final class db3 extends dqb implements hw4 {
                 } catch (Throwable th2) {
                     th = th2;
                     if (z3 != 0) {
-                        xx5 c = jb3Var.c();
+                        zx5 c = jb3Var.c();
                         this.f = th;
                         this.c = z3;
                         this.b = (byte) 2;
@@ -90,7 +90,7 @@ public final class db3 extends dqb implements hw4 {
                     }
                 }
                 if (z3 == 0) {
-                    c9f.b(obj);
+                    e9f.b(obj);
                     boolean z4 = this.c;
                     this.c = z4;
                     this.b = (byte) 1;
@@ -102,30 +102,30 @@ public final class db3 extends dqb implements hw4 {
                 } else {
                     if (z3 != 1) {
                         if (z3 != 2) {
-                            trb.b("call to 'resume' before 'invoke' with coroutine");
+                            vrb.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
                         boolean z5 = this.c;
                         th = (Throwable) this.f;
-                        c9f.b(obj);
+                        e9f.b(obj);
                         z3 = z5;
                         i = ((Number) obj).intValue();
                         th = th;
-                        fabVar = new ce9(i, th);
+                        habVar = new ee9(i, th);
                         z = z3;
-                        return new g68(fabVar, Boolean.valueOf(z));
+                        return new i68(habVar, Boolean.valueOf(z));
                     }
                     boolean z6 = this.c;
-                    c9f.b(obj);
+                    e9f.b(obj);
                     z3 = z6;
                 }
-                fabVar = (fab) obj;
+                habVar = (hab) obj;
                 z = z3;
-                return new g68(fabVar, Boolean.valueOf(z));
+                return new i68(habVar, Boolean.valueOf(z));
             default:
                 byte b3 = this.b;
                 if (b3 == 0) {
-                    c9f.b(obj);
+                    e9f.b(obj);
                     z2 = this.c;
                     this.c = z2;
                     this.b = (byte) 1;
@@ -136,20 +136,20 @@ public final class db3 extends dqb implements hw4 {
                 } else {
                     if (b3 != 1) {
                         if (b3 != 2) {
-                            trb.b("call to 'resume' before 'invoke' with coroutine");
+                            vrb.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
                         obj2 = this.f;
-                        c9f.b(obj);
+                        e9f.b(obj);
                         i = ((Number) obj).intValue();
                         obj = obj2;
                         return new f93(obj == null ? obj.hashCode() : 0, i, obj);
                     }
                     z2 = this.c;
-                    c9f.b(obj);
+                    e9f.b(obj);
                 }
                 if (z2) {
-                    xx5 c2 = jb3Var.c();
+                    zx5 c2 = jb3Var.c();
                     this.f = obj;
                     this.b = (byte) 2;
                     Object b4 = c2.b(this);

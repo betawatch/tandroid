@@ -17,18 +17,18 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class up4 {
-    public static final tva W = new tva(new lm4((byte) 8), new lm4((byte) 9));
-    public static final tva X = new tva(new lm4((byte) 10), new lm4((byte) 11));
+    public static final vva W = new vva(new lm4((byte) 8), new lm4((byte) 9));
+    public static final vva X = new vva(new lm4((byte) 10), new lm4((byte) 11));
     public int A;
     public int B;
     public float E;
     public float F;
-    public nza G;
-    public nza H;
-    public b8a J;
+    public pza G;
+    public pza H;
+    public d8a J;
     public boolean K;
     public float L;
     public float M;
@@ -37,8 +37,8 @@ public final class up4 {
     public boolean P;
     public AnimatorSet Q;
     public boolean R;
-    public final hn8 a;
-    public final en8 b;
+    public final jn8 a;
+    public final gn8 b;
     public final Activity c;
     public final boolean d;
     public WindowManager e;
@@ -47,7 +47,7 @@ public final class up4 {
     public boolean i;
     public tp4 j;
     public np4 k;
-    public in8 l;
+    public kn8 l;
     public View m;
     public ImageView n;
     public np4 o;
@@ -65,23 +65,23 @@ public final class up4 {
     public final WindowManager.LayoutParams f = new WindowManager.LayoutParams();
     public float C = 1.0f;
     public float D = 1.4f;
-    public final cpc I = new cpc(false);
+    public final epc I = new epc(false);
     public final float[] S = new float[2];
     public final lp4 T = new lp4(this, 2);
     public final op4 U = new op4(this, 0 == true ? 1 : 0);
     public final op4 V = new op4(this, 1);
 
     /* JADX WARN: Multi-variable type inference failed */
-    public up4(hn8 hn8Var, Activity activity) {
-        this.a = hn8Var;
-        en8 en8Var = hn8Var.a;
-        this.b = en8Var;
+    public up4(jn8 jn8Var, Activity activity) {
+        this.a = jn8Var;
+        gn8 gn8Var = jn8Var.a;
+        this.b = gn8Var;
         this.c = activity;
-        this.d = en8Var.L0() == 1;
+        this.d = gn8Var.L0() == 1;
     }
 
     public static float e(float f, float f2) {
-        return o4f.a(f, n(), (bm.q.y - f2) - n());
+        return q4f.a(f, n(), (bm.q.y - f2) - n());
     }
 
     public static int j(float f) {
@@ -155,9 +155,9 @@ public final class up4 {
     }
 
     public final boolean c() {
-        en8 en8Var = this.b;
-        if (en8Var.C2()) {
-            return en8Var.n() != -9223372036854775807L && en8Var.getDuration() >= 15000;
+        gn8 gn8Var = this.b;
+        if (gn8Var.C2()) {
+            return gn8Var.n() != -9223372036854775807L && gn8Var.getDuration() >= 15000;
         }
         return false;
     }
@@ -183,22 +183,22 @@ public final class up4 {
         this.b.P0();
     }
 
-    public final void f(hl8 hl8Var) {
+    public final void f(il8 il8Var) {
         m();
-        in8 in8Var = this.l;
+        kn8 kn8Var = this.l;
         this.l = null;
-        if (in8Var != null) {
-            bm.E2(in8Var);
+        if (kn8Var != null) {
+            bm.E2(kn8Var);
         }
         View view = this.m;
         if (view != null) {
             bm.E2(view);
             this.m = null;
         }
-        hl8Var.run();
-        if (in8Var != null) {
-            SurfaceTexture surfaceTexture = in8Var.a;
-            in8Var.a = null;
+        il8Var.run();
+        if (kn8Var != null) {
+            SurfaceTexture surfaceTexture = kn8Var.a;
+            kn8Var.a = null;
             if (surfaceTexture != null) {
                 surfaceTexture.release();
             }
@@ -223,9 +223,9 @@ public final class up4 {
     }
 
     public final int i() {
-        en8 en8Var = this.b;
-        int U0 = en8Var.U0();
-        int R1 = en8Var.R1();
+        gn8 gn8Var = this.b;
+        int U0 = gn8Var.U0();
+        int R1 = gn8Var.R1();
         return j((U0 <= 0 || R1 <= 0) ? 0.5625f : R1 / U0);
     }
 
@@ -292,15 +292,15 @@ public final class up4 {
     }
 
     public final void r() {
-        en8 en8Var = this.b;
-        if (en8Var.k()) {
-            en8Var.f();
+        gn8 gn8Var = this.b;
+        if (gn8Var.k()) {
+            gn8Var.f();
         } else {
             if (this.K) {
-                en8Var.g(0L);
+                gn8Var.g(0L);
                 this.K = false;
             }
-            en8Var.l();
+            gn8Var.l();
         }
         l();
         this.a.b.d();
@@ -330,12 +330,12 @@ public final class up4 {
         if (this.q == null || this.K) {
             return;
         }
-        en8 en8Var = this.b;
-        long duration = en8Var.getDuration();
+        gn8 gn8Var = this.b;
+        long duration = gn8Var.getDuration();
         if (duration > 0) {
-            this.L = en8Var.n() / duration;
+            this.L = gn8Var.n() / duration;
         }
-        this.M = Math.max(this.M, en8Var.Z1());
+        this.M = Math.max(this.M, gn8Var.Z1());
         this.q.invalidate();
     }
 
@@ -361,9 +361,9 @@ public final class up4 {
             try {
                 this.e.updateViewLayout(this.j, this.f);
             } catch (IllegalArgumentException unused) {
-                nza nzaVar = this.G;
-                if (nzaVar != null) {
-                    nzaVar.d();
+                pza pzaVar = this.G;
+                if (pzaVar != null) {
+                    pzaVar.d();
                     this.H.d();
                 }
             }

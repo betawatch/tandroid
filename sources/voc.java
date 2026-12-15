@@ -1,162 +1,149 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class voc extends TextureView implements TextureView.SurfaceTextureListener {
-    public vpc a;
-    public sj4 b;
-    public final bf9 c;
-    public int d;
-    public int e;
-    public fib f;
-    public uoc h;
-    public int n;
-    public int r;
-    public cn0 s;
+public final class voc extends View {
+    public final io a;
+    public final io b;
+    public final Paint c;
+    public final Paint d;
+    public final Paint e;
+    public boolean f;
+    public final gn h;
+    public final int[] n;
 
-    public voc(vpc vpcVar, Context context) {
+    public voc(Context context) {
         super(context);
-        this.c = new bf9();
-        this.a = vpcVar;
-        setSurfaceTextureListener(this);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        Paint paint3 = new Paint(1);
+        this.e = paint3;
+        f73 f73Var = f73.h;
+        this.h = new gn(this, 0L, 300L, f73Var);
+        this.n = new int[]{uv7.Z1, uv7.O3, 360, 480, 720, 1080, 1440, 2160};
+        io ioVar = new io(true, false, false);
+        this.a = ioVar;
+        ioVar.n(0.4f, 360L, f73Var);
+        ioVar.x(bm.q1("fonts/num.otf"));
+        ioVar.u(-1);
+        ioVar.w(bm.O(10.6f));
+        ioVar.setCallback(this);
+        ioVar.b = 17;
+        io ioVar2 = new io(true, false, false);
+        this.b = ioVar2;
+        ioVar2.n(0.2f, 360L, f73Var);
+        ioVar2.x(bm.q1("fonts/num.otf"));
+        ioVar2.u(-1);
+        ioVar2.w(bm.O(8.6f));
+        ioVar2.setCallback(this);
+        ioVar2.b = 5;
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        ioVar2.a.setXfermode(new PorterDuffXfermode(mode));
+        ioVar2.N = bm.q.x;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint2.setColor(-1);
+        paint3.setXfermode(new PorterDuffXfermode(mode));
     }
 
-    public final void a(float f, float f2, float f3, float f4) {
-        bf9 bf9Var = this.c;
-        bf9Var.a = f;
-        bf9Var.b = f2;
-        bf9Var.c = f3;
-        bf9Var.d = f4;
-    }
-
-    public Bitmap getUiBlurBitmap() {
-        hn0 hn0Var;
-        sj4 sj4Var = this.b;
-        if (sj4Var == null || (hn0Var = sj4Var.J) == null) {
-            return null;
-        }
-        synchronized (hn0Var.n) {
-            if (hn0Var.q) {
-                return hn0Var.p;
+    public final void a(int i, boolean z, boolean z2) {
+        this.f = !z || z2;
+        io ioVar = this.b;
+        io ioVar2 = this.a;
+        if (z2) {
+            ioVar2.t("GIF", true, true);
+            ioVar.t("", true, true);
+        } else {
+            ioVar2.t(i >= 720 ? "HD" : "SD", true, true);
+            int[] iArr = this.n;
+            int length = iArr.length - 1;
+            while (true) {
+                if (length < 0) {
+                    length = -1;
+                    break;
+                } else if (i >= iArr[length]) {
+                    break;
+                } else {
+                    length--;
+                }
             }
-            return null;
-        }
-    }
-
-    public int getVideoHeight() {
-        return this.e;
-    }
-
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int i3;
-        if (this.b != null || surfaceTexture == null || this.a == null) {
-            return;
-        }
-        sj4 sj4Var = new sj4(surfaceTexture, new f3c(this, (byte) 10), this.f, this.s, i, i2);
-        this.b = sj4Var;
-        sj4Var.f(this.n, this.r);
-        sj4 sj4Var2 = this.b;
-        cn0 cn0Var = this.s;
-        hn0 hn0Var = sj4Var2.J;
-        if (hn0Var != null) {
-            cn0 cn0Var2 = hn0Var.t;
-            if (cn0Var2 != null && cn0Var2.m != null) {
-                cn0Var2.m = null;
-            }
-            hn0Var.t = cn0Var;
-            if (cn0Var != null && cn0Var.m != hn0Var) {
-                cn0Var.m = hn0Var;
-                cn0Var.d();
-            }
-        }
-        int i4 = this.d;
-        byte b = 0;
-        if (i4 != 0 && (i3 = this.e) != 0) {
-            sj4 sj4Var3 = this.b;
-            sj4Var3.getClass();
-            sj4Var3.postRunnable(new oj4(sj4Var3, i4, i3, b));
-        }
-        this.b.b(true, true, false);
-        uoc uocVar = this.h;
-        if (uocVar != null) {
-            uocVar.a(this.b);
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        sj4 sj4Var = this.b;
-        if (sj4Var == null) {
-            return true;
-        }
-        sj4Var.postRunnable(new qj4(sj4Var, (byte) 0));
-        this.b = null;
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        sj4 sj4Var = this.b;
-        if (sj4Var != null) {
-            sj4Var.postRunnable(new oj4(sj4Var, i, i2, (byte) 1));
-            this.b.b(false, true, false);
-            this.b.postRunnable(new toc(this, (byte) 0));
-        }
-    }
-
-    public void setDelegate(uoc uocVar) {
-        this.h = uocVar;
-        sj4 sj4Var = this.b;
-        if (sj4Var != null) {
-            if (uocVar == null) {
-                sj4Var.c(null);
+            if (length < 0) {
+                ioVar.t("", true, true);
+            } else if (length == 6) {
+                ioVar.t("2K", TextUtils.isEmpty(ioVar.i), true);
+            } else if (length == 7) {
+                ioVar.t("4K", TextUtils.isEmpty(ioVar.i), true);
             } else {
-                uocVar.a(sj4Var);
+                ioVar.t(String.valueOf(iArr[length]), TextUtils.isEmpty(ioVar.i), true);
             }
         }
+        setClickable(!this.f);
+        invalidate();
     }
 
-    public void setHDRInfo(fib fibVar) {
-        this.f = fibVar;
-        sj4 sj4Var = this.b;
-        if (sj4Var != null) {
-            sj4Var.postRunnable(new si4(sj4Var, fibVar, (byte) 1));
-        }
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), uv7.d4, 31);
+        float z = n4c.z(this.h.d(this.f), 0.35f, 1.0f, 255.0f);
+        int i = (int) z;
+        Paint paint = this.c;
+        paint.setAlpha(i);
+        paint.setStrokeWidth(bm.O(1.33f));
+        float O = bm.O(21.33f);
+        float O2 = bm.O(6.0f);
+        io ioVar = this.a;
+        float max = Math.max(O, ioVar.c() + O2);
+        float O3 = bm.O(17.33f);
+        RectF rectF = bm.P;
+        rectF.set((getWidth() - max) / 2.0f, (getHeight() - O3) / 2.0f, (getWidth() + max) / 2.0f, (getHeight() + O3) / 2.0f);
+        canvas.drawRoundRect(rectF, bm.O(4.0f), bm.O(4.0f), paint);
+        Rect rect = bm.Q;
+        rect.set(0, (int) ((getHeight() - O3) / 2.0f), getWidth(), (int) ((getHeight() + O3) / 2.0f));
+        ioVar.setBounds(rect);
+        ioVar.C = i;
+        ioVar.draw(canvas);
+        io ioVar2 = this.b;
+        rect.set((int) ((bm.O(16.0f) + (getWidth() / 2.0f)) - (ioVar2.c() + (bm.O(2.0f) * ioVar2.i()))), (int) ((getHeight() / 2.0f) - bm.O(14.0f)), (int) (bm.O(16.0f) + (getWidth() / 2.0f)), (int) (((getHeight() / 2.0f) - bm.O(14.0f)) + bm.O(8.33f)));
+        rectF.set(rect);
+        rectF.inset(-bm.O(1.33f), -bm.O(1.33f));
+        canvas.drawRoundRect(rectF, bm.O(1.66f), bm.O(1.66f), this.e);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), uv7.d4, 31);
+        rectF.set(rect);
+        int i2 = (int) (ioVar2.i() * z);
+        Paint paint2 = this.d;
+        paint2.setAlpha(i2);
+        canvas.drawRoundRect(rectF, bm.O(1.66f), bm.O(1.66f), paint2);
+        rect.offset((int) (-bm.O(1.33f)), 0);
+        canvas.save();
+        ioVar2.setBounds(rect);
+        ioVar2.draw(canvas);
+        canvas.restore();
+        canvas.restore();
+        canvas.restore();
     }
 
-    @Override // android.view.TextureView
-    public void setTransform(Matrix matrix) {
-        super.setTransform(matrix);
-        sj4 sj4Var = this.b;
-        if (sj4Var != null) {
-            int width = getWidth();
-            int height = getHeight();
-            hn0 hn0Var = sj4Var.J;
-            if (hn0Var != null) {
-                Matrix matrix2 = hn0Var.v;
-                matrix.invert(matrix2);
-                float f = width;
-                float f2 = height;
-                matrix2.preScale(f, f2);
-                matrix2.postScale(1.0f / f, 1.0f / f2);
-                hn0Var.c(matrix2);
-                sj4Var.b(false, false, false);
-            }
-        }
+    public void setPhotoState(boolean z) {
+        this.f = false;
+        this.a.t(z ? "HD" : "SD", true, true);
+        this.b.t("", false, true);
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.a == drawable || this.b == drawable || super.verifyDrawable(drawable);
     }
 }

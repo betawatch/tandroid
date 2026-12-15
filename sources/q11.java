@@ -41,9 +41,9 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc, vd, im3, ej9, u9, fd0, uf9, xi7, bk, r56, hf9, qc9, rl7, ResultCallback, jq5, tg8, yt5, i32 {
+public final /* synthetic */ class q11 implements RequestDelegateTimestamp, ymc, vd, im3, gj9, u9, fd0, wf9, zi7, bk, t56, jf9, sc9, tl7, ResultCallback, lq5, vg8, au5, i32 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -61,27 +61,27 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
 
     @Override // bk
     public final void H(int i, int i2, boolean z) {
-        bb7 threadMessage;
+        db7 threadMessage;
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
         switch (b) {
             case 12:
                 gw1 gw1Var = (gw1) obj2;
-                gw1Var.getSendMessagesHelper().q0(pga.b((String) obj, gw1Var.l6, gw1Var.F5, gw1Var.m4, null, false, null, null, null, z, i, 0, null, false));
+                gw1Var.getSendMessagesHelper().q0(rga.b((String) obj, gw1Var.l6, gw1Var.F5, gw1Var.m4, null, false, null, null, null, z, i, 0, null, false));
                 gw1Var.a0.setFieldText("");
                 gw1Var.A7(false);
                 break;
             case 15:
                 gw1 gw1Var2 = (gw1) obj2;
                 gw1Var2.F6();
-                rga.X(gw1Var2.getAccountInstance(), (Uri) obj, gw1Var2.l6, gw1Var2.F5, gw1Var2.m4, null, gw1Var2.H5, z, i, gw1Var2.W6());
+                tga.X(gw1Var2.getAccountInstance(), (Uri) obj, gw1Var2.l6, gw1Var2.F5, gw1Var2.m4, null, gw1Var2.H5, z, i, gw1Var2.W6());
                 break;
             case 18:
                 qv1 qv1Var = (qv1) obj2;
-                bb7 bb7Var = (bb7) obj;
+                db7 db7Var = (db7) obj;
                 if (z) {
-                    qv1Var.a.getMessagesController().t(bb7Var.k.id, i, si3.n(bb7Var.k.peer_id), null, false);
+                    qv1Var.a.getMessagesController().t(db7Var.k.id, i, si3.n(db7Var.k.peer_id), null, false);
                     break;
                 }
                 break;
@@ -89,13 +89,13 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
                 String str = (String) obj;
                 ChatActivityEnterView chatActivityEnterView = ((zy1) obj2).a;
                 long j = chatActivityEnterView.F3;
-                bb7 bb7Var2 = chatActivityEnterView.I3;
+                db7 db7Var2 = chatActivityEnterView.I3;
                 threadMessage = chatActivityEnterView.getThreadMessage();
-                pga b2 = pga.b(str, j, bb7Var2, threadMessage, null, false, null, null, null, z, i, i2, null, false);
+                rga b2 = rga.b(str, j, db7Var2, threadMessage, null, false, null, null, null, z, i, i2, null, false);
                 gw1 gw1Var3 = chatActivityEnterView.E3;
                 b2.K = gw1Var3 != null ? gw1Var3.W6() : null;
                 b2.Q = chatActivityEnterView.l7;
-                rga.B(chatActivityEnterView.R).q0(b2);
+                tga.B(chatActivityEnterView.R).q0(b2);
                 chatActivityEnterView.setFieldText("");
                 chatActivityEnterView.n0.c();
                 jy1 jy1Var = chatActivityEnterView.K0;
@@ -111,11 +111,11 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
                 if (z) {
                     v82Var.k0 = i;
                     v82Var.j0 = 0;
-                    if (!(view instanceof yub)) {
+                    if (!(view instanceof avb)) {
                         v82Var.K.g(v82Var.U0);
                         break;
                     } else {
-                        v82Var.j0((yub) view, true);
+                        v82Var.j0((avb) view, true);
                         break;
                     }
                 }
@@ -123,11 +123,11 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
         }
     }
 
-    @Override // jq5
-    public final boolean a(MotionEvent motionEvent, w65 w65Var) {
+    @Override // lq5
+    public final boolean a(MotionEvent motionEvent, y65 y65Var) {
         Location location;
         i62 i62Var = (i62) this.b;
-        ayb aybVar = (ayb) this.c;
+        cyb cybVar = (cyb) this.c;
         ImageView imageView = i62Var.J;
         Property property = View.TRANSLATION_Y;
         ImageView imageView2 = i62Var.j0;
@@ -158,33 +158,33 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
         }
         if (motionEvent.getAction() == 2) {
             if (!i62Var.D0) {
-                int i = eyb.dj;
-                gzb.s(imageView, i, aybVar, PorterDuff.Mode.MULTIPLY);
+                int i = gyb.dj;
+                izb.s(imageView, i, cybVar, PorterDuff.Mode.MULTIPLY);
                 imageView.setTag(Integer.valueOf(i));
                 i62Var.D0 = true;
             }
-            t65 t65Var = i62Var.V;
-            if (t65Var != null && (location = i62Var.A0) != null) {
-                location.setLatitude(((kq5) t65Var.d().b).a);
-                i62Var.A0.setLongitude(((kq5) i62Var.V.d().b).b);
+            v65 v65Var = i62Var.V;
+            if (v65Var != null && (location = i62Var.A0) != null) {
+                location.setLatitude(((mq5) v65Var.d().b).a);
+                i62Var.A0.setLongitude(((mq5) i62Var.V.d().b).b);
             }
             i62Var.f0.L(i62Var.A0);
         }
-        return w65Var.a(motionEvent).booleanValue();
+        return y65Var.a(motionEvent).booleanValue();
     }
 
-    @Override // xi7
+    @Override // zi7
     public final boolean b(TLRPC.TL_error tL_error) {
         ((gw1) this.b).M8((Context) this.c, tL_error);
         return false;
     }
 
-    @Override // uf9
+    @Override // wf9
     public final boolean c(int i, View view) {
         return ((zh1) this.b).J0((Context) this.c, view, i);
     }
 
-    @Override // ej9
+    @Override // gj9
     public final void call() {
         IStartCarApp iStartCarApp = (IStartCarApp) this.b;
         Intent intent = (Intent) this.c;
@@ -192,11 +192,11 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
         iStartCarApp.startCarApp(intent);
     }
 
-    @Override // tg8
-    public final void d(ug8 ug8Var) {
+    @Override // vg8
+    public final void d(wg8 wg8Var) {
         TLRPC.Chat chat;
         n72 n72Var = (n72) this.b;
-        ug8 ug8Var2 = (ug8) this.c;
+        wg8 wg8Var2 = (wg8) this.c;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = n72Var.y;
         boolean z = chatAttachAlertPhotoLayout.H0;
         b32 b32Var = chatAttachAlertPhotoLayout.d;
@@ -206,14 +206,14 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
             if (b != 0 || b32Var.I0) {
                 return;
             }
-            int intValue = ((Integer) ug8Var.getTag()).intValue();
-            uu6 photoEntry = ug8Var.getPhotoEntry();
+            int intValue = ((Integer) wg8Var.getTag()).intValue();
+            wu6 photoEntry = wg8Var.getPhotoEntry();
             if (chatAttachAlertPhotoLayout.o0(photoEntry)) {
                 return;
             }
             HashMap hashMap = ChatAttachAlertPhotoLayout.Y1;
             if (hashMap.size() + 1 > chatAttachAlertPhotoLayout.F0()) {
-                new m41(b32Var.y2, chatAttachAlertPhotoLayout.c).t(bm.V2(ii6.G(eVar.getMessagesController().n4.s0.f(), "BusinessRepliesToastLimit", new Object[0])), null).j();
+                new m41(b32Var.y2, chatAttachAlertPhotoLayout.c).t(bm.V2(ki6.G(eVar.getMessagesController().n4.s0.f(), "BusinessRepliesToastLimit", new Object[0])), null).j();
                 return;
             }
             boolean containsKey = hashMap.containsKey(Integer.valueOf(photoEntry.C));
@@ -222,7 +222,7 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
                 if (!b32Var.X2 || !(eVar instanceof gw1) || (chat = ((gw1) eVar).e) == null || bf2.N(chat) || !chat.slowmode_enabled || chatAttachAlertPhotoLayout.a0 == 2) {
                     return;
                 }
-                dk.L(chatAttachAlertPhotoLayout.getContext(), ii6.M0(2131744944, null), ii6.M0(2131744937, null), null, null, chatAttachAlertPhotoLayout.c).o();
+                dk.L(chatAttachAlertPhotoLayout.getContext(), ki6.M0(2131744944, null), ki6.M0(2131744937, null), null, null, chatAttachAlertPhotoLayout.c).o();
                 if (chatAttachAlertPhotoLayout.a0 == 1) {
                     chatAttachAlertPhotoLayout.a0 = (byte) 2;
                     return;
@@ -231,9 +231,9 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
             }
             int size = !containsKey ? ChatAttachAlertPhotoLayout.Z1.size() : -1;
             if ((eVar instanceof gw1) && b32Var.X2) {
-                ug8Var.d(size, z2, true);
+                wg8Var.d(size, z2, true);
             } else {
-                ug8Var.d(-1, z2, true);
+                wg8Var.d(-1, z2, true);
             }
             chatAttachAlertPhotoLayout.f0(photoEntry, intValue);
             n72 n72Var2 = chatAttachAlertPhotoLayout.M;
@@ -250,25 +250,25 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
                 n72Var2.g(intValue);
             }
             b32Var.m1(containsKey ? 2 : 1);
-            ug8Var2.setHasSpoiler(photoEntry.M);
-            ug8Var2.setHighQuality(photoEntry.c());
-            ug8Var2.i(photoEntry.N, hashMap.size() > 1);
+            wg8Var2.setHasSpoiler(photoEntry.M);
+            wg8Var2.setHighQuality(photoEntry.c());
+            wg8Var2.i(photoEntry.N, hashMap.size() > 1);
         }
     }
 
-    @Override // hf9
+    @Override // jf9
     public final void e() {
         gw1 gw1Var = (gw1) this.b;
-        ((m45) this.c).g();
+        ((o45) this.c).g();
         gw1Var.M7();
     }
 
     @Override // i32
     public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        zmc zmcVar = (zmc) this.b;
+        cnc cncVar = (cnc) this.b;
         o51 o51Var = (o51) this.c;
         if (!arrayList.isEmpty()) {
-            zmcVar.a(new cq8((bb7) arrayList.get(0)));
+            cncVar.a(new eq8((db7) arrayList.get(0)));
         }
         o51Var.W(true);
     }
@@ -296,7 +296,7 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
         carAppPermissionActivity.finish();
     }
 
-    @Override // vmc
+    @Override // ymc
     public final void h(Object obj, TLRPC.Document document, Boolean bool) {
         p51 p51Var = (p51) this.b;
         View view = (View) this.c;
@@ -305,7 +305,7 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
         k51 k51Var = p51Var.n;
         p51Var.y = document;
         k51Var.setSticker(document);
-        ((yub) view).setValueSticker(document);
+        ((avb) view).setValueSticker(document);
         p51Var.h0(true);
     }
 
@@ -331,10 +331,10 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
         }
     }
 
-    @Override // qc9
+    @Override // sc9
     public final void j(long j, TLRPC.MessagePeerReaction messagePeerReaction) {
         rq1 rq1Var = (rq1) this.b;
-        bb7 bb7Var = (bb7) this.c;
+        db7 db7Var = (db7) this.c;
         gw1 gw1Var = rq1Var.p;
         Bundle bundle = new Bundle();
         if (j > 0) {
@@ -342,13 +342,13 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
         } else {
             bundle.putLong("chat_id", -j);
         }
-        bundle.putInt("report_reaction_message_id", bb7Var.f1());
+        bundle.putInt("report_reaction_message_id", db7Var.f1());
         bundle.putLong("report_reaction_from_dialog_id", gw1Var.l6);
         gw1Var.presentFragment(new ProfileActivity(bundle, null));
         gw1Var.L5(true);
     }
 
-    @Override // r56
+    @Override // t56
     public final void k(Exception exc) {
         AtomicBoolean atomicBoolean = (AtomicBoolean) this.b;
         AtomicReference atomicReference = (AtomicReference) this.c;
@@ -360,7 +360,7 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
         }
     }
 
-    @Override // rl7
+    @Override // tl7
     public final void n(boolean z) {
         wr1 wr1Var = (wr1) this.b;
         long j = ((TLRPC.User) this.c).id;
@@ -396,7 +396,7 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
     @Override // org.telegram.tgnet.ResultCallback
     public final void onComplete(Object obj) {
         ew1 ew1Var = (ew1) this.b;
-        yn7 yn7Var = (yn7) this.c;
+        ao7 ao7Var = (ao7) this.c;
         Pair pair = (Pair) obj;
         if (pair != null) {
             long longValue = ((Long) pair.first).longValue();
@@ -405,13 +405,13 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
             if (f24Var == null || longValue != f24Var.h(ew1Var.j ? 1 : 0) || bitmap == null) {
                 return;
             }
-            yn7Var.I = bitmap;
-            yn7Var.i();
+            ao7Var.I = bitmap;
+            ao7Var.i();
         }
     }
 
     @Override // im3
-    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, bac bacVar) {
+    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, dac dacVar) {
         p71 p71Var = (p71) this.b;
         om3 om3Var2 = (om3) this.c;
         ArrayList arrayList2 = p71Var.c;
@@ -430,7 +430,7 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
                     z3 = false;
                     break;
                 }
-                if (((g71) p71Var.d.get(i5)).a == ((zl7) arrayList.get(i4)).a) {
+                if (((g71) p71Var.d.get(i5)).a == ((bm7) arrayList.get(i4)).a) {
                     g71Var = (g71) p71Var.d.get(i5);
                     break;
                 }
@@ -439,7 +439,7 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
             if (!z3) {
                 int i6 = p71Var.getMessagesController().k4.c(p71Var.e) == 2 ? 3 : 2;
                 ArrayList arrayList3 = p71Var.d;
-                g71 g71Var2 = new g71(((zl7) arrayList.get(i4)).a, i6);
+                g71 g71Var2 = new g71(((bm7) arrayList.get(i4)).a, i6);
                 arrayList3.add(g71Var2);
                 g71Var = g71Var2;
             }
@@ -503,11 +503,11 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
         r11Var.e.execute(new d40(y01Var, x01Var2, (byte) 28));
     }
 
-    @Override // yt5
+    @Override // au5
     public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         s72 s72Var = (s72) this.b;
-        uu6 uu6Var = (uu6) this.c;
-        if (z && !z2 && uu6Var.M && s72Var.d.n() == null) {
+        wu6 wu6Var = (wu6) this.c;
+        if (z && !z2 && wu6Var.M && s72Var.d.n() == null) {
             if (s72Var.d.n() != null && !s72Var.d.n().isRecycled()) {
                 s72Var.d.n().recycle();
                 s72Var.d.g0(null);
@@ -535,11 +535,11 @@ public final /* synthetic */ class q11 implements RequestDelegateTimestamp, vmc,
     public final void onError(Throwable th) {
     }
 
-    @Override // yt5
+    @Override // au5
     public final void q(ImageReceiver imageReceiver) {
     }
 
-    @Override // yt5
+    @Override // au5
     public final void x(int i, Drawable drawable) {
     }
 }

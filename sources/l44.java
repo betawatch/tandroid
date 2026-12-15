@@ -4,7 +4,7 @@ import android.os.Handler;
 import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class l44 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
@@ -57,18 +57,18 @@ public final class l44 implements View.OnTouchListener {
                 }
                 break;
             default:
-                je6 je6Var = (je6) obj;
-                he6 he6Var = je6Var.H;
-                Handler handler = je6Var.L;
-                nq nqVar = je6Var.P;
+                le6 le6Var = (le6) obj;
+                je6 je6Var = le6Var.H;
+                Handler handler = le6Var.L;
+                nq nqVar = le6Var.P;
                 int action = motionEvent.getAction();
                 int x = (int) motionEvent.getX();
                 int y = (int) motionEvent.getY();
                 if (action == 0 && nqVar != null && nqVar.isShowing() && x >= 0 && x < nqVar.getWidth() && y >= 0 && y < nqVar.getHeight()) {
-                    handler.postDelayed(he6Var, 250L);
+                    handler.postDelayed(je6Var, 250L);
                     break;
                 } else if (action == 1) {
-                    handler.removeCallbacks(he6Var);
+                    handler.removeCallbacks(je6Var);
                     break;
                 }
                 break;

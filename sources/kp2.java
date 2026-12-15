@@ -2,7 +2,7 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class kp2 implements d03, Serializable {
     public final d03 a;
@@ -44,7 +44,7 @@ public final class kp2 implements d03, Serializable {
             if (i2 == i) {
                 while (true) {
                     b03 b03Var = this.b;
-                    if (!ey5.a(kp2Var.get(b03Var.getKey()), b03Var)) {
+                    if (!gy5.a(kp2Var.get(b03Var.getKey()), b03Var)) {
                         z = false;
                         break;
                     }
@@ -52,7 +52,7 @@ public final class kp2 implements d03, Serializable {
                     if (!(d03Var3 instanceof kp2)) {
                         d03Var3.getClass();
                         b03 b03Var2 = (b03) d03Var3;
-                        z = ey5.a(kp2Var.get(b03Var2.getKey()), b03Var2);
+                        z = gy5.a(kp2Var.get(b03Var2.getKey()), b03Var2);
                         break;
                     }
                     this = (kp2) d03Var3;
@@ -66,8 +66,8 @@ public final class kp2 implements d03, Serializable {
     }
 
     @Override // d03
-    public final Object fold(Object obj, hw4 hw4Var) {
-        return hw4Var.invoke(this.a.fold(obj, hw4Var), this.b);
+    public final Object fold(Object obj, jw4 jw4Var) {
+        return jw4Var.invoke(this.a.fold(obj, jw4Var), this.b);
     }
 
     @Override // d03

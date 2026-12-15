@@ -1,64 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.content.Context;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class muf implements Cloneable {
-    public final nuf a;
-    public nuf b;
+public final class muf {
+    public static qtd k;
+    public static final iud l;
+    public final String a;
+    public final String b;
+    public final huf c;
+    public final ysa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+    public final HashMap j = new HashMap();
 
-    public muf(nuf nufVar) {
-        this.a = nufVar;
-        if (nufVar.g()) {
-            hi6.j("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = (nuf) nufVar.h(4, null);
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        l = new iud(objArr);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0029, code lost:
-    
-        if (r2 != false) goto L10;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final nuf a() {
-        nuf b = b();
-        byte byteValue = ((Byte) b.h(1, null)).byteValue();
-        if (byteValue != 1) {
-            if (byteValue != 0) {
-                boolean f = iwf.c.a(b.getClass()).f(b);
-                b.h(2, true == f ? b : null);
-            }
-            throw new ks2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
-        }
-        return b;
+    public muf(Context context, ysa ysaVar, huf hufVar) {
+        this.a = context.getPackageName();
+        this.b = tp2.a(context);
+        this.d = ysaVar;
+        this.c = hufVar;
+        wuf.S();
+        this.g = "subject-segmentation";
+        aj9.O();
+        this.e = aj9.T(new ln7(this, (byte) 9));
+        aj9.O();
+        ysaVar.getClass();
+        this.f = aj9.T(new cdf(ysaVar, (byte) 4));
+        iud iudVar = l;
+        this.h = iudVar.containsKey("subject-segmentation") ? wv3.d(context, (String) iudVar.get("subject-segmentation"), false) : -1;
     }
 
-    public final nuf b() {
-        boolean g = this.b.g();
-        nuf nufVar = this.b;
-        if (!g) {
-            return nufVar;
-        }
-        nufVar.getClass();
-        iwf.c.a(nufVar.getClass()).a(nufVar);
-        nufVar.d();
-        return this.b;
+    public static long a(ArrayList arrayList, double d) {
+        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
     }
 
-    public final void c() {
-        if (this.b.g()) {
-            return;
+    public final void b(kuf kufVar, jlf jlfVar) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (d(jlfVar, elapsedRealtime)) {
+            this.i.put(jlfVar, Long.valueOf(elapsedRealtime));
+            n4c.c(1, new re1(this, kufVar.zza(), jlfVar, c(), (byte) 5));
         }
-        nuf nufVar = (nuf) this.a.h(4, null);
-        iwf.c.a(nufVar.getClass()).c(nufVar, this.b);
-        this.b = nufVar;
     }
 
-    public final Object clone() {
-        muf mufVar = (muf) this.a.h(5, null);
-        mufVar.b = b();
-        return mufVar;
+    public final String c() {
+        Task task = this.e;
+        if (task.isSuccessful()) {
+            return (String) task.getResult();
+        }
+        return n96.c.a(this.g);
+    }
+
+    public final boolean d(jlf jlfVar, long j) {
+        HashMap hashMap = this.i;
+        return hashMap.get(jlfVar) == null || j - ((Long) hashMap.get(jlfVar)).longValue() > 30000;
     }
 }

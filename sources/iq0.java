@@ -14,7 +14,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public abstract class iq0 extends FrameLayout {
     public final Paint a;
@@ -24,10 +24,10 @@ public abstract class iq0 extends FrameLayout {
     public kq e;
     public final gq0[] f;
     public gq0 h;
-    public zmc n;
+    public cnc n;
     public Runnable r;
 
-    public iq0(Context context, ayb aybVar) {
+    public iq0(Context context, cyb cybVar) {
         super(context);
         Paint paint = new Paint(1);
         this.a = paint;
@@ -42,9 +42,9 @@ public abstract class iq0 extends FrameLayout {
         this.e = kqVar;
         this.f = new gq0[]{new gq0(this), new gq0(this)};
         setWillNotDraw(false);
-        paint2.setColor(eyb.p1(0.1f, -16777216));
+        paint2.setColor(gyb.p1(0.1f, -16777216));
         kq kqVar2 = this.e;
-        int u0 = eyb.u0(eyb.X5, aybVar);
+        int u0 = gyb.u0(gyb.X5, cybVar);
         kqVar2.b = u0;
         paint.setColor(u0);
     }
@@ -89,7 +89,7 @@ public abstract class iq0 extends FrameLayout {
         float e3;
         float f3;
         iq0 iq0Var;
-        xv9 xv9Var;
+        zv9 zv9Var;
         int i;
         iq0 iq0Var2 = this;
         float height = iq0Var2.getHeight() - iq0Var2.c.e(false, iq0Var2.getTotalHeight());
@@ -118,7 +118,7 @@ public abstract class iq0 extends FrameLayout {
             gn gnVar = gq0Var.b;
             tf1 tf1Var2 = gq0Var.p;
             Paint paint2 = gq0Var.k;
-            xv9 xv9Var2 = gq0Var.n;
+            zv9 zv9Var2 = gq0Var.n;
             nk2 nk2Var2 = gq0Var.o;
             fm fmVar = gq0Var.g;
             io ioVar = gq0Var.l;
@@ -178,7 +178,7 @@ public abstract class iq0 extends FrameLayout {
             canvas.save();
             float U13 = bm.U1(0.7f, 1.0f, d) * gq0Var.j.a(0.02f);
             canvas.scale(U13, U13, U12, X1);
-            paint2.setColor(eyb.p1(d, gq0Var.f.a(hq0Var.g, false)));
+            paint2.setColor(gyb.p1(d, gq0Var.f.a(hq0Var.g, false)));
             canvas.drawRoundRect(rectF, bm.M(9.0f), bm.M(9.0f), paint2);
             if (d2 < 1.0f) {
                 canvas.save();
@@ -187,12 +187,12 @@ public abstract class iq0 extends FrameLayout {
                 canvas.scale(U14, U14, U12, X1);
                 canvas.translate(0.0f, bm.M(-10.0f) * d2);
                 float f9 = f8 * d;
-                int p1 = eyb.p1(f9, fmVar.a(hq0Var.h, false));
+                int p1 = gyb.p1(f9, fmVar.a(hq0Var.h, false));
                 if (ioVar.a0 != p1) {
                     ioVar.a0 = p1;
                     ioVar.b0 = new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN);
                 }
-                ioVar.u(eyb.p1(f9, fmVar.a(hq0Var.h, false)));
+                ioVar.u(gyb.p1(f9, fmVar.a(hq0Var.h, false)));
                 ioVar.p(rectF);
                 ioVar.draw(canvas);
                 canvas.restore();
@@ -203,7 +203,7 @@ public abstract class iq0 extends FrameLayout {
                 canvas.scale(U15, U15, U12, X1);
                 canvas.translate(0.0f, (1.0f - d2) * bm.M(10.0f));
                 nk2 nk2Var3 = nk2Var;
-                nk2Var3.b(eyb.p1(d2 * d, fmVar.a(hq0Var.h, false)));
+                nk2Var3.b(gyb.p1(d2 * d, fmVar.a(hq0Var.h, false)));
                 nk2Var3.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
                 nk2Var3.draw(canvas);
                 canvas.restore();
@@ -212,7 +212,7 @@ public abstract class iq0 extends FrameLayout {
                 f3 = 0.0f;
             }
             if (d3 > f3) {
-                int p12 = eyb.p1(d * d3, fmVar.a(hq0Var.h, false));
+                int p12 = gyb.p1(d * d3, fmVar.a(hq0Var.h, false));
                 tf1 tf1Var3 = tf1Var;
                 tf1Var3.b(p12, 64);
                 iq0Var = this;
@@ -220,18 +220,18 @@ public abstract class iq0 extends FrameLayout {
             } else {
                 iq0Var = this;
             }
-            if (gq0Var.m != eyb.p1(0.15f, hq0Var.h)) {
-                int p13 = eyb.p1(0.15f, hq0Var.h);
+            if (gq0Var.m != gyb.p1(0.15f, hq0Var.h)) {
+                int p13 = gyb.p1(0.15f, hq0Var.h);
                 gq0Var.m = p13;
-                xv9Var = xv9Var2;
+                zv9Var = zv9Var2;
                 i = 1;
-                eyb.F1(xv9Var, p13, true);
+                gyb.F1(zv9Var, p13, true);
             } else {
-                xv9Var = xv9Var2;
+                zv9Var = zv9Var2;
                 i = 1;
             }
-            xv9Var.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            xv9Var.draw(canvas);
+            zv9Var.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            zv9Var.draw(canvas);
             canvas.restore();
             i4 = i6 + (i5 != 0 ? -1 : i);
             iq0Var2 = iq0Var;
@@ -269,7 +269,7 @@ public abstract class iq0 extends FrameLayout {
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        zmc zmcVar;
+        cnc cncVar;
         if (motionEvent.getAction() == 0) {
             gq0 a = a(motionEvent.getX(), motionEvent.getY());
             this.h = a;
@@ -282,8 +282,8 @@ public abstract class iq0 extends FrameLayout {
             if (motionEvent.getAction() == 1) {
                 gq0 a2 = a(motionEvent.getX(), motionEvent.getY());
                 gq0 gq0Var = this.h;
-                if (a2 == gq0Var && (zmcVar = this.n) != null) {
-                    zmcVar.a(Boolean.valueOf(gq0Var == this.f[0]));
+                if (a2 == gq0Var && (cncVar = this.n) != null) {
+                    cncVar.a(Boolean.valueOf(gq0Var == this.f[0]));
                 }
             }
             this.h.j.c(false);
@@ -293,8 +293,8 @@ public abstract class iq0 extends FrameLayout {
         return this.h != null;
     }
 
-    public void setOnButtonClickListener(zmc zmcVar) {
-        this.n = zmcVar;
+    public void setOnButtonClickListener(cnc cncVar) {
+        this.n = cncVar;
     }
 
     public void setOnResizeListener(Runnable runnable) {

@@ -3,26 +3,26 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class cs9 extends hic {
+public final class cs9 extends jic {
     public static final /* synthetic */ int b = 0;
 
     static {
-        hic.h(new cs9());
+        jic.h(new cs9());
     }
 
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        ((ds9) view).g((wl0) iicVar.H, (qq9) iicVar.I);
+    @Override // jic
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        ((ds9) view).g((wl0) kicVar.H, (bs9) kicVar.I);
     }
 
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new ds9(context, aybVar);
+    @Override // jic
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        return new ds9(i, cybVar, context);
     }
 
-    @Override // hic
+    @Override // jic
     public final boolean f() {
         return false;
     }

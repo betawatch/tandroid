@@ -1,23 +1,23 @@
 // default package
 
-import android.content.Context;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class suc extends bx8 {
-    public final /* synthetic */ yuc W;
+public final class suc implements RendererCommon.RendererEvents {
+    public final /* synthetic */ avc a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public suc(yuc yucVar, Context context, float f, float f2) {
-        super(context, f, f2);
-        this.W = yucVar;
+    public suc(avc avcVar) {
+        this.a = avcVar;
     }
 
-    @Override // bx8
-    public final int[] getFloatingViewLocation() {
-        int[] iArr = new int[2];
-        yuc yucVar = this.W;
-        yucVar.Z.getLocationOnScreen(iArr);
-        return new int[]{iArr[0], iArr[1], yucVar.Z.getMeasuredWidth()};
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        bm.f3(new tlc(this, (byte) 13));
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        bm.f3(new jxa((byte) 14));
     }
 }

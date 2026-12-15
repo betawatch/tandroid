@@ -4,7 +4,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public interface q44 {
     boolean A();
@@ -21,7 +21,7 @@ public interface q44 {
 
     int f();
 
-    void g(mgc mgcVar);
+    void g(ogc ogcVar);
 
     boolean h();
 
@@ -55,7 +55,7 @@ public interface q44 {
 
     void w(long j, TLRPC.Document document, String str, boolean z);
 
-    void x(View view, TLRPC.Document document, String str, Object obj, xa7 xa7Var, boolean z, int i);
+    void x(View view, TLRPC.Document document, String str, Object obj, za7 za7Var, boolean z, int i);
 
     void y(long j);
 

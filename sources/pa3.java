@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class pa3 extends dqb implements hw4 {
+public final class pa3 extends fqb implements jw4 {
     public final /* synthetic */ byte a;
     public boolean b;
     public final /* synthetic */ Object c;
@@ -22,19 +22,19 @@ public final class pa3 extends dqb implements hw4 {
             case 0:
                 return new pa3((jb3) obj2, qz2Var, (byte) 0);
             default:
-                return new pa3((o16) obj2, qz2Var, (byte) 1);
+                return new pa3((q16) obj2, qz2Var, (byte) 1);
         }
     }
 
-    @Override // hw4
+    @Override // jw4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        ojc ojcVar = ojc.a;
+        qjc qjcVar = qjc.a;
         switch (b) {
             case 0:
-                return ((pa3) create((lq4) obj, (qz2) obj2)).invokeSuspend(ojcVar);
+                return ((pa3) create((lq4) obj, (qz2) obj2)).invokeSuspend(qjcVar);
             default:
-                return ((pa3) create((l03) obj, (qz2) obj2)).invokeSuspend(ojcVar);
+                return ((pa3) create((l03) obj, (qz2) obj2)).invokeSuspend(qjcVar);
         }
     }
 
@@ -47,38 +47,38 @@ public final class pa3 extends dqb implements hw4 {
             case 0:
                 boolean z = this.b;
                 if (!z) {
-                    c9f.b(obj);
+                    e9f.b(obj);
                     this.b = true;
                     if (((jb3) obj2).e(this) == m03Var) {
                         return m03Var;
                     }
                 } else {
                     if (!z) {
-                        trb.b("call to 'resume' before 'invoke' with coroutine");
+                        vrb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    c9f.b(obj);
+                    e9f.b(obj);
                 }
-                return ojc.a;
+                return qjc.a;
             default:
                 boolean z2 = this.b;
                 if (!z2) {
-                    c9f.b(obj);
-                    kq4 data = ((o16) obj2).c.a.getData();
+                    e9f.b(obj);
+                    kq4 data = ((q16) obj2).c.a.getData();
                     this.b = true;
-                    obj = gye.b(data, this);
+                    obj = iye.b(data, this);
                     if (obj == m03Var) {
                         return m03Var;
                     }
                 } else {
                     if (!z2) {
-                        trb.b("call to 'resume' before 'invoke' with coroutine");
+                        vrb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    c9f.b(obj);
+                    e9f.b(obj);
                 }
-                eq7 eq7Var = (eq7) obj;
-                return eq7Var != null ? eq7Var.a() : z54.a;
+                gq7 gq7Var = (gq7) obj;
+                return gq7Var != null ? gq7Var.a() : z54.a;
         }
     }
 }

@@ -4,29 +4,29 @@ import android.content.Context;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class LanguageIdRegistrar implements ComponentRegistrar {
     @Override // com.google.firebase.components.ComponentRegistrar
     public final List getComponents() {
-        ps2 b = qs2.b(xle.class);
+        ps2 b = qs2.b(zle.class);
         b.a(lh3.b(Context.class));
-        b.a(new lh3(2, 0, ojd.class));
-        b.f = aif.e;
+        b.a(new lh3(2, 0, qjd.class));
+        b.f = cif.e;
         qs2 b2 = b.b();
-        ps2 b3 = qs2.b(v56.class);
-        b3.a(lh3.b(xle.class));
+        ps2 b3 = qs2.b(x56.class);
+        b3.a(lh3.b(zle.class));
         b3.a(lh3.b(p84.class));
-        b3.f = uuf.f;
+        b3.f = wuf.f;
         Object[] objArr = {b2, b3.b()};
         for (int i = 0; i < 2; i++) {
-            ksf ksfVar = bvf.f;
+            msf msfVar = dvf.f;
             if (objArr[i] == null) {
-                zad.f(qs9.j(i, "at index "));
+                bbd.f(ss9.j(i, "at index "));
                 return null;
             }
         }
-        ksf ksfVar2 = bvf.f;
-        return new kxf(2, objArr);
+        msf msfVar2 = dvf.f;
+        return new mxf(2, objArr);
     }
 }

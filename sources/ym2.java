@@ -8,7 +8,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ym2 implements ActionMode.Callback {
     public final /* synthetic */ byte a;
@@ -69,7 +69,7 @@ public final class ym2 implements ActionMode.Callback {
             case 0:
                 break;
             default:
-                if (((zo9) this.b).length() == 0) {
+                if (((bp9) this.b).length() == 0) {
                     for (int size = menu.size() - 1; size >= 0; size--) {
                         int itemId = menu.getItem(size).getItemId();
                         if (itemId != 16908322 && itemId != 16908337) {

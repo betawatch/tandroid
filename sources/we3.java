@@ -1,38 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract /* synthetic */ class we3 {
     public static final /* synthetic */ int[] a;
 
     static {
-        int[] iArr = new int[o96.values().length];
+        int[] iArr = new int[q96.values().length];
         try {
-            iArr[o96.ON_CREATE.ordinal()] = 1;
+            iArr[q96.ON_CREATE.ordinal()] = 1;
         } catch (NoSuchFieldError unused) {
         }
         try {
-            iArr[o96.ON_START.ordinal()] = 2;
+            iArr[q96.ON_START.ordinal()] = 2;
         } catch (NoSuchFieldError unused2) {
         }
         try {
-            iArr[o96.ON_RESUME.ordinal()] = 3;
+            iArr[q96.ON_RESUME.ordinal()] = 3;
         } catch (NoSuchFieldError unused3) {
         }
         try {
-            iArr[o96.ON_PAUSE.ordinal()] = 4;
+            iArr[q96.ON_PAUSE.ordinal()] = 4;
         } catch (NoSuchFieldError unused4) {
         }
         try {
-            iArr[o96.ON_STOP.ordinal()] = 5;
+            iArr[q96.ON_STOP.ordinal()] = 5;
         } catch (NoSuchFieldError unused5) {
         }
         try {
-            iArr[o96.ON_DESTROY.ordinal()] = 6;
+            iArr[q96.ON_DESTROY.ordinal()] = 6;
         } catch (NoSuchFieldError unused6) {
         }
         try {
-            iArr[o96.ON_ANY.ordinal()] = 7;
+            iArr[q96.ON_ANY.ordinal()] = 7;
         } catch (NoSuchFieldError unused7) {
         }
         a = iArr;

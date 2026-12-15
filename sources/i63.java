@@ -7,7 +7,7 @@ import android.view.ScaleGestureDetector;
 import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class i63 {
     public final ScaleGestureDetector a;
@@ -37,7 +37,7 @@ public final class i63 {
         float y3;
         v63 v63Var;
         this.a.onTouchEvent(motionEvent);
-        int action = motionEvent.getAction() & sv7.d4;
+        int action = motionEvent.getAction() & uv7.d4;
         if (action == 0) {
             this.i = motionEvent.getPointerId(0);
             this.k = SystemClock.elapsedRealtime();

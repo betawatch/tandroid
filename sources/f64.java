@@ -4,7 +4,7 @@ import android.animation.ValueAnimator;
 import android.view.ViewGroup;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class f64 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -38,37 +38,37 @@ public final /* synthetic */ class f64 implements ValueAnimator.AnimatorUpdateLi
                 h64Var.a();
                 break;
             case 1:
-                z05 z05Var = (z05) obj2;
+                b15 b15Var = (b15) obj2;
                 int[] iArr = (int[]) obj;
                 int round = Math.round(((Float) valueAnimator.getAnimatedValue()).floatValue() * i2);
                 int i3 = iArr[0];
                 if (round != i3) {
-                    z05Var.q1.scrollBy(0, round - i3);
+                    b15Var.q1.scrollBy(0, round - i3);
                     iArr[0] = round;
                     break;
                 }
                 break;
             case 2:
-                k56 k56Var = (k56) obj2;
-                k56Var.l1.a = hp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
-                g56 g56Var = k56Var.D0;
-                if (g56Var != null) {
-                    g56Var.invalidate();
+                m56 m56Var = (m56) obj2;
+                m56Var.l1.a = hp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
+                i56 i56Var = m56Var.D0;
+                if (i56Var != null) {
+                    i56Var.invalidate();
                     break;
                 }
                 break;
             case 3:
-                s58 s58Var = (s58) obj2;
-                s58Var.b1.a = hp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
-                o58 o58Var = s58Var.u0;
-                if (o58Var != null) {
-                    o58Var.invalidate();
+                u58 u58Var = (u58) obj2;
+                u58Var.b1.a = hp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
+                q58 q58Var = u58Var.u0;
+                if (q58Var != null) {
+                    q58Var.invalidate();
                     break;
                 }
                 break;
             default:
-                ((rqa) obj2).e.U1.put(i2, (Float) valueAnimator.getAnimatedValue());
-                ((upa) obj).invalidate();
+                ((tqa) obj2).e.U1.put(i2, (Float) valueAnimator.getAnimatedValue());
+                ((wpa) obj).invalidate();
                 break;
         }
     }

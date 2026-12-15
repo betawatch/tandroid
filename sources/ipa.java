@@ -1,32 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ipa implements zmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rsa b;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ ipa(rsa rsaVar, byte b) {
-        this.a = b;
-        this.b = rsaVar;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ipa implements vd, am7 {
+    public final /* synthetic */ tsa a;
+    public final /* synthetic */ TL_stories.StoryItem b;
+
+    public /* synthetic */ ipa(tsa tsaVar, TL_stories.StoryItem storyItem) {
+        this.a = tsaVar;
+        this.b = storyItem;
     }
 
-    @Override // zmc
-    public final void a(Object obj) {
-        uy9 uy9Var;
-        byte b = this.a;
-        rsa rsaVar = this.b;
-        wfb wfbVar = (wfb) obj;
-        switch (b) {
-            case 0:
-                rsaVar.getClass();
-                uy9Var = new uy9(rsaVar, wfbVar, (byte) 29);
-                break;
-            default:
-                int[] iArr = rsa.y2;
-                uy9Var = new uy9(rsaVar, wfbVar, (byte) 29);
-                break;
-        }
-        bm.g3(uy9Var, 100L);
+    @Override // am7
+    public final void a(String str) {
+        this.a.C0(this.b, str);
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        tsa tsaVar = this.a;
+        e eVar = tsaVar.y1;
+        eVar.getMessagesController().O1().r(arrayList, tsaVar.m1);
+        m41.b0(eVar).Q(R.raw.ic_delete, 36, ki6.G(1, "StoriesDeleted", new Object[0])).j();
+        tsaVar.F(false);
     }
 }

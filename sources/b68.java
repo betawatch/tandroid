@@ -1,30 +1,31 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class b68 extends AnimatorListenerAdapter {
+public final /* synthetic */ class b68 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c68 b;
+    public final /* synthetic */ e68 b;
 
-    public /* synthetic */ b68(c68 c68Var, byte b) {
+    public /* synthetic */ b68(e68 e68Var, byte b) {
         this.a = b;
-        this.b = c68Var;
+        this.b = e68Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        c68 c68Var = this.b;
+        e68 e68Var = this.b;
         switch (b) {
             case 0:
-                c68Var.K = null;
-                c68Var.f.f(new j38(this, (byte) 1));
+                e68Var.c = null;
+                lv8 lv8Var = e68Var.a;
+                if (lv8Var != null) {
+                    lv8Var.o2();
+                    break;
+                }
                 break;
             default:
-                c68Var.f.f(new j38(this, (byte) 2));
+                e68Var.b();
                 break;
         }
     }

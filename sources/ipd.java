@@ -1,47 +1,80 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ipd extends c4 {
-    public static final Parcelable.Creator<ipd> CREATOR = new fpd((byte) 3);
-    public final float a;
-    public final float b;
-    public final float c;
+public final class ipd extends fkc implements ListIterator {
+    public final int b;
+    public int c;
+    public final ypd d;
 
-    public ipd(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ipd(ypd ypdVar, int i) {
+        super((byte) 7);
+        int size = ypdVar.size();
+        if (i < 0 || i > size) {
+            wu3.g(zif.c(i, size, "index"));
+            throw null;
         }
-        if (!(obj instanceof ipd)) {
-            return false;
+        this.b = size;
+        this.c = i;
+        this.d = ypdVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            j95.p();
+            return null;
         }
-        ipd ipdVar = (ipd) obj;
-        return this.a == ipdVar.a && this.b == ipdVar.b && this.c == ipdVar.c;
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 2, 4);
-        parcel.writeFloat(this.a);
-        o9f.q(parcel, 3, 4);
-        parcel.writeFloat(this.b);
-        o9f.q(parcel, 4, 4);
-        parcel.writeFloat(this.c);
-        o9f.s(parcel, r);
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            j95.p();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

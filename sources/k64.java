@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class k64 {
     public final o64 a;
@@ -10,11 +10,11 @@ public final class k64 {
 
     public k64(o64 o64Var, byte[] bArr) {
         if (o64Var == null) {
-            zad.f("encoding is null");
+            bbd.f("encoding is null");
             throw null;
         }
         if (bArr == null) {
-            zad.f("bytes is null");
+            bbd.f("bytes is null");
             throw null;
         }
         this.a = o64Var;

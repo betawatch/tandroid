@@ -1,46 +1,36 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import android.os.Build;
 
-/* loaded from: classes.dex */
-public final class p3e extends n2e {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public abstract class p3e {
+    public static int a(sk0 sk0Var, rk0 rk0Var) {
+        byte b = sk0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (rk0Var != null) {
+            return 15;
+        }
+        return uv7.d4;
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // n2e
-    public final void b(pyd pydVar, pyd pydVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) nfe.l(j, pydVar2);
-        int size = list.size();
-        List list2 = (List) nfe.l(j, pydVar);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof i2e ? new x1e(size) : new ArrayList(size);
-            nfe.d(j, pydVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof xee) {
-                xee xeeVar = (xee) list2;
-                x1e x1eVar = new x1e(xeeVar.a.size() + size);
-                x1eVar.addAll(xeeVar);
-                arrayList = x1eVar;
-            }
-            nfe.d(j, pydVar, arrayList);
-            list2 = arrayList;
+    public static boolean b(int i) {
+        return (i & 32768) != 0;
+    }
+
+    public static boolean c(int i) {
+        if (i == 15 || i == 255) {
+            return true;
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+        if (i == 32768) {
+            return Build.VERSION.SDK_INT >= 30;
         }
-        if (size2 > 0) {
-            list = list2;
+        if (i != 32783) {
+            return i == 33023 || i == 0;
         }
-        nfe.d(j, pydVar, list);
+        int i2 = Build.VERSION.SDK_INT;
+        return i2 < 28 || i2 > 29;
     }
 }

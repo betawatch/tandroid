@@ -1,92 +1,14 @@
 // default package
 
-import java.util.Iterator;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class a16 extends dkc {
-    public int b;
-    public Object c;
-    public final /* synthetic */ byte d;
-    public final Iterator e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public abstract class a16 extends y06 {
+    public byte e;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public a16(jka jkaVar) {
-        this();
-        this.d = (byte) 1;
-        this.f = jkaVar;
-        this.e = jkaVar.a.iterator();
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        Object next;
-        m7f.p(this.b != 4);
-        int F = dt8.F(this.b);
-        if (F == 0) {
-            return true;
-        }
-        if (F != 2) {
-            this.b = 4;
-            byte b = this.d;
-            Object obj = null;
-            Object obj2 = this.f;
-            Iterator it = this.e;
-            switch (b) {
-                case 0:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((ks8) obj2).apply(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-                default:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((jka) obj2).b.contains(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-            }
-            this.c = obj;
-            if (this.b != 3) {
-                this.b = 1;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!hasNext()) {
-            h95.p();
-            return null;
-        }
-        this.b = 2;
-        Object obj = this.c;
-        this.c = null;
-        return obj;
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public a16(Iterator it, ks8 ks8Var) {
-        this();
-        this.d = (byte) 0;
-        this.e = it;
-        this.f = ks8Var;
-    }
-
-    public a16() {
-        super((byte) 0);
-        this.b = 2;
+    @Override // y06
+    public final int f(RecyclerView recyclerView, hh9 hh9Var) {
+        return y06.m(hh9Var.f == 3 ? (byte) 0 : ((leb) this).e, 0);
     }
 }

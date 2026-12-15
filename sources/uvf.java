@@ -1,13 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class uvf {
-    public static final /* synthetic */ int a = 0;
+public final class uvf implements xvf {
+    public final xvf[] a;
 
-    static {
-        try {
-        } catch (Exception unused) {
+    public uvf(xvf... xvfVarArr) {
+        this.a = xvfVarArr;
+    }
+
+    @Override // xvf
+    public final mwf zzb(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            xvf xvfVar = this.a[i];
+            if (xvfVar.zzc(cls)) {
+                return xvfVar.zzb(cls);
+            }
         }
+        rfc.g("No factory is available for message type: ".concat(cls.getName()));
+        return null;
+    }
+
+    @Override // xvf
+    public final boolean zzc(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            if (this.a[i].zzc(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

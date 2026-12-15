@@ -1,31 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ox6 implements zmc {
+public final /* synthetic */ class ox6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qy6 b;
-    public final /* synthetic */ TLRPC.StickerSet c;
+    public final /* synthetic */ py6 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ String d;
 
-    public /* synthetic */ ox6(qy6 qy6Var, TLRPC.StickerSet stickerSet, byte b) {
+    public /* synthetic */ ox6(py6 py6Var, ArrayList arrayList, String str, byte b) {
         this.a = b;
-        this.b = qy6Var;
-        this.c = stickerSet;
+        this.b = py6Var;
+        this.c = arrayList;
+        this.d = str;
     }
 
-    @Override // zmc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        TLRPC.StickerSet stickerSet = this.c;
-        qy6 qy6Var = this.b;
+        String str = this.d;
+        ArrayList arrayList = this.c;
+        py6 py6Var = this.b;
         switch (b) {
             case 0:
-                qy6Var.h1(stickerSet.id, false);
+                bm.f3(new ox6(py6Var, arrayList, str, (byte) 2));
+                break;
+            case 1:
+                py6Var.i(str, arrayList);
                 break;
             default:
-                qy6Var.i1(stickerSet.id, false);
+                py6Var.i(str, arrayList);
                 break;
         }
     }

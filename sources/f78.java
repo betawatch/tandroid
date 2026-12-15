@@ -1,63 +1,74 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class f78 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PasscodeActivity b;
+public final class f78 extends pwa {
+    public final /* synthetic */ FrameLayout U;
+    public final /* synthetic */ PasscodeActivity V;
 
-    public /* synthetic */ f78(PasscodeActivity passcodeActivity, byte b) {
-        this.a = b;
-        this.b = passcodeActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f78(PasscodeActivity passcodeActivity, Context context, FrameLayout frameLayout) {
+        super(context, null);
+        this.V = passcodeActivity;
+        this.U = frameLayout;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-        PasscodeActivity passcodeActivity = this.b;
-        switch (b) {
-            case 0:
-                a78 a78Var = passcodeActivity.T;
-                if (passcodeActivity.S) {
-                    passcodeActivity.n.removeCallbacks(a78Var);
-                    a78Var.run();
-                    break;
-                }
-                break;
-            default:
-                a78 a78Var2 = passcodeActivity.T;
-                if (passcodeActivity.S) {
-                    passcodeActivity.n.removeCallbacks(a78Var2);
-                    a78Var2.run();
-                    break;
-                }
-                break;
+    @Override // pwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int measuredHeight;
+        eva evaVar;
+        PasscodeActivity passcodeActivity = this.V;
+        int visibility = passcodeActivity.w.getVisibility();
+        FrameLayout frameLayout = this.U;
+        if (visibility == 8 || J() < bm.M(20.0f)) {
+            if (passcodeActivity.w.getVisibility() != 8) {
+                int measuredWidth = getMeasuredWidth();
+                measuredHeight = getMeasuredHeight() - bm.M(230.0f);
+                frameLayout.layout(0, 0, measuredWidth, measuredHeight);
+            } else {
+                int measuredWidth2 = getMeasuredWidth();
+                measuredHeight = getMeasuredHeight();
+                frameLayout.layout(0, 0, measuredWidth2, measuredHeight);
+            }
+        } else if (passcodeActivity.p0()) {
+            int measuredWidth3 = getMeasuredWidth();
+            measuredHeight = J() + (getMeasuredHeight() - bm.M(230.0f));
+            frameLayout.layout(0, 0, measuredWidth3, measuredHeight);
+        } else {
+            int measuredWidth4 = getMeasuredWidth();
+            measuredHeight = getMeasuredHeight();
+            frameLayout.layout(0, 0, measuredWidth4, measuredHeight);
         }
+        evaVar = ((e) passcodeActivity).simpleActionBar;
+        View view = evaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+        if (view != null && view.getParent() == this) {
+            view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+        }
+        passcodeActivity.w.layout(0, measuredHeight, getMeasuredWidth(), bm.M(230.0f) + measuredHeight);
+        K();
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(Editable editable) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        eva evaVar;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        PasscodeActivity passcodeActivity = this.V;
+        this.U.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((passcodeActivity.w.getVisibility() == 8 || J() >= bm.M(20.0f)) ? size2 : size2 - bm.M(230.0f), TLObject.FLAG_30));
+        passcodeActivity.w.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(230.0f), TLObject.FLAG_30));
+        evaVar = ((e) passcodeActivity).simpleActionBar;
+        View view = evaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+        if (view == null || view.getParent() != this) {
+            return;
+        }
+        view.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
     }
 }

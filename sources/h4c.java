@@ -1,14 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class h4c {
-    public static final xva b = new xva(null, 0, 0);
-    public final h4c a;
-
-    public h4c(h4c h4cVar) {
-        this.a = h4cVar;
+public final class h4c extends i4c {
+    @Override // i4c
+    /* renamed from: B */
+    public final i4c s() {
+        super.s();
+        this.m = new pz();
+        return this;
     }
 
-    public abstract void a(al0 al0Var, byte[] bArr);
+    @Override // i4c, y06
+    public final /* bridge */ /* synthetic */ y06 s() {
+        s();
+        return this;
+    }
+
+    @Override // y06
+    public final String toString() {
+        pz pzVar = this.m;
+        if (pzVar == null || pzVar.a <= 0) {
+            return "<" + z() + ">";
+        }
+        return "<" + z() + " " + this.m.toString() + ">";
+    }
 }

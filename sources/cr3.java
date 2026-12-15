@@ -14,7 +14,7 @@ import java.util.concurrent.ExecutorService;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class cr3 {
     public static final int[] N = {1000, 2000, 5000, 10000};
@@ -121,7 +121,7 @@ public final class cr3 {
             this.l = null;
         }
         String m = this.n ? this.r : this.g.m();
-        StringBuilder p = dt8.p("Dictation: finish error=", str, " sessions=");
+        StringBuilder p = ft8.p("Dictation: finish error=", str, " sessions=");
         p.append(this.j);
         p.append(" chars=");
         p.append(m.length());
@@ -153,9 +153,9 @@ public final class cr3 {
         }
         ir3 ir3Var = this.g;
         boolean g = ir3Var.g(i);
-        StringBuilder l = qs9.l(i, "Dictation: session ", " final ");
+        StringBuilder l = ss9.l(i, "Dictation: session ", " final ");
         l.append(ir3.b(str));
-        qs9.r(g ? "" : " (stale)", l);
+        ss9.r(g ? "" : " (stale)", l);
         if (g) {
             if (ir3Var.g(i)) {
                 String m = ir3Var.m();
@@ -173,7 +173,7 @@ public final class cr3 {
                 ir3Var.c("final");
                 z = !m.equals(ir3Var.m());
             } else {
-                StringBuilder l2 = qs9.l(i, "session ", " STALE final ignored (current ");
+                StringBuilder l2 = ss9.l(i, "session ", " STALE final ignored (current ");
                 l2.append(ir3Var.e);
                 l2.append(", open ");
                 l2.append(ir3Var.f);
@@ -206,7 +206,7 @@ public final class cr3 {
             ir3Var.a(trim, z);
             z = !m.equals(ir3Var.m());
         } else {
-            StringBuilder l = qs9.l(i, "session ", " STALE partial ignored (current ");
+            StringBuilder l = ss9.l(i, "session ", " STALE partial ignored (current ");
             l.append(ir3Var.e);
             l.append(", open ");
             l.append(ir3Var.f);
@@ -320,7 +320,7 @@ public final class cr3 {
                 cr3Var.p = str3;
                 cr3Var.o = new op3(cr3Var.l, lp3Var2, np3Var3, new wf(cr3Var, i2, lp3Var2, (byte) 4));
                 if (np3Var3 != null) {
-                    StringBuilder p = dt8.p("Dictation: tinyasr: restored ", str3, " (");
+                    StringBuilder p = ft8.p("Dictation: tinyasr: restored ", str3, " (");
                     p.append(np3Var3.a.length());
                     p.append(" chars) from ");
                     p.append(np3Var3.c / 32);
@@ -345,10 +345,10 @@ public final class cr3 {
         }
         String str2 = this.H;
         ExecutorService executorService = DictationLid.a;
-        if (str2 == null || str2.equals(mj7.e1().getString("tinylid_lang", null))) {
+        if (str2 == null || str2.equals(oj7.e1().getString("tinylid_lang", null))) {
             return;
         }
-        mj7.e1().edit().putString("tinylid_lang", str2).apply();
+        oj7.e1().edit().putString("tinylid_lang", str2).apply();
     }
 
     public final void m(String str) {
@@ -390,7 +390,7 @@ public final class cr3 {
         } else {
             str = "";
         }
-        qs9.r(str, sb);
+        ss9.r(str, sb);
         final byte b4 = 0;
         Handler handler = this.f;
         final byte b5 = 1;
@@ -440,7 +440,7 @@ public final class cr3 {
                                     if (!ir3Var2.g(i3) && i3 != cr3Var.j) {
                                         z3 = false;
                                     }
-                                    qs9.r(z3 ? "" : " (stale, ignored)", qs9.l(i3, "Dictation: session ", " no match"));
+                                    ss9.r(z3 ? "" : " (stale, ignored)", ss9.l(i3, "Dictation: session ", " no match"));
                                     if (z3) {
                                         ir3Var2.f(i3, "no match");
                                         cr3Var.d.h(ir3Var2.m());
@@ -493,7 +493,7 @@ public final class cr3 {
                                         if (!ir3Var2.g(i3) && i3 != cr3Var.j) {
                                             z3 = false;
                                         }
-                                        qs9.r(z3 ? "" : " (stale, ignored)", qs9.l(i3, "Dictation: session ", " no match"));
+                                        ss9.r(z3 ? "" : " (stale, ignored)", ss9.l(i3, "Dictation: session ", " no match"));
                                         if (z3) {
                                             ir3Var2.f(i3, "no match");
                                             cr3Var.d.h(ir3Var2.m());
@@ -738,7 +738,7 @@ public final class cr3 {
                 DictationLid.a(context, true, true);
             }
             if (C && DictationAsr.F()) {
-                String string = mj7.e1().getString("tinylid_lang", null);
+                String string = oj7.e1().getString("tinylid_lang", null);
                 lp3 o0 = string != null ? DictationAsr.o0(string, this.m) : null;
                 if (o0 != null) {
                     this.m = o0;
@@ -758,7 +758,7 @@ public final class cr3 {
                 }
                 if (lp3Var == null) {
                     ExecutorService executorService3 = DictationLid.a;
-                    String string2 = mj7.e1().getString("tinylid_lang", null);
+                    String string2 = oj7.e1().getString("tinylid_lang", null);
                     if (string2 != null) {
                         lp3Var = DictationAsr.o0(string2, this.m);
                     }
@@ -778,13 +778,13 @@ public final class cr3 {
         sb4.append(this.k);
         sb4.append(", last sure ");
         ExecutorService executorService4 = DictationLid.a;
-        sb4.append(mj7.e1().getString("tinylid_lang", null));
+        sb4.append(oj7.e1().getString("tinylid_lang", null));
         sb4.append(")");
         cg4.b(sb4.toString());
         if (!this.t || !C || DictationAsr.I((jp3) this.m.b) || DictationAsr.D((jp3) this.m.b)) {
             j(this.m);
         } else {
-            qs9.r(((jp3) this.m.b).a, new StringBuilder("Dictation: tinyasr: waiting for tinylid before downloading "));
+            ss9.r(((jp3) this.m.b).a, new StringBuilder("Dictation: tinyasr: waiting for tinylid before downloading "));
         }
     }
 
@@ -835,8 +835,8 @@ public final class cr3 {
         final uq3 uq3Var = new uq3(i, this, z);
         final int i2 = this.u ? 500 : 1000;
         if (this.G != null) {
-            DictationLid.a.execute(new vj3(b, new zmc() { // from class: vq3
-                @Override // zmc
+            DictationLid.a.execute(new vj3(b, new cnc() { // from class: vq3
+                @Override // cnc
                 public final void a(Object obj) {
                     Integer num = (Integer) obj;
                     cr3 cr3Var = cr3.this;

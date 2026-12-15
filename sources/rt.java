@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class rt implements Collection, Set {
     public int[] a;
@@ -29,12 +29,12 @@ public final class rt implements Collection, Set {
         int a;
         int i2 = this.c;
         if (obj == null) {
-            a = m2e.a(this, null, 0);
+            a = o2e.a(this, null, 0);
             i = 0;
         } else {
             int hashCode = obj.hashCode();
             i = hashCode;
-            a = m2e.a(this, obj, hashCode);
+            a = o2e.a(this, obj, hashCode);
         }
         if (a >= 0) {
             return false;
@@ -127,7 +127,7 @@ public final class rt implements Collection, Set {
 
     @Override // java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
-        return (obj == null ? m2e.a(this, null, 0) : m2e.a(this, obj, obj.hashCode())) >= 0;
+        return (obj == null ? o2e.a(this, null, 0) : o2e.a(this, obj, obj.hashCode())) >= 0;
     }
 
     @Override // java.util.Collection, java.util.Set
@@ -226,7 +226,7 @@ public final class rt implements Collection, Set {
 
     @Override // java.util.Collection, java.util.Set
     public final boolean remove(Object obj) {
-        int a = obj == null ? m2e.a(this, null, 0) : m2e.a(this, obj, obj.hashCode());
+        int a = obj == null ? o2e.a(this, null, 0) : o2e.a(this, obj, obj.hashCode());
         if (a < 0) {
             return false;
         }
@@ -272,7 +272,7 @@ public final class rt implements Collection, Set {
                         if (i3 < 0) {
                             throw new ArithmeticException("Index overflow has happened.");
                         }
-                        if (ey5.a(obj, next)) {
+                        if (gy5.a(obj, next)) {
                             i2 = i3;
                             break;
                         }

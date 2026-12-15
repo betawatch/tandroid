@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class li4 implements vd, uf9 {
+public final /* synthetic */ class li4 implements vd, wf9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ nj4 b;
 
@@ -14,15 +14,15 @@ public final /* synthetic */ class li4 implements vd, uf9 {
         this.b = nj4Var;
     }
 
-    @Override // uf9
+    @Override // wf9
     public final boolean c(int i, View view) {
         nj4 nj4Var = this.b;
         ej4 ej4Var = (ej4) nj4Var.Q.get(i);
-        if (ej4Var == null || !(view instanceof clc)) {
+        if (ej4Var == null || !(view instanceof elc)) {
             return false;
         }
-        clc clcVar = (clc) view;
-        nj4Var.C0(ej4Var, clcVar.getName(), clcVar.getCurrentObject(), ej4Var.g);
+        elc elcVar = (elc) view;
+        nj4Var.C0(ej4Var, elcVar.getName(), elcVar.getCurrentObject(), ej4Var.g);
         return true;
     }
 

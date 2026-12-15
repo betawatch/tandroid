@@ -1,24 +1,51 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public enum evf {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(ptf.class, ptf.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public final class evf extends zmf {
+    public static final evf r = new evf(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-    public final Class a;
+    public evf(int i, Object[] objArr) {
+        super((byte) 2);
+        this.h = objArr;
+        this.n = i;
+    }
 
-    evf(Class cls, Serializable serializable) {
-        this.a = cls;
+    @Override // java.util.List
+    public final Object get(int i) {
+        thf.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // zmf, vod
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // vod
+    public final int i() {
+        return this.n;
+    }
+
+    @Override // vod
+    public final int j() {
+        return 0;
+    }
+
+    @Override // vod
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

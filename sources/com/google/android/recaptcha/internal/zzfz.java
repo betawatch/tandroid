@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-final class zzfz extends dqb implements hw4 {
+final class zzfz extends fqb implements jw4 {
     int zza;
     final /* synthetic */ zzgb zzb;
     final /* synthetic */ fs2 zzc;
@@ -23,9 +23,9 @@ final class zzfz extends dqb implements hw4 {
         return new zzfz(this.zzb, this.zzc, this.zzd, this.zze, qz2Var);
     }
 
-    @Override // hw4
+    @Override // jw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfz) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
+        return ((zzfz) create((l03) obj, (qz2) obj2)).invokeSuspend(qjc.a);
     }
 
     @Override // yg0
@@ -39,7 +39,7 @@ final class zzfz extends dqb implements hw4 {
         zzfy zzfyVar;
         if (this.zza != 0) {
             try {
-                c9f.b(obj);
+                e9f.b(obj);
                 zzfzVar = this;
             } catch (zzcg e2) {
                 zzcgVar = e2;
@@ -48,10 +48,10 @@ final class zzfz extends dqb implements hw4 {
                 zzdrVar = zzdv.zzd;
                 zzgbVar.zzf = zzdrVar;
                 ((gs2) zzfzVar.zzc).P(zzcgVar);
-                return ojc.a;
+                return qjc.a;
             }
         } else {
-            c9f.b(obj);
+            e9f.b(obj);
             try {
                 zzcxVar = zzcx.zza;
                 zzgb zzgbVar2 = this.zzb;
@@ -67,7 +67,7 @@ final class zzfz extends dqb implements hw4 {
                 zzdrVar = zzdv.zzd;
                 zzgbVar3.zzf = zzdrVar;
                 ((gs2) zzfzVar.zzc).P(zzcgVar);
-                return ojc.a;
+                return qjc.a;
             }
             try {
                 obj = zzcxVar.zzb(zzfwVar, 100L, 1000L, 2.0d, zzfyVar, zzfzVar);
@@ -82,10 +82,10 @@ final class zzfz extends dqb implements hw4 {
                 zzdrVar = zzdv.zzd;
                 zzgbVar32.zzf = zzdrVar;
                 ((gs2) zzfzVar.zzc).P(zzcgVar);
-                return ojc.a;
+                return qjc.a;
             }
         }
         ((Boolean) obj).getClass();
-        return ojc.a;
+        return qjc.a;
     }
 }

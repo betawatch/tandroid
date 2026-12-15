@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class t5e implements gz7 {
-    public static final t5e a = new t5e();
-
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public final class t5e {
+    public static g5e a(Object obj, Object obj2) {
+        g5e g5eVar = (g5e) obj;
+        g5e g5eVar2 = (g5e) obj2;
+        if (!g5eVar2.isEmpty()) {
+            if (!g5eVar.a) {
+                if (g5eVar.isEmpty()) {
+                    g5eVar = new g5e();
+                } else {
+                    g5e g5eVar3 = new g5e(g5eVar);
+                    g5eVar3.a = true;
+                    g5eVar = g5eVar3;
+                }
+            }
+            g5eVar.b();
+            if (!g5eVar2.isEmpty()) {
+                g5eVar.putAll(g5eVar2);
+            }
         }
-        throw null;
+        return g5eVar;
     }
 }

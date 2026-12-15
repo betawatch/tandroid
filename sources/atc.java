@@ -1,16 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class atc extends ve3 {
-    public final /* synthetic */ etc F;
+import android.view.View;
 
-    public atc(etc etcVar) {
-        this.F = etcVar;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class atc implements vf9, wf9 {
+    public final /* synthetic */ gtc a;
+
+    public /* synthetic */ atc(gtc gtcVar) {
+        this.a = gtcVar;
     }
 
-    @Override // ve3
-    public final void P(fh9 fh9Var) {
-        this.F.invalidate();
+    @Override // wf9
+    public final boolean c(int i, View view) {
+        wmc wmcVar = this.a.b;
+        if (wmcVar == null) {
+            return false;
+        }
+        return ((Boolean) wmcVar.f(Integer.valueOf(((etc) view).a.a), view)).booleanValue();
+    }
+
+    @Override // vf9
+    public final void g(float f, float f2, int i, View view) {
+        gtc gtcVar = this.a;
+        ftc ftcVar = gtcVar.E;
+        if (ftcVar == null || ftcVar.b()) {
+            etc etcVar = (etc) view;
+            if (i != gtcVar.G || gtcVar.E == null) {
+                wmc wmcVar = gtcVar.m0;
+                if (wmcVar == null || !((Boolean) wmcVar.f(Integer.valueOf(etcVar.a.a), Integer.valueOf(i))).booleanValue()) {
+                    gtcVar.f(etcVar.a.a, i);
+                }
+            }
+        }
+    }
+
+    @Override // vf9
+    public final boolean z(View view) {
+        return false;
+    }
+
+    @Override // vf9
+    public final void l(View view, float f, float f2) {
     }
 }

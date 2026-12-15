@@ -17,7 +17,7 @@ import org.webrtc.EglBase10Impl;
 import org.webrtc.EglBase14Impl;
 import org.webrtc.EglRenderer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xf3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -30,7 +30,7 @@ public final /* synthetic */ class xf3 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        dya dyaVar;
+        fya fyaVar;
         ba4 ba4Var;
         int i;
         byte b = this.a;
@@ -39,7 +39,7 @@ public final /* synthetic */ class xf3 implements Runnable {
         switch (b) {
             case 0:
                 hg3 hg3Var = (hg3) obj;
-                if (hg3Var.g.A0 && Build.VERSION.SDK_INT >= 32 && (dyaVar = hg3Var.i) != null && dyaVar.b && (ba4Var = hg3Var.a) != null) {
+                if (hg3Var.g.A0 && Build.VERSION.SDK_INT >= 32 && (fyaVar = hg3Var.i) != null && fyaVar.b && (ba4Var = hg3Var.a) != null) {
                     ba4Var.h.c(10, null).b();
                     break;
                 }
@@ -64,7 +64,7 @@ public final /* synthetic */ class xf3 implements Runnable {
                 ((mn3) obj).updateColors();
                 break;
             case 5:
-                ((ejc) obj).updateColors();
+                ((gjc) obj).updateColors();
                 break;
             case 6:
                 ((o9) obj).updateColors();
@@ -76,13 +76,13 @@ public final /* synthetic */ class xf3 implements Runnable {
                 Bundle bundle = new Bundle();
                 om3 om3Var = ((zl3) obj).a;
                 i = ((e) om3Var).currentAccount;
-                bundle.putLong("user_id", glc.h(i).e());
+                bundle.putLong("user_id", ilc.h(i).e());
                 bundle.putBoolean("my_profile", true);
                 om3Var.presentFragment(new ProfileActivity(bundle, null));
                 break;
             case 9:
                 om3 om3Var2 = ((cm3) obj).I0;
-                om3Var2.showDialog(new st8((e) om3Var2, 9, true));
+                om3Var2.showDialog(new ut8((e) om3Var2, 9, true));
                 om3Var2.A0.setIsEditing(false);
                 om3Var2.e5(false);
                 break;
@@ -97,13 +97,13 @@ public final /* synthetic */ class xf3 implements Runnable {
                 bm.g3(pm3Var.f, 3000L);
                 break;
             case 12:
-                ((f6a) obj).W(false);
+                ((h6a) obj).W(false);
                 break;
             case 13:
-                d6a d6aVar = (d6a) obj;
-                pk4 pk4Var = d6aVar.B0;
+                f6a f6aVar = (f6a) obj;
+                pk4 pk4Var = f6aVar.B0;
                 if (pk4Var != null) {
-                    ((tj3) pk4Var).i(false, null, d6aVar.z0, d6aVar.A0);
+                    ((tj3) pk4Var).i(false, null, f6aVar.z0, f6aVar.A0);
                     break;
                 }
                 break;
@@ -123,10 +123,10 @@ public final /* synthetic */ class xf3 implements Runnable {
                 ro3Var.w = null;
                 Choreographer.getInstance().removeFrameCallback(ro3Var);
                 ro3Var.G = 0L;
-                p2d p2dVar = (p2d) ro3Var;
-                q2d q2dVar = p2dVar.M;
-                if (q2dVar.d == p2dVar) {
-                    q2dVar.h();
+                s2d s2dVar = (s2d) ro3Var;
+                t2d t2dVar = s2dVar.M;
+                if (t2dVar.d == s2dVar) {
+                    t2dVar.h();
                     break;
                 }
                 break;
@@ -143,7 +143,7 @@ public final /* synthetic */ class xf3 implements Runnable {
                 ((iw3) obj).a();
                 break;
             case 20:
-                bm.w1(((uda) obj).b.getEditText());
+                bm.w1(((wda) obj).b.getEditText());
                 break;
             case 21:
                 ((mx3) obj).e();
@@ -202,7 +202,7 @@ public final /* synthetic */ class xf3 implements Runnable {
                             tL_messages_setTyping.flags |= 1;
                         }
                         tL_messages_setTyping.action = tL_sendMessageEmojiInteraction;
-                        tL_messages_setTyping.peer = mj7.s1(vy3Var.b).j1(vy3Var.J);
+                        tL_messages_setTyping.peer = oj7.s1(vy3Var.b).j1(vy3Var.J);
                         ConnectionsManager.getInstance(vy3Var.b).sendRequest(tL_messages_setTyping, null);
                         vy3Var.r = 0;
                         vy3Var.w = null;

@@ -1,44 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import j$.util.Objects;
+import java.util.AbstractMap;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class mi9 extends lv5 {
-    public final transient dv5 d;
-    public final transient ni9 e;
+public final class mi9 extends bv5 {
+    public final /* synthetic */ ni9 c;
 
-    public mi9(dv5 dv5Var, ni9 ni9Var) {
-        this.d = dv5Var;
-        this.e = ni9Var;
+    public mi9(ni9 ni9Var) {
+        this.c = ni9Var;
     }
 
-    @Override // tu5, java.util.AbstractCollection, java.util.Collection
-    public final boolean contains(Object obj) {
-        return this.d.get(obj) != null;
+    @Override // java.util.List
+    public final Object get(int i) {
+        ni9 ni9Var = this.c;
+        o7f.j(i, ni9Var.h);
+        Object[] objArr = ni9Var.e;
+        int i2 = i << 1;
+        boolean z = ni9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    @Override // lv5, tu5
-    public final zu5 h() {
-        return this.e;
-    }
-
-    @Override // tu5
-    public final int i(int i, Object[] objArr) {
-        return this.e.i(i, objArr);
-    }
-
-    @Override // tu5
+    @Override // vu5
     public final boolean m() {
         return true;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final dkc iterator() {
-        return this.e.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.d.size();
+        return this.c.h;
     }
 }

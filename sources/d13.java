@@ -3,9 +3,9 @@
 import android.view.View;
 import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d13 implements qu4, wz7 {
+public final /* synthetic */ class d13 implements qu4, yz7 {
     public final /* synthetic */ i13 a;
 
     public /* synthetic */ d13(i13 i13Var) {
@@ -26,12 +26,12 @@ public final /* synthetic */ class d13 implements qu4, wz7 {
         }
     }
 
-    @Override // wz7
-    public final pdd r1(View view, pdd pddVar) {
-        WindowInsets g = pddVar.g();
+    @Override // yz7
+    public final rdd r1(View view, rdd rddVar) {
+        WindowInsets g = rddVar.g();
         i13 i13Var = this.a;
         i13Var.m0(g);
-        i13Var.P1.a(pddVar.a.f(8).d > 0, true);
-        return pdd.b;
+        i13Var.P1.a(rddVar.a.f(8).d > 0, true);
+        return rdd.b;
     }
 }

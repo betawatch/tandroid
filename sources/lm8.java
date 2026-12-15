@@ -1,76 +1,75 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
+import android.webkit.JavascriptInterface;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class lm8 implements jm7 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final byte[] h;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class lm8 {
+    public final /* synthetic */ jl8 a;
 
-    public lm8(int i, String str, String str2, int i2, int i3, int i4, int i5, byte[] bArr) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = i5;
-        this.h = bArr;
+    public lm8(jl8 jl8Var) {
+        this.a = jl8Var;
     }
 
-    public static lm8 d(t68 t68Var) {
-        int m = t68Var.m();
-        String n = um7.n(t68Var.y(t68Var.m(), StandardCharsets.US_ASCII));
-        String y = t68Var.y(t68Var.m(), StandardCharsets.UTF_8);
-        int m2 = t68Var.m();
-        int m3 = t68Var.m();
-        int m4 = t68Var.m();
-        int m5 = t68Var.m();
-        int m6 = t68Var.m();
-        byte[] bArr = new byte[m6];
-        t68Var.k(0, m6, bArr);
-        return new lm8(m, n, y, m2, m3, m4, m5, bArr);
+    @JavascriptInterface
+    public void onPlayerError(String str) {
+        bm.f3(new mi7(this, Integer.parseInt(str), (byte) 11));
     }
 
-    @Override // jm7
-    public final is4 a() {
-        return null;
+    @JavascriptInterface
+    public void onPlayerLoaded() {
+        bm.f3(new jm8(this, (byte) 0));
     }
 
-    @Override // jm7
-    public final void b(rz6 rz6Var) {
-        rz6Var.a(this.a, this.h);
+    @JavascriptInterface
+    public void onPlayerNotifyBufferedPosition(float f) {
+        this.a.K = f;
     }
 
-    @Override // jm7
-    public final byte[] c() {
-        return null;
+    @JavascriptInterface
+    public void onPlayerNotifyCurrentPosition(int i) {
+        this.a.J = i * 1000;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @JavascriptInterface
+    public void onPlayerNotifyDuration(int i) {
+        jl8 jl8Var = this.a;
+        jl8Var.I = i * 1000;
+        String str = jl8Var.s;
+        if (str != null) {
+            jl8Var.g(str);
+            jl8Var.s = null;
         }
-        if (obj == null || lm8.class != obj.getClass()) {
-            return false;
+    }
+
+    @JavascriptInterface
+    public void onPlayerStateChange(String str) {
+        int i;
+        int parseInt = Integer.parseInt(str);
+        jl8 jl8Var = this.a;
+        boolean z = jl8Var.H;
+        boolean z2 = false;
+        byte b = 1;
+        jl8Var.H = parseInt == 1 || parseInt == 3;
+        jl8Var.a(z);
+        if (parseInt != 0) {
+            if (parseInt != 1) {
+                i = 2;
+                if (parseInt == 2) {
+                    i = 3;
+                } else if (parseInt != 3) {
+                    i = 1;
+                }
+            } else {
+                i = 3;
+            }
+            z2 = true;
+        } else {
+            i = 4;
         }
-        lm8 lm8Var = (lm8) obj;
-        return this.a == lm8Var.a && this.b.equals(lm8Var.b) && this.c.equals(lm8Var.c) && this.d == lm8Var.d && this.e == lm8Var.e && this.f == lm8Var.f && this.g == lm8Var.g && Arrays.equals(this.h, lm8Var.h);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.h) + ((((((((zu2.h(zu2.h((527 + this.a) * 31, 31, this.b), 31, this.c) + this.d) * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31);
-    }
-
-    public final String toString() {
-        return "Picture: mimeType=" + this.b + ", description=" + this.c;
+        if (i == 3 && jl8Var.h.getVisibility() != 4) {
+            bm.g3(new jm8(this, b), 300L);
+        }
+        bm.f3(new dy6(this, z2, i, b));
     }
 }

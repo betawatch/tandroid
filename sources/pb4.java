@@ -3,7 +3,7 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class pb4 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -48,12 +48,12 @@ public final class pb4 extends AnimatorListenerAdapter {
                 a();
                 break;
             default:
-                guc gucVar = (guc) this.d;
-                gucVar.P = false;
-                gucVar.N = true;
-                gucVar.a0 = this.b;
-                gucVar.b0 = this.c;
-                gucVar.requestLayout();
+                iuc iucVar = (iuc) this.d;
+                iucVar.P = false;
+                iucVar.N = true;
+                iucVar.a0 = this.b;
+                iucVar.b0 = this.c;
+                iucVar.requestLayout();
                 break;
         }
     }

@@ -8,10 +8,10 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ip4 extends FrameLayout {
-    public t7a a;
+    public v7a a;
     public float b;
     public float c;
     public float d;
@@ -29,9 +29,9 @@ public final class ip4 extends FrameLayout {
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         TextPaint textPaint = this.h;
-        textPaint.setColor(eyb.v0(null, eyb.A6, false));
+        textPaint.setColor(gyb.v0(null, gyb.A6, false));
         canvas.drawText(this.f, bm.M(24.0f), bm.M(24.0f), textPaint);
-        textPaint.setColor(eyb.v0(null, eyb.C6, false));
+        textPaint.setColor(gyb.v0(null, gyb.C6, false));
         String format = String.format(Locale.ROOT, "%.2f", Float.valueOf(this.d));
         canvas.drawText(format, (getMeasuredWidth() - bm.M(8.0f)) - textPaint.measureText(format), this.a.getY() + bm.M(23.0f), textPaint);
     }
@@ -47,10 +47,10 @@ public final class ip4 extends FrameLayout {
         super.onMeasure(i, i2);
         int size = View.MeasureSpec.getSize(i);
         if (this.n != size) {
-            t7a t7aVar = this.a;
+            v7a v7aVar = this.a;
             float floatValue = ((Float) this.e.get(null)).floatValue();
             float f = this.b;
-            t7aVar.setProgress((floatValue - f) / (this.c - f));
+            v7aVar.setProgress((floatValue - f) / (this.c - f));
             this.n = size;
         }
     }

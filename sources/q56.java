@@ -1,73 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class q56 extends FrameLayout {
-    public final RadioButton a;
-    public final TextView b;
-    public final TextView c;
-    public boolean d;
-    public fi6 e;
-    public final byte f;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class q56 implements tw4, Serializable {
+    public final byte a;
 
-    public q56(Context context) {
-        super(context);
-        this.f = (byte) 62;
-        if (eyb.h0 == null) {
-            eyb.N(context);
-        }
-        setWillNotDraw(false);
-        RadioButton radioButton = new RadioButton(context);
-        this.a = radioButton;
-        radioButton.setSize(bm.M(20.0f));
-        gzb.O(radioButton, eyb.x5, eyb.y5, null);
-        boolean z = ii6.a0;
-        addView(radioButton, j3f.d(22, 22.0f, (z ? 5 : 3) | 16, z ? 0 : 20, 0.0f, z ? 20 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        gzb.X(textView, eyb.d5, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setGravity((ii6.a0 ? 5 : 3) | 16);
-        boolean z2 = ii6.a0;
-        addView(textView, j3f.d(-1, -1.0f, (z2 ? 5 : 3) | 48, z2 ? 23.0f : 62.0f, 0.0f, z2 ? 62.0f : 23.0f, 17.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        gzb.X(textView2, eyb.l5, null);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        textView2.setGravity((ii6.a0 ? 5 : 3) | 16);
-        boolean z3 = ii6.a0;
-        addView(textView2, j3f.d(-1, -1.0f, (z3 ? 5 : 3) | 48, z3 ? 23.0f : 62.0f, 20.0f, z3 ? 62.0f : 23.0f, 0.0f));
+    /* JADX WARN: Multi-variable type inference failed */
+    public q56(int i) {
+        this.a = i;
     }
 
-    public fi6 getCurrentLocale() {
-        return this.e;
+    @Override // tw4
+    public final int getArity() {
+        return this.a;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            boolean z = ii6.a0;
-            byte b = this.f;
-            canvas.drawLine(z ? 0.0f : bm.M(b - 3), getMeasuredHeight() - 1, getMeasuredWidth() - (ii6.a0 ? bm.M(b - 3) : 0), getMeasuredHeight() - 1, eyb.h0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(60.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
+    public final String toString() {
+        uh9.a.getClass();
+        return vh9.a(this);
     }
 }

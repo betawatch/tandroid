@@ -1,18 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class rgf extends IllegalArgumentException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public rgf(int i, int i2) {
-        super(r0.toString());
-        StringBuilder sb = new StringBuilder(54);
-        sb.append("Unpaired surrogate at index ");
-        sb.append(i);
-        sb.append(" of ");
-        sb.append(i2);
+public abstract class rgf {
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
     }
 }

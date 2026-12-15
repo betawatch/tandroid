@@ -5,9 +5,9 @@ import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oe implements vd, Continuation, xi7 {
+public final /* synthetic */ class oe implements vd, Continuation, zi7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Runnable b;
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class oe implements vd, Continuation, xi7 {
         this.b = runnable;
     }
 
-    @Override // xi7
+    @Override // zi7
     public final boolean b(TLRPC.TL_error tL_error) {
         byte b = this.a;
         Runnable runnable = this.b;

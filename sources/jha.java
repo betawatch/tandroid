@@ -1,15 +1,94 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public interface jha {
-    boolean d();
+public final class jha implements Iterator, qz2 {
+    public byte a;
+    public Object b;
+    public qz2 c;
 
-    long g();
+    public final RuntimeException a() {
+        byte b = this.a;
+        if (b == 4) {
+            return new NoSuchElementException();
+        }
+        if (b == 5) {
+            return new IllegalStateException("Iterator has failed.");
+        }
+        return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
+    }
 
-    boolean u(qh6 qh6Var);
+    public final void c(Object obj, cn9 cn9Var) {
+        this.b = obj;
+        this.a = (byte) 3;
+        this.c = cn9Var;
+    }
 
-    long v();
+    @Override // qz2
+    public final d03 getContext() {
+        return v54.a;
+    }
 
-    void w(long j);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        byte b;
+        while (true) {
+            b = this.a;
+            if (b != 0) {
+                break;
+            }
+            this.a = (byte) 5;
+            qz2 qz2Var = this.c;
+            qz2Var.getClass();
+            this.c = null;
+            qz2Var.resumeWith(qjc.a);
+        }
+        if (b == 1) {
+            throw null;
+        }
+        if (b == 2 || b == 3) {
+            return true;
+        }
+        if (b == 4) {
+            return false;
+        }
+        throw a();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        if (b == 0 || b == 1) {
+            if (hasNext()) {
+                return next();
+            }
+            j95.p();
+            return null;
+        }
+        if (b == 2) {
+            this.a = (byte) 1;
+            throw null;
+        }
+        if (b != 3) {
+            throw a();
+        }
+        this.a = (byte) 0;
+        Object obj = this.b;
+        this.b = null;
+        return obj;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // qz2
+    public final void resumeWith(Object obj) {
+        e9f.b(obj);
+        this.a = (byte) 4;
+    }
 }

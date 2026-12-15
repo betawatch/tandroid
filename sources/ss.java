@@ -8,7 +8,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ss extends BroadcastReceiver {
     public final /* synthetic */ byte a;
@@ -28,11 +28,11 @@ public final class ss extends BroadcastReceiver {
                 boolean p = a.p();
                 for (int i = 0; i < 4; i++) {
                     ConnectionsManager.getInstance(i).checkConnection();
-                    xf4.K.b(new elc((byte) 17, xf4.H(i), p));
+                    xf4.K.b(new glc((byte) 17, xf4.H(i), p));
                 }
                 break;
             case 1:
-                ze6.h(intent);
+                bf6.h(intent);
                 break;
             case 2:
                 if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
@@ -45,19 +45,19 @@ public final class ss extends BroadcastReceiver {
                     if (o21.a) {
                         cg4.b("screen off");
                     }
-                    ConnectionsManager.getInstance(glc.t0).setAppPaused(true, true);
+                    ConnectionsManager.getInstance(ilc.t0).setAppPaused(true, true);
                     a.w = false;
                 } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
                     if (o21.a) {
                         cg4.b("screen on");
                     }
-                    ConnectionsManager.getInstance(glc.t0).setAppPaused(false, true);
+                    ConnectionsManager.getInstance(ilc.t0).setAppPaused(false, true);
                     a.w = true;
                 }
-                sv7.e().k(sv7.P4, new Object[0]);
+                uv7.e().k(uv7.P4, new Object[0]);
                 break;
             default:
-                Utilities.d.b(new ln6((byte) 29));
+                Utilities.d.b(new nn6((byte) 29));
                 break;
         }
     }

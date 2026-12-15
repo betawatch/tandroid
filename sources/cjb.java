@@ -1,63 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class cjb extends xsc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ bkb c;
+public final class cjb extends LinearLayout {
+    public final RectF a;
+    public final RectF b;
+    public final RectF c;
+    public final Paint d;
+    public final /* synthetic */ djb e;
 
-    public /* synthetic */ cjb(bkb bkbVar, Context context, byte b) {
-        this.a = b;
-        this.c = bkbVar;
-        this.b = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cjb(djb djbVar, Activity activity) {
+        super(activity);
+        this.e = djbVar;
+        this.a = new RectF();
+        this.b = new RectF();
+        this.c = new RectF();
+        this.d = new Paint(1);
     }
 
-    @Override // xsc
-    public final void b(View view, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                ((vjb) view).b(i2);
-                break;
-            default:
-                ((vjb) view).b(i2);
-                break;
-        }
+    public final void a(RectF rectF, int i) {
+        djb djbVar = this.e;
+        FrameLayout frameLayout = i <= -1 ? djbVar.b : i >= 1 ? djbVar.f : djbVar.d;
+        rectF.set(frameLayout.getLeft(), frameLayout.getBottom() - bm.M(30.0f), frameLayout.getRight(), frameLayout.getBottom());
     }
 
-    @Override // xsc
-    public final View d(int i) {
-        byte b = this.a;
-        Context context = this.b;
-        bkb bkbVar = this.c;
-        switch (b) {
-        }
-        return new vjb(bkbVar, context);
-    }
-
-    @Override // xsc
-    public final int e() {
-        switch (this.a) {
-            case 0:
-                return 2;
-            default:
-                return 1;
-        }
-    }
-
-    @Override // xsc
-    public final int h(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    return 0;
-                }
-                return this.c.C1;
-            default:
-                return 5;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        djb djbVar = this.e;
+        int floor = (int) Math.floor(djbVar.r);
+        RectF rectF = this.a;
+        a(rectF, floor);
+        int ceil = (int) Math.ceil(djbVar.r);
+        RectF rectF2 = this.b;
+        a(rectF2, ceil);
+        float f = djbVar.r;
+        float floor2 = f - ((float) Math.floor(f));
+        RectF rectF3 = this.c;
+        bm.Y1(floor2, rectF, rectF2, rectF3);
+        int p1 = gyb.p1(0.15f, hp2.f(djbVar.n, -1, -16777216));
+        Paint paint = this.d;
+        paint.setColor(p1);
+        canvas.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint);
+        super.dispatchDraw(canvas);
     }
 }

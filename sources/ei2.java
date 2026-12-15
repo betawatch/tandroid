@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ei2 implements eq6, pwa {
+public final /* synthetic */ class ei2 implements gq6, rwa {
     public final /* synthetic */ byte a;
     public final /* synthetic */ fi2 b;
 
@@ -11,13 +11,13 @@ public final /* synthetic */ class ei2 implements eq6, pwa {
         this.b = fi2Var;
     }
 
-    @Override // eq6
-    public final boolean d(fq6 fq6Var, boolean z) {
+    @Override // gq6
+    public final boolean d(hq6 hq6Var, boolean z) {
         ji2 ji2Var = this.b.d;
-        return ji2Var.j0(ji2Var.a.E(((Integer) fq6Var.getTag()).intValue()), !z, fq6Var);
+        return ji2Var.j0(ji2Var.a.E(((Integer) hq6Var.getTag()).intValue()), !z, hq6Var);
     }
 
-    @Override // pwa
+    @Override // rwa
     public final void k(int i) {
         byte b = this.a;
         boolean z = true;
@@ -46,7 +46,7 @@ public final /* synthetic */ class ei2 implements eq6, pwa {
         }
     }
 
-    @Override // pwa
+    @Override // rwa
     public final void p() {
         byte b = this.a;
     }

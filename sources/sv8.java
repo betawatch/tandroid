@@ -1,27 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class sv8 {
-    public final String a;
-    public final String b;
-    public final int c;
+    public final yt4 a;
+    public final long b;
 
-    public sv8(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = str2.hashCode() + (str.hashCode() * 31);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof sv8)) {
-            return false;
+    public sv8(uv8 uv8Var, yt4 yt4Var) {
+        long length;
+        this.a = yt4Var;
+        long length2 = ((uv8Var.b.length() + uv8Var.a.length()) << 1) + 128;
+        b96 b96Var = (b96) yt4Var.b;
+        if (b96Var == null) {
+            length = 1024;
+        } else {
+            length = (((int[]) b96Var.c) == null ? 0L : ((int[]) b96Var.c).length << 2) + (((int[]) b96Var.b).length << 2) + 64;
         }
-        sv8 sv8Var = (sv8) obj;
-        return this.a.equals(sv8Var.a) && this.b.equals(sv8Var.b);
-    }
-
-    public final int hashCode() {
-        return this.c;
+        this.b = length2 + length;
     }
 }

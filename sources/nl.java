@@ -2,14 +2,14 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class nl implements View.OnLayoutChangeListener {
-    public final /* synthetic */ eg9 a;
+    public final /* synthetic */ gg9 a;
     public final /* synthetic */ Runnable b;
 
-    public nl(eg9 eg9Var, Runnable runnable) {
-        this.a = eg9Var;
+    public nl(gg9 gg9Var, Runnable runnable) {
+        this.a = gg9Var;
         this.b = runnable;
     }
 

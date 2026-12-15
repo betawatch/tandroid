@@ -1,40 +1,67 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import android.util.Log;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class pee extends c4 {
-    public static final Parcelable.Creator<pee> CREATOR = new jee((byte) 12);
-    public final iqe a;
-    public final iqe b;
+public final class pee extends jkd {
+    public final IBinder g;
+    public final /* synthetic */ rh0 h;
 
-    public pee(iqe iqeVar, iqe iqeVar2) {
-        this.a = iqeVar;
-        this.b = iqeVar2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pee(rh0 rh0Var, int i, IBinder iBinder, Bundle bundle) {
+        super(rh0Var, i, bundle);
+        this.h = rh0Var;
+        this.g = iBinder;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof pee)) {
+    @Override // jkd
+    public final boolean a() {
+        IBinder iBinder = this.g;
+        try {
+            n7f.h(iBinder);
+            String interfaceDescriptor = iBinder.getInterfaceDescriptor();
+            rh0 rh0Var = this.h;
+            String l = rh0Var.l();
+            u89 u89Var = rh0Var.t;
+            if (!l.equals(interfaceDescriptor)) {
+                String l2 = rh0Var.l();
+                StringBuilder sb = new StringBuilder(l2.length() + 34 + String.valueOf(interfaceDescriptor).length());
+                sb.append("service descriptor mismatch: ");
+                sb.append(l2);
+                sb.append(" vs. ");
+                sb.append(interfaceDescriptor);
+                Log.w("GmsClient", sb.toString());
+                return false;
+            }
+            IInterface b = rh0Var.b(iBinder);
+            if (b == null || !(rh0Var.y(2, 4, b) || rh0Var.y(3, 4, b))) {
+                return false;
+            }
+            rh0Var.z = null;
+            Bundle g = rh0Var.g();
+            if (u89Var == null) {
+                return true;
+            }
+            ((i65) u89Var.b).onConnected(g);
+            return true;
+        } catch (RemoteException unused) {
+            Log.w("GmsClient", "service probably died");
             return false;
         }
-        pee peeVar = (pee) obj;
-        return j6f.a(this.a, peeVar.a) && j6f.a(this.b, peeVar.b);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        iqe iqeVar = this.a;
-        o9f.c(parcel, 1, iqeVar == null ? null : iqeVar.p());
-        iqe iqeVar2 = this.b;
-        o9f.c(parcel, 2, iqeVar2 != null ? iqeVar2.p() : null);
-        o9f.s(parcel, r);
+    @Override // jkd
+    public final void b(mv2 mv2Var) {
+        rh0 rh0Var = this.h;
+        lv8 lv8Var = rh0Var.u;
+        if (lv8Var != null) {
+            ((j65) lv8Var.b).onConnectionFailed(mv2Var);
+        }
+        rh0Var.s(mv2Var);
     }
 }

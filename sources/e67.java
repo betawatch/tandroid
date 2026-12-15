@@ -1,19 +1,34 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public interface e67 {
-    void O(int i, a67 a67Var, ch6 ch6Var, pz6 pz6Var, int i2);
+public final /* synthetic */ class e67 implements ew2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kq b;
+    public final /* synthetic */ eh6 c;
+    public final /* synthetic */ rz6 d;
 
-    void i(int i, a67 a67Var, pz6 pz6Var);
+    public /* synthetic */ e67(kq kqVar, eh6 eh6Var, rz6 rz6Var, byte b) {
+        this.a = b;
+        this.b = kqVar;
+        this.c = eh6Var;
+        this.d = rz6Var;
+    }
 
-    void k(int i, a67 a67Var, pz6 pz6Var);
-
-    void s(int i, a67 a67Var, ch6 ch6Var, pz6 pz6Var);
-
-    void u(int i, a67 a67Var, ch6 ch6Var, pz6 pz6Var);
-
-    void w(int i, a67 a67Var, ch6 ch6Var, pz6 pz6Var, IOException iOException, boolean z);
+    @Override // ew2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        rz6 rz6Var = this.d;
+        eh6 eh6Var = this.c;
+        kq kqVar = this.b;
+        g67 g67Var = (g67) obj;
+        switch (b) {
+            case 0:
+                g67Var.u(kqVar.b, (c67) kqVar.c, eh6Var, rz6Var);
+                break;
+            default:
+                g67Var.s(kqVar.b, (c67) kqVar.c, eh6Var, rz6Var);
+                break;
+        }
+    }
 }

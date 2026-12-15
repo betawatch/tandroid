@@ -1,30 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cd6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dd6 b;
-    public final /* synthetic */ hd6 c;
+import java.util.ArrayList;
 
-    public /* synthetic */ cd6(dd6 dd6Var, hd6 hd6Var, byte b) {
-        this.a = b;
-        this.b = dd6Var;
-        this.c = hd6Var;
-    }
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class cd6 {
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hd6 hd6Var = this.c;
-        dd6 dd6Var = this.b;
-        switch (b) {
-            case 0:
-                dd6Var.l(hd6Var, false);
-                break;
-            default:
-                dd6Var.l(hd6Var, false);
-                break;
+    public final void a() {
+        if (this.i) {
+            String a = u74.a(this.f);
+            StringBuilder sb = this.h;
+            String a2 = sb != null ? u74.a(sb.toString()) : null;
+            String str = this.e;
+            bd6 bd6Var = new bd6();
+            bd6Var.g = str;
+            bd6Var.h = a;
+            bd6Var.i = a2;
+            this.c.add(bd6Var);
+            this.d = null;
+            this.i = false;
+            this.e = null;
+            this.f = null;
+            this.h = null;
         }
     }
 }

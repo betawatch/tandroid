@@ -1,39 +1,265 @@
 // default package
 
-import android.text.TextUtils;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.view.animation.LinearInterpolator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.NumberTextView;
+import org.telegram.ui.Components.r;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class sx4 extends ay4 {
-    public final /* synthetic */ by4 y;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class sx4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sx4(by4 by4Var) {
-        super(by4Var);
-        this.y = by4Var;
+    public sx4(v06 v06Var, RectF rectF) {
+        this.a = (byte) 14;
+        this.b = v06Var;
     }
 
-    @Override // ay4
-    public final void F(boolean z) {
-        by4 by4Var = this.y;
-        t7 t7Var = by4Var.H;
-        if (t7Var != null) {
-            t7Var.setShowSearchProgress(z);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 22:
+                ((an6) this.b).s = null;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
-        by4Var.s.e(z, true);
     }
 
-    @Override // jg9
-    public final void f() {
-        super.f();
-        boolean isEmpty = TextUtils.isEmpty(this.f);
-        xcb xcbVar = this.y.s;
-        if (isEmpty) {
-            xcbVar.setStickerType(11);
-            xcbVar.d.setText(ii6.M0(2131745400, null));
-        } else {
-            xcbVar.setStickerType(1);
-            xcbVar.d.setText(ii6.a0(null, null, 2131747812, this.f));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        byte b2 = 2;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                dy4 dy4Var = (dy4) ((ln0) obj).c;
+                dy4Var.G.setVisibility(8);
+                dy4Var.d.setVisibility(8);
+                break;
+            case 1:
+                t05 t05Var = (t05) obj;
+                if (t05Var.w == animator) {
+                    t05Var.w = null;
+                    break;
+                }
+                break;
+            case 2:
+                l15 l15Var = (l15) obj;
+                if (l15Var.F == animator) {
+                    l15Var.F = null;
+                    if (!l15Var.E) {
+                        l15Var.w.setVisibility(8);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                ((a25) obj).b.r1.setVisibility(8);
+                break;
+            case 4:
+                ic5 ic5Var = (ic5) obj;
+                if (ic5Var.k == animator) {
+                    ic5Var.k = null;
+                    if (ic5Var.e == 2) {
+                        ic5Var.d();
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                xf5 xf5Var = ((bf5) obj).p;
+                xf5 xf5Var2 = xf5.o5;
+                xf5Var.M0();
+                xf5Var.b.invalidate();
+                xf5Var.F1.invalidate();
+                if (xf5Var.h2) {
+                    xf5Var.h2 = false;
+                    xf5Var.y0(true);
+                    break;
+                }
+                break;
+            case 6:
+                super.onAnimationEnd(animator);
+                nf5 nf5Var = (nf5) obj;
+                nf5Var.G = null;
+                xf5 xf5Var3 = nf5Var.L;
+                xf5Var3.F1.invalidate();
+                xf5Var3.P3.invalidate();
+                xf5Var3.b.invalidate();
+                xf5Var3.A1();
+                nf5Var.H.clear();
+                nf5Var.I.clear();
+                break;
+            case 7:
+                yg5 yg5Var = ((ug5) obj).t0;
+                if (yg5Var.x0.getParent() != null) {
+                    yg5Var.a.removeView(yg5Var.x0);
+                    break;
+                }
+                break;
+            case 8:
+                mh5 mh5Var = (mh5) obj;
+                mh5Var.s = null;
+                mh5Var.r = 1.0f;
+                mh5Var.a();
+                mh5Var.d();
+                break;
+            case 9:
+                ((mj5) obj).H = null;
+                break;
+            case 10:
+                xm5 xm5Var = (xm5) obj;
+                xm5Var.A0 = 1.0f;
+                xm5Var.invalidate();
+                break;
+            case 11:
+                nw5 nw5Var = (nw5) obj;
+                nw5Var.a.getPainting().c(null, nw5Var.a.getCurrentColor(), true, null);
+                nw5Var.r = null;
+                break;
+            case 12:
+                r rVar = (r) obj;
+                if (animator == rVar.c0) {
+                    rVar.m();
+                    rVar.setVisibility(4);
+                    break;
+                }
+                break;
+            case 13:
+                uy5 uy5Var = (uy5) obj;
+                uy5Var.a = null;
+                uy5Var.b = false;
+                break;
+            case 14:
+                v06 v06Var = (v06) obj;
+                r06 r06Var = v06Var.E;
+                if (r06Var != null) {
+                    r06Var.setProgress(1.0f);
+                    v06Var.E.invalidate();
+                }
+                v06Var.y(1.0f);
+                v06Var.F0 = null;
+                break;
+            case 15:
+                rc2 rc2Var = (rc2) obj;
+                ((q26) rc2Var.e).w1 = false;
+                TextView[] textViewArr = (TextView[]) rc2Var.b;
+                TextView textView = textViewArr[0];
+                textViewArr[0] = textViewArr[1];
+                textViewArr[1] = textView;
+                break;
+            case 16:
+                c36 c36Var = (c36) obj;
+                if (!c36Var.f) {
+                    c36Var.c.setVisibility(8);
+                    break;
+                }
+                break;
+            case 17:
+                super.onAnimationEnd(animator);
+                k56 k56Var = (k56) obj;
+                ImageView imageView = k56Var.c;
+                k56Var.c = k56Var.d;
+                k56Var.d = imageView;
+                imageView.bringToFront();
+                k56Var.d.setVisibility(8);
+                k56Var.h = null;
+                break;
+            case 18:
+                ((i96) obj).h.setVisibility(8);
+                break;
+            case 19:
+                ai4 ai4Var = (ai4) obj;
+                FrameLayout frameLayout = ai4Var.b;
+                n91 n91Var = (n91) ai4Var.c;
+                if (n91Var.getParent() != null) {
+                    frameLayout.removeView(n91Var);
+                }
+                frameLayout.getViewTreeObserver().removeOnPreDrawListener((jb) ai4Var.d);
+                break;
+            case 20:
+                dg6 dg6Var = (dg6) obj;
+                ig6 ig6Var = dg6Var.L;
+                if (ig6Var != null && dg6Var.J == ig6Var.a) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    dg6Var.K = ofFloat;
+                    ofFloat.addUpdateListener(new vf6(this, b2));
+                    dg6Var.K.setStartDelay(3000L);
+                    dg6Var.K.setDuration(550L);
+                    dg6Var.K.setInterpolator(new LinearInterpolator());
+                    dg6Var.K.start();
+                    break;
+                }
+                break;
+            case 21:
+                qj6 qj6Var = (qj6) obj;
+                qj6Var.E = false;
+                qj6Var.z0();
+                break;
+            case 22:
+                an6 an6Var = (an6) obj;
+                if (an6Var.s != null && an6Var.n != null) {
+                    an6Var.r.setVisibility(4);
+                    an6Var.s = null;
+                    break;
+                }
+                break;
+            case 23:
+                xpc xpcVar = ((MediaController) obj).j0;
+                if (xpcVar != null) {
+                    xpcVar.f0();
+                    break;
+                }
+                break;
+            case 24:
+                try {
+                    ((xpc) obj).l0();
+                    break;
+                } catch (Exception e) {
+                    cg4.g(e, true);
+                    return;
+                }
+            case 25:
+                zb7 zb7Var = (zb7) obj;
+                zb7Var.d0.h = null;
+                zb7Var.e(zb7Var.T, zb7Var.S);
+                break;
+            case 26:
+                ((od7) obj).U.setVisibility(8);
+                break;
+            case 27:
+                cx7 cx7Var = (cx7) obj;
+                cx7Var.f = 1.0f;
+                cx7Var.invalidate();
+                break;
+            case 28:
+                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = (NotificationsCustomSettingsActivity) obj;
+                if (animator.equals(notificationsCustomSettingsActivity.e)) {
+                    notificationsCustomSettingsActivity.e = null;
+                    break;
+                }
+                break;
+            default:
+                NumberTextView numberTextView = (NumberTextView) obj;
+                numberTextView.d = null;
+                numberTextView.b.clear();
+                break;
         }
+    }
+
+    public /* synthetic */ sx4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

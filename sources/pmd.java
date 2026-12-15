@@ -1,51 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class pmd extends vmd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ vmd w;
+public final class pmd extends c4 {
+    public static final Parcelable.Creator<pmd> CREATOR = new qkd((byte) 18);
+    public final String a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pmd(vmd vmdVar, int i, int i2) {
-        super((byte) 3);
-        this.w = vmdVar;
-        this.r = i;
-        this.s = i2;
+    public pmd(String str) {
+        n7f.h(str);
+        this.a = str;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        jkf.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final boolean equals(Object obj) {
+        if (obj instanceof pmd) {
+            return this.a.equals(((pmd) obj).a);
+        }
+        return false;
     }
 
-    @Override // cfd
-    public final Object[] r() {
-        return this.w.r();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
-    @Override // cfd
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // cfd
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // vmd, java.util.List
-    /* renamed from: z */
-    public final vmd subList(int i, int i2) {
-        jkf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.l(parcel, 1, this.a);
+        q9f.s(parcel, r);
     }
 }

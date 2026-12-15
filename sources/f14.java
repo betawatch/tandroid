@@ -5,10 +5,10 @@ import android.view.View;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class f14 extends View {
-    public vt5[] a;
+    public xt5[] a;
     public hm b;
     public bn c;
     public ValueAnimator d;
@@ -23,7 +23,7 @@ public final class f14 extends View {
         if (document != null) {
             return document;
         }
-        return qm.e(glc.t0, bnVar.getDocumentId());
+        return qm.e(ilc.t0, bnVar.getDocumentId());
     }
 
     @Override // android.view.View

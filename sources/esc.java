@@ -1,11 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class esc {
-    public final ls1 a;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 
-    public esc(ls1 ls1Var) {
-        this.a = ls1Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class esc {
+    public final LinkedHashMap a = new LinkedHashMap();
+
+    public final void a() {
+        LinkedHashMap linkedHashMap = this.a;
+        Iterator it = linkedHashMap.values().iterator();
+        while (it.hasNext()) {
+            ((asc) it.next()).a();
+        }
+        linkedHashMap.clear();
     }
 }

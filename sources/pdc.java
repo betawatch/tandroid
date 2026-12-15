@@ -1,22 +1,36 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pdc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vmc b;
+    public final /* synthetic */ String c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class pdc extends zdc {
-    public final /* synthetic */ Runnable P1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pdc(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
-        super(activity, str, str2, charSequence, inputPeer, i, z, null);
-        this.P1 = runnable;
+    public /* synthetic */ pdc(vmc vmcVar, String str, byte b) {
+        this.a = b;
+        this.b = vmcVar;
+        this.c = str;
     }
 
-    @Override // zdc, vy0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.run();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        vmc vmcVar = this.b;
+        switch (b) {
+            case 0:
+                vmcVar.a(str, Boolean.FALSE);
+                break;
+            case 1:
+                vmcVar.a(null, str);
+                break;
+            case 2:
+                vmcVar.a(null, str);
+                break;
+            default:
+                vmcVar.a(null, str);
+                break;
+        }
     }
 }

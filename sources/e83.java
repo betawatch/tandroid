@@ -7,9 +7,9 @@ import android.text.TextPaint;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class e83 extends View implements xxb {
+public final class e83 extends View implements zxb {
     public final TextPaint a;
     public final TextPaint b;
     public final String c;
@@ -27,8 +27,8 @@ public final class e83 extends View implements xxb {
         this.d = str2;
         textPaint.setTextSize(bm.M(24.0f));
         textPaint2.setTextSize(bm.M(14.0f));
-        textPaint.setColor(eyb.v0(null, eyb.A6, false));
-        textPaint2.setColor(eyb.v0(null, eyb.B6, false));
+        textPaint.setColor(gyb.v0(null, gyb.A6, false));
+        textPaint2.setColor(gyb.v0(null, gyb.B6, false));
     }
 
     @Override // android.view.View
@@ -47,14 +47,14 @@ public final class e83 extends View implements xxb {
         canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
-        this.a.setColor(eyb.v0(null, eyb.A6, false));
-        this.b.setColor(eyb.v0(null, eyb.B6, false));
+        this.a.setColor(gyb.v0(null, gyb.A6, false));
+        this.b.setColor(gyb.v0(null, gyb.B6, false));
         invalidate();
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

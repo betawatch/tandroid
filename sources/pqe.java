@@ -1,41 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class pqe extends nuf {
-    private static final pqe zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private ppe zzi;
-    private int zzj;
+public final class pqe {
+    public final n7e a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-    static {
-        pqe pqeVar = new pqe();
-        zzb = pqeVar;
-        nuf.e(pqe.class, pqeVar);
+    public pqe(n7e n7eVar, String str, Object[] objArr) {
+        this.a = n7eVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 1;
+        int i3 = 13;
+        while (true) {
+            int i4 = i2 + 1;
+            char charAt2 = str.charAt(i2);
+            if (charAt2 < 55296) {
+                this.d = i | (charAt2 << i3);
+                return;
+            } else {
+                i |= (charAt2 & 8191) << i3;
+                i3 += 13;
+                i2 = i4;
+            }
+        }
     }
 
-    @Override // nuf
-    public final Object h(int i, nuf nufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
-        if (i2 == 2) {
-            return new kwf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", am5.h, "zzg", "zzh", "zzi", "zzj", bm2.h});
-        }
-        if (i2 == 3) {
-            return new pqe();
-        }
-        if (i2 == 4) {
-            return new noe(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return (i & 4) == 4 ? 3 : 2;
     }
 }

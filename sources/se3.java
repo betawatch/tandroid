@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class se3 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -39,7 +39,7 @@ public final class se3 extends AnimatorListenerAdapter {
                 }
                 view.setTranslationX(0.0f);
                 view.setTranslationY(0.0f);
-                fh9 fh9Var = te3Var.a;
+                hh9 hh9Var = te3Var.a;
                 ve3Var.O();
                 ve3Var.d(te3Var.a);
                 ve3Var.B.remove(te3Var.a);
@@ -54,7 +54,7 @@ public final class se3 extends AnimatorListenerAdapter {
                 }
                 view.setTranslationX(0.0f);
                 view.setTranslationY(0.0f);
-                fh9 fh9Var2 = te3Var.b;
+                hh9 hh9Var2 = te3Var.b;
                 ve3Var.O();
                 ve3Var.d(te3Var.b);
                 ve3Var.B.remove(te3Var.b);
@@ -67,10 +67,10 @@ public final class se3 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 0:
-                fh9 fh9Var = this.b.a;
+                hh9 hh9Var = this.b.a;
                 break;
             default:
-                fh9 fh9Var2 = this.b.b;
+                hh9 hh9Var2 = this.b.b;
                 break;
         }
     }

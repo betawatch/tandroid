@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class a61 {
     public static volatile a61[] e = new a61[4];
@@ -49,8 +49,8 @@ public final class a61 {
             ArrayList arrayList = this.b;
             int indexOf = arrayList.indexOf(c);
             arrayList.remove(c);
-            sv7.f(this.a).k(sv7.L1, new Object[0]);
-            m41.b0(w51Var).U(ii6.M0(2131752690, null), true, new ql7((Object) this, indexOf, (Object) c, (byte) 8), new xw0(this, str, c, (byte) 7)).j();
+            uv7.f(this.a).k(uv7.L1, new Object[0]);
+            m41.b0(w51Var).U(ki6.M0(2131752690, null), true, new sl7((Object) this, indexOf, (Object) c, (byte) 8), new xw0(this, str, c, (byte) 7)).j();
         }
     }
 
@@ -104,8 +104,8 @@ public final class a61 {
             this.c = true;
             int i = this.a;
             if (z) {
-                am7 a0 = am7.a0(i);
-                a0.a.b(new qg7((Object) this, (Object) a0, z2, (byte) 6));
+                cm7 a0 = cm7.a0(i);
+                a0.a.b(new sg7((Object) this, (Object) a0, z2, (byte) 6));
             } else {
                 ConnectionsManager.getInstance(i).sendRequest(new TL_account.getBusinessChatLinks(), new y51(this, (byte) 0));
             }
@@ -114,7 +114,7 @@ public final class a61 {
 
     public final void f() {
         ArrayList arrayList = new ArrayList(this.b);
-        am7 a0 = am7.a0(this.a);
+        cm7 a0 = cm7.a0(this.a);
         a0.a.b(new z51(a0, arrayList, (byte) 0));
     }
 }

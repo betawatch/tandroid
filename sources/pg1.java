@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.function.Function;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class pg1 implements Function {
     public final /* synthetic */ byte a;
@@ -30,7 +30,7 @@ public final /* synthetic */ class pg1 implements Function {
                 ih1 ih1Var = (ih1) obj2;
                 Long l = (Long) obj;
                 if (l.longValue() >= 0) {
-                    return tlc.l(ih1Var.getMessagesController().X1(l));
+                    return wlc.l(ih1Var.getMessagesController().X1(l));
                 }
                 TLRPC.Chat M0 = ih1Var.getMessagesController().M0(Long.valueOf(-l.longValue()));
                 if (M0 != null) {
@@ -58,7 +58,7 @@ public final /* synthetic */ class pg1 implements Function {
                 if (list2 == null) {
                     sb.append(" binaries");
                 }
-                trb.b(zu2.m("Missing required properties:", sb));
+                vrb.b(zu2.m("Missing required properties:", sb));
                 return null;
         }
     }

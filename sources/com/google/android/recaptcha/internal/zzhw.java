@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-final class zzhw extends dqb implements hw4 {
+final class zzhw extends fqb implements jw4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzib zzc;
@@ -25,9 +25,9 @@ final class zzhw extends dqb implements hw4 {
         return zzhwVar;
     }
 
-    @Override // hw4
+    @Override // jw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzhw) create((zzhk) obj, (qz2) obj2)).invokeSuspend(ojc.a);
+        return ((zzhw) create((zzhk) obj, (qz2) obj2)).invokeSuspend(qjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:35:0x0087, code lost:
@@ -60,7 +60,7 @@ final class zzhw extends dqb implements hw4 {
         ?? r0 = this.zzb;
         m03 m03Var = m03.a;
         if (r0 == 0) {
-            c9f.b(obj);
+            e9f.b(obj);
             zzhk zzhkVar6 = (zzhk) this.zzf;
             zzib zzibVar = this.zzc;
             String str2 = this.zzd;
@@ -76,14 +76,14 @@ final class zzhw extends dqb implements hw4 {
         if (r0 != 1) {
             if (r0 == 2) {
                 zzhk zzhkVar7 = (zzhk) this.zzf;
-                c9f.b(obj);
+                e9f.b(obj);
                 r0 = zzhkVar7;
                 return (String) obj;
             }
             if (r0 == 3) {
                 zzhk zzhkVar8 = (zzhk) this.zza;
                 zzhkVar = (zzhk) this.zzf;
-                c9f.b(obj);
+                e9f.b(obj);
                 zzhkVar2 = zzhkVar8;
                 this.zzf = zzhkVar;
                 this.zza = null;
@@ -105,19 +105,19 @@ final class zzhw extends dqb implements hw4 {
             if (r0 != 4) {
                 if (r0 != 5) {
                     String str5 = (String) this.zzf;
-                    c9f.b(obj);
+                    e9f.b(obj);
                     return str5;
                 }
                 zzhkVar3 = (zzhk) this.zza;
                 str = (String) this.zzf;
-                c9f.b(obj);
+                e9f.b(obj);
                 this.zzf = str;
                 this.zza = null;
                 this.zzb = 6;
                 return zzhj.zzb(zzhkVar3, (zzhf) obj, this) == m03Var ? str : m03Var;
             }
             zzhkVar3 = (zzhk) this.zzf;
-            c9f.b(obj);
+            e9f.b(obj);
             zzib zzibVar22 = this.zzc;
             String str32 = this.zzd;
             String str42 = (String) obj;
@@ -138,7 +138,7 @@ final class zzhw extends dqb implements hw4 {
         zzhk zzhkVar9 = (zzhk) this.zza;
         zzhk zzhkVar10 = (zzhk) this.zzf;
         try {
-            c9f.b(obj);
+            e9f.b(obj);
             zzhkVar4 = zzhkVar9;
             zzhkVar5 = zzhkVar10;
         } catch (Exception unused) {

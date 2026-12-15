@@ -1,43 +1,47 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hk9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
-    public final /* synthetic */ m41 c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ ayb e;
+    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ cyb d;
+    public final /* synthetic */ db7 e;
 
-    public /* synthetic */ hk9(Runnable runnable, m41 m41Var, Context context, ayb aybVar, byte b) {
+    public /* synthetic */ hk9(gw1 gw1Var, Activity activity, cyb cybVar, db7 db7Var, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = m41Var;
-        this.d = context;
-        this.e = aybVar;
+        this.b = gw1Var;
+        this.c = activity;
+        this.d = cybVar;
+        this.e = db7Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ayb aybVar = this.e;
-        Context context = this.d;
-        m41 m41Var = this.c;
-        Runnable runnable = this.b;
+        db7 db7Var = this.e;
+        cyb cybVar = this.d;
+        Activity activity = this.c;
+        gw1 gw1Var = this.b;
+        byte b2 = 2;
         switch (b) {
             case 0:
-                runnable.run();
-                m41Var.c(bm.Q2(ii6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 10), aybVar)).j();
+                m41.b0(gw1Var).c(bm.Q2(ki6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 3), cybVar)).j();
+                gw1Var.Xa(db7Var);
+                gw1Var.Za(db7Var);
                 break;
             case 1:
-                runnable.run();
-                m41Var.c(bm.Q2(ii6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 12), aybVar)).j();
+                m41.b0(gw1Var).c(bm.Q2(ki6.M0(2131754480, null), -1, 2, new p9(activity, b2), cybVar)).j();
+                gw1Var.Xa(db7Var);
+                gw1Var.Za(db7Var);
                 break;
             default:
-                runnable.run();
-                m41Var.c(bm.Q2(ii6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 13), aybVar)).j();
+                m41.b0(gw1Var).c(bm.Q2(ki6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 4), cybVar)).j();
+                gw1Var.Xa(db7Var);
+                gw1Var.Za(db7Var);
                 break;
         }
     }

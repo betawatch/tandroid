@@ -25,9 +25,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class l32 extends p22 implements ov7, qb4 {
+public final class l32 extends p22 implements qv7, qb4 {
     public final on0 J;
     public final FrameLayout K;
     public final t22 L;
@@ -40,12 +40,12 @@ public final class l32 extends p22 implements ov7, qb4 {
     public boolean S;
     public ArrayList T;
     public final HashSet U;
-    public final hj7 V;
+    public final jj7 V;
     public final ArrayList W;
     public final ArrayList a0;
     public final ArrayList b0;
     public i32 c0;
-    public bb7 d0;
+    public db7 d0;
     public final boolean e0;
     public final byte f0;
     public final byte g0;
@@ -71,8 +71,8 @@ public final class l32 extends p22 implements ov7, qb4 {
     /* JADX WARN: Type inference failed for: r0v7, types: [c32] */
     /* JADX WARN: Type inference failed for: r3v1, types: [c32] */
     /* JADX WARN: Type inference failed for: r3v2, types: [c32] */
-    public l32(b32 b32Var, ayb aybVar, Context context) {
-        super(b32Var, aybVar, context);
+    public l32(b32 b32Var, cyb cybVar, Context context) {
+        super(b32Var, cybVar, context);
         ViewGroup viewGroup;
         this.J = new on0(0, this, f73.h, 380L, false);
         this.Q = -1;
@@ -139,14 +139,14 @@ public final class l32 extends p22 implements ov7, qb4 {
                             int i4 = -2000000000;
                             while (query.moveToNext()) {
                                 try {
-                                    ku6 ku6Var = new ku6();
+                                    mu6 mu6Var = new mu6();
                                     query.getInt(0);
-                                    ku6Var.a = query.getString(1);
-                                    ku6Var.b = query.getString(2);
-                                    ku6Var.d = query.getString(3);
-                                    ku6Var.c = (int) (query.getLong(4) / 1000);
+                                    mu6Var.a = query.getString(1);
+                                    mu6Var.b = query.getString(2);
+                                    mu6Var.d = query.getString(3);
+                                    mu6Var.c = (int) (query.getLong(4) / 1000);
                                     query.getString(5);
-                                    File file = new File(ku6Var.d);
+                                    File file = new File(mu6Var.d);
                                     TLRPC.TL_message tL_message = new TLRPC.TL_message();
                                     tL_message.out = true;
                                     tL_message.id = i4;
@@ -154,12 +154,12 @@ public final class l32 extends p22 implements ov7, qb4 {
                                     TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                     tL_message.from_id = tL_peerUser;
                                     TLRPC.Peer peer = tL_message.peer_id;
-                                    long e = glc.h(l32Var.d.N2).e();
+                                    long e = ilc.h(l32Var.d.N2).e();
                                     tL_peerUser.user_id = e;
                                     peer.user_id = e;
                                     tL_message.date = (int) (System.currentTimeMillis() / 1000);
                                     tL_message.message = "";
-                                    tL_message.attachPath = ku6Var.d;
+                                    tL_message.attachPath = mu6Var.d;
                                     TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
                                     tL_message.media = tL_messageMediaDocument;
                                     tL_messageMediaDocument.flags |= 3;
@@ -181,15 +181,15 @@ public final class l32 extends p22 implements ov7, qb4 {
                                     tL_message.media.document.size = (int) file.length();
                                     tL_message.media.document.dc_id = 0;
                                     TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
-                                    tL_documentAttributeAudio.duration = ku6Var.c;
-                                    tL_documentAttributeAudio.title = ku6Var.b;
-                                    tL_documentAttributeAudio.performer = ku6Var.a;
+                                    tL_documentAttributeAudio.duration = mu6Var.c;
+                                    tL_documentAttributeAudio.title = mu6Var.b;
+                                    tL_documentAttributeAudio.performer = mu6Var.a;
                                     tL_documentAttributeAudio.flags |= 3;
                                     tL_message.media.document.attributes.add(tL_documentAttributeAudio);
                                     TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
                                     tL_documentAttributeFilename.file_name = file.getName();
                                     tL_message.media.document.attributes.add(tL_documentAttributeFilename);
-                                    ku6Var.e = new bb7(l32Var.d.N2, tL_message, false, true);
+                                    mu6Var.e = new db7(l32Var.d.N2, tL_message, false, true);
                                     o10 a = o10.a(file);
                                     if (a != null && a.o != null) {
                                         int M = bm.M(44.0f);
@@ -197,12 +197,12 @@ public final class l32 extends p22 implements ov7, qb4 {
                                         if (bitmap.getWidth() > M || bitmap.getHeight() > M) {
                                             float f = M;
                                             float min = Math.min(f / bitmap.getWidth(), f / bitmap.getHeight());
-                                            ku6Var.e.J1 = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() * min), (int) (bitmap.getHeight() * min), true);
+                                            mu6Var.e.J1 = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() * min), (int) (bitmap.getHeight() * min), true);
                                         } else {
-                                            ku6Var.e.J1 = bitmap;
+                                            mu6Var.e.J1 = bitmap;
                                         }
                                     }
-                                    arrayList.add(ku6Var);
+                                    arrayList.add(mu6Var);
                                     i4--;
                                 } finally {
                                 }
@@ -280,14 +280,14 @@ public final class l32 extends p22 implements ov7, qb4 {
                             int i4 = -2000000000;
                             while (query.moveToNext()) {
                                 try {
-                                    ku6 ku6Var = new ku6();
+                                    mu6 mu6Var = new mu6();
                                     query.getInt(0);
-                                    ku6Var.a = query.getString(1);
-                                    ku6Var.b = query.getString(2);
-                                    ku6Var.d = query.getString(3);
-                                    ku6Var.c = (int) (query.getLong(4) / 1000);
+                                    mu6Var.a = query.getString(1);
+                                    mu6Var.b = query.getString(2);
+                                    mu6Var.d = query.getString(3);
+                                    mu6Var.c = (int) (query.getLong(4) / 1000);
                                     query.getString(5);
-                                    File file = new File(ku6Var.d);
+                                    File file = new File(mu6Var.d);
                                     TLRPC.TL_message tL_message = new TLRPC.TL_message();
                                     tL_message.out = true;
                                     tL_message.id = i4;
@@ -295,12 +295,12 @@ public final class l32 extends p22 implements ov7, qb4 {
                                     TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                     tL_message.from_id = tL_peerUser;
                                     TLRPC.Peer peer = tL_message.peer_id;
-                                    long e = glc.h(l32Var.d.N2).e();
+                                    long e = ilc.h(l32Var.d.N2).e();
                                     tL_peerUser.user_id = e;
                                     peer.user_id = e;
                                     tL_message.date = (int) (System.currentTimeMillis() / 1000);
                                     tL_message.message = "";
-                                    tL_message.attachPath = ku6Var.d;
+                                    tL_message.attachPath = mu6Var.d;
                                     TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
                                     tL_message.media = tL_messageMediaDocument;
                                     tL_messageMediaDocument.flags |= 3;
@@ -322,15 +322,15 @@ public final class l32 extends p22 implements ov7, qb4 {
                                     tL_message.media.document.size = (int) file.length();
                                     tL_message.media.document.dc_id = 0;
                                     TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
-                                    tL_documentAttributeAudio.duration = ku6Var.c;
-                                    tL_documentAttributeAudio.title = ku6Var.b;
-                                    tL_documentAttributeAudio.performer = ku6Var.a;
+                                    tL_documentAttributeAudio.duration = mu6Var.c;
+                                    tL_documentAttributeAudio.title = mu6Var.b;
+                                    tL_documentAttributeAudio.performer = mu6Var.a;
                                     tL_documentAttributeAudio.flags |= 3;
                                     tL_message.media.document.attributes.add(tL_documentAttributeAudio);
                                     TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
                                     tL_documentAttributeFilename.file_name = file.getName();
                                     tL_message.media.document.attributes.add(tL_documentAttributeFilename);
-                                    ku6Var.e = new bb7(l32Var.d.N2, tL_message, false, true);
+                                    mu6Var.e = new db7(l32Var.d.N2, tL_message, false, true);
                                     o10 a = o10.a(file);
                                     if (a != null && a.o != null) {
                                         int M = bm.M(44.0f);
@@ -338,12 +338,12 @@ public final class l32 extends p22 implements ov7, qb4 {
                                         if (bitmap.getWidth() > M || bitmap.getHeight() > M) {
                                             float f = M;
                                             float min = Math.min(f / bitmap.getWidth(), f / bitmap.getHeight());
-                                            ku6Var.e.J1 = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() * min), (int) (bitmap.getHeight() * min), true);
+                                            mu6Var.e.J1 = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() * min), (int) (bitmap.getHeight() * min), true);
                                         } else {
-                                            ku6Var.e.J1 = bitmap;
+                                            mu6Var.e.J1 = bitmap;
                                         }
                                     }
-                                    arrayList.add(ku6Var);
+                                    arrayList.add(mu6Var);
                                     i4--;
                                 } finally {
                                 }
@@ -421,14 +421,14 @@ public final class l32 extends p22 implements ov7, qb4 {
                             int i4 = -2000000000;
                             while (query.moveToNext()) {
                                 try {
-                                    ku6 ku6Var = new ku6();
+                                    mu6 mu6Var = new mu6();
                                     query.getInt(0);
-                                    ku6Var.a = query.getString(1);
-                                    ku6Var.b = query.getString(2);
-                                    ku6Var.d = query.getString(3);
-                                    ku6Var.c = (int) (query.getLong(4) / 1000);
+                                    mu6Var.a = query.getString(1);
+                                    mu6Var.b = query.getString(2);
+                                    mu6Var.d = query.getString(3);
+                                    mu6Var.c = (int) (query.getLong(4) / 1000);
                                     query.getString(5);
-                                    File file = new File(ku6Var.d);
+                                    File file = new File(mu6Var.d);
                                     TLRPC.TL_message tL_message = new TLRPC.TL_message();
                                     tL_message.out = true;
                                     tL_message.id = i4;
@@ -436,12 +436,12 @@ public final class l32 extends p22 implements ov7, qb4 {
                                     TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                     tL_message.from_id = tL_peerUser;
                                     TLRPC.Peer peer = tL_message.peer_id;
-                                    long e = glc.h(l32Var.d.N2).e();
+                                    long e = ilc.h(l32Var.d.N2).e();
                                     tL_peerUser.user_id = e;
                                     peer.user_id = e;
                                     tL_message.date = (int) (System.currentTimeMillis() / 1000);
                                     tL_message.message = "";
-                                    tL_message.attachPath = ku6Var.d;
+                                    tL_message.attachPath = mu6Var.d;
                                     TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
                                     tL_message.media = tL_messageMediaDocument;
                                     tL_messageMediaDocument.flags |= 3;
@@ -463,15 +463,15 @@ public final class l32 extends p22 implements ov7, qb4 {
                                     tL_message.media.document.size = (int) file.length();
                                     tL_message.media.document.dc_id = 0;
                                     TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
-                                    tL_documentAttributeAudio.duration = ku6Var.c;
-                                    tL_documentAttributeAudio.title = ku6Var.b;
-                                    tL_documentAttributeAudio.performer = ku6Var.a;
+                                    tL_documentAttributeAudio.duration = mu6Var.c;
+                                    tL_documentAttributeAudio.title = mu6Var.b;
+                                    tL_documentAttributeAudio.performer = mu6Var.a;
                                     tL_documentAttributeAudio.flags |= 3;
                                     tL_message.media.document.attributes.add(tL_documentAttributeAudio);
                                     TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
                                     tL_documentAttributeFilename.file_name = file.getName();
                                     tL_message.media.document.attributes.add(tL_documentAttributeFilename);
-                                    ku6Var.e = new bb7(l32Var.d.N2, tL_message, false, true);
+                                    mu6Var.e = new db7(l32Var.d.N2, tL_message, false, true);
                                     o10 a = o10.a(file);
                                     if (a != null && a.o != null) {
                                         int M = bm.M(44.0f);
@@ -479,12 +479,12 @@ public final class l32 extends p22 implements ov7, qb4 {
                                         if (bitmap.getWidth() > M || bitmap.getHeight() > M) {
                                             float f = M;
                                             float min = Math.min(f / bitmap.getWidth(), f / bitmap.getHeight());
-                                            ku6Var.e.J1 = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() * min), (int) (bitmap.getHeight() * min), true);
+                                            mu6Var.e.J1 = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() * min), (int) (bitmap.getHeight() * min), true);
                                         } else {
-                                            ku6Var.e.J1 = bitmap;
+                                            mu6Var.e.J1 = bitmap;
                                         }
                                     }
-                                    arrayList.add(ku6Var);
+                                    arrayList.add(mu6Var);
                                     i4--;
                                 } finally {
                                 }
@@ -511,10 +511,10 @@ public final class l32 extends p22 implements ov7, qb4 {
             }
         };
         this.x0 = -1000000000;
-        sv7.f(this.d.N2).b(this, sv7.h2);
-        sv7.f(this.d.N2).b(this, sv7.j2);
-        sv7.f(this.d.N2).b(this, sv7.i2);
-        sv7.f(this.d.N2).b(this, sv7.X3);
+        uv7.f(this.d.N2).b(this, uv7.h2);
+        uv7.f(this.d.N2).b(this, uv7.j2);
+        uv7.f(this.d.N2).b(this, uv7.i2);
+        uv7.f(this.d.N2).b(this, uv7.X3);
         this.S = true;
         Utilities.e.b(new Runnable(this) { // from class: c32
             public final /* synthetic */ l32 b;
@@ -567,14 +567,14 @@ public final class l32 extends p22 implements ov7, qb4 {
                             int i4 = -2000000000;
                             while (query.moveToNext()) {
                                 try {
-                                    ku6 ku6Var = new ku6();
+                                    mu6 mu6Var = new mu6();
                                     query.getInt(0);
-                                    ku6Var.a = query.getString(1);
-                                    ku6Var.b = query.getString(2);
-                                    ku6Var.d = query.getString(3);
-                                    ku6Var.c = (int) (query.getLong(4) / 1000);
+                                    mu6Var.a = query.getString(1);
+                                    mu6Var.b = query.getString(2);
+                                    mu6Var.d = query.getString(3);
+                                    mu6Var.c = (int) (query.getLong(4) / 1000);
                                     query.getString(5);
-                                    File file = new File(ku6Var.d);
+                                    File file = new File(mu6Var.d);
                                     TLRPC.TL_message tL_message = new TLRPC.TL_message();
                                     tL_message.out = true;
                                     tL_message.id = i4;
@@ -582,12 +582,12 @@ public final class l32 extends p22 implements ov7, qb4 {
                                     TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                     tL_message.from_id = tL_peerUser;
                                     TLRPC.Peer peer = tL_message.peer_id;
-                                    long e = glc.h(l32Var.d.N2).e();
+                                    long e = ilc.h(l32Var.d.N2).e();
                                     tL_peerUser.user_id = e;
                                     peer.user_id = e;
                                     tL_message.date = (int) (System.currentTimeMillis() / 1000);
                                     tL_message.message = "";
-                                    tL_message.attachPath = ku6Var.d;
+                                    tL_message.attachPath = mu6Var.d;
                                     TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
                                     tL_message.media = tL_messageMediaDocument;
                                     tL_messageMediaDocument.flags |= 3;
@@ -609,15 +609,15 @@ public final class l32 extends p22 implements ov7, qb4 {
                                     tL_message.media.document.size = (int) file.length();
                                     tL_message.media.document.dc_id = 0;
                                     TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
-                                    tL_documentAttributeAudio.duration = ku6Var.c;
-                                    tL_documentAttributeAudio.title = ku6Var.b;
-                                    tL_documentAttributeAudio.performer = ku6Var.a;
+                                    tL_documentAttributeAudio.duration = mu6Var.c;
+                                    tL_documentAttributeAudio.title = mu6Var.b;
+                                    tL_documentAttributeAudio.performer = mu6Var.a;
                                     tL_documentAttributeAudio.flags |= 3;
                                     tL_message.media.document.attributes.add(tL_documentAttributeAudio);
                                     TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
                                     tL_documentAttributeFilename.file_name = file.getName();
                                     tL_message.media.document.attributes.add(tL_documentAttributeFilename);
-                                    ku6Var.e = new bb7(l32Var.d.N2, tL_message, false, true);
+                                    mu6Var.e = new db7(l32Var.d.N2, tL_message, false, true);
                                     o10 a = o10.a(file);
                                     if (a != null && a.o != null) {
                                         int M = bm.M(44.0f);
@@ -625,12 +625,12 @@ public final class l32 extends p22 implements ov7, qb4 {
                                         if (bitmap.getWidth() > M || bitmap.getHeight() > M) {
                                             float f = M;
                                             float min = Math.min(f / bitmap.getWidth(), f / bitmap.getHeight());
-                                            ku6Var.e.J1 = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() * min), (int) (bitmap.getHeight() * min), true);
+                                            mu6Var.e.J1 = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() * min), (int) (bitmap.getHeight() * min), true);
                                         } else {
-                                            ku6Var.e.J1 = bitmap;
+                                            mu6Var.e.J1 = bitmap;
                                         }
                                     }
-                                    arrayList.add(ku6Var);
+                                    arrayList.add(mu6Var);
                                     i4--;
                                 } finally {
                                 }
@@ -658,15 +658,15 @@ public final class l32 extends p22 implements ov7, qb4 {
         });
         FrameLayout frameLayout = new FrameLayout(context);
         this.K = frameLayout;
-        t22 t22Var = new t22(this.d, aybVar, context);
+        t22 t22Var = new t22(this.d, cybVar, context);
         this.L = t22Var;
         z22 z22Var = new z22(context, this.d, new f32(this));
         this.N = z22Var;
         t22Var.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
         t22Var.r.addTextChangedListener(new d7(this, (byte) 6));
-        t22Var.r.setHint(ii6.M0(2131745380, null));
-        frameLayout.addView(z22Var, j3f.g());
-        FrameLayout.LayoutParams d = j3f.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
+        t22Var.r.setHint(ki6.M0(2131745380, null));
+        frameLayout.addView(z22Var, l3f.g());
+        FrameLayout.LayoutParams d = l3f.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
         ((ViewGroup.MarginLayoutParams) d).topMargin += this.d.T.c;
         frameLayout.addView(t22Var, d);
         rm3 rm3Var = new rm3(context);
@@ -724,14 +724,14 @@ public final class l32 extends p22 implements ov7, qb4 {
                             int i4 = -2000000000;
                             while (query.moveToNext()) {
                                 try {
-                                    ku6 ku6Var = new ku6();
+                                    mu6 mu6Var = new mu6();
                                     query.getInt(0);
-                                    ku6Var.a = query.getString(1);
-                                    ku6Var.b = query.getString(2);
-                                    ku6Var.d = query.getString(3);
-                                    ku6Var.c = (int) (query.getLong(4) / 1000);
+                                    mu6Var.a = query.getString(1);
+                                    mu6Var.b = query.getString(2);
+                                    mu6Var.d = query.getString(3);
+                                    mu6Var.c = (int) (query.getLong(4) / 1000);
                                     query.getString(5);
-                                    File file = new File(ku6Var.d);
+                                    File file = new File(mu6Var.d);
                                     TLRPC.TL_message tL_message = new TLRPC.TL_message();
                                     tL_message.out = true;
                                     tL_message.id = i4;
@@ -739,12 +739,12 @@ public final class l32 extends p22 implements ov7, qb4 {
                                     TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                     tL_message.from_id = tL_peerUser;
                                     TLRPC.Peer peer = tL_message.peer_id;
-                                    long e = glc.h(l32Var.d.N2).e();
+                                    long e = ilc.h(l32Var.d.N2).e();
                                     tL_peerUser.user_id = e;
                                     peer.user_id = e;
                                     tL_message.date = (int) (System.currentTimeMillis() / 1000);
                                     tL_message.message = "";
-                                    tL_message.attachPath = ku6Var.d;
+                                    tL_message.attachPath = mu6Var.d;
                                     TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
                                     tL_message.media = tL_messageMediaDocument;
                                     tL_messageMediaDocument.flags |= 3;
@@ -766,15 +766,15 @@ public final class l32 extends p22 implements ov7, qb4 {
                                     tL_message.media.document.size = (int) file.length();
                                     tL_message.media.document.dc_id = 0;
                                     TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
-                                    tL_documentAttributeAudio.duration = ku6Var.c;
-                                    tL_documentAttributeAudio.title = ku6Var.b;
-                                    tL_documentAttributeAudio.performer = ku6Var.a;
+                                    tL_documentAttributeAudio.duration = mu6Var.c;
+                                    tL_documentAttributeAudio.title = mu6Var.b;
+                                    tL_documentAttributeAudio.performer = mu6Var.a;
                                     tL_documentAttributeAudio.flags |= 3;
                                     tL_message.media.document.attributes.add(tL_documentAttributeAudio);
                                     TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
                                     tL_documentAttributeFilename.file_name = file.getName();
                                     tL_message.media.document.attributes.add(tL_documentAttributeFilename);
-                                    ku6Var.e = new bb7(l32Var.d.N2, tL_message, false, true);
+                                    mu6Var.e = new db7(l32Var.d.N2, tL_message, false, true);
                                     o10 a = o10.a(file);
                                     if (a != null && a.o != null) {
                                         int M = bm.M(44.0f);
@@ -782,12 +782,12 @@ public final class l32 extends p22 implements ov7, qb4 {
                                         if (bitmap.getWidth() > M || bitmap.getHeight() > M) {
                                             float f = M;
                                             float min = Math.min(f / bitmap.getWidth(), f / bitmap.getHeight());
-                                            ku6Var.e.J1 = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() * min), (int) (bitmap.getHeight() * min), true);
+                                            mu6Var.e.J1 = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() * min), (int) (bitmap.getHeight() * min), true);
                                         } else {
-                                            ku6Var.e.J1 = bitmap;
+                                            mu6Var.e.J1 = bitmap;
                                         }
                                     }
-                                    arrayList.add(ku6Var);
+                                    arrayList.add(mu6Var);
                                     i4--;
                                 } finally {
                                 }
@@ -817,17 +817,17 @@ public final class l32 extends p22 implements ov7, qb4 {
             FrameLayout frameLayout2 = new FrameLayout(context);
             rm3Var.addView(frameLayout2);
             rm3Var.j(frameLayout2, true, false);
-            FragmentContextView h32Var = new h32(this, context, b32Var.k1, frameLayout, aybVar, frameLayout2);
+            FragmentContextView h32Var = new h32(this, context, b32Var.k1, frameLayout, cybVar, frameLayout2);
             viewGroup = frameLayout;
             frameLayout2.addView(h32Var);
             rm3Var.setCallFragmentContextView(h32Var);
         } else {
             viewGroup = frameLayout;
         }
-        FrameLayout.LayoutParams d2 = j3f.d(-1, -2.0f, 51, 0.0f, 8.0f, 0.0f, 4.0f);
-        ((ViewGroup.MarginLayoutParams) d2).topMargin = qs9.v(27.0f, this.d.T.c, ((ViewGroup.MarginLayoutParams) d2).topMargin);
+        FrameLayout.LayoutParams d2 = l3f.d(-1, -2.0f, 51, 0.0f, 8.0f, 0.0f, 4.0f);
+        ((ViewGroup.MarginLayoutParams) d2).topMargin = ss9.v(27.0f, this.d.T.c, ((ViewGroup.MarginLayoutParams) d2).topMargin);
         viewGroup.addView(rm3Var, d2);
-        za zaVar = new za(this, context, b32Var.N2, new c(this, (byte) 27), new f32(this), new f32(this), aybVar);
+        za zaVar = new za(this, context, b32Var.N2, new c(this, (byte) 27), new f32(this), new f32(this), cybVar);
         this.M = zaVar;
         zaVar.h3.r = false;
         zaVar.y1();
@@ -837,14 +837,14 @@ public final class l32 extends p22 implements ov7, qb4 {
         zaVar.setClipToPadding(false);
         zaVar.setHorizontalScrollBarEnabled(false);
         zaVar.setVerticalScrollBarEnabled(false);
-        addView(zaVar, j3f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-        gzb.l(zaVar, 21, eyb.u5, aybVar);
+        addView(zaVar, l3f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        izb.l(zaVar, 21, gyb.u5, cybVar);
         zaVar.setOnScrollListener(new y(this, (byte) 17));
-        addView(viewGroup, j3f.e(-1, sv7.d3, 51));
+        addView(viewGroup, l3f.e(-1, uv7.d3, 51));
         zaVar.h3.O(false);
         d0();
         int i = this.d.N2;
-        this.V = new hj7(i, glc.h(i).e());
+        this.V = new jj7(i, ilc.h(i).e());
     }
 
     private void setAllowNestedScrollIfShown(boolean z) {
@@ -897,11 +897,11 @@ public final class l32 extends p22 implements ov7, qb4 {
         final ArrayList arrayList = new ArrayList();
         Iterator it = hashSet.iterator();
         while (it.hasNext()) {
-            arrayList.add(((ku6) it.next()).e);
+            arrayList.add(((mu6) it.next()).e);
         }
         b32 b32Var = this.d;
-        return dk.Y(b32Var.N2, b32Var.k0(), b32Var.f0() + arrayList.size(), new zmc() { // from class: g32
-            @Override // zmc
+        return dk.Y(b32Var.N2, b32Var.k0(), b32Var.f0() + arrayList.size(), new cnc() { // from class: g32
+            @Override // cnc
             public final void a(Object obj) {
                 l32 l32Var = l32.this;
                 i32 i32Var = l32Var.c0;
@@ -932,14 +932,14 @@ public final class l32 extends p22 implements ov7, qb4 {
         this.M.setPadding(0, (int) (this.O.c(0.0f) + bm.M(56.0f) + i + b32Var.T.c), 0, this.f);
     }
 
-    @Override // ov7
+    @Override // qv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = sv7.i2;
-        int i4 = sv7.j2;
+        int i3 = uv7.i2;
+        int i4 = uv7.j2;
         za zaVar = this.M;
-        int i5 = sv7.h2;
+        int i5 = uv7.h2;
         if (i != i5 && i != i4 && i != i3) {
-            if (i == sv7.X3 && objArr[0] == this.V && zaVar != null) {
+            if (i == uv7.X3 && objArr[0] == this.V && zaVar != null) {
                 zaVar.h3.O(true);
                 return;
             }
@@ -949,32 +949,32 @@ public final class l32 extends p22 implements ov7, qb4 {
             int childCount = zaVar.getChildCount();
             for (int i6 = 0; i6 < childCount; i6++) {
                 View childAt = zaVar.getChildAt(i6);
-                if (childAt instanceof foa) {
-                    foa foaVar = (foa) childAt;
-                    if (foaVar.getMessage() != null) {
-                        foaVar.g(false, true);
+                if (childAt instanceof hoa) {
+                    hoa hoaVar = (hoa) childAt;
+                    if (hoaVar.getMessage() != null) {
+                        hoaVar.g(false, true);
                     }
                 }
             }
             return;
         }
-        if (i == i4 && ((bb7) objArr[0]).T == 0) {
+        if (i == i4 && ((db7) objArr[0]).T == 0) {
             int childCount2 = zaVar.getChildCount();
             for (int i7 = 0; i7 < childCount2; i7++) {
                 View childAt2 = zaVar.getChildAt(i7);
-                if (childAt2 instanceof foa) {
-                    foa foaVar2 = (foa) childAt2;
-                    if (foaVar2.getMessage() != null) {
-                        foaVar2.g(false, true);
+                if (childAt2 instanceof hoa) {
+                    hoa hoaVar2 = (hoa) childAt2;
+                    if (hoaVar2.getMessage() != null) {
+                        hoaVar2.g(false, true);
                     }
                 }
             }
         }
     }
 
-    public final void e0(iic iicVar, View view) {
-        if (iicVar != null) {
-            int i = iicVar.d;
+    public final void e0(kic kicVar, View view) {
+        if (kicVar != null) {
+            int i = kicVar.d;
             if (i == this.g0) {
                 this.V.b();
                 return;
@@ -986,32 +986,32 @@ public final class l32 extends p22 implements ov7, qb4 {
                 return;
             }
         }
-        if (view instanceof foa) {
-            foa foaVar = (foa) view;
-            ku6 ku6Var = (ku6) foaVar.getTag();
+        if (view instanceof hoa) {
+            hoa hoaVar = (hoa) view;
+            mu6 mu6Var = (mu6) hoaVar.getTag();
             b32 b32Var = this.d;
             b32Var.getClass();
             int i2 = 1;
             if (b32Var.I0) {
                 this.R = true;
                 ArrayList arrayList = new ArrayList();
-                arrayList.add(ku6Var.e);
+                arrayList.add(mu6Var.e);
                 this.c0.f(arrayList, b32Var.j0().getText(), false, 0, 0, 0L, false, 0L);
             } else {
                 HashSet hashSet = this.U;
-                if (hashSet.contains(ku6Var)) {
-                    hashSet.remove(ku6Var);
-                    iicVar.e = false;
-                    foaVar.e(false, true);
+                if (hashSet.contains(mu6Var)) {
+                    hashSet.remove(mu6Var);
+                    kicVar.e = false;
+                    hoaVar.e(false, true);
                     i2 = 2;
                 } else {
                     if (this.Q >= 0) {
                         int size = hashSet.size();
                         int i3 = this.Q;
                         if (size >= i3) {
-                            String a0 = ii6.a0(null, null, 2131747093, ii6.G(i3, "Files", new Object[0]));
+                            String a0 = ki6.a0(null, null, 2131747093, ki6.G(i3, "Files", new Object[0]));
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c, getContext());
-                            String M0 = ii6.M0(R.string.AppName, null);
+                            String M0 = ki6.M0(R.string.AppName, null);
                             de deVar = alertDialog$Builder.a;
                             deVar.S = M0;
                             deVar.U = a0;
@@ -1019,9 +1019,9 @@ public final class l32 extends p22 implements ov7, qb4 {
                             return;
                         }
                     }
-                    iicVar.e = true;
-                    hashSet.add(ku6Var);
-                    foaVar.e(true, true);
+                    kicVar.e = true;
+                    hashSet.add(mu6Var);
+                    hoaVar.e(true, true);
                 }
             }
             b32Var.m1(i2);
@@ -1056,7 +1056,7 @@ public final class l32 extends p22 implements ov7, qb4 {
             return;
         }
         int i = this.d.N2;
-        mj7 s1 = mj7.s1(i);
+        oj7 s1 = oj7.s1(i);
         ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
         int i2 = this.j0;
         byte b2 = 1;
@@ -1074,10 +1074,10 @@ public final class l32 extends p22 implements ov7, qb4 {
         tL_messages_searchGlobal.q = str2;
         tL_messages_searchGlobal.limit = arrayList.isEmpty() ? 3 : 15;
         if (arrayList.size() > 0) {
-            bb7 bb7Var = ((ku6) o40.h(1, arrayList)).e;
-            tL_messages_searchGlobal.offset_id = bb7Var.f1();
+            db7 db7Var = ((mu6) o40.h(1, arrayList)).e;
+            tL_messages_searchGlobal.offset_id = db7Var.f1();
             tL_messages_searchGlobal.offset_rate = this.n0;
-            tL_messages_searchGlobal.offset_peer = s1.j1(bb7.C1(bb7Var.k.peer_id));
+            tL_messages_searchGlobal.offset_peer = s1.j1(db7.C1(db7Var.k.peer_id));
         } else {
             tL_messages_searchGlobal.offset_rate = 0;
             tL_messages_searchGlobal.offset_id = 0;
@@ -1104,7 +1104,7 @@ public final class l32 extends p22 implements ov7, qb4 {
             this.s0 = false;
         }
         int i = this.d.N2;
-        mj7 s1 = mj7.s1(i);
+        oj7 s1 = oj7.s1(i);
         ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
         int i2 = this.p0;
         if (i2 >= 0) {
@@ -1129,10 +1129,10 @@ public final class l32 extends p22 implements ov7, qb4 {
             s1.a2().a(str2, null, new ux1((Object) this, (Object) s1, (byte) 5));
             return;
         }
-        TLRPC.User f = glc.h(i).f();
+        TLRPC.User f = ilc.h(i).f();
         TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
         tL_messages_getInlineBotResults.bot = s1.q1(this.t0);
-        tL_messages_getInlineBotResults.peer = mj7.n1(f);
+        tL_messages_getInlineBotResults.peer = oj7.n1(f);
         if (this.b0.isEmpty() || (str = this.w0) == null) {
             str = "";
         }
@@ -1188,11 +1188,11 @@ public final class l32 extends p22 implements ov7, qb4 {
         return (this.M.getPaddingTop() - bm.M(56.0f)) - ((int) this.O.c(0.0f));
     }
 
-    public ArrayList<bb7> getSelected() {
-        ArrayList<bb7> arrayList = new ArrayList<>();
+    public ArrayList<db7> getSelected() {
+        ArrayList<db7> arrayList = new ArrayList<>();
         Iterator it = this.U.iterator();
         while (it.hasNext()) {
-            arrayList.add(((ku6) it.next()).e);
+            arrayList.add(((mu6) it.next()).e);
         }
         return arrayList;
     }
@@ -1203,17 +1203,17 @@ public final class l32 extends p22 implements ov7, qb4 {
     }
 
     @Override // p22
-    public ArrayList<izb> getThemeDescriptions() {
-        ArrayList<izb> arrayList = new ArrayList<>();
-        int i = eyb.u5;
+    public ArrayList<kzb> getThemeDescriptions() {
+        ArrayList<kzb> arrayList = new ArrayList<>();
+        int i = gyb.u5;
         za zaVar = this.M;
-        arrayList.add(new izb(zaVar, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, i));
-        arrayList.add(new izb(zaVar, TLObject.FLAG_12, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.c6));
-        arrayList.add(new izb(zaVar, 0, new Class[]{View.class}, eyb.h0, (Drawable[]) null, (hzb) null, eyb.X6));
-        arrayList.add(new izb(zaVar, TLObject.FLAG_13, new Class[]{foa.class}, new String[]{"checkBox"}, (Drawable[]) null, (hzb) null, eyb.c7));
-        arrayList.add(new izb(zaVar, TLObject.FLAG_14, new Class[]{foa.class}, new String[]{"checkBox"}, (Drawable[]) null, (hzb) null, eyb.e7));
-        arrayList.add(new izb(zaVar, 4, new Class[]{foa.class}, eyb.Z2, (Drawable[]) null, (hzb) null, eyb.A6));
-        arrayList.add(new izb(zaVar, 4, new Class[]{foa.class}, eyb.a3, (Drawable[]) null, (hzb) null, eyb.t6));
+        arrayList.add(new kzb(zaVar, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, i));
+        arrayList.add(new kzb(zaVar, TLObject.FLAG_12, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.c6));
+        arrayList.add(new kzb(zaVar, 0, new Class[]{View.class}, gyb.h0, (Drawable[]) null, (jzb) null, gyb.X6));
+        arrayList.add(new kzb(zaVar, TLObject.FLAG_13, new Class[]{hoa.class}, new String[]{"checkBox"}, (Drawable[]) null, (jzb) null, gyb.c7));
+        arrayList.add(new kzb(zaVar, TLObject.FLAG_14, new Class[]{hoa.class}, new String[]{"checkBox"}, (Drawable[]) null, (jzb) null, gyb.e7));
+        arrayList.add(new kzb(zaVar, 4, new Class[]{hoa.class}, gyb.Z2, (Drawable[]) null, (jzb) null, gyb.A6));
+        arrayList.add(new kzb(zaVar, 4, new Class[]{hoa.class}, gyb.a3, (Drawable[]) null, (jzb) null, gyb.t6));
         return arrayList;
     }
 
@@ -1243,14 +1243,14 @@ public final class l32 extends p22 implements ov7, qb4 {
     }
 
     public void setupBlurredSearchField(tm0 tm0Var) {
-        ayb aybVar = this.c;
+        cyb cybVar = this.c;
         t22 t22Var = this.L;
         if (t22Var != null) {
-            t22Var.setupBlurredBackground(tm0Var.c(t22Var, s4e.n(aybVar), false));
+            t22Var.setupBlurredBackground(tm0Var.c(t22Var, u4e.n(cybVar), false));
         }
         rm3 rm3Var = this.O;
         if (rm3Var != null) {
-            rm0 c = tm0Var.c(rm3Var, s4e.n(aybVar), false);
+            rm0 c = tm0Var.c(rm3Var, u4e.n(cybVar), false);
             c.s(bm.M(24.0f));
             c.r(bm.M(7.0f));
             rm3Var.setBlurredBackground(c);
@@ -1268,11 +1268,11 @@ public final class l32 extends p22 implements ov7, qb4 {
     public final void x() {
         D();
         b32 b32Var = this.d;
-        sv7.f(b32Var.N2).n(this, sv7.h2);
+        uv7.f(b32Var.N2).n(this, uv7.h2);
         int i = b32Var.N2;
-        sv7.f(i).n(this, sv7.j2);
-        sv7.f(i).n(this, sv7.i2);
-        sv7.f(i).n(this, sv7.X3);
+        uv7.f(i).n(this, uv7.j2);
+        uv7.f(i).n(this, uv7.i2);
+        uv7.f(i).n(this, uv7.X3);
     }
 
     @Override // p22

@@ -4,14 +4,14 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class i82 implements q44 {
-    public final /* synthetic */ zmc a;
+    public final /* synthetic */ cnc a;
     public final /* synthetic */ o51 b;
 
-    public i82(zmc zmcVar, o51 o51Var) {
-        this.a = zmcVar;
+    public i82(cnc cncVar, o51 o51Var) {
+        this.a = cncVar;
         this.b = o51Var;
     }
 
@@ -62,13 +62,13 @@ public final class i82 implements q44 {
 
     @Override // q44
     public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        this.a.a(new eq8(null, document));
+        this.a.a(new gq8(null, document));
         this.b.W(true);
     }
 
     @Override // q44
-    public final void x(View view, TLRPC.Document document, String str, Object obj, xa7 xa7Var, boolean z, int i) {
-        this.a.a(new eq8(obj, document));
+    public final void x(View view, TLRPC.Document document, String str, Object obj, za7 za7Var, boolean z, int i) {
+        this.a.a(new gq8(obj, document));
         this.b.W(true);
     }
 
@@ -78,7 +78,7 @@ public final class i82 implements q44 {
     }
 
     @Override // q44
-    public final void g(mgc mgcVar) {
+    public final void g(ogc ogcVar) {
     }
 
     @Override // q44

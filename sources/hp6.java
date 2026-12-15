@@ -1,42 +1,33 @@
 // default package
 
-import java.io.File;
-import java.io.FileInputStream;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class hp6 extends FileInputStream {
-    public final long a;
+public abstract class hp6 {
+    public final int a;
+    public final int b;
 
-    public hp6(long j, long j2, File file) {
-        super(file);
-        this.a = j2;
-        if (j <= 0 || skip(j) == j) {
-            return;
-        }
-        lm4.j("BoundedInputStream failed to skip");
-        throw null;
+    public hp6(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // java.io.FileInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        long position = getChannel().position();
-        long j = this.a;
-        if (position >= j) {
-            return -1;
-        }
-        long position2 = j - getChannel().position();
-        if (i2 > position2) {
-            i2 = (int) position2;
-        }
-        return super.read(bArr, i, i2);
-    }
+    public abstract byte[] a();
 
-    @Override // java.io.FileInputStream, java.io.InputStream
-    public final int read() {
-        if (getChannel().position() >= this.a) {
-            return -1;
+    public abstract byte[] b(int i, byte[] bArr);
+
+    public final String toString() {
+        int i = this.a;
+        byte[] bArr = new byte[i];
+        int i2 = this.b;
+        StringBuilder sb = new StringBuilder((i + 1) * i2);
+        for (int i3 = 0; i3 < i2; i3++) {
+            bArr = b(i3, bArr);
+            for (int i4 = 0; i4 < i; i4++) {
+                int i5 = bArr[i4] & 255;
+                sb.append(i5 < 64 ? '#' : i5 < 128 ? '+' : i5 < 192 ? '.' : ' ');
+            }
+            sb.append('\n');
         }
-        return super.read();
+        return sb.toString();
     }
 }

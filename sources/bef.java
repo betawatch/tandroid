@@ -1,37 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bef implements b69 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ofc b;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-    public /* synthetic */ bef(ofc ofcVar, byte b) {
-        this.a = b;
-        this.b = ofcVar;
-    }
-
-    @Override // b69
-    public final Object get() {
-        byte b = this.a;
-        ofc ofcVar = this.b;
-        switch (b) {
-            case 0:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("json"), aff.y);
-            case 1:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("proto"), in7.x);
-            case 2:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("json"), wtf.y);
-            case 3:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("proto"), aif.E);
-            case 4:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("json"), am5.E);
-            case 5:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("proto"), bm2.E);
-            case 6:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("json"), wle.y);
-            default:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("proto"), in7.E);
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public abstract class bef {
+    public static gsc a(View view, isc iscVar) {
+        gsc gscVar = iscVar.b;
+        if (gscVar != null) {
+            return gscVar;
         }
+        View rootView = view.getRootView();
+        if (view == rootView) {
+            ji6.j("Cannot add OnPostDrawListener to root view");
+            return null;
+        }
+        if (!(rootView instanceof ViewGroup)) {
+            return null;
+        }
+        ViewGroup viewGroup = (ViewGroup) rootView;
+        gsc gscVar2 = (gsc) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
+        if (gscVar2 == null) {
+            ls1 ls1Var = new ls1(viewGroup.getContext());
+            gsc gscVar3 = new gsc(ls1Var);
+            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, gscVar3);
+            if (viewGroup instanceof FrameLayout) {
+                viewGroup.addView(ls1Var, new FrameLayout.LayoutParams(1, 1, 17));
+            } else {
+                viewGroup.addView(ls1Var, new ViewGroup.LayoutParams(1, 1));
+            }
+            gscVar2 = gscVar3;
+        }
+        iscVar.b = gscVar2;
+        return gscVar2;
     }
 }

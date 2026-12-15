@@ -1,58 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class pgc {
-    public final byte[] a = new byte[10];
-    public boolean b;
-    public int c;
-    public long d;
-    public int e;
-    public int f;
-    public int g;
+public final class pgc extends ng0 {
+    public int i;
+    public int j;
+    public boolean k;
+    public int l;
+    public byte[] m;
+    public int n;
+    public long o;
 
-    public final void a(fcc fccVar, ecc eccVar) {
-        if (this.c > 0) {
-            fccVar.a(this.d, this.e, this.f, this.g, eccVar);
-            this.c = 0;
+    @Override // ng0, w30
+    public final boolean a() {
+        return super.a() && this.n == 0;
+    }
+
+    @Override // ng0, w30
+    public final ByteBuffer b() {
+        int i;
+        if (super.a() && (i = this.n) > 0) {
+            l(i).put(this.m, 0, this.n).flip();
+            this.n = 0;
+        }
+        return super.b();
+    }
+
+    @Override // w30
+    public final void d(ByteBuffer byteBuffer) {
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        int i = limit - position;
+        if (i != 0) {
+            int min = Math.min(i, this.l);
+            this.o += min / this.b.d;
+            this.l -= min;
+            byteBuffer.position(position + min);
+            if (this.l > 0) {
+                return;
+            }
+            int i2 = i - min;
+            int length = (this.n + i2) - this.m.length;
+            ByteBuffer l = l(length);
+            int i3 = smc.i(length, 0, this.n);
+            l.put(this.m, 0, i3);
+            int i4 = smc.i(length - i3, 0, i2);
+            byteBuffer.limit(byteBuffer.position() + i4);
+            l.put(byteBuffer);
+            byteBuffer.limit(limit);
+            int i5 = i2 - i4;
+            int i6 = this.n - i3;
+            this.n = i6;
+            byte[] bArr = this.m;
+            System.arraycopy(bArr, i3, bArr, 0, i6);
+            byteBuffer.get(this.m, this.n, i5);
+            this.n += i5;
+            l.flip();
         }
     }
 
-    public final void b(fcc fccVar, long j, int i, int i2, int i3, ecc eccVar) {
-        m7f.o("TrueHD chunk samples must be contiguous in the sample queue.", this.g <= i2 + i3);
-        if (this.b) {
-            int i4 = this.c;
-            int i5 = i4 + 1;
-            this.c = i5;
-            if (i4 == 0) {
-                this.d = j;
-                this.e = i;
-                this.f = 0;
+    @Override // ng0, w30
+    public final long g(long j) {
+        return Math.max(0L, j - smc.Z(this.b.a, this.j + this.i));
+    }
+
+    @Override // ng0
+    public final s30 h(s30 s30Var) {
+        if (!smc.N(s30Var.c)) {
+            throw new v30(s30Var);
+        }
+        this.k = true;
+        return (this.i == 0 && this.j == 0) ? s30.e : s30Var;
+    }
+
+    @Override // ng0
+    public final void i() {
+        if (this.k) {
+            this.k = false;
+            int i = this.j;
+            int i2 = this.b.d;
+            this.m = new byte[i * i2];
+            this.l = this.i * i2;
+        }
+        this.n = 0;
+    }
+
+    @Override // ng0
+    public final void j() {
+        if (this.k) {
+            if (this.n > 0) {
+                this.o += r0 / this.b.d;
             }
-            this.f += i2;
-            this.g = i3;
-            if (i5 >= 16) {
-                a(fccVar, eccVar);
-            }
+            this.n = 0;
         }
     }
 
-    public final void c(db4 db4Var) {
-        if (this.b) {
-            return;
-        }
-        byte[] bArr = this.a;
-        db4Var.b(0, 10, bArr);
-        db4Var.i();
-        if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
-            byte b = bArr[7];
-            if ((b & 254) == 186) {
-                r1 = 40 << ((bArr[((b & 255) == 187 ? 1 : 0) != 0 ? '\t' : '\b'] >> 4) & 7);
-            }
-        }
-        if (r1 == 0) {
-            return;
-        }
-        this.b = true;
+    @Override // ng0
+    public final void k() {
+        this.m = smc.b;
     }
 }

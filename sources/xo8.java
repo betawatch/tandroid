@@ -1,146 +1,25 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class xo8 {
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final Object a;
-    public final int b;
-    public final lz6 c;
-    public final Object d;
-    public final int e;
-    public final long f;
-    public final long g;
-    public final int h;
-    public final int i;
+    public final io4 a;
 
-    static {
-        String str = pmc.a;
-        j = "0";
-        k = "1";
-        l = "2";
-        m = "3";
-        n = "4";
-        o = "5";
-        p = "6";
-    }
-
-    public xo8(Object obj, int i, lz6 lz6Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
-        m7f.f(i >= 0);
-        m7f.f(i2 >= 0);
-        this.a = obj;
-        this.b = i;
-        this.c = lz6Var;
-        this.d = obj2;
-        this.e = i2;
-        this.f = j2;
-        this.g = j3;
-        this.h = i3;
-        this.i = i4;
-    }
-
-    public final boolean a(xo8 xo8Var) {
-        return this.b == xo8Var.b && this.e == xo8Var.e && this.f == xo8Var.f && this.g == xo8Var.g && this.h == xo8Var.h && this.i == xo8Var.i && Objects.equals(this.c, xo8Var.c);
-    }
-
-    public final xo8 b(boolean z, boolean z2) {
-        long j2;
-        long j3;
-        int i;
-        int i2;
-        if (z && z2) {
-            return this;
-        }
-        int i3 = z2 ? this.b : 0;
-        lz6 lz6Var = z ? this.c : null;
-        int i4 = z2 ? this.e : 0;
-        if (z) {
-            long j4 = this.f;
-            long j5 = this.g;
-            i = this.h;
-            i2 = this.i;
-            j3 = j5;
-            j2 = j4;
-        } else {
-            j2 = 0;
-            j3 = 0;
-            i = -1;
-            i2 = -1;
-        }
-        return new xo8(this.a, i3, lz6Var, this.d, i4, j2, j3, i, i2);
-    }
-
-    public final Bundle c(int i) {
-        Bundle bundle = new Bundle();
-        int i2 = this.b;
-        if (i < 3 || i2 != 0) {
-            bundle.putInt(j, i2);
-        }
-        lz6 lz6Var = this.c;
-        if (lz6Var != null) {
-            bundle.putBundle(k, lz6Var.b(i, false));
-        }
-        int i3 = this.e;
-        if (i < 3 || i3 != 0) {
-            bundle.putInt(l, i3);
-        }
-        long j2 = this.f;
-        if (i < 3 || j2 != 0) {
-            bundle.putLong(m, j2);
-        }
-        long j3 = this.g;
-        if (i < 3 || j3 != 0) {
-            bundle.putLong(n, j3);
-        }
-        int i4 = this.h;
-        if (i4 != -1) {
-            bundle.putInt(o, i4);
-        }
-        int i5 = this.i;
-        if (i5 != -1) {
-            bundle.putInt(p, i5);
-        }
-        return bundle;
+    public xo8(io4 io4Var) {
+        this.a = io4Var;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj != null && xo8.class == obj.getClass()) {
-            xo8 xo8Var = (xo8) obj;
-            if (a(xo8Var) && Objects.equals(this.a, xo8Var.a) && Objects.equals(this.d, xo8Var.d)) {
-                return true;
-            }
+        if (obj instanceof xo8) {
+            return this.a.equals(((xo8) obj).a);
         }
         return false;
     }
 
     public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
-    }
-
-    public final String toString() {
-        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
-        int i = this.h;
-        if (i == -1) {
-            return str;
-        }
-        StringBuilder m2 = o40.m(str, ", contentPos=");
-        m2.append(this.g);
-        m2.append(", adGroup=");
-        m2.append(i);
-        m2.append(", ad=");
-        m2.append(this.i);
-        return m2.toString();
+        return this.a.hashCode();
     }
 }

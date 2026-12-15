@@ -1,41 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
+import org.webrtc.RenderSynchronizer;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class kj9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lj9 b;
+    public final /* synthetic */ RenderSynchronizer b;
 
-    public /* synthetic */ kj9(lj9 lj9Var, byte b) {
+    public /* synthetic */ kj9(RenderSynchronizer renderSynchronizer, byte b) {
         this.a = b;
-        this.b = lj9Var;
+        this.b = renderSynchronizer;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        lj9 lj9Var = this.b;
+        RenderSynchronizer renderSynchronizer = this.b;
         switch (b) {
             case 0:
-                nj9 nj9Var = lj9Var.b.d;
-                if (nj9Var != null) {
-                    nj9Var.postRunnable(nj9Var.x);
-                    break;
-                }
-                break;
-            case 1:
-                nj9 nj9Var2 = lj9Var.b.d;
-                if (nj9Var2 != null) {
-                    nj9Var2.postRunnable(nj9Var2.x);
-                    break;
-                }
+                renderSynchronizer.lambda$registerListener$1();
                 break;
             default:
-                pj9 pj9Var = lj9Var.b;
-                nj9 nj9Var3 = pj9Var.d;
-                nj9Var3.getClass();
-                nj9Var3.postRunnable(new mj9(nj9Var3, (byte) 1));
-                pj9Var.d = null;
+                renderSynchronizer.lambda$new$0();
                 break;
         }
     }

@@ -12,9 +12,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class p44 extends dg9 {
+public final class p44 extends fg9 {
     public boolean E;
     public boolean F;
     public final /* synthetic */ p54 G;
@@ -42,9 +42,9 @@ public final class p44 extends dg9 {
         k44Var.setOnTouchListener(new l44(this, (byte) 0));
     }
 
-    @Override // dg9
-    public final boolean D(fh9 fh9Var) {
-        int i = fh9Var.f;
+    @Override // fg9
+    public final boolean D(hh9 hh9Var) {
+        int i = hh9Var.f;
         return i == 0 || i == 4;
     }
 
@@ -53,7 +53,7 @@ public final class p44 extends dg9 {
         c44 c44Var = p54Var.Q;
         if (TextUtils.isEmpty(str)) {
             this.w = null;
-            jg9 adapter = c44Var.getAdapter();
+            lg9 adapter = c44Var.getAdapter();
             z34 z34Var = p54Var.S;
             if (adapter != z34Var) {
                 c44Var.setAdapter(z34Var);
@@ -88,10 +88,10 @@ public final class p44 extends dg9 {
         if (str2 == null) {
             return;
         }
-        qy6.d0(p54Var.d1).c2(true, str, str2, new tv0((Object) this, str2, (Object) arrayList, (Object) runnable, (byte) 8), z);
+        sy6.d0(p54Var.d1).c2(true, str, str2, new tv0((Object) this, str2, (Object) arrayList, (Object) runnable, (byte) 8), z);
     }
 
-    @Override // jg9
+    @Override // lg9
     public final int b() {
         if (this.d != 0) {
             return this.f.size() + 4;
@@ -127,7 +127,7 @@ public final class p44 extends dg9 {
     
         if (r7 == 1) goto L44;
      */
-    @Override // jg9
+    @Override // lg9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -174,7 +174,7 @@ public final class p44 extends dg9 {
         return 1;
     }
 
-    @Override // jg9
+    @Override // lg9
     public final void f() {
         this.c.h3.O(false);
         super.f();
@@ -182,19 +182,19 @@ public final class p44 extends dg9 {
 
     /* JADX WARN: Removed duplicated region for block: B:44:0x0109  */
     /* JADX WARN: Removed duplicated region for block: B:51:0x0123  */
-    @Override // jg9
+    @Override // lg9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(fh9 fh9Var, int i) {
+    public final void t(hh9 hh9Var, int i) {
         String str;
         String str2;
         TLRPC.Document document;
         String str3;
         String str4;
         Long l;
-        int i2 = fh9Var.f;
-        View view = fh9Var.a;
+        int i2 = hh9Var.f;
+        View view = hh9Var.a;
         ArrayList arrayList = this.s;
         boolean z = true;
         int i3 = 1;
@@ -203,9 +203,9 @@ public final class p44 extends dg9 {
             if (i2 != 3) {
                 return;
             }
-            sdb sdbVar = (sdb) view;
+            udb udbVar = (udb) view;
             if (this.d != 0) {
-                sdbVar.a(0, ii6.G(this.f.size(), "EmojiCount", new Object[0]));
+                udbVar.a(0, ki6.G(this.f.size(), "EmojiCount", new Object[0]));
                 return;
             }
             if (!arrayList.isEmpty()) {
@@ -214,10 +214,10 @@ public final class p44 extends dg9 {
                 i3 = 2;
             }
             if (i == arrayList2.size() + i3) {
-                sdbVar.a(0, ii6.M0(2131744435, null));
+                udbVar.a(0, ki6.M0(2131744435, null));
                 return;
             } else {
-                sdbVar.a(0, ii6.M0(2131744434, null));
+                udbVar.a(0, ki6.M0(2131744434, null));
                 return;
             }
         }
@@ -242,7 +242,7 @@ public final class p44 extends dg9 {
                 str = this.G.getRecentEmoji().get(i4);
                 str2 = str;
             } else {
-                str = i4 < arrayList2.size() ? ((my6) arrayList2.get(i4)).a : ((my6) arrayList3.get((i4 - arrayList2.size()) - 1)).a;
+                str = i4 < arrayList2.size() ? ((oy6) arrayList2.get(i4)).a : ((oy6) arrayList3.get((i4 - arrayList2.size()) - 1)).a;
                 str2 = str;
                 z = false;
             }
@@ -290,44 +290,44 @@ public final class p44 extends dg9 {
         y44Var.setTag(str4);
     }
 
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    @Override // lg9
+    public final hh9 x(ViewGroup viewGroup, int i) {
         View view;
         p54 p54Var = this.G;
-        ayb aybVar = p54Var.a2;
+        cyb cybVar = p54Var.a2;
         if (i == 0) {
             view = new y44(p54Var.getContext());
         } else if (i == 1) {
             View view2 = new View(p54Var.getContext());
-            view2.setLayoutParams(new rg9(-1, p54Var.c1));
+            view2.setLayoutParams(new tg9(-1, p54Var.c1));
             view = view2;
         } else if (i == 3) {
-            view = new sdb(p54Var.getContext(), true, false, p54Var.a2, p54Var.j2);
+            view = new udb(p54Var.getContext(), true, false, p54Var.a2, p54Var.j2);
         } else if (i == 4) {
-            ViewGroup.LayoutParams rg9Var = new rg9(-1, bm.M(79.0f));
+            ViewGroup.LayoutParams tg9Var = new tg9(-1, bm.M(79.0f));
             View view3 = this.c;
-            view3.setLayoutParams(rg9Var);
+            view3.setLayoutParams(tg9Var);
             view = view3;
         } else if (i != 5) {
             kd kdVar = new kd((byte) 18, p54Var.getContext(), this);
             TextView textView = new TextView(p54Var.getContext());
             jo4.u(16.0f, 2131747859, 1, textView, null);
-            int i2 = eyb.xf;
-            gzb.X(textView, i2, aybVar);
-            kdVar.addView(textView, j3f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
+            int i2 = gyb.xf;
+            izb.X(textView, i2, cybVar);
+            kdVar.addView(textView, l3f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
             ImageView imageView = new ImageView(p54Var.getContext());
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             imageView.setImageResource(R.drawable.msg_emoji_question);
-            gzb.s(imageView, i2, aybVar, PorterDuff.Mode.MULTIPLY);
-            kdVar.addView(imageView, j3f.e(48, 48, 85));
+            izb.s(imageView, i2, cybVar, PorterDuff.Mode.MULTIPLY);
+            kdVar.addView(imageView, l3f.e(48, 48, 85));
             imageView.setOnClickListener(new h6(this, (byte) 5));
-            kdVar.setLayoutParams(new rg9(-1, -2));
+            kdVar.setLayoutParams(new tg9(-1, -2));
             view = kdVar;
         } else {
             View view4 = new View(p54Var.getContext());
-            view4.setLayoutParams(new rg9(-1, bm.M(68.0f)));
+            view4.setLayoutParams(new tg9(-1, bm.M(68.0f)));
             view = view4;
         }
-        return new of9(view);
+        return new qf9(view);
     }
 }

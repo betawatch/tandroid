@@ -1,71 +1,31 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class jc6 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nc6 b;
+public final class jc6 extends u1 {
+    public final /* synthetic */ byte b = 1;
 
-    public /* synthetic */ jc6(nc6 nc6Var, byte b) {
-        this.a = b;
-        this.b = nc6Var;
+    public /* synthetic */ jc6(Context context) {
+        super(context, (byte) 9);
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        nc6 nc6Var = this.b;
-        switch (b) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.b) {
             case 0:
-                if (!nc6Var.O) {
-                    if (editable.toString().equals("0")) {
-                        nc6Var.G.setText("");
-                        break;
-                    } else {
-                        try {
-                            int parseInt = Integer.parseInt(editable.toString());
-                            if (parseInt <= 100000) {
-                                nc6Var.c0(parseInt);
-                                break;
-                            } else {
-                                nc6Var.d0();
-                                break;
-                            }
-                        } catch (NumberFormatException unused) {
-                            nc6Var.d0();
-                            return;
-                        }
-                    }
-                }
+                super.dispatchDraw(canvas);
                 break;
             default:
-                ry3.l(editable, nc6Var.L.getPaint().getFontMetricsInt(), false);
+                super.dispatchDraw(canvas);
+                invalidate();
                 break;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public jc6(pc6 pc6Var, Context context) {
+        super(context, (byte) 9);
     }
 }

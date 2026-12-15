@@ -1,27 +1,18 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ctb {
-    public static final ctb e = new ctb(false, new zsb(TLObject.FLAG_31, -2147483647), ftb.U, 0.0f);
-    public final boolean a;
-    public final zsb b;
-    public final rsb c;
-    public final float d;
+    public final int a;
+    public final int b;
 
-    public ctb(boolean z, zsb zsbVar, rsb rsbVar, float f) {
-        this.a = z;
-        this.b = zsbVar;
-        this.c = rsbVar;
-        this.d = f;
+    public ctb(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    public final rsb a(boolean z) {
-        rsb rsbVar = ftb.U;
-        rsb rsbVar2 = this.c;
-        return rsbVar2 != rsbVar ? rsbVar2 : this.d == 0.0f ? z ? ftb.V : ftb.W : ftb.a0;
+    public final int a() {
+        return this.b - this.a;
     }
 
     public final boolean equals(Object obj) {
@@ -32,10 +23,10 @@ public final class ctb {
             return false;
         }
         ctb ctbVar = (ctb) obj;
-        return this.c.equals(ctbVar.c) && this.b.equals(ctbVar.b);
+        return this.b == ctbVar.b && this.a == ctbVar.a;
     }
 
     public final int hashCode() {
-        return this.c.hashCode() + (this.b.hashCode() * 31);
+        return (this.a * 31) + this.b;
     }
 }

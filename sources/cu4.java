@@ -2,10 +2,10 @@
 
 import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class cu4 {
-    public static final mva b = new mva(0);
+    public static final ova b = new ova(0);
     public final /* synthetic */ iu4 a;
 
     public cu4(iu4 iu4Var) {
@@ -13,18 +13,18 @@ public final class cu4 {
     }
 
     public static Class b(ClassLoader classLoader, String str) {
-        mva mvaVar = b;
-        mva mvaVar2 = (mva) mvaVar.get(classLoader);
-        if (mvaVar2 == null) {
-            mvaVar2 = new mva(0);
-            mvaVar.put(classLoader, mvaVar2);
+        ova ovaVar = b;
+        ova ovaVar2 = (ova) ovaVar.get(classLoader);
+        if (ovaVar2 == null) {
+            ovaVar2 = new ova(0);
+            ovaVar.put(classLoader, ovaVar2);
         }
-        Class cls = (Class) mvaVar2.get(str);
+        Class cls = (Class) ovaVar2.get(str);
         if (cls != null) {
             return cls;
         }
         Class<?> cls2 = Class.forName(str, false, classLoader);
-        mvaVar2.put(str, cls2);
+        ovaVar2.put(str, cls2);
         return cls2;
     }
 

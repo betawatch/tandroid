@@ -1,36 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class kjf extends nuf {
-    private static final kjf zzb;
-    private int zzd;
-    private int zze;
+import java.util.Arrays;
 
-    static {
-        kjf kjfVar = new kjf();
-        zzb = kjfVar;
-        nuf.e(kjf.class, kjfVar);
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class kjf {
+    public final hjf a;
+    public final Integer b;
+
+    public /* synthetic */ kjf(ugc ugcVar) {
+        this.a = (hjf) ugcVar.b;
+        this.b = (Integer) ugcVar.c;
     }
 
-    @Override // nuf
-    public final Object h(int i, nuf nufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if (i2 == 2) {
-            return new kwf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", uuf.r});
+        if (!(obj instanceof kjf)) {
+            return false;
         }
-        if (i2 == 3) {
-            return new kjf();
-        }
-        if (i2 == 4) {
-            return new noe(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        kjf kjfVar = (kjf) obj;
+        return l6f.a(this.a, kjfVar.a) && l6f.a(this.b, kjfVar.b) && l6f.a(null, null) && l6f.a(null, null);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

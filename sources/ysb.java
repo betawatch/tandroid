@@ -1,330 +1,502 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.Layout;
+import android.util.Pair;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ysb {
-    public atb a;
-    public xsb b;
-    public TL_iv.pageTableCell c;
-    public final int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
-    public int r = -1;
-    public final /* synthetic */ ftb s;
+    public final boolean a;
+    public en9 d;
+    public en9 f;
+    public en9 h;
+    public int[] j;
+    public int[] l;
+    public wsb[] n;
+    public int[] p;
+    public boolean r;
+    public int[] t;
+    public final /* synthetic */ itb x;
+    public int b = TLObject.FLAG_31;
+    public int c = TLObject.FLAG_31;
+    public boolean e = false;
+    public boolean g = false;
+    public boolean i = false;
+    public boolean k = false;
+    public boolean m = false;
+    public boolean o = false;
+    public boolean q = false;
+    public boolean s = false;
+    public boolean u = true;
+    public final etb v = new etb(0);
+    public final etb w = new etb(-100000);
 
-    public ysb(ftb ftbVar, int i) {
-        this.s = ftbVar;
-        this.d = i;
+    public ysb(itb itbVar, boolean z) {
+        this.x = itbVar;
+        this.a = z;
     }
 
-    public final void a(Canvas canvas, View view, boolean z) {
-        Path path;
-        Path path2;
-        Path path3;
-        Path path4;
-        Paint paint;
-        Paint paint2;
+    public static void j(ArrayList arrayList, ctb ctbVar, etb etbVar, boolean z) {
+        if (ctbVar.a() != 0) {
+            if (z) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    if (((wsb) obj).a.equals(ctbVar)) {
+                        return;
+                    }
+                }
+            }
+            arrayList.add(new wsb(ctbVar, etbVar));
+        }
+    }
+
+    public static boolean m(int[] iArr, wsb wsbVar) {
+        if (!wsbVar.c) {
+            return false;
+        }
+        ctb ctbVar = wsbVar.a;
+        int i = ctbVar.a;
+        int i2 = ctbVar.b;
+        int i3 = iArr[i] + wsbVar.b.a;
+        if (i3 <= iArr[i2]) {
+            return false;
+        }
+        iArr[i2] = i3;
+        return true;
+    }
+
+    public final void a(en9 en9Var, boolean z) {
+        for (etb etbVar : (etb[]) ((Object[]) en9Var.d)) {
+            etbVar.a = TLObject.FLAG_31;
+        }
+        zsb[] zsbVarArr = (zsb[]) ((Object[]) f().d);
+        for (int i = 0; i < zsbVarArr.length; i++) {
+            int d = zsbVarArr[i].d(z);
+            etb etbVar2 = (etb) ((Object[]) en9Var.d)[((int[]) en9Var.b)[i]];
+            int i2 = etbVar2.a;
+            if (!z) {
+                d = -d;
+            }
+            etbVar2.a = Math.max(i2, d);
+        }
+    }
+
+    public final void b(boolean z) {
+        int[] iArr = z ? this.j : this.l;
+        itb itbVar = this.x;
+        int childCount = itbVar.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            btb e = itbVar.e(i);
+            dtb dtbVar = e.a;
+            boolean z2 = this.a;
+            ctb ctbVar = (z2 ? dtbVar.b : dtbVar.a).b;
+            int i2 = z ? ctbVar.a : ctbVar.b;
+            iArr[i2] = Math.max(iArr[i2], itbVar.g(e, z2, z));
+        }
+    }
+
+    public final en9 c(boolean z) {
+        ctb ctbVar;
+        xsb xsbVar = new xsb(ctb.class, etb.class);
+        ftb[] ftbVarArr = (ftb[]) ((Object[]) f().c);
+        int length = ftbVarArr.length;
+        for (int i = 0; i < length; i++) {
+            if (z) {
+                ctbVar = ftbVarArr[i].b;
+            } else {
+                ctb ctbVar2 = ftbVarArr[i].b;
+                ctbVar = new ctb(ctbVar2.b, ctbVar2.a);
+            }
+            etb etbVar = new etb();
+            etbVar.a = TLObject.FLAG_31;
+            xsbVar.add(Pair.create(ctbVar, etbVar));
+        }
+        return xsbVar.h();
+    }
+
+    public final wsb[] d() {
+        if (this.n == null) {
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            en9 en9Var = this.f;
+            if (en9Var == null) {
+                en9Var = c(true);
+                this.f = en9Var;
+            }
+            if (!this.g) {
+                a(en9Var, true);
+                this.g = true;
+            }
+            en9 en9Var2 = this.f;
+            int i = 0;
+            while (true) {
+                ctb[] ctbVarArr = (ctb[]) ((Object[]) en9Var2.c);
+                if (i >= ctbVarArr.length) {
+                    break;
+                }
+                j(arrayList, ctbVarArr[i], ((etb[]) ((Object[]) en9Var2.d))[i], false);
+                i++;
+            }
+            en9 en9Var3 = this.h;
+            if (en9Var3 == null) {
+                en9Var3 = c(false);
+                this.h = en9Var3;
+            }
+            if (!this.i) {
+                a(en9Var3, false);
+                this.i = true;
+            }
+            en9 en9Var4 = this.h;
+            int i2 = 0;
+            while (true) {
+                ctb[] ctbVarArr2 = (ctb[]) ((Object[]) en9Var4.c);
+                if (i2 >= ctbVarArr2.length) {
+                    break;
+                }
+                j(arrayList2, ctbVarArr2[i2], ((etb[]) ((Object[]) en9Var4.d))[i2], false);
+                i2++;
+            }
+            if (this.u) {
+                int i3 = 0;
+                while (i3 < e()) {
+                    int i4 = i3 + 1;
+                    j(arrayList, new ctb(i3, i4), new etb(0), true);
+                    i3 = i4;
+                }
+            }
+            int e = e();
+            j(arrayList, new ctb(0, e), this.v, false);
+            j(arrayList2, new ctb(e, 0), this.w, false);
+            wsb[] q = q(arrayList);
+            wsb[] q2 = q(arrayList2);
+            Object[] objArr = (Object[]) Array.newInstance(wsb[].class.getComponentType(), q.length + q2.length);
+            System.arraycopy(q, 0, objArr, 0, q.length);
+            System.arraycopy(q2, 0, objArr, q.length, q2.length);
+            this.n = (wsb[]) objArr;
+        }
+        if (!this.o) {
+            en9 en9Var5 = this.f;
+            if (en9Var5 == null) {
+                en9Var5 = c(true);
+                this.f = en9Var5;
+            }
+            if (!this.g) {
+                a(en9Var5, true);
+                this.g = true;
+            }
+            en9 en9Var6 = this.h;
+            if (en9Var6 == null) {
+                en9Var6 = c(false);
+                this.h = en9Var6;
+            }
+            if (!this.i) {
+                a(en9Var6, false);
+                this.i = true;
+            }
+            this.o = true;
+        }
+        return this.n;
+    }
+
+    public final int e() {
+        int max = Math.max(this.b, h());
+        if (max <= 1024) {
+            return max;
+        }
+        itb.h("Table grid count out of bounds");
+        throw null;
+    }
+
+    public final en9 f() {
+        ftb ftbVar;
         int i;
-        float f;
-        RectF rectF;
-        int i2;
-        int i3;
-        hwb hwbVar;
-        Canvas canvas2 = canvas;
-        if (this.c != null) {
-            int i4 = this.p + this.k;
-            ftb ftbVar = this.s;
-            int i5 = ftbVar.E;
-            float[] fArr = ftbVar.P;
-            etb etbVar = ftbVar.Q;
-            RectF rectF2 = ftbVar.O;
-            boolean z2 = false;
-            boolean z3 = i4 == i5;
-            boolean z4 = this.q + this.l == ftbVar.F;
-            int M = bm.M(8.0f);
-            boolean z5 = this.c.header;
-            if (z5 || (ftbVar.I && this.a.a.b.a % 2 == 0)) {
-                int i6 = this.p;
-                if (i6 == 0 && this.q == 0) {
-                    float f2 = M;
-                    fArr[1] = f2;
-                    fArr[0] = f2;
-                    z2 = true;
-                } else {
-                    fArr[1] = 0.0f;
-                    fArr[0] = 0.0f;
+        Object vsbVar;
+        en9 en9Var = this.d;
+        boolean z = this.a;
+        itb itbVar = this.x;
+        if (en9Var == null) {
+            xsb xsbVar = new xsb(ftb.class, zsb.class);
+            int childCount = itbVar.getChildCount();
+            for (int i2 = 0; i2 < childCount; i2++) {
+                dtb dtbVar = itbVar.e(i2).a;
+                ftb ftbVar2 = z ? dtbVar.b : dtbVar.a;
+                ftb ftbVar3 = ftb.e;
+                switch (ftbVar2.a(z).a) {
+                    case 3:
+                        vsbVar = new vsb();
+                        break;
+                    default:
+                        vsbVar = new zsb();
+                        break;
                 }
-                if (z3 && this.q == 0) {
-                    float f3 = M;
-                    fArr[3] = f3;
-                    fArr[2] = f3;
-                    z2 = true;
-                } else {
-                    fArr[3] = 0.0f;
-                    fArr[2] = 0.0f;
-                }
-                if (z3 && z4) {
-                    float f4 = M;
-                    fArr[5] = f4;
-                    fArr[4] = f4;
-                    z2 = true;
-                } else {
-                    fArr[5] = 0.0f;
-                    fArr[4] = 0.0f;
-                }
-                if (i6 == 0 && z4) {
-                    float f5 = M;
-                    fArr[7] = f5;
-                    fArr[6] = f5;
-                    z2 = true;
-                } else {
-                    fArr[7] = 0.0f;
-                    fArr[6] = 0.0f;
-                }
-                if (z2) {
-                    rectF2.set(i6, this.q, i6 + this.k, r3 + this.l);
-                    path = ftbVar.N;
-                    path.reset();
-                    path2 = ftbVar.N;
-                    path2.addRoundRect(rectF2, fArr, Path.Direction.CW);
-                    if (this.c.header) {
-                        path4 = ftbVar.N;
-                        canvas2.drawPath(path4, etbVar.getHeaderPaint());
-                    } else {
-                        path3 = ftbVar.N;
-                        canvas2.drawPath(path3, etbVar.getStripPaint());
-                    }
-                } else {
-                    int i7 = this.q;
-                    int i8 = this.k;
-                    if (z5) {
-                        canvas2.drawRect(i6, i7, i6 + i8, i7 + this.l, etbVar.getHeaderPaint());
-                        canvas2 = canvas;
-                    } else {
-                        canvas2 = canvas;
-                        canvas2.drawRect(i6, i7, i6 + i8, this.l + i7, etbVar.getStripPaint());
-                    }
-                }
+                xsbVar.add(Pair.create(ftbVar2, vsbVar));
             }
-            if (z && this.b != null) {
-                canvas2.save();
-                canvas2.translate(b(), c());
-                if (this.r >= 0 && (hwbVar = ftbVar.a) != null) {
-                    hwbVar.Y(canvas2, (gwb) ftbVar.getParent().getParent(), this.r);
-                }
-                this.b.d(canvas2, view);
-                canvas2.restore();
-            }
-            if (ftbVar.H) {
-                Paint linePaint = etbVar.getLinePaint();
-                Paint linePaint2 = etbVar.getLinePaint();
-                float strokeWidth = linePaint.getStrokeWidth() / 2.0f;
-                float strokeWidth2 = linePaint2.getStrokeWidth() / 2.0f;
-                int i9 = this.p;
-                int i10 = this.q;
-                int i11 = this.l;
-                if (i9 == 0) {
-                    float f6 = i10;
-                    float f7 = i11 + i10;
-                    if (i10 == 0) {
-                        f6 += M;
-                    }
-                    float f8 = f6;
-                    if (f7 == ftbVar.F) {
-                        f7 -= M;
-                    }
-                    float f9 = i9 + strokeWidth;
-                    canvas2.drawLine(f9, f8, f9, f7, linePaint);
-                    paint = linePaint;
-                    paint2 = linePaint2;
-                } else {
-                    paint = linePaint;
-                    float f10 = i9 - strokeWidth2;
-                    paint2 = linePaint2;
-                    canvas.drawLine(f10, i10, f10, i10 + i11, paint2);
-                }
-                int i12 = this.q;
-                int i13 = this.p;
-                int i14 = this.k;
-                if (i12 == 0) {
-                    float f11 = i13;
-                    float f12 = i14 + i13;
-                    if (i13 == 0) {
-                        f11 += M;
-                    }
-                    float f13 = f11;
-                    if (f12 == ftbVar.E) {
-                        f12 -= M;
-                    }
-                    float f14 = f12;
-                    float f15 = i12 + strokeWidth;
-                    canvas.drawLine(f13, f15, f14, f15, paint);
-                } else {
-                    float f16 = i12 - strokeWidth2;
-                    canvas.drawLine(i13, f16, i14 + i13, f16, paint2);
-                }
-                if (z3 && (i = this.q) == 0) {
-                    f = i + M;
-                } else {
-                    i = this.q;
-                    f = i - strokeWidth;
-                }
-                float f17 = f;
-                float f18 = (this.p + this.k) - strokeWidth;
-                Paint paint3 = paint;
-                canvas.drawLine(f18, f17, f18, (z3 && z4) ? (i + this.l) - M : (i + this.l) - strokeWidth, paint3);
-                int i15 = this.p;
-                float f19 = (this.q + this.l) - strokeWidth;
-                canvas.drawLine((i15 == 0 && z4) ? i15 + M : i15 - strokeWidth, f19, (z3 && z4) ? (i15 + this.k) - M : (i15 + this.k) - strokeWidth, f19, paint3);
-                int i16 = this.p;
-                if (i16 == 0 && (i3 = this.q) == 0) {
-                    float f20 = i16 + strokeWidth;
-                    float f21 = i3 + strokeWidth;
-                    float f22 = M << 1;
-                    rectF2.set(f20, f21, f20 + f22, f22 + f21);
-                    rectF = rectF2;
-                    canvas.drawArc(rectF, -180.0f, 90.0f, false, paint3);
-                } else {
-                    rectF = rectF2;
-                }
-                if (z3 && (i2 = this.q) == 0) {
-                    float f23 = (this.p + this.k) - strokeWidth;
-                    float f24 = M << 1;
-                    float f25 = i2 + strokeWidth;
-                    rectF.set(f23 - f24, f25, f23, f24 + f25);
-                    canvas.drawArc(rectF, 0.0f, -90.0f, false, paint3);
-                }
-                int i17 = this.p;
-                if (i17 == 0 && z4) {
-                    float f26 = i17 + strokeWidth;
-                    float f27 = (this.q + this.l) - strokeWidth;
-                    float f28 = M << 1;
-                    rectF.set(f26, f27 - f28, f28 + f26, f27);
-                    canvas.drawArc(rectF, 180.0f, -90.0f, false, paint3);
-                }
-                if (z3 && z4) {
-                    float f29 = (this.p + this.k) - strokeWidth;
-                    float f30 = M << 1;
-                    float f31 = (this.q + this.l) - strokeWidth;
-                    rectF.set(f29 - f30, f31 - f30, f29, f31);
-                    canvas.drawArc(rectF, 0.0f, 90.0f, false, paint3);
-                }
-            }
+            en9Var = xsbVar.h();
+            this.d = en9Var;
         }
-    }
-
-    public final int b() {
-        return this.p + this.g;
-    }
-
-    public final int c() {
-        return this.q + this.h;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x002b, code lost:
-    
-        if (r4.align_right == false) goto L22;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d(int i, int i2, boolean z) {
-        this.k = i;
-        this.l = i2;
-        if (z) {
-            this.m = i2;
+        if (!this.e) {
+            for (zsb zsbVar : (zsb[]) ((Object[]) en9Var.d)) {
+                zsbVar.c();
+            }
+            int childCount2 = itbVar.getChildCount();
+            for (int i3 = 0; i3 < childCount2; i3++) {
+                btb e = itbVar.e(i3);
+                dtb dtbVar2 = e.a;
+                if (z) {
+                    ftbVar = dtbVar2.b;
+                    i = e.k;
+                } else {
+                    ftbVar = dtbVar2.a;
+                    i = e.l;
+                }
+                int f = itbVar.f(e, z, false) + itbVar.f(e, z, true) + i;
+                float f2 = ftbVar.d;
+                int i4 = f + (f2 == 0.0f ? 0 : this.t[i3]);
+                en9 en9Var2 = this.d;
+                zsb zsbVar2 = (zsb) ((Object[]) en9Var2.d)[((int[]) en9Var2.b)[i3]];
+                zsbVar2.c &= (ftbVar.c == itb.U && f2 == 0.0f) ? 0 : 2;
+                int a = ftbVar.a(z).a(e, i4);
+                zsbVar2.b(a, i4 - a);
+            }
+            this.e = true;
         }
-        if (this.c != null) {
-            xsb xsbVar = this.b;
-            if (xsbVar != null) {
-                Layout a = xsbVar.a();
-                int lineCount = a != null ? a.getLineCount() : 0;
-                if (!z) {
-                    if (lineCount <= 1) {
-                        if (lineCount > 0) {
-                            TL_iv.pageTableCell pagetablecell = this.c;
-                            if (!pagetablecell.align_center) {
-                            }
+        return this.d;
+    }
+
+    public final int[] g() {
+        boolean z;
+        int[] iArr = this.p;
+        if (iArr == null) {
+            iArr = new int[e() + 1];
+            this.p = iArr;
+        }
+        if (!this.q) {
+            boolean z2 = this.s;
+            float f = 0.0f;
+            boolean z3 = this.a;
+            itb itbVar = this.x;
+            if (!z2) {
+                int childCount = itbVar.getChildCount();
+                int i = 0;
+                while (true) {
+                    if (i >= childCount) {
+                        z = false;
+                        break;
+                    }
+                    dtb dtbVar = itbVar.e(i).a;
+                    if ((z3 ? dtbVar.b : dtbVar.a).d != 0.0f) {
+                        z = true;
+                        break;
+                    }
+                    i++;
+                }
+                this.r = z;
+                this.s = true;
+            }
+            if (this.r) {
+                int[] iArr2 = this.t;
+                if (iArr2 == null) {
+                    iArr2 = new int[itbVar.getChildCount()];
+                    this.t = iArr2;
+                }
+                Arrays.fill(iArr2, 0);
+                p(d(), iArr, true);
+                int childCount2 = (itbVar.getChildCount() * this.v.a) + 1;
+                if (childCount2 >= 2) {
+                    int childCount3 = itbVar.getChildCount();
+                    for (int i2 = 0; i2 < childCount3; i2++) {
+                        dtb dtbVar2 = itbVar.e(i2).a;
+                        f += (z3 ? dtbVar2.b : dtbVar2.a).d;
+                    }
+                    int i3 = -1;
+                    boolean z4 = true;
+                    int i4 = 0;
+                    while (i4 < childCount2) {
+                        int i5 = (int) ((i4 + childCount2) / 2);
+                        l();
+                        o(f, i5);
+                        boolean p = p(d(), iArr, false);
+                        if (p) {
+                            i4 = i5 + 1;
+                            i3 = i5;
+                        } else {
+                            childCount2 = i5;
                         }
+                        z4 = p;
                     }
-                    ftb ftbVar = this.s;
-                    e(ftbVar.Q.c(this.c, this.k - (ftbVar.w << 1)));
-                    this.m = this.f + ftbVar.r + ftbVar.s;
+                    if (i3 > 0 && !z4) {
+                        l();
+                        o(f, i3);
+                        p(d(), iArr, true);
+                    }
                 }
-                f();
+            } else {
+                p(d(), iArr, true);
             }
-            g();
+            if (!this.u) {
+                int i6 = iArr[0];
+                int length = iArr.length;
+                for (int i7 = 0; i7 < length; i7++) {
+                    iArr[i7] = iArr[i7] - i6;
+                }
+            }
+            this.q = true;
         }
+        return this.p;
     }
 
-    public final void e(xsb xsbVar) {
-        this.b = xsbVar;
-        Layout a = xsbVar != null ? xsbVar.a() : null;
-        int i = 0;
-        if (a == null) {
-            this.i = 0;
-            this.e = 0;
-            this.f = 0;
-            return;
+    public final int h() {
+        int i = this.c;
+        int i2 = TLObject.FLAG_31;
+        if (i != Integer.MIN_VALUE) {
+            return i;
         }
-        this.e = 0;
-        this.i = 0;
-        int lineCount = a.getLineCount();
-        while (i < lineCount) {
-            float lineLeft = a.getLineLeft(i);
-            this.i = i == 0 ? (int) Math.ceil(lineLeft) : Math.min(this.i, (int) Math.ceil(lineLeft));
-            this.e = (int) Math.ceil(Math.max(a.getLineWidth(i), this.e));
-            i++;
+        itb itbVar = this.x;
+        int childCount = itbVar.getChildCount();
+        int i3 = -1;
+        for (int i4 = 0; i4 < childCount; i4++) {
+            dtb dtbVar = itbVar.e(i4).a;
+            ctb ctbVar = (this.a ? dtbVar.b : dtbVar.a).b;
+            i3 = Math.max(Math.max(Math.max(i3, ctbVar.a), ctbVar.b), ctbVar.a());
         }
-        this.f = a.getHeight();
+        if (i3 != -1) {
+            i2 = i3;
+        }
+        int max = Math.max(0, i2);
+        this.c = max;
+        return max;
     }
 
-    public final void f() {
-        int i = -this.i;
-        this.g = i;
-        TL_iv.pageTableCell pagetablecell = this.c;
-        boolean z = pagetablecell.align_right;
-        ftb ftbVar = this.s;
-        if (z) {
-            this.g = ((this.k - this.e) - ftbVar.w) + i;
-        } else if (pagetablecell.align_center) {
-            this.g = Math.round((this.k - this.e) / 2.0f) + i;
+    public final int i(int i) {
+        int mode = View.MeasureSpec.getMode(i);
+        int size = View.MeasureSpec.getSize(i);
+        etb etbVar = this.w;
+        etb etbVar2 = this.v;
+        if (mode == Integer.MIN_VALUE) {
+            etbVar2.a = 0;
+            etbVar.a = -size;
+            this.q = false;
+            return g()[e()];
+        }
+        if (mode == 0) {
+            etbVar2.a = 0;
+            etbVar.a = -100000;
+            this.q = false;
+            return g()[e()];
+        }
+        if (mode != 1073741824) {
+            return 0;
+        }
+        etbVar2.a = size;
+        etbVar.a = -size;
+        this.q = false;
+        return g()[e()];
+    }
+
+    public final void k() {
+        this.c = TLObject.FLAG_31;
+        this.d = null;
+        this.f = null;
+        this.h = null;
+        this.j = null;
+        this.l = null;
+        this.n = null;
+        this.p = null;
+        this.t = null;
+        this.s = false;
+        l();
+    }
+
+    public final void l() {
+        this.e = false;
+        this.g = false;
+        this.i = false;
+        this.k = false;
+        this.m = false;
+        this.o = false;
+        this.q = false;
+    }
+
+    public final void n(int i) {
+        if (i == Integer.MIN_VALUE || i >= h()) {
+            this.b = i;
         } else {
-            this.g = i + ftbVar.w;
+            itb.h((this.a ? "column" : "row").concat("Count must be greater than or equal to the maximum of all grid indices (and spans) defined in the LayoutParams of each child"));
+            throw null;
         }
     }
 
-    public final void g() {
-        TL_iv.pageTableCell pagetablecell = this.c;
-        if (pagetablecell.valign_middle) {
-            this.h = (this.l - this.f) / 2;
-            return;
+    public final void o(float f, int i) {
+        Arrays.fill(this.t, 0);
+        itb itbVar = this.x;
+        int childCount = itbVar.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            dtb dtbVar = itbVar.e(i2).a;
+            float f2 = (this.a ? dtbVar.b : dtbVar.a).d;
+            if (f2 != 0.0f) {
+                int round = Math.round((i * f2) / f);
+                this.t[i2] = round;
+                i -= round;
+                f -= f2;
+            }
         }
-        boolean z = pagetablecell.valign_bottom;
-        ftb ftbVar = this.s;
-        if (z) {
-            this.h = (this.l - this.f) - ftbVar.s;
-        } else {
-            this.h = ftbVar.r;
+    }
+
+    public final boolean p(wsb[] wsbVarArr, int[] iArr, boolean z) {
+        int e = e() + 1;
+        loop0: for (int i = 0; i < wsbVarArr.length; i++) {
+            Arrays.fill(iArr, 0);
+            for (int i2 = 0; i2 < e; i2++) {
+                boolean z2 = false;
+                for (wsb wsbVar : wsbVarArr) {
+                    z2 |= m(iArr, wsbVar);
+                }
+                if (!z2) {
+                    break loop0;
+                }
+            }
+            if (!z) {
+                return false;
+            }
+            boolean[] zArr = new boolean[wsbVarArr.length];
+            for (int i3 = 0; i3 < e; i3++) {
+                int length = wsbVarArr.length;
+                for (int i4 = 0; i4 < length; i4++) {
+                    zArr[i4] = zArr[i4] | m(iArr, wsbVarArr[i4]);
+                }
+            }
+            int i5 = 0;
+            while (true) {
+                if (i5 >= wsbVarArr.length) {
+                    break;
+                }
+                if (zArr[i5]) {
+                    wsb wsbVar2 = wsbVarArr[i5];
+                    ctb ctbVar = wsbVar2.a;
+                    if (ctbVar.a >= ctbVar.b) {
+                        wsbVar2.c = false;
+                        break;
+                    }
+                }
+                i5++;
+            }
         }
+        return true;
+    }
+
+    public final wsb[] q(ArrayList arrayList) {
+        ncc nccVar = new ncc(this, (wsb[]) arrayList.toArray(new wsb[0]));
+        int length = ((wsb[][]) nccVar.d).length;
+        for (int i = 0; i < length; i++) {
+            nccVar.w(i);
+        }
+        return (wsb[]) nccVar.c;
     }
 }

@@ -15,19 +15,19 @@ import java.nio.channels.FileChannel;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class HttpGetFileTask extends AsyncTask<String, Void, File> {
-    private zmc doneCallback;
+    private cnc doneCallback;
     private Exception exception;
     private File file;
     private long max_size = -1;
     private String overrideExt;
-    private zmc progressCallback;
+    private cnc progressCallback;
 
-    public HttpGetFileTask(zmc zmcVar, zmc zmcVar2) {
-        this.doneCallback = zmcVar;
-        this.progressCallback = zmcVar2;
+    public HttpGetFileTask(cnc cncVar, cnc cncVar2) {
+        this.doneCallback = cncVar;
+        this.progressCallback = cncVar2;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -164,7 +164,7 @@ public class HttpGetFileTask extends AsyncTask<String, Void, File> {
                     if (str2 == null) {
                         str2 = MimeTypeMap.getSingleton().getExtensionFromMimeType(httpURLConnection.getContentType());
                     }
-                    this.file = gib.w(glc.t0, str2);
+                    this.file = iib.w(ilc.t0, str2);
                 }
                 try {
                     bufferedInputStream = new BufferedInputStream(errorStream, TLObject.FLAG_14);
@@ -181,7 +181,7 @@ public class HttpGetFileTask extends AsyncTask<String, Void, File> {
                                             r19 = obj;
                                             if (read == -1) {
                                                 if (this.progressCallback != null) {
-                                                    bm.f3(new xb5(this, (byte) 16));
+                                                    bm.f3(new ra5(this, (byte) 17));
                                                 }
                                                 if (channel != null) {
                                                     channel.close();
@@ -298,12 +298,12 @@ public class HttpGetFileTask extends AsyncTask<String, Void, File> {
 
     @Override // android.os.AsyncTask
     public void onPostExecute(File file) {
-        zmc zmcVar = this.doneCallback;
-        if (zmcVar != null) {
+        cnc cncVar = this.doneCallback;
+        if (cncVar != null) {
             if (this.exception == null) {
-                zmcVar.a(file);
+                cncVar.a(file);
             } else {
-                zmcVar.a(null);
+                cncVar.a(null);
             }
         }
     }

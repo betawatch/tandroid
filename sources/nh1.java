@@ -4,26 +4,26 @@ import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nh1 implements zmc {
+public final /* synthetic */ class nh1 implements cnc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Context c;
     public final /* synthetic */ int d;
     public final /* synthetic */ long e;
-    public final /* synthetic */ ayb f;
+    public final /* synthetic */ cyb f;
 
-    public /* synthetic */ nh1(Object obj, Context context, int i, long j, ayb aybVar, byte b) {
+    public /* synthetic */ nh1(Object obj, Context context, int i, long j, cyb cybVar, byte b) {
         this.a = b;
         this.b = obj;
         this.c = context;
         this.d = i;
         this.e = j;
-        this.f = aybVar;
+        this.f = cybVar;
     }
 
-    @Override // zmc
+    @Override // cnc
     public final void a(Object obj) {
         byte b = this.a;
         Object obj2 = this.b;
@@ -35,7 +35,7 @@ public final /* synthetic */ class nh1 implements zmc {
                 final Context context = this.c;
                 final int i = this.d;
                 final long j = this.e;
-                final ayb aybVar = this.f;
+                final cyb cybVar = this.f;
                 bm.f3(new Runnable() { // from class: oh1
                     @Override // java.lang.Runnable
                     public final void run() {
@@ -46,14 +46,14 @@ public final /* synthetic */ class nh1 implements zmc {
                             case 0:
                                 if (userFull2 != null && userFull2.starref_program != null) {
                                     vy0Var2.dismiss();
-                                    zh1.K0(context, i, userFull2.starref_program, j, aybVar, true);
+                                    zh1.K0(context, i, userFull2.starref_program, j, cybVar, true);
                                     break;
                                 }
                                 break;
                             default:
                                 if (userFull2 != null && userFull2.starref_program != null) {
                                     vy0Var2.dismiss();
-                                    zh1.K0(context, i, userFull2.starref_program, j, aybVar, true);
+                                    zh1.K0(context, i, userFull2.starref_program, j, cybVar, true);
                                     break;
                                 }
                                 break;
@@ -68,7 +68,7 @@ public final /* synthetic */ class nh1 implements zmc {
                 final Context context2 = this.c;
                 final int i2 = this.d;
                 final long j2 = this.e;
-                final ayb aybVar2 = this.f;
+                final cyb cybVar2 = this.f;
                 bm.f3(new Runnable() { // from class: oh1
                     @Override // java.lang.Runnable
                     public final void run() {
@@ -79,14 +79,14 @@ public final /* synthetic */ class nh1 implements zmc {
                             case 0:
                                 if (userFull22 != null && userFull22.starref_program != null) {
                                     vy0Var22.dismiss();
-                                    zh1.K0(context2, i2, userFull22.starref_program, j2, aybVar2, true);
+                                    zh1.K0(context2, i2, userFull22.starref_program, j2, cybVar2, true);
                                     break;
                                 }
                                 break;
                             default:
                                 if (userFull22 != null && userFull22.starref_program != null) {
                                     vy0Var22.dismiss();
-                                    zh1.K0(context2, i2, userFull22.starref_program, j2, aybVar2, true);
+                                    zh1.K0(context2, i2, userFull22.starref_program, j2, cybVar2, true);
                                     break;
                                 }
                                 break;

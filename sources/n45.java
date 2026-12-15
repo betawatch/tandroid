@@ -1,18 +1,23 @@
 // default package
 
-import android.graphics.Canvas;
 import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public interface n45 {
-    int a();
+public final class n45 {
+    public final View a;
+    public final e45 b;
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public final RectF e = new RectF();
+    public final RectF f = new RectF();
+    public final RectF g = new RectF();
+    public boolean h;
+    public boolean i;
 
-    void d(float f, float f2, int i, Canvas canvas, RectF rectF);
-
-    int e();
-
-    int f();
-
-    boolean g();
+    public n45(View view, e45 e45Var) {
+        this.a = view;
+        this.b = e45Var;
+    }
 }

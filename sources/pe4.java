@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class pe4 extends y1 {
     public final oe4 a;
@@ -50,8 +50,8 @@ public final class pe4 extends y1 {
         if (i3 < 4) {
             char c = oe4Var.g;
             int i4 = oe4Var.h;
-            int b = t6f.b(c, str, i, str.length()) - i;
-            if (b >= i4 && t6f.c(i + b, str.length(), str) == str.length()) {
+            int b = v6f.b(c, str, i, str.length()) - i;
+            if (b >= i4 && v6f.c(i + b, str.length(), str) == str.length()) {
                 return new cn2(-1, -1, true);
             }
         }

@@ -1,49 +1,37 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class wh5 extends AnimatorListenerAdapter {
+public final /* synthetic */ class wh5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xh5 b;
+    public final /* synthetic */ zh5 b;
 
-    public /* synthetic */ wh5(xh5 xh5Var, byte b) {
+    public /* synthetic */ wh5(zh5 zh5Var, byte b) {
         this.a = b;
-        this.b = xh5Var;
+        this.b = zh5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        xh5 xh5Var = this.b;
+        zh5 zh5Var = this.b;
         switch (b) {
             case 0:
-                xh5Var.O0 = null;
-                xh5Var.E.F = false;
-                wg5 wg5Var = xh5Var.F;
-                if (wg5Var != null) {
-                    if (wg5Var.getParent() != null) {
-                        xh5Var.removeView(xh5Var.F);
-                        xh5Var.F.e();
-                    }
-                    xh5Var.F = null;
-                    break;
-                }
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                xh5Var.K0 = null;
-                xh5Var.J0 = 0.0f;
-                xh5Var.invalidate();
+                zh5Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zh5Var.invalidate();
                 break;
             default:
-                xh5Var.C0 = null;
-                xh5Var.z0 = 1.0f;
-                xh5Var.s0 = 0.0f;
-                xh5Var.t0 = 0.0f;
-                xh5Var.invalidate();
+                zh5Var.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zh5Var.c = floatValue;
+                xf5 xf5Var = zh5Var.k0;
+                xf5Var.q3.setAlpha(1.0f - floatValue);
+                re5 re5Var = xf5Var.D1;
+                re5Var.setAlpha((1.0f - xf5Var.P3.c) * (re5Var.getTag() != null ? 1.0f : 0.0f));
+                xf5Var.t1(xf5Var.o2);
+                zh5Var.j();
                 break;
         }
     }

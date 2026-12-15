@@ -3,94 +3,146 @@
 import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class gra extends dg9 {
+public final class gra extends fg9 {
     public final Context c;
-    public final /* synthetic */ rsa d;
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public int n;
+    public final /* synthetic */ tsa r;
 
-    public gra(rsa rsaVar, Context context) {
-        this.d = rsaVar;
+    public gra(tsa tsaVar, Context context) {
+        this.r = tsaVar;
         this.c = context;
     }
 
-    @Override // dg9
-    public final boolean D(fh9 fh9Var) {
-        gsa[] gsaVarArr = this.d.w1;
-        return gsaVarArr[5].a.size() != 0 || gsaVarArr[5].g;
+    @Override // fg9
+    public final boolean D(hh9 hh9Var) {
+        int i = hh9Var.f;
+        return i == 14 || i == 25;
     }
 
-    @Override // jg9
+    public final void E(long j) {
+        e eVar = this.r.y1;
+        if (this.e) {
+            return;
+        }
+        TLRPC.TL_messages_getCommonChats tL_messages_getCommonChats = new TLRPC.TL_messages_getCommonChats();
+        TLRPC.InputUser o1 = eVar.getMessagesController().o1(F());
+        tL_messages_getCommonChats.user_id = o1;
+        if (o1 instanceof TLRPC.TL_inputUserEmpty) {
+            return;
+        }
+        tL_messages_getCommonChats.limit = 100;
+        tL_messages_getCommonChats.max_id = j;
+        this.e = true;
+        f();
+        this.n = eVar.getConnectionsManager().sendRequest(tL_messages_getCommonChats, new xv9(this, (byte) 3));
+        eVar.getConnectionsManager().bindRequestToGuid(this.n, eVar.getClassGuid());
+    }
+
+    public final long F() {
+        tsa tsaVar = this.r;
+        long j = tsaVar.m1;
+        return si3.B(j) ? tsaVar.y1.getMessagesController().a1(Integer.valueOf((int) (j & 4294967295L))).user_id : j;
+    }
+
+    public final boolean G() {
+        TLRPC.User X1;
+        return (this.d.isEmpty() || (X1 = this.r.y1.getMessagesController().X1(Long.valueOf(F()))) == null || X1.bot || X1.self || wlc.z(X1)) ? false : true;
+    }
+
+    @Override // lg9
     public final int b() {
-        gsa[] gsaVarArr = this.d.w1;
-        if (gsaVarArr[5].a.size() != 0 || gsaVarArr[5].g) {
-            return gsaVarArr[5].a.size();
+        ArrayList arrayList = this.d;
+        if (arrayList.isEmpty() && !this.e) {
+            return 1;
         }
-        return 1;
+        int size = arrayList.size();
+        if (arrayList.isEmpty()) {
+            return size;
+        }
+        if (G()) {
+            size++;
+        }
+        return !this.h ? size + 1 : size;
     }
 
-    @Override // jg9
-    public final long c(int i) {
-        return i;
-    }
-
-    @Override // jg9
+    @Override // lg9
     public final int d(int i) {
-        gsa[] gsaVarArr = this.d.w1;
-        return (gsaVarArr[5].a.size() != 0 || gsaVarArr[5].g) ? 12 : 11;
+        ArrayList arrayList = this.d;
+        if (arrayList.isEmpty() && !this.e) {
+            return 15;
+        }
+        if (G()) {
+            if (i == 0) {
+                return 25;
+            }
+            i--;
+        }
+        return i < arrayList.size() ? 14 : 16;
     }
 
-    @Override // jg9
-    public final void t(fh9 fh9Var, int i) {
-        if (fh9Var.f == 12) {
-            rsa rsaVar = this.d;
-            bb7 bb7Var = (bb7) rsaVar.w1[5].a.get(i);
-            TLRPC.Document F0 = bb7Var.F0();
-            if (F0 != null) {
-                View view = fh9Var.a;
-                if (view instanceof mz2) {
-                    mz2 mz2Var = (mz2) view;
-                    mz2Var.d(bb7Var.k.date, bb7Var, F0);
-                    if (rsaVar.F1) {
-                        mz2Var.c(rsaVar.c1[(bb7.B0(bb7Var.k) > rsaVar.m1 ? 1 : (bb7.B0(bb7Var.k) == rsaVar.m1 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(bb7Var.f1()) >= 0, !rsaVar.e1);
-                    } else {
-                        mz2Var.c(false, !rsaVar.e1);
-                    }
-                }
+    @Override // lg9
+    public final void t(hh9 hh9Var, int i) {
+        int i2 = hh9Var.f;
+        View view = hh9Var.a;
+        if (i2 != 14) {
+            if (i2 == 25 && (view instanceof eq6)) {
+                ((eq6) view).b(R.drawable.msg_groups_create, 5, ki6.a0(null, null, 2131751704, wlc.k(this.r.y1.getMessagesController().X1(Long.valueOf(F())), true)), true);
+                return;
             }
+            return;
+        }
+        if (view instanceof k49) {
+            k49 k49Var = (k49) view;
+            if (G()) {
+                i--;
+            }
+            ArrayList arrayList = this.d;
+            k49Var.z((TLRPC.Chat) arrayList.get(i), null, null, null, false, false);
+            k49Var.M = (i == arrayList.size() - 1 && this.h) ? false : true;
         }
     }
 
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        rsa rsaVar = this.d;
-        ayb aybVar = rsaVar.I1;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // lg9
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        k49 k49Var;
+        tsa tsaVar = this.r;
+        cyb cybVar = tsaVar.I1;
         Context context = this.c;
-        if (i == 11) {
-            wi H = rsa.H(5, rsaVar.m1, aybVar, context);
-            H.setLayoutParams(new rg9(-1, -1));
-            return new of9(H);
-        }
-        mz2 mz2Var = new mz2(aybVar, context, true);
-        mz2Var.setCanPreviewGif(true);
-        return new of9(mz2Var);
-    }
-
-    @Override // jg9
-    public final void y(fh9 fh9Var) {
-        View view = fh9Var.a;
-        if (view instanceof mz2) {
-            ImageReceiver photoImage = ((mz2) view).getPhotoImage();
-            if (this.d.n0[0].F == 5) {
-                photoImage.u0 = true;
-                photoImage.w0(false);
+        if (i == 14) {
+            k49 k49Var2 = new k49(context, cybVar);
+            k49Var2.F0 = true;
+            k49Var = k49Var2;
+        } else {
+            if (i == 15) {
+                wi H = tsa.H(6, tsaVar.m1, cybVar, context);
+                H.setLayoutParams(new tg9(-1, -1));
+                return new qf9(H);
+            }
+            if (i != 25) {
+                ro4 ro4Var = new ro4(context, cybVar);
+                ro4Var.setIsSingleCell(true);
+                ro4Var.x = false;
+                ro4Var.setViewType(1);
+                k49Var = ro4Var;
             } else {
-                photoImage.u0 = false;
-                photoImage.x0();
+                eq6 eq6Var = new eq6(context, cybVar);
+                eq6Var.a(gyb.p6, gyb.o6);
+                eq6Var.setTextLeft(bm.C);
+                k49Var = eq6Var;
             }
         }
+        return g37.h(k49Var, k49Var, -1, -2);
     }
 }

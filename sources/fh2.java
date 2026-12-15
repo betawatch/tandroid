@@ -5,14 +5,14 @@ import java.util.List;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class fh2 implements ResultCallback {
-    public final /* synthetic */ lzb a;
+    public final /* synthetic */ nzb a;
     public final /* synthetic */ om1 b;
 
-    public fh2(lzb lzbVar, om1 om1Var) {
-        this.a = lzbVar;
+    public fh2(nzb nzbVar, om1 om1Var) {
+        this.a = nzbVar;
         this.b = om1Var;
     }
 

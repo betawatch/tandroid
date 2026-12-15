@@ -1,23 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class vu6 {
-    public final String a;
-    public final ql4 b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public int f;
-    public boolean g;
-    public int h;
-    public boolean i;
+import java.util.ArrayList;
 
-    public vu6(String str, long j, long j2, long j3, ql4 ql4Var) {
-        this.b = ql4Var;
-        this.a = str;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vu6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wu6 b;
+
+    public /* synthetic */ vu6(wu6 wu6Var, byte b) {
+        this.a = b;
+        this.b = wu6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wu6 wu6Var = this.b;
+        switch (b) {
+            case 0:
+                wu6Var.d();
+                bm.f3(new vu6(wu6Var, (byte) 1));
+                break;
+            default:
+                wu6Var.X = false;
+                wu6Var.Y = false;
+                wu6Var.Z = null;
+                ArrayList arrayList = wu6Var.a0;
+                wu6Var.a0 = null;
+                if (arrayList != null) {
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        ((Runnable) arrayList.get(i)).run();
+                    }
+                    break;
+                }
+                break;
+        }
     }
 }

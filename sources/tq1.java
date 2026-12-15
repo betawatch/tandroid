@@ -6,9 +6,9 @@ import android.widget.LinearLayout;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class tq1 implements nsc {
+public final class tq1 implements psc {
     public final /* synthetic */ AtomicBoolean a;
     public final /* synthetic */ LinearLayout b;
     public final /* synthetic */ int c;
@@ -27,12 +27,12 @@ public final class tq1 implements nsc {
         this.g = iArr;
     }
 
-    @Override // nsc
+    @Override // psc
     public final void a(int i) {
         this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
     }
 
-    @Override // nsc
+    @Override // psc
     public final void b(float f, int i, int i2) {
         HorizontalScrollView horizontalScrollView;
         if (this.a.get()) {
@@ -48,13 +48,13 @@ public final class tq1 implements nsc {
             if (i3 >= childCount) {
                 break;
             }
-            tc9 tc9Var = (tc9) linearLayout.getChildAt(i3);
-            tc9Var.setOutlineProgress(i3 == i ? 1.0f - f : i3 == (i + 1) % this.c ? f : 0.0f);
+            vc9 vc9Var = (vc9) linearLayout.getChildAt(i3);
+            vc9Var.setOutlineProgress(i3 == i ? 1.0f - f : i3 == (i + 1) % this.c ? f : 0.0f);
             if (i3 == i) {
-                f2 = tc9Var.getX() - ((horizontalScrollView.getWidth() - tc9Var.getWidth()) / 2.0f);
+                f2 = vc9Var.getX() - ((horizontalScrollView.getWidth() - vc9Var.getWidth()) / 2.0f);
             }
             if (i3 == i + 1) {
-                f3 = tc9Var.getX() - ((horizontalScrollView.getWidth() - tc9Var.getWidth()) / 2.0f);
+                f3 = vc9Var.getX() - ((horizontalScrollView.getWidth() - vc9Var.getWidth()) / 2.0f);
             }
             i3++;
         }
@@ -65,7 +65,7 @@ public final class tq1 implements nsc {
         this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * sparseIntArray.get(i, 0))), false);
     }
 
-    @Override // nsc
+    @Override // psc
     public final void c(int i) {
         if (i == 0) {
             this.a.set(false);

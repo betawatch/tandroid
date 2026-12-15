@@ -1,76 +1,27 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Collection;
+import android.os.FileObserver;
 import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.RandomAccess;
-import java.util.Set;
-import java.util.SortedMap;
+import java.util.LinkedHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class sp7 extends r3 implements Serializable {
-    public final transient Map e;
-    public transient int f;
-    public transient rp7 h;
+public final class sp7 extends FileObserver {
+    public static final Object b = new Object();
+    public static final LinkedHashMap c = new LinkedHashMap();
+    public final CopyOnWriteArrayList a;
 
-    public sp7(Map map) {
-        m7f.f(map.isEmpty());
-        this.e = map;
+    public sp7(String str) {
+        super(str, 128);
+        this.a = new CopyOnWriteArrayList();
     }
 
-    @Override // r3
-    public final void b() {
-        Map map = this.e;
-        Iterator it = map.values().iterator();
+    @Override // android.os.FileObserver
+    public final void onEvent(int i, String str) {
+        Iterator it = this.a.iterator();
         while (it.hasNext()) {
-            ((Collection) it.next()).clear();
+            ((vv4) it.next()).invoke(str);
         }
-        map.clear();
-        this.f = 0;
-    }
-
-    @Override // r3
-    public final Map d() {
-        Map map = this.e;
-        return map instanceof NavigableMap ? new g3(this, (NavigableMap) map) : map instanceof SortedMap ? new j3(this, (SortedMap) map) : new e3(this, map, (byte) 0);
-    }
-
-    @Override // r3
-    public final Set f() {
-        Map map = this.e;
-        return map instanceof NavigableMap ? new h3(this, (NavigableMap) map) : map instanceof SortedMap ? new k3(this, (SortedMap) map) : new f3(this, map);
-    }
-
-    @Override // r3
-    public final Collection g() {
-        return super.g();
-    }
-
-    @Override // r3
-    public final Iterator h() {
-        return new b3(this, (byte) 1);
-    }
-
-    @Override // r3
-    public final Collection i(Object obj) {
-        Collection collection = (Collection) this.e.get(obj);
-        if (collection == null) {
-            collection = m();
-        }
-        List list = (List) collection;
-        return list instanceof RandomAccess ? new i3(this, obj, list, null) : new m3(this, obj, list, (m3) null);
-    }
-
-    @Override // r3
-    public final int l() {
-        return this.f;
-    }
-
-    public final Collection m() {
-        return (List) this.h.get();
     }
 }

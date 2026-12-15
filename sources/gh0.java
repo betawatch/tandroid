@@ -4,9 +4,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gh0 implements rmc {
+public final /* synthetic */ class gh0 implements umc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class gh0 implements rmc {
         this.b = obj;
     }
 
-    @Override // rmc
+    @Override // umc
     public final Object run() {
         byte b = this.a;
         Object obj = this.b;
@@ -27,13 +27,13 @@ public final /* synthetic */ class gh0 implements rmc {
             case 2:
                 return Boolean.valueOf(((EditTextBoldCursor) obj).x());
             case 3:
-                return ((iu5) obj).getCloseIntoObject();
+                return ((ku5) obj).getCloseIntoObject();
             case 4:
                 return Boolean.valueOf(((yw3) obj).x());
             case 5:
                 return ((ProfileActivity) obj).getSimpleMenuOverlay();
             default:
-                return ((d0a) obj).K;
+                return ((f0a) obj).K;
         }
     }
 }

@@ -1,15 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class yta {
-    public final String a;
-    public final String b;
-    public final sta c;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.util.concurrent.Callable;
 
-    public yta(sta staVar, String str, String str2) {
-        this.c = staVar;
-        this.a = str;
-        this.b = str2;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class yta implements Callable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ yta(hn7 hn7Var, vw5 vw5Var) {
+        this.b = hn7Var;
+        this.c = vw5Var;
+    }
+
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                return (aua) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
+            default:
+                int i = dff.a;
+                cif.M3();
+                int i2 = yhf.a;
+                cif.M3();
+                int i3 = dff.a;
+                return ((hn7) obj2).b.h((vw5) obj);
+        }
+    }
+
+    public yta(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
+        this.c = shortcutInfoCompatSaverImpl;
+        this.b = str;
     }
 }

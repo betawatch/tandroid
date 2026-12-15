@@ -2,52 +2,52 @@
 
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ns4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bac b;
+    public final /* synthetic */ dac b;
 
-    public /* synthetic */ ns4(bac bacVar, byte b) {
+    public /* synthetic */ ns4(dac dacVar, byte b) {
         this.a = b;
-        this.b = bacVar;
+        this.b = dacVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        bac bacVar = this.b;
+        dac dacVar = this.b;
         switch (b) {
             case 0:
-                if (bacVar.getParentLayout() != null) {
-                    bacVar.I = true;
+                if (dacVar.getParentLayout() != null) {
+                    dacVar.I = true;
                     Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", bacVar.a);
+                    bundle.putLong("chat_id", dacVar.a);
                     gw1 gw1Var = new gw1(bundle);
                     gw1Var.La = true;
-                    bacVar.presentFragment(gw1Var);
+                    dacVar.presentFragment(gw1Var);
                     break;
                 }
                 break;
             case 1:
-                bacVar.z0();
-                bacVar.D0();
+                dacVar.z0();
+                dacVar.D0();
                 break;
             case 2:
-                bacVar.z0();
+                dacVar.z0();
                 break;
             case 3:
-                bacVar.T0(true);
+                dacVar.T0(true);
                 break;
             case 4:
-                bacVar.B0 = null;
-                bacVar.a1(true, false);
+                dacVar.B0 = null;
+                dacVar.a1(true, false);
                 break;
             case 5:
-                bacVar.finishPreviewFragment();
+                dacVar.finishPreviewFragment();
                 break;
             default:
-                bacVar.O.postOnAnimation(new ns4(bacVar, (byte) 2));
+                dacVar.O.postOnAnimation(new ns4(dacVar, (byte) 2));
                 break;
         }
     }

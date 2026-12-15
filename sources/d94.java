@@ -3,7 +3,7 @@
 import android.os.Bundle;
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class d94 extends Exception {
     public static final String E;
@@ -20,11 +20,11 @@ public final class d94 extends Exception {
     public final int f;
     public final is4 h;
     public final int n;
-    public final a67 r;
+    public final c67 r;
     public final boolean s;
 
     static {
-        String str = pmc.a;
+        String str = smc.a;
         w = "0";
         x = "1";
         y = "2";
@@ -37,8 +37,8 @@ public final class d94 extends Exception {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public d94(int i, Throwable th, int i2, String str, int i3, is4 is4Var, int i4, a67 a67Var, boolean z) {
-        this(r0, th, i2, i, r5, r6, r7, i4, a67Var, SystemClock.elapsedRealtime(), z);
+    public d94(int i, Throwable th, int i2, String str, int i3, is4 is4Var, int i4, c67 c67Var, boolean z) {
+        this(r0, th, i2, i, r5, r6, r7, i4, c67Var, SystemClock.elapsedRealtime(), z);
         String str2;
         int i5;
         is4 is4Var2;
@@ -65,7 +65,7 @@ public final class d94 extends Exception {
             is4Var2 = is4Var;
             sb.append(is4Var2);
             sb.append(", format_supported=");
-            String str5 = pmc.a;
+            String str5 = smc.a;
             if (i4 == 0) {
                 str4 = "NO";
             } else if (i4 == 1) {
@@ -76,7 +76,7 @@ public final class d94 extends Exception {
                 str4 = "NO_EXCEEDS_CAPABILITIES";
             } else {
                 if (i4 != 4) {
-                    trb.a();
+                    vrb.a();
                     throw null;
                 }
                 str4 = "YES";
@@ -86,29 +86,29 @@ public final class d94 extends Exception {
         }
     }
 
-    public final d94 a(a67 a67Var) {
+    public final d94 a(c67 c67Var) {
         String message = getMessage();
-        String str = pmc.a;
-        return new d94(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, a67Var, this.b, this.s);
+        String str = smc.a;
+        return new d94(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, c67Var, this.b, this.s);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     /* JADX WARN: Multi-variable type inference failed */
-    public d94(String str, Throwable th, int i, int i2, String str2, int i3, is4 is4Var, int i4, a67 a67Var, long j, boolean z) {
+    public d94(String str, Throwable th, int i, int i2, String str2, int i3, is4 is4Var, int i4, c67 c67Var, long j, boolean z) {
         super(str, th);
         Bundle bundle = Bundle.EMPTY;
         Bundle bundle2 = Bundle.EMPTY;
         this.a = i;
         this.c = bundle2;
         this.b = j;
-        m7f.f(!z || i2 == 1);
-        m7f.f(th != null || i2 == 3);
+        o7f.f(!z || i2 == 1);
+        o7f.f(th != null || i2 == 3);
         this.d = i2;
         this.e = str2;
         this.f = i3;
         this.h = is4Var;
         this.n = i4;
-        this.r = a67Var;
+        this.r = c67Var;
         this.s = z;
     }
 

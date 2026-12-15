@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class k40 {
     public boolean a;
@@ -40,24 +40,24 @@ public final class k40 {
         k40 k40Var = new k40();
         k40Var.b = new dy2(k40Var, (byte) 0);
         k40Var.d = v64Var;
-        int i = glc.t0;
+        int i = ilc.t0;
         k40Var.g = new pe2(k40Var, (byte) 17);
         k40Var.f = by2.r(i);
-        k40Var.e = sv7.f(i);
+        k40Var.e = uv7.f(i);
         k40Var.c = new Handler(Looper.myLooper());
         if (k40Var.o(false)) {
             return;
         }
-        ((sv7) k40Var.e).a((dy2) k40Var.b, sv7.N);
+        ((uv7) k40Var.e).a((dy2) k40Var.b, uv7.N);
         ((Handler) k40Var.c).postDelayed((pe2) k40Var.g, 1000L);
     }
 
-    public final k40 a(pha phaVar) {
+    public final k40 a(rha rhaVar) {
         k40 k40Var;
         k40[] k40VarArr = (k40[]) this.e;
-        phaVar.getClass();
-        d36 d36Var = (d36) this.c;
-        med b = ref.b(d36Var, phaVar);
+        rhaVar.getClass();
+        f36 f36Var = (f36) this.c;
+        oed b = tef.b(f36Var, rhaVar);
         char c = b.a;
         w41 w41Var = (w41) this.b;
         w41Var.n(c);
@@ -66,7 +66,7 @@ public final class k40 {
         if (str != null) {
             String str2 = (String) this.g;
             if (str2 == null) {
-                str2 = phaVar.a();
+                str2 = rhaVar.a();
             }
             w41Var.m();
             w41Var.o(str);
@@ -75,15 +75,15 @@ public final class k40 {
             this.f = null;
             this.g = null;
         }
-        return ((med) this.d) == b ? this : (k40VarArr == null || (k40Var = k40VarArr[b.ordinal()]) == null) ? new k40(w41Var, d36Var, b, k40VarArr) : k40Var;
+        return ((oed) this.d) == b ? this : (k40VarArr == null || (k40Var = k40VarArr[b.ordinal()]) == null) ? new k40(w41Var, f36Var, b, k40VarArr) : k40Var;
     }
 
     public final ed3 b() {
         Context context = (Context) this.b;
-        m7f.p(!this.a);
+        o7f.p(!this.a);
         this.a = true;
-        if (((w37) this.d) == null) {
-            this.d = new w37(new w30[0]);
+        if (((y37) this.d) == null) {
+            this.d = new y37(new w30[0]);
         }
         v50 v50Var = (v50) this.f;
         ad3 ad3Var = (ad3) this.g;
@@ -91,38 +91,38 @@ public final class k40 {
             if (ad3Var == null) {
                 this.g = new ad3(context);
             }
-            if (((in7) this.e) == null) {
-                this.e = in7.b;
+            if (((kn7) this.e) == null) {
+                this.e = kn7.b;
             }
-            q9d q9dVar = new q9d();
-            q9dVar.a = context != null ? context.getApplicationContext() : null;
-            q9dVar.c = in7.b;
+            s9d s9dVar = new s9d();
+            s9dVar.a = context != null ? context.getApplicationContext() : null;
+            s9dVar.c = kn7.b;
             if (context == null) {
-                q9dVar.d = b10.f;
+                s9dVar.d = b10.f;
             }
             b10 b10Var = context == null ? (b10) this.c : null;
-            Context context2 = (Context) q9dVar.a;
+            Context context2 = (Context) s9dVar.a;
             if (context2 == null) {
-                q9dVar.d = b10Var;
+                s9dVar.d = b10Var;
             }
             ad3 ad3Var2 = (ad3) this.g;
-            q9dVar.b = ad3Var2;
-            q9dVar.c = (in7) this.e;
+            s9dVar.b = ad3Var2;
+            s9dVar.c = (kn7) this.e;
             if (ad3Var2 == null) {
-                q9dVar.b = new ad3(context2);
+                s9dVar.b = new ad3(context2);
             }
-            this.f = new v50(q9dVar);
+            this.f = new v50(s9dVar);
         } else {
-            m7f.p(ad3Var == null);
-            m7f.p(((in7) this.e) == null);
+            o7f.p(ad3Var == null);
+            o7f.p(((kn7) this.e) == null);
         }
         return new ed3(this);
     }
 
-    public final void c(pha phaVar, int i) {
+    public final void c(rha rhaVar, int i) {
         w41 w41Var = (w41) this.b;
-        phaVar.getClass();
-        int ordinal = ((med) this.d).ordinal();
+        rhaVar.getClass();
+        int ordinal = ((oed) this.d).ordinal();
         boolean z = true;
         if (ordinal == 1) {
             if (!w41Var.b) {
@@ -153,8 +153,8 @@ public final class k40 {
                 w41Var.n(',');
             }
             w41Var.m();
-            hqd.a((d36) this.c, phaVar);
-            k(phaVar.g(i));
+            jqd.a((f36) this.c, rhaVar);
+            k(rhaVar.g(i));
             w41Var.n(':');
             w41Var.p();
             return;
@@ -185,9 +185,9 @@ public final class k40 {
         }
     }
 
-    public final void f(pha phaVar, int i, long j) {
-        phaVar.getClass();
-        c(phaVar, i);
+    public final void f(rha rhaVar, int i, long j) {
+        rhaVar.getClass();
+        c(rhaVar, i);
         e(j);
     }
 
@@ -195,42 +195,42 @@ public final class k40 {
         ((il1) ((w41) this.b).c).c("null");
     }
 
-    public final void h(pha phaVar, int i, u36 u36Var, Object obj) {
-        phaVar.getClass();
-        u36Var.getClass();
-        phaVar.getClass();
-        u36Var.getClass();
-        c(phaVar, i);
-        if (u36Var.d().c()) {
-            j(u36Var, obj);
+    public final void h(rha rhaVar, int i, w36 w36Var, Object obj) {
+        rhaVar.getClass();
+        w36Var.getClass();
+        rhaVar.getClass();
+        w36Var.getClass();
+        c(rhaVar, i);
+        if (w36Var.d().c()) {
+            j(w36Var, obj);
         } else if (obj == null) {
             g();
         } else {
-            j(u36Var, obj);
+            j(w36Var, obj);
         }
     }
 
-    public final void i(pha phaVar, int i, u36 u36Var, Object obj) {
-        phaVar.getClass();
-        u36Var.getClass();
-        c(phaVar, i);
-        j(u36Var, obj);
+    public final void i(rha rhaVar, int i, w36 w36Var, Object obj) {
+        rhaVar.getClass();
+        w36Var.getClass();
+        c(rhaVar, i);
+        j(w36Var, obj);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:22:0x0065  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void j(u36 u36Var, Object obj) {
+    public final void j(w36 w36Var, Object obj) {
         String str;
-        u36Var.getClass();
-        lp3 lp3Var = ((d36) this.c).a;
+        w36Var.getClass();
+        lp3 lp3Var = ((f36) this.c).a;
         int ordinal = ((tk2) lp3Var.d).ordinal();
         if (ordinal != 0) {
             if (ordinal == 1) {
-                z9f e = u36Var.d().e();
-                if (ey5.a(e, ynb.b) || ey5.a(e, ynb.e)) {
-                    pha d = u36Var.d();
+                baf e = w36Var.d().e();
+                if (gy5.a(e, aob.b) || gy5.a(e, aob.e)) {
+                    rha d = w36Var.d();
                     d.getClass();
                     Iterator it = d.getAnnotations().iterator();
                     while (true) {
@@ -239,17 +239,17 @@ public final class k40 {
                             break;
                         }
                         Annotation annotation = (Annotation) it.next();
-                        if (annotation instanceof e36) {
-                            str = ((e36) annotation).discriminator();
+                        if (annotation instanceof g36) {
+                            str = ((g36) annotation).discriminator();
                             break;
                         }
                     }
                     if (str != null) {
-                        String a = u36Var.d().a();
+                        String a = w36Var.d().a();
                         this.f = str;
                         this.g = a;
                     }
-                    u36Var.b(this, obj);
+                    w36Var.b(this, obj);
                 }
             } else if (ordinal != 2) {
                 throw new ks2();
@@ -258,7 +258,7 @@ public final class k40 {
         str = null;
         if (str != null) {
         }
-        u36Var.b(this, obj);
+        w36Var.b(this, obj);
     }
 
     public final void k(String str) {
@@ -266,12 +266,12 @@ public final class k40 {
         ((w41) this.b).o(str);
     }
 
-    public final void l(pha phaVar) {
-        phaVar.getClass();
-        med medVar = (med) this.d;
+    public final void l(rha rhaVar) {
+        rhaVar.getClass();
+        oed oedVar = (oed) this.d;
         w41 w41Var = (w41) this.b;
         w41Var.b = false;
-        w41Var.n(medVar.b);
+        w41Var.n(oedVar.b);
     }
 
     public final void m() {
@@ -288,9 +288,9 @@ public final class k40 {
         if (!((by2) this.f).h && !z) {
             return false;
         }
-        sv7 sv7Var = (sv7) this.e;
-        if (sv7Var != null) {
-            sv7Var.n((dy2) this.b, sv7.N);
+        uv7 uv7Var = (uv7) this.e;
+        if (uv7Var != null) {
+            uv7Var.n((dy2) this.b, uv7.N);
         }
         Handler handler = (Handler) this.c;
         if (handler != null) {
@@ -305,16 +305,16 @@ public final class k40 {
         return true;
     }
 
-    public final boolean p(pha phaVar) {
+    public final boolean p(rha rhaVar) {
         return false;
     }
 
-    public k40(w41 w41Var, d36 d36Var, med medVar, k40[] k40VarArr) {
+    public k40(w41 w41Var, f36 f36Var, oed oedVar, k40[] k40VarArr) {
         this.b = w41Var;
-        this.c = d36Var;
-        this.d = medVar;
+        this.c = f36Var;
+        this.d = oedVar;
         this.e = k40VarArr;
-        int ordinal = medVar.ordinal();
+        int ordinal = oedVar.ordinal();
         if (k40VarArr != null) {
             k40 k40Var = k40VarArr[ordinal];
             if (k40Var == null && k40Var == this) {

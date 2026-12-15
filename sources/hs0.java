@@ -3,9 +3,9 @@
 import android.content.Context;
 import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class hs0 extends hsa {
+public final class hs0 extends jsa {
     public final /* synthetic */ ps0 w3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -14,12 +14,12 @@ public final class hs0 extends hsa {
         this.w3 = ps0Var;
     }
 
-    @Override // hsa
+    @Override // jsa
     public final boolean H1() {
         return this.w3.b;
     }
 
-    @Override // hsa, eg9, android.view.ViewGroup, android.view.View
+    @Override // jsa, gg9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         int i = 0;
@@ -33,10 +33,10 @@ public final class hs0 extends hsa {
         ps0 ps0Var = this.w3;
         ms0 ms0Var = ps0Var.K;
         if (ps0Var.b) {
-            kra kraVar = ps0Var.r;
+            mra mraVar = ps0Var.r;
             int i3 = 0;
-            for (int i4 = 0; i4 < kraVar.getChildCount(); i4++) {
-                int bottom2 = kraVar.getChildAt(i4).getBottom() - kraVar.getPaddingTop();
+            for (int i4 = 0; i4 < mraVar.getChildCount(); i4++) {
+                int bottom2 = mraVar.getChildAt(i4).getBottom() - mraVar.getPaddingTop();
                 if (bottom2 > i3) {
                     i3 = bottom2;
                 }
@@ -47,23 +47,23 @@ public final class hs0 extends hsa {
         ms0Var.setTranslationY(f);
     }
 
-    @Override // hsa
+    @Override // jsa
     public final int getAnimateToColumnsCount() {
         return this.w3.e;
     }
 
-    @Override // hsa
+    @Override // jsa
     public final float getChangeColumnsProgress() {
         return this.w3.c;
     }
 
-    @Override // hsa
+    @Override // jsa
     public final int getColumnsCount() {
         return this.w3.d;
     }
 
-    @Override // hsa
-    public final mf9 getMovingAdapter() {
+    @Override // jsa
+    public final of9 getMovingAdapter() {
         ps0 ps0Var = this.w3;
         if (ps0Var.H.E != 0 || ps0Var.a0.H.F1) {
             return null;
@@ -71,13 +71,13 @@ public final class hs0 extends hsa {
         return ps0Var.w;
     }
 
-    @Override // hsa
-    public final mf9 getSupportingAdapter() {
+    @Override // jsa
+    public final of9 getSupportingAdapter() {
         return this.w3.x;
     }
 
-    @Override // hsa
-    public final kra getSupportingListView() {
+    @Override // jsa
+    public final mra getSupportingListView() {
         return this.w3.r;
     }
 }

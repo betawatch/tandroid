@@ -6,7 +6,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cx1 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -17,8 +17,8 @@ public final /* synthetic */ class cx1 implements Runnable {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ cx1(am7 am7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
-        this.f = am7Var;
+    public /* synthetic */ cx1(cm7 cm7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
+        this.f = cm7Var;
         this.b = j;
         this.h = arrayList;
         this.c = z;
@@ -50,7 +50,7 @@ public final /* synthetic */ class cx1 implements Runnable {
                 }
                 break;
             case 1:
-                ((am7) obj2).T0(this.d, this.e, this.b, (ArrayList) obj, this.c);
+                ((cm7) obj2).T0(this.d, this.e, this.b, (ArrayList) obj, this.c);
                 break;
             default:
                 TLObject tLObject = (TLObject) obj2;
@@ -59,8 +59,8 @@ public final /* synthetic */ class cx1 implements Runnable {
                 int i2 = this.d;
                 if (z) {
                     TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    mj7.s1(i2).k4(tL_payments_uniqueStarGift.users, false);
-                    mj7.s1(i2).d4(tL_payments_uniqueStarGift.chats, false);
+                    oj7.s1(i2).k4(tL_payments_uniqueStarGift.users, false);
+                    oj7.s1(i2).d4(tL_payments_uniqueStarGift.chats, false);
                     TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
                     if (starGift instanceof TL_stars.TL_starGiftUnique) {
                         tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
@@ -68,17 +68,17 @@ public final /* synthetic */ class cx1 implements Runnable {
                 }
                 boolean z2 = this.c;
                 long j = this.b;
-                if (tL_starGiftUnique == null || w18.p(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(jk.b).b != j)) {
+                if (tL_starGiftUnique == null || y18.p(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(jk.b).b != j)) {
                     int i3 = this.e + 1;
-                    if (i3 < w18.b.length) {
+                    if (i3 < y18.b.length) {
                         bm.g3(new bx1(i2, i3, j, str, z2), r14[i3]);
                         break;
                     }
                 }
                 if (tL_starGiftUnique != null) {
                     c.D(i2).B().i(tL_starGiftUnique);
-                    e7b.v(i2, false).b0(tL_starGiftUnique);
-                    im9.p0(i2, tL_starGiftUnique);
+                    g7b.v(i2, false).b0(tL_starGiftUnique);
+                    km9.p0(i2, tL_starGiftUnique);
                     break;
                 }
                 break;

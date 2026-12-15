@@ -1,70 +1,113 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class ld6 implements u36 {
-    public final u36 a;
-    public final kd6 b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class ld6 extends h74 {
+    public final ad6 s0;
+    public int t0;
+    public int u0;
+    public boolean v0;
+    public zc6 w0;
 
-    public ld6(u36 u36Var) {
-        fnb fnbVar = fnb.a;
-        this.a = u36Var;
-        this.b = new kd6(fnb.b, u36Var.d());
+    public ld6(Context context, PointF pointF, int i, zc6 zc6Var, float f, int i2) {
+        super(context, pointF);
+        ad6 ad6Var = new ad6(context, f);
+        this.s0 = ad6Var;
+        ad6Var.setMaxWidth(i2);
+        this.w0 = zc6Var;
+        ad6Var.b(i, zc6Var, false);
+        m();
+        this.u0 = 3;
+        ad6Var.c(3, this.t0);
+        addView(ad6Var, l3f.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
-    @Override // u36
-    public final void b(k40 k40Var, Object obj) {
-        Map map = (Map) obj;
-        map.getClass();
-        map.size();
-        kd6 kd6Var = this.b;
-        k40 a = k40Var.a(kd6Var);
-        Map map2 = (Map) obj;
-        map2.getClass();
-        int i = 0;
-        for (Map.Entry entry : map2.entrySet()) {
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            int i2 = i + 1;
-            a.i(kd6Var, i, fnb.a, key);
-            i += 2;
-            a.i(kd6Var, i2, this.a, value);
+    @Override // h74
+    public final g74 a() {
+        return new kd6(this, getContext());
+    }
+
+    public int getColor() {
+        return this.t0;
+    }
+
+    @Override // h74
+    public float getMaxScale() {
+        return 1.5f;
+    }
+
+    public int getNextType() {
+        int i = this.u0 + 1;
+        return i == 4 ? !this.v0 ? 1 : 0 : i;
+    }
+
+    @Override // h74
+    public df9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new df9();
         }
-        a.l(kd6Var);
+        float scaleX = viewGroup.getScaleX();
+        float M = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float M2 = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float e = ss9.e(M, 2.0f, getPositionX(), scaleX);
+        return new df9(e, ss9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
     }
 
-    @Override // u36
-    public final Object c(awf awfVar) {
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        int size = linkedHashMap.size() << 1;
-        awf a = awfVar.a(d());
-        while (true) {
-            int b = a.b(d());
-            if (b == -1) {
-                a.o(d());
-                return linkedHashMap;
-            }
-            int i = b + size;
-            LinkedHashMap linkedHashMap2 = linkedHashMap;
-            fnb fnbVar = fnb.a;
-            kd6 kd6Var = this.b;
-            Object k = a.k(kd6Var, i, fnbVar, null);
-            int b2 = a.b(kd6Var);
-            if (b2 == i + 1) {
-                boolean containsKey = linkedHashMap2.containsKey(k);
-                u36 u36Var = this.a;
-                linkedHashMap2.put(k, (!containsKey || (u36Var.d().e() instanceof lv8)) ? a.k(kd6Var, b2, u36Var, null) : a.k(kd6Var, b2, u36Var, or6.a(linkedHashMap2, k)));
-            } else {
-                kja.j(o40.i(i, b2, "Value must follow key in a map, index for key: ", ", returned index for value: "));
-            }
-        }
+    @Override // h74
+    public float getStickyPaddingBottom() {
+        return this.s0.h;
     }
 
-    @Override // u36
-    public final pha d() {
-        return this.b;
+    @Override // h74
+    public float getStickyPaddingLeft() {
+        return this.s0.f;
+    }
+
+    @Override // h74
+    public float getStickyPaddingRight() {
+        return this.s0.f;
+    }
+
+    @Override // h74
+    public float getStickyPaddingTop() {
+        return this.s0.h;
+    }
+
+    public int getType() {
+        return this.u0;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public void setColor(int i) {
+        this.v0 = true;
+        this.t0 = i;
+    }
+
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
+    }
+
+    public void setType(int i) {
+        this.u0 = i;
+        this.s0.c(i, this.t0);
     }
 }

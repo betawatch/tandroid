@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class b84 implements Runnable, Comparable, es3 {
     private volatile Object _heap;
@@ -11,17 +11,17 @@ public abstract class b84 implements Runnable, Comparable, es3 {
         this.a = j;
     }
 
-    public final n1c b() {
+    public final p1c b() {
         Object obj = this._heap;
-        if (obj instanceof n1c) {
-            return (n1c) obj;
+        if (obj instanceof p1c) {
+            return (p1c) obj;
         }
         return null;
     }
 
     public final int c(long j, c84 c84Var, d84 d84Var) {
         synchronized (this) {
-            if (this._heap == vod.a) {
+            if (this._heap == xod.a) {
                 return 2;
             }
             synchronized (c84Var) {
@@ -64,10 +64,10 @@ public abstract class b84 implements Runnable, Comparable, es3 {
     }
 
     public final void d(c84 c84Var) {
-        if (this._heap != vod.a) {
+        if (this._heap != xod.a) {
             this._heap = c84Var;
         } else {
-            hi6.j("Failed requirement.");
+            ji6.j("Failed requirement.");
         }
     }
 
@@ -75,15 +75,15 @@ public abstract class b84 implements Runnable, Comparable, es3 {
     public final void dispose() {
         synchronized (this) {
             Object obj = this._heap;
-            zk9 zk9Var = vod.a;
-            if (obj == zk9Var) {
+            bl9 bl9Var = xod.a;
+            if (obj == bl9Var) {
                 return;
             }
             c84 c84Var = obj instanceof c84 ? (c84) obj : null;
             if (c84Var != null) {
                 c84Var.c(this);
             }
-            this._heap = zk9Var;
+            this._heap = bl9Var;
         }
     }
 

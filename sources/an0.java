@@ -17,9 +17,9 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class an0 extends Drawable implements xxb {
+public final class an0 extends Drawable implements zxb {
     public final Paint E;
     public int F;
     public boolean G;
@@ -48,7 +48,7 @@ public final class an0 extends Drawable implements xxb {
         this.s = paint2;
         ko koVar = new ko(this, (byte) 1);
         this.E = new Paint(1);
-        this.H = sv7.d4;
+        this.H = uv7.d4;
         this.b = rm0Var;
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
         paint2.setFilterBitmap(true);
@@ -58,7 +58,7 @@ public final class an0 extends Drawable implements xxb {
 
     public static LinearGradient a(int i, boolean z) {
         int alpha = Color.alpha(i);
-        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{hp2.o(i, 0), hp2.o(i, (alpha * 96) / sv7.H4), hp2.o(i, (alpha * sv7.F2) / sv7.H4), hp2.o(i, (alpha * sv7.H3) / sv7.H4)}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{hp2.o(i, 0), hp2.o(i, (alpha * 96) / sv7.d4), hp2.o(i, (alpha * sv7.F2) / sv7.d4), hp2.o(i, (alpha * sv7.H3) / sv7.d4), hp2.o(i, (alpha * sv7.d4) / sv7.d4)}, (float[]) null, Shader.TileMode.CLAMP);
+        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{hp2.o(i, 0), hp2.o(i, (alpha * 96) / uv7.H4), hp2.o(i, (alpha * uv7.F2) / uv7.H4), hp2.o(i, (alpha * uv7.H3) / uv7.H4)}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{hp2.o(i, 0), hp2.o(i, (alpha * 96) / uv7.d4), hp2.o(i, (alpha * uv7.F2) / uv7.d4), hp2.o(i, (alpha * uv7.H3) / uv7.d4), hp2.o(i, (alpha * uv7.d4) / uv7.d4)}, (float[]) null, Shader.TileMode.CLAMP);
     }
 
     public final void b(int i, boolean z) {
@@ -90,13 +90,13 @@ public final class an0 extends Drawable implements xxb {
             return;
         }
         rm0 rm0Var = this.b;
-        e55 w = rm0.w(rm0Var.r);
+        g55 w = rm0.w(rm0Var.r);
         if (!this.G) {
-            boolean z2 = w instanceof j55;
+            boolean z2 = w instanceof l55;
             Matrix matrix = this.c;
             Matrix matrix2 = this.e;
             if (z2) {
-                int i2 = ((j55) w).b;
+                int i2 = ((l55) w).b;
                 int i3 = this.F;
                 Paint paint = this.E;
                 if (i3 != i2 || this.f == null) {
@@ -113,9 +113,9 @@ public final class an0 extends Drawable implements xxb {
                 canvas.drawRect(bounds, paint);
                 return;
             }
-            if ((w instanceof i55) && (i = Build.VERSION.SDK_INT) >= 28) {
-                i55 i55Var = (i55) w;
-                Bitmap bitmap = i55Var.f;
+            if ((w instanceof k55) && (i = Build.VERSION.SDK_INT) >= 28) {
+                k55 k55Var = (k55) w;
+                Bitmap bitmap = k55Var.f;
                 if (bitmap != null) {
                     boolean z3 = true;
                     if (this.F != -16777216 || this.f == null) {
@@ -146,7 +146,7 @@ public final class an0 extends Drawable implements xxb {
                     matrix2.set(matrix);
                     matrix2.postTranslate(bounds.left, bounds.top + height);
                     this.f.setLocalMatrix(matrix2);
-                    Matrix b = i55Var.b();
+                    Matrix b = k55Var.b();
                     Matrix matrix3 = this.r;
                     matrix3.set(b);
                     matrix3.postTranslate(-rm0Var.d, -rm0Var.e);
@@ -187,7 +187,7 @@ public final class an0 extends Drawable implements xxb {
         this.H = i;
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         try {
             this.b.updateColors();
@@ -197,7 +197,7 @@ public final class an0 extends Drawable implements xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 

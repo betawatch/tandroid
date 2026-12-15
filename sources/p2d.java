@@ -1,21 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class p2d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t2d b;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class p2d extends ro3 {
-    public final /* synthetic */ q2d M;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p2d(q2d q2dVar, Context context) {
-        super(context);
-        this.M = q2dVar;
+    public /* synthetic */ p2d(t2d t2dVar, byte b) {
+        this.a = b;
+        this.b = t2dVar;
     }
 
-    @Override // ro3, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.M.y && super.onTouchEvent(motionEvent);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        t2d t2dVar = this.b;
+        switch (b) {
+            case 0:
+                t2dVar.i();
+                break;
+            default:
+                Runnable runnable = t2dVar.d0;
+                t2dVar.d0 = null;
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+        }
     }
 }

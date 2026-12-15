@@ -4,7 +4,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class kf4 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -44,15 +44,15 @@ public final /* synthetic */ class kf4 implements Runnable {
                 }
                 break;
             default:
-                cgb cgbVar = (cgb) this.e;
+                egb egbVar = (egb) this.e;
                 long j3 = this.b;
                 boolean z2 = this.c;
                 TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.f;
                 long j4 = this.d;
                 TLObject tLObject = (TLObject) this.h;
-                cgbVar.D.remove(Long.valueOf(j3));
+                egbVar.D.remove(Long.valueOf(j3));
                 if (!z2) {
-                    peerStories = cgbVar.x(j4);
+                    peerStories = egbVar.x(j4);
                 }
                 if (peerStories != null) {
                     byte b = 0;
@@ -62,24 +62,24 @@ public final /* synthetic */ class kf4 implements Runnable {
                             for (int i2 = 0; i2 < peerStories.stories.size(); i2++) {
                                 if (peerStories.stories.get(i2).id == tL_stories_stories.stories.get(i).id) {
                                     peerStories.stories.set(i2, tL_stories_stories.stories.get(i));
-                                    cgbVar.Y(j4, tL_stories_stories.stories.get(i));
+                                    egbVar.Y(j4, tL_stories_stories.stories.get(i));
                                 }
                             }
                         }
                         if (!z2) {
-                            ngb ngbVar = cgbVar.k;
-                            ngbVar.b.a.b(new mgb(ngbVar, peerStories, b));
+                            pgb pgbVar = egbVar.k;
+                            pgbVar.b.a.b(new ogb(pgbVar, peerStories, b));
                         }
                     }
-                    sv7.f(cgbVar.a).k(sv7.A5, new Object[0]);
+                    uv7.f(egbVar.a).k(uv7.A5, new Object[0]);
                     break;
                 }
                 break;
         }
     }
 
-    public /* synthetic */ kf4(cgb cgbVar, long j, boolean z, TL_stories.PeerStories peerStories, long j2, TLObject tLObject) {
-        this.e = cgbVar;
+    public /* synthetic */ kf4(egb egbVar, long j, boolean z, TL_stories.PeerStories peerStories, long j2, TLObject tLObject) {
+        this.e = egbVar;
         this.b = j;
         this.c = z;
         this.f = peerStories;

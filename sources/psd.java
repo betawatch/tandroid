@@ -1,71 +1,8 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Log;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class psd extends c4 {
-    public static final Parcelable.Creator<psd> CREATOR = new fpd((byte) 24);
-    public final iud a;
-    public final int b;
-    public final int c;
-    public final int d;
-
-    public psd(iud iudVar, int i, int i2, int i3) {
-        this.a = iudVar;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-    }
-
-    public final void b(ai1 ai1Var) {
-        iud iudVar = this.a;
-        int i = this.b;
-        if (i == 1) {
-            ai1Var.a(iudVar);
-            return;
-        }
-        if (i == 2) {
-            ai1Var.b(iudVar);
-            return;
-        }
-        if (i == 3) {
-            ai1Var.c(iudVar);
-        } else {
-            if (i == 4) {
-                ai1Var.d(iudVar);
-                return;
-            }
-            Log.w("ChannelEventParcelable", "Unknown type: " + i);
-        }
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        int i = this.b;
-        String num = i != 1 ? i != 2 ? i != 3 ? i != 4 ? Integer.toString(i) : "OUTPUT_CLOSED" : "INPUT_CLOSED" : "CHANNEL_CLOSED" : "CHANNEL_OPENED";
-        int i2 = this.c;
-        String num2 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? Integer.toString(i2) : "CLOSE_REASON_LOCAL_CLOSE" : "CLOSE_REASON_REMOTE_CLOSE" : "CLOSE_REASON_DISCONNECTED" : "CLOSE_REASON_NORMAL";
-        StringBuilder l = l4c.l("ChannelEventParcelable[, channel=", valueOf, ", type=", num, ", closeReason=");
-        l.append(num2);
-        l.append(", appErrorCode=");
-        l.append(this.d);
-        l.append("]");
-        return l.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.k(parcel, 2, this.a, i);
-        o9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        o9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        o9f.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        o9f.s(parcel, r);
-    }
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public abstract class psd {
+    public static final float[][] a = {new float[]{1.1f, 27.0f, 1.05f, 23.0f, 1.15f, 33.0f, 3.8f, 1.0f, -1.0f, 1.0f, 1.0f, 2.0f, 3.0f}, new float[]{0.83f, 27.0f, 0.79f, 23.0f, 0.86f, 33.0f, 3.8f, 1.0f, -1.0f, 0.6f, 1.0f, 2.0f, 3.0f}, new float[]{1.1f, 27.0f, 1.05f, 23.0f, 1.15f, 18.0f, 3.8f, 1.0f, -1.0f, 1.2f, 1.0f, 2.0f, 3.0f}, new float[]{0.83f, 13.0f, 0.79f, 11.0f, 0.86f, 16.0f, 3.8f, 1.0f, -1.0f, 0.6f, 1.0f, 1.0f, 1.5f}};
+    public static final float[] b = {20.0f, 10.0f, 17.5f, 6.0f, 85.0f, 55.0f, 26.0f, 50.0f, 40.0f, 5.0f, 7.0f, 9.0f, 33.0f, 46.0f, 24.0f, 0.0f, 30.0f, 45.0f, 67.0f, 15.0f, 70.0f, 139.0f, 100.0f, 61.0f, 193.0f, 4.0f, 2.0f, 100.0f, 55.0f, 0.3f, 100.0f, 30.0f, 1.5f, 2.5f, 0.0f, 1.0f, 1.3f, 200.0f, 0.7f, 207.0f, 0.0f, 0.0f, 3.5f, 0.0f, 1.5f, 2.5f, 34.0f, 27.0f, 360.0f, 780.0f, 1.1f, 920.0f, 1.0f, 10.0f};
 }

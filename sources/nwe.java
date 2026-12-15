@@ -1,25 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public enum nwe implements snd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    b(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    nwe(int i) {
-        this.a = i;
+public final class nwe extends zfe {
+    public final void c(gye gyeVar) {
+        b();
+        zwe.q((zwe) this.b, (zye) gyeVar.a());
     }
 
-    @Override // snd
-    public final int zza() {
-        return this.a;
+    public final void d(p6f p6fVar) {
+        b();
+        zwe.s((zwe) this.b, (x6f) p6fVar.a());
     }
 }

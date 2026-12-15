@@ -1,77 +1,88 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ry5 extends FrameLayout {
-    public final rm0 a;
-    private final Path b;
-    public final RectF c;
-    public float d;
-    public final /* synthetic */ ty5 e;
+public final /* synthetic */ class ry5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z03 b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ry5(ty5 ty5Var, Context context) {
-        super(context);
-        this.e = ty5Var;
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = -1.0f;
-        rm0 c = ty5Var.getBaseSimpleGlass().c.c(this, null, false);
-        c.q(s4e.l(ty5Var.getResourceProvider()));
-        c.r(bm.M(6.0f));
-        this.a = c;
-        setWillNotDraw(false);
-        addView(ty5Var.e, j3f.c(-1.0f, -1));
+    public /* synthetic */ ry5(z03 z03Var, String str, byte b) {
+        this.a = b;
+        this.b = z03Var;
+        this.c = str;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f = this.e.a.f;
-        if (f < 1.0f) {
-            return;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v0 */
+    /* JADX WARN: Type inference failed for: r5v1, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r5v2 */
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                Utilities.g.b(new ry5(this.b, this.c, b));
+                break;
+            default:
+                z03 z03Var = this.b;
+                String str = this.c;
+                sy5 sy5Var = (sy5) z03Var.c;
+                String lowerCase = str.trim().toLowerCase();
+                if (!lowerCase.isEmpty()) {
+                    ?? r5 = 0;
+                    String S0 = ki6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.isEmpty()) {
+                        S0 = null;
+                    }
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList = new ArrayList();
+                    ArrayList arrayList2 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < sy5Var.n.w.size()) {
+                        yx2 yx2Var = (yx2) sy5Var.n.w.get(i2);
+                        String lowerCase2 = by2.m(r5, yx2Var.i, yx2Var.j).toLowerCase();
+                        String S02 = ki6.D0().S0(lowerCase2, true, r5);
+                        if (lowerCase2.equals(S02)) {
+                            S02 = null;
+                        }
+                        int i3 = r5;
+                        int i4 = i3;
+                        while (true) {
+                            if (i3 < i) {
+                                String str2 = strArr[i3];
+                                if (lowerCase2.startsWith(str2) || ss9.s(" ", str2, lowerCase2) || (S02 != null && (S02.startsWith(str2) || ss9.s(" ", str2, S02)))) {
+                                    i4 = 1;
+                                }
+                                if (i4 != 0) {
+                                    arrayList2.add(bm.s0(yx2Var.i, yx2Var.j, str2));
+                                    arrayList.add(yx2Var);
+                                } else {
+                                    i3++;
+                                }
+                            }
+                        }
+                        i2++;
+                        r5 = 0;
+                    }
+                    bm.f3(new pj4(sy5Var, arrayList, arrayList2, (byte) 26));
+                    break;
+                } else {
+                    ArrayList arrayList3 = new ArrayList();
+                    ArrayList arrayList4 = new ArrayList();
+                    sy5Var.getClass();
+                    bm.f3(new pj4(sy5Var, arrayList3, arrayList4, (byte) 26));
+                    break;
+                }
+                break;
         }
-        float min = Math.min(1.0f, f / bm.M(44.0f));
-        float M = (1.0f - min) * bm.M(24.0f);
-        RectF rectF = this.c;
-        rectF.set(M, 0.0f, getWidth() - M, f);
-        float min2 = Math.min(f / 2.0f, bm.M(22.0f));
-        float abs = Math.abs(min2 - this.d);
-        rm0 rm0Var = this.a;
-        if (abs > 0.5f) {
-            this.d = min2;
-            rm0Var.s(min2);
-        }
-        int M2 = bm.M(6.0f);
-        rm0Var.setBounds(((int) rectF.left) - M2, ((int) rectF.top) - M2, ((int) rectF.right) + M2, ((int) rectF.bottom) + M2);
-        rm0Var.setAlpha((int) (min * 255.0f));
-        rm0Var.draw(canvas);
-        canvas.save();
-        this.b.rewind();
-        this.b.addRoundRect(rectF, min2, min2, Path.Direction.CW);
-        canvas.clipPath(this.b);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() <= this.e.a.f) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.e.x, TLObject.FLAG_30));
     }
 }

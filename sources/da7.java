@@ -14,7 +14,7 @@ import org.telegram.messenger.video.OldVideoPlayerRewinder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.NotificationsSettingsActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class da7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -33,54 +33,57 @@ public final /* synthetic */ class da7 implements Runnable {
         Object obj = this.b;
         switch (b) {
             case 0:
-                j58 j58Var = (j58) obj;
-                j58Var.z0 = true;
-                j58Var.s();
+                ((fa7) obj).setVisibility(8);
                 return;
             case 1:
-                ((xb7) ((ia7) obj).T).n.f();
+                l58 l58Var = (l58) obj;
+                l58Var.z0 = true;
+                l58Var.s();
                 return;
             case 2:
-                ((gc7) obj).a();
+                ((zb7) ((ka7) obj).T).n.f();
                 return;
             case 3:
-                bm.H3(((pd7) obj).l1);
+                ((ic7) obj).a();
                 return;
             case 4:
-                ((oo1) obj).run();
+                bm.H3(((rd7) obj).l1);
                 return;
             case 5:
-                qfb qfbVar = ((qj7) obj).E;
-                if (qfbVar != null) {
-                    qfbVar.p(3, true);
-                    return;
-                }
+                ((oo1) obj).run();
                 return;
             case 6:
-                ((ah2) obj).a(null);
-                return;
-            case 7:
-                ((ao7) obj).invalidateSelf();
-                return;
-            case 8:
-                tkb tkbVar = (tkb) obj;
-                if (tkbVar.J) {
-                    tkbVar.J = false;
-                    tkbVar.invalidate();
+                sfb sfbVar = ((sj7) obj).E;
+                if (sfbVar != null) {
+                    sfbVar.p(3, true);
                     return;
                 }
                 return;
+            case 7:
+                ((ah2) obj).a(null);
+                return;
+            case 8:
+                ((co7) obj).invalidateSelf();
+                return;
             case 9:
-                ((MusicPlayerService) obj).stopSelf();
+                vkb vkbVar = (vkb) obj;
+                if (vkbVar.J) {
+                    vkbVar.J = false;
+                    vkbVar.invalidate();
+                    return;
+                }
                 return;
             case 10:
-                ((hq7) obj).invalidateSelf();
+                ((MusicPlayerService) obj).stopSelf();
                 return;
             case 11:
-                xr7 xr7Var = (xr7) obj;
-                fd3 fd3Var = (fd3) xr7Var.a.get();
+                ((jq7) obj).invalidateSelf();
+                return;
+            case 12:
+                zr7 zr7Var = (zr7) obj;
+                fd3 fd3Var = (fd3) zr7Var.a.get();
                 if (fd3Var != null) {
-                    int h = xr7Var.c.h();
+                    int h = zr7Var.c.h();
                     gd3 gd3Var = fd3Var.a;
                     synchronized (gd3Var) {
                         int i = gd3Var.n;
@@ -92,15 +95,15 @@ public final /* synthetic */ class da7 implements Runnable {
                                 }
                                 if (gd3Var.o == null) {
                                     Context context = gd3Var.a;
-                                    String str = pmc.a;
+                                    String str = smc.a;
                                     if (context != null && (telephonyManager = (TelephonyManager) context.getSystemService("phone")) != null) {
                                         String networkCountryIso = telephonyManager.getNetworkCountryIso();
                                         if (!TextUtils.isEmpty(networkCountryIso)) {
-                                            d = r2e.d(networkCountryIso);
+                                            d = t2e.d(networkCountryIso);
                                             gd3Var.o = d;
                                         }
                                     }
-                                    d = r2e.d(Locale.getDefault().getCountry());
+                                    d = t2e.d(Locale.getDefault().getCountry());
                                     gd3Var.o = d;
                                 }
                                 gd3Var.l = gd3Var.c(h);
@@ -111,11 +114,11 @@ public final /* synthetic */ class da7 implements Runnable {
                                 gd3Var.i = 0L;
                                 gd3Var.k = 0L;
                                 gd3Var.j = 0L;
-                                xwa xwaVar = gd3Var.f;
-                                xwaVar.a.clear();
-                                xwaVar.c = -1;
-                                xwaVar.d = 0;
-                                xwaVar.e = 0;
+                                zwa zwaVar = gd3Var.f;
+                                zwaVar.a.clear();
+                                zwaVar.c = -1;
+                                zwaVar.d = 0;
+                                zwaVar.e = 0;
                                 return;
                             }
                             return;
@@ -124,39 +127,39 @@ public final /* synthetic */ class da7 implements Runnable {
                     }
                 }
                 return;
-            case 12:
-                bm.H3(((fs7) ((pd3) obj).b).F1);
-                return;
             case 13:
-                ((lt7) obj).requestLayout();
+                bm.H3(((hs7) ((pd3) obj).b).F1);
                 return;
             case 14:
-                ((ViewGroup) obj).setVisibility(8);
+                ((nt7) obj).requestLayout();
                 return;
             case 15:
-                ((jt7) obj).k.setVisibility(4);
+                ((ViewGroup) obj).setVisibility(8);
                 return;
             case 16:
-                ((bm3) obj).jumpDrawablesToCurrentState();
+                ((lt7) obj).k.setVisibility(4);
                 return;
             case 17:
-                tt7 tt7Var = (tt7) obj;
-                tt7Var.y = null;
-                tt7Var.g0(true);
+                ((bm3) obj).jumpDrawablesToCurrentState();
                 return;
             case 18:
-                ((yt7) obj).a(Boolean.FALSE);
+                vt7 vt7Var = (vt7) obj;
+                vt7Var.y = null;
+                vt7Var.g0(true);
                 return;
             case 19:
-                ((gd6) obj).setLoading(null);
+                ((au7) obj).a(Boolean.FALSE);
                 return;
             case 20:
-                ((tu7) obj).c();
+                ((id6) obj).setLoading(null);
                 return;
             case 21:
-                ((tv0) obj).a("");
+                ((vu7) obj).c();
                 return;
             case 22:
+                ((tv0) obj).a("");
+                return;
+            case 23:
                 try {
                     a.b.getContentResolver().call(Uri.parse("content://com.huawei.android.launcher.settings/badge/"), "change_badge", (String) null, (Bundle) obj);
                     return;
@@ -164,30 +167,25 @@ public final /* synthetic */ class da7 implements Runnable {
                     cg4.g(e, true);
                     return;
                 }
-            case 23:
+            case 24:
                 ((NotificationsSettingsActivity) obj).B0();
                 return;
-            case 24:
-                sv7.f(((ey7) obj).a).k(45, new Object[0]);
-                return;
             case 25:
-                ((ea2) obj).Y();
+                uv7.f(((gy7) obj).a).k(45, new Object[0]);
                 return;
             case 26:
-                ((OldVideoPlayerRewinder) obj).lambda$incrementRewindCount$0();
+                ((ea2) obj).Y();
                 return;
             case 27:
-                ((z18) obj).run();
+                ((OldVideoPlayerRewinder) obj).lambda$incrementRewindCount$0();
                 return;
             case 28:
-                EditTextBoldCursor editTextBoldCursor = ((c28) obj).j1;
-                editTextBoldCursor.requestFocus();
-                bm.H3(editTextBoldCursor);
+                ((b28) obj).run();
                 return;
             default:
-                j28 j28Var = (j28) obj;
-                j28Var.a.h3.O(true);
-                j28Var.b0(true);
+                EditTextBoldCursor editTextBoldCursor = ((e28) obj).j1;
+                editTextBoldCursor.requestFocus();
+                bm.H3(editTextBoldCursor);
                 return;
         }
     }

@@ -6,25 +6,25 @@ import java.io.IOException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class fh4 implements dm2 {
     public final File a;
-    public final tha b;
-    public final xx5 c;
+    public final vha b;
+    public final zx5 c;
     public final bh4 d;
     public final AtomicBoolean e;
-    public final kq7 f;
+    public final mq7 f;
 
-    public fh4(File file, tha thaVar, xx5 xx5Var, bh4 bh4Var) {
-        thaVar.getClass();
-        xx5Var.getClass();
+    public fh4(File file, vha vhaVar, zx5 zx5Var, bh4 bh4Var) {
+        vhaVar.getClass();
+        zx5Var.getClass();
         this.a = file;
-        this.b = thaVar;
-        this.c = xx5Var;
+        this.b = vhaVar;
+        this.c = zx5Var;
         this.d = bh4Var;
         this.e = new AtomicBoolean(false);
-        this.f = new kq7();
+        this.f = new mq7();
     }
 
     /* JADX WARN: Can't wrap try/catch for region: R(11:0|1|(2:3|(7:5|6|(1:(3:9|10|11)(2:42|43))(2:44|(7:46|47|48|49|50|51|(1:53)(1:54))(2:58|59))|12|13|14|(2:(1:17)|18)(2:20|21)))|60|6|(0)(0)|12|13|14|(0)(0)|(2:(0)|(1:40))) */
@@ -56,9 +56,9 @@ public final class fh4 implements dm2 {
                 Object obj = dh4Var.d;
                 i = dh4Var.f;
                 if (i != 0) {
-                    c9f.b(obj);
+                    e9f.b(obj);
                     if (this.e.get()) {
-                        trb.b("StorageConnection has already been disposed.");
+                        vrb.b("StorageConnection has already been disposed.");
                         return null;
                     }
                     e = this.f.e();
@@ -94,14 +94,14 @@ public final class fh4 implements dm2 {
                     }
                 } else {
                     if (i != 1) {
-                        trb.b("call to 'resume' before 'invoke' with coroutine");
+                        vrb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                     z = dh4Var.c;
                     mg4Var = dh4Var.b;
                     fh4Var = dh4Var.a;
                     try {
-                        c9f.b(obj);
+                        e9f.b(obj);
                     } catch (Throwable th4) {
                         e = z;
                         this = fh4Var;
@@ -110,7 +110,7 @@ public final class fh4 implements dm2 {
                             mg4Var.close();
                             throw th;
                         } catch (Throwable th5) {
-                            wve.a(th, th5);
+                            yve.a(th, th5);
                             throw th;
                         }
                     }
@@ -160,8 +160,8 @@ public final class fh4 implements dm2 {
         int i;
         m03 m03Var;
         File file;
-        iq7 iq7Var;
-        hw4 hw4Var;
+        kq7 kq7Var;
+        jw4 jw4Var;
         qh4 qh4Var;
         Throwable th;
         qh4 qh4Var2;
@@ -180,9 +180,9 @@ public final class fh4 implements dm2 {
                                 i = eh4Var.h;
                                 m03Var = m03.a;
                                 if (i != 0) {
-                                    c9f.b(obj);
+                                    e9f.b(obj);
                                     if (this.e.get()) {
-                                        trb.b("StorageConnection has already been disposed.");
+                                        vrb.b("StorageConnection has already been disposed.");
                                         return null;
                                     }
                                     File file3 = this.a;
@@ -196,26 +196,26 @@ public final class fh4 implements dm2 {
                                     }
                                     eh4Var.a = this;
                                     eh4Var.b = ib3Var;
-                                    kq7 kq7Var = this.f;
-                                    eh4Var.c = kq7Var;
+                                    mq7 mq7Var = this.f;
+                                    eh4Var.c = mq7Var;
                                     eh4Var.h = 1;
-                                    if (kq7Var.d(eh4Var) != m03Var) {
-                                        iq7Var = kq7Var;
-                                        hw4Var = ib3Var;
+                                    if (mq7Var.d(eh4Var) != m03Var) {
+                                        kq7Var = mq7Var;
+                                        jw4Var = ib3Var;
                                     }
                                     return m03Var;
                                 }
                                 if (i != 1) {
                                     if (i != 2) {
-                                        trb.b("call to 'resume' before 'invoke' with coroutine");
+                                        vrb.b("call to 'resume' before 'invoke' with coroutine");
                                         return null;
                                     }
                                     qh4Var2 = eh4Var.d;
                                     file2 = (File) eh4Var.c;
-                                    iq7Var = (iq7) eh4Var.b;
+                                    kq7Var = (kq7) eh4Var.b;
                                     fh4Var = eh4Var.a;
                                     try {
-                                        c9f.b(obj);
+                                        e9f.b(obj);
                                         try {
                                             qh4Var2.close();
                                             th = null;
@@ -231,35 +231,35 @@ public final class fh4 implements dm2 {
                                                 throw new IOException("Unable to rename " + file2 + " to " + fh4Var.a + ". This likely means that there are multiple instances of DataStore for this file. Ensure that you are only creating a single instance of datastore for this file.");
                                             }
                                         }
-                                        ((kq7) iq7Var).f(null);
-                                        return ojc.a;
+                                        ((mq7) kq7Var).f(null);
+                                        return qjc.a;
                                     } catch (Throwable th3) {
                                         th = th3;
                                         try {
                                             qh4Var2.close();
                                         } catch (Throwable th4) {
-                                            wve.a(th, th4);
+                                            yve.a(th, th4);
                                         }
                                         throw th;
                                     }
                                 }
-                                iq7 iq7Var2 = (iq7) eh4Var.c;
-                                hw4 hw4Var2 = (hw4) eh4Var.b;
+                                kq7 kq7Var2 = (kq7) eh4Var.c;
+                                jw4 jw4Var2 = (jw4) eh4Var.b;
                                 fh4 fh4Var2 = eh4Var.a;
-                                c9f.b(obj);
-                                iq7Var = iq7Var2;
+                                e9f.b(obj);
+                                kq7Var = kq7Var2;
                                 this = fh4Var2;
-                                hw4Var = hw4Var2;
+                                jw4Var = jw4Var2;
                                 file = new File(this.a.getAbsolutePath() + ".tmp");
-                                tha thaVar = this.b;
-                                thaVar.getClass();
-                                qh4Var = new qh4(file, thaVar);
+                                vha vhaVar = this.b;
+                                vhaVar.getClass();
+                                qh4Var = new qh4(file, vhaVar);
                                 eh4Var.a = this;
-                                eh4Var.b = iq7Var;
+                                eh4Var.b = kq7Var;
                                 eh4Var.c = file;
                                 eh4Var.d = qh4Var;
                                 eh4Var.h = 2;
-                                if (hw4Var.invoke(qh4Var, eh4Var) != m03Var) {
+                                if (jw4Var.invoke(qh4Var, eh4Var) != m03Var) {
                                     fh4Var = this;
                                     file2 = file;
                                     qh4Var2 = qh4Var;
@@ -272,11 +272,11 @@ public final class fh4 implements dm2 {
                             }
                         }
                         eh4Var.a = this;
-                        eh4Var.b = iq7Var;
+                        eh4Var.b = kq7Var;
                         eh4Var.c = file;
                         eh4Var.d = qh4Var;
                         eh4Var.h = 2;
-                        if (hw4Var.invoke(qh4Var, eh4Var) != m03Var) {
+                        if (jw4Var.invoke(qh4Var, eh4Var) != m03Var) {
                         }
                         return m03Var;
                     } catch (Throwable th5) {
@@ -285,9 +285,9 @@ public final class fh4 implements dm2 {
                         qh4Var2.close();
                         throw th;
                     }
-                    tha thaVar2 = this.b;
-                    thaVar2.getClass();
-                    qh4Var = new qh4(file, thaVar2);
+                    vha vhaVar2 = this.b;
+                    vhaVar2.getClass();
+                    qh4Var = new qh4(file, vhaVar2);
                 } catch (IOException e) {
                     e = e;
                     if (file.exists()) {
@@ -297,7 +297,7 @@ public final class fh4 implements dm2 {
                 }
                 file = new File(this.a.getAbsolutePath() + ".tmp");
             } catch (Throwable th6) {
-                ((kq7) iq7Var).f(null);
+                ((mq7) kq7Var).f(null);
                 throw th6;
             }
             if (i != 0) {

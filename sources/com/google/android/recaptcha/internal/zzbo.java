@@ -3,23 +3,23 @@ package com.google.android.recaptcha.internal;
 import com.google.android.play.core.integrity.StandardIntegrityManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class zzbo {
     public fs2 zza;
-    private final x86 zzb;
+    private final z86 zzb;
     private zzbp zzc;
-    private final x86 zzd;
+    private final z86 zzd;
     private long zze;
-    private final iq7 zzf;
+    private final kq7 zzf;
     private boolean zzg;
 
     public zzbo(long j) {
         int i = zzby.zza;
-        this.zzb = k3f.b(zzbk.zza);
+        this.zzb = m3f.b(zzbk.zza);
         this.zzc = zzbp.zza;
-        this.zzd = k3f.b(zzbl.zza);
-        this.zzf = new kq7();
+        this.zzd = m3f.b(zzbl.zza);
+        this.zzf = new mq7();
     }
 
     public static final /* synthetic */ zzcr zzb(zzbo zzboVar) {
@@ -44,13 +44,13 @@ public final class zzbo {
                 i = zzbcVar.zzc;
                 if (i == 0) {
                     if (i == 1) {
-                        c9f.b(obj);
+                        e9f.b(obj);
                         return obj;
                     }
-                    trb.b("call to 'resume' before 'invoke' with coroutine");
+                    vrb.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                c9f.b(obj);
+                e9f.b(obj);
                 ng3 zza = zzdf.zza(((StandardIntegrityManager) this.zzd.getValue()).prepareIntegrityToken(StandardIntegrityManager.PrepareIntegrityTokenRequest.builder().setCloudProjectNumber(this.zze).build()));
                 zzbcVar.zzc = 1;
                 Object await = zza.await(zzbcVar);
@@ -95,7 +95,7 @@ public final class zzbo {
                 i = zzbgVar.zzc;
                 m03 m03Var = m03.a;
                 if (i != 0) {
-                    c9f.b(obj);
+                    e9f.b(obj);
                     fs2 zzf = zzf();
                     zzbgVar.zzd = str;
                     zzbgVar.zzc = 1;
@@ -103,14 +103,14 @@ public final class zzbo {
                 } else {
                     if (i != 1) {
                         if (i == 2) {
-                            c9f.b(obj);
+                            e9f.b(obj);
                             return ((StandardIntegrityManager.StandardIntegrityToken) obj).token();
                         }
-                        trb.b("call to 'resume' before 'invoke' with coroutine");
+                        vrb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                     str = zzbgVar.zzd;
-                    c9f.b(obj);
+                    e9f.b(obj);
                 }
                 ng3 zza = zzdf.zza(((StandardIntegrityManager.StandardIntegrityTokenProvider) obj).request(StandardIntegrityManager.StandardIntegrityTokenRequest.builder().setRequestHash(str).build()));
                 zzbgVar.zzd = null;

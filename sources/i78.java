@@ -1,41 +1,49 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i78 implements Runnable {
+public final class i78 implements ActionMode.Callback {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ u78 b;
 
-    public /* synthetic */ i78(u78 u78Var, byte b) {
-        this.a = b;
-        this.b = u78Var;
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        byte b = this.a;
+        return false;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
         byte b = this.a;
-        u78 u78Var = this.b;
-        switch (b) {
-            case 0:
-                EditTextBoldCursor editTextBoldCursor = u78Var.r;
-                if (!u78Var.Q && u78Var.isAttachedToWindow() && u78Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    bm.H3(editTextBoldCursor);
-                    break;
-                }
-                break;
-            default:
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(u78Var.b0, 0.0f);
-                u78Var.T = ofFloat;
-                ofFloat.addUpdateListener(new j78(u78Var, (byte) 0));
-                ofFloat.addListener(new c48(u78Var, (byte) 2));
-                ofFloat.setDuration(420L);
-                ofFloat.setInterpolator(f73.h);
-                ofFloat.start();
-                break;
-        }
+        return false;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        return false;
+    }
+
+    private final void a(ActionMode actionMode) {
+    }
+
+    private final void b(ActionMode actionMode) {
+    }
+
+    private final void c(ActionMode actionMode) {
+    }
+
+    private final void d(ActionMode actionMode) {
+    }
+
+    private final void e(ActionMode actionMode) {
     }
 }

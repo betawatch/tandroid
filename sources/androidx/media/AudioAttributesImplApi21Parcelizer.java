@@ -2,19 +2,19 @@ package androidx.media;
 
 import android.media.AudioAttributes;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class AudioAttributesImplApi21Parcelizer {
-    public static AudioAttributesImplApi21 read(ioc iocVar) {
+    public static AudioAttributesImplApi21 read(loc locVar) {
         AudioAttributesImplApi21 audioAttributesImplApi21 = new AudioAttributesImplApi21();
-        audioAttributesImplApi21.a = (AudioAttributes) iocVar.g(audioAttributesImplApi21.a, 1);
-        audioAttributesImplApi21.b = iocVar.f(audioAttributesImplApi21.b, 2);
+        audioAttributesImplApi21.a = (AudioAttributes) locVar.g(audioAttributesImplApi21.a, 1);
+        audioAttributesImplApi21.b = locVar.f(audioAttributesImplApi21.b, 2);
         return audioAttributesImplApi21;
     }
 
-    public static void write(AudioAttributesImplApi21 audioAttributesImplApi21, ioc iocVar) {
-        iocVar.getClass();
-        iocVar.k(audioAttributesImplApi21.a, 1);
-        iocVar.j(audioAttributesImplApi21.b, 2);
+    public static void write(AudioAttributesImplApi21 audioAttributesImplApi21, loc locVar) {
+        locVar.getClass();
+        locVar.k(audioAttributesImplApi21.a, 1);
+        locVar.j(audioAttributesImplApi21.b, 2);
     }
 }

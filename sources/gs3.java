@@ -2,7 +2,7 @@
 
 import javax.security.auth.x500.X500Principal;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class gs3 {
     public final String a;
@@ -26,7 +26,7 @@ public final class gs3 {
         int i5 = this.b;
         String str = this.a;
         if (i4 >= i5) {
-            trb.b(o40.j("Malformed DN: ", str));
+            vrb.b(o40.j("Malformed DN: ", str));
             return 0;
         }
         char[] cArr = this.g;
@@ -37,7 +37,7 @@ public final class gs3 {
             i2 = c - 'W';
         } else {
             if (c < 'A' || c > 'F') {
-                trb.b(o40.j("Malformed DN: ", str));
+                vrb.b(o40.j("Malformed DN: ", str));
                 return 0;
             }
             i2 = c - '7';
@@ -49,7 +49,7 @@ public final class gs3 {
             i3 = c2 - 'W';
         } else {
             if (c2 < 'A' || c2 > 'F') {
-                trb.b(o40.j("Malformed DN: ", str));
+                vrb.b(o40.j("Malformed DN: ", str));
                 return 0;
             }
             i3 = c2 - '7';
@@ -63,7 +63,7 @@ public final class gs3 {
         this.c = i2;
         int i3 = this.b;
         if (i2 == i3) {
-            h95.q(this.a, "Unexpected end of DN: ");
+            j95.q(this.a, "Unexpected end of DN: ");
             return (char) 0;
         }
         char c = this.g[i2];
@@ -71,10 +71,10 @@ public final class gs3 {
             switch (c) {
                 default:
                     switch (c) {
-                        case sv7.v0 /* 59 */:
-                        case sv7.w0 /* 60 */:
-                        case sv7.x0 /* 61 */:
-                        case sv7.y0 /* 62 */:
+                        case uv7.v0 /* 59 */:
+                        case uv7.w0 /* 60 */:
+                        case uv7.x0 /* 61 */:
+                        case uv7.y0 /* 62 */:
                             break;
                         default:
                             int a = a(i2);
@@ -104,7 +104,7 @@ public final class gs3 {
                                     this.c = i7;
                                     int a2 = a(i7);
                                     this.c++;
-                                    if ((a2 & sv7.V2) != 128) {
+                                    if ((a2 & uv7.V2) != 128) {
                                         return '?';
                                     }
                                     a = (a << 6) + (a2 & 63);
@@ -150,7 +150,7 @@ public final class gs3 {
         }
         String str = this.a;
         if (i3 >= i2) {
-            trb.b(o40.j("Unexpected end of DN: ", str));
+            vrb.b(o40.j("Unexpected end of DN: ", str));
             return null;
         }
         this.e = i3;
@@ -163,7 +163,7 @@ public final class gs3 {
                 this.c = i3 + 1;
             }
             if (this.g[i3] != '=' || i3 == i2) {
-                trb.b(o40.j("Unexpected end of DN: ", str));
+                vrb.b(o40.j("Unexpected end of DN: ", str));
                 return null;
             }
         }

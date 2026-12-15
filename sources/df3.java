@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class df3 implements rpb {
+public final /* synthetic */ class df3 implements tpb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -11,16 +11,16 @@ public final /* synthetic */ class df3 implements rpb {
         this.b = obj;
     }
 
-    @Override // rpb
+    @Override // tpb
     public final Object get() {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
                 try {
-                    return (z57) ((Class) obj).getConstructor(null).newInstance(null);
+                    return (b67) ((Class) obj).getConstructor(null).newInstance(null);
                 } catch (Exception e) {
-                    kja.l(e);
+                    mja.l(e);
                     return null;
                 }
             case 1:
@@ -30,7 +30,7 @@ public final /* synthetic */ class df3 implements rpb {
             case 3:
                 return (kf3) obj;
             default:
-                return (m0a) obj;
+                return (o0a) obj;
         }
     }
 }

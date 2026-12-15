@@ -2,18 +2,18 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class qb1 extends ei0 {
     public final nc3 K;
-    public final t68 L;
+    public final v68 L;
     public n94 M;
     public long N;
 
     public qb1() {
         super(6);
         this.K = new nc3(1, 0);
-        this.L = new t68();
+        this.L = new v68();
     }
 
     @Override // ei0
@@ -33,18 +33,18 @@ public final class qb1 extends ei0 {
             if (this.M != null && !z) {
                 nc3Var.e();
                 ByteBuffer byteBuffer = nc3Var.c;
-                String str = pmc.a;
+                String str = smc.a;
                 if (byteBuffer.remaining() != 16) {
                     fArr = null;
                 } else {
                     byte[] array = byteBuffer.array();
                     int limit = byteBuffer.limit();
-                    t68 t68Var = this.L;
-                    t68Var.L(limit, array);
-                    t68Var.N(byteBuffer.arrayOffset() + 4);
+                    v68 v68Var = this.L;
+                    v68Var.L(limit, array);
+                    v68Var.N(byteBuffer.arrayOffset() + 4);
                     float[] fArr2 = new float[3];
                     for (int i = 0; i < 3; i++) {
-                        fArr2[i] = Float.intBitsToFloat(t68Var.o());
+                        fArr2[i] = Float.intBitsToFloat(v68Var.o());
                     }
                     fArr = fArr2;
                 }
@@ -55,7 +55,7 @@ public final class qb1 extends ei0 {
         }
     }
 
-    @Override // ei0, gp8
+    @Override // ei0, ip8
     public final void d(int i, Object obj) {
         if (i == 8) {
             this.M = (n94) obj;

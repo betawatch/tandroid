@@ -6,11 +6,11 @@ import android.graphics.RectF;
 import android.text.SpannableString;
 import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class l61 extends ReplacementSpan {
-    public final ayb a;
-    public final vub c;
+    public final cyb a;
+    public final xub c;
     public final Runnable d;
     public e61 e;
     public Integer f;
@@ -18,15 +18,15 @@ public final class l61 extends ReplacementSpan {
     public final Paint b = new Paint(1);
     public float h = 0.15f;
 
-    public l61(String str, Runnable runnable, ayb aybVar) {
-        this.a = aybVar;
+    public l61(String str, Runnable runnable, cyb cybVar) {
+        this.a = cybVar;
         this.d = runnable;
-        this.c = new vub(str, 12.0f, null);
+        this.c = new xub(str, 12.0f, null);
     }
 
-    public static SpannableString b(String str, Runnable runnable, ayb aybVar, Integer num) {
+    public static SpannableString b(String str, Runnable runnable, cyb cybVar, Integer num) {
         SpannableString spannableString = new SpannableString("btn");
-        l61 l61Var = new l61(str, runnable, aybVar);
+        l61 l61Var = new l61(str, runnable, cybVar);
         spannableString.setSpan(l61Var, 0, spannableString.length(), 33);
         l61Var.f = num;
         return spannableString;
@@ -49,8 +49,8 @@ public final class l61 extends ReplacementSpan {
         canvas.save();
         canvas.scale(a, a, rectF.centerX(), rectF.centerY());
         Integer num = this.f;
-        int intValue = num != null ? num.intValue() : eyb.u0(eyb.xi, this.a);
-        int p1 = eyb.p1(this.h, intValue);
+        int intValue = num != null ? num.intValue() : gyb.u0(gyb.xi, this.a);
+        int p1 = gyb.p1(this.h, intValue);
         Paint paint2 = this.b;
         paint2.setColor(p1);
         canvas.drawRoundRect(rectF, f4, f4, paint2);

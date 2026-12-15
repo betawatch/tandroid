@@ -16,9 +16,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class d64 implements vw4 {
+public final class d64 implements xw4 {
     public static HashMap E;
     public static final String[] e = {"/dev/socket/genyd", "/dev/socket/baseband_genyd"};
     public static final String[] f = {"goldfish"};
@@ -86,7 +86,7 @@ public final class d64 implements vw4 {
 
     public static d64 k(Context context) {
         if (context == null) {
-            hi6.j("Context must not be null.");
+            ji6.j("Context must not be null.");
             return null;
         }
         d64 d64Var = y;
@@ -123,9 +123,9 @@ public final class d64 implements vw4 {
         if (i2 < 0 || i2 >= arrayList.size()) {
             return false;
         }
-        bb7 bb7Var = (bb7) arrayList.get(i2);
-        if (bb7Var.U == bc2.a) {
-            return !z ? sparseArray.get(bb7Var.f1(), null) == null : sparseArray.get(bb7Var.f1(), null) != null;
+        db7 db7Var = (db7) arrayList.get(i2);
+        if (db7Var.U == bc2.a) {
+            return !z ? sparseArray.get(db7Var.f1(), null) == null : sparseArray.get(db7Var.f1(), null) != null;
         }
         return false;
     }
@@ -228,11 +228,11 @@ public final class d64 implements vw4 {
         if (ll4Var != null) {
             ll4Var.run();
         }
-        c85 c85Var = (c85) this.d;
-        if (c85Var == null || this.b) {
+        e85 e85Var = (e85) this.d;
+        if (e85Var == null || this.b) {
             return;
         }
-        c85Var.run();
+        e85Var.run();
     }
 
     public final void g() {
@@ -280,7 +280,7 @@ public final class d64 implements vw4 {
             if (z2) {
                 return z2;
             }
-            boolean a = ood.a();
+            boolean a = qod.a();
             this.b = a;
             return a;
         } catch (Exception unused) {
@@ -325,7 +325,7 @@ public final class d64 implements vw4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void j(float f2, float f3, int i, boolean z) {
-        fh9 M;
+        hh9 M;
         gw1 gw1Var = (gw1) this.d;
         ArrayList arrayList = gw1Var.M6;
         SparseArray[] sparseArrayArr = gw1Var.o6;
@@ -336,15 +336,15 @@ public final class d64 implements vw4 {
         if (i2 < 0 || i2 >= arrayList.size()) {
             return;
         }
-        bb7 bb7Var = (bb7) arrayList.get(i2);
+        db7 db7Var = (db7) arrayList.get(i2);
         if (z) {
-            if (sparseArrayArr[0].indexOfKey(bb7Var.f1()) >= 0 || sparseArrayArr[1].indexOfKey(bb7Var.f1()) >= 0) {
+            if (sparseArrayArr[0].indexOfKey(db7Var.f1()) >= 0 || sparseArrayArr[1].indexOfKey(db7Var.f1()) >= 0) {
                 return;
             }
-        } else if (sparseArrayArr[0].indexOfKey(bb7Var.f1()) < 0 && sparseArrayArr[1].indexOfKey(bb7Var.f1()) < 0) {
+        } else if (sparseArrayArr[0].indexOfKey(db7Var.f1()) < 0 && sparseArrayArr[1].indexOfKey(db7Var.f1()) < 0) {
             return;
         }
-        if (bb7Var.U == bc2.a) {
+        if (db7Var.U == bc2.a) {
             if (z) {
                 if (sparseArrayArr[1].size() + sparseArrayArr[0].size() >= 100) {
                     this.a = true;
@@ -356,7 +356,7 @@ public final class d64 implements vw4 {
                             return;
                         }
                     }
-                    gw1Var.C4(bb7Var, false, true);
+                    gw1Var.C4(db7Var, false, true);
                     gw1Var.Jc();
                     gw1Var.Hd(false);
                 }
@@ -365,27 +365,27 @@ public final class d64 implements vw4 {
             M = gw1Var.A0.M(i);
             if (M != null) {
             }
-            gw1Var.C4(bb7Var, false, true);
+            gw1Var.C4(db7Var, false, true);
             gw1Var.Jc();
             gw1Var.Hd(false);
         }
     }
 
-    @Override // vw4
+    @Override // xw4
     public final void onSuccess(Object obj) {
-        c37 c37Var = (c37) obj;
-        e47 e47Var = ((v47) this.d).j;
-        s47 s47Var = new s47(this, c37Var, this.a, this.b, (b37) this.c, (byte) 0);
-        e47Var.getClass();
-        s47Var.run();
+        e37 e37Var = (e37) obj;
+        g47 g47Var = ((x47) this.d).j;
+        u47 u47Var = new u47(this, e37Var, this.a, this.b, (d37) this.c, (byte) 0);
+        g47Var.getClass();
+        u47Var.run();
     }
 
-    public d64(ll4 ll4Var, c85 c85Var) {
+    public d64(ll4 ll4Var, e85 e85Var) {
         this.c = ll4Var;
-        this.d = c85Var;
+        this.d = e85Var;
     }
 
-    @Override // vw4
+    @Override // xw4
     public final void l(Throwable th) {
     }
 }

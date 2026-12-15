@@ -8,7 +8,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class td2 {
     public final boolean a;
@@ -21,9 +21,9 @@ public final class td2 {
     public StaticLayout h;
     public boolean i;
     public int j;
-    public xv9 k;
+    public zv9 k;
     public int l;
-    public oh6 m;
+    public qh6 m;
     public boolean n;
     public final float[] o;
     public final /* synthetic */ yd2 p;
@@ -32,7 +32,7 @@ public final class td2 {
         this.p = yd2Var;
         ImageReceiver imageReceiver = new ImageReceiver(yd2Var);
         this.b = imageReceiver;
-        this.c = new ad0((ayb) null);
+        this.c = new ad0((cyb) null);
         this.d = new RectF();
         this.e = new e61(yd2Var);
         this.o = new float[8];
@@ -53,7 +53,7 @@ public final class td2 {
         if (Y2 != null) {
             int M2 = bm.M(4.0f) + yd2.M1(Y2);
             M -= M2;
-            this.j = qs9.v(6.0f, M2, this.j);
+            this.j = ss9.v(6.0f, M2, this.j);
         }
         int i2 = 0;
         boolean z = tLObject != null && (!(tLObject instanceof TLRPC.User) ? !(tLObject instanceof TLRPC.Chat) || (chatPhoto = ((TLRPC.Chat) tLObject).photo) == null || chatPhoto.photo_small == null : (userProfilePhoto = ((TLRPC.User) tLObject).photo) == null || userProfilePhoto.photo_small == null);
@@ -65,7 +65,7 @@ public final class td2 {
             ad0Var.o(tLObject);
             imageReceiver.U(tLObject, ad0Var, null);
             M -= bm.M(21.0f);
-            this.j = qs9.v(21.0f, this.f == null ? bm.M(6.0f) : 0, this.j);
+            this.j = ss9.v(21.0f, this.f == null ? bm.M(6.0f) : 0, this.j);
         } else {
             imageReceiver.f();
         }

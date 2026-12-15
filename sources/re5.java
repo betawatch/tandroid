@@ -1,36 +1,42 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class re5 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ de b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ Object d;
+public final class re5 extends a {
+    public final /* synthetic */ rj2 I1;
+    public final /* synthetic */ xf5 J1;
 
-    public /* synthetic */ re5(Object obj, de deVar, EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = deVar;
-        this.c = editTextBoldCursor;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public re5(xf5 xf5Var, LaunchActivity launchActivity, rj2 rj2Var) {
+        super(launchActivity, null);
+        this.J1 = xf5Var;
+        this.I1 = rj2Var;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        de deVar = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((xe5) obj).b.f1(null, deVar, editTextBoldCursor, true);
-                break;
-            default:
-                ((se5) obj).n1.b.f1(null, deVar, editTextBoldCursor, true);
-                break;
+    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
+            canvas.save();
+            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - bm.M(1.0f));
+            int alpha = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
+            rj2 rj2Var = this.I1;
+            rj2Var.f = alpha;
+            rj2Var.draw(canvas);
+            canvas.restore();
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.J1.b.invalidate();
         }
     }
 }

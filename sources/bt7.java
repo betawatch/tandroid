@@ -1,29 +1,21 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class bt7 extends gk4 {
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onInterceptTouchEvent(motionEvent);
+public final /* synthetic */ class bt7 implements dnc {
+    public final /* synthetic */ pt7 a;
+    public final /* synthetic */ boolean b;
+
+    public /* synthetic */ bt7(pt7 pt7Var, boolean z) {
+        this.a = pt7Var;
+        this.b = z;
     }
 
-    @Override // gk4, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int paddingRight = getPaddingRight() + getPaddingLeft() + (bm.M(11.5f) << 1);
-        int i3 = 0;
-        int i4 = 0;
-        while (i3 < getTabsCount()) {
-            i4 = qs9.v(24.0f, ((i3 < 0 || i3 >= getTabsCount()) ? null : (ck4) this.h.get(i3)).a(false), i4);
-            i3++;
-        }
-        int round = getTabsCount() > 0 ? Math.round((i4 * 0.25f) / getTabsCount()) : 0;
-        setExtraTabWidth(round);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * round) + i4 + paddingRight, TLObject.FLAG_30), i2);
+    @Override // dnc
+    public final Object a(Object obj) {
+        boolean z = this.b;
+        return this.a.k1((Context) obj, z);
     }
 }

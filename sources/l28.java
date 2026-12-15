@@ -1,119 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import java.util.Calendar;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class l28 extends e {
-    public final CharSequence a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public da7 f;
-    public h28 h;
-    public yjc n;
-    public boolean r;
+public final class l28 {
+    public int a;
+    public int b;
 
-    public l28(CharSequence charSequence, ArrayList arrayList, int i, int i2, int i3) {
-        super(null);
-        this.a = charSequence;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.r = !arrayList.isEmpty();
+    public l28(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    public final boolean a0() {
-        ArrayList arrayList = this.b;
-        return arrayList.size() == 1 && ((i28) arrayList.get(0)).a == 0 && ((i28) arrayList.get(0)).b == 1439;
-    }
-
-    public final boolean b0() {
-        ArrayList arrayList = this.b;
-        if (arrayList.size() >= this.e) {
-            return false;
-        }
-        return arrayList.isEmpty() || a0() || ((i28) o40.h(1, arrayList)).b < Math.min(1438, this.d + (-2));
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(this.a);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new oy5(this, (byte) 15));
-        FrameLayout frameLayout = new FrameLayout(context);
-        yjc yjcVar = new yjc(this, new hy4(this, (byte) 26), new us6(this, (byte) 24), null);
-        this.n = yjcVar;
-        yjcVar.y1();
-        this.n.setSectionsDrawBackground(true);
-        frameLayout.addView(this.n, j3f.c(-1.0f, -1));
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final eg9 getListViewForSimpleGlass() {
-        return this.n;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyHidden() {
-        h28 h28Var = this.h;
-        if (h28Var != null) {
-            h28Var.run();
-        }
-        super.onBecomeFullyHidden();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.r) {
-            return;
-        }
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        arrayList.clear();
-        da7 da7Var = this.f;
-        if (da7Var != null) {
-            da7Var.run();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        super.onThemeColorsChanged();
-        try {
-            if (this.n != null) {
-                for (int i = 0; i < this.n.getChildCount(); i++) {
-                    View childAt = this.n.getChildAt(i);
-                    if ((childAt instanceof cvb) && ((cvb) childAt).b == -1) {
-                        gzb.h(this.r ? eyb.Z5 : eyb.Y5, null, childAt);
+    public static String a(int i) {
+        int i2 = i % 60;
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
+        ki6 D0 = ki6.D0();
+        if (D0.c == null) {
+            synchronized (D0) {
+                if (D0.c == null) {
+                    Locale locale = D0.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
                     }
+                    String language = locale.getLanguage();
+                    if (language == null) {
+                        language = "en";
+                    }
+                    String lowerCase = language.toLowerCase();
+                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
+                        locale = Locale.US;
+                    }
+                    boolean z = ki6.c0;
+                    D0.c = ki6.k(z ? "HH:mm" : "h:mm a", z ? "HH:mm" : "h:mm a", locale);
                 }
             }
-        } catch (Exception e) {
-            cg4.g(e, true);
         }
+        String format = D0.c.format(calendar.getTime());
+        return i > 1440 ? ki6.a0(null, null, 2131752723, format) : format;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final String toString() {
+        return a(this.a) + " - " + a(this.b);
     }
 }

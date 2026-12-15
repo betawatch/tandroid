@@ -2,25 +2,25 @@
 
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class gj2 extends w16 {
+public final class gj2 extends y16 {
     public final jc1 e;
 
     public gj2(jc1 jc1Var) {
         this.e = jc1Var;
     }
 
-    @Override // w16
+    @Override // y16
     public final boolean k() {
         return true;
     }
 
-    @Override // w16
+    @Override // y16
     public final void l(Throwable th) {
         Unsafe unsafe;
         Unsafe unsafe2;
-        g26 j = j();
+        i26 j = j();
         jc1 jc1Var = this.e;
         Throwable p = jc1Var.p(j);
         if (jc1Var.w()) {
@@ -28,14 +28,14 @@ public final class gj2 extends w16 {
             long j2 = yr3.n;
             loop0: while (true) {
                 Object objectVolatile = cy.a.getObjectVolatile(yr3Var, j2);
-                zk9 zk9Var = xhc.b;
-                if (ey5.a(objectVolatile, zk9Var)) {
+                bl9 bl9Var = zhc.b;
+                if (gy5.a(objectVolatile, bl9Var)) {
                     do {
                         unsafe = cy.a;
-                        if (unsafe.compareAndSwapObject(yr3Var, yr3.n, zk9Var, p)) {
+                        if (unsafe.compareAndSwapObject(yr3Var, yr3.n, bl9Var, p)) {
                             return;
                         }
-                    } while (unsafe.getObjectVolatile(yr3Var, j2) == zk9Var);
+                    } while (unsafe.getObjectVolatile(yr3Var, j2) == bl9Var);
                 } else {
                     if (objectVolatile instanceof Throwable) {
                         return;

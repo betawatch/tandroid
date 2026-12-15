@@ -8,11 +8,11 @@ import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public class ax3 extends FrameLayout implements xxb {
+public class ax3 extends FrameLayout implements zxb {
     public boolean E;
-    public final ayb a;
+    public final cyb a;
     public int b;
     public boolean c;
     public final zw3 d;
@@ -26,7 +26,7 @@ public class ax3 extends FrameLayout implements xxb {
     public int x;
     public final io y;
 
-    public ax3(Context context, String str, boolean z, boolean z2, int i, ayb aybVar) {
+    public ax3(Context context, String str, boolean z, boolean z2, int i, cyb cybVar) {
         super(context);
         this.h = -1;
         this.w = new fm(this);
@@ -37,13 +37,13 @@ public class ax3 extends FrameLayout implements xxb {
         ioVar.w(bm.M(15.33f));
         ioVar.b = 5;
         this.e = i;
-        zw3 zw3Var = new zw3(this, context, aybVar, i, aybVar, z2);
+        zw3 zw3Var = new zw3(this, context, cybVar, i, cybVar, z2);
         this.d = zw3Var;
         ioVar.setCallback(zw3Var);
         zw3Var.setTextSize(1, 17.0f);
-        gzb.D(zw3Var, eyb.B6, aybVar);
-        int i2 = eyb.A6;
-        gzb.X(zw3Var, i2, aybVar);
+        izb.D(zw3Var, gyb.B6, cybVar);
+        int i2 = gyb.A6;
+        izb.X(zw3Var, i2, cybVar);
         zw3Var.setBackground(null);
         if (z) {
             zw3Var.setMaxLines(5);
@@ -53,19 +53,19 @@ public class ax3 extends FrameLayout implements xxb {
             zw3Var.setSingleLine(true);
         }
         zw3Var.setPadding(bm.M(21.0f), bm.M(15.0f), bm.M((i > 0 ? 42 : 0) + 21), bm.M(15.0f));
-        zw3Var.setGravity((ii6.a0 ? 5 : 3) | 48);
+        zw3Var.setGravity((ki6.a0 ? 5 : 3) | 48);
         zw3Var.setInputType((z ? 131072 : 0) | 573441);
         zw3Var.setRawInputType((z ? 131072 : 0) | 573441);
         zw3Var.setHint(str);
-        this.a = aybVar;
-        int u0 = eyb.u0(i2, aybVar);
+        this.a = cybVar;
+        int u0 = gyb.u0(i2, cybVar);
         this.b = u0;
         zw3Var.setCursorColor(u0);
         zw3Var.setCursorSize(bm.M(19.0f));
         zw3Var.setCursorWidth(1.5f);
         zw3Var.addTextChangedListener(new aj(this, i, z));
         zw3Var.setOnFocusChangeListener(new ow3(this, b));
-        addView(zw3Var, j3f.e(-1, -1, 48));
+        addView(zw3Var, l3f.e(-1, -1, 48));
         c();
     }
 
@@ -91,7 +91,7 @@ public class ax3 extends FrameLayout implements xxb {
     public TLRPC.TL_textWithEntities getTextWithEntities() {
         TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
         CharSequence[] charSequenceArr = {getText()};
-        tL_textWithEntities.entities = qy6.d0(glc.t0).Y(charSequenceArr, true, true);
+        tL_textWithEntities.entities = sy6.d0(ilc.t0).Y(charSequenceArr, true, true);
         tL_textWithEntities.text = charSequenceArr[0].toString();
         return tL_textWithEntities;
     }
@@ -100,7 +100,7 @@ public class ax3 extends FrameLayout implements xxb {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.E) {
-            canvas.drawLine(ii6.a0 ? 0.0f : bm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ii6.a0 ? bm.M(22.0f) : 0), getMeasuredHeight() - 1, eyb.h0);
+            canvas.drawLine(ki6.a0 ? 0.0f : bm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? bm.M(22.0f) : 0), getMeasuredHeight() - 1, gyb.h0);
         }
     }
 
@@ -127,19 +127,19 @@ public class ax3 extends FrameLayout implements xxb {
 
     public void setText(TLRPC.TL_textWithEntities tL_textWithEntities) {
         this.c = true;
-        CharSequence h0 = bb7.h0(tL_textWithEntities, false);
+        CharSequence h0 = db7.h0(tL_textWithEntities, false);
         zw3 zw3Var = this.d;
         zw3Var.setText(h0);
         zw3Var.setSelection(zw3Var.getText().length());
         this.c = false;
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         zw3 zw3Var = this.d;
         if (zw3Var != null) {
             try {
-                int u0 = eyb.u0(eyb.A6, this.a);
+                int u0 = gyb.u0(gyb.A6, this.a);
                 if (u0 != this.b) {
                     this.b = u0;
                     zw3Var.setCursorColor(u0);
@@ -153,7 +153,7 @@ public class ax3 extends FrameLayout implements xxb {
     public void a(boolean z) {
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 

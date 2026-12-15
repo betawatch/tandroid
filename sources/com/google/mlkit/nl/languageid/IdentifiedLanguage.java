@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -37,18 +37,18 @@ public final class IdentifiedLanguage {
     }
 
     public final String toString() {
-        byd bydVar = new byd("IdentifiedLanguage", (byte) 7);
-        byd bydVar2 = new byd((byte) 1);
-        ((byd) bydVar.d).d = bydVar2;
-        bydVar.d = bydVar2;
-        bydVar2.c = this.a;
-        bydVar2.b = "languageTag";
+        dyd dydVar = new dyd("IdentifiedLanguage", (byte) 7);
+        dyd dydVar2 = new dyd((byte) 1);
+        ((dyd) dydVar.d).d = dydVar2;
+        dydVar.d = dydVar2;
+        dydVar2.c = this.a;
+        dydVar2.b = "languageTag";
         String valueOf = String.valueOf(this.b);
-        nwd nwdVar = new nwd((byte) 1);
-        ((byd) bydVar.d).d = nwdVar;
-        bydVar.d = nwdVar;
-        nwdVar.c = valueOf;
-        nwdVar.b = "confidence";
-        return bydVar.toString();
+        pwd pwdVar = new pwd((byte) 1);
+        ((dyd) dydVar.d).d = pwdVar;
+        dydVar.d = pwdVar;
+        pwdVar.c = valueOf;
+        pwdVar.b = "confidence";
+        return dydVar.toString();
     }
 }

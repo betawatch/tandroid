@@ -4,16 +4,16 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class z61 implements Iterable, Serializable {
-    public static final z61 c = new z61(zx5.b);
+    public static final z61 c = new z61(by5.b);
     public static final y61 d;
     public int a = 0;
     public final byte[] b;
 
     static {
-        d = rk.a() ? new wtf((byte) 14) : new glf((byte) 14);
+        d = rk.a() ? new ytf((byte) 14) : new ilf((byte) 14);
     }
 
     public z61(byte[] bArr) {
@@ -60,11 +60,11 @@ public class z61 implements Iterable, Serializable {
             if (i == 0 || i2 == 0 || i == i2) {
                 int size = size();
                 if (size > z61Var.size()) {
-                    qqf.a(size, size());
+                    sqf.a(size, size());
                     return false;
                 }
                 if (size > z61Var.size()) {
-                    zad.e(z61Var.size(), qs9.l(size, "Ran off end of other: 0, ", ", "));
+                    bbd.e(z61Var.size(), ss9.l(size, "Ran off end of other: 0, ", ", "));
                     return false;
                 }
                 byte[] bArr = z61Var.b;
@@ -132,10 +132,10 @@ public class z61 implements Iterable, Serializable {
         String hexString = Integer.toHexString(System.identityHashCode(this));
         int size = size();
         if (size() <= 50) {
-            concat = jbf.a(this);
+            concat = lbf.a(this);
         } else {
             int i = i(0, 47, size());
-            concat = jbf.a(i == 0 ? c : new x61(this.b, l(), i)).concat("...");
+            concat = lbf.a(i == 0 ? c : new x61(this.b, l(), i)).concat("...");
         }
         StringBuilder sb = new StringBuilder("<ByteString@");
         sb.append(hexString);

@@ -1,55 +1,42 @@
 // default package
 
-import android.content.Intent;
+import android.text.Editable;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class mp9 implements x42 {
-    public final /* synthetic */ b32 a;
-    public final /* synthetic */ up9 b;
+public final /* synthetic */ class mp9 implements g62, i32 {
+    public final /* synthetic */ wp9 a;
+    public final /* synthetic */ b32 b;
 
-    public mp9(up9 up9Var, b32 b32Var) {
-        this.b = up9Var;
-        this.a = b32Var;
+    public /* synthetic */ mp9(wp9 wp9Var, b32 b32Var) {
+        this.a = wp9Var;
+        this.b = b32Var;
     }
 
-    @Override // x42
-    public final void A() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            cg4.g(e, true);
+    @Override // g62
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        b32 b32Var = this.b;
+        if (messageMedia == null || messageMedia.geo == null) {
+            b32Var.W(true);
+            return;
         }
+        TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
+        pageblockmap.geo = messageMedia.geo;
+        pageblockmap.zoom = 15;
+        pageblockmap.w = 600;
+        pageblockmap.h = 400;
+        this.a.Q.U1(pageblockmap);
+        b32Var.W(true);
     }
 
-    @Override // x42
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        boolean isEmpty = arrayList.isEmpty();
-        up9 up9Var = this.b;
-        if (!isEmpty) {
-            up9Var.Q.e2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            kr9 kr9Var = up9Var.Q;
-            bb7 bb7Var = (bb7) arrayList3.get(0);
-            kr9Var.getClass();
-            if (bb7Var != null && bb7Var.F0() != null) {
-                TLRPC.Document F0 = bb7Var.F0();
-                TLRPC.Message message = bb7Var.k;
-                kr9Var.f2(F0, message != null ? message.attachPath : null);
-            }
+    @Override // i32
+    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.Q.d2((db7) arrayList.get(0));
         }
-        this.a.W(true);
-    }
-
-    @Override // x42
-    public final void T() {
-    }
-
-    @Override // x42
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
+        this.b.W(true);
     }
 }

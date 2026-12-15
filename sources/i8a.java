@@ -1,34 +1,54 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class i8a extends h8a {
-    public final ArrayList j;
+public abstract class i8a extends du2 implements cv7 {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(i8a.class, "cleanedAndPointers$volatile");
+    public static final /* synthetic */ long f = cy.a.objectFieldOffset(i8a.class.getDeclaredField("cleanedAndPointers$volatile"));
+    private volatile /* synthetic */ int cleanedAndPointers$volatile;
+    public final long d;
 
-    public i8a(qb9 qb9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
-        super(qb9Var, j, j2, j3, j4, arrayList, j5, j6, j7);
-        this.j = arrayList2;
+    public i8a(long j, i8a i8aVar, int i) {
+        super(i8aVar);
+        this.d = j;
+        this.cleanedAndPointers$volatile = i << 16;
     }
 
-    @Override // m8a
-    public final m8a a() {
-        return new i8a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
+    @Override // du2
+    public final boolean d() {
+        return cy.a.getIntVolatile(this, f) == g() && c() != null;
     }
 
-    @Override // h8a
-    public final long e(long j) {
-        return this.j.size();
+    public final boolean f() {
+        return e.addAndGet(this, -65536) == g() && c() != null;
     }
 
-    @Override // h8a
-    public final qb9 i(uk9 uk9Var, long j) {
-        return (qb9) this.j.get((int) (j - this.d));
+    public abstract int g();
+
+    public abstract void h(int i, d03 d03Var);
+
+    public final void i() {
+        if (e.incrementAndGet(this) == g()) {
+            e();
+        }
     }
 
-    @Override // h8a
     public final boolean j() {
-        return true;
+        while (true) {
+            Unsafe unsafe = cy.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile == this.g() && this.c() != null) {
+                return false;
+            }
+            i8a i8aVar = this;
+            if (unsafe.compareAndSwapInt(i8aVar, j, intVolatile, intVolatile + 65536)) {
+                return true;
+            }
+            this = i8aVar;
+        }
     }
 }

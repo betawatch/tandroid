@@ -1,28 +1,30 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class tca extends gc9 {
-    public final /* synthetic */ uca M;
+public final class tca {
+    public final byte a;
+    public final TL_stories.StoryView b;
+    public final TL_stories.StoryReaction c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tca(int i, s83 s83Var, uca ucaVar, Context context) {
-        super(1, i, s83Var, context, false, true);
-        this.M = ucaVar;
+    public tca(TL_stories.StoryView storyView) {
+        this.a = (byte) 1;
+        this.b = storyView;
+        this.c = null;
     }
 
-    @Override // gc9
-    public final void b(long j) {
-        e Q = LaunchActivity.Q();
-        if (Q == null) {
-            return;
-        }
-        qmb createOverlayStoryViewer = Q.createOverlayStoryViewer();
-        createOverlayStoryViewer.getClass();
-        createOverlayStoryViewer.H(getContext(), j, kgb.a(this.M.d.r));
+    /* JADX WARN: Multi-variable type inference failed */
+    public tca(int i) {
+        this.a = i;
+        this.b = null;
+        this.c = null;
+    }
+
+    public tca(TL_stories.StoryReaction storyReaction) {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = storyReaction;
     }
 }

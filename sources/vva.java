@@ -1,16 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class vva extends tob {
-    public final /* synthetic */ zg3 c;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class vva extends to4 {
+    public final tva a;
+    public final uva b;
+    public float c = 1.0f;
 
-    public vva(zg3 zg3Var) {
-        this.c = zg3Var;
+    public vva(tva tvaVar, uva uvaVar) {
+        this.a = tvaVar;
+        this.b = uvaVar;
     }
 
-    @Override // pc3
-    public final void release() {
-        this.c.o(this);
+    @Override // to4
+    public final float a(Object obj) {
+        return this.a.get(obj) * this.c;
+    }
+
+    @Override // to4
+    public final void b(Object obj, float f) {
+        this.b.b(obj, f / this.c);
     }
 }

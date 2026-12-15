@@ -1,82 +1,80 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.util.Log;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import java.util.Set;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class xgd extends ihd {
-    public final /* synthetic */ byte b = 0;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class xgd implements jhd {
+    public final lhd a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xgd(ygd ygdVar, hhd hhdVar, mv2 mv2Var) {
-        super(hhdVar);
-        this.c = mv2Var;
-        this.d = ygdVar;
+    public xgd(lhd lhdVar) {
+        this.a = lhdVar;
     }
 
-    @Override // ihd
-    public final void a() {
-        gp5 cufVar;
-        byte b = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ((ygd) obj).c.f((mv2) obj2);
-                break;
-            default:
-                bhd bhdVar = (bhd) obj2;
-                uid uidVar = (uid) obj;
-                if (bhdVar.i(0)) {
-                    mv2 mv2Var = uidVar.b;
-                    if (!mv2Var.c()) {
-                        if (bhdVar.x && !mv2Var.b()) {
-                            bhdVar.e();
-                            bhdVar.b();
-                            break;
-                        } else {
-                            bhdVar.f(mv2Var);
-                            break;
-                        }
-                    } else {
-                        fjd fjdVar = uidVar.c;
-                        l7f.h(fjdVar);
-                        mv2 mv2Var2 = fjdVar.c;
-                        if (!mv2Var2.c()) {
-                            Log.wtf("GACConnecting", "Sign-in succeeded with resolve account failure: ".concat(String.valueOf(mv2Var2)), new Exception());
-                            bhdVar.f(mv2Var2);
-                            break;
-                        } else {
-                            bhdVar.E = true;
-                            IBinder iBinder = fjdVar.b;
-                            if (iBinder == null) {
-                                cufVar = null;
-                            } else {
-                                int i = f5.b;
-                                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-                                cufVar = queryLocalInterface instanceof gp5 ? (gp5) queryLocalInterface : new cuf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-                            }
-                            l7f.h(cufVar);
-                            bhdVar.F = cufVar;
-                            bhdVar.G = fjdVar.d;
-                            bhdVar.H = fjdVar.e;
-                            bhdVar.b();
-                            break;
-                        }
-                    }
-                }
-                break;
+    @Override // jhd
+    public final void J0(int i) {
+        lhd lhdVar = this.a;
+        lhdVar.h();
+        lhdVar.p.c(i);
+    }
+
+    @Override // jhd
+    public final boolean c1() {
+        lhd lhdVar = this.a;
+        lhdVar.o.getClass();
+        lhdVar.h();
+        return true;
+    }
+
+    @Override // jhd
+    public final th0 g(th0 th0Var) {
+        lhd lhdVar = this.a;
+        try {
+            ghd ghdVar = lhdVar.o;
+            x37 x37Var = ghdVar.N;
+            ((Set) x37Var.b).add(th0Var);
+            th0Var.g.set((eid) x37Var.c);
+            yo yoVar = th0Var.o;
+            b65 b65Var = (b65) ghdVar.F.get(yoVar);
+            n7f.i(b65Var, "Appropriate Api was not requested.");
+            if (!b65Var.q() && lhdVar.i.containsKey(yoVar)) {
+                th0Var.o(new Status(17, null, null, null));
+                return th0Var;
+            }
+            try {
+                th0Var.n(b65Var);
+            } catch (DeadObjectException e) {
+                th0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                throw e;
+            } catch (RemoteException e2) {
+                th0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+            return th0Var;
+        } catch (DeadObjectException unused) {
+            wgd wgdVar = new wgd(this, this);
+            ehd ehdVar = lhdVar.e;
+            ehdVar.sendMessage(ehdVar.obtainMessage(1, wgdVar));
+            return th0Var;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xgd(zgd zgdVar, bhd bhdVar, bhd bhdVar2, uid uidVar) {
-        super(bhdVar);
-        this.c = bhdVar2;
-        this.d = uidVar;
+    @Override // jhd
+    public final void a() {
+    }
+
+    @Override // jhd
+    public final void x1() {
+    }
+
+    @Override // jhd
+    public final void O(Bundle bundle) {
+    }
+
+    @Override // jhd
+    public final void h1(mv2 mv2Var, ap apVar, boolean z) {
     }
 }

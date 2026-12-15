@@ -10,9 +10,9 @@ import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public class o54 extends vg9 {
+public class o54 extends xg9 {
     public final byte a;
     public boolean b;
     public final /* synthetic */ p54 c;
@@ -23,15 +23,15 @@ public class o54 extends vg9 {
         this.a = i;
     }
 
-    @Override // vg9
+    @Override // xg9
     public void a(RecyclerView recyclerView, int i) {
         ObjectAnimator objectAnimator;
         d54 d54Var;
         int i2;
         final p54 p54Var = this.c;
         ObjectAnimator[] objectAnimatorArr = p54Var.S0;
-        bh9 bh9Var = recyclerView.getLayoutManager().e;
-        if (bh9Var != null && bh9Var.e) {
+        dh9 dh9Var = recyclerView.getLayoutManager().e;
+        if (dh9Var != null && dh9Var.e) {
             this.b = true;
             return;
         }
@@ -47,7 +47,7 @@ public class o54 extends vg9 {
                     d54Var = p54Var.W;
                 } else {
                     if (b != 2) {
-                        hi6.j(qs9.j(b, "Unexpected argument: "));
+                        ji6.j(ss9.j(b, "Unexpected argument: "));
                         return;
                     }
                     d54Var = p54Var.p0;
@@ -78,9 +78,9 @@ public class o54 extends vg9 {
                 float O = bm.O(b == 1 ? 36.0f : 48.0f);
                 float f = iArr[b] / (-O);
                 if (f <= 0.0f || f >= 1.0f) {
-                    eg9 w = p54Var.w(b);
+                    gg9 w = p54Var.w(b);
                     int M = bm.M(b == 1 ? 38.0f : 48.0f);
-                    fh9 M2 = w.M(0);
+                    hh9 M2 = w.M(0);
                     if (M2 != null) {
                         int bottom = M2.a.getBottom();
                         int i3 = iArr[b];
@@ -124,7 +124,7 @@ public class o54 extends vg9 {
         this.b = false;
     }
 
-    @Override // vg9
+    @Override // xg9
     public void b(RecyclerView recyclerView, int i, int i2) {
         p54 p54Var = this.c;
         byte b = this.a;

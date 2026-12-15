@@ -1,48 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class x3d extends hic {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class x3d implements vmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b4d b;
+    public final /* synthetic */ u11 c;
+    public final /* synthetic */ c d;
 
-    static {
-        hic.h(new x3d());
+    public /* synthetic */ x3d(b4d b4dVar, u11 u11Var, c cVar, byte b) {
+        this.a = b;
+        this.b = b4dVar;
+        this.c = u11Var;
+        this.d = cVar;
     }
 
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        y3d y3dVar = (y3d) view;
-        String charSequence = iicVar.m.toString();
-        long j = iicVar.C;
-        int i = iicVar.A;
-        boolean z2 = iicVar.r;
-        TextView textView = y3dVar.c;
-        TextView textView2 = y3dVar.b;
-        textView2.setText(t3d.b0(charSequence));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (j < 0) {
-            spannableStringBuilder.append((CharSequence) ii6.M0(2131748497, null));
-            spannableStringBuilder.setSpan(new rh6(bm.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
-        } else {
-            spannableStringBuilder.append((CharSequence) c.w(j, false));
+    @Override // vmc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        c cVar = this.d;
+        u11 u11Var = this.c;
+        b4d b4dVar = this.b;
+        switch (b) {
+            case 0:
+                b95 b95Var = (b95) obj;
+                String str = (String) obj2;
+                u11Var.c(false);
+                if (b95Var != null) {
+                    i4d i4dVar = new i4d();
+                    i4dVar.h = true;
+                    ArrayList arrayList = i4dVar.a;
+                    arrayList.clear();
+                    if (!b95Var.d()) {
+                        arrayList.addAll(b95Var.f());
+                    }
+                    i4dVar.b0();
+                    i4dVar.f = new kwc(b4dVar, cVar, (byte) 21);
+                    b4dVar.presentFragment(i4dVar);
+                    break;
+                } else {
+                    m41.b0(b4dVar).f0(str != null ? str : "NULL_ERROR", false);
+                    break;
+                }
+            default:
+                y85 y85Var = (y85) obj;
+                String str2 = (String) obj2;
+                u11Var.c(false);
+                if (y85Var != null) {
+                    if (!b4dVar.f) {
+                        b4dVar.e.add(y85Var);
+                        i4d i4dVar2 = new i4d();
+                        b95 b95Var2 = y85Var.b;
+                        ArrayList arrayList2 = i4dVar2.a;
+                        arrayList2.clear();
+                        if (!b95Var2.d()) {
+                            arrayList2.addAll(b95Var2.f());
+                        }
+                        i4dVar2.b0();
+                        i4dVar2.f = new f0d(b4dVar, cVar, y85Var, (byte) 9);
+                        b4dVar.presentFragment(i4dVar2);
+                        break;
+                    } else {
+                        y85Var.close();
+                        break;
+                    }
+                } else {
+                    m41.b0(b4dVar).f0(str2 != null ? str2 : "NULL_ERROR", false);
+                    break;
+                }
         }
-        if (i > 0) {
-            spannableStringBuilder = new SpannableStringBuilder(ii6.V(null, null, 2131742583, spannableStringBuilder, ii6.Q(i)));
-        }
-        textView.setText(spannableStringBuilder);
-        textView2.setAlpha(z2 ? 0.5f : 1.0f);
-        textView.setAlpha(z2 ? 0.5f : 1.0f);
-        y3dVar.d.setAlpha(z2 ? 0.5f : 1.0f);
-    }
-
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new y3d(context, aybVar);
     }
 }

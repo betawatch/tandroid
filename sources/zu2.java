@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract /* synthetic */ class zu2 {
     public static float A(float f, float f2, float f3, float f4) {
@@ -149,7 +149,7 @@ public abstract /* synthetic */ class zu2 {
 
     public static void p(float f, int i, int i2, TextView textView, String str) {
         textView.setTextSize(i, f);
-        textView.setText(ii6.M0(i2, str));
+        textView.setText(ki6.M0(i2, str));
     }
 
     public static void q(ym3 ym3Var, int i, ArrayList arrayList) {
@@ -161,8 +161,8 @@ public abstract /* synthetic */ class zu2 {
         textView.setTypeface(bm.o());
     }
 
-    public static void s(TextView textView, int i, ayb aybVar, int i2, float f) {
-        gzb.X(textView, i, aybVar);
+    public static void s(TextView textView, int i, cyb cybVar, int i2, float f) {
+        izb.X(textView, i, cybVar);
         textView.setTextSize(i2, f);
         textView.setTypeface(bm.o());
     }
@@ -171,11 +171,11 @@ public abstract /* synthetic */ class zu2 {
         if (obj == null) {
             return;
         }
-        pfc.e();
+        rfc.e();
     }
 
     public static void u(String str, int i, m41 m41Var, int i2, int i3) {
-        m41Var.Q(i2, i3, ii6.M0(i, str)).j();
+        m41Var.Q(i2, i3, ki6.M0(i, str)).j();
     }
 
     public static void v(StringBuilder sb, int i, String str, int i2, String str2) {

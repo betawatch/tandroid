@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dp1 implements smc {
+public final /* synthetic */ class dp1 implements vmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ gw1 b;
     public final /* synthetic */ String c;
@@ -15,7 +15,7 @@ public final /* synthetic */ class dp1 implements smc {
         this.d = xw0Var;
     }
 
-    @Override // smc
+    @Override // vmc
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         xw0 xw0Var = this.d;

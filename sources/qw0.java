@@ -8,7 +8,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class qw0 extends WebViewClient {
     public final /* synthetic */ WebView a;
@@ -40,9 +40,9 @@ public final class qw0 extends WebViewClient {
             zw0 zw0Var = uw0Var.R;
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zw0Var == null ? null : zw0Var.e, context);
             de deVar = alertDialog$Builder.a;
-            deVar.S = ii6.M0(2131752063, null);
-            deVar.U = bm.Q2(ii6.M0(2131752064, null), -1, 0, new ct0(this, (byte) 4), null);
-            alertDialog$Builder.j(ii6.M0(2131747473, null), null);
+            deVar.S = ki6.M0(2131752063, null);
+            deVar.U = bm.Q2(ki6.M0(2131752064, null), -1, 0, new ct0(this, (byte) 4), null);
+            alertDialog$Builder.j(ki6.M0(2131747473, null), null);
             deVar.setOnDismissListener(new o1(this, (byte) 8));
             alertDialog$Builder.o();
             return true;

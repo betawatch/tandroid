@@ -41,11 +41,11 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class fy0 extends Dialog implements ov7, mz0 {
+public final class fy0 extends Dialog implements qv7, mz0 {
     public static final HashSet b1 = new HashSet();
-    public static final tva c1;
+    public static final vva c1;
     public static int d1;
     public boolean A0;
     public Boolean B0;
@@ -55,7 +55,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
     public boolean E0;
     public final dy0 F;
     public gz0 F0;
-    public final ayb G;
+    public final cyb G;
     public boolean G0;
     public boolean H;
     public boolean H0;
@@ -68,13 +68,13 @@ public final class fy0 extends Dialog implements ov7, mz0 {
     public long L;
     public int L0;
     public int M;
-    public lyb M0;
+    public nyb M0;
     public long N;
     public Drawable N0;
     public String O;
     public final HashMap O0;
     public final Paint P;
-    public t06 P0;
+    public v06 P0;
     public final Paint Q;
     public uq0 Q0;
     public final Paint R;
@@ -102,7 +102,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
     public t7 b0;
     public float c;
     public gr0 c0;
-    public nza d;
+    public pza d;
     public boolean d0;
     public Boolean e;
     public boolean e0;
@@ -126,24 +126,24 @@ public final class fy0 extends Dialog implements ov7, mz0 {
     public final hz0 s;
     public final FrameLayout.LayoutParams s0;
     public boolean t0;
-    public final u78 u0;
+    public final w78 u0;
     public final ex0 v0;
     public final dz0 w;
     public int w0;
     public final wx0 x;
-    public kad x0;
+    public mad x0;
     public final FrameLayout.LayoutParams y;
     public boolean y0;
     public boolean z0;
 
     static {
-        tva tvaVar = new tva(new ao0((byte) 8), new ao0((byte) 9));
-        tvaVar.c = 100.0f;
-        c1 = tvaVar;
+        vva vvaVar = new vva(new ao0((byte) 8), new ao0((byte) 9));
+        vvaVar.c = 100.0f;
+        c1 = vvaVar;
         d1 = 0;
     }
 
-    public fy0(Context context, ayb aybVar) {
+    public fy0(Context context, cyb cybVar) {
         super(context, R.style.TransparentDialog);
         this.c = 0.0f;
         this.h = new Rect();
@@ -166,78 +166,78 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         this.R0 = false;
         this.V0 = true;
         this.a1 = false;
-        this.G = aybVar;
-        int v0 = eyb.v0(null, eyb.rj, false);
+        this.G = cybVar;
+        int v0 = gyb.v0(null, gyb.rj, false);
         this.b = v0;
         this.a = v0;
         wx0 wx0Var = new wx0(b, context, this);
         this.x = wx0Var;
         wx0Var.setAllowFullSizeSwipe(true);
         wx0Var.setShouldWaitWebViewScroll(true);
-        int i = eyb.X5;
-        xx0 xx0Var = new xx0(this, context, aybVar, eyb.u0(i, aybVar), (byte) 0);
+        int i = gyb.X5;
+        xx0 xx0Var = new xx0(this, context, cybVar, gyb.u0(i, cybVar), (byte) 0);
         this.E = xx0Var;
         xx0Var.setOnVerifiedAge(this.M0);
-        xx0Var.setDelegate(new ay0(this, context, aybVar));
+        xx0Var.setDelegate(new ay0(this, context, cybVar));
         paint.setStyle(Paint.Style.FILL_AND_STROKE);
         paint.setStrokeWidth(bm.M(4.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint2.setColor(TLObject.FLAG_30);
-        this.S = eyb.u0(i, aybVar);
-        int u0 = eyb.u0(eyb.U6, aybVar);
+        this.S = gyb.u0(i, cybVar);
+        int u0 = gyb.u0(gyb.U6, cybVar);
         this.T = u0;
         bm.r3(this, u0, false, null);
         ey0 ey0Var = new ey0(this, context);
         this.f = ey0Var;
         ey0Var.setDelegate(new gx0(this, b));
-        FrameLayout.LayoutParams e = j3f.e(-1, -1, 49);
+        FrameLayout.LayoutParams e = l3f.e(-1, -1, 49);
         this.y = e;
         ey0Var.addView(wx0Var, e);
-        by0 by0Var = new by0(this, getContext(), aybVar);
+        by0 by0Var = new by0(this, getContext(), cybVar);
         this.n0 = by0Var;
         by0Var.setOnButtonClickListener(new hx0(this, b));
         by0Var.setOnResizeListener(new ex0(this, (byte) 3));
-        ey0Var.addView(by0Var, j3f.e(-1, -2, 81));
+        ey0Var.addView(by0Var, l3f.e(-1, -2, 81));
         hr0 hr0Var = new hr0(getContext());
         this.o0 = hr0Var;
         hr0Var.setAlpha(0.0f);
         byte b3 = 8;
         hr0Var.setVisibility(8);
-        boolean z = !mj7.s1(this.I).n4.O1.f && hoa.o() >= 2;
+        boolean z = !oj7.s1(this.I).n4.O1.f && joa.o() >= 2;
         this.g0 = z;
         hr0Var.setParentRenderNode(z ? wx0Var.getRenderNode() : null);
-        ey0Var.addView(hr0Var, j3f.e(-1, -1, sv7.D1));
+        ey0Var.addView(hr0Var, l3f.e(-1, -1, uv7.D1));
         hr0Var.setOnCloseClickListener(new ex0(this, (byte) 4));
         hr0Var.setOnCollapseClickListener(new ex0(this, (byte) 5));
         hr0Var.setOnMenuClickListener(new ex0(this, (byte) 6));
         FrameLayout frameLayout = new FrameLayout(context);
         this.r0 = frameLayout;
-        FrameLayout.LayoutParams e2 = j3f.e(-1, sv7.d3, 55);
+        FrameLayout.LayoutParams e2 = l3f.e(-1, uv7.d3, 55);
         this.s0 = e2;
         ey0Var.addView(frameLayout, e2);
         this.a0 = getContext().getDrawable(R.drawable.header_shadow).mutate();
-        cy0 cy0Var = new cy0(context, aybVar);
+        cy0 cy0Var = new cy0(context, cybVar);
         this.Y = cy0Var;
         cy0Var.setBackgroundColor(0);
         cy0Var.setBackButtonImage(R.drawable.ic_close_white);
         F();
         cy0Var.setActionBarMenuOnItemClick(new px0(this, b2));
         cy0Var.setAlpha(0.0f);
-        FrameLayout.LayoutParams e3 = j3f.e(-1, -2, 49);
+        FrameLayout.LayoutParams e3 = l3f.e(-1, -2, 49);
         this.Z = e3;
         ey0Var.addView(cy0Var, e3);
-        dy0 dy0Var = new dy0(context, aybVar);
+        dy0 dy0Var = new dy0(context, cybVar);
         this.F = dy0Var;
-        ey0Var.addView(dy0Var, j3f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
+        ey0Var.addView(dy0Var, l3f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
         xx0Var.setWebViewProgressListener(new dx(this, b2));
-        wx0Var.addView(xx0Var, j3f.c(-1.0f, -1));
+        wx0Var.addView(xx0Var, l3f.c(-1.0f, -1));
         wx0Var.setScrollListener(new ex0(this, (byte) 7));
         wx0Var.setScrollEndListener(new ex0(this, b3));
         wx0Var.setDelegate(new fx0(this));
         wx0Var.setIsKeyboardVisible(new fx0(this));
-        u78 u78Var = new u78(context);
-        this.u0 = u78Var;
-        ey0Var.addView(u78Var, j3f.c(-1.0f, -1));
+        w78 w78Var = new w78(context);
+        this.u0 = w78Var;
+        ey0Var.addView(w78Var, l3f.c(-1.0f, -1));
         setContentView(ey0Var, new ViewGroup.LayoutParams(-1, -1));
         I();
         LaunchActivity launchActivity = LaunchActivity.I1;
@@ -254,7 +254,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
 
     public static void l(int i, long j, Runnable runnable) {
         TLRPC.TL_attachMenuBot tL_attachMenuBot;
-        ArrayList<TLRPC.TL_attachMenuBot> arrayList = qy6.d0(i).b.bots;
+        ArrayList<TLRPC.TL_attachMenuBot> arrayList = sy6.d0(i).b.bots;
         int size = arrayList.size();
         int i2 = 0;
         while (true) {
@@ -273,43 +273,43 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         if (tL_attachMenuBot == null) {
             return;
         }
-        String a0 = ii6.a0(null, null, 2131752977, tL_attachMenuBot.short_name);
+        String a0 = ki6.a0(null, null, 2131752977, tL_attachMenuBot.short_name);
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(LaunchActivity.Q().getContext());
-        String M0 = ii6.M0(2131752976, null);
+        String M0 = ki6.M0(2131752976, null);
         de deVar = alertDialog$Builder.a;
         deVar.S = M0;
         deVar.U = bm.V2(a0);
-        alertDialog$Builder.j(ii6.M0(2131747473, null), new ag(i, j, tL_attachMenuBot, runnable));
-        dt8.z(null, 2131752564, alertDialog$Builder, null);
+        alertDialog$Builder.j(ki6.M0(2131747473, null), new ag(i, j, tL_attachMenuBot, runnable));
+        ft8.z(null, 2131752564, alertDialog$Builder, null);
     }
 
-    public static JSONObject u(ayb aybVar, final boolean z) {
+    public static JSONObject u(cyb cybVar, final boolean z) {
         try {
             JSONObject jSONObject = new JSONObject();
-            final int s = eyb.s(-16777216, eyb.u0(eyb.b5, aybVar));
-            anc ancVar = new anc() { // from class: ix0
-                @Override // anc
+            final int s = gyb.s(-16777216, gyb.u0(gyb.b5, cybVar));
+            dnc dncVar = new dnc() { // from class: ix0
+                @Override // dnc
                 public final Object a(Object obj) {
-                    int s2 = eyb.s(s, ((Integer) obj).intValue());
+                    int s2 = gyb.s(s, ((Integer) obj).intValue());
                     return z ? String.format(Locale.US, "#%02X%02X%02X", Integer.valueOf(Color.red(s2)), Integer.valueOf(Color.green(s2)), Integer.valueOf(Color.blue(s2))) : Integer.valueOf(s2);
                 }
             };
-            jSONObject.put("bg_color", ancVar.a(Integer.valueOf(s)));
-            jSONObject.put("section_bg_color", ancVar.a(Integer.valueOf(eyb.u0(eyb.X5, aybVar))));
-            int i = eyb.U6;
-            jSONObject.put("secondary_bg_color", ancVar.a(Integer.valueOf(eyb.u0(i, aybVar))));
-            jSONObject.put("text_color", ancVar.a(Integer.valueOf(eyb.u0(eyb.A6, aybVar))));
-            jSONObject.put("hint_color", ancVar.a(Integer.valueOf(eyb.u0(eyb.B6, aybVar))));
-            jSONObject.put("link_color", ancVar.a(Integer.valueOf(eyb.u0(eyb.D6, aybVar))));
-            jSONObject.put("button_color", ancVar.a(Integer.valueOf(eyb.u0(eyb.xi, aybVar))));
-            jSONObject.put("button_text_color", ancVar.a(Integer.valueOf(eyb.u0(eyb.Bi, aybVar))));
-            jSONObject.put("header_bg_color", ancVar.a(Integer.valueOf(eyb.u0(eyb.m8, aybVar))));
-            jSONObject.put("accent_text_color", ancVar.a(Integer.valueOf(eyb.u0(eyb.k6, aybVar))));
-            jSONObject.put("section_header_text_color", ancVar.a(Integer.valueOf(eyb.u0(eyb.F6, aybVar))));
-            jSONObject.put("subtitle_text_color", ancVar.a(Integer.valueOf(eyb.u0(eyb.t6, aybVar))));
-            jSONObject.put("destructive_text_color", ancVar.a(Integer.valueOf(eyb.u0(eyb.j7, aybVar))));
-            jSONObject.put("section_separator_color", ancVar.a(Integer.valueOf(eyb.u0(eyb.X6, aybVar))));
-            jSONObject.put("bottom_bar_bg_color", ancVar.a(Integer.valueOf(eyb.u0(i, aybVar))));
+            jSONObject.put("bg_color", dncVar.a(Integer.valueOf(s)));
+            jSONObject.put("section_bg_color", dncVar.a(Integer.valueOf(gyb.u0(gyb.X5, cybVar))));
+            int i = gyb.U6;
+            jSONObject.put("secondary_bg_color", dncVar.a(Integer.valueOf(gyb.u0(i, cybVar))));
+            jSONObject.put("text_color", dncVar.a(Integer.valueOf(gyb.u0(gyb.A6, cybVar))));
+            jSONObject.put("hint_color", dncVar.a(Integer.valueOf(gyb.u0(gyb.B6, cybVar))));
+            jSONObject.put("link_color", dncVar.a(Integer.valueOf(gyb.u0(gyb.D6, cybVar))));
+            jSONObject.put("button_color", dncVar.a(Integer.valueOf(gyb.u0(gyb.xi, cybVar))));
+            jSONObject.put("button_text_color", dncVar.a(Integer.valueOf(gyb.u0(gyb.Bi, cybVar))));
+            jSONObject.put("header_bg_color", dncVar.a(Integer.valueOf(gyb.u0(gyb.m8, cybVar))));
+            jSONObject.put("accent_text_color", dncVar.a(Integer.valueOf(gyb.u0(gyb.k6, cybVar))));
+            jSONObject.put("section_header_text_color", dncVar.a(Integer.valueOf(gyb.u0(gyb.F6, cybVar))));
+            jSONObject.put("subtitle_text_color", dncVar.a(Integer.valueOf(gyb.u0(gyb.t6, cybVar))));
+            jSONObject.put("destructive_text_color", dncVar.a(Integer.valueOf(gyb.u0(gyb.j7, cybVar))));
+            jSONObject.put("section_separator_color", dncVar.a(Integer.valueOf(gyb.u0(gyb.X6, cybVar))));
+            jSONObject.put("bottom_bar_bg_color", dncVar.a(Integer.valueOf(gyb.u0(i, cybVar))));
             return jSONObject;
         } catch (Exception e) {
             cg4.g(e, true);
@@ -366,7 +366,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
             return;
         }
         this.f0 = z;
-        this.g0 = z3 && !mj7.s1(this.I).n4.O1.f && hoa.o() >= 2;
+        this.g0 = z3 && !oj7.s1(this.I).n4.O1.f && joa.o() >= 2;
         ValueAnimator valueAnimator = this.W0;
         if (valueAnimator != null) {
             valueAnimator.cancel();
@@ -427,13 +427,13 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         float f4 = currentActionBarHeight;
         float currentActionBarHeight2 = a.getCurrentActionBarHeight() + bm.m;
         wx0 wx0Var = this.x;
-        nza nzaVar = wx0Var.w;
-        if (nzaVar != null) {
-            nzaVar.d();
+        pza pzaVar = wx0Var.w;
+        if (pzaVar != null) {
+            pzaVar.d();
         }
-        nza nzaVar2 = wx0Var.H;
-        if (nzaVar2 != null) {
-            nzaVar2.d();
+        pza pzaVar2 = wx0Var.H;
+        if (pzaVar2 != null) {
+            pzaVar2.d();
         }
         this.x.setSwipeOffsetAnimationDisallowed(true);
         this.Y.setVisibility(0);
@@ -510,17 +510,17 @@ public final class fy0 extends Dialog implements ov7, mz0 {
 
     public final void F() {
         if (!this.W) {
-            int i = eyb.A6;
-            ayb aybVar = this.G;
-            int u0 = eyb.u0(i, aybVar);
+            int i = gyb.A6;
+            cyb cybVar = this.G;
+            int u0 = gyb.u0(i, cybVar);
             cy0 cy0Var = this.Y;
             cy0Var.setTitleColor(u0);
-            cy0Var.L(eyb.u0(i, aybVar), false);
-            cy0Var.K(eyb.u0(eyb.o8, aybVar), false);
-            cy0Var.M(eyb.u0(eyb.A8, aybVar), false);
-            cy0Var.N(eyb.u0(eyb.y8, aybVar), false, false);
-            cy0Var.N(eyb.u0(eyb.z8, aybVar), true, false);
-            cy0Var.O(eyb.u0(eyb.C5, aybVar), false);
+            cy0Var.L(gyb.u0(i, cybVar), false);
+            cy0Var.K(gyb.u0(gyb.o8, cybVar), false);
+            cy0Var.M(gyb.u0(gyb.A8, cybVar), false);
+            cy0Var.N(gyb.u0(gyb.y8, cybVar), false, false);
+            cy0Var.N(gyb.u0(gyb.z8, cybVar), true, false);
+            cy0Var.O(gyb.u0(gyb.C5, cybVar), false);
         }
         this.E.setFlickerViewColor(this.R.getColor());
     }
@@ -704,7 +704,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         if (this.W) {
             z = !this.U;
         } else {
-            z = !bm.R1() && hp2.h(eyb.v0(null, eyb.X5, true)) >= 0.7210000157356262d && this.c >= 0.85f;
+            z = !bm.R1() && hp2.h(gyb.v0(null, gyb.X5, true)) >= 0.7210000157356262d && this.c >= 0.85f;
         }
         Boolean bool = this.e;
         if (bool == null || bool.booleanValue() != z) {
@@ -767,7 +767,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         gz0Var.a = this.x0;
         xx0 xx0Var = this.E;
         gz0Var.t = xx0Var != null && xx0Var.O;
-        gz0Var.D = eyb.I.o();
+        gz0Var.D = gyb.I.o();
         gz0Var.x = xx0Var != null ? xx0Var.getUrlLoaded() : null;
         gz0Var.e = xx0Var != null && xx0Var.u0;
         gz0Var.f = xx0Var != null ? xx0Var.getTrustedOrigin() : null;
@@ -814,22 +814,22 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         return this.f;
     }
 
-    @Override // ov7
+    @Override // qv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.B1) {
+        if (i == uv7.B1) {
             if (this.L == ((Long) objArr[0]).longValue()) {
                 m(false);
                 return;
             }
             return;
         }
-        if (i != sv7.s4) {
-            if (i == sv7.N3) {
+        if (i != uv7.s4) {
+            if (i == uv7.N3) {
                 G();
             }
         } else {
             this.f.invalidate();
-            this.E.n.b(eyb.u0(eyb.X5, this.G), sv7.i2);
+            this.E.n.b(gyb.u0(gyb.X5, this.G), uv7.i2);
             F();
             J();
         }
@@ -847,7 +847,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
 
     public final void g(TL_bots.botAppSettings botappsettings, boolean z) {
         if (botappsettings != null) {
-            boolean o = eyb.I.o();
+            boolean o = gyb.I.o();
             int i = botappsettings.flags;
             boolean z2 = ((o ? 4 : 2) & i) != 0;
             if ((i & (o ? 16 : 8)) != 0) {
@@ -880,7 +880,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         if (this.Z0 == null) {
             zw zwVar = new zw(getContext());
             this.Z0 = zwVar;
-            this.x.addView(zwVar, j3f.c(-1.0f, -1));
+            this.x.addView(zwVar, l3f.c(-1.0f, -1));
             this.Z0.setTranslationY(-1.0f);
             this.Z0.h.setOnClickListener(new jx0(this, (byte) 0));
             this.Z0.setBackgroundColor(this.R.getColor());
@@ -905,17 +905,17 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         this.e0 = true;
         E(false);
         bm.r(this.v0);
-        sv7.f(this.I).n(this, sv7.B1);
-        sv7.f(this.I).n(this, sv7.N3);
-        sv7.e().n(this, sv7.s4);
+        uv7.f(this.I).n(this, uv7.B1);
+        uv7.f(this.I).n(this, uv7.N3);
+        uv7.e().n(this, uv7.s4);
         if (z && ((launchActivity = LaunchActivity.I1) == null || launchActivity.x0 == null)) {
             z = false;
         }
         if (z) {
-            nza nzaVar = this.d;
-            if (nzaVar != null) {
-                nzaVar.m.i = 0.0d;
-                nzaVar.h();
+            pza pzaVar = this.d;
+            if (pzaVar != null) {
+                pzaVar.m.i = 0.0d;
+                pzaVar.h();
             }
             LaunchActivity.I1.x0.b(this);
         } else {
@@ -941,8 +941,8 @@ public final class fy0 extends Dialog implements ov7, mz0 {
     }
 
     public final boolean o() {
-        kad kadVar = this.x0;
-        return kadVar != null && kadVar.g == 6;
+        mad madVar = this.x0;
+        return madVar != null && madVar.g == 6;
     }
 
     @Override // android.app.Dialog, android.view.Window.Callback
@@ -950,12 +950,12 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         super.onAttachedToWindow();
         z(true);
         if (this.d == null) {
-            nza nzaVar = new nza(this, c1);
-            oza ozaVar = new oza();
-            ozaVar.b(1200.0f);
-            ozaVar.a(1.0f);
-            nzaVar.m = ozaVar;
-            this.d = nzaVar;
+            pza pzaVar = new pza(this, c1);
+            qza qzaVar = new qza();
+            qzaVar.b(1200.0f);
+            qzaVar.a(1.0f);
+            pzaVar.m = qzaVar;
+            this.d = pzaVar;
         }
     }
 
@@ -1016,17 +1016,17 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         if (i >= 26) {
             bm.l3(this, hp2.h(this.T) >= 0.7210000157356262d);
         }
-        sv7.e().b(this, sv7.s4);
-        sv7.f(this.I).b(this, sv7.N3);
+        uv7.e().b(this, uv7.s4);
+        uv7.f(this.I).b(this, uv7.N3);
     }
 
     @Override // android.app.Dialog, android.view.Window.Callback
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         z(false);
-        nza nzaVar = this.d;
-        if (nzaVar != null) {
-            nzaVar.d();
+        pza pzaVar = this.d;
+        if (pzaVar != null) {
+            pzaVar.d();
             this.d = null;
         }
     }
@@ -1073,10 +1073,10 @@ public final class fy0 extends Dialog implements ov7, mz0 {
 
     public final WindowInsets r(View view, WindowInsets windowInsets) {
         WindowInsets windowInsets2;
-        mdd mddVar = pdd.h(view, windowInsets).a;
-        vw5 f = mddVar.f(2);
+        odd oddVar = rdd.h(view, windowInsets).a;
+        xw5 f = oddVar.f(2);
         this.h.set(f.a, f.b, f.c, f.d);
-        vw5 f2 = mddVar.f(647);
+        xw5 f2 = oddVar.f(647);
         int max = Math.max(f2.a, windowInsets.getStableInsetLeft());
         int max2 = Math.max(f2.b, windowInsets.getStableInsetTop());
         int max3 = Math.max(f2.c, windowInsets.getStableInsetRight());
@@ -1098,7 +1098,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
             int identifier = context.getResources().getIdentifier("status_bar_height", "dimen", "android");
             rect.top = Math.max(i2, identifier > 0 ? context.getResources().getDimensionPixelSize(identifier) : 0);
         }
-        int i3 = mddVar.f(8).d;
+        int i3 = oddVar.f(8).d;
         if (i3 <= rect.bottom || i3 <= bm.M(20.0f)) {
             this.r = 0;
         } else {
@@ -1156,7 +1156,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
                 z = false;
             }
             if (str != null && !this.G0) {
-                qy6 d0 = qy6.d0(this.I);
+                sy6 d0 = sy6.d0(this.I);
                 long j = this.x0.c;
                 TLRPC.User X1 = d0.getMessagesController().X1(Long.valueOf(j));
                 if (X1 != null && X1.bot) {
@@ -1181,12 +1181,12 @@ public final class fy0 extends Dialog implements ov7, mz0 {
                         d0.m1.add(tL_topPeer);
                     }
                     tL_topPeer.rating = Math.exp(max2 / d0.getMessagesController().U2) + tL_topPeer.rating;
-                    Collections.sort(d0.m1, new uf6((byte) 6));
+                    Collections.sort(d0.m1, new wf6((byte) 6));
                     if (d0.m1.size() > 20) {
                         jo4.v(1, d0.m1);
                     }
-                    d0.getMessagesStorage().a.b(new ix6(d0, j, 2, tL_topPeer.rating));
-                    d0.getNotificationCenter().k(sv7.X0, new Object[0]);
+                    d0.getMessagesStorage().a.b(new kx6(d0, j, 2, tL_topPeer.rating));
+                    d0.getNotificationCenter().k(uv7.X0, new Object[0]);
                 }
                 this.E.q(this.I, str, z);
             }
@@ -1236,16 +1236,16 @@ public final class fy0 extends Dialog implements ov7, mz0 {
             m(false);
             return true;
         }
-        TLRPC.User X1 = mj7.s1(this.I).X1(Long.valueOf(this.J));
+        TLRPC.User X1 = oj7.s1(this.I).X1(Long.valueOf(this.J));
         String m = X1 != null ? by2.m(0, X1.first_name, X1.last_name) : null;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
         de deVar = alertDialog$Builder.a;
         deVar.S = m;
-        deVar.U = ii6.M0(2131752892, null);
-        alertDialog$Builder.j(ii6.M0(2131752891, null), new fx0(this));
-        alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+        deVar.U = ki6.M0(2131752892, null);
+        alertDialog$Builder.j(ki6.M0(2131752891, null), new fx0(this));
+        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
         deVar.show();
-        ((TextView) deVar.d(-1)).setTextColor(eyb.u0(eyb.k7, this.G));
+        ((TextView) deVar.d(-1)).setTextColor(gyb.u0(gyb.k7, this.G));
         return false;
     }
 
@@ -1265,8 +1265,8 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         Integer num;
         int i3;
         boolean o = o();
-        TLRPC.User X1 = mj7.s1(this.I).X1(Long.valueOf(this.J));
-        ArrayList<TLRPC.TL_attachMenuBot> arrayList2 = qy6.d0(this.I).b.bots;
+        TLRPC.User X1 = oj7.s1(this.I).X1(Long.valueOf(this.J));
+        ArrayList<TLRPC.TL_attachMenuBot> arrayList2 = sy6.d0(this.I).b.bots;
         int size = arrayList2.size();
         byte b = 0;
         int i4 = 0;
@@ -1282,11 +1282,11 @@ public final class fy0 extends Dialog implements ov7, mz0 {
                 break;
             }
         }
-        t06 t06Var = this.P0;
-        if (t06Var != null) {
-            t06Var.v();
+        v06 v06Var = this.P0;
+        if (v06Var != null) {
+            v06Var.v();
         }
-        t06 J = t06.J(this.f, this.G, this.f0 ? this.o0 : this.b0, true);
+        v06 J = v06.J(this.f, this.G, this.f0 ? this.o0 : this.b0, true);
         this.P0 = J;
         ArrayList arrayList3 = vq0.c(getContext(), this.I, this.J).e;
         HashMap hashMap = this.O0;
@@ -1295,8 +1295,8 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         if (arrayList3.isEmpty()) {
             i = -1;
         } else {
-            t06 M = J.M();
-            M.b(R.drawable.msg_arrow_back, ii6.M0(2131753742, null), new uo1(J, b), false);
+            v06 M = J.M();
+            M.b(R.drawable.msg_arrow_back, ki6.M0(2131753742, null), new uo1(J, b), false);
             M.k();
             int size2 = arrayList3.size();
             int i5 = 0;
@@ -1306,7 +1306,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
                 uq0 uq0Var = (uq0) obj;
                 String str = uq0Var.c;
                 vc vcVar = new vc(b2);
-                ayb aybVar = M.d;
+                cyb cybVar = M.d;
                 if (M.e == null) {
                     arrayList = arrayList3;
                     i2 = size2;
@@ -1321,26 +1321,26 @@ public final class fy0 extends Dialog implements ov7, mz0 {
                     if (num2 != null) {
                         intValue = num2.intValue();
                     } else if (M.D0 == null) {
-                        c8Var.c(eyb.y8, eyb.z8);
+                        c8Var.c(gyb.y8, gyb.z8);
                         num = M.E0;
                         if (num == null) {
                             c8Var.setSelectorColor(num.intValue());
                         } else {
-                            c8Var.i(0.12f, eyb.y8);
+                            c8Var.i(0.12f, gyb.y8);
                         }
                         c8Var.setOnClickListener(new qo1(M, vcVar));
                         i3 = M.j0;
                         if (i3 <= 0) {
                             c8Var.setMinimumWidth(bm.M(i3));
-                            M.r(c8Var, j3f.o(M.j0, -2));
+                            M.r(c8Var, l3f.o(M.j0, -2));
                         } else {
-                            M.r(c8Var, j3f.o(-1, -2));
+                            M.r(c8Var, l3f.o(-1, -2));
                         }
                     } else {
-                        intValue = eyb.u0(eyb.y8, aybVar);
+                        intValue = gyb.u0(gyb.y8, cybVar);
                     }
                     Integer num3 = M.D0;
-                    c8Var.d(intValue, num3 != null ? num3.intValue() : eyb.u0(eyb.z8, aybVar));
+                    c8Var.d(intValue, num3 != null ? num3.intValue() : gyb.u0(gyb.z8, cybVar));
                     num = M.E0;
                     if (num == null) {
                     }
@@ -1357,21 +1357,21 @@ public final class fy0 extends Dialog implements ov7, mz0 {
             i = -1;
             G();
             M.j0 = bm.M(180.0f);
-            J.b(R.drawable.menu_download_round, ii6.M0(2131753081, null), new j20(J, M, (byte) 2), false);
+            J.b(R.drawable.menu_download_round, ki6.M0(2131753081, null), new j20(J, M, (byte) 2), false);
             J.k();
         }
-        J.l(R.drawable.msg_bot, ii6.M0(2131752887, null), new ex0(this, (byte) 9), this.M0 == null && !o);
-        J.l(R.drawable.msg_settings, ii6.M0(2131752872, null), new ex0(this, (byte) 10), this.M0 == null && this.d0);
-        J.b(R.drawable.msg_retry, ii6.M0(2131752886, null), new elc((byte) 5, this, o), false);
-        J.l(R.drawable.msg_home, ii6.M0(2131754383, null), new ex0(this, (byte) 11), this.M0 == null && X1 != null && X1.bot_has_main_app);
-        J.l(R.drawable.menu_intro, ii6.M0(2131752869, null), new ex0(this, (byte) 12), this.M0 == null && !o);
-        J.l(R.drawable.msg_report, ii6.M0(2131752885, null), new ex0(this, (byte) 13), this.M0 == null && !o);
-        J.l(R.drawable.msg_delete, ii6.M0(2131752890, null), new ex0(this, (byte) 14), this.M0 == null && tL_attachMenuBot != null && (tL_attachMenuBot.show_in_side_menu || tL_attachMenuBot.show_in_attach_menu));
-        if (this.S != eyb.v0(null, eyb.X5, false)) {
+        J.l(R.drawable.msg_bot, ki6.M0(2131752887, null), new ex0(this, (byte) 9), this.M0 == null && !o);
+        J.l(R.drawable.msg_settings, ki6.M0(2131752872, null), new ex0(this, (byte) 10), this.M0 == null && this.d0);
+        J.b(R.drawable.msg_retry, ki6.M0(2131752886, null), new glc((byte) 5, this, o), false);
+        J.l(R.drawable.msg_home, ki6.M0(2131754383, null), new ex0(this, (byte) 11), this.M0 == null && X1 != null && X1.bot_has_main_app);
+        J.l(R.drawable.menu_intro, ki6.M0(2131752869, null), new ex0(this, (byte) 12), this.M0 == null && !o);
+        J.l(R.drawable.msg_report, ki6.M0(2131752885, null), new ex0(this, (byte) 13), this.M0 == null && !o);
+        J.l(R.drawable.msg_delete, ki6.M0(2131752890, null), new ex0(this, (byte) 14), this.M0 == null && tL_attachMenuBot != null && (tL_attachMenuBot.show_in_side_menu || tL_attachMenuBot.show_in_attach_menu));
+        if (this.S != gyb.v0(null, gyb.X5, false)) {
             int i6 = bm.B(this.S) >= 0.721f ? i : -15198183;
             int i7 = bm.B(i6) >= 0.721f ? -16777216 : i;
-            int p1 = eyb.p1(0.85f, i7);
-            int p12 = eyb.p1(0.1f, i7);
+            int p1 = gyb.p1(0.85f, i7);
+            int p12 = gyb.p1(0.1f, i7);
             J.S(i6);
             for (int i8 = 0; i8 < J.A(); i8++) {
                 View z = J.z(i8);
@@ -1390,7 +1390,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         J.c0();
     }
 
-    public final void x(e eVar, kad kadVar) {
+    public final void x(e eVar, mad madVar) {
         TLRPC.User X1;
         CharSequence charSequence;
         TLRPC.User user;
@@ -1404,22 +1404,22 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         boolean z;
         boolean z2;
         TL_bots.botAppSettings botappsettings;
-        this.x0 = kadVar;
-        int i = kadVar.a;
+        this.x0 = madVar;
+        int i = madVar.a;
         this.I = i;
-        this.K = kadVar.b;
-        this.J = kadVar.c;
-        this.M = kadVar.h;
-        this.N = kadVar.i;
-        String str = kadVar.e;
+        this.K = madVar.b;
+        this.J = madVar.c;
+        this.M = madVar.h;
+        this.N = madVar.i;
+        String str = madVar.e;
         this.O = str;
-        boolean z3 = kadVar.g == 6;
+        boolean z3 = madVar.g == 6;
         if (z3) {
             X1 = null;
             charSequence = str;
         } else {
-            X1 = mj7.s1(i).X1(Long.valueOf(this.J));
-            charSequence = tlc.r(X1);
+            X1 = oj7.s1(i).X1(Long.valueOf(this.J));
+            charSequence = wlc.r(X1);
         }
         try {
             TextPaint textPaint = new TextPaint();
@@ -1429,22 +1429,22 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         }
         cy0 cy0Var2 = this.Y;
         cy0Var2.setTitle(charSequence);
-        TLRPC.UserFull Y1 = z3 ? null : mj7.s1(this.I).Y1(this.J);
-        ayb aybVar = this.G;
+        TLRPC.UserFull Y1 = z3 ? null : oj7.s1(this.I).Y1(this.J);
+        cyb cybVar = this.G;
         byte b2 = 2;
         if ((X1 != null && X1.verified) || (Y1 != null && (user = Y1.user) != null && user.verified)) {
             this.N0 = getContext().getResources().getDrawable(R.drawable.verified_profile).mutate();
-            gzb.x(cy0Var2.getTitleTextView(), this.N0, eyb.xi, aybVar, PorterDuff.Mode.SRC_IN);
-            this.N0.setAlpha(sv7.d4);
+            izb.x(cy0Var2.getTitleTextView(), this.N0, gyb.xi, cybVar, PorterDuff.Mode.SRC_IN);
+            this.N0.setAlpha(uv7.d4);
             cy0Var2.getTitleTextView().setDrawablePadding(bm.M(2.0f));
-            cy0Var2.getTitleTextView().i(new um5(this, b2));
+            cy0Var2.getTitleTextView().i(new wm5(this, b2));
         }
         hr0 hr0Var = this.o0;
         if (hr0Var != null) {
-            String r = z3 ? kadVar.e : tlc.r(X1);
+            String r = z3 ? madVar.e : wlc.r(X1);
             boolean z4 = X1 != null && X1.verified;
             b = 2;
-            hr0Var.U = new vub(r, 13.0f, bm.o());
+            hr0Var.U = new xub(r, 13.0f, bm.o());
             if (z4) {
                 hr0Var.V = hr0Var.getContext().getResources().getDrawable(R.drawable.verified_area).mutate();
                 hr0Var.W = hr0Var.getContext().getResources().getDrawable(R.drawable.verified_check).mutate();
@@ -1457,7 +1457,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         }
         s6 x = cy0Var2.x();
         x.removeAllViews();
-        ArrayList<TLRPC.TL_attachMenuBot> arrayList = qy6.d0(this.I).b.bots;
+        ArrayList<TLRPC.TL_attachMenuBot> arrayList = sy6.d0(this.I).b.bots;
         int size = arrayList.size();
         int i2 = 0;
         cy0 cy0Var3 = cy0Var2;
@@ -1492,9 +1492,9 @@ public final class fy0 extends Dialog implements ov7, mz0 {
             } else {
                 z = false;
                 z2 = true;
-                mj7.s1(this.I).f3(X1, 0, true, new hx0(this, true ? 1 : 0));
+                oj7.s1(this.I).f3(X1, 0, true, new hx0(this, true ? 1 : 0));
             }
-            if (kadVar.p) {
+            if (madVar.p) {
                 C(z2, z, this.g0);
             }
         }
@@ -1510,62 +1510,62 @@ public final class fy0 extends Dialog implements ov7, mz0 {
         this.b0 = c;
         c.setOnClickListener(new jx0(this, (byte) 1));
         cy0Var.setActionBarMenuOnItemClick(new px0(this, (byte) 0));
-        JSONObject u = u(aybVar, false);
+        JSONObject u = u(cybVar, false);
         xx0 xx0Var = this.E;
         xx0Var.setBotUser(X1);
         if (!z3) {
             xx0Var.p(this.I, this.J);
-            TLRPC.User user2 = kadVar.m;
+            TLRPC.User user2 = madVar.m;
             if (tL_attachMenuBot != null && tL_attachMenuBot.show_in_side_menu) {
-                qy6.d0(this.I);
-                if (!qy6.B0(qy6.f2 ? 1 : 0, this.J)) {
+                sy6.d0(this.I);
+                if (!sy6.B0(sy6.f2 ? 1 : 0, this.J)) {
                     if (user2 == null) {
-                        user2 = mj7.s1(this.I).X1(Long.valueOf(this.J));
+                        user2 = oj7.s1(this.I).X1(Long.valueOf(this.J));
                     }
                     if (user2 != null && user2.photo != null) {
                         xf4.H(this.I);
                         if (!xf4.L(user2.photo.photo_small, null, true, true).exists()) {
-                            qy6.d0(this.I).n1(tt5.l(this.I, 1, user2), 0);
+                            sy6.d0(this.I).n1(vt5.l(this.I, 1, user2), 0);
                         }
                     }
                 }
             }
         }
-        if (kadVar.q != null) {
+        if (madVar.q != null) {
             s();
             return;
         }
-        int i3 = kadVar.g;
-        int i4 = sv7.B1;
+        int i3 = madVar.g;
+        int i4 = uv7.B1;
         byte b3 = 4;
         switch (i3) {
             case 0:
                 TLRPC.TL_messages_requestWebView tL_messages_requestWebView = new TLRPC.TL_messages_requestWebView();
-                tL_messages_requestWebView.peer = mj7.s1(this.I).j1(this.K);
-                tL_messages_requestWebView.bot = mj7.s1(this.I).o1(this.J);
+                tL_messages_requestWebView.peer = oj7.s1(this.I).j1(this.K);
+                tL_messages_requestWebView.bot = oj7.s1(this.I).o1(this.J);
                 tL_messages_requestWebView.platform = "android";
-                tL_messages_requestWebView.compact = kadVar.o;
-                tL_messages_requestWebView.fullscreen = kadVar.p;
-                String str2 = kadVar.f;
+                tL_messages_requestWebView.compact = madVar.o;
+                tL_messages_requestWebView.fullscreen = madVar.p;
+                String str2 = madVar.f;
                 if (str2 != null) {
                     tL_messages_requestWebView.url = str2;
                     tL_messages_requestWebView.flags |= 2;
                 }
                 if (this.M != 0) {
-                    rga.B(this.I);
+                    tga.B(this.I);
                     int i5 = this.M;
                     TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
                     tL_inputReplyToMessage.reply_to_msg_id = i5;
                     tL_messages_requestWebView.reply_to = tL_inputReplyToMessage;
                     if (this.N != 0) {
-                        tL_inputReplyToMessage.monoforum_peer_id = mj7.s1(this.I).j1(this.N);
+                        tL_inputReplyToMessage.monoforum_peer_id = oj7.s1(this.I).j1(this.N);
                         tL_messages_requestWebView.reply_to.flags |= 32;
                     }
                     tL_messages_requestWebView.flags |= 1;
                 } else if (this.N != 0) {
                     TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
                     tL_messages_requestWebView.reply_to = tL_inputReplyToMonoForum;
-                    tL_inputReplyToMonoForum.monoforum_peer_id = mj7.s1(this.I).j1(this.N);
+                    tL_inputReplyToMonoForum.monoforum_peer_id = oj7.s1(this.I).j1(this.N);
                     tL_messages_requestWebView.flags |= 1;
                 }
                 if (u != null) {
@@ -1575,40 +1575,40 @@ public final class fy0 extends Dialog implements ov7, mz0 {
                     tL_messages_requestWebView.flags |= 4;
                 }
                 ConnectionsManager.getInstance(this.I).sendRequest(tL_messages_requestWebView, new bx0(this, b3));
-                sv7.f(this.I).b(this, i4);
+                uv7.f(this.I).b(this, i4);
                 break;
             case 1:
                 TLRPC.TL_messages_requestSimpleWebView tL_messages_requestSimpleWebView = new TLRPC.TL_messages_requestSimpleWebView();
-                tL_messages_requestSimpleWebView.from_switch_webview = (kadVar.n & 1) != 0;
-                tL_messages_requestSimpleWebView.bot = mj7.s1(this.I).o1(this.J);
+                tL_messages_requestSimpleWebView.from_switch_webview = (madVar.n & 1) != 0;
+                tL_messages_requestSimpleWebView.bot = oj7.s1(this.I).o1(this.J);
                 tL_messages_requestSimpleWebView.platform = "android";
-                tL_messages_requestSimpleWebView.from_side_menu = (kadVar.n & 2) != 0;
-                tL_messages_requestSimpleWebView.compact = kadVar.o;
-                tL_messages_requestSimpleWebView.fullscreen = kadVar.p;
+                tL_messages_requestSimpleWebView.from_side_menu = (madVar.n & 2) != 0;
+                tL_messages_requestSimpleWebView.compact = madVar.o;
+                tL_messages_requestSimpleWebView.fullscreen = madVar.p;
                 if (u != null) {
                     TLRPC.TL_dataJSON tL_dataJSON2 = new TLRPC.TL_dataJSON();
                     tL_messages_requestSimpleWebView.theme_params = tL_dataJSON2;
                     tL_dataJSON2.data = u.toString();
                     tL_messages_requestSimpleWebView.flags |= 1;
                 }
-                if (!TextUtils.isEmpty(kadVar.f)) {
+                if (!TextUtils.isEmpty(madVar.f)) {
                     tL_messages_requestSimpleWebView.flags |= 8;
-                    tL_messages_requestSimpleWebView.url = kadVar.f;
+                    tL_messages_requestSimpleWebView.url = madVar.f;
                 }
-                if (!TextUtils.isEmpty(kadVar.l)) {
-                    tL_messages_requestSimpleWebView.start_param = kadVar.l;
+                if (!TextUtils.isEmpty(madVar.l)) {
+                    tL_messages_requestSimpleWebView.start_param = madVar.l;
                     tL_messages_requestSimpleWebView.flags |= 16;
                 }
                 ConnectionsManager.getInstance(this.I).sendRequest(tL_messages_requestSimpleWebView, new bx0(this, (byte) 3));
                 break;
             case 2:
                 TLRPC.TL_messages_requestWebView tL_messages_requestWebView2 = new TLRPC.TL_messages_requestWebView();
-                tL_messages_requestWebView2.bot = mj7.s1(this.I).o1(this.J);
-                tL_messages_requestWebView2.peer = mj7.s1(this.I).j1(this.J);
+                tL_messages_requestWebView2.bot = oj7.s1(this.I).o1(this.J);
+                tL_messages_requestWebView2.peer = oj7.s1(this.I).j1(this.J);
                 tL_messages_requestWebView2.platform = "android";
-                tL_messages_requestWebView2.compact = kadVar.o;
-                tL_messages_requestWebView2.fullscreen = kadVar.p;
-                tL_messages_requestWebView2.url = kadVar.f;
+                tL_messages_requestWebView2.compact = madVar.o;
+                tL_messages_requestWebView2.fullscreen = madVar.p;
+                tL_messages_requestWebView2.url = madVar.f;
                 tL_messages_requestWebView2.flags |= 2;
                 if (u != null) {
                     TLRPC.TL_dataJSON tL_dataJSON3 = new TLRPC.TL_dataJSON();
@@ -1617,28 +1617,28 @@ public final class fy0 extends Dialog implements ov7, mz0 {
                     tL_messages_requestWebView2.flags |= 4;
                 }
                 ConnectionsManager.getInstance(this.I).sendRequest(tL_messages_requestWebView2, new bx0(this, b));
-                sv7.f(this.I).b(this, i4);
+                uv7.f(this.I).b(this, i4);
                 break;
             case 3:
                 TLRPC.TL_messages_requestAppWebView tL_messages_requestAppWebView = new TLRPC.TL_messages_requestAppWebView();
                 TLRPC.TL_inputBotAppID tL_inputBotAppID = new TLRPC.TL_inputBotAppID();
-                TLRPC.BotApp botApp = kadVar.j;
+                TLRPC.BotApp botApp = madVar.j;
                 tL_inputBotAppID.id = botApp.id;
                 tL_inputBotAppID.access_hash = botApp.access_hash;
                 tL_messages_requestAppWebView.app = tL_inputBotAppID;
-                tL_messages_requestAppWebView.write_allowed = kadVar.k;
+                tL_messages_requestAppWebView.write_allowed = madVar.k;
                 tL_messages_requestAppWebView.platform = "android";
                 if (eVar instanceof gw1) {
                     gw1 gw1Var = (gw1) eVar;
-                    n1 = gw1Var.h() != null ? mj7.n1(gw1Var.h()) : mj7.l1(gw1Var.e);
+                    n1 = gw1Var.h() != null ? oj7.n1(gw1Var.h()) : oj7.l1(gw1Var.e);
                 } else {
-                    n1 = mj7.n1(kadVar.m);
+                    n1 = oj7.n1(madVar.m);
                 }
                 tL_messages_requestAppWebView.peer = n1;
-                tL_messages_requestAppWebView.compact = kadVar.o;
-                tL_messages_requestAppWebView.fullscreen = kadVar.p;
-                if (!TextUtils.isEmpty(kadVar.l)) {
-                    tL_messages_requestAppWebView.start_param = kadVar.l;
+                tL_messages_requestAppWebView.compact = madVar.o;
+                tL_messages_requestAppWebView.fullscreen = madVar.p;
+                if (!TextUtils.isEmpty(madVar.l)) {
+                    tL_messages_requestAppWebView.start_param = madVar.l;
                     tL_messages_requestAppWebView.flags |= 2;
                 }
                 if (u != null) {
@@ -1651,19 +1651,19 @@ public final class fy0 extends Dialog implements ov7, mz0 {
                 break;
             case 4:
                 TLRPC.TL_messages_requestMainWebView tL_messages_requestMainWebView = new TLRPC.TL_messages_requestMainWebView();
-                tL_messages_requestMainWebView.bot = mj7.s1(this.I).o1(kadVar.c);
+                tL_messages_requestMainWebView.bot = oj7.s1(this.I).o1(madVar.c);
                 tL_messages_requestMainWebView.platform = "android";
                 if (eVar instanceof gw1) {
                     gw1 gw1Var2 = (gw1) eVar;
-                    j1 = gw1Var2.h() != null ? mj7.n1(gw1Var2.h()) : mj7.l1(gw1Var2.e);
+                    j1 = gw1Var2.h() != null ? oj7.n1(gw1Var2.h()) : oj7.l1(gw1Var2.e);
                 } else {
-                    j1 = mj7.s1(this.I).j1(kadVar.b);
+                    j1 = oj7.s1(this.I).j1(madVar.b);
                 }
                 tL_messages_requestMainWebView.peer = j1;
-                tL_messages_requestMainWebView.compact = kadVar.o;
-                tL_messages_requestMainWebView.fullscreen = kadVar.p;
-                if (!TextUtils.isEmpty(kadVar.l)) {
-                    tL_messages_requestMainWebView.start_param = kadVar.l;
+                tL_messages_requestMainWebView.compact = madVar.o;
+                tL_messages_requestMainWebView.fullscreen = madVar.p;
+                if (!TextUtils.isEmpty(madVar.l)) {
+                    tL_messages_requestMainWebView.start_param = madVar.l;
                     tL_messages_requestMainWebView.flags |= 2;
                 }
                 if (u != null) {
@@ -1677,7 +1677,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
             case 5:
                 TLRPC.TL_messages_requestChatJoinWebView tL_messages_requestChatJoinWebView = new TLRPC.TL_messages_requestChatJoinWebView();
                 tL_messages_requestChatJoinWebView.platform = "android";
-                tL_messages_requestChatJoinWebView.query_id = kadVar.d;
+                tL_messages_requestChatJoinWebView.query_id = madVar.d;
                 if (u != null) {
                     TLRPC.TL_dataJSON tL_dataJSON6 = new TLRPC.TL_dataJSON();
                     tL_messages_requestChatJoinWebView.theme_params = tL_dataJSON6;
@@ -1687,7 +1687,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
                 break;
             case 6:
                 if (!this.G0) {
-                    xx0Var.q(this.I, kadVar.f, false);
+                    xx0Var.q(this.I, madVar.f, false);
                     break;
                 }
                 break;
@@ -1696,15 +1696,15 @@ public final class fy0 extends Dialog implements ov7, mz0 {
 
     public final void y(final int i, boolean z, boolean z2) {
         final int i2 = this.S;
-        eyb.a(0.35f, -0.1f, i);
+        gyb.a(0.35f, -0.1f, i);
         final ax0 ax0Var = new ax0();
         int i3 = this.W ? this.S : 0;
         SparseIntArray sparseIntArray = ax0Var.a;
-        ayb aybVar = this.G;
-        ax0Var.c(sparseIntArray, i3, aybVar);
+        cyb cybVar = this.G;
+        ax0Var.c(sparseIntArray, i3, cybVar);
         this.W = z;
         this.U = hp2.h(i) < 0.7210000157356262d;
-        ax0Var.c(ax0Var.b, this.W ? i : 0, aybVar);
+        ax0Var.c(ax0Var.b, this.W ? i : 0, cybVar);
         if (z2) {
             ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(200L);
             duration.setInterpolator(f73.f);
@@ -1722,7 +1722,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
                     cy0Var.setBackgroundColor(fy0Var.S);
                     ax0 ax0Var2 = ax0Var;
                     ax0Var2.b(cy0Var, floatValue);
-                    fy0Var.a = ax0Var2.a(eyb.rj);
+                    fy0Var.a = ax0Var2.a(gyb.rj);
                     ey0Var.invalidate();
                 }
             });
@@ -1737,7 +1737,7 @@ public final class fy0 extends Dialog implements ov7, mz0 {
             cy0 cy0Var = this.Y;
             cy0Var.setBackgroundColor(i4);
             ax0Var.b(cy0Var, 1.0f);
-            this.a = ax0Var.a(eyb.rj);
+            this.a = ax0Var.a(gyb.rj);
             ey0Var.invalidate();
         }
         J();

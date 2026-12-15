@@ -1,67 +1,168 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ob8 extends FrameLayout {
-    public final Paint a;
-    public float b;
-    public nza c;
-    public final /* synthetic */ p d;
+public final class ob8 implements TextWatcher {
+    public final String[] a = {"34", "37"};
+    public final String[] b = {"300", "301", "302", "303", "304", "305", "309", "36", "38", "39"};
+    public final String[] c = {"2221", "2222", "2223", "2224", "2225", "2226", "2227", "2228", "2229", "2200", "2201", "2202", "2203", "2204", "8600", "9860", "223", "224", "225", "226", "227", "228", "229", "23", "24", "25", "26", "270", "271", "2720", "50", "51", "52", "53", "54", "55", "4", "60", "62", "64", "65", "35"};
+    public int d = -1;
+    public int e;
+    public final /* synthetic */ p f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ob8(p pVar, Context context) {
-        super(context);
-        this.d = pVar;
-        this.a = new Paint(1);
-        setWillNotDraw(false);
+    public ob8(p pVar) {
+        this.f = pVar;
     }
 
-    public final void a(boolean z, boolean z2) {
-        nza nzaVar = this.c;
-        if (nzaVar != null) {
-            nzaVar.d();
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int i;
+        boolean z;
+        int i2;
+        int i3;
+        String[] strArr;
+        int i4;
+        String str;
+        p pVar = this.f;
+        if (pVar.p0) {
+            return;
         }
-        float f = z ? 1.0f : 0.0f;
-        if (!z2) {
-            this.b = f;
-            TextView textView = this.d.V;
-            if (textView != null) {
-                textView.setAlpha((f * 0.2f) + 0.8f);
+        int i5 = 0;
+        EditTextBoldCursor editTextBoldCursor = pVar.f[0];
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        String obj = editTextBoldCursor.getText().toString();
+        int i6 = 3;
+        int i7 = 1;
+        if (this.d == 3) {
+            obj = obj.substring(0, this.e).concat(obj.substring(this.e + 1));
+            selectionStart--;
+        }
+        StringBuilder sb = new StringBuilder(obj.length());
+        int i8 = 0;
+        while (i8 < obj.length()) {
+            int i9 = i8 + 1;
+            String substring = obj.substring(i8, i9);
+            if ("0123456789".contains(substring)) {
+                sb.append(substring);
             }
-            invalidate();
-            return;
+            i8 = i9;
         }
-        float f2 = this.b;
-        if (f2 == f) {
-            return;
+        pVar.p0 = true;
+        String str2 = null;
+        int i10 = 100;
+        if (sb.length() > 0) {
+            String sb2 = sb.toString();
+            int i11 = 0;
+            while (true) {
+                if (i11 >= i6) {
+                    i = i7;
+                    break;
+                }
+                if (i11 == 0) {
+                    strArr = this.c;
+                    i4 = 16;
+                    str = "xxxx xxxx xxxx xxxx";
+                } else if (i11 != i7) {
+                    strArr = this.b;
+                    i4 = 14;
+                    str = "xxxx xxxx xxxx xx";
+                } else {
+                    strArr = this.a;
+                    i4 = 15;
+                    str = "xxxx xxxx xxxx xxx";
+                }
+                i = i7;
+                for (int i12 = i5; i12 < strArr.length; i12++) {
+                    String str3 = strArr[i12];
+                    if (sb2.length() <= str3.length()) {
+                        if (str3.startsWith(sb2)) {
+                            i10 = i4;
+                            str2 = str;
+                            break;
+                        }
+                    } else {
+                        if (sb2.startsWith(str3)) {
+                            i10 = i4;
+                            str2 = str;
+                            break;
+                        }
+                    }
+                }
+                if (str2 != null) {
+                    break;
+                }
+                i11++;
+                i7 = i;
+                i5 = 0;
+                i6 = 3;
+            }
+            if (sb.length() > i10) {
+                sb.setLength(i10);
+            }
+        } else {
+            i = 1;
         }
-        nza nzaVar2 = new nza(new vo4(f2 * 100.0f));
-        oza ozaVar = new oza(f * 100.0f);
-        ozaVar.b(z ? 500.0f : 650.0f);
-        ozaVar.a(1.0f);
-        nzaVar2.m = ozaVar;
-        this.c = nzaVar2;
-        nzaVar2.b(new p20(this, (byte) 10));
-        this.c.a(new qx0(this, (byte) 7));
-        this.c.h();
+        if (str2 != null) {
+            if (sb.length() == i10) {
+                pVar.f[i].requestFocus();
+            }
+            izb.X(editTextBoldCursor, gyb.A6, pVar.Z0);
+            int i13 = 0;
+            while (true) {
+                if (i13 >= sb.length()) {
+                    break;
+                }
+                if (i13 < str2.length()) {
+                    if (str2.charAt(i13) == ' ') {
+                        sb.insert(i13, ' ');
+                        i13++;
+                        if (selectionStart == i13 && (i3 = this.d) != 2 && i3 != 3) {
+                            selectionStart++;
+                        }
+                    }
+                    i13++;
+                } else {
+                    sb.insert(i13, ' ');
+                    if (selectionStart == i13 + 1 && (i2 = this.d) != 2 && i2 != 3) {
+                        selectionStart++;
+                    }
+                }
+            }
+        }
+        if (sb.toString().equals(editable.toString())) {
+            z = false;
+        } else {
+            z = false;
+            editable.replace(0, editable.length(), sb);
+        }
+        if (selectionStart >= 0) {
+            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+        }
+        pVar.p0 = z;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = eyb.I6;
-        p pVar = this.d;
-        canvas.drawColor(pVar.getThemedColor(i));
-        int themedColor = pVar.getThemedColor(eyb.Ni);
-        Paint paint = this.a;
-        paint.setColor(themedColor);
-        canvas.drawCircle(ii6.a0 ? getWidth() - bm.M(28.0f) : bm.M(28.0f), -bm.M(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i2 == 0 && i3 == 1) {
+            this.d = 1;
+            return;
+        }
+        if (i2 != 1 || i3 != 0) {
+            this.d = -1;
+        } else if (charSequence.charAt(i) != ' ' || i <= 0) {
+            this.d = 2;
+        } else {
+            this.d = 3;
+            this.e = i - 1;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

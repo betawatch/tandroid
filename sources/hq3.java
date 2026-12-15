@@ -16,7 +16,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hq3 implements Runnable {
     public final /* synthetic */ byte a = 3;
@@ -55,7 +55,7 @@ public final /* synthetic */ class hq3 implements Runnable {
         r3 = null;
         r3 = null;
         SQLitePreparedStatement sQLitePreparedStatement = null;
-        kgb a = null;
+        mgb a = null;
         long j = this.c;
         int i = this.b;
         boolean z = this.d;
@@ -90,31 +90,31 @@ public final /* synthetic */ class hq3 implements Runnable {
                         if (Q != null) {
                             if (Q instanceof om3) {
                                 try {
-                                    a = kgb.a(((om3) Q).F0.h);
+                                    a = mgb.a(((om3) Q).F0.h);
                                 } catch (Exception unused) {
                                 }
                             }
-                            kgb kgbVar = a;
+                            mgb mgbVar = a;
                             Q.getOrCreateStoryViewer().z();
                             ArrayList arrayList = new ArrayList();
                             arrayList.add(Long.valueOf(j));
                             if (z) {
                                 Q.getOrCreateStoryViewer().w1 = true;
                             }
-                            Q.getOrCreateStoryViewer().K(launchActivity, storyItem, arrayList, 0, null, null, kgbVar, false);
+                            Q.getOrCreateStoryViewer().K(launchActivity, storyItem, arrayList, 0, null, null, mgbVar, false);
                             return;
                         }
                         return;
                     }
                 }
-                m41.Y().Q(R.raw.error, 36, ii6.M0(2131744163, null)).k(false);
+                m41.Y().Q(R.raw.error, 36, ki6.M0(2131744163, null)).k(false);
                 return;
             case 2:
-                am7 am7Var = (am7) obj2;
+                cm7 cm7Var = (cm7) obj2;
                 String str2 = (String) obj;
                 if (z) {
                     try {
-                        sQLiteDatabase = am7Var.b;
+                        sQLiteDatabase = cm7Var.b;
                         sb = new StringBuilder();
                         Locale locale = Locale.US;
                     } catch (SQLiteException e) {
@@ -183,7 +183,7 @@ public final /* synthetic */ class hq3 implements Runnable {
                     }
                 }
                 int i3 = r1 + i;
-                SQLiteDatabase sQLiteDatabase2 = am7Var.getMessagesStorage().b;
+                SQLiteDatabase sQLiteDatabase2 = cm7Var.getMessagesStorage().b;
                 Locale locale2 = Locale.US;
                 SQLitePreparedStatement executeFast = sQLiteDatabase2.executeFast("UPDATE dialogs SET " + str2 + " = ? WHERE did = ?");
                 try {
@@ -212,41 +212,41 @@ public final /* synthetic */ class hq3 implements Runnable {
                     throw th;
                 }
             case 3:
-                ((am7) obj2).H1(this.c, (List) obj, this.d, true, this.b);
+                ((cm7) obj2).H1(this.c, (List) obj, this.d, true, this.b);
                 return;
             default:
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                zmc zmcVar = (zmc) obj;
+                cnc cncVar = (cnc) obj;
                 if (tL_error != null && z && "HIDDEN_CHANNELS_LIMIT".equals(tL_error.text)) {
-                    fu7.e(i).g.remove(Long.valueOf(j));
+                    hu7.e(i).g.remove(Long.valueOf(j));
                 }
-                zmcVar.a(tL_error);
+                cncVar.a(tL_error);
                 return;
         }
     }
 
-    public /* synthetic */ hq3(am7 am7Var, long j, List list, boolean z, int i) {
-        this.e = am7Var;
+    public /* synthetic */ hq3(cm7 cm7Var, long j, List list, boolean z, int i) {
+        this.e = cm7Var;
         this.c = j;
         this.f = list;
         this.d = z;
         this.b = i;
     }
 
-    public /* synthetic */ hq3(am7 am7Var, boolean z, String str, long j, int i, String str2) {
-        this.e = am7Var;
+    public /* synthetic */ hq3(cm7 cm7Var, boolean z, String str, long j, int i, String str2) {
+        this.e = cm7Var;
         this.d = z;
         this.f = str;
         this.c = j;
         this.b = i;
     }
 
-    public /* synthetic */ hq3(TLRPC.TL_error tL_error, boolean z, int i, long j, zmc zmcVar) {
+    public /* synthetic */ hq3(TLRPC.TL_error tL_error, boolean z, int i, long j, cnc cncVar) {
         this.e = tL_error;
         this.d = z;
         this.b = i;
         this.c = j;
-        this.f = zmcVar;
+        this.f = cncVar;
     }
 
     public /* synthetic */ hq3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {

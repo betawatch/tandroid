@@ -1,170 +1,251 @@
 // default package
 
+import android.content.Context;
+import android.content.res.Resources;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class ekb extends Drawable {
+public final class ekb extends View {
     public int a;
-    public final View b;
-    public final Paint c;
-    public final Paint d;
-    public final gn g;
-    public boolean h;
-    public Paint i;
-    public int e = sv7.d4;
-    public final float[] f = new float[15];
-    Path j = new Path();
+    public int b;
+    public final Matrix c;
+    public final Paint[] d;
+    public final gn e;
+    public boolean f;
+    public int h;
+    public final Drawable[] n;
+    public final float[] r;
+    public boolean s;
+    public final Paint w;
+    private final Path x;
+    public final e61 y;
 
-    public ekb(View view) {
-        this.b = view;
-        this.g = new gn(350L, view, f73.h);
+    public ekb(Context context) {
+        super(context);
+        this.c = new Matrix();
+        this.d = new Paint[]{new Paint(1), new Paint(1)};
+        this.e = new gn(this, 0L, 260L, f73.h);
+        this.n = new Drawable[2];
+        this.r = new float[2];
         Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setShadowLayer(bm.M(4.0f), 0.0f, 0.0f, 1593835520);
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        paint2.setColor(-1);
+        this.w = paint;
+        this.x = new Path();
+        this.y = new e61(this, 0.6f, 5.0f);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setColor(-1);
     }
 
-    public final void a() {
-        int i = this.a + 1;
-        this.a = i;
-        if (i >= 2) {
-            this.a = 0;
-        }
-    }
-
-    public final void b(boolean z, boolean z2) {
-        this.h = z;
-        if (z2) {
-            this.b.invalidate();
+    public final void a(boolean z, dgb dgbVar, boolean z2) {
+        bkb bkbVar;
+        this.s = z;
+        this.f = true;
+        if (dgbVar == null || (bkbVar = dgbVar.c.E0) == null) {
+            this.f = false;
         } else {
-            this.g.e(true, z ? 1.0f : 0.0f);
-        }
-    }
-
-    public final void c(float f) {
-        this.c.setShadowLayer(bm.M(2.0f) / f, 0.0f, bm.O(0.7f) / f, hp2.o(-16777216, 45));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int i;
-        Paint paint;
-        int i2;
-        int i3;
-        float centerX = getBounds().centerX();
-        float[] fArr = this.f;
-        int i4 = 0;
-        fArr[0] = centerX;
-        int i5 = 1;
-        fArr[1] = getBounds().centerY();
-        int i6 = 2;
-        fArr[2] = getBounds().height() / 2.0f;
-        int i7 = 3;
-        fArr[3] = (getBounds().width() * 1.027f) + getBounds().left;
-        int i8 = 4;
-        fArr[4] = (getBounds().height() * 0.956f) + getBounds().top;
-        fArr[5] = getBounds().height() * 0.055f;
-        fArr[6] = (getBounds().width() * 0.843f) + getBounds().left;
-        fArr[7] = (getBounds().height() * 0.812f) + getBounds().top;
-        fArr[8] = getBounds().height() * 0.132f;
-        fArr[9] = (getBounds().width() * (-0.02699995f)) + getBounds().left;
-        fArr[10] = (getBounds().height() * 0.956f) + getBounds().top;
-        fArr[11] = getBounds().height() * 0.055f;
-        fArr[12] = (getBounds().width() * 0.157f) + getBounds().left;
-        fArr[13] = (getBounds().height() * 0.812f) + getBounds().top;
-        fArr[14] = getBounds().height() * 0.132f;
-        float e = this.g.e(false, this.h ? 1.0f : 0.0f);
-        int i9 = this.a;
-        Paint paint2 = this.d;
-        if (i9 == 0) {
-            paint2.setColor(-1);
-        } else if (i9 == 1) {
-            if (this.i == null) {
-                Paint paint3 = new Paint(1);
-                this.i = paint3;
-                paint3.setColor(-16777216);
-                this.i.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-                this.i.setStrokeWidth(bm.M(3.0f));
-            }
-            paint2.setColor(hp2.o(-16777216, sv7.K1));
-        }
-        if (this.e != 255 || this.a == 1) {
-            canvas.saveLayerAlpha(getBounds().left - (getBounds().width() * 0.2f), getBounds().top, (getBounds().width() * 0.2f) + getBounds().right, (getBounds().height() * 0.2f) + getBounds().bottom, this.e, 31);
-        } else {
-            canvas.save();
-        }
-        this.j.rewind();
-        int i10 = 0;
-        while (i10 < i6) {
-            if (this.a == i5 && i10 == 0) {
-                i2 = i6;
+            int i = bkbVar.a;
+            gn gnVar = this.e;
+            if (i == 1) {
+                c(15.0f, R.drawable.msg_stories_closefriends);
+                d(-7808710, -13781445);
+                gnVar.f(z2, !z2);
+            } else if (i == 2) {
+                c(17.33f, R.drawable.msg_folders_private);
+                d(-3905294, -6923014);
+                gnVar.f(z2, !z2);
+            } else if (i == 3) {
+                c(17.33f, R.drawable.msg_folders_groups);
+                d(-18621, -618956);
+                gnVar.f(z2, !z2);
+            } else if (z) {
+                c(17.33f, R.drawable.msg_folders_channels);
+                d(-15292942, -15630089);
+                gnVar.f(z2, !z2);
             } else {
-                if (i10 == 0) {
-                    paint = this.c;
-                    i = i5;
-                } else {
-                    i = i4;
-                    paint = paint2;
-                }
-                int i11 = i4;
-                while (i11 < 5) {
-                    if (i11 == i5 || i11 == i6) {
-                        i3 = i6;
-                        if (e != 1.0f) {
-                            int i12 = i11 * 3;
-                            this.j.addCircle(fArr[i12], fArr[i12 + 1], ((1.0f - e) * fArr[i12 + 2]) - i, Path.Direction.CW);
-                        }
-                    } else if (i11 == i7 || i11 == i8) {
-                        i3 = i6;
-                        if (e != 0.0f) {
-                            int i13 = i11 * 3;
-                            this.j.addCircle(fArr[i13], fArr[i13 + 1], (fArr[i13 + 2] * e) - i, Path.Direction.CW);
+                this.f = false;
+            }
+        }
+        setVisibility(this.f ? 0 : 8);
+        invalidate();
+    }
+
+    public final void b(boolean z, TL_stories.StoryItem storyItem, boolean z2) {
+        this.s = z;
+        this.f = true;
+        if (storyItem == null) {
+            this.f = false;
+        } else {
+            boolean z3 = storyItem.close_friends;
+            gn gnVar = this.e;
+            if (z3) {
+                c(15.0f, R.drawable.msg_stories_closefriends);
+                d(-7808710, -13781445);
+                gnVar.f(z2, true);
+            } else if (storyItem.contacts) {
+                c(17.33f, R.drawable.msg_folders_private);
+                d(-3905294, -6923014);
+                gnVar.f(z2, true);
+            } else {
+                if (!storyItem.selected_contacts) {
+                    if (z) {
+                        ArrayList<TLRPC.PrivacyRule> arrayList = storyItem.privacy;
+                        if (arrayList != null && !arrayList.isEmpty()) {
+                            c(17.33f, R.drawable.msg_folders_channels);
+                            d(-15292942, -15630089);
+                            gnVar.f(z2, true);
                         }
                     } else {
-                        int i14 = i11 * 3;
-                        i3 = i6;
-                        this.j.addCircle(fArr[i14], fArr[i14 + 1], fArr[i14 + 2] - i, Path.Direction.CW);
+                        this.f = false;
                     }
-                    i11++;
-                    i6 = i3;
-                    i7 = 3;
-                    i5 = 1;
-                    i8 = 4;
                 }
-                i2 = i6;
-                canvas.drawPath(this.j, paint);
+                c(17.33f, R.drawable.msg_folders_groups);
+                d(-18621, -618956);
+                gnVar.f(z2, true);
             }
-            i10++;
-            i6 = i2;
-            i7 = 3;
-            i4 = 0;
-            i5 = 1;
-            i8 = 4;
         }
-        canvas.restore();
+        setVisibility(this.f ? 0 : 8);
+        invalidate();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
+    public final void c(float f, int i) {
+        if (i == R.drawable.msg_stories_closefriends) {
+            setContentDescription(ki6.M0(2131744089, null));
+        } else if (i == R.drawable.msg_folders_private) {
+            setContentDescription(ki6.M0(2131744087, null));
+        } else if (i == R.drawable.msg_folders_groups) {
+            setContentDescription(ki6.M0(2131744077, null));
+        } else if (i == R.drawable.msg_folders_channels) {
+            setContentDescription(ki6.M0(2131744085, null));
+        }
+        Drawable[] drawableArr = this.n;
+        Drawable drawable = drawableArr[0];
+        drawableArr[1] = drawable;
+        float[] fArr = this.r;
+        fArr[1] = fArr[0];
+        if (drawable == null || i != this.h) {
+            Resources resources = getContext().getResources();
+            this.h = i;
+            drawableArr[0] = resources.getDrawable(i).mutate();
+            drawableArr[0].setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            fArr[0] = bm.O(f);
+            invalidate();
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.e = i;
+    public final void d(int i, int i2) {
+        Paint[] paintArr = this.d;
+        paintArr[1].setShader(paintArr[0].getShader());
+        if (this.a == i && this.b == i2) {
+            return;
+        }
+        float M = bm.M(23.0f);
+        this.a = i;
+        this.b = i2;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, M, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        Matrix matrix = this.c;
+        matrix.reset();
+        matrix.postTranslate(0.0f, bm.M(8.0f));
+        linearGradient.setLocalMatrix(matrix);
+        paintArr[0].setShader(linearGradient);
+        invalidate();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public float getCenterX() {
+        return (getWidth() / 2.0f) + getX() + (this.s ? 0 : bm.M(14.0f));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        char c;
+        float f2;
+        if (this.f) {
+            float O = this.s ? 0.0f : bm.O(7.0f);
+            float O2 = this.s ? bm.O(43.0f) : bm.O(23.66f);
+            float O3 = bm.O(23.66f);
+            RectF rectF = bm.P;
+            rectF.set(ds1.y(getWidth(), O2, 2.0f, O), (getHeight() - O3) / 2.0f, jo4.f(getWidth(), O2, 2.0f, O), (getHeight() + O3) / 2.0f);
+            float a = this.y.a(0.075f);
+            canvas.save();
+            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+            float e = this.e.e(false, 0.0f);
+            Paint[] paintArr = this.d;
+            if (e > 0.0f) {
+                paintArr[1].setAlpha(uv7.d4);
+                canvas.drawRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), paintArr[1]);
+            }
+            if (e < 1.0f) {
+                paintArr[0].setAlpha((int) ((1.0f - e) * 255.0f));
+                canvas.drawRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), paintArr[0]);
+            }
+            float abs = Math.abs(e - 0.5f) + 0.5f;
+            Drawable[] drawableArr = this.n;
+            Drawable drawable = drawableArr[1];
+            float[] fArr = this.r;
+            if (drawable == null || e <= 0.5f) {
+                f = 0.5f;
+                c = 0;
+                f2 = 12.0f;
+            } else {
+                float O4 = this.s ? bm.O(14.66f) + rectF.left : rectF.centerX();
+                Drawable drawable2 = drawableArr[1];
+                int w = (int) ss9.w(fArr[1], 2.0f, abs, O4);
+                float centerY = rectF.centerY();
+                float f3 = (fArr[1] / 2.0f) * abs;
+                f = 0.5f;
+                c = 0;
+                f2 = 12.0f;
+                drawable2.setBounds(w, (int) (centerY - f3), (int) (f3 + O4), (int) o40.B(fArr[1], 2.0f, abs, rectF.centerY()));
+                drawableArr[1].draw(canvas);
+            }
+            if (drawableArr[c] != null && e <= f) {
+                float O5 = this.s ? bm.O(14.66f) + rectF.left : rectF.centerX();
+                Drawable drawable3 = drawableArr[c];
+                int w2 = (int) ss9.w(fArr[c], 2.0f, abs, O5);
+                float centerY2 = rectF.centerY();
+                float f4 = (fArr[c] / 2.0f) * abs;
+                drawable3.setBounds(w2, (int) (centerY2 - f4), (int) (f4 + O5), (int) o40.B(fArr[c], 2.0f, abs, rectF.centerY()));
+                drawableArr[c].draw(canvas);
+            }
+            if (this.s) {
+                this.x.rewind();
+                this.x.moveTo(rectF.right - bm.O(15.66f), rectF.centerY() - bm.O(1.33f));
+                this.x.lineTo(rectF.right - bm.O(f2), bm.O(2.33f) + rectF.centerY());
+                this.x.lineTo(rectF.right - bm.O(8.16f), rectF.centerY() - bm.O(1.33f));
+                float O6 = bm.O(1.33f);
+                Paint paint = this.w;
+                paint.setStrokeWidth(O6);
+                canvas.drawPath(this.x, paint);
+            }
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(60.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.y.c(z);
     }
 }

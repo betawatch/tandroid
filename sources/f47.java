@@ -1,27 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class f47 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v47 b;
-
-    public /* synthetic */ f47(v47 v47Var, byte b) {
-        this.a = b;
-        this.b = v47Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        v47 v47Var = this.b;
-        switch (b) {
-            case 0:
-                v47Var.m0(new f47(v47Var, (byte) 1));
-                break;
-            default:
-                v47Var.p0();
-                break;
-        }
-    }
+public interface f47 {
+    void d(c37 c37Var, int i);
 }

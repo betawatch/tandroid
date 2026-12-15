@@ -3,7 +3,7 @@
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ot4 implements Runnable {
     public final /* synthetic */ FragmentContextView a;
@@ -27,10 +27,10 @@ public final class ot4 implements Runnable {
             return;
         }
         int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
-        String G = currentTime >= 86400 ? ii6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]) : bm.k0(currentTime);
+        String G = currentTime >= 86400 ? ki6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]) : bm.k0(currentTime);
         io ioVar = fragmentContextView.j0;
         if (!fragmentContextView.i0) {
-            G = ii6.M0(2131742994, null);
+            G = ki6.M0(2131742994, null);
         }
         ioVar.t(G, true, true);
         bm.g3(fragmentContextView.m0, 1000L);

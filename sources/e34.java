@@ -6,9 +6,9 @@ import android.util.Property;
 import android.view.MotionEvent;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class e34 extends psc {
+public final class e34 extends rsc {
     public final /* synthetic */ p54 x0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -17,7 +17,7 @@ public final class e34 extends psc {
         this.x0 = p54Var;
     }
 
-    @Override // psc, android.view.ViewGroup
+    @Override // rsc, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         if (this.x0.f) {
             return false;
@@ -32,7 +32,7 @@ public final class e34 extends psc {
         }
     }
 
-    @Override // psc
+    @Override // rsc
     public final void x(int i, boolean z) {
         p54 p54Var = this.x0;
         u34 u34Var = p54Var.J;

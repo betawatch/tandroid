@@ -1,68 +1,100 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Collections;
-import java.util.Set;
-import java.util.concurrent.Executor;
+import android.media.AudioRecordingConfiguration;
+import com.google.firebase.datatransport.TransportRegistrar;
+import java.io.InputStream;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.TurnCustomizer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class rfc {
-    public static volatile p83 e;
-    public final zl2 a;
-    public final zl2 b;
-    public final nf3 c;
-    public final kb0 d;
+public final /* synthetic */ class rfc implements ufc, et2, NativeLifecycleLock.NativeDisposer, Vector.TLDeserializer, vd, o6d {
+    public final /* synthetic */ byte a;
 
-    public rfc(zl2 zl2Var, zl2 zl2Var2, nf3 nf3Var, kb0 kb0Var, q9d q9dVar) {
-        this.a = zl2Var;
-        this.b = zl2Var2;
-        this.c = nf3Var;
-        this.d = kb0Var;
-        ((Executor) q9dVar.a).execute(new b3d(q9dVar, (byte) 16));
+    public /* synthetic */ rfc(byte b) {
+        this.a = b;
     }
 
-    public static rfc a() {
-        p83 p83Var = e;
-        if (p83Var != null) {
-            return (rfc) p83Var.f.get();
-        }
-        trb.b("Not initialized!");
-        return null;
+    public static /* bridge */ /* synthetic */ AudioRecordingConfiguration b(Object obj) {
+        return (AudioRecordingConfiguration) obj;
     }
 
-    public static void b(Context context) {
-        if (e == null) {
-            synchronized (rfc.class) {
-                if (e == null) {
-                    gl0 gl0Var = new gl0();
-                    context.getClass();
-                    gl0Var.a = context;
-                    e = gl0Var.b();
-                }
-            }
+    public static /* synthetic */ void e() {
+        throw new ClassCastException();
+    }
+
+    public static /* synthetic */ void f(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    public static /* synthetic */ void g(String str) {
+        throw new UnsupportedOperationException(str);
+    }
+
+    public static /* synthetic */ void h(String str, Throwable th) {
+        throw new RuntimeException(str, th);
+    }
+
+    public static /* synthetic */ void i(StringBuilder sb, Object obj) {
+        sb.append(obj);
+        throw new IllegalStateException(sb.toString());
+    }
+
+    public static /* synthetic */ void k(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    @Override // et2
+    public final Object H(mo2 mo2Var) {
+        pfc lambda$getComponents$0;
+        pfc lambda$getComponents$1;
+        pfc lambda$getComponents$2;
+        switch (this.a) {
+            case 1:
+                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(mo2Var);
+                return lambda$getComponents$0;
+            case 2:
+                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(mo2Var);
+                return lambda$getComponents$1;
+            default:
+                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(mo2Var);
+                return lambda$getComponents$2;
         }
     }
 
-    public final ofc c(c71 c71Var) {
-        byte[] bytes;
-        Set unmodifiableSet = dt8.B(c71Var) ? DesugarCollections.unmodifiableSet(c71.d) : Collections.singleton(new o64("proto"));
-        w37 a = cc0.a();
-        c71Var.getClass();
-        a.b = "cct";
-        String str = c71Var.a;
-        String str2 = c71Var.b;
-        if (str2 == null && str == null) {
-            bytes = null;
-        } else {
-            if (str2 == null) {
-                str2 = "";
-            }
-            bytes = jo4.q("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
+    @Override // o6d
+    public final InputStream a() {
+        return a.b.getResources().openRawResource(R.raw.default_pattern);
+    }
+
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.Int.TLDeserialize(inputSerializedData, i, z);
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        TurnCustomizer.lambda$dispose$0(j);
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
+        switch (this.a) {
+            case 14:
+                deVar.dismiss();
+                break;
+            default:
+                deVar.dismiss();
+                break;
         }
-        a.c = bytes;
-        return new ofc(unmodifiableSet, a.r(), this);
+    }
+
+    @Override // ufc
+    public final void d(Exception exc) {
     }
 }

@@ -1,25 +1,62 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class f36 implements gz7 {
-    public final /* synthetic */ byte a;
+public final class f36 {
+    public static final f36 d = new f36();
+    public final lp3 a = new lp3((byte) 14);
+    public final wuf b = usd.a;
+    public final ekd c = new ekd((byte) 27);
 
-    @Override // m64
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                throw new p64("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                hz7 hz7Var = (hz7) obj2;
-                hz7Var.a(w59.f, entry.getKey());
-                hz7Var.a(w59.g, entry.getValue());
-                return;
-            default:
-                throw new p64("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
+    public final Object a(w36 w36Var, String str) {
+        byte b;
+        w36Var.getClass();
+        ncc nccVar = new ncc(str);
+        Object l = new cwf(this, oed.c, nccVar, w36Var.d()).l(w36Var);
+        String str2 = (String) nccVar.f;
+        int i = nccVar.b;
+        while (i != -1 && i < str2.length()) {
+            int i2 = i + 1;
+            char charAt = str2.charAt(i);
+            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
+                nccVar.b = i2;
+                b = b1e.a(charAt);
+                break;
+            }
+            i = i2;
+        }
+        nccVar.b = str2.length();
+        b = 10;
+        if (b == 10) {
+            return l;
+        }
+        ncc.m(nccVar, "Expected EOF after parsing, but had " + str.charAt(nccVar.b - 1) + " instead", 0, 6);
+        throw null;
+    }
+
+    public final String b(w36 w36Var, Object obj) {
+        char[] cArr;
+        w36Var.getClass();
+        il1 il1Var = new il1((byte) 1);
+        hl1 hl1Var = hl1.c;
+        synchronized (hl1Var) {
+            kt ktVar = hl1Var.a;
+            cArr = null;
+            char[] cArr2 = (char[]) (ktVar.isEmpty() ? null : ktVar.removeLast());
+            if (cArr2 != null) {
+                hl1Var.b -= cArr2.length;
+                cArr = cArr2;
+            }
+        }
+        if (cArr == null) {
+            cArr = new char[128];
+        }
+        il1Var.b = cArr;
+        try {
+            new k40(new w41(il1Var, (byte) 3), this, oed.c, new k40[oed.n.h()]).j(w36Var, obj);
+            return il1Var.toString();
+        } finally {
+            il1Var.b();
         }
     }
 }

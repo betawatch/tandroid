@@ -1,57 +1,42 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class cna implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
-    public final Rect b;
-    public final /* synthetic */ una c;
+public final class cna implements jo3 {
+    public final /* synthetic */ wna a;
 
-    public cna(una unaVar, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.c = unaVar;
-                this.b = new Rect();
-                break;
-            default:
-                this.c = unaVar;
-                this.b = new Rect();
-                break;
-        }
+    public cna(wna wnaVar) {
+        this.a = wnaVar;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        o8 o8Var;
-        o8 o8Var2;
-        byte b = this.a;
-        una unaVar = this.c;
-        Rect rect = this.b;
-        switch (b) {
-            case 0:
-                if (motionEvent.getActionMasked() == 0 && (o8Var = unaVar.A2) != null && o8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        unaVar.A2.d(true);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (motionEvent.getActionMasked() == 0 && (o8Var2 = unaVar.A2) != null && o8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        unaVar.A2.d(true);
-                        break;
-                    }
-                }
-                break;
+    @Override // jo3
+    public final void a(wo6 wo6Var, ArrayList arrayList) {
+        int i = 0;
+        while (i < arrayList.size()) {
+            TLObject tLObject = ((ko3) arrayList.get(i)).a;
+            if ((tLObject instanceof TLRPC.Chat) && !bf2.B((TLRPC.Chat) tLObject)) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
         }
-        return false;
+        wna wnaVar = this.a;
+        wnaVar.v2 = arrayList;
+        for (int i2 = 0; i2 < wnaVar.v2.size(); i2++) {
+            ko3 ko3Var = (ko3) wnaVar.v2.get(i2);
+            TLObject tLObject2 = ko3Var.a;
+            if (tLObject2 instanceof TLRPC.User) {
+                oj7.s1(wnaVar.a).j4((TLRPC.User) ko3Var.a, true, false);
+            } else if (tLObject2 instanceof TLRPC.Chat) {
+                oj7.s1(wnaVar.a).b4((TLRPC.Chat) ko3Var.a, true);
+            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
+                oj7.s1(wnaVar.a).g4((TLRPC.EncryptedChat) ko3Var.a, true);
+            }
+        }
+        wnaVar.D1.f();
     }
 }

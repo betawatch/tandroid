@@ -5,9 +5,9 @@ import java.io.File;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i20 implements zmc {
+public final /* synthetic */ class i20 implements cnc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ p30 b;
 
@@ -16,19 +16,19 @@ public final /* synthetic */ class i20 implements zmc {
         this.b = p30Var;
     }
 
-    @Override // zmc
+    @Override // cnc
     public final void a(Object obj) {
         TLRPC.Document F0;
         byte b = this.a;
         p30 p30Var = this.b;
         switch (b) {
             case 0:
-                bb7 bb7Var = (bb7) obj;
-                if (bb7Var != null && p30Var.l2 != null && (F0 = bb7Var.F0()) != null) {
+                db7 db7Var = (db7) obj;
+                if (db7Var != null && p30Var.l2 != null && (F0 = db7Var.F0()) != null) {
                     if (F0.id == 0) {
                         de deVar = new de(3, null, p30Var.getContext());
                         deVar.r(180L);
-                        File file = new File(bb7Var.k.attachPath);
+                        File file = new File(db7Var.k.attachPath);
                         if (file.exists()) {
                             xf4.H(p30Var.a).h0(new rd(p30Var, deVar, F0, (byte) 5), file.getAbsolutePath());
                             break;
@@ -40,10 +40,10 @@ public final /* synthetic */ class i20 implements zmc {
                         tL_inputDocument.id = F0.id;
                         tL_inputDocument.access_hash = F0.access_hash;
                         tL_inputDocument.file_reference = F0.file_reference;
-                        hj7 hj7Var = p30Var.l2;
-                        if (hj7Var != null) {
-                            hj7Var.c.add(0, hj7Var.d(F0));
-                            hj7Var.e();
+                        jj7 jj7Var = p30Var.l2;
+                        if (jj7Var != null) {
+                            jj7Var.c.add(0, jj7Var.d(F0));
+                            jj7Var.e();
                         }
                         p30Var.m2.clear();
                         p30Var.m2.addAll(p30Var.l2.c);
@@ -55,8 +55,8 @@ public final /* synthetic */ class i20 implements zmc {
                 break;
             default:
                 FrameLayout frameLayout = (FrameLayout) p30Var.b;
-                ayb aybVar = p30Var.H0;
-                new m41(frameLayout, aybVar).o(l41.G, aybVar).j();
+                cyb cybVar = p30Var.H0;
+                new m41(frameLayout, cybVar).o(l41.G, cybVar).j();
                 break;
         }
     }

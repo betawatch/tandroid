@@ -14,7 +14,7 @@ import java.util.concurrent.Callable;
 import org.webrtc.EglBase;
 import org.webrtc.EglThread;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class da3 implements Callable {
     public final /* synthetic */ byte a;
@@ -77,7 +77,7 @@ public final /* synthetic */ class da3 implements Callable {
             default:
                 Context context = (Context) this.b;
                 Intent intent = (Intent) this.c;
-                aia E = aia.E();
+                cia E = cia.E();
                 if (Log.isLoggable("FirebaseMessaging", 3)) {
                     Log.d("FirebaseMessaging", "Starting service");
                 }
@@ -113,7 +113,7 @@ public final /* synthetic */ class da3 implements Callable {
                 }
                 try {
                     if (E.K(context)) {
-                        startService = jtd.d(context, intent2);
+                        startService = ltd.d(context, intent2);
                     } else {
                         startService = context.startService(intent2);
                         Log.d("FirebaseMessaging", "Missing wake lock permission, service start may be delayed");

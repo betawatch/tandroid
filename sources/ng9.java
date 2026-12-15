@@ -1,12 +1,21 @@
 // default package
 
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public abstract class ng9 {
+    public abstract void a();
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public class ng9 {
-    public EdgeEffect a(RecyclerView recyclerView, int i) {
-        return new EdgeEffect(recyclerView.getContext());
+    public void c(int i, int i2, Object obj) {
+        b(i, i2);
+    }
+
+    public abstract void d(int i, int i2);
+
+    public abstract void f(int i, int i2);
+
+    public void b(int i, int i2) {
+    }
+
+    public void e(int i, int i2) {
     }
 }

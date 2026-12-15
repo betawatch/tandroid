@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class qs2 {
     public final String a;
@@ -27,8 +27,8 @@ public final class qs2 {
         this.g = DesugarCollections.unmodifiableSet(set3);
     }
 
-    public static ps2 a(n99 n99Var) {
-        return new ps2(n99Var, new n99[0]);
+    public static ps2 a(p99 p99Var) {
+        return new ps2(p99Var, new p99[0]);
     }
 
     public static ps2 b(Class cls) {
@@ -39,10 +39,10 @@ public final class qs2 {
         HashSet hashSet = new HashSet();
         HashSet hashSet2 = new HashSet();
         HashSet hashSet3 = new HashSet();
-        hashSet.add(n99.a(cls));
+        hashSet.add(p99.a(cls));
         for (Class cls2 : clsArr) {
-            n7f.a(cls2, "Null interface");
-            hashSet.add(n99.a(cls2));
+            p7f.a(cls2, "Null interface");
+            hashSet.add(p99.a(cls2));
         }
         return new qs2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new os2(obj, (byte) 0), hashSet3);
     }

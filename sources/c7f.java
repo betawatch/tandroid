@@ -1,28 +1,19 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class c7f {
-    public static boolean a(sf8 sf8Var, sf8 sf8Var2) {
-        if (sf8Var == null) {
-            if (sf8Var2 == null) {
-                return true;
-            }
-        } else if (sf8Var2 != null) {
-            String str = sf8Var.d;
-            String str2 = sf8Var2.d;
-            return (str == null && str2 == null) ? Objects.equals(Objects.toString(sf8Var.a), Objects.toString(sf8Var2.a)) && Objects.equals(sf8Var.c, sf8Var2.c) && Boolean.valueOf(sf8Var.e).equals(Boolean.valueOf(sf8Var2.e)) && Boolean.valueOf(sf8Var.f).equals(Boolean.valueOf(sf8Var2.f)) : Objects.equals(str, str2);
-        }
-        return false;
+public final class c7f implements iz7 {
+    public static final c7f a = new c7f();
+
+    static {
+        n4c.y(n4c.p(byd.class, new wvd(1)));
     }
 
-    public static int b(sf8 sf8Var) {
-        if (sf8Var == null) {
-            return 0;
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        String str = sf8Var.d;
-        return str != null ? str.hashCode() : Objects.hash(sf8Var.a, sf8Var.c, Boolean.valueOf(sf8Var.e), Boolean.valueOf(sf8Var.f));
+        throw null;
     }
 }

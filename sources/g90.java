@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class g90 {
     public final int a;
@@ -8,7 +8,7 @@ public final class g90 {
 
     public g90(int i, long j) {
         if (i == 0) {
-            zad.f("Null status");
+            bbd.f("Null status");
             throw null;
         }
         this.a = i;
@@ -23,11 +23,11 @@ public final class g90 {
             return false;
         }
         g90 g90Var = (g90) obj;
-        return dt8.c(this.a, g90Var.a) && this.b == g90Var.b;
+        return ft8.c(this.a, g90Var.a) && this.b == g90Var.b;
     }
 
     public final int hashCode() {
-        int F = (dt8.F(this.a) ^ 1000003) * 1000003;
+        int F = (ft8.F(this.a) ^ 1000003) * 1000003;
         long j = this.b;
         return F ^ ((int) ((j >>> 32) ^ j));
     }
@@ -37,6 +37,6 @@ public final class g90 {
         int i = this.a;
         sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
         sb.append(", nextRequestWaitMillis=");
-        return e37.p(sb, this.b, "}");
+        return g37.p(sb, this.b, "}");
     }
 }

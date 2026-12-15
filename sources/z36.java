@@ -1,14 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class z36 {
-    public final c8 a;
-    public final byte b;
+import android.os.Bundle;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public z36(c8 c8Var, int i) {
-        this.a = c8Var;
-        this.b = i;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class z36 extends p71 {
+    public final /* synthetic */ om3 f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z36(Bundle bundle, om3 om3Var) {
+        super(bundle);
+        this.f = om3Var;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        super.onTransitionAnimationEnd(z, z2);
+        if (!z || z2) {
+            return;
+        }
+        this.f.removeSelfFromStack();
     }
 }

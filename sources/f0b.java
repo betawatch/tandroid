@@ -1,88 +1,32 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.ListIterator;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class f0b implements kh3 {
-    public final char a;
-    public int b = 0;
-    public final LinkedList c = new LinkedList();
+public abstract class f0b {
+    public static final /* synthetic */ int a = 0;
 
-    public f0b(char c) {
-        this.a = c;
-    }
-
-    @Override // kh3
-    public final void a(wub wubVar, wub wubVar2, int i) {
-        kh3 kh3Var;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                kh3Var = (kh3) linkedList.getFirst();
-                break;
-            } else {
-                kh3Var = (kh3) it.next();
-                if (kh3Var.c() <= i) {
-                    break;
-                }
-            }
+    static {
+        Object dn9Var;
+        Object dn9Var2;
+        Exception exc = new Exception();
+        String simpleName = ved.class.getSimpleName();
+        StackTraceElement stackTraceElement = exc.getStackTrace()[0];
+        new StackTraceElement("_COROUTINE.".concat(simpleName), "_", stackTraceElement.getFileName(), stackTraceElement.getLineNumber());
+        try {
+            dn9Var = yg0.class.getCanonicalName();
+        } catch (Throwable th) {
+            dn9Var = new dn9(th);
         }
-        kh3Var.a(wubVar, wubVar2, i);
-    }
-
-    @Override // kh3
-    public final char b() {
-        return this.a;
-    }
-
-    @Override // kh3
-    public final int c() {
-        return this.b;
-    }
-
-    @Override // kh3
-    public final int d(jh3 jh3Var, jh3 jh3Var2) {
-        kh3 kh3Var;
-        int i = jh3Var.g;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                kh3Var = (kh3) linkedList.getFirst();
-                break;
-            }
-            kh3Var = (kh3) it.next();
-            if (kh3Var.c() <= i) {
-                break;
-            }
+        if (fn9.a(dn9Var) != null) {
+            dn9Var = "kotlin.coroutines.jvm.internal.BaseContinuationImpl";
         }
-        return kh3Var.d(jh3Var, jh3Var2);
-    }
-
-    @Override // kh3
-    public final char e() {
-        return this.a;
-    }
-
-    public final void f(kh3 kh3Var) {
-        int c = kh3Var.c();
-        LinkedList linkedList = this.c;
-        ListIterator listIterator = linkedList.listIterator();
-        while (listIterator.hasNext()) {
-            int c2 = ((kh3) listIterator.next()).c();
-            if (c > c2) {
-                listIterator.previous();
-                listIterator.add(kh3Var);
-                return;
-            } else if (c == c2) {
-                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
-            }
+        try {
+            dn9Var2 = f0b.class.getCanonicalName();
+        } catch (Throwable th2) {
+            dn9Var2 = new dn9(th2);
         }
-        linkedList.add(kh3Var);
-        this.b = c;
+        if (fn9.a(dn9Var2) != null) {
+            dn9Var2 = "kotlinx.coroutines.internal.StackTraceRecoveryKt";
+        }
     }
 }

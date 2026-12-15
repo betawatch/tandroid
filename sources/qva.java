@@ -1,306 +1,195 @@
 // default package
 
-import androidx.media3.decoder.SimpleDecoderOutputBuffer;
-import java.util.ArrayDeque;
-import java.util.concurrent.Executor;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public abstract class qva implements ic3 {
-    public final rh4 a;
-    public final nc3[] e;
-    public final pc3[] f;
-    public int g;
-    public int h;
-    public nc3 i;
-    public lc3 j;
-    public boolean k;
-    public boolean l;
-    public int m;
-    public Executor o;
-    public pva p;
-    public pva q;
-    public final Object b = new Object();
-    public long n = -9223372036854775807L;
-    public final ArrayDeque c = new ArrayDeque();
-    public final ArrayDeque d = new ArrayDeque();
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class qva implements w87 {
+    public final nva a;
+    public final oh0 b;
+    public final cyb c;
+    public final xm0 d;
+    public View e;
+    public boolean f;
+    public boolean n;
+    public RectF r;
+    public int s;
+    public int w;
+    public int h = 0;
+    public final int[] x = new int[2];
+    public final Rect y = new Rect();
 
-    public qva(nc3[] nc3VarArr, pc3[] pc3VarArr) {
-        this.e = nc3VarArr;
-        this.g = nc3VarArr.length;
-        for (int i = 0; i < this.g; i++) {
-            this.e[i] = f();
-        }
-        this.f = pc3VarArr;
-        this.h = pc3VarArr.length;
-        for (int i2 = 0; i2 < this.h; i2++) {
-            this.f[i2] = g();
-        }
-        rh4 rh4Var = new rh4(this);
-        this.a = rh4Var;
-        rh4Var.start();
+    public qva(nva nvaVar, oh0 oh0Var, cyb cybVar) {
+        this.a = nvaVar;
+        this.b = oh0Var;
+        this.c = cybVar;
+        this.d = u4e.l(cybVar);
     }
 
-    @Override // ic3
-    public final void a(long j) {
-        synchronized (this.b) {
-            m7f.p(this.g == this.e.length || this.k);
-            this.n = j;
-        }
+    @Override // w87
+    public final boolean a() {
+        return false;
     }
 
-    @Override // ic3
-    public final Object d() {
-        nc3 nc3Var;
-        synchronized (this.b) {
-            lc3 lc3Var = this.j;
-            if (lc3Var != null) {
-                throw lc3Var;
-            }
-            m7f.p(this.i == null);
-            int i = this.g;
-            if (i == 0) {
-                nc3Var = null;
-            } else {
-                nc3[] nc3VarArr = this.e;
-                int i2 = i - 1;
-                this.g = i2;
-                nc3Var = nc3VarArr[i2];
-            }
-            this.i = nc3Var;
-        }
-        return nc3Var;
-    }
-
-    public nc3 f() {
-        return new nc3(1, 0);
-    }
-
-    @Override // ic3
-    public final void flush() {
-        synchronized (this.b) {
-            this.k = true;
-            this.m = 0;
-            nc3 nc3Var = this.i;
-            if (nc3Var != null) {
-                n(nc3Var, false);
-                this.i = null;
-            }
-            while (!this.c.isEmpty()) {
-                n((nc3) this.c.removeFirst(), false);
-            }
-            while (!this.d.isEmpty()) {
-                ((pc3) this.d.removeFirst()).release();
+    @Override // w87
+    public final void b(nva nvaVar, t7 t7Var) {
+        boolean z = nvaVar != null;
+        if (this.f != z) {
+            this.f = z;
+            View view = this.e;
+            if (z) {
+                this.h = view.getVisibility();
+                this.e.setVisibility(4);
+            } else if (view.getVisibility() == 4) {
+                this.e.setVisibility(this.h);
             }
         }
     }
 
-    public pc3 g() {
-        return new SimpleDecoderOutputBuffer(new hx3(this, (byte) 17));
-    }
-
-    public lc3 h(Throwable th) {
-        return new ps5("Unexpected decode error", th);
-    }
-
-    public abstract lc3 i(nc3 nc3Var, pc3 pc3Var, boolean z);
-
-    public final boolean j() {
-        lc3 h;
-        synchronized (this.b) {
-            while (!this.l) {
-                if (!this.c.isEmpty() && this.h > 0) {
-                    break;
-                }
-                this.b.wait();
-            }
-            if (this.l) {
-                return false;
-            }
-            nc3 nc3Var = (nc3) this.c.removeFirst();
-            pc3[] pc3VarArr = this.f;
-            int i = this.h - 1;
-            this.h = i;
-            pc3 pc3Var = pc3VarArr[i];
-            boolean z = this.k;
-            this.k = false;
-            if (nc3Var.isEndOfStream()) {
-                pc3Var.addFlag(4);
-            } else {
-                pc3Var.timeUs = nc3Var.e;
-                if (nc3Var.isFirstSample()) {
-                    pc3Var.addFlag(TLObject.FLAG_27);
-                }
-                if (!l(nc3Var.e)) {
-                    pc3Var.shouldBeSkipped = true;
-                }
-                try {
-                    h = i(nc3Var, pc3Var, z);
-                } catch (OutOfMemoryError e) {
-                    h = h(e);
-                } catch (RuntimeException e2) {
-                    h = h(e2);
-                }
-                if (h != null) {
-                    synchronized (this.b) {
-                        this.j = h;
-                    }
-                    return false;
-                }
-            }
-            synchronized (this.b) {
-                if (this.k) {
-                    pc3Var.release();
-                } else {
-                    boolean z2 = pc3Var.shouldBeSkipped;
-                    int i2 = this.m;
-                    if (z2) {
-                        this.m = i2 + 1;
-                        pc3Var.release();
-                    } else {
-                        pc3Var.skippedOutputBufferCount = i2;
-                        this.m = 0;
-                        this.d.addLast(pc3Var);
-                        pva pvaVar = this.p;
-                        Executor executor = this.o;
-                        if (pvaVar != null && executor != null) {
-                            executor.execute(pvaVar);
-                        }
-                    }
-                }
-                n(nc3Var, true);
-            }
+    @Override // w87
+    public final boolean c(t7 t7Var, RectF rectF) {
+        RectF rectF2 = this.r;
+        if (rectF2 != null) {
+            rectF.set(rectF2);
             return true;
         }
+        rectF.set(0.0f, 0.0f, this.e.getWidth(), this.e.getHeight());
+        return true;
     }
 
-    @Override // ic3
-    /* renamed from: k, reason: merged with bridge method [inline-methods] */
-    public final pc3 c() {
-        synchronized (this.b) {
-            lc3 lc3Var = this.j;
-            if (lc3Var != null) {
-                throw lc3Var;
-            }
-            if (this.d.isEmpty()) {
-                return null;
-            }
-            return (pc3) this.d.removeFirst();
-        }
+    @Override // w87
+    public final boolean e() {
+        return false;
     }
 
-    public final boolean l(long j) {
-        boolean z;
-        synchronized (this.b) {
-            long j2 = this.n;
-            z = j2 == -9223372036854775807L || j >= j2;
-        }
-        return z;
+    @Override // w87
+    public final boolean f(t7 t7Var) {
+        return false;
     }
 
-    @Override // ic3
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public final void e(nc3 nc3Var) {
-        synchronized (this.b) {
-            lc3 lc3Var = this.j;
-            if (lc3Var != null) {
-                throw lc3Var;
-            }
-            m7f.f(nc3Var == this.i);
-            this.c.addLast(nc3Var);
-            if (!this.c.isEmpty() && this.h > 0) {
-                this.b.notify();
-            }
-            this.i = null;
-        }
+    @Override // w87
+    public final boolean g() {
+        return true;
     }
 
-    public final void n(nc3 nc3Var, boolean z) {
-        nc3Var.clear();
-        int i = this.g;
-        this.g = i + 1;
-        this.e[i] = nc3Var;
-        pva pvaVar = this.q;
-        Executor executor = this.o;
-        if (!z || pvaVar == null || executor == null) {
-            return;
-        }
-        executor.execute(pvaVar);
+    @Override // w87
+    public final int getButtonsGlassBackgroundColor() {
+        xm0 xm0Var = this.d;
+        return xm0Var.a(xm0Var.e);
     }
 
-    public final void o(pc3 pc3Var) {
-        synchronized (this.b) {
-            pc3Var.clear();
-            pc3[] pc3VarArr = this.f;
-            int i = this.h;
-            this.h = i + 1;
-            pc3VarArr[i] = pc3Var;
-            if (!this.c.isEmpty() && this.h > 0) {
-                this.b.notify();
-            }
-        }
+    @Override // w87
+    public final jm0 getButtonsGlassColorProvider() {
+        return this.d;
     }
 
-    /* JADX WARN: Type inference failed for: r4v1, types: [pva] */
-    /* JADX WARN: Type inference failed for: r4v2, types: [pva] */
-    public final void p(final hc3 hc3Var, Executor executor) {
-        synchronized (this.b) {
-            this.o = executor;
-            final byte b = 0;
-            this.p = new Runnable() { // from class: pva
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b2 = b;
-                    hc3 hc3Var2 = hc3Var;
-                    switch (b2) {
-                        case 0:
-                            hc3Var2.a();
-                            break;
-                        default:
-                            hc3Var2.c();
-                            break;
-                    }
-                }
-            };
-            final byte b2 = 1;
-            this.q = new Runnable() { // from class: pva
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b22 = b2;
-                    hc3 hc3Var2 = hc3Var;
-                    switch (b22) {
-                        case 0:
-                            hc3Var2.a();
-                            break;
-                        default:
-                            hc3Var2.c();
-                            break;
-                    }
-                }
-            };
-        }
+    @Override // w87
+    public final int getMenuAnchorTint() {
+        return 0;
     }
 
-    public final void q(int i) {
-        int i2 = this.g;
-        nc3[] nc3VarArr = this.e;
-        m7f.p(i2 == nc3VarArr.length);
-        for (nc3 nc3Var : nc3VarArr) {
-            nc3Var.c(i);
-        }
+    @Override // w87
+    public final int getMenuDimAlpha() {
+        return -1;
     }
 
-    @Override // ic3
-    public void release() {
-        synchronized (this.b) {
-            this.l = true;
-            this.b.notify();
+    @Override // w87
+    public final int getMenuExtraBelow() {
+        return 0;
+    }
+
+    @Override // w87
+    public final jm0 getMenuGlassColorProvider() {
+        return this.d;
+    }
+
+    @Override // w87
+    public final View getMenuHostView() {
+        return this.e;
+    }
+
+    @Override // w87
+    public final int getMenuMaxHeight() {
+        return 0;
+    }
+
+    @Override // w87
+    public final cyb getMenuResourcesProvider() {
+        return this.c;
+    }
+
+    @Override // w87
+    public final int getMenuRise() {
+        return 0;
+    }
+
+    @Override // w87
+    public final int getMenuShiftX() {
+        return this.s;
+    }
+
+    @Override // w87
+    public final int getMenuShiftY() {
+        return this.w;
+    }
+
+    @Override // w87
+    public final View getMenuView() {
+        return this.e;
+    }
+
+    @Override // w87
+    public final nva getOpenMenuOverlay() {
+        if (this.f) {
+            return this.a;
         }
-        try {
-            this.a.join();
-        } catch (InterruptedException unused) {
-            Thread.currentThread().interrupt();
+        return null;
+    }
+
+    @Override // w87
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // w87
+    public final boolean i() {
+        View view = this.e;
+        if (view == null || this.n) {
+            return false;
+        }
+        int[] iArr = this.x;
+        view.getLocationOnScreen(iArr);
+        View view2 = this.e;
+        Rect rect = this.y;
+        view2.getWindowVisibleDisplayFrame(rect);
+        return (this.e.getHeight() / 2) + iArr[1] > (rect.height() > 0 ? rect.centerY() : bm.q.y / 2);
+    }
+
+    @Override // w87
+    public final boolean j(t7 t7Var) {
+        return true;
+    }
+
+    @Override // w87
+    public final rm0 k(nva nvaVar) {
+        rm0 c = this.b.e.c(nvaVar, null, false);
+        c.q(this.d);
+        ft8.s(c, bm.M(21.0f), 6.0f);
+        return c;
+    }
+
+    @Override // w87
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // w87
+    public final void setMenuGlassFrostedProgress(float f) {
+        m55 m55Var = this.b.f;
+        if (m55Var != null) {
+            m55Var.j(f);
         }
     }
 }

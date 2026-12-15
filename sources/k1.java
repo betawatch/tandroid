@@ -15,7 +15,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class k1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -37,7 +37,7 @@ public final /* synthetic */ class k1 implements View.OnClickListener {
                 ((t1) obj).h();
                 break;
             case 1:
-                ((ql7) obj).run();
+                ((sl7) obj).run();
                 break;
             case 2:
                 ((p5) obj).dismiss();
@@ -65,18 +65,18 @@ public final /* synthetic */ class k1 implements View.OnClickListener {
                     new m9(o9Var.getContext()).show();
                     break;
                 } else {
-                    new e00(o9Var.getContext(), null, null, (b05) o9Var.e.get(0)).show();
+                    new e00(o9Var.getContext(), null, null, (d05) o9Var.e.get(0)).show();
                     break;
                 }
             case 5:
                 ib ibVar = (ib) obj;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ibVar.getContext());
-                String M0 = ii6.M0(2131742371, null);
+                String M0 = ki6.M0(2131742371, null);
                 de deVar = alertDialog$Builder.a;
                 deVar.S = M0;
-                deVar.U = ii6.M0(2131742372, null);
-                alertDialog$Builder.j(ii6.M0(2131747473, null), new xa(ibVar));
-                alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+                deVar.U = ki6.M0(2131742372, null);
+                alertDialog$Builder.j(ki6.M0(2131747473, null), new xa(ibVar));
+                alertDialog$Builder.g(ki6.M0(2131752564, null), null);
                 alertDialog$Builder.o();
                 break;
             case 6:
@@ -85,20 +85,20 @@ public final /* synthetic */ class k1 implements View.OnClickListener {
                 if (tL_channelAdminLogEventsFilter.join && tL_channelAdminLogEventsFilter.leave && tL_channelAdminLogEventsFilter.edit_rank && tL_channelAdminLogEventsFilter.invite && tL_channelAdminLogEventsFilter.ban && tL_channelAdminLogEventsFilter.unban && tL_channelAdminLogEventsFilter.kick && tL_channelAdminLogEventsFilter.unkick && tL_channelAdminLogEventsFilter.promote && tL_channelAdminLogEventsFilter.demote && tL_channelAdminLogEventsFilter.info && tL_channelAdminLogEventsFilter.settings && tL_channelAdminLogEventsFilter.pinned && tL_channelAdminLogEventsFilter.edit && tL_channelAdminLogEventsFilter.delete && tL_channelAdminLogEventsFilter.group_call && tL_channelAdminLogEventsFilter.invites) {
                     mbVar.P1 = null;
                 }
-                uo6 uo6Var = mbVar.R1;
-                if (uo6Var != null && mbVar.Q1 != null && uo6Var.m() >= mbVar.Q1.size()) {
+                wo6 wo6Var = mbVar.R1;
+                if (wo6Var != null && mbVar.Q1 != null && wo6Var.m() >= mbVar.Q1.size()) {
                     mbVar.R1 = null;
                 }
                 og1 og1Var = mbVar.X1;
                 TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter2 = mbVar.P1;
-                uo6 uo6Var2 = mbVar.R1;
+                wo6 wo6Var2 = mbVar.R1;
                 ih1 ih1Var = og1Var.a;
                 ih1Var.w0 = tL_channelAdminLogEventsFilter2;
-                ih1Var.y0 = uo6Var2;
-                if (tL_channelAdminLogEventsFilter2 == null && uo6Var2 == null) {
-                    ih1Var.J.setSubtitle(ii6.M0(2131751033, null));
+                ih1Var.y0 = wo6Var2;
+                if (tL_channelAdminLogEventsFilter2 == null && wo6Var2 == null) {
+                    ih1Var.J.setSubtitle(ki6.M0(2131751033, null));
                 } else {
-                    ih1Var.J.setSubtitle(ii6.M0(2131750871, null));
+                    ih1Var.J.setSubtitle(ki6.M0(2131750871, null));
                 }
                 ih1Var.Y0(true);
                 mbVar.dismiss();
@@ -141,12 +141,12 @@ public final /* synthetic */ class k1 implements View.OnClickListener {
                     int i = ((e80) view).e;
                     if (f80Var.a0() == 0 && i > 0) {
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(f80Var.getParentActivity());
-                        String M02 = ii6.M0(2131748305, null);
+                        String M02 = ki6.M0(2131748305, null);
                         de deVar3 = alertDialog$Builder2.a;
                         deVar3.S = M02;
-                        deVar3.U = ii6.a0("AutoDeleteConfirmMessage", null, 2131753851, ii6.c0(i * 60));
-                        alertDialog$Builder2.g(ii6.M0(2131752564, null), new g10((byte) 7));
-                        alertDialog$Builder2.j(ii6.M0(2131751119, null), new o(f80Var, view, (byte) 16));
+                        deVar3.U = ki6.a0("AutoDeleteConfirmMessage", null, 2131753851, ki6.c0(i * 60));
+                        alertDialog$Builder2.g(ki6.M0(2131752564, null), new g10((byte) 7));
+                        alertDialog$Builder2.j(ki6.M0(2131751119, null), new o(f80Var, view, (byte) 16));
                         alertDialog$Builder2.o();
                         break;
                     } else {
@@ -154,7 +154,7 @@ public final /* synthetic */ class k1 implements View.OnClickListener {
                         break;
                     }
                 } else {
-                    dk.k(f80Var.getParentActivity(), null, new zv9((Object) f80Var, (byte) 8));
+                    dk.k(f80Var.getParentActivity(), null, new bw9((Object) f80Var, (byte) 8));
                     break;
                 }
             case 15:
@@ -180,7 +180,7 @@ public final /* synthetic */ class k1 implements View.OnClickListener {
                 ((uz) obj).run();
                 break;
             case 21:
-                ((elc) obj).run();
+                ((glc) obj).run();
                 break;
             case 22:
                 ((ys0) obj).w.h0(1);
@@ -223,9 +223,9 @@ public final /* synthetic */ class k1 implements View.OnClickListener {
                 int i3 = g51Var.a;
                 boolean z = g51Var.r;
                 g51Var.r = !z;
-                g51Var.h.c(ii6.M0(!z ? 2131753687 : 2131753684, null), true, true);
+                g51Var.h.c(ki6.M0(!z ? 2131753687 : 2131753684, null), true, true);
                 joVar.a();
-                joVar.c(ii6.M0(g51Var.r ? 2131753685 : 2131753686, null), true, true);
+                joVar.c(ki6.M0(g51Var.r ? 2131753685 : 2131753686, null), true, true);
                 boolean z2 = g51Var.r;
                 int i4 = g51Var.x;
                 if (z2) {
@@ -233,9 +233,9 @@ public final /* synthetic */ class k1 implements View.OnClickListener {
                 } else {
                     g51Var.x = i4 & (-2);
                 }
-                mj7.s1(i3).Z3.edit().putInt("dialog_botflags" + g51Var.s, g51Var.x).apply();
+                oj7.s1(i3).Z3.edit().putInt("dialog_botflags" + g51Var.s, g51Var.x).apply();
                 TL_account.toggleConnectedBotPaused toggleconnectedbotpaused = new TL_account.toggleConnectedBotPaused();
-                toggleconnectedbotpaused.peer = mj7.s1(i3).j1(g51Var.s);
+                toggleconnectedbotpaused.peer = oj7.s1(i3).j1(g51Var.s);
                 toggleconnectedbotpaused.paused = g51Var.r;
                 ConnectionsManager.getInstance(i3).sendRequest(toggleconnectedbotpaused, null);
                 break;
@@ -250,7 +250,7 @@ public final /* synthetic */ class k1 implements View.OnClickListener {
             case 28:
                 d81 d81Var = (d81) obj;
                 AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(d81Var.getContext());
-                String M03 = ii6.M0(2131752057, null);
+                String M03 = ki6.M0(2131752057, null);
                 io ioVar = d81Var.c;
                 if (TextUtils.isEmpty(ioVar.i)) {
                     str = "";
@@ -260,15 +260,15 @@ public final /* synthetic */ class k1 implements View.OnClickListener {
                 String concat = M03.concat(str);
                 de deVar4 = alertDialog$Builder3.a;
                 deVar4.S = concat;
-                deVar4.U = ii6.M0(2131744374, null);
+                deVar4.U = ki6.M0(2131744374, null);
                 alertDialog$Builder3.j(d81Var.b.i, new mh0(d81Var, (byte) 23));
-                alertDialog$Builder3.g(ii6.M0(2131752564, null), null);
+                alertDialog$Builder3.g(ki6.M0(2131752564, null), null);
                 d81Var.d.showDialog(deVar4);
                 View d = deVar4.d(-1);
                 if (d instanceof TextView) {
-                    int i5 = eyb.j7;
-                    gzb.X((TextView) d, i5, null);
-                    d.setBackground(eyb.G0(bm.M(6.0f), eyb.p1(0.12f, eyb.v0(null, i5, false))));
+                    int i5 = gyb.j7;
+                    izb.X((TextView) d, i5, null);
+                    d.setBackground(gyb.G0(bm.M(6.0f), gyb.p1(0.12f, gyb.v0(null, i5, false))));
                     break;
                 }
                 break;

@@ -1,102 +1,115 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.CancellationException;
+import j$.util.DesugarCollections;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class vk5 extends g03 implements rg3 {
-    public final Handler c;
-    public final boolean d;
-    public final vk5 e;
+public final class vk5 extends h2 {
+    public static final /* synthetic */ yl4 E;
+    public static final /* synthetic */ yl4 F;
+    public static final /* synthetic */ yl4 G;
+    public static final /* synthetic */ yl4 x;
+    public static final /* synthetic */ yl4 y;
+    public String e;
+    public String f;
+    public long h;
+    public long n;
+    public long r;
+    public boolean s;
+    public long w;
 
-    public vk5(Handler handler, boolean z) {
-        this.c = handler;
-        this.d = z;
-        this.e = z ? this : new vk5(handler, true);
+    static {
+        sb4 sb4Var = new sb4(vk5.class, "HandlerBox.java");
+        x = sb4Var.e(sb4Var.d("getHandlerType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        y = sb4Var.e(sb4Var.d("setName", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "name", "void"));
+        E = sb4Var.e(sb4Var.d("setHandlerType", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "handlerType", "void"));
+        F = sb4Var.e(sb4Var.d("getName", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        sb4Var.e(sb4Var.d("getHumanReadableTrackType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        G = sb4Var.e(sb4Var.d("toString", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        HashMap hashMap = new HashMap();
+        hashMap.put("odsm", "ObjectDescriptorStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("crsm", "ClockReferenceStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("sdsm", "SceneDescriptionStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("m7sm", "MPEG7Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("ocsm", "ObjectContentInfoStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("ipsm", "IPMP Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("mjsm", "MPEG-J Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("mdir", "Apple Meta Data iTunes Reader");
+        hashMap.put("mp7b", "MPEG-7 binary XML");
+        hashMap.put("mp7t", "MPEG-7 XML");
+        hashMap.put("vide", "Video Track");
+        hashMap.put("soun", "Sound Track");
+        hashMap.put("hint", "Hint Track");
+        hashMap.put("appl", "Apple specific");
+        hashMap.put("meta", "Timed Metadata track - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    @Override // rg3
-    public final es3 a(long j, x2c x2cVar, d03 d03Var) {
-        if (j > 4611686018427387903L) {
-            j = 4611686018427387903L;
-        }
-        if (this.c.postDelayed(x2cVar, j)) {
-            return new uk5(this, x2cVar, (byte) 0);
-        }
-        f(d03Var, x2cVar);
-        return zu7.a;
-    }
-
-    @Override // rg3
-    public final void b(long j, jc1 jc1Var) {
-        n1e n1eVar = new n1e(jc1Var, this, (byte) 5);
-        if (j > 4611686018427387903L) {
-            j = 4611686018427387903L;
-        }
-        if (this.c.postDelayed(n1eVar, j)) {
-            jc1Var.u(new g53(this, n1eVar, (byte) 3));
-        } else {
-            f(jc1Var.e, n1eVar);
-        }
-    }
-
-    @Override // g03
-    public final void c(d03 d03Var, Runnable runnable) {
-        if (this.c.post(runnable)) {
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.w = k1f.g(byteBuffer);
+        this.e = k1f.b(byteBuffer);
+        this.h = k1f.g(byteBuffer);
+        this.n = k1f.g(byteBuffer);
+        this.r = k1f.g(byteBuffer);
+        if (byteBuffer.remaining() <= 0) {
+            this.s = false;
             return;
         }
-        f(d03Var, runnable);
-    }
-
-    @Override // g03
-    public final boolean d(d03 d03Var) {
-        return (this.d && ey5.a(Looper.myLooper(), this.c.getLooper())) ? false : true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof vk5)) {
-            return false;
-        }
-        vk5 vk5Var = (vk5) obj;
-        return vk5Var.c == this.c && vk5Var.d == this.d;
-    }
-
-    public final void f(d03 d03Var, Runnable runnable) {
-        CancellationException cancellationException = new CancellationException("The task was rejected, the handler underlying the dispatcher '" + this + "' was closed");
-        s16 s16Var = (s16) d03Var.get(am5.c);
-        if (s16Var != null) {
-            s16Var.cancel(cancellationException);
-        }
-        mf3 mf3Var = bs3.a;
-        me3.c.c(d03Var, runnable);
-    }
-
-    public final int hashCode() {
-        return System.identityHashCode(this.c) ^ (this.d ? 1231 : 1237);
-    }
-
-    @Override // g03
-    public final String toString() {
-        vk5 vk5Var;
-        String str;
-        mf3 mf3Var = bs3.a;
-        vk5 vk5Var2 = tp6.a;
-        if (this == vk5Var2) {
-            str = "Dispatchers.Main";
-        } else {
-            try {
-                vk5Var = vk5Var2.e;
-            } catch (UnsupportedOperationException unused) {
-                vk5Var = null;
+        byte[] bArr = new byte[byteBuffer.remaining()];
+        byteBuffer.get(bArr);
+        try {
+            String str = new String(bArr, "UTF-8");
+            this.f = str;
+            if (!str.endsWith(WebViewProviderFactoryBoundaryInterface.MULTI_COOKIE_VALUE_SEPARATOR)) {
+                this.s = false;
+            } else {
+                this.f = zu2.l(1, 0, this.f);
+                this.s = true;
             }
-            str = this == vk5Var ? "Dispatchers.Main.immediate" : null;
+        } catch (UnsupportedEncodingException e) {
+            throw new Error(e);
         }
+    }
+
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt((int) this.w);
+        byteBuffer.put(e06.d(this.e));
+        byteBuffer.putInt((int) this.h);
+        byteBuffer.putInt((int) this.n);
+        byteBuffer.putInt((int) this.r);
+        String str = this.f;
         if (str != null) {
-            return str;
+            byteBuffer.put(xdf.a(str));
         }
-        String handler = this.c.toString();
-        return this.d ? jo4.o(handler, ".immediate") : handler;
+        if (this.s) {
+            byteBuffer.put((byte) 0);
+        }
+    }
+
+    @Override // z1
+    public final long getContentSize() {
+        boolean z = this.s;
+        String str = this.f;
+        return z ? xdf.b(str) + 25 : xdf.b(str) + 24;
+    }
+
+    public final String toString() {
+        cia b = sb4.b(G, this, this);
+        el9.a().getClass();
+        el9.b(b);
+        StringBuilder sb = new StringBuilder("HandlerBox[handlerType=");
+        ds1.s(sb4.b(x, this, this));
+        sb.append(this.e);
+        sb.append(";name=");
+        ds1.s(sb4.b(F, this, this));
+        return o40.l(sb, this.f, "]");
     }
 }

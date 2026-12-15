@@ -1,46 +1,135 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.text.TextUtils;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ae9 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ e c;
+public final class ae9 {
+    public boolean a;
+    public boolean b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public String f;
+    public long g;
+    public long h;
 
-    public /* synthetic */ ae9(long j, e eVar) {
-        this.b = j;
-        this.c = eVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.c;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(tbb.f0(eVar.getMessagesController().M0(Long.valueOf(-j)), true));
-                break;
-            default:
-                Bundle bundle = new Bundle();
-                if (j >= 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
-                }
-                bundle.putBoolean("my_profile", true);
-                bundle.putBoolean("open_gifts", true);
-                eVar.presentFragment(new ProfileActivity(bundle, null));
-                break;
+    public static ae9 b(String str) {
+        if (str == null) {
+            str = "";
+        }
+        ae9 ae9Var = new ae9();
+        if (!str.startsWith("animated_")) {
+            ae9Var.f = str;
+            ae9Var.h = str.hashCode();
+            return ae9Var;
+        }
+        try {
+            long parseLong = Long.parseLong(str.substring(9));
+            ae9Var.g = parseLong;
+            ae9Var.h = parseLong;
+            return ae9Var;
+        } catch (Exception unused) {
+            ae9Var.f = str;
+            ae9Var.h = str.hashCode();
+            return ae9Var;
         }
     }
 
-    public /* synthetic */ ae9(e eVar, long j) {
-        this.c = eVar;
-        this.b = j;
+    public static ae9 c(TLRPC.TL_availableReaction tL_availableReaction) {
+        ae9 ae9Var = new ae9();
+        ae9Var.f = tL_availableReaction.reaction;
+        ae9Var.h = r3.hashCode();
+        return ae9Var;
+    }
+
+    public static ae9 d(TLRPC.Reaction reaction) {
+        ae9 ae9Var = new ae9();
+        if (reaction instanceof TLRPC.TL_reactionPaid) {
+            ae9Var.a = true;
+            return ae9Var;
+        }
+        if (reaction instanceof TLRPC.TL_reactionEmoji) {
+            ae9Var.f = ((TLRPC.TL_reactionEmoji) reaction).emoticon;
+            ae9Var.h = r3.hashCode();
+            return ae9Var;
+        }
+        if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
+            long j = ((TLRPC.TL_reactionCustomEmoji) reaction).document_id;
+            ae9Var.g = j;
+            ae9Var.h = j;
+        }
+        return ae9Var;
+    }
+
+    public static ae9 e(TLRPC.TL_availableEffect tL_availableEffect) {
+        ae9 ae9Var = new ae9();
+        ae9Var.b = true;
+        long j = tL_availableEffect.id;
+        ae9Var.c = j;
+        ae9Var.e = tL_availableEffect.effect_animation_id == 0;
+        ae9Var.g = tL_availableEffect.effect_sticker_id;
+        ae9Var.h = j;
+        ae9Var.d = tL_availableEffect.premium_required;
+        ae9Var.f = tL_availableEffect.emoticon;
+        return ae9Var;
+    }
+
+    public final ae9 a() {
+        String V;
+        long j = this.g;
+        return (j == 0 || (V = db7.V(qm.e(ilc.t0, j), null, null)) == null) ? this : b(V);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ae9.class == obj.getClass()) {
+            ae9 ae9Var = (ae9) obj;
+            if (this.g == ae9Var.g && Objects.equals(this.f, ae9Var.f)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean f(TLRPC.Reaction reaction) {
+        return reaction instanceof TLRPC.TL_reactionEmoji ? TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, this.f) : (reaction instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == this.g;
+    }
+
+    public final TLRPC.Reaction g() {
+        if (this.a) {
+            return new TLRPC.TL_reactionPaid();
+        }
+        if (this.f != null) {
+            TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
+            tL_reactionEmoji.emoticon = this.f;
+            return tL_reactionEmoji;
+        }
+        TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = new TLRPC.TL_reactionCustomEmoji();
+        tL_reactionCustomEmoji.document_id = this.g;
+        return tL_reactionCustomEmoji;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.f, Long.valueOf(this.g));
+    }
+
+    public final String toString() {
+        TLRPC.Document e;
+        if (!TextUtils.isEmpty(this.f)) {
+            return this.f;
+        }
+        long j = this.g;
+        if (j != 0 && (e = qm.e(ilc.t0, j)) != null) {
+            return db7.V(e, null, null);
+        }
+        StringBuilder sb = new StringBuilder("VisibleReaction{");
+        sb.append(this.g);
+        sb.append(", ");
+        return o40.l(sb, this.f, "}");
     }
 }

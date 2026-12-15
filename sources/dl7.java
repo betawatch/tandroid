@@ -1,62 +1,115 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class dl7 implements Runnable {
-    public final /* synthetic */ int E;
-    public final /* synthetic */ boolean F;
-    public final /* synthetic */ int G;
-    public final /* synthetic */ long H;
-    public final /* synthetic */ int I;
-    public final /* synthetic */ boolean J;
-    public final /* synthetic */ int K;
-    public final /* synthetic */ boolean L;
-    public final /* synthetic */ boolean M;
-    public final /* synthetic */ a3c N;
-    public final /* synthetic */ am7 a;
-    public final /* synthetic */ TLRPC.TL_messages_messages b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ int r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ int w;
-    public final /* synthetic */ int x;
-    public final /* synthetic */ int y;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cm7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ vl7 d;
 
-    public /* synthetic */ dl7(am7 am7Var, TLRPC.TL_messages_messages tL_messages_messages, int i, long j, long j2, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, boolean z, int i11, long j3, int i12, boolean z2, int i13, boolean z3, boolean z4, a3c a3cVar) {
-        this.a = am7Var;
-        this.b = tL_messages_messages;
-        this.c = i;
-        this.d = j;
-        this.e = j2;
-        this.f = i2;
-        this.h = i3;
-        this.n = i4;
-        this.r = i5;
-        this.s = i6;
-        this.w = i7;
-        this.x = i8;
-        this.y = i9;
-        this.E = i10;
-        this.F = z;
-        this.G = i11;
-        this.H = j3;
-        this.I = i12;
-        this.J = z2;
-        this.K = i13;
-        this.L = z3;
-        this.M = z4;
-        this.N = a3cVar;
+    public /* synthetic */ dl7(cm7 cm7Var, long j, vl7 vl7Var, byte b) {
+        this.a = b;
+        this.b = cm7Var;
+        this.c = j;
+        this.d = vl7Var;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // java.lang.Runnable
     public final void run() {
-        this.a.getMessagesController().V3(this.b, this.c, this.d, this.e, this.f, this.h, this.n, true, this.r, this.s, this.w, this.x, this.y, this.E, this.F, this.G, this.H, this.I, this.J, this.K, this.L, this.M, this.N);
+        byte b = this.a;
+        SQLiteCursor sQLiteCursor = null;
+        final vl7 vl7Var = this.d;
+        long j = this.c;
+        cm7 cm7Var = this.b;
+        Object[] objArr = 0;
+        final byte b2 = 1;
+        switch (b) {
+            case 0:
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = cm7Var.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT COUNT(mid) FROM messages_v2 WHERE uid = " + j, new Object[0]);
+                        final int intValue = sQLiteCursor.next() ? sQLiteCursor.intValue(0) : 0;
+                        sQLiteCursor.dispose();
+                        bm.f3(new Runnable() { // from class: ik7
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b3 = b2;
+                                int i = intValue;
+                                vl7 vl7Var2 = vl7Var;
+                                switch (b3) {
+                                    case 0:
+                                        vl7Var2.a(i);
+                                        break;
+                                    default:
+                                        vl7Var2.a(i);
+                                        break;
+                                }
+                            }
+                        });
+                    } catch (Exception e) {
+                        cm7Var.p(e, true);
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    }
+                    sQLiteCursor.dispose();
+                    return;
+                } catch (Throwable th) {
+                    if (sQLiteCursor != null) {
+                        sQLiteCursor.dispose();
+                    }
+                    throw th;
+                }
+            default:
+                try {
+                    try {
+                        if (cm7Var.K.f(j) == null) {
+                            sQLiteCursor = cm7Var.b.queryFinalized("SELECT folder_id FROM dialogs WHERE did = ?", Long.valueOf(j));
+                            r7 = sQLiteCursor.next() ? sQLiteCursor.intValue(0) : -1;
+                            sQLiteCursor.dispose();
+                        }
+                        final Object[] objArr2 = objArr == true ? 1 : 0;
+                        bm.f3(new Runnable() { // from class: ik7
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b3 = objArr2;
+                                int i = r2;
+                                vl7 vl7Var2 = vl7Var;
+                                switch (b3) {
+                                    case 0:
+                                        vl7Var2.a(i);
+                                        break;
+                                    default:
+                                        vl7Var2.a(i);
+                                        break;
+                                }
+                            }
+                        });
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    } catch (Exception e2) {
+                        cm7Var.p(e2, true);
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    }
+                    sQLiteCursor.dispose();
+                    return;
+                } catch (Throwable th2) {
+                    if (sQLiteCursor != null) {
+                        sQLiteCursor.dispose();
+                    }
+                    throw th2;
+                }
+        }
     }
 }

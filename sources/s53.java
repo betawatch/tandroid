@@ -9,7 +9,7 @@ import android.os.Bundle;
 import android.os.OutcomeReceiver;
 import android.util.Log;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class s53 implements OutcomeReceiver {
     public final /* synthetic */ byte a = 1;
@@ -29,7 +29,7 @@ public final class s53 implements OutcomeReceiver {
                 Log.i("CredManProvService", "CreateCredentialResponse error returned from framework");
                 String type = createCredentialException.getType();
                 type.getClass();
-                ((ckd) a53Var).M(uoe.a(createCredentialException.getMessage(), type));
+                ((ekd) a53Var).M(woe.a(createCredentialException.getMessage(), type));
                 break;
             default:
                 GetCredentialException getCredentialException = (GetCredentialException) th;
@@ -37,7 +37,7 @@ public final class s53 implements OutcomeReceiver {
                 Log.i("CredManProvService", "GetCredentialResponse error returned from framework");
                 String type2 = getCredentialException.getType();
                 type2.getClass();
-                a53Var.M(uoe.b(getCredentialException.getMessage(), type2));
+                a53Var.M(woe.b(getCredentialException.getMessage(), type2));
                 break;
         }
     }
@@ -52,7 +52,7 @@ public final class s53 implements OutcomeReceiver {
                 Log.i("CredManProvService", "Create Result returned from framework: ");
                 Bundle data = createCredentialResponse.getData();
                 data.getClass();
-                ((ckd) a53Var).onResult(jqe.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
+                ((ekd) a53Var).onResult(lqe.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
                 break;
             default:
                 GetCredentialResponse getCredentialResponse = (GetCredentialResponse) obj;
@@ -64,12 +64,12 @@ public final class s53 implements OutcomeReceiver {
                 type.getClass();
                 Bundle data2 = credential.getData();
                 data2.getClass();
-                a53Var.onResult(new sz4(zqe.a(type, data2)));
+                a53Var.onResult(new uz4(bre.a(type, data2)));
                 break;
         }
     }
 
-    public s53(ckd ckdVar, m43 m43Var, t53 t53Var) {
-        this.b = ckdVar;
+    public s53(ekd ekdVar, m43 m43Var, t53 t53Var) {
+        this.b = ekdVar;
     }
 }

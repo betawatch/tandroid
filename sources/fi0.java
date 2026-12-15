@@ -4,23 +4,23 @@ import android.os.SystemClock;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class fi0 implements da4 {
     public static final wa g = new wa(7);
-    public final bcc a;
+    public final dcc a;
     public final int b;
     public final int[] c;
     public final is4[] d;
     public final long[] e;
     public int f;
 
-    public fi0(int i, bcc bccVar, int[] iArr) {
+    public fi0(int i, dcc dccVar, int[] iArr) {
         is4[] is4VarArr;
         int i2 = 0;
-        m7f.p(iArr.length > 0);
-        bccVar.getClass();
-        this.a = bccVar;
+        o7f.p(iArr.length > 0);
+        dccVar.getClass();
+        this.a = dccVar;
         int length = iArr.length;
         this.b = length;
         this.d = new is4[length];
@@ -31,7 +31,7 @@ public abstract class fi0 implements da4 {
             if (i3 >= length2) {
                 break;
             }
-            is4VarArr[i3] = bccVar.d[iArr[i3]];
+            is4VarArr[i3] = dccVar.d[iArr[i3]];
             i3++;
         }
         Arrays.sort(is4VarArr, g);
@@ -42,7 +42,7 @@ public abstract class fi0 implements da4 {
                 this.e = new long[i4];
                 return;
             } else {
-                this.c[i2] = bccVar.a(this.d[i2]);
+                this.c[i2] = dccVar.a(this.d[i2]);
                 i2++;
             }
         }
@@ -54,7 +54,7 @@ public abstract class fi0 implements da4 {
     }
 
     @Override // da4
-    public final bcc c() {
+    public final dcc c() {
         return this.a;
     }
 
@@ -144,7 +144,7 @@ public abstract class fi0 implements da4 {
             return false;
         }
         long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], pmc.a(elapsedRealtime, j));
+        jArr[i] = Math.max(jArr[i], smc.a(elapsedRealtime, j));
         return true;
     }
 

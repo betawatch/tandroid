@@ -1,33 +1,24 @@
 // default package
 
-import java.util.Locale;
-import java.util.UUID;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class fja {
-    public final b2c a;
-    public final fnc b;
+public final class fja extends rz2 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ gja b;
+    public int c;
 
-    public fja(b2c b2cVar, fnc fncVar) {
-        b2cVar.getClass();
-        fncVar.getClass();
-        this.a = b2cVar;
-        this.b = fncVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fja(gja gjaVar, rz2 rz2Var) {
+        super(rz2Var);
+        this.b = gjaVar;
     }
 
-    public final yia a(yia yiaVar) {
-        String str;
-        this.b.getClass();
-        UUID randomUUID = UUID.randomUUID();
-        randomUUID.getClass();
-        String uuid = randomUUID.toString();
-        uuid.getClass();
-        String lowerCase = qnb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        String str2 = (yiaVar == null || (str = yiaVar.b) == null) ? lowerCase : str;
-        int i = yiaVar != null ? yiaVar.c + 1 : 0;
-        this.a.getClass();
-        return new yia(lowerCase, str2, i, b2c.a().b);
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.a(this);
     }
 }

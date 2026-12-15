@@ -1,32 +1,61 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class zm7 extends sha {
-    public final ArrayList a;
+public final class zm7 {
+    public final in7 a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final /* synthetic */ lp3 e;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public zm7(String str, ArrayList arrayList) {
-        super(r3, null);
-        String str2;
-        str.getClass();
-        if (arrayList.size() == 1) {
-            str2 = "Field '" + ((String) arrayList.get(0)) + "' is required for type with serial name '" + str + "', but it was missing";
-        } else {
-            str2 = "Fields " + arrayList + " are required for type with serial name '" + str + "', but they were missing";
-        }
-        this.a = arrayList;
+    public zm7(lp3 lp3Var, in7 in7Var, int i, int i2, int i3) {
+        this.e = lp3Var;
+        this.a = in7Var;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zm7(ArrayList arrayList, String str, zm7 zm7Var) {
-        super(str, zm7Var);
-        arrayList.getClass();
-        this.a = arrayList;
+    public final int a() {
+        in7 in7Var = this.a;
+        in7 in7Var2 = in7.h;
+        int i = this.d;
+        if (in7Var != in7Var2) {
+            return i;
+        }
+        wl4 wl4Var = (wl4) this.e.d;
+        yv3 yv3Var = (yv3) wl4Var.c;
+        String str = (String) wl4Var.b;
+        int i2 = this.b;
+        return str.substring(i2, i + i2).getBytes(yv3Var.a[this.c].charset()).length;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        in7 in7Var = this.a;
+        sb.append(in7Var);
+        sb.append('(');
+        wl4 wl4Var = (wl4) this.e.d;
+        if (in7Var == in7.n) {
+            yv3 yv3Var = (yv3) wl4Var.c;
+            sb.append(yv3Var.a[this.c].charset().displayName());
+        } else {
+            String str = (String) wl4Var.b;
+            int i = this.d;
+            int i2 = this.b;
+            String substring = str.substring(i2, i + i2);
+            StringBuilder sb2 = new StringBuilder();
+            for (int i3 = 0; i3 < substring.length(); i3++) {
+                if (substring.charAt(i3) < ' ' || substring.charAt(i3) > '~') {
+                    sb2.append('.');
+                } else {
+                    sb2.append(substring.charAt(i3));
+                }
+            }
+            sb.append(sb2.toString());
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

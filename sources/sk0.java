@@ -3,7 +3,7 @@
 import android.os.Build;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class sk0 {
     public String a = null;
@@ -13,10 +13,10 @@ public final class sk0 {
 
     public final sk0 a() {
         if (TextUtils.isEmpty(this.a)) {
-            hi6.j("Title must be set and non-empty.");
+            ji6.j("Title must be set and non-empty.");
             return null;
         }
-        if (!n3e.c(this.d)) {
+        if (!p3e.c(this.d)) {
             StringBuilder sb = new StringBuilder("Authenticator combination is unsupported on API ");
             sb.append(Build.VERSION.SDK_INT);
             sb.append(": ");
@@ -25,13 +25,13 @@ public final class sk0 {
             throw new IllegalArgumentException(sb.toString());
         }
         byte b2 = this.d;
-        boolean b3 = b2 != 0 ? n3e.b(b2) : false;
+        boolean b3 = b2 != 0 ? p3e.b(b2) : false;
         if (TextUtils.isEmpty(this.c) && !b3) {
-            hi6.j("Negative text must be set and non-empty.");
+            ji6.j("Negative text must be set and non-empty.");
             return null;
         }
         if (!TextUtils.isEmpty(this.c) && b3) {
-            hi6.j("Negative text must not be set if device credential authentication is allowed.");
+            ji6.j("Negative text must not be set if device credential authentication is allowed.");
             return null;
         }
         String str = this.a;

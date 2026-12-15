@@ -1,19 +1,165 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Locale;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class mye implements gz7 {
-    public static final mye a = new mye();
+public class mye implements Serializable, Iterable {
+    public static final mye c = new mye(a4f.b);
+    public static final ixe d;
+    public int a = 0;
+    public final byte[] b;
 
     static {
-        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)), 3)), 4)), 5)));
+        d = due.a() ? new cmd((byte) 3) : new bmd();
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public mye(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static mye j(int i, int i2, byte[] bArr) {
+        l(i, i + i2, bArr.length);
+        return new mye(d.a(i, i2, bArr));
+    }
+
+    public static int l(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
+            return i4;
         }
-        throw null;
+        if (i < 0) {
+            StringBuilder sb = new StringBuilder(32);
+            sb.append("Beginning index: ");
+            sb.append(i);
+            sb.append(" < 0");
+            throw new IndexOutOfBoundsException(sb.toString());
+        }
+        if (i2 < i) {
+            StringBuilder sb2 = new StringBuilder(66);
+            sb2.append("Beginning index larger than ending index: ");
+            sb2.append(i);
+            sb2.append(", ");
+            sb2.append(i2);
+            throw new IndexOutOfBoundsException(sb2.toString());
+        }
+        StringBuilder sb3 = new StringBuilder(37);
+        sb3.append("End index: ");
+        sb3.append(i2);
+        sb3.append(" >= ");
+        sb3.append(i3);
+        throw new IndexOutOfBoundsException(sb3.toString());
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof mye) || i() != ((mye) obj).i()) {
+            return false;
+        }
+        if (i() == 0) {
+            return true;
+        }
+        if (!(obj instanceof mye)) {
+            return obj.equals(this);
+        }
+        mye myeVar = (mye) obj;
+        int i = this.a;
+        int i2 = myeVar.a;
+        if (i != 0 && i2 != 0 && i != i2) {
+            return false;
+        }
+        int i3 = i();
+        if (i3 > myeVar.i()) {
+            int i4 = i();
+            StringBuilder sb = new StringBuilder(40);
+            sb.append("Length too large: ");
+            sb.append(i3);
+            sb.append(i4);
+            throw new IllegalArgumentException(sb.toString());
+        }
+        if (i3 > myeVar.i()) {
+            int i5 = myeVar.i();
+            StringBuilder sb2 = new StringBuilder(59);
+            sb2.append("Ran off end of other: 0, ");
+            sb2.append(i3);
+            sb2.append(", ");
+            sb2.append(i5);
+            throw new IllegalArgumentException(sb2.toString());
+        }
+        byte[] bArr = myeVar.b;
+        int m = m() + i3;
+        int m2 = m();
+        int m3 = myeVar.m();
+        while (m2 < m) {
+            if (this.b[m2] != bArr[m3]) {
+                return false;
+            }
+            m2++;
+            m3++;
+        }
+        return true;
+    }
+
+    public byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int i2 = i();
+        int m = m();
+        int i3 = i2;
+        for (int i4 = m; i4 < m + i2; i4++) {
+            i3 = (i3 * 31) + this.b[i4];
+        }
+        if (i3 == 0) {
+            i3 = 1;
+        }
+        this.a = i3;
+        return i3;
+    }
+
+    public int i() {
+        return this.b.length;
+    }
+
+    @Override // java.lang.Iterable
+    public final /* synthetic */ Iterator iterator() {
+        return new w61(this);
+    }
+
+    public byte k(int i) {
+        return this.b[i];
+    }
+
+    public int m() {
+        return 0;
+    }
+
+    public final String toString() {
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int i = i();
+        if (i() <= 50) {
+            concat = zjf.a(this);
+        } else {
+            int l = l(0, 47, i());
+            concat = zjf.a(l == 0 ? c : new twe(this.b, m(), l)).concat("...");
+        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(i);
+        sb.append(" contents=\"");
+        return o40.l(sb, concat, "\">");
     }
 }

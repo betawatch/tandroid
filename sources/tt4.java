@@ -3,24 +3,24 @@
 import android.text.TextUtils;
 import org.telegram.messenger.voip.GroupCallMessage;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class tt4 implements qh3 {
     public final b6 a;
-    public final hg5 b;
+    public final jg5 b;
 
     public tt4(b6 b6Var, GroupCallMessage groupCallMessage) {
-        hg5 hg5Var = new hg5(b6Var.getContext());
-        this.b = hg5Var;
-        hg5Var.setBackgroundColor(hp2.o(-16777216, 34));
-        lza lzaVar = hg5Var.w;
-        lzaVar.setMaxLines(1);
-        lzaVar.setSingleLine(true);
-        lzaVar.setEllipsize(TextUtils.TruncateAt.END);
-        hg5Var.set(groupCallMessage);
-        hg5Var.setAlpha(0.0f);
+        jg5 jg5Var = new jg5(b6Var.getContext());
+        this.b = jg5Var;
+        jg5Var.setBackgroundColor(hp2.o(-16777216, 34));
+        nza nzaVar = jg5Var.w;
+        nzaVar.setMaxLines(1);
+        nzaVar.setSingleLine(true);
+        nzaVar.setEllipsize(TextUtils.TruncateAt.END);
+        jg5Var.set(groupCallMessage);
+        jg5Var.setAlpha(0.0f);
         this.a = b6Var;
-        b6Var.addView(hg5Var);
+        b6Var.addView(jg5Var);
     }
 
     @Override // qh3

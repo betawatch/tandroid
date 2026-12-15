@@ -11,14 +11,14 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class uc0 extends View {
     public sc0 a;
     public final gn b;
     public boolean c;
     public boolean d;
-    public final k75 e;
+    public final m75 e;
     public Drawable f;
     public Drawable h;
     public boolean n;
@@ -33,7 +33,7 @@ public final class uc0 extends View {
         this.x = xc0Var;
         gn gnVar = new gn(400L, bm.H);
         this.b = gnVar;
-        this.e = new k75();
+        this.e = new m75();
         gnVar.a = this;
     }
 
@@ -59,15 +59,15 @@ public final class uc0 extends View {
             int i2 = sc0Var.d;
             int i3 = sc0Var.e;
             int i4 = sc0Var.f;
-            k75 k75Var = this.e;
-            k75Var.d(i, i2, i3, i4);
-            k75Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            paint = k75Var.c;
+            m75 m75Var = this.e;
+            m75Var.d(i, i2, i3, i4);
+            m75Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            paint = m75Var.c;
         } else {
             if (this.s == null) {
                 Paint paint2 = new Paint(1);
                 this.s = paint2;
-                paint2.setColor(eyb.v0(null, eyb.tf, false));
+                paint2.setColor(gyb.v0(null, gyb.tf, false));
             }
             paint = this.s;
         }
@@ -86,7 +86,7 @@ public final class uc0 extends View {
             this.h = getContext().getResources().getDrawable(R.drawable.msg_mini_lock2).mutate();
             boolean z = this.d && this.a == null;
             this.n = z;
-            this.h.setColorFilter(new PorterDuffColorFilter(z ? eyb.v0(null, eyb.vf, false) : -1, PorterDuff.Mode.SRC_IN));
+            this.h.setColorFilter(new PorterDuffColorFilter(z ? gyb.v0(null, gyb.vf, false) : -1, PorterDuff.Mode.SRC_IN));
             this.h.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.h.getIntrinsicHeight() / 2.0f)), (int) ((this.h.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.h.getIntrinsicHeight() / 2.0f) + measuredHeight));
             float U1 = bm.U1(1.05f, 0.92f, gnVar.c);
             canvas.save();
@@ -100,7 +100,7 @@ public final class uc0 extends View {
                 if (this.f == null) {
                     Drawable drawable = getContext().getDrawable(R.drawable.msg_filled_plus);
                     this.f = drawable;
-                    drawable.setColorFilter(new PorterDuffColorFilter(eyb.v0(null, eyb.vf, false), PorterDuff.Mode.MULTIPLY));
+                    drawable.setColorFilter(new PorterDuffColorFilter(gyb.v0(null, gyb.vf, false), PorterDuff.Mode.MULTIPLY));
                 }
                 this.f.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.f.getIntrinsicHeight() / 2.0f)), (int) ((this.f.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.f.getIntrinsicHeight() / 2.0f) + measuredHeight));
                 this.f.draw(canvas);

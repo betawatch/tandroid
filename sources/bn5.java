@@ -1,39 +1,42 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.List;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class bn5 extends fi0 {
-    public int h;
+public final class bn5 extends bk2 {
+    public byte[] s;
+    public volatile boolean w;
+    public byte[] x;
 
-    @Override // da4
-    public final void b(long j, long j2, long j3, List list, zs6[] zs6VarArr) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (a(this.h, elapsedRealtime)) {
-            for (int i = this.b - 1; i >= 0; i--) {
-                if (!a(i, elapsedRealtime)) {
-                    this.h = i;
-                    return;
+    @Override // jh6
+    public final void a() {
+        try {
+            this.r.open(this.b);
+            int i = 0;
+            int i2 = 0;
+            while (i != -1 && !this.w) {
+                byte[] bArr = this.s;
+                if (bArr.length < i2 + TLObject.FLAG_14) {
+                    bArr = Arrays.copyOf(bArr, bArr.length + TLObject.FLAG_14);
+                    this.s = bArr;
+                }
+                i = this.r.read(bArr, i2, TLObject.FLAG_14);
+                if (i != -1) {
+                    i2 += i;
                 }
             }
-            trb.a();
+            if (!this.w) {
+                this.x = Arrays.copyOf(this.s, i2);
+            }
+        } finally {
+            use.a(this.r);
         }
     }
 
-    @Override // da4
-    public final int d() {
-        return this.h;
-    }
-
-    @Override // da4
-    public final int o() {
-        return 0;
-    }
-
-    @Override // da4
-    public final Object r() {
-        return null;
+    @Override // jh6
+    public final void c() {
+        this.w = true;
     }
 }

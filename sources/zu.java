@@ -13,20 +13,20 @@ import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class zu extends View implements gwb, ax {
-    public final hp5 a;
+public final class zu extends View implements iwb, ax {
+    public final jp5 a;
     public final ay b;
     public yw c;
     public int d;
     public final int e;
     public TL_iv.pageBlockAuthorDate f;
 
-    public zu(Activity activity, hp5 hp5Var, ay ayVar) {
+    public zu(Activity activity, jp5 jp5Var, ay ayVar) {
         super(activity);
         this.e = bm.M(8.0f);
-        this.a = hp5Var;
+        this.a = jp5Var;
         this.b = ayVar;
     }
 
@@ -36,7 +36,7 @@ public final class zu extends View implements gwb, ax {
         if (ywVar == null) {
             return -1;
         }
-        return dt8.h(this.a, 18.0f, ywVar.m() + ywVar.s);
+        return ft8.h(this.a, 18.0f, ywVar.m() + ywVar.s);
     }
 
     @Override // ax
@@ -45,7 +45,7 @@ public final class zu extends View implements gwb, ax {
         if (ywVar == null) {
             return -1;
         }
-        return dt8.D(this.a, 18.0f, ywVar.n() + ywVar.s);
+        return ft8.D(this.a, 18.0f, ywVar.n() + ywVar.s);
     }
 
     @Override // ax
@@ -54,14 +54,14 @@ public final class zu extends View implements gwb, ax {
         if (ywVar == null) {
             return -1;
         }
-        return dt8.D(this.a, 18.0f, ywVar.o() + ywVar.s);
+        return ft8.D(this.a, 18.0f, ywVar.o() + ywVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return dt8.a(this);
+        return ft8.a(this);
     }
 
-    @Override // gwb
+    @Override // iwb
     public final void j(ArrayList arrayList) {
         yw ywVar = this.c;
         if (ywVar != null) {
@@ -143,7 +143,7 @@ public final class zu extends View implements gwb, ax {
                 spannable = null;
                 metricAffectingSpanArr = null;
             }
-            CharSequence a0 = (this.f.published_date == 0 || TextUtils.isEmpty(z)) ? !TextUtils.isEmpty(z) ? ii6.a0(null, null, 2131754041, z) : ii6.D0().h0().format(this.f.published_date * 1000) : ii6.a0(null, null, 2131754025, ii6.D0().h0().format(this.f.published_date * 1000), z);
+            CharSequence a0 = (this.f.published_date == 0 || TextUtils.isEmpty(z)) ? !TextUtils.isEmpty(z) ? ki6.a0(null, null, 2131754041, z) : ki6.D0().h0().format(this.f.published_date * 1000) : ki6.a0(null, null, 2131754025, ki6.D0().h0().format(this.f.published_date * 1000), z);
             if (metricAffectingSpanArr != null) {
                 try {
                     if (metricAffectingSpanArr.length > 0 && (indexOf = TextUtils.indexOf((CharSequence) a0, z)) != -1) {

@@ -3,9 +3,9 @@
 import android.net.Uri;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class bt3 implements zmc {
+public final /* synthetic */ class bt3 implements cnc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ft3 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class bt3 implements zmc {
         this.b = ft3Var;
     }
 
-    @Override // zmc
+    @Override // cnc
     public final void a(Object obj) {
         byte b = this.a;
         ft3 ft3Var = this.b;
@@ -30,7 +30,7 @@ public final /* synthetic */ class bt3 implements zmc {
             case 1:
                 Uri uri = (Uri) obj;
                 if (ft3Var.c && ft3Var.r != null) {
-                    ft3Var.n.b(R.raw.ic_save_to_gallery, 3500, ii6.N0("VideoSavedHint"));
+                    ft3Var.n.b(R.raw.ic_save_to_gallery, 3500, ki6.N0("VideoSavedHint"));
                     ft3Var.c = false;
                     ft3Var.d();
                     ft3Var.w = uri;
@@ -48,7 +48,7 @@ public final /* synthetic */ class bt3 implements zmc {
                 }
                 et3 et3Var3 = new et3(ft3Var.getContext());
                 ft3Var.n = et3Var3;
-                et3Var3.b(R.raw.ic_save_to_gallery, 2500, ii6.N0("PhotoSavedHint"));
+                et3Var3.b(R.raw.ic_save_to_gallery, 2500, ki6.N0("PhotoSavedHint"));
                 ft3Var.b.addView(ft3Var.n);
                 ft3Var.w = uri2;
                 break;

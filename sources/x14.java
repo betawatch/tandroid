@@ -6,9 +6,9 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class x14 extends a4a {
+public final class x14 extends c4a {
     public int h;
     public boolean n;
     public float r;
@@ -25,9 +25,9 @@ public final class x14 extends a4a {
         setHorizontalScrollBarEnabled(false);
         setVerticalScrollBarEnabled(false);
         setNestedScrollingEnabled(true);
-        syb sybVar = new syb((byte) 5, context, this);
-        this.b = sybVar;
-        sybVar.setOrientation(0);
+        uyb uybVar = new uyb((byte) 5, context, this);
+        this.b = uybVar;
+        uybVar.setOrientation(0);
         addView(this.b, new FrameLayout.LayoutParams(-2, -1));
         for (int i = 0; i < 8; i++) {
             int i2 = y14.e0[i];
@@ -62,7 +62,7 @@ public final class x14 extends a4a {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.X1(this.r, bm.M(30.0f), bm.M(Math.min(5.7f, this.b.getChildCount()) * 32.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(30.0f), TLObject.FLAG_30));
     }
 
-    @Override // a4a, android.widget.HorizontalScrollView, android.view.View
+    @Override // c4a, android.widget.HorizontalScrollView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         d(motionEvent);
         return super.onTouchEvent(motionEvent);

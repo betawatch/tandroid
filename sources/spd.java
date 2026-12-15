@@ -1,55 +1,117 @@
 // default package
 
-import java.util.Arrays;
+import android.os.Looper;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public abstract class spd {
-    public static lx4[] a(lx4[] lx4VarArr, lx4[] lx4VarArr2, long[] jArr) {
-        int i;
-        lx4[] lx4VarArr3 = (lx4[]) lx4VarArr2.clone();
-        Arrays.sort(lx4VarArr3, new v23((byte) 22));
-        long[] jArr2 = new long[lx4VarArr3.length];
-        for (int i2 = 0; i2 < lx4VarArr3.length; i2++) {
-            jArr2[i2] = lx4VarArr3[i2].b();
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class spd {
+    public static final Object i = new Object();
+    public final el6 a;
+    public final int b;
+    public final String c;
+    public dpd g;
+    public dua h;
+    public long e = -1;
+    public long f = 0;
+    public final di9 d = new di9(Looper.getMainLooper(), (byte) 3);
+
+    public spd(long j, String str) {
+        this.b = (int) j;
+        this.c = str;
+        this.a = new el6("RequestTracker", str);
+    }
+
+    public final void a(long j, dpd dpdVar) {
+        dpd dpdVar2;
+        long j2;
+        long j3;
+        long currentTimeMillis = System.currentTimeMillis();
+        Object obj = i;
+        synchronized (obj) {
+            dpdVar2 = this.g;
+            j2 = this.e;
+            j3 = this.f;
+            this.e = j;
+            this.g = dpdVar;
+            this.f = currentTimeMillis;
         }
-        lx4[] lx4VarArr4 = new lx4[lx4VarArr.length];
-        int i3 = 0;
-        boolean z = false;
-        for (lx4 lx4Var : lx4VarArr) {
-            long b = lx4Var.b();
-            int binarySearch = Arrays.binarySearch(jArr2, b);
-            if (binarySearch >= 0) {
-                if (lx4Var.c(lx4VarArr3[binarySearch])) {
-                    lx4VarArr3[binarySearch] = lx4Var;
-                }
+        if (dpdVar2 != null) {
+            dpdVar2.i(this.c, j2, j3, currentTimeMillis);
+        }
+        synchronized (obj) {
+            dua duaVar = this.h;
+            if (duaVar != null) {
+                this.d.removeCallbacks(duaVar);
+            }
+            dua duaVar2 = new dua((Object) this, (byte) 28);
+            this.h = duaVar2;
+            this.d.postDelayed(duaVar2, this.b);
+        }
+    }
+
+    public final void b(long j, int i2, ood oodVar) {
+        synchronized (i) {
+            if (c(j)) {
+                Locale locale = Locale.ROOT;
+                e(i2, oodVar, "request " + j + " completed");
+            }
+        }
+    }
+
+    public final boolean c(long j) {
+        boolean z;
+        synchronized (i) {
+            long j2 = this.e;
+            z = false;
+            if (j2 != -1 && j2 == j) {
                 z = true;
-            } else {
-                if (Arrays.binarySearch(jArr, b) >= 0) {
-                    lx4VarArr4[i3] = lx4Var;
-                    i3++;
+            }
+        }
+        return z;
+    }
+
+    public final boolean d() {
+        boolean z;
+        synchronized (i) {
+            z = this.e != -1;
+        }
+        return z;
+    }
+
+    public final void e(int i2, ood oodVar, String str) {
+        this.a.b(str, new Object[0]);
+        Object obj = i;
+        synchronized (obj) {
+            if (this.g != null) {
+                long currentTimeMillis = System.currentTimeMillis();
+                dpd dpdVar = this.g;
+                n7f.h(dpdVar);
+                dpdVar.g(this.c, this.e, i2, oodVar, this.f, currentTimeMillis);
+            }
+            this.e = -1L;
+            this.g = null;
+            synchronized (obj) {
+                try {
+                    dua duaVar = this.h;
+                    if (duaVar != null) {
+                        this.d.removeCallbacks(duaVar);
+                        this.h = null;
+                    }
+                } finally {
                 }
-                z = true;
             }
         }
-        lx4[] lx4VarArr5 = new lx4[lx4VarArr3.length];
-        int i4 = 0;
-        for (lx4 lx4Var2 : lx4VarArr3) {
-            if (Arrays.binarySearch(jArr, lx4Var2.b()) >= 0) {
-                lx4VarArr5[i4] = lx4Var2;
-                i4++;
+    }
+
+    public final boolean f(int i2) {
+        synchronized (i) {
+            if (!d()) {
+                return false;
             }
+            Locale locale = Locale.ROOT;
+            e(i2, null, "clearing request " + this.e);
+            return true;
         }
-        v23 v23Var = lx4.k;
-        Arrays.sort(lx4VarArr5, 0, i4, v23Var);
-        if (!z) {
-            for (0; i < i4; i + 1) {
-                lx4 lx4Var3 = lx4VarArr5[i];
-                int binarySearch2 = Arrays.binarySearch(lx4VarArr, lx4Var3, v23Var);
-                i = (binarySearch2 >= 0 && lx4VarArr[binarySearch2] == lx4Var3) ? i + 1 : 0;
-            }
-            return lx4VarArr;
-        }
-        return my4.e(lx4VarArr4, i3, lx4VarArr5, 0, i4);
     }
 }

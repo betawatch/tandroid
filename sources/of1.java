@@ -8,10 +8,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class of1 extends rf1 {
-    public final t68 h = new t68();
+    public final v68 h = new v68();
     public final nf1 i = new nf1();
     public int j = -1;
     public final int k;
@@ -70,14 +70,14 @@ public final class of1 extends rf1 {
         byteBuffer.getClass();
         byte[] array = byteBuffer.array();
         int limit = byteBuffer.limit();
-        t68 t68Var = this.h;
-        t68Var.L(limit, array);
-        while (t68Var.a() >= 3) {
-            int A = t68Var.A();
+        v68 v68Var = this.h;
+        v68Var.L(limit, array);
+        while (v68Var.a() >= 3) {
+            int A = v68Var.A();
             int i = A & 3;
             boolean z = (A & 4) == 4;
-            byte A2 = (byte) t68Var.A();
-            byte A3 = (byte) t68Var.A();
+            byte A2 = (byte) v68Var.A();
+            byte A3 = (byte) v68Var.A();
             if (i == 2 || i == 3) {
                 if (z) {
                     if (i == 3) {
@@ -86,7 +86,7 @@ public final class of1 extends rf1 {
                         int i3 = this.j;
                         if (i3 != -1 && i2 != (i3 + 1) % 4) {
                             l();
-                            lqd.f("Cea708Decoder", "Sequence number discontinuity. previous=" + this.j + " current=" + i2);
+                            nqd.f("Cea708Decoder", "Sequence number discontinuity. previous=" + this.j + " current=" + i2);
                         }
                         this.j = i2;
                         int i4 = A2 & 63;
@@ -99,10 +99,10 @@ public final class of1 extends rf1 {
                         nf1Var.e = 1;
                         bArr[0] = A3;
                     } else {
-                        m7f.f(i == 2);
+                        o7f.f(i == 2);
                         nf1 nf1Var2 = this.p;
                         if (nf1Var2 == null) {
-                            lqd.c("Cea708Decoder", "Encountered DTVCC_PACKET_DATA before DTVCC_PACKET_START");
+                            nqd.c("Cea708Decoder", "Encountered DTVCC_PACKET_DATA before DTVCC_PACKET_START");
                         } else {
                             byte[] bArr2 = nf1Var2.b;
                             int i5 = nf1Var2.e;
@@ -142,7 +142,7 @@ public final class of1 extends rf1 {
             return;
         }
         if (nf1Var.e != (nf1Var.d << 1) - 1) {
-            lqd.b("Cea708Decoder", "DtvCcPacket ended prematurely; size is " + ((this.p.d << 1) - 1) + ", but current index is " + this.p.e + " (sequence number " + this.p.c + ");");
+            nqd.b("Cea708Decoder", "DtvCcPacket ended prematurely; size is " + ((this.p.d << 1) - 1) + ", but current index is " + this.p.e + " (sequence number " + this.p.c + ");");
         }
         nf1 nf1Var2 = this.p;
         byte[] bArr = nf1Var2.b;
@@ -160,12 +160,12 @@ public final class of1 extends rf1 {
                     nf1Var3.n(2);
                     f = nf1Var3.f(6);
                     if (f < 7) {
-                        dt8.q(f, "Invalid extended service number: ", "Cea708Decoder");
+                        ft8.q(f, "Invalid extended service number: ", "Cea708Decoder");
                     }
                 }
                 if (f2 == 0) {
                     if (f != 0) {
-                        lqd.f("Cea708Decoder", "serviceNumber is non-zero (" + f + ") when blockSize is 0");
+                        nqd.f("Cea708Decoder", "serviceNumber is non-zero (" + f + ") when blockSize is 0");
                     }
                 } else if (f != this.k) {
                     nf1Var3.o(f2);
@@ -216,49 +216,49 @@ public final class of1 extends rf1 {
                                         case 50:
                                             this.m.a((char) 8217);
                                             break;
-                                        case sv7.n0 /* 51 */:
+                                        case uv7.n0 /* 51 */:
                                             this.m.a((char) 8220);
                                             break;
-                                        case sv7.o0 /* 52 */:
+                                        case uv7.o0 /* 52 */:
                                             this.m.a((char) 8221);
                                             break;
-                                        case sv7.p0 /* 53 */:
+                                        case uv7.p0 /* 53 */:
                                             this.m.a((char) 8226);
                                             break;
                                         default:
                                             switch (f4) {
-                                                case sv7.C1 /* 118 */:
+                                                case uv7.C1 /* 118 */:
                                                     this.m.a((char) 8539);
                                                     break;
-                                                case sv7.D1 /* 119 */:
+                                                case uv7.D1 /* 119 */:
                                                     this.m.a((char) 8540);
                                                     break;
-                                                case sv7.E1 /* 120 */:
+                                                case uv7.E1 /* 120 */:
                                                     this.m.a((char) 8541);
                                                     break;
-                                                case sv7.F1 /* 121 */:
+                                                case uv7.F1 /* 121 */:
                                                     this.m.a((char) 8542);
                                                     break;
-                                                case sv7.G1 /* 122 */:
+                                                case uv7.G1 /* 122 */:
                                                     this.m.a((char) 9474);
                                                     break;
                                                 case 123:
                                                     this.m.a((char) 9488);
                                                     break;
-                                                case sv7.H1 /* 124 */:
+                                                case uv7.H1 /* 124 */:
                                                     this.m.a((char) 9492);
                                                     break;
-                                                case sv7.I1 /* 125 */:
+                                                case uv7.I1 /* 125 */:
                                                     this.m.a((char) 9472);
                                                     break;
-                                                case sv7.J1 /* 126 */:
+                                                case uv7.J1 /* 126 */:
                                                     this.m.a((char) 9496);
                                                     break;
-                                                case sv7.K1 /* 127 */:
+                                                case uv7.K1 /* 127 */:
                                                     this.m.a((char) 9484);
                                                     break;
                                                 default:
-                                                    dt8.q(f4, "Invalid G2 character: ", "Cea708Decoder");
+                                                    ft8.q(f4, "Invalid G2 character: ", "Cea708Decoder");
                                                     break;
                                             }
                                     }
@@ -273,12 +273,12 @@ public final class of1 extends rf1 {
                                     if (f4 == 160) {
                                         this.m.a((char) 13252);
                                     } else {
-                                        dt8.q(f4, "Invalid G3 character: ", "Cea708Decoder");
+                                        ft8.q(f4, "Invalid G3 character: ", "Cea708Decoder");
                                         this.m.a('_');
                                     }
                                     z2 = true;
                                 } else {
-                                    dt8.q(f4, "Invalid extended command: ", "Cea708Decoder");
+                                    ft8.q(f4, "Invalid extended command: ", "Cea708Decoder");
                                 }
                             } else if (f4 <= 135) {
                                 nf1Var3.n(32);
@@ -309,15 +309,15 @@ public final class of1 extends rf1 {
                                         default:
                                             if (f3 < 17 || f3 > 23) {
                                                 if (f3 < 24 || f3 > 31) {
-                                                    dt8.q(f3, "Invalid C0 command: ", "Cea708Decoder");
+                                                    ft8.q(f3, "Invalid C0 command: ", "Cea708Decoder");
                                                     break;
                                                 } else {
-                                                    lqd.f("Cea708Decoder", "Currently unsupported COMMAND_P16 Command: " + f3);
+                                                    nqd.f("Cea708Decoder", "Currently unsupported COMMAND_P16 Command: " + f3);
                                                     nf1Var3.n(16);
                                                     break;
                                                 }
                                             } else {
-                                                lqd.f("Cea708Decoder", "Currently unsupported COMMAND_EXT1 Command: " + f3);
+                                                nqd.f("Cea708Decoder", "Currently unsupported COMMAND_EXT1 Command: " + f3);
                                                 nf1Var3.n(8);
                                                 break;
                                             }
@@ -337,7 +337,7 @@ public final class of1 extends rf1 {
                             if (f3 == 127) {
                                 mf1Var.a((char) 9835);
                             } else {
-                                mf1Var.a((char) (f3 & sv7.d4));
+                                mf1Var.a((char) (f3 & uv7.d4));
                             }
                             i2 = i4;
                             i = i5;
@@ -347,13 +347,13 @@ public final class of1 extends rf1 {
                                 mf1[] mf1VarArr = this.l;
                                 switch (f3) {
                                     case 128:
-                                    case sv7.M1 /* 129 */:
-                                    case sv7.N1 /* 130 */:
-                                    case sv7.O1 /* 131 */:
-                                    case sv7.P1 /* 132 */:
-                                    case sv7.Q1 /* 133 */:
-                                    case sv7.R1 /* 134 */:
-                                    case sv7.S1 /* 135 */:
+                                    case uv7.M1 /* 129 */:
+                                    case uv7.N1 /* 130 */:
+                                    case uv7.O1 /* 131 */:
+                                    case uv7.P1 /* 132 */:
+                                    case uv7.Q1 /* 133 */:
+                                    case uv7.R1 /* 134 */:
+                                    case uv7.S1 /* 135 */:
                                         z = true;
                                         int i7 = f3 - 128;
                                         if (this.q != i7) {
@@ -385,7 +385,7 @@ public final class of1 extends rf1 {
                                         }
                                         z = true;
                                         break;
-                                    case sv7.T1 /* 138 */:
+                                    case uv7.T1 /* 138 */:
                                         for (int i10 = 1; i10 <= 8; i10++) {
                                             if (nf1Var3.e()) {
                                                 mf1VarArr[8 - i10].d = false;
@@ -393,7 +393,7 @@ public final class of1 extends rf1 {
                                         }
                                         z = true;
                                         break;
-                                    case sv7.U1 /* 139 */:
+                                    case uv7.U1 /* 139 */:
                                         for (int i11 = 1; i11 <= 8; i11++) {
                                             if (nf1Var3.e()) {
                                                 mf1VarArr[8 - i11].d = !r1.d;
@@ -401,7 +401,7 @@ public final class of1 extends rf1 {
                                         }
                                         z = true;
                                         break;
-                                    case sv7.V1 /* 140 */:
+                                    case uv7.V1 /* 140 */:
                                         for (int i12 = 1; i12 <= 8; i12++) {
                                             if (nf1Var3.e()) {
                                                 mf1VarArr[8 - i12].d();
@@ -409,18 +409,18 @@ public final class of1 extends rf1 {
                                         }
                                         z = true;
                                         break;
-                                    case sv7.W1 /* 141 */:
+                                    case uv7.W1 /* 141 */:
                                         nf1Var3.n(8);
                                         z = true;
                                         break;
-                                    case sv7.X1 /* 142 */:
+                                    case uv7.X1 /* 142 */:
                                         z = true;
                                         break;
-                                    case sv7.Y1 /* 143 */:
+                                    case uv7.Y1 /* 143 */:
                                         l();
                                         z = true;
                                         break;
-                                    case sv7.Z1 /* 144 */:
+                                    case uv7.Z1 /* 144 */:
                                         int i13 = i5;
                                         if (this.m.c) {
                                             nf1Var3.f(4);
@@ -436,7 +436,7 @@ public final class of1 extends rf1 {
                                         }
                                         z = true;
                                         break;
-                                    case sv7.a2 /* 145 */:
+                                    case uv7.a2 /* 145 */:
                                         if (this.m.c) {
                                             int c = mf1.c(nf1Var3.f(2), nf1Var3.f(2), nf1Var3.f(2), nf1Var3.f(2));
                                             int c2 = mf1.c(nf1Var3.f(2), nf1Var3.f(2), nf1Var3.f(2), nf1Var3.f(2));
@@ -448,7 +448,7 @@ public final class of1 extends rf1 {
                                         }
                                         z = true;
                                         break;
-                                    case sv7.b2 /* 146 */:
+                                    case uv7.b2 /* 146 */:
                                         if (this.m.c) {
                                             nf1Var3.n(4);
                                             int f5 = nf1Var3.f(4);
@@ -464,15 +464,15 @@ public final class of1 extends rf1 {
                                         }
                                         z = true;
                                         break;
-                                    case sv7.c2 /* 147 */:
-                                    case sv7.d2 /* 148 */:
-                                    case sv7.e2 /* 149 */:
-                                    case sv7.f2 /* 150 */:
+                                    case uv7.c2 /* 147 */:
+                                    case uv7.d2 /* 148 */:
+                                    case uv7.e2 /* 149 */:
+                                    case uv7.f2 /* 150 */:
                                     default:
-                                        dt8.q(f3, "Invalid C1 command: ", "Cea708Decoder");
+                                        ft8.q(f3, "Invalid C1 command: ", "Cea708Decoder");
                                         z = true;
                                         break;
-                                    case sv7.g2 /* 151 */:
+                                    case uv7.g2 /* 151 */:
                                         if (this.m.c) {
                                             int c3 = mf1.c(nf1Var3.f(2), nf1Var3.f(2), nf1Var3.f(2), nf1Var3.f(2));
                                             nf1Var3.f(2);
@@ -491,14 +491,14 @@ public final class of1 extends rf1 {
                                         }
                                         z = true;
                                         break;
-                                    case sv7.h2 /* 152 */:
-                                    case sv7.i2 /* 153 */:
-                                    case sv7.j2 /* 154 */:
-                                    case sv7.k2 /* 155 */:
-                                    case sv7.l2 /* 156 */:
-                                    case sv7.m2 /* 157 */:
-                                    case sv7.n2 /* 158 */:
-                                    case sv7.o2 /* 159 */:
+                                    case uv7.h2 /* 152 */:
+                                    case uv7.i2 /* 153 */:
+                                    case uv7.j2 /* 154 */:
+                                    case uv7.k2 /* 155 */:
+                                    case uv7.l2 /* 156 */:
+                                    case uv7.m2 /* 157 */:
+                                    case uv7.n2 /* 158 */:
+                                    case uv7.o2 /* 159 */:
                                         int i14 = f3 - 152;
                                         mf1 mf1Var5 = mf1VarArr[i14];
                                         nf1Var3.n(i5);
@@ -561,9 +561,9 @@ public final class of1 extends rf1 {
                             } else {
                                 z = true;
                                 if (f3 <= 255) {
-                                    this.m.a((char) (f3 & sv7.d4));
+                                    this.m.a((char) (f3 & uv7.d4));
                                 } else {
-                                    dt8.q(f3, "Invalid base command: ", "Cea708Decoder");
+                                    ft8.q(f3, "Invalid base command: ", "Cea708Decoder");
                                     i = 2;
                                     i2 = 3;
                                 }

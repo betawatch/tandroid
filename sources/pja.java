@@ -1,27 +1,68 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.os.Bundle;
+import android.os.SystemClock;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class pja {
-    public static final pja a;
-    public static final pja b;
-    public static final /* synthetic */ pja[] c;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public final int a;
+    public final Bundle b;
+    public final long c;
+    public final bja d;
 
     static {
-        pja pjaVar = new pja("CRASHLYTICS", 0);
-        a = pjaVar;
-        pja pjaVar2 = new pja("PERFORMANCE", 1);
-        b = pjaVar2;
-        c = new pja[]{pjaVar, pjaVar2, new pja("MATT_SAYS_HI", 2)};
+        String str = smc.a;
+        e = "0";
+        f = "1";
+        g = "2";
+        h = "3";
     }
 
-    public static pja valueOf(String str) {
-        return (pja) Enum.valueOf(pja.class, str);
+    public pja(int i, Bundle bundle, long j, bja bjaVar) {
+        boolean z = true;
+        if (bjaVar != null && i >= 0 && i != 1) {
+            z = false;
+        }
+        o7f.f(z);
+        this.a = i;
+        this.b = new Bundle(bundle);
+        this.c = j;
+        if (bjaVar == null && i < 0) {
+            bjaVar = new bja(i);
+        }
+        this.d = bjaVar;
     }
 
-    public static pja[] values() {
-        return (pja[]) c.clone();
+    public static pja a(Bundle bundle) {
+        bja bjaVar;
+        int i = bundle.getInt(e, -1);
+        Bundle o = smc.o(bundle.getBundle(f));
+        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
+        Bundle bundle2 = bundle.getBundle(h);
+        if (bundle2 != null) {
+            int i2 = bundle2.getInt(bja.d, 1000);
+            String string = bundle2.getString(bja.e, "");
+            Bundle o2 = smc.o(bundle2.getBundle(bja.f));
+            if (o2 == null) {
+                o2 = Bundle.EMPTY;
+            }
+            bjaVar = new bja(string, i2, o2);
+        } else {
+            bjaVar = i != 0 ? new bja(i) : null;
+        }
+        bja bjaVar2 = bjaVar;
+        if (o == null) {
+            o = Bundle.EMPTY;
+        }
+        return new pja(i, o, j, bjaVar2);
+    }
+
+    public pja(int i) {
+        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
     }
 }

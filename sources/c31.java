@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class c31 extends to4 {
     public final /* synthetic */ byte a;
@@ -15,9 +15,9 @@ public final class c31 extends to4 {
             case 0:
                 return ((i31) obj).inOutOffset;
             case 1:
-                return ((bq6) obj).O;
+                return ((dq6) obj).O;
             default:
-                return ((bq6) obj).N;
+                return ((dq6) obj).N;
         }
     }
 
@@ -28,14 +28,14 @@ public final class c31 extends to4 {
                 ((i31) obj).setInOutOffset(f);
                 break;
             case 1:
-                bq6 bq6Var = (bq6) obj;
-                bq6Var.O = f;
-                bq6Var.invalidate();
+                dq6 dq6Var = (dq6) obj;
+                dq6Var.O = f;
+                dq6Var.invalidate();
                 break;
             default:
-                bq6 bq6Var2 = (bq6) obj;
-                bq6Var2.N = f;
-                bq6Var2.invalidate();
+                dq6 dq6Var2 = (dq6) obj;
+                dq6Var2.N = f;
+                dq6Var2.invalidate();
                 break;
         }
     }

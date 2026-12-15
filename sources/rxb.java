@@ -1,66 +1,45 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.os.SystemClock;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class rxb implements SensorEventListener {
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float ceil;
-        float f = sensorEvent.values[0];
-        if (f <= 0.0f) {
-            f = 0.1f;
-        }
-        if (a.x || !a.w) {
-            return;
-        }
-        if (f > 500.0f) {
-            ceil = 1.0f;
-            eyb.h = 1.0f;
-        } else {
-            ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
-            eyb.h = ceil;
-        }
-        if (ceil > eyb.q) {
-            if (eyb.k) {
-                eyb.k = false;
-                bm.r(eyb.m);
-            }
-            if (eyb.j) {
-                return;
-            }
-            eyb.j = true;
-            bm.g3(eyb.l, Math.abs(eyb.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
-            return;
-        }
-        MediaController y = MediaController.y();
-        if (y.J) {
-            if (y.I()) {
-                return;
-            }
-            bb7 bb7Var = y.v0;
-            if (bb7Var != null && (bb7.T4(bb7Var.k) || y.v0.i4())) {
-                return;
-            }
-        }
-        if (eyb.j) {
-            eyb.j = false;
-            bm.r(eyb.l);
-        }
-        if (eyb.k) {
-            return;
-        }
-        eyb.k = true;
-        bm.g3(eyb.m, Math.abs(eyb.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+public final /* synthetic */ class rxb implements cnc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ String c;
+
+    public /* synthetic */ rxb(boolean z, String str, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = str;
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    @Override // cnc
+    public final void a(Object obj) {
+        byte b = this.a;
+        String str = this.c;
+        boolean z = this.b;
+        b6d b6dVar = (b6d) obj;
+        switch (b) {
+            case 0:
+                if (b6dVar != null && z && gyb.vm.add(str)) {
+                    fyb fybVar = gyb.I;
+                    eyb i = fybVar != null ? fybVar.i(false) : null;
+                    if (i != null && str.equals(i.o)) {
+                        gyb.s1(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (b6dVar != null && z && gyb.vm.add(str)) {
+                    fyb fybVar2 = gyb.I;
+                    byb bybVar = fybVar2 != null ? fybVar2.j0 : null;
+                    if (bybVar != null && str.equals(bybVar.c)) {
+                        gyb.s1(true);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

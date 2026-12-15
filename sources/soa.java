@@ -1,79 +1,71 @@
 // default package
 
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class soa implements Runnable {
+public final /* synthetic */ class soa implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rsa b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ TLObject f;
+    public final /* synthetic */ tsa b;
 
-    public /* synthetic */ soa(rsa rsaVar, TLRPC.TL_error tL_error, int i, int i2, TLObject tLObject, byte b) {
+    public /* synthetic */ soa(tsa tsaVar, byte b) {
         this.a = b;
-        this.b = rsaVar;
-        this.c = tL_error;
-        this.d = i;
-        this.e = i2;
-        this.f = tLObject;
+        this.b = tsaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        tsa tsaVar = this.b;
+        switch (b) {
             case 0:
-                rsa rsaVar = this.b;
-                sv7.f(rsaVar.y1.getCurrentAccount()).d(new soa(rsaVar, this.c, this.d, this.e, this.f, (byte) 1));
+                int closestTab = tsaVar.getClosestTab();
+                v06 K = v06.K(tsaVar.y1, view);
+                K.Q = false;
+                if (tsaVar.M(closestTab, new lv8(K, (byte) 15))) {
+                    if (closestTab == 13 || closestTab == 11) {
+                        K.d0(0.0f, -bm.M(52.0f));
+                    } else {
+                        K.q0 = true;
+                    }
+                    K.s = (short) 0;
+                    K.c0();
+                    break;
+                }
                 break;
-            default:
-                rsa rsaVar2 = this.b;
-                gsa[] gsaVarArr = rsaVar2.w1;
-                if (this.c == null) {
-                    int i = this.e;
-                    gsa gsaVar = gsaVarArr[i];
-                    if (this.d == gsaVar.p) {
-                        TLRPC.TL_messages_searchResultsPositions tL_messages_searchResultsPositions = (TLRPC.TL_messages_searchResultsPositions) this.f;
-                        gsaVar.e.clear();
-                        int size = tL_messages_searchResultsPositions.positions.size();
-                        int i2 = 0;
-                        for (int i3 = 0; i3 < size; i3++) {
-                            TLRPC.TL_searchResultPosition tL_searchResultPosition = tL_messages_searchResultsPositions.positions.get(i3);
-                            int i4 = tL_searchResultPosition.date;
-                            if (i4 != 0) {
-                                rra rraVar = new rra();
-                                rraVar.c = i4;
-                                rraVar.d = tL_searchResultPosition.msg_id;
-                                rraVar.b = tL_searchResultPosition.offset;
-                                rraVar.a = ii6.e0(i4, true);
-                                gsaVarArr[i].e.add(rraVar);
-                            }
-                        }
-                        Collections.sort(gsaVarArr[i].e, new ona((byte) 2));
-                        gsa gsaVar2 = gsaVarArr[i];
-                        gsaVar2.f[0] = tL_messages_searchResultsPositions.count;
-                        gsaVar2.h = true;
-                        if (!gsaVar2.e.isEmpty()) {
-                            while (true) {
-                                lra[] lraVarArr = rsaVar2.n0;
-                                if (i2 < lraVarArr.length) {
-                                    lra lraVar = lraVarArr[i2];
-                                    if (lraVar.F == i) {
-                                        lraVar.b = true;
-                                        rsaVar2.I1(lraVar, true);
-                                    }
-                                    i2++;
-                                }
-                            }
-                        }
-                        rsaVar2.K.f();
+            case 1:
+                lva lvaVar = tsaVar.J;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = lvaVar.b;
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.d();
+                }
+                if (tsaVar.M(tsaVar.getClosestTab(), new u89(tsaVar, (byte) 10))) {
+                    lvaVar.U(null, null);
+                    break;
+                }
+                break;
+            case 2:
+                tsaVar.F(true);
+                break;
+            case 3:
+                if (tsaVar.t0.getAlpha() >= 0.1f) {
+                    opa opaVar = tsaVar.b0;
+                    if (opaVar != null && opaVar.h()) {
+                        opaVar.j();
+                    }
+                    spa spaVar = tsaVar.c0;
+                    if (spaVar != null && spaVar.f) {
+                        tsaVar.v1(true);
                         break;
                     }
                 }
+                break;
+            default:
+                e eVar = tsaVar.y1;
+                eVar.getMessagesController().a4.edit().putBoolean("story_keep", true).apply();
+                zlb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
                 break;
         }
     }

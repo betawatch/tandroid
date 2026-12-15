@@ -7,7 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract class a74 extends FrameLayout {
     public boolean a;
@@ -24,7 +24,7 @@ public abstract class a74 extends FrameLayout {
 
     @Override // android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.a && (view instanceof vc9)) {
+        if (this.a && (view instanceof xc9)) {
             return true;
         }
         return super.drawChild(canvas, view, j);
@@ -32,7 +32,7 @@ public abstract class a74 extends FrameLayout {
 
     @Override // android.view.ViewGroup
     public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (!(view instanceof yvb)) {
+        if (!(view instanceof awb)) {
             super.measureChildWithMargins(view, i, i2, i3, i4);
             return;
         }
@@ -46,10 +46,10 @@ public abstract class a74 extends FrameLayout {
         xl4 xl4Var = this.b;
         switch (xl4Var.a) {
             case 13:
-                h74Var = ((zk8) xl4Var.b).t0;
+                h74Var = ((bl8) xl4Var.b).t0;
                 break;
             default:
-                h74Var = ((blb) xl4Var.b).k0;
+                h74Var = ((dlb) xl4Var.b).k0;
                 break;
         }
         if (h74Var == null) {
@@ -76,7 +76,7 @@ public abstract class a74 extends FrameLayout {
         if (!this.f && actionMasked == 2) {
             float x = motionEvent.getX();
             float y = motionEvent.getY();
-            if (this.c || n4f.a(x, y, this.d, this.e) > bm.e) {
+            if (this.c || p4f.a(x, y, this.d, this.e) > bm.e) {
                 this.c = true;
                 h74Var.n = true;
                 h74Var.e(x - this.d, y - this.e);
@@ -90,18 +90,18 @@ public abstract class a74 extends FrameLayout {
             if (!this.c) {
                 switch (xl4Var.a) {
                     case 13:
-                        ((zk8) xl4Var.b).n0(null, true);
+                        ((bl8) xl4Var.b).n0(null, true);
                         break;
                     default:
-                        blb blbVar = (blb) xl4Var.b;
-                        blbVar.x0(null, true);
-                        if (blbVar.n0) {
-                            xlb xlbVar = blbVar.f2;
-                            xlbVar.d1.f.l();
-                            xlbVar.l0(-1, false, true);
-                            blbVar.n0 = false;
+                        dlb dlbVar = (dlb) xl4Var.b;
+                        dlbVar.x0(null, true);
+                        if (dlbVar.n0) {
+                            zlb zlbVar = dlbVar.f2;
+                            zlbVar.d1.f.l();
+                            zlbVar.l0(-1, false, true);
+                            dlbVar.n0 = false;
                         }
-                        blbVar.I0(false);
+                        dlbVar.I0(false);
                         break;
                 }
             }

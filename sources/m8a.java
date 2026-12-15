@@ -1,21 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class m8a {
-    public final qb9 a;
+public final class m8a {
+    public final long a;
     public final long b;
-    public final long c;
 
-    public m8a(qb9 qb9Var, long j, long j2) {
-        this.a = qb9Var;
-        this.b = j;
-        this.c = j2;
+    public m8a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    public abstract m8a a();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && m8a.class == obj.getClass()) {
+            m8a m8aVar = (m8a) obj;
+            if (this.a == m8aVar.a && this.b == m8aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    public qb9 b(wk9 wk9Var) {
-        return this.a;
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

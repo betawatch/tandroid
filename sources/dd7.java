@@ -1,95 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class dd7 implements d3a {
-    public final az4 a;
-    public final bkc b;
-    public final va4 c;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public dd7(bkc bkcVar, va4 va4Var, az4 az4Var) {
-        this.b = bkcVar;
-        va4Var.getClass();
-        this.c = va4Var;
-        this.a = az4Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class dd7 extends yd2 {
+    public int je;
+    public int ke;
+    public int le;
+    public final /* synthetic */ ed7 me;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dd7(ed7 ed7Var, Context context, int i, cyb cybVar) {
+        super(context, i, true, null, cybVar);
+        this.me = ed7Var;
+        this.je = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.ke = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.le = -1;
     }
 
-    @Override // d3a
-    public final az4 a() {
-        az4 az4Var = this.a;
-        return dt8.B(az4Var) ? az4Var.i() : ((yy4) az4Var.c(5)).b();
+    @Override // yd2
+    public final eza Z2() {
+        return eza.d(1, this, this.me.F);
     }
 
-    @Override // d3a
-    public final void b(Object obj, Object obj2) {
-        g3a.k(this.b, obj, obj2);
+    @Override // android.view.View
+    public final boolean isPressed() {
+        return false;
     }
 
-    @Override // d3a
-    public final void c(Object obj) {
-        this.b.getClass();
-        akc akcVar = ((az4) obj).unknownFields;
-        if (akcVar.e) {
-            akcVar.e = false;
+    @Override // yd2, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (!this.Ab.x0 || i2 == 0 || this.je == Integer.MAX_VALUE || i4 == 0 || this.ke == Integer.MAX_VALUE) {
+            return;
         }
-        this.c.getClass();
-        zu2.t(obj);
-        throw null;
-    }
-
-    @Override // d3a
-    public final boolean d(Object obj) {
-        this.c.getClass();
-        zu2.t(obj);
-        throw null;
-    }
-
-    @Override // d3a
-    public final boolean e(az4 az4Var, az4 az4Var2) {
-        this.b.getClass();
-        return az4Var.unknownFields.equals(az4Var2.unknownFields);
-    }
-
-    @Override // d3a
-    public final int f(az4 az4Var) {
-        this.b.getClass();
-        return az4Var.unknownFields.hashCode();
-    }
-
-    @Override // d3a
-    public final int g(az4 az4Var) {
-        this.b.getClass();
-        akc akcVar = az4Var.unknownFields;
-        int i = akcVar.d;
-        if (i != -1) {
-            return i;
+        if (this.le == (getMessageObject() == null ? 0 : getMessageObject().f1())) {
+            if (!this.me.A0) {
+                setTranslationY(-(i2 - this.je));
+                animate().translationY(0.0f).setDuration(320L).setInterpolator(f73.h).start();
+            }
+            this.je = getTop();
+            this.ke = getBottom();
+            this.le = getMessageObject() != null ? getMessageObject().f1() : 0;
         }
-        int i2 = 0;
-        for (int i3 = 0; i3 < akcVar.a; i3++) {
-            int i4 = akcVar.b[i3] >>> 3;
-            z61 z61Var = (z61) akcVar.c[i3];
-            int h = jn2.h(i4) + jn2.g(2) + (jn2.g(1) << 1);
-            int g = jn2.g(3);
-            int size = z61Var.size();
-            i2 += jn2.h(size) + size + g + h;
-        }
-        akcVar.d = i2;
-        return i2;
-    }
-
-    @Override // d3a
-    public final void h(Object obj, lg0 lg0Var, ua4 ua4Var) {
-        this.b.getClass();
-        bkc.a(obj);
-        this.c.getClass();
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // d3a
-    public final void i(Object obj, yi9 yi9Var) {
-        this.c.getClass();
-        zu2.t(obj);
-        throw null;
     }
 }

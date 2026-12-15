@@ -9,9 +9,9 @@ import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i54 implements zmc {
+public final /* synthetic */ class i54 implements cnc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ j54 b;
 
@@ -31,7 +31,7 @@ public final /* synthetic */ class i54 implements zmc {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r7v12, types: [java.lang.CharSequence] */
     /* JADX WARN: Type inference failed for: r7v16, types: [java.lang.CharSequence] */
-    @Override // zmc
+    @Override // cnc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -52,7 +52,7 @@ public final /* synthetic */ class i54 implements zmc {
                 LongSparseArray longSparseArray2 = j54Var.w;
                 k54 k54Var = j54Var.x;
                 p54 p54Var = k54Var.R;
-                HashMap hashMap = qy6.d0(p54Var.d1).e0;
+                HashMap hashMap = sy6.d0(p54Var.d1).e0;
                 HashSet hashSet = new HashSet();
                 ArrayList arrayList2 = new ArrayList();
                 for (ArrayList arrayList3 : hashMap.values()) {
@@ -62,14 +62,14 @@ public final /* synthetic */ class i54 implements zmc {
                         Object obj2 = arrayList3.get(i2);
                         i2++;
                         TLRPC.Document document = (TLRPC.Document) obj2;
-                        if (!hashSet.contains(Long.valueOf(document.id)) && bb7.Y3(document)) {
+                        if (!hashSet.contains(Long.valueOf(document.id)) && db7.Y3(document)) {
                             hashSet.add(Long.valueOf(document.id));
                             arrayList2.add(document);
                             longSparseArray2.put(document.id, document);
                         }
                     }
                 }
-                ArrayList arrayList4 = qy6.d0(p54Var.d1).t0[0];
+                ArrayList arrayList4 = sy6.d0(p54Var.d1).t0[0];
                 int size2 = arrayList4.size();
                 int i3 = 0;
                 while (i3 < size2) {
@@ -77,7 +77,7 @@ public final /* synthetic */ class i54 implements zmc {
                     i3++;
                     TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) obj3;
                     TLRPC.Document document2 = stickerSetCovered.cover;
-                    if (document2 != null && !hashSet.contains(Long.valueOf(document2.id)) && bb7.Y3(stickerSetCovered.cover)) {
+                    if (document2 != null && !hashSet.contains(Long.valueOf(document2.id)) && db7.Y3(stickerSetCovered.cover)) {
                         hashSet.add(Long.valueOf(stickerSetCovered.cover.id));
                         arrayList2.add(stickerSetCovered.cover);
                         TLRPC.Document document3 = stickerSetCovered.cover;
@@ -92,7 +92,7 @@ public final /* synthetic */ class i54 implements zmc {
                             i4++;
                             TLRPC.Document document5 = document4;
                             LongSparseArray longSparseArray3 = longSparseArray2;
-                            if (hashSet.contains(Long.valueOf(document5.id)) || !bb7.Y3(document5)) {
+                            if (hashSet.contains(Long.valueOf(document5.id)) || !db7.Y3(document5)) {
                                 longSparseArray = longSparseArray3;
                             } else {
                                 hashSet.add(Long.valueOf(document5.id));
@@ -117,14 +117,14 @@ public final /* synthetic */ class i54 implements zmc {
                 j54Var.a((Runnable) obj, false);
                 break;
             case 3:
-                qy6.d0(j54Var.x.R.d1).b2(false, j54Var.a, new ux1(j54Var, (Runnable) obj, (byte) 21));
+                sy6.d0(j54Var.x.R.d1).b2(false, j54Var.a, new ux1(j54Var, (Runnable) obj, (byte) 21));
                 break;
             case 4:
                 Runnable runnable2 = (Runnable) obj;
                 k54 k54Var2 = j54Var.x;
                 ArrayList arrayList6 = j54Var.s;
                 if (j54Var.a.length() <= 14) {
-                    HashMap hashMap2 = qy6.d0(k54Var2.R.d1).e0;
+                    HashMap hashMap2 = sy6.d0(k54Var2.R.d1).e0;
                     String str = j54Var.a;
                     int length = str.length();
                     int i5 = 0;
@@ -180,14 +180,14 @@ public final /* synthetic */ class i54 implements zmc {
                 k54 k54Var3 = j54Var.x;
                 p54 p54Var2 = k54Var3.R;
                 int i8 = p54Var2.d1;
-                HashMap hashMap3 = qy6.d0(p54Var2.d1).e0;
+                HashMap hashMap3 = sy6.d0(p54Var2.d1).e0;
                 if (hashMap3 != null && !hashMap3.isEmpty() && j54Var.a.length() > 1) {
                     String[] G0 = bm.G0();
                     if (!Arrays.equals(p54Var2.X0, G0)) {
-                        qy6.d0(i8).O(G0, false);
+                        sy6.d0(i8).O(G0, false);
                     }
                     p54Var2.X0 = G0;
-                    qy6.d0(i8).W(p54Var2.X0, k54Var3.O, true, new ww2((Object) j54Var, (Object) hashMap3, (Object) runnable3, (byte) 10), false);
+                    sy6.d0(i8).W(p54Var2.X0, k54Var3.O, true, new ww2((Object) j54Var, (Object) hashMap3, (Object) runnable3, (byte) 10), false);
                     break;
                 } else {
                     runnable3.run();
@@ -201,9 +201,9 @@ public final /* synthetic */ class i54 implements zmc {
                 ArrayList arrayList8 = j54Var.c;
                 k54 k54Var4 = j54Var.x;
                 p54 p54Var3 = k54Var4.R;
-                ArrayList t0 = qy6.d0(p54Var3.d1).t0(0);
+                ArrayList t0 = sy6.d0(p54Var3.d1).t0(0);
                 int i9 = p54Var3.d1;
-                mj7.s1(i9).w0(t0);
+                oj7.s1(i9).w0(t0);
                 int size5 = t0.size();
                 for (int i10 = 0; i10 < size5; i10++) {
                     TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i10);
@@ -219,8 +219,8 @@ public final /* synthetic */ class i54 implements zmc {
                         hashMap5.put(tL_messages_stickerSet, Integer.valueOf(B13));
                     }
                 }
-                ArrayList t02 = qy6.d0(i9).t0(3);
-                mj7.s1(i9).w0(t02);
+                ArrayList t02 = sy6.d0(i9).t0(3);
+                oj7.s1(i9).w0(t02);
                 int size6 = t02.size();
                 while (i < size6) {
                     TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) t02.get(i);

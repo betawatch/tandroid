@@ -2,7 +2,7 @@
 
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class up3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -26,7 +26,7 @@ public final /* synthetic */ class up3 implements Runnable {
                 break;
             default:
                 zp3Var.L = str;
-                uo3 uo3Var = new uo3(zdc.A0(zdc.F0(str, null, null, false)), 0L, null, false);
+                uo3 uo3Var = new uo3(bec.A0(bec.F0(str, null, null, false)), 0L, null, false);
                 uo3Var.e = str;
                 uo3Var.f = R.drawable.outline_ai_translate2;
                 zp3Var.c(uo3Var);

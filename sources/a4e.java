@@ -1,13 +1,23 @@
 // default package
 
-import java.util.concurrent.TimeoutException;
+import java.io.File;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class a4e extends TimeoutException {
-    @Override // java.lang.Throwable
-    public final synchronized Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
+public abstract class a4e {
+    public static boolean a(File file) {
+        if (!file.isDirectory()) {
+            file.delete();
+            return true;
+        }
+        File[] listFiles = file.listFiles();
+        if (listFiles == null) {
+            return false;
+        }
+        boolean z = true;
+        for (File file2 : listFiles) {
+            z = a(file2) && z;
+        }
+        return z;
     }
 }

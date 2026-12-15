@@ -1,36 +1,59 @@
 // default package
 
-import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class nj8 implements e55, sm0 {
-    public final gn0 a;
-    public final /* synthetic */ PhotoViewer b;
+public final class nj8 implements ch8 {
+    public final /* synthetic */ PhotoViewer a;
 
-    public nj8(PhotoViewer photoViewer) {
-        this.b = photoViewer;
-        this.a = new gn0(photoViewer.c0, photoViewer.f0, 0, false);
+    public /* synthetic */ nj8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
-    @Override // e55
-    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        this.b.Q(canvas, this.a, -14277082, 855638016, false, true, true);
-        canvas.drawColor(637534208);
-        canvas.restore();
+    public final void a() {
+        xhb xhbVar;
+        Drawable[] drawableArr = PhotoViewer.f9;
+        PhotoViewer photoViewer = this.a;
+        if (photoViewer.p7 == null) {
+            return;
+        }
+        zpc zpcVar = photoViewer.l7;
+        boolean z = false;
+        boolean z2 = (zpcVar == null || (xhbVar = zpcVar.b) == null || xhbVar.f == null) ? false : true;
+        if (z2 && zpcVar.d) {
+            z = true;
+        }
+        photoViewer.p0.Q(uv7.J1, z2);
+        photoViewer.q7.a(z, true);
+        photoViewer.p7.setSubtext(ki6.M0(z ? 2131743144 : 2131743145, null));
     }
 
-    @Override // sm0
-    public final rm0 b() {
-        rm0 rm0Var = new rm0(this, this, this);
-        this.b.a0.add(rm0Var);
-        return rm0Var;
+    public final void b(boolean z) {
+        boolean z2 = !z;
+        Drawable[] drawableArr = PhotoViewer.f9;
+        PhotoViewer photoViewer = this.a;
+        if (photoViewer.W0.isClickable() != z2) {
+            photoViewer.W0.setClickable(z2);
+            photoViewer.W0.setVisibility(0);
+            photoViewer.W0.clearAnimation();
+            photoViewer.W0.animate().alpha(!z ? 1.0f : 0.0f).setInterpolator(f73.f).setDuration(150L).withEndAction(new kc8((byte) 1, (Object) photoViewer, z2));
+        }
     }
 
-    @Override // sm0
-    public final void c(rm0 rm0Var) {
+    public final void c() {
+        PhotoViewer photoViewer = this.a;
+        xpc xpcVar = photoViewer.G2;
+        if (xpcVar == null) {
+            return;
+        }
+        xpcVar.o0((long) (xpcVar.U() * photoViewer.D8));
+        photoViewer.G2.f0();
+        photoViewer.Z7.setProgress(photoViewer.D8);
+        photoViewer.m();
+        j28 j28Var = new j28(this, (byte) 29);
+        photoViewer.I2 = j28Var;
+        bm.g3(j28Var, 860L);
     }
 }

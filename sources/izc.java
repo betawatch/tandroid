@@ -1,45 +1,25 @@
 // default package
 
-import android.view.View;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class izc implements rv3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ozc b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class izc implements xo {
+    public final byte a;
 
-    public /* synthetic */ izc(ozc ozcVar, byte b) {
-        this.a = b;
-        this.b = ozcVar;
+    public izc(l10 l10Var) {
+        this.a = l10Var.a;
     }
 
-    @Override // rv3
-    public final void a(nza nzaVar, float f, float f2) {
-        byte b = this.a;
-        ozc ozcVar = this.b;
-        switch (b) {
-            case 0:
-                ozcVar.C = f;
-                ozcVar.a.invalidate();
-                break;
-            case 1:
-                ozcVar.c0 = f;
-                li2 li2Var = ozcVar.a;
-                li2Var.invalidate();
-                if (li2Var.getParent() instanceof View) {
-                    ((View) li2Var.getParent()).invalidate();
-                    break;
-                }
-                break;
-            default:
-                ozcVar.a0 = f;
-                li2 li2Var2 = ozcVar.a;
-                li2Var2.invalidate();
-                if (li2Var2.getParent() instanceof View) {
-                    ((View) li2Var2.getParent()).invalidate();
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof izc) || !l6f.a(Integer.valueOf(this.a), Integer.valueOf(((izc) obj).a)) || !l6f.a(1, 1) || !l6f.a(null, null)) {
+            return false;
         }
+        Boolean bool = Boolean.TRUE;
+        return l6f.a(bool, bool);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

@@ -1,101 +1,109 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Color;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AlphaAnimation;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import androidx.mediarouter.app.OverlayListView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class f17 extends ArrayAdapter {
-    public final float a;
-    public final /* synthetic */ g17 b;
+public final class f17 implements IBinder.DeathRecipient {
+    public final ev6 a = new ev6(this);
+    public md3 b;
+    public fv6 c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ dq e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f17(g17 g17Var, Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.b = g17Var;
-        this.a = v4f.c(context);
+    public f17(dq dqVar, byte b) {
+        this.d = b;
+        this.e = dqVar;
     }
 
-    @Override // android.widget.ArrayAdapter, android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        g17 g17Var = this.b;
-        if (view == null) {
-            view = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.mr_controller_volume_item, viewGroup, false);
-        } else {
-            g17.o(g17Var.f0, (LinearLayout) view.findViewById(R.id.volume_item_container));
-            View findViewById = view.findViewById(R.id.mr_volume_item_icon);
-            ViewGroup.LayoutParams layoutParams = findViewById.getLayoutParams();
-            int i2 = g17Var.e0;
-            layoutParams.width = i2;
-            layoutParams.height = i2;
-            findViewById.setLayoutParams(layoutParams);
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        dq dqVar = this.e;
+        switch (b) {
+            case 0:
+                i17 i17Var = (i17) dqVar;
+                i17Var.m0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                i17Var.r();
+                i17Var.q(false);
+                break;
+            default:
+                d27 d27Var = (d27) dqVar;
+                d27Var.c0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                d27Var.f();
+                d27Var.k();
+                break;
         }
-        n27 n27Var = (n27) getItem(i);
-        if (n27Var != null) {
-            boolean z = n27Var.g;
-            TextView textView = (TextView) view.findViewById(R.id.mr_name);
-            textView.setEnabled(z);
-            textView.setText(n27Var.d);
-            MediaRouteVolumeSlider mediaRouteVolumeSlider = (MediaRouteVolumeSlider) view.findViewById(R.id.mr_volume_slider);
-            Context context = viewGroup.getContext();
-            OverlayListView overlayListView = g17Var.V;
-            int b = v4f.b(context);
-            int alpha = Color.alpha(b);
-            int i3 = sv7.d4;
-            if (alpha != 255) {
-                b = hp2.k(b, ((Integer) overlayListView.getTag()).intValue());
-            }
-            mediaRouteVolumeSlider.a(b, b);
-            mediaRouteVolumeSlider.setTag(n27Var);
-            g17Var.i0.put(n27Var, mediaRouteVolumeSlider);
-            mediaRouteVolumeSlider.b(!z);
-            mediaRouteVolumeSlider.setEnabled(z);
-            if (z) {
-                if (g17Var.P) {
-                    if (((!n27Var.e() || p27.g()) ? n27Var.o : 0) == 1) {
-                        mediaRouteVolumeSlider.setMax(n27Var.q);
-                        mediaRouteVolumeSlider.setProgress(n27Var.p);
-                        mediaRouteVolumeSlider.setOnSeekBarChangeListener(g17Var.c0);
-                    }
+    }
+
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
+            case 0:
+                i17 i17Var = (i17) this.e;
+                i17Var.l0 = playbackStateCompat;
+                i17Var.q(false);
+                break;
+        }
+    }
+
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        e(8, null, null);
+    }
+
+    public final void d() {
+        byte b = this.d;
+        dq dqVar = this.e;
+        switch (b) {
+            case 0:
+                i17 i17Var = (i17) dqVar;
+                yt4 yt4Var = i17Var.j0;
+                if (yt4Var != null) {
+                    yt4Var.l0(i17Var.k0);
+                    i17Var.j0 = null;
+                    break;
                 }
-                mediaRouteVolumeSlider.setMax(100);
-                mediaRouteVolumeSlider.setProgress(100);
-                mediaRouteVolumeSlider.setEnabled(false);
-            }
-            ImageView imageView = (ImageView) view.findViewById(R.id.mr_volume_item_icon);
-            if (!z) {
-                i3 = (int) (this.a * 255.0f);
-            }
-            imageView.setAlpha(i3);
-            ((LinearLayout) view.findViewById(R.id.volume_item_container)).setVisibility(g17Var.a0.contains(n27Var) ? 4 : 0);
-            HashSet hashSet = g17Var.Y;
-            if (hashSet != null && hashSet.contains(n27Var)) {
-                AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
-                alphaAnimation.setDuration(0L);
-                alphaAnimation.setFillEnabled(true);
-                alphaAnimation.setFillAfter(true);
-                view.clearAnimation();
-                view.startAnimation(alphaAnimation);
-            }
+                break;
+            default:
+                d27 d27Var = (d27) dqVar;
+                yt4 yt4Var2 = d27Var.a0;
+                if (yt4Var2 != null) {
+                    yt4Var2.l0(d27Var.b0);
+                    d27Var.a0 = null;
+                    break;
+                }
+                break;
         }
-        return view;
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean isEnabled(int i) {
-        return false;
+    public final void e(int i, Object obj, Bundle bundle) {
+        md3 md3Var = this.b;
+        if (md3Var != null) {
+            Message obtainMessage = md3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
+        }
+    }
+
+    public final void f(Handler handler) {
+        if (handler != null) {
+            md3 md3Var = new md3(this, handler.getLooper());
+            this.b = md3Var;
+            md3Var.b = true;
+        } else {
+            md3 md3Var2 = this.b;
+            if (md3Var2 != null) {
+                md3Var2.b = false;
+                md3Var2.removeCallbacksAndMessages(null);
+                this.b = null;
+            }
+        }
+    }
+
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class x60 implements gz7 {
+public final class x60 implements iz7 {
     public static final x60 a = new x60();
     public static final se4 b = se4.c("requestTimeMs");
     public static final se4 c = se4.c("requestUptimeMs");
@@ -14,15 +14,15 @@ public final class x60 implements gz7 {
 
     @Override // m64
     public final void a(Object obj, Object obj2) {
-        yk6 yk6Var = (yk6) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.g(b, ((mb0) yk6Var).a);
-        mb0 mb0Var = (mb0) yk6Var;
-        hz7Var.g(c, mb0Var.b);
-        hz7Var.a(d, mb0Var.c);
-        hz7Var.a(e, mb0Var.d);
-        hz7Var.a(f, mb0Var.e);
-        hz7Var.a(g, mb0Var.f);
-        hz7Var.a(h, t79.a);
+        al6 al6Var = (al6) obj;
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.g(b, ((mb0) al6Var).a);
+        mb0 mb0Var = (mb0) al6Var;
+        jz7Var.g(c, mb0Var.b);
+        jz7Var.a(d, mb0Var.c);
+        jz7Var.a(e, mb0Var.d);
+        jz7Var.a(f, mb0Var.e);
+        jz7Var.a(g, mb0Var.f);
+        jz7Var.a(h, v79.a);
     }
 }

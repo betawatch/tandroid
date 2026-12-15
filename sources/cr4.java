@@ -2,10 +2,10 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class cr4 extends rz2 {
-    public ph9 a;
+    public rh9 a;
     public ar4 b;
     public /* synthetic */ Object c;
     public int d;
@@ -14,6 +14,6 @@ public final class cr4 extends rz2 {
     public final Object invokeSuspend(Object obj) {
         this.c = obj;
         this.d |= TLObject.FLAG_31;
-        return gye.b(null, this);
+        return iye.b(null, this);
     }
 }

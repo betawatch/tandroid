@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class d8e implements gz7 {
-    public static final d8e a = new d8e();
+import java.util.Arrays;
 
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class d8e {
+    public final glf a;
+    public final Boolean b;
+    public final isf c;
+
+    public /* synthetic */ d8e(dyd dydVar) {
+        this.a = (glf) dydVar.b;
+        this.b = (Boolean) dydVar.c;
+        this.c = (isf) dydVar.d;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof d8e)) {
+            return false;
+        }
+        d8e d8eVar = (d8e) obj;
+        return l6f.a(this.a, d8eVar.a) && l6f.a(this.b, d8eVar.b) && l6f.a(null, null) && l6f.a(this.c, d8eVar.c);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

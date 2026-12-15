@@ -22,7 +22,7 @@ import androidx.core.widget.NestedScrollView;
 import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class ee extends dq implements DialogInterface {
     public final ed f;
@@ -33,7 +33,7 @@ public class ee extends dq implements DialogInterface {
     }
 
     public static int e(Context context, int i) {
-        if (((i >>> 24) & sv7.d4) >= 1) {
+        if (((i >>> 24) & uv7.d4) >= 1) {
             return i;
         }
         TypedValue typedValue = new TypedValue();
@@ -71,7 +71,7 @@ public class ee extends dq implements DialogInterface {
                 frameLayout.setPadding(0, 0, 0, 0);
             }
             if (edVar.e != null) {
-                ((LinearLayout.LayoutParams) ((ib6) viewGroup.getLayoutParams())).weight = 0.0f;
+                ((LinearLayout.LayoutParams) ((kb6) viewGroup.getLayoutParams())).weight = 0.0f;
             }
         } else {
             viewGroup.setVisibility(8);
@@ -201,8 +201,8 @@ public class ee extends dq implements DialogInterface {
                 int i2 = z3 ? 2 : 0;
                 View findViewById11 = window.findViewById(R.id.scrollIndicatorUp);
                 View findViewById12 = window.findViewById(R.id.scrollIndicatorDown);
-                WeakHashMap weakHashMap = trc.a;
-                mrc.b(view2, i | i2, 3);
+                WeakHashMap weakHashMap = vrc.a;
+                orc.b(view2, i | i2, 3);
                 if (findViewById11 != null) {
                     b2.removeView(findViewById11);
                 }

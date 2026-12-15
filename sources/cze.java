@@ -1,28 +1,41 @@
 // default package
 
-import android.opengl.EGL14;
-import android.opengl.EGLDisplay;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class cze {
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        xu5 xu5Var = zu5.b;
-        throw new y35(str, ji9.e);
-    }
+public final class cze implements iz7 {
+    public static final cze a = new cze();
+    public static final se4 b = new se4("appId", o40.o(n4c.q(g0e.class, new yyd(1))));
+    public static final se4 c = new se4("appVersion", o40.o(n4c.q(g0e.class, new yyd(2))));
+    public static final se4 d = new se4("firebaseProjectId", o40.o(n4c.q(g0e.class, new yyd(3))));
+    public static final se4 e = new se4("mlSdkVersion", o40.o(n4c.q(g0e.class, new yyd(4))));
+    public static final se4 f = new se4("tfliteSchemaVersion", o40.o(n4c.q(g0e.class, new yyd(5))));
+    public static final se4 g = new se4("gcmSenderId", o40.o(n4c.q(g0e.class, new yyd(6))));
+    public static final se4 h = new se4("apiKey", o40.o(n4c.q(g0e.class, new yyd(7))));
+    public static final se4 i = new se4("languages", o40.o(n4c.q(g0e.class, new yyd(8))));
+    public static final se4 j = new se4("mlSdkInstanceId", o40.o(n4c.q(g0e.class, new yyd(9))));
+    public static final se4 k = new se4("isClearcutClient", o40.o(n4c.q(g0e.class, new yyd(10))));
+    public static final se4 l = new se4("isStandaloneMlkit", o40.o(n4c.q(g0e.class, new yyd(11))));
+    public static final se4 m = new se4("isJsonLogging", o40.o(n4c.q(g0e.class, new yyd(12))));
+    public static final se4 n = new se4("buildLevel", o40.o(n4c.q(g0e.class, new yyd(13))));
+    public static final se4 o = new se4("optionalModuleVersion", o40.o(n4c.q(g0e.class, new yyd(14))));
 
-    public static boolean b(String str) {
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        a("No EGL display.", !eglGetDisplay.equals(EGL14.EGL_NO_DISPLAY));
-        a("Error in eglInitialize.", EGL14.eglInitialize(eglGetDisplay, new int[1], 0, new int[1], 0));
-        int eglGetError = EGL14.eglGetError();
-        if (eglGetError == 12288) {
-            String eglQueryString = EGL14.eglQueryString(eglGetDisplay, 12373);
-            return eglQueryString != null && eglQueryString.contains(str);
-        }
-        throw new y35("Error in getDefaultEglDisplay, error code: 0x" + Integer.toHexString(eglGetError), zu5.u(Integer.valueOf(eglGetError)));
+    @Override // m64
+    public final void a(Object obj, Object obj2) {
+        xgf xgfVar = (xgf) obj;
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.a(b, xgfVar.a);
+        jz7Var.a(c, xgfVar.b);
+        jz7Var.a(d, null);
+        jz7Var.a(e, xgfVar.c);
+        jz7Var.a(f, xgfVar.d);
+        jz7Var.a(g, null);
+        jz7Var.a(h, null);
+        jz7Var.a(i, xgfVar.e);
+        jz7Var.a(j, xgfVar.f);
+        jz7Var.a(k, xgfVar.g);
+        jz7Var.a(l, xgfVar.h);
+        jz7Var.a(m, xgfVar.i);
+        jz7Var.a(n, xgfVar.j);
+        jz7Var.a(o, xgfVar.k);
     }
 }

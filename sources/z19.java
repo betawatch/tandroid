@@ -1,153 +1,65 @@
 // default package
 
-import j$.util.Comparator$-CC;
+import android.content.Context;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class z19 {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public int e;
-    public long f;
-    public int g;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList h = new ArrayList();
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class z19 implements gi3 {
+    public final /* synthetic */ e a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ r09 c;
 
-    public z19(int i) {
-        this.a = i;
+    public z19(r09 r09Var, e eVar, Context context) {
+        this.c = r09Var;
+        this.a = eVar;
+        this.b = context;
     }
 
-    public final void a() {
-        int i = 0;
-        this.b = false;
-        this.c = true;
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
+    @Override // gi3
+    public final void k(ki3 ki3Var) {
+        e eVar = this.a;
+        if (eVar.getMessagesController().O1().J(ki3Var.getDialogId())) {
+            eVar.getOrCreateStoryViewer().getClass();
+            eVar.getOrCreateStoryViewer().H(eVar.getContext(), ki3Var.getDialogId(), new mgb(this.c));
         }
-        arrayList.clear();
     }
 
-    public final void b(TLRPC.UserFull userFull) {
-        ArrayList arrayList = this.d;
-        if (userFull == null || (userFull.flags2 & 64) == 0) {
-            this.e++;
-            this.c = true;
-            arrayList.clear();
-            a();
-            return;
-        }
-        long j = userFull.personal_channel_id;
-        int i = userFull.personal_channel_message;
-        if (this.c || this.b) {
-            if (this.f == j && this.g == i) {
-                return;
-            }
-            this.c = false;
-            arrayList.clear();
-        }
-        int i2 = this.e + 1;
-        this.e = i2;
-        this.b = true;
-        this.f = j;
-        this.g = i;
-        int i3 = this.a;
-        long e = glc.h(i3).e();
-        am7 a0 = am7.a0(i3);
-        a0.a.b(new kk7(this, i, a0, j, e, i2));
+    @Override // gi3
+    public final boolean l() {
+        return true;
     }
 
-    public final /* synthetic */ void c(TLObject tLObject, am7 am7Var, long j, int i, ArrayList arrayList) {
-        if (!(tLObject instanceof TLRPC.messages_Messages)) {
-            if (i != this.e) {
-                return;
+    @Override // gi3
+    public final void r() {
+        e eVar = this.a;
+        egb O1 = eVar.getMessagesController().O1();
+        ArrayList arrayList = O1.h;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        boolean z = O1.D(0, si3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0;
+        ArrayList arrayList2 = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            long n = si3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
+            if (!z || O1.D(0, n) != 0) {
+                arrayList2.add(Long.valueOf(n));
             }
-            a();
-            return;
         }
-        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-        int i2 = this.a;
-        mj7.s1(i2).k4(messages_messages.users, false);
-        mj7.s1(i2).d4(messages_messages.chats, false);
-        am7Var.q1(messages_messages.users, messages_messages.chats, true, true);
-        am7Var.l1(3, 0, 0, -j, 0L, messages_messages, false);
-        if (i != this.e || messages_messages.messages.isEmpty()) {
-            return;
-        }
-        ArrayList arrayList2 = this.d;
-        arrayList2.clear();
-        Collections.sort(arrayList, Comparator$-CC.comparingInt(new hn((byte) 10)));
-        TLRPC.Message message = (TLRPC.Message) o40.h(1, messages_messages.messages);
-        long j2 = message.grouped_id;
-        if (j2 != 0) {
-            ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
-            int size = arrayList3.size();
-            int i3 = 0;
-            while (i3 < size) {
-                TLRPC.Message message2 = arrayList3.get(i3);
-                i3++;
-                TLRPC.Message message3 = message2;
-                if (message3.grouped_id == j2) {
-                    arrayList2.add(new bb7(i2, message3, false, true));
-                }
-            }
-        } else {
-            arrayList2.add(new bb7(i2, message, false, true));
-        }
-        if (arrayList2.isEmpty()) {
-            return;
-        }
-        a();
+        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new mgb(this.c), false);
     }
 
-    public final /* synthetic */ void d(int i, int i2, long j, am7 am7Var, ArrayList arrayList) {
-        if (i != this.e) {
-            return;
-        }
-        boolean isEmpty = arrayList.isEmpty();
-        int i3 = this.a;
-        if (!isEmpty) {
-            ArrayList arrayList2 = this.d;
-            arrayList2.clear();
-            Collections.sort(arrayList, Comparator$-CC.comparingInt(new hn((byte) 9)));
-            TLRPC.Message message = (TLRPC.Message) arrayList.get(arrayList.size() - 1);
-            long j2 = message.grouped_id;
-            if (j2 != 0) {
-                int size = arrayList.size();
-                int i4 = 0;
-                while (i4 < size) {
-                    Object obj = arrayList.get(i4);
-                    i4++;
-                    TLRPC.Message message2 = (TLRPC.Message) obj;
-                    if (message2.grouped_id == j2) {
-                        arrayList2.add(new bb7(i3, message2, false, true));
-                    }
-                }
-            } else {
-                arrayList2.add(new bb7(i3, message, false, true));
-            }
-            if (!arrayList2.isEmpty()) {
-                a();
-                return;
-            }
-        }
-        TLRPC.TL_channels_getMessages tL_channels_getMessages = new TLRPC.TL_channels_getMessages();
-        tL_channels_getMessages.channel = mj7.s1(i3).h1(j);
-        for (int i5 = 10; i5 >= 0; i5--) {
-            int i6 = i2 - i5;
-            if (i6 >= 0) {
-                tL_channels_getMessages.id.add(Integer.valueOf(i6));
-            }
-        }
-        ConnectionsManager.getInstance(i3).sendRequest(tL_channels_getMessages, new ai7(this, am7Var, j, i, arrayList));
+    @Override // gi3
+    public final void o(ki3 ki3Var) {
+    }
+
+    @Override // gi3
+    public final void v(ki3 ki3Var) {
+    }
+
+    @Override // gi3
+    public final void w(ki3 ki3Var) {
     }
 }

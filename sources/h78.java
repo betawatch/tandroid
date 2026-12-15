@@ -1,23 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class h78 extends FrameLayout {
-    public final hb9 a;
+public final class h78 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PasscodeActivity b;
 
-    public h78(Context context) {
-        super(context);
-        hb9 hb9Var = new hb9(context);
-        this.a = hb9Var;
-        hb9Var.setOnClickListener(new ec7(this, (byte) 9));
-        int M = bm.M(120.0f);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
-        layoutParams.gravity = 1;
-        addView(hb9Var, layoutParams);
-        setPadding(0, bm.M(32.0f), 0, 0);
-        setLayoutParams(new rg9(-1, -2));
+    public /* synthetic */ h78(PasscodeActivity passcodeActivity, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                c78 c78Var = passcodeActivity.T;
+                if (passcodeActivity.S) {
+                    passcodeActivity.n.removeCallbacks(c78Var);
+                    c78Var.run();
+                    break;
+                }
+                break;
+            default:
+                c78 c78Var2 = passcodeActivity.T;
+                if (passcodeActivity.S) {
+                    passcodeActivity.n.removeCallbacks(c78Var2);
+                    c78Var2.run();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(Editable editable) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

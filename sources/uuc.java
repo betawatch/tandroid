@@ -1,43 +1,23 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.LinearLayout;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoIPServiceState;
+import android.content.Context;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class uuc extends LinearLayout {
-    public final /* synthetic */ yuc a;
+public final class uuc extends dx8 {
+    public final /* synthetic */ avc W;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uuc(yuc yucVar, Activity activity) {
-        super(activity);
-        this.a = yucVar;
+    public uuc(avc avcVar, Context context, float f, float f2) {
+        super(context, f, f2);
+        this.W = avcVar;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        VoIPServiceState sharedState = VoIPService.getSharedState();
-        CharSequence text = this.a.F.getText();
-        if (sharedState == null || TextUtils.isEmpty(text)) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(text);
-        sb.append(", ");
-        if (sharedState.getPrivateCall() == null || !sharedState.getPrivateCall().video) {
-            sb.append(ii6.M0(2131742854, null));
-        } else {
-            sb.append(ii6.M0(2131742851, null));
-        }
-        long callDuration = sharedState.getCallDuration();
-        if (callDuration > 0) {
-            sb.append(", ");
-            sb.append(ii6.z((int) (callDuration / 1000)));
-        }
-        accessibilityNodeInfo.setText(sb);
+    @Override // dx8
+    public final int[] getFloatingViewLocation() {
+        int[] iArr = new int[2];
+        avc avcVar = this.W;
+        avcVar.Z.getLocationOnScreen(iArr);
+        return new int[]{iArr[0], iArr[1], avcVar.Z.getMeasuredWidth()};
     }
 }

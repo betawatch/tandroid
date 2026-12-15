@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class k14 implements ov7 {
+public abstract class k14 implements qv7 {
     public final ArrayList a;
     public ArrayList b;
     public ArrayList[] c;
@@ -60,13 +60,13 @@ public abstract class k14 implements ov7 {
         }
     }
 
-    @Override // ov7
+    @Override // qv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TLRPC.StickerSet stickerSet;
-        if (i == sv7.D0) {
+        if (i == uv7.D0) {
             for (int i3 = 0; i3 < this.b.size(); i3++) {
                 if (this.b.get(i3) == null) {
-                    qy6 d0 = qy6.d0(this.d);
+                    sy6 d0 = sy6.d0(this.d);
                     ArrayList arrayList = this.a;
                     TLRPC.TL_messages_stickerSet n0 = d0.n0((TLRPC.InputStickerSet) arrayList.get(i3), true);
                     if (this.b.size() == 1 && n0 != null && (stickerSet = n0.set) != null && !stickerSet.emojis) {
@@ -76,7 +76,7 @@ public abstract class k14 implements ov7 {
                         e eVar = m14Var.i1;
                         TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
                         e eVar2 = m14Var.i1;
-                        new qeb(context, eVar, inputStickerSet, null, eVar2 instanceof gw1 ? ((gw1) eVar2).a0 : null, m14Var.H0).show();
+                        new seb(context, eVar, inputStickerSet, null, eVar2 instanceof gw1 ? ((gw1) eVar2).a0 : null, m14Var.H0).show();
                         return;
                     }
                     this.b.set(i3, n0);

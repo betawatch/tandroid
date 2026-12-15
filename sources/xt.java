@@ -6,7 +6,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.a;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xt implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,8 +27,8 @@ public final /* synthetic */ class xt implements Runnable {
                 float currentProgress = 0.7f - oVar.i0.e0.getCurrentProgress();
                 if (currentProgress > 0.0f) {
                     float f = currentProgress < 0.25f ? 0.01f : 0.02f;
-                    eb6 eb6Var = oVar.i0.e0;
-                    eb6Var.a(true, eb6Var.getCurrentProgress() + f);
+                    gb6 gb6Var = oVar.i0.e0;
+                    gb6Var.a(true, gb6Var.getCurrentProgress() + f);
                     bm.g3(oVar.k0, 100L);
                     break;
                 }
@@ -65,7 +65,7 @@ public final /* synthetic */ class xt implements Runnable {
                 if (S != null) {
                     kh0 kh0Var = new kh0();
                     kh0Var.a = true;
-                    S.showAsSheet(new m8d(new ut(oVar, (byte) 3)), kh0Var);
+                    S.showAsSheet(new o8d(new ut(oVar, (byte) 3)), kh0Var);
                     break;
                 }
                 break;

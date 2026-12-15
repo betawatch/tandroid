@@ -1,61 +1,24 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class u59 {
-    public static final u59 c = new u59();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final ckd a = new ckd((byte) 1);
+    public static final u59 a;
+    public static final /* synthetic */ u59[] b;
 
-    public final d3a a(Class cls) {
-        va4 va4Var;
-        d3a w;
-        Class cls2;
-        zx5.a(cls, "messageType");
-        ConcurrentHashMap concurrentHashMap = this.b;
-        d3a d3aVar = (d3a) concurrentHashMap.get(cls);
-        if (d3aVar != null) {
-            return d3aVar;
-        }
-        Class cls3 = g3a.a;
-        if (!az4.class.isAssignableFrom(cls) && (cls2 = g3a.a) != null && !cls2.isAssignableFrom(cls)) {
-            hi6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-            return null;
-        }
-        yb9 a = ((xq6) this.a.a).a(cls);
-        if ((a.d & 2) == 2) {
-            if (az4.class.isAssignableFrom(cls)) {
-                w = new dd7(g3a.c, wa4.a, a.a);
-            } else {
-                bkc bkcVar = g3a.b;
-                va4 va4Var2 = wa4.b;
-                if (va4Var2 == null) {
-                    trb.b("Protobuf runtime is not correctly loaded.");
-                    return null;
-                }
-                w = new dd7(bkcVar, va4Var2, a.a);
-            }
-        } else if (az4.class.isAssignableFrom(cls)) {
-            w = hc7.w(a, hs7.b, zd6.b, g3a.c, dt8.F(a.a()) != 1 ? wa4.a : null, cr6.b);
-        } else {
-            gs7 gs7Var = hs7.a;
-            yd6 yd6Var = zd6.a;
-            bkc bkcVar2 = g3a.b;
-            if (dt8.F(a.a()) != 1) {
-                va4 va4Var3 = wa4.b;
-                if (va4Var3 == null) {
-                    trb.b("Protobuf runtime is not correctly loaded.");
-                    return null;
-                }
-                va4Var = va4Var3;
-            } else {
-                va4Var = null;
-            }
-            w = hc7.w(a, gs7Var, yd6Var, bkcVar2, va4Var, cr6.a);
-        }
-        d3a d3aVar2 = (d3a) concurrentHashMap.putIfAbsent(cls, w);
-        return d3aVar2 != null ? d3aVar2 : w;
+    static {
+        u59 u59Var = new u59("DEFAULT", 0);
+        a = u59Var;
+        b = new u59[]{u59Var, new u59("SIGNED", 1), new u59("FIXED", 2)};
+    }
+
+    public static u59 valueOf(String str) {
+        return (u59) Enum.valueOf(u59.class, str);
+    }
+
+    public static u59[] values() {
+        return (u59[]) b.clone();
     }
 }

@@ -4,12 +4,12 @@ import java.nio.charset.Charset;
 import org.webrtc.JniCommon;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yw2 implements vd, NativeLifecycleLock.NativeDisposer, gdc, se6 {
+public final /* synthetic */ class yw2 implements vd, NativeLifecycleLock.NativeDisposer, idc, ue6 {
     public final /* synthetic */ byte a;
 
-    @Override // gdc
+    @Override // idc
     public final Object apply(Object obj) {
         kb3.b.getClass();
         return u23.a.u((s23) obj).getBytes(Charset.forName("UTF-8"));
@@ -20,7 +20,7 @@ public final /* synthetic */ class yw2 implements vd, NativeLifecycleLock.Native
         JniCommon.nativeReleaseRef(j);
     }
 
-    @Override // se6
+    @Override // ue6
     public final void invoke(Object obj) {
         pk pkVar = (pk) obj;
         switch (this.a) {

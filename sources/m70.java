@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class m70 implements gz7 {
+public final class m70 implements iz7 {
     public static final m70 a = new m70();
     public static final se4 b = se4.c("baseAddress");
     public static final se4 c = se4.c("size");
@@ -12,12 +12,12 @@ public final class m70 implements gz7 {
     @Override // m64
     public final void a(Object obj, Object obj2) {
         b23 b23Var = (b23) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.g(b, ((ga0) b23Var).a);
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.g(b, ((ga0) b23Var).a);
         ga0 ga0Var = (ga0) b23Var;
-        hz7Var.g(c, ga0Var.b);
-        hz7Var.a(d, ga0Var.c);
+        jz7Var.g(c, ga0Var.b);
+        jz7Var.a(d, ga0Var.c);
         String str = ga0Var.d;
-        hz7Var.a(e, str != null ? str.getBytes(s23.a) : null);
+        jz7Var.a(e, str != null ? str.getBytes(s23.a) : null);
     }
 }

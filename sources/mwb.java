@@ -1,11 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class mwb {
-    public final String a;
+import android.graphics.Path;
 
-    public mwb(String str) {
-        this.a = str;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public class mwb extends Path {
+    private Path a;
+
+    public mwb(Path path) {
+        this.a = path;
+    }
+
+    @Override // android.graphics.Path
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        this.a.addRect(f, f2, f3, f4, direction);
     }
 }

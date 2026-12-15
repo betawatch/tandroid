@@ -3,7 +3,7 @@
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gd implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,11 +20,11 @@ public final /* synthetic */ class gd implements Runnable {
         View view = this.b;
         switch (b) {
             case 0:
-                if (view instanceof dxb) {
-                    dxb dxbVar = (dxb) view;
-                    if (!dxbVar.a) {
-                        dxbVar.a = true;
-                        dxbVar.invalidate();
+                if (view instanceof fxb) {
+                    fxb fxbVar = (fxb) view;
+                    if (!fxbVar.a) {
+                        fxbVar.a = true;
+                        fxbVar.invalidate();
                         break;
                     }
                 }
@@ -46,16 +46,16 @@ public final /* synthetic */ class gd implements Runnable {
                 ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
                 break;
             case 7:
-                hoa.H(0);
-                ((wwb) view).c.c(ii6.M0(2131743957, null), true, true);
+                joa.H(0);
+                ((ywb) view).c.c(ki6.M0(2131743957, null), true, true);
                 break;
             case 8:
-                hoa.H(1);
-                ((wwb) view).c.c(ii6.M0(2131743956, null), true, true);
+                joa.H(1);
+                ((ywb) view).c.c(ki6.M0(2131743956, null), true, true);
                 break;
             default:
-                hoa.H(2);
-                ((wwb) view).c.c(ii6.M0(2131743955, null), true, true);
+                joa.H(2);
+                ((ywb) view).c.c(ki6.M0(2131743955, null), true, true);
                 break;
         }
     }

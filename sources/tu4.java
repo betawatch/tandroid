@@ -11,11 +11,11 @@ import android.view.ViewGroup;
 import android.widget.ScrollView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public class tu4 extends ScrollView {
     public final int a;
-    public final uo6 b;
+    public final wo6 b;
     public final ArrayList c;
     public final su4 d;
     public int e;
@@ -25,22 +25,22 @@ public class tu4 extends ScrollView {
 
     public tu4(Context context, int i) {
         super(context);
-        this.b = new uo6();
+        this.b = new wo6();
         this.c = new ArrayList();
         this.a = i;
         su4 su4Var = new su4(this, context);
         this.d = su4Var;
         setVerticalScrollBarEnabled(false);
-        addView(su4Var, j3f.c(-2.0f, -1));
+        addView(su4Var, l3f.c(-2.0f, -1));
     }
 
-    public void a(jj5 jj5Var) {
+    public void a(lj5 lj5Var) {
         su4 su4Var = this.d;
         ArrayList arrayList = su4Var.c;
         tu4 tu4Var = su4Var.r;
-        tu4Var.c.add(jj5Var);
-        if (!jj5Var.d) {
-            tu4Var.b.k(jj5Var.getUid(), jj5Var);
+        tu4Var.c.add(lj5Var);
+        if (!lj5Var.d) {
+            tu4Var.b.k(lj5Var.getUid(), lj5Var);
         }
         AnimatorSet animatorSet = su4Var.a;
         if (animatorSet != null && animatorSet.isRunning()) {
@@ -52,12 +52,12 @@ public class tu4 extends ScrollView {
         su4Var.a = animatorSet2;
         animatorSet2.addListener(new ru4(su4Var, (byte) 1));
         su4Var.a.setDuration(150L);
-        su4Var.d = jj5Var;
+        su4Var.d = lj5Var;
         arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(su4Var.d, (Property<jj5, Float>) View.SCALE_X, 0.01f, 1.0f));
-        arrayList.add(ObjectAnimator.ofFloat(su4Var.d, (Property<jj5, Float>) View.SCALE_Y, 0.01f, 1.0f));
-        arrayList.add(ObjectAnimator.ofFloat(su4Var.d, (Property<jj5, Float>) View.ALPHA, 0.0f, 1.0f));
-        su4Var.addView(jj5Var);
+        arrayList.add(ObjectAnimator.ofFloat(su4Var.d, (Property<lj5, Float>) View.SCALE_X, 0.01f, 1.0f));
+        arrayList.add(ObjectAnimator.ofFloat(su4Var.d, (Property<lj5, Float>) View.SCALE_Y, 0.01f, 1.0f));
+        arrayList.add(ObjectAnimator.ofFloat(su4Var.d, (Property<lj5, Float>) View.ALPHA, 0.0f, 1.0f));
+        su4Var.addView(lj5Var);
     }
 
     public void b() {
@@ -72,7 +72,7 @@ public class tu4 extends ScrollView {
         arrayList4.clear();
         arrayList4.addAll(arrayList3);
         for (int i = 0; i < arrayList3.size(); i++) {
-            ((jj5) arrayList3.get(i)).setOnClickListener(null);
+            ((lj5) arrayList3.get(i)).setOnClickListener(null);
         }
         AnimatorSet animatorSet = su4Var.a;
         if (animatorSet != null && animatorSet.isRunning()) {
@@ -85,25 +85,25 @@ public class tu4 extends ScrollView {
         animatorSet2.addListener(new v5((Object) su4Var, (Object) arrayList3, (byte) 25));
         arrayList.clear();
         for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-            jj5 jj5Var = (jj5) arrayList3.get(i2);
-            arrayList.add(ObjectAnimator.ofFloat(jj5Var, (Property<jj5, Float>) View.SCALE_X, 1.0f, 0.01f));
-            arrayList.add(ObjectAnimator.ofFloat(jj5Var, (Property<jj5, Float>) View.SCALE_Y, 1.0f, 0.01f));
-            arrayList.add(ObjectAnimator.ofFloat(jj5Var, (Property<jj5, Float>) View.ALPHA, 1.0f, 0.0f));
+            lj5 lj5Var = (lj5) arrayList3.get(i2);
+            arrayList.add(ObjectAnimator.ofFloat(lj5Var, (Property<lj5, Float>) View.SCALE_X, 1.0f, 0.01f));
+            arrayList.add(ObjectAnimator.ofFloat(lj5Var, (Property<lj5, Float>) View.SCALE_Y, 1.0f, 0.01f));
+            arrayList.add(ObjectAnimator.ofFloat(lj5Var, (Property<lj5, Float>) View.ALPHA, 1.0f, 0.0f));
         }
         su4Var.requestLayout();
     }
 
-    public void c(jj5 jj5Var) {
+    public void c(lj5 lj5Var) {
         su4 su4Var = this.d;
         ArrayList arrayList = su4Var.e;
         ArrayList arrayList2 = su4Var.c;
         tu4 tu4Var = su4Var.r;
         tu4Var.h = true;
-        if (!jj5Var.d) {
-            tu4Var.b.l(jj5Var.getUid());
+        if (!lj5Var.d) {
+            tu4Var.b.l(lj5Var.getUid());
         }
-        tu4Var.c.remove(jj5Var);
-        jj5Var.setOnClickListener(null);
+        tu4Var.c.remove(lj5Var);
+        lj5Var.setOnClickListener(null);
         AnimatorSet animatorSet = su4Var.a;
         if (animatorSet != null) {
             animatorSet.setupEndValues();
@@ -112,14 +112,14 @@ public class tu4 extends ScrollView {
         su4Var.b = false;
         AnimatorSet animatorSet2 = new AnimatorSet();
         su4Var.a = animatorSet2;
-        animatorSet2.addListener(new v5((Object) su4Var, (Object) jj5Var, (byte) 24));
+        animatorSet2.addListener(new v5((Object) su4Var, (Object) lj5Var, (byte) 24));
         su4Var.a.setDuration(150L);
         arrayList.clear();
-        arrayList.add(jj5Var);
+        arrayList.add(lj5Var);
         arrayList2.clear();
-        arrayList2.add(ObjectAnimator.ofFloat(jj5Var, (Property<jj5, Float>) View.SCALE_X, 1.0f, 0.01f));
-        arrayList2.add(ObjectAnimator.ofFloat(jj5Var, (Property<jj5, Float>) View.SCALE_Y, 1.0f, 0.01f));
-        arrayList2.add(ObjectAnimator.ofFloat(jj5Var, (Property<jj5, Float>) View.ALPHA, 1.0f, 0.0f));
+        arrayList2.add(ObjectAnimator.ofFloat(lj5Var, (Property<lj5, Float>) View.SCALE_X, 1.0f, 0.01f));
+        arrayList2.add(ObjectAnimator.ofFloat(lj5Var, (Property<lj5, Float>) View.SCALE_Y, 1.0f, 0.01f));
+        arrayList2.add(ObjectAnimator.ofFloat(lj5Var, (Property<lj5, Float>) View.ALPHA, 1.0f, 0.0f));
         su4Var.requestLayout();
     }
 
@@ -145,8 +145,8 @@ public class tu4 extends ScrollView {
             return false;
         }
         rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-        rect.top = qs9.v(20.0f, this.n, rect.top);
-        rect.bottom = qs9.v(50.0f, this.n, rect.bottom);
+        rect.top = ss9.v(20.0f, this.n, rect.top);
+        rect.bottom = ss9.v(50.0f, this.n, rect.bottom);
         return super.requestChildRectangleOnScreen(view, rect, z);
     }
 

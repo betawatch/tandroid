@@ -1,23 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class vxd extends c4 {
-    public static final Parcelable.Creator<vxd> CREATOR = new bwd((byte) 10);
-    public final int a;
+public final class vxd {
+    public static final vxd a;
+    public static final /* synthetic */ vxd[] b;
 
-    public vxd(int i) {
-        this.a = i;
+    static {
+        vxd vxdVar = new vxd("DEFAULT", 0);
+        a = vxdVar;
+        b = new vxd[]{vxdVar, new vxd("SIGNED", 1), new vxd("FIXED", 2)};
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        o9f.s(parcel, r);
+    public static vxd[] values() {
+        return (vxd[]) b.clone();
     }
 }

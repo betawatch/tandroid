@@ -1,33 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class klf extends nuf {
+public final class klf extends puf {
     private static final klf zzb;
     private int zzd;
-    private int zze;
-    private int zzf;
+    private long zzf;
+    private long zzg;
+    private int zzi;
+    private boolean zzj;
+    private long zzl;
+    private long zzm;
+    private String zze = "";
+    private xuf zzh = lwf.d;
+    private String zzk = "";
 
     static {
         klf klfVar = new klf();
         zzb = klfVar;
-        nuf.e(klf.class, klfVar);
+        puf.e(klf.class, klfVar);
     }
 
-    @Override // nuf
-    public final Object h(int i, nuf nufVar) {
+    @Override // puf
+    public final Object h(int i, puf pufVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new kwf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", aif.r, "zzf", wle.h});
+            return new mwf(zzb, "\u0001\t\u0000\u0001\u0001\t\t\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004\u001b\u0005င\u0003\u0006ဇ\u0004\u0007ဈ\u0005\bဂ\u0006\tဂ\u0007", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", hlf.class, "zzi", "zzj", "zzk", "zzl", "zzm"});
         }
         if (i2 == 3) {
             return new klf();
         }
         if (i2 == 4) {
-            return new noe(zzb);
+            return new poe(zzb);
         }
         if (i2 != 5) {
             return null;

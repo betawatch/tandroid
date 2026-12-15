@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ws1 extends ChatActivityEnterView {
     public int V7;
@@ -18,8 +18,8 @@ public final class ws1 extends ChatActivityEnterView {
     public final /* synthetic */ gw1 Y7;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ws1(gw1 gw1Var, Activity activity, nwa nwaVar, gw1 gw1Var2, boolean z, ayb aybVar) {
-        super(activity, nwaVar, gw1Var2, z, aybVar);
+    public ws1(gw1 gw1Var, Activity activity, pwa pwaVar, gw1 gw1Var2, boolean z, cyb cybVar) {
+        super(activity, pwaVar, gw1Var2, z, cybVar);
         this.Y7 = gw1Var;
     }
 
@@ -250,13 +250,13 @@ public final class ws1 extends ChatActivityEnterView {
     public final void setVisibility(int i) {
         super.setVisibility(i);
         gw1 gw1Var = this.Y7;
-        awf awfVar = gw1Var.Jd;
+        cwf cwfVar = gw1Var.Jd;
         boolean z = false;
         boolean z2 = i == 0;
         if (getMeasuredWidth() > 0 && !gw1Var.zd) {
             z = true;
         }
-        awfVar.s(1, z2, z);
+        cwfVar.s(1, z2, z);
         gw1Var.Rc();
     }
 

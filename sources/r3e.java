@@ -1,19 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 /* loaded from: classes.dex */
-public final class r3e implements gz7 {
-    public static final r3e a = new r3e();
+public final class r3e extends p2e {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // p2e
+    public final void b(ryd rydVar, ryd rydVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) pfe.l(j, rydVar2);
+        int size = list.size();
+        List list2 = (List) pfe.l(j, rydVar);
+        if (list2.isEmpty()) {
+            list2 = list2 instanceof k2e ? new z1e(size) : new ArrayList(size);
+            pfe.d(j, rydVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof zee) {
+                zee zeeVar = (zee) list2;
+                z1e z1eVar = new z1e(zeeVar.a.size() + size);
+                z1eVar.addAll(zeeVar);
+                arrayList = z1eVar;
+            }
+            pfe.d(j, rydVar, arrayList);
+            list2 = arrayList;
         }
-        throw null;
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
+        }
+        if (size2 > 0) {
+            list = list2;
+        }
+        pfe.d(j, rydVar, list);
     }
 }

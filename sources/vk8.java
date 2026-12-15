@@ -1,100 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.SurfaceView;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
+import android.R;
+import android.net.Uri;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class vk8 extends gy {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ Object n;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vk8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w41 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vk8(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
+    public /* synthetic */ vk8(w41 w41Var, byte b) {
+        this.a = b;
+        this.b = w41Var;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.h) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                super.draw(canvas);
-                break;
-            default:
-                super.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.h) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) this.n;
-                if (view == photoViewer.E3 && photoViewer.g4) {
-                    return true;
-                }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override // gy, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.h;
-        Object obj = this.n;
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x005b, code lost:
+    
+        if (r1 != 7) goto L28;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        no2 no2Var;
+        byte b = this.a;
+        w41 w41Var = this.b;
         switch (b) {
             case 0:
-                super.onMeasure(i, i2);
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                ImageView imageView = photoViewer.x3;
-                if (imageView != null) {
-                    ViewGroup.LayoutParams layoutParams = imageView.getLayoutParams();
-                    layoutParams.width = getMeasuredWidth();
-                    layoutParams.height = getMeasuredHeight();
-                }
-                TextureView textureView = photoViewer.C2;
-                if (textureView instanceof voc) {
-                    textureView.setPivotX(textureView.getMeasuredWidth() / 2);
-                    photoViewer.F2.setPivotX(photoViewer.C2.getMeasuredWidth() / 2);
-                } else {
-                    if (textureView != null) {
-                        textureView.setPivotX(0.0f);
+                PhotoViewer photoViewer = (PhotoViewer) w41Var.c;
+                vl8 vl8Var = photoViewer.F2;
+                if (vl8Var != null) {
+                    xpc xpcVar = photoViewer.G2;
+                    if (vl8Var.e != xpcVar) {
+                        vl8Var.c = false;
+                        vl8Var.d = false;
+                        if (vl8Var.b) {
+                            vl8Var.a++;
+                            vl8Var.b = false;
+                        }
+                        vl8Var.setImageResource(R.color.transparent);
                     }
-                    SurfaceView surfaceView = photoViewer.D2;
-                    if (surfaceView != null) {
-                        surfaceView.setPivotX(0.0f);
+                    if (xpcVar != null) {
+                        r94 r94Var = xpcVar.d;
+                        if (r94Var != null) {
+                            try {
+                                r94Var.y1();
+                                is4 is4Var = r94Var.S;
+                                if (is4Var != null && (no2Var = is4Var.L) != null) {
+                                    int i = no2Var.c;
+                                    if (i != 6) {
+                                        break;
+                                    }
+                                }
+                            } catch (Exception unused) {
+                            }
+                        }
+                        long U = xpcVar.U() - xpcVar.S();
+                        if (!vl8Var.c && !vl8Var.d && !vl8Var.b && U < 5250.0f) {
+                            Uri uri = xpcVar.G;
+                            int i2 = vl8Var.a + 1;
+                            vl8Var.a = i2;
+                            Utilities.e.b(new yc5((Object) vl8Var, (Object) uri, i2, (byte) 27));
+                            vl8Var.b = true;
+                        }
                     }
-                    photoViewer.F2.setPivotX(0.0f);
+                    vl8Var.e = xpcVar;
+                    break;
                 }
-                photoViewer.s();
+                break;
+            case 1:
+                vl8 vl8Var2 = ((PhotoViewer) w41Var.c).F2;
+                int i3 = vl8.r;
+                vl8Var2.a();
                 break;
             default:
-                super.onMeasure(i, i2);
-                m9d m9dVar = (m9d) obj;
-                if (m9dVar.f != null) {
-                    ViewGroup.LayoutParams layoutParams2 = m9dVar.d.getLayoutParams();
-                    layoutParams2.width = getMeasuredWidth();
-                    layoutParams2.height = getMeasuredHeight();
-                    ImageView imageView2 = m9dVar.e;
-                    if (imageView2 != null) {
-                        ViewGroup.LayoutParams layoutParams3 = imageView2.getLayoutParams();
-                        layoutParams3.width = getMeasuredWidth();
-                        layoutParams3.height = getMeasuredHeight();
-                        break;
-                    }
-                }
+                vl8 vl8Var3 = ((PhotoViewer) w41Var.c).F2;
+                int i4 = vl8.r;
+                vl8Var3.a();
                 break;
         }
     }

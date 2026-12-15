@@ -1,16 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class j27 {
-    public final p27 a;
-    public final i27 b;
-    public h27 c = h27.c;
-    public int d;
-    public long e;
+    public static final j27 c = new j27(new Bundle(), null);
+    public final Bundle a;
+    public List b;
 
-    public j27(p27 p27Var, i27 i27Var) {
-        this.a = p27Var;
-        this.b = i27Var;
+    public j27(Bundle bundle, ArrayList arrayList) {
+        this.a = bundle;
+        this.b = arrayList;
+    }
+
+    public static j27 b(Bundle bundle) {
+        if (bundle != null) {
+            return new j27(bundle, null);
+        }
+        return null;
+    }
+
+    public final void a() {
+        if (this.b == null) {
+            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
+            this.b = stringArrayList;
+            if (stringArrayList == null || stringArrayList.isEmpty()) {
+                this.b = Collections.EMPTY_LIST;
+            }
+        }
+    }
+
+    public final ArrayList c() {
+        a();
+        return new ArrayList(this.b);
+    }
+
+    public final boolean d() {
+        a();
+        return this.b.isEmpty();
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof j27)) {
+            return false;
+        }
+        j27 j27Var = (j27) obj;
+        a();
+        j27Var.a();
+        return this.b.equals(j27Var.b);
+    }
+
+    public final int hashCode() {
+        a();
+        return this.b.hashCode();
+    }
+
+    public final String toString() {
+        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
     }
 }

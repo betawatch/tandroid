@@ -2,9 +2,9 @@
 
 import java.io.IOException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class a93 implements eh6 {
+public final class a93 implements gh6 {
     public final /* synthetic */ d93 a;
 
     public /* synthetic */ a93(d93 d93Var) {
@@ -14,53 +14,53 @@ public final class a93 implements eh6 {
     public final void a() {
         long j;
         d93 d93Var = this.a;
-        synchronized (zsd.b) {
-            j = zsd.c ? zsd.d : -9223372036854775807L;
+        synchronized (btd.b) {
+            j = btd.c ? btd.d : -9223372036854775807L;
         }
         d93Var.N = j;
         d93Var.z(true);
     }
 
-    @Override // eh6
-    public final void i(hh6 hh6Var, long j, long j2, boolean z) {
-        this.a.x((y68) hh6Var, j, j2);
+    @Override // gh6
+    public final void i(jh6 jh6Var, long j, long j2, boolean z) {
+        this.a.x((a78) jh6Var, j, j2);
     }
 
-    @Override // eh6
-    public final void l(hh6 hh6Var, long j, long j2) {
-        y68 y68Var = (y68) hh6Var;
+    @Override // gh6
+    public final void l(jh6 jh6Var, long j, long j2) {
+        a78 a78Var = (a78) jh6Var;
         d93 d93Var = this.a;
-        bh6 bh6Var = new bh6(y68Var.a, y68Var.b, j);
-        ybb ybbVar = y68Var.d;
-        bh6Var.d = ybbVar.c;
-        bh6Var.e = ybbVar.d;
-        bh6Var.f = j2;
-        bh6Var.g = ybbVar.b;
-        ch6 ch6Var = new ch6(bh6Var);
+        dh6 dh6Var = new dh6(a78Var.a, a78Var.b, j);
+        acb acbVar = a78Var.d;
+        dh6Var.d = acbVar.c;
+        dh6Var.e = acbVar.d;
+        dh6Var.f = j2;
+        dh6Var.g = acbVar.b;
+        eh6 eh6Var = new eh6(dh6Var);
         d93Var.n.getClass();
-        d93Var.r.p(ch6Var, y68Var.c);
-        d93Var.N = ((Long) y68Var.f).longValue() - j;
+        d93Var.r.p(eh6Var, a78Var.c);
+        d93Var.N = ((Long) a78Var.f).longValue() - j;
         d93Var.z(true);
     }
 
-    @Override // eh6
-    public final fh6 z(hh6 hh6Var, long j, long j2, IOException iOException, int i) {
-        y68 y68Var = (y68) hh6Var;
+    @Override // gh6
+    public final hh6 z(jh6 jh6Var, long j, long j2, IOException iOException, int i) {
+        a78 a78Var = (a78) jh6Var;
         d93 d93Var = this.a;
         kq kqVar = d93Var.r;
-        bh6 bh6Var = new bh6(y68Var.a, y68Var.b, j);
-        ybb ybbVar = y68Var.d;
-        bh6Var.d = ybbVar.c;
-        bh6Var.e = ybbVar.d;
-        bh6Var.f = j2;
-        bh6Var.g = ybbVar.b;
-        kqVar.s(new ch6(bh6Var), y68Var.c, iOException, true);
+        dh6 dh6Var = new dh6(a78Var.a, a78Var.b, j);
+        acb acbVar = a78Var.d;
+        dh6Var.d = acbVar.c;
+        dh6Var.e = acbVar.d;
+        dh6Var.f = j2;
+        dh6Var.g = acbVar.b;
+        kqVar.s(new eh6(dh6Var), a78Var.c, iOException, true);
         d93Var.n.getClass();
         d93Var.y(iOException);
-        return w37.y;
+        return y37.y;
     }
 
-    @Override // eh6
-    public final void r(hh6 hh6Var, long j, long j2, int i) {
+    @Override // gh6
+    public final void r(jh6 jh6Var, long j, long j2, int i) {
     }
 }

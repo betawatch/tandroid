@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y34 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,20 +25,20 @@ public final /* synthetic */ class y34 implements Runnable {
             case 0:
                 p54 p54Var = ((z34) obj).G;
                 try {
-                    qb6 qb6Var = new qb6(p54Var.Q.getContext(), 0, f);
-                    qb6Var.a = i;
-                    p54Var.R.v0(qb6Var);
+                    sb6 sb6Var = new sb6(p54Var.Q.getContext(), 0, f);
+                    sb6Var.a = i;
+                    p54Var.R.v0(sb6Var);
                     break;
                 } catch (Exception e) {
                     cg4.g(e, true);
                     return;
                 }
             default:
-                naa naaVar = (naa) obj;
+                paa paaVar = (paa) obj;
                 try {
-                    qb6 qb6Var2 = new qb6(naaVar.i0.getContext(), 0, f);
-                    qb6Var2.a = i;
-                    naaVar.s0.v0(qb6Var2);
+                    sb6 sb6Var2 = new sb6(paaVar.i0.getContext(), 0, f);
+                    sb6Var2.a = i;
+                    paaVar.s0.v0(sb6Var2);
                     break;
                 } catch (Exception e2) {
                     cg4.g(e2, true);

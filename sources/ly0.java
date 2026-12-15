@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ly0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -51,18 +51,18 @@ public final /* synthetic */ class ly0 implements ValueAnimator.AnimatorUpdateLi
                 break;
             case 3:
                 Float f2 = (Float) valueAnimator.getAnimatedValue();
-                if9 if9Var = (if9) ((e52) obj).d;
-                if9Var.b.put(i2, f2);
-                if9Var.d = true;
-                if9Var.a.invalidate();
+                kf9 kf9Var = (kf9) ((e52) obj).d;
+                kf9Var.b.put(i2, f2);
+                kf9Var.d = true;
+                kf9Var.a.invalidate();
                 break;
             case 4:
-                dza dzaVar = (dza) obj;
+                fza fzaVar = (fza) obj;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dzaVar.n = floatValue3;
-                dzaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
-                dzaVar.p = true;
-                dzaVar.invalidateSelf();
+                fzaVar.n = floatValue3;
+                fzaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
+                fzaVar.p = true;
+                fzaVar.invalidateSelf();
                 break;
             default:
                 yd2 yd2Var = (yd2) obj;

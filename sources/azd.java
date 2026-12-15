@@ -1,19 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public final class azd implements gz7 {
-    public static final azd a = new azd();
+public abstract class azd {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
     static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw new r0e("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+            }
+            if ((0 - 0) + length > Integer.MAX_VALUE) {
+                throw r0e.a();
+            }
+        } catch (r0e e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static ryd a(Object obj, Object obj2) {
+        ryd rydVar = (ryd) ((epd) obj);
+        pyd pydVar = (pyd) rydVar.a(5);
+        pydVar.a(rydVar);
+        epd epdVar = (epd) obj2;
+        if (pydVar.a.getClass().isInstance(epdVar)) {
+            pydVar.a((ryd) epdVar);
+            return pydVar.c();
         }
-        throw null;
+        ji6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
+    }
+
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

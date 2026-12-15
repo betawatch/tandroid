@@ -5,9 +5,9 @@ import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class rj2 extends acb {
+public final class rj2 extends ccb {
     public final /* synthetic */ byte a;
     public boolean b;
     public long c;
@@ -23,7 +23,7 @@ public final class rj2 extends acb {
         this.c = 0L;
         this.d = false;
         this.h = new RectF();
-        this.f = sv7.d4;
+        this.f = uv7.d4;
         if (z) {
             Paint paint = new Paint(1);
             this.g = paint;
@@ -33,7 +33,7 @@ public final class rj2 extends acb {
         }
     }
 
-    @Override // acb
+    @Override // ccb
     public final void b(int i) {
         byte b = this.a;
         Paint paint = this.g;
@@ -54,7 +54,7 @@ public final class rj2 extends acb {
         }
     }
 
-    @Override // acb
+    @Override // ccb
     public final void c(boolean z) {
         switch (this.a) {
             case 0:
@@ -65,7 +65,7 @@ public final class rj2 extends acb {
         }
     }
 
-    @Override // acb
+    @Override // ccb
     public final void d() {
         switch (this.a) {
             case 0:
@@ -105,11 +105,11 @@ public final class rj2 extends acb {
                 float O2 = bm.O(2.0f);
                 float O3 = (bm.O(0.5f) * interpolation) - (bm.O(0.5f) * interpolation2);
                 if (paint == null) {
-                    paint = eyb.b2;
+                    paint = gyb.b2;
                 }
                 Paint paint2 = (Paint) obj;
                 if (paint2 == null) {
-                    paint2 = eyb.a2;
+                    paint2 = gyb.a2;
                 }
                 if (paint.getStrokeWidth() != bm.M(0.8f)) {
                     paint.setStrokeWidth(bm.M(0.8f));
@@ -142,7 +142,7 @@ public final class rj2 extends acb {
             default:
                 RectF rectF2 = (RectF) obj;
                 if (paint == null) {
-                    paint = eyb.b2;
+                    paint = gyb.b2;
                 }
                 if (paint.getStrokeWidth() != bm.M(2.0f)) {
                     paint.setStrokeWidth(bm.M(2.0f));
@@ -183,7 +183,7 @@ public final class rj2 extends acb {
         }
     }
 
-    @Override // acb
+    @Override // ccb
     public final void e() {
         switch (this.a) {
             case 0:

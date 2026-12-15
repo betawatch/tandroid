@@ -1,43 +1,27 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public class u16 extends g26 {
-    public final boolean d;
+public interface u16 extends b03 {
+    hj2 attachChild(kj2 kj2Var);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u16() {
-        super(true);
-        boolean z = true;
-        y(null);
-        Unsafe unsafe = cy.a;
-        long j = g26.a;
-        hj2 hj2Var = (hj2) unsafe.getObjectVolatile(this, j);
-        ij2 ij2Var = hj2Var instanceof ij2 ? (ij2) hj2Var : null;
-        if (ij2Var != null) {
-            g26 j2 = ij2Var.j();
-            while (!j2.s()) {
-                hj2 hj2Var2 = (hj2) cy.a.getObjectVolatile(j2, j);
-                ij2 ij2Var2 = hj2Var2 instanceof ij2 ? (ij2) hj2Var2 : null;
-                if (ij2Var2 != null) {
-                    j2 = ij2Var2.j();
-                }
-            }
-            this.d = z;
-        }
-        z = false;
-        this.d = z;
-    }
+    void cancel(CancellationException cancellationException);
 
-    @Override // g26
-    public final boolean s() {
-        return this.d;
-    }
+    CancellationException getCancellationException();
 
-    @Override // g26
-    public final boolean t() {
-        return true;
-    }
+    iha getChildren();
+
+    es3 invokeOnCompletion(vv4 vv4Var);
+
+    es3 invokeOnCompletion(boolean z, boolean z2, vv4 vv4Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(qz2 qz2Var);
+
+    boolean start();
 }

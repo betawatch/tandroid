@@ -6,24 +6,24 @@ import android.util.Log;
 
 /* loaded from: classes.dex */
 public final class ll2 {
-    public static final ap j = new ap("ClearcutLogger.API", new by5(10), new yo());
+    public static final ap j = new ap("ClearcutLogger.API", new dy5(10), new yo());
     public final Context a;
     public final String b;
     public final int c;
     public final String d;
     public final int e;
-    public final zme f;
+    public final bne f;
     public final qe4 g;
-    public final wle h;
-    public final gnf i;
+    public final yle h;
+    public final inf i;
 
     public ll2(Context context) {
-        qe4 qe4Var = new qe4(context, j, null, new wtf((byte) 13));
-        wle wleVar = wle.a;
-        gnf gnfVar = new gnf(context);
+        qe4 qe4Var = new qe4(context, j, null, new ytf((byte) 13));
+        yle yleVar = yle.a;
+        inf infVar = new inf(context);
         this.e = -1;
-        zme zmeVar = zme.b;
-        this.f = zmeVar;
+        bne bneVar = bne.b;
+        this.f = bneVar;
         this.a = context;
         this.b = context.getPackageName();
         int i = 0;
@@ -36,8 +36,8 @@ public final class ll2 {
         this.e = -1;
         this.d = "VISION";
         this.g = qe4Var;
-        this.h = wleVar;
-        this.f = zmeVar;
-        this.i = gnfVar;
+        this.h = yleVar;
+        this.f = bneVar;
+        this.i = infVar;
     }
 }

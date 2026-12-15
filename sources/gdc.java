@@ -1,7 +1,183 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public interface gdc {
-    Object apply(Object obj);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.HashSet;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class gdc extends View implements zxb {
+    public int a;
+    public float b;
+    public final Paint c;
+    public final Paint d;
+    public Drawable e;
+    public boolean f;
+    public int h;
+    public final RectF n;
+
+    public gdc(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.f = true;
+        this.h = 0;
+        this.n = new RectF();
+        int v0 = gyb.v0(null, gyb.J9, false);
+        this.a = v0;
+        paint.setColor(v0);
+        paint2.setStrokeWidth(bm.M(2.0f));
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+    }
+
+    @Override // android.view.View
+    public final void drawableHotspotChanged(float f, float f2) {
+        super.drawableHotspotChanged(f, f2);
+        Drawable drawable = this.e;
+        if (drawable != null) {
+            drawable.setHotspot(f, f2);
+        }
+    }
+
+    @Override // android.view.View
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        Drawable drawable = this.e;
+        if (drawable != null) {
+            drawable.setState(getDrawableState());
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        Drawable drawable = this.e;
+        if (drawable != null) {
+            drawable.jumpToCurrentState();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2 = canvas;
+        if (this.f) {
+            float M = bm.M(((this.h == 0 ? this.b : 1.0f) * 26.0f) + 6.0f);
+            float width = getWidth();
+            float height = getHeight();
+            RectF rectF = this.n;
+            rectF.set(0.0f, 0.0f, width, height);
+            canvas2.drawRoundRect(rectF, M, M, this.c);
+        }
+        int i = this.h;
+        Paint paint = this.d;
+        if (i == 0) {
+            float max = (Math.max(0.4f, this.b) - 0.4f) / 0.6f;
+            if (max != 0.0f) {
+                float width2 = ((getWidth() - (bm.M(21.0f) << 1)) * max) + bm.M(21.0f);
+                float height2 = getHeight() / 2.0f;
+                canvas.drawLine(bm.M(21.0f), height2, width2, height2, paint);
+                double M2 = bm.M(9.0f) * max;
+                float f = (float) (width2 - (0.7071067811865476d * M2));
+                float f2 = (float) (M2 * 0.7071067811865475d);
+                canvas2 = canvas;
+                canvas2.drawLine(width2, height2, f, height2 - f2, paint);
+                canvas2.drawLine(width2, height2, f, height2 + f2, paint);
+            } else {
+                canvas2 = canvas;
+            }
+        } else if (i == 1) {
+            float M3 = bm.M(21.0f);
+            float width3 = getWidth() - bm.M(21.0f);
+            float height3 = getHeight() / 2.0f;
+            canvas2.save();
+            canvas2.translate((-bm.M(2.0f)) * this.b, 0.0f);
+            canvas2.rotate(this.b * 90.0f, getWidth() / 2.0f, getHeight() / 2.0f);
+            canvas2.drawLine(M3 + ((width3 - M3) * this.b), height3, width3, height3, paint);
+            int M4 = bm.M((this.b * (-1.0f)) + 9.0f);
+            int M5 = bm.M((this.b * 7.0f) + 9.0f);
+            double d = width3;
+            double d2 = M4;
+            double d3 = height3;
+            canvas.drawLine(width3, height3, (float) (d - (d2 * 0.7071067811865476d)), (float) ((d2 * 0.7071067811865475d) + d3), paint);
+            double d4 = M5;
+            canvas2 = canvas;
+            canvas2.drawLine(width3, height3, (float) (d - (0.7071067811865476d * d4)), (float) (d3 - (d4 * 0.7071067811865475d)), paint);
+            canvas.restore();
+        }
+        Drawable drawable = this.e;
+        if (drawable != null) {
+            drawable.setBounds(0, 0, getWidth(), getHeight());
+            this.e.setHotspotBounds(0, 0, getWidth(), getHeight());
+            this.e.draw(canvas2);
+        }
+    }
+
+    @Override // android.view.View
+    public void setBackgroundColor(int i) {
+        this.c.setColor(i);
+        invalidate();
+    }
+
+    public void setColor(int i) {
+        this.d.setColor(i);
+        invalidate();
+    }
+
+    public void setDrawBackground(boolean z) {
+        this.f = z;
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
+    }
+
+    public void setRippleDrawable(Drawable drawable) {
+        this.e = drawable;
+        invalidate();
+    }
+
+    public void setTransformType(int i) {
+        this.h = i;
+        invalidate();
+    }
+
+    @Override // zxb
+    public final void updateColors() {
+        Paint paint = this.c;
+        try {
+            if (paint.getColor() == this.a) {
+                this.a = gyb.v0(null, gyb.J9, false);
+                int color = paint.getColor();
+                int i = this.a;
+                if (color != i) {
+                    paint.setColor(i);
+                    invalidate();
+                }
+            }
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (super.verifyDrawable(drawable)) {
+            return true;
+        }
+        Drawable drawable2 = this.e;
+        return drawable2 != null && drawable == drawable2;
+    }
+
+    @Override // zxb
+    public final void addColorKeys(HashSet hashSet) {
+    }
 }

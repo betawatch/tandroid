@@ -8,38 +8,38 @@ import android.view.MotionEvent;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ge2 extends View implements xxb {
-    public final nkc a;
-    public final yha b;
+public final class ge2 extends View implements zxb {
+    public final pkc a;
+    public final aia b;
     public int c;
     public int d;
     public sd2 e;
     public float f;
     public int h;
 
-    public ge2(Context context, ayb aybVar) {
+    public ge2(Context context, cyb cybVar) {
         super(context);
-        this.b = new yha(aybVar);
-        nkc nkcVar = new nkc();
-        this.a = nkcVar;
-        nkcVar.setCallback(this);
-        nkcVar.n = ii6.M0(2131743385, null);
-        nkcVar.o = ii6.M0(2131743386, null);
-        nkcVar.p = ii6.M0(2131743384, null);
-        nkcVar.j = new hp1(this, (byte) 29);
+        this.b = new aia(cybVar);
+        pkc pkcVar = new pkc();
+        this.a = pkcVar;
+        pkcVar.setCallback(this);
+        pkcVar.n = ki6.M0(2131743385, null);
+        pkcVar.o = ki6.M0(2131743386, null);
+        pkcVar.p = ki6.M0(2131743384, null);
+        pkcVar.j = new hp1(this, (byte) 29);
     }
 
     public final void a(Canvas canvas) {
         float measuredWidth = getMeasuredWidth();
         float f = this.h;
         float f2 = this.f;
-        yha yhaVar = this.b;
-        yhaVar.c(measuredWidth, f, 0.0f, f2);
+        aia aiaVar = this.b;
+        aiaVar.c(measuredWidth, f, 0.0f, f2);
         RectF rectF = bm.P;
         rectF.set(bm.M(18.0f), bm.M(6.0f), bm.M(18.0f) + this.c, bm.M(6.0f) + this.d);
-        canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), yhaVar.b(1.0f, 1));
+        canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), aiaVar.b(1.0f, 1));
     }
 
     public final void b(float f, int i) {
@@ -53,9 +53,9 @@ public final class ge2 extends View implements xxb {
         int M2 = bm.M(6.0f);
         int M3 = bm.M(18.0f) + this.c;
         int M4 = bm.M(6.0f) + this.d;
-        nkc nkcVar = this.a;
-        nkcVar.setBounds(M, M2, M3, M4);
-        nkcVar.draw(canvas);
+        pkc pkcVar = this.a;
+        pkcVar.setBounds(M, M2, M3, M4);
+        pkcVar.draw(canvas);
     }
 
     @Override // android.view.View
@@ -77,7 +77,7 @@ public final class ge2 extends View implements xxb {
         this.e = sd2Var;
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         this.a.b();
     }
@@ -87,7 +87,7 @@ public final class ge2 extends View implements xxb {
         return super.verifyDrawable(drawable) || drawable == this.a;
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 

@@ -1,21 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class ws9 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
 
-    public ws9(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class ws9 extends jic {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        jic.h(new ws9());
+    }
+
+    @Override // jic
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        xs9 xs9Var = (xs9) view;
+        xs9Var.set((TL_iv.RichMessage) kicVar.H);
+        xs9Var.setTranslationLoading(kicVar.e);
+    }
+
+    @Override // jic
+    public final boolean c(kic kicVar, kic kicVar2) {
+        return kicVar.d == kicVar2.d && kicVar.H == kicVar2.H && kicVar.e == kicVar2.e;
+    }
+
+    @Override // jic
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        xs9 xs9Var = new xs9(i, cybVar, context);
+        xs9Var.setPadding(bm.M(20.0f), 0, bm.M(20.0f), bm.M(16.0f));
+        return xs9Var;
+    }
+
+    @Override // jic
+    public final boolean e(kic kicVar, kic kicVar2) {
+        return kicVar.d == kicVar2.d;
     }
 }

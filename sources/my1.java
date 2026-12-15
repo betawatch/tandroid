@@ -2,9 +2,9 @@
 
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class my1 implements brc, bk {
+public final class my1 implements drc, bk {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatActivityEnterView b;
 
@@ -22,9 +22,9 @@ public final class my1 implements brc, bk {
             case 2:
                 ChatActivityEnterView chatActivityEnterView = this.b;
                 boolean E1 = chatActivityEnterView.E1(z, i, i2, 0L, true);
-                cd7 cd7Var = chatActivityEnterView.M0;
-                if (cd7Var != null) {
-                    cd7Var.f(!E1);
+                ed7 ed7Var = chatActivityEnterView.M0;
+                if (ed7Var != null) {
+                    ed7Var.f(!E1);
                     chatActivityEnterView.M0 = null;
                     break;
                 }
@@ -32,9 +32,9 @@ public final class my1 implements brc, bk {
             default:
                 ChatActivityEnterView chatActivityEnterView2 = this.b;
                 boolean E12 = chatActivityEnterView2.E1(z, i, i2, 0L, true);
-                cd7 cd7Var2 = chatActivityEnterView2.M0;
-                if (cd7Var2 != null) {
-                    cd7Var2.f(!E12);
+                ed7 ed7Var2 = chatActivityEnterView2.M0;
+                if (ed7Var2 != null) {
+                    ed7Var2.f(!E12);
                     chatActivityEnterView2.M0 = null;
                     break;
                 }

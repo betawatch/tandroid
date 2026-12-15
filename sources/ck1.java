@@ -2,18 +2,18 @@
 
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ck1 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ vk1 b;
-    public final /* synthetic */ tbb c;
+    public final /* synthetic */ vbb c;
     public final /* synthetic */ TwoStepVerificationActivity d;
 
-    public /* synthetic */ ck1(vk1 vk1Var, tbb tbbVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+    public /* synthetic */ ck1(vk1 vk1Var, vbb vbbVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
         this.a = b;
         this.b = vk1Var;
-        this.c = tbbVar;
+        this.c = vbbVar;
         this.d = twoStepVerificationActivity;
     }
 
@@ -21,20 +21,20 @@ public final /* synthetic */ class ck1 implements Runnable {
     public final void run() {
         byte b = this.a;
         TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        tbb tbbVar = this.c;
+        vbb vbbVar = this.c;
         vk1 vk1Var = this.b;
         switch (b) {
             case 0:
                 vk1Var.A0.setLoading(false);
-                tbbVar.presentFragment(twoStepVerificationActivity);
+                vbbVar.presentFragment(twoStepVerificationActivity);
                 break;
             case 1:
                 vk1Var.G0.setLoading(false);
-                tbbVar.presentFragment(twoStepVerificationActivity);
+                vbbVar.presentFragment(twoStepVerificationActivity);
                 break;
             default:
                 vk1Var.G0.setLoading(false);
-                tbbVar.presentFragment(twoStepVerificationActivity);
+                vbbVar.presentFragment(twoStepVerificationActivity);
                 break;
         }
     }

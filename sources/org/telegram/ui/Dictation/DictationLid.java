@@ -10,7 +10,7 @@ import java.util.concurrent.Executors;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract class DictationLid {
     public static volatile long c;
@@ -32,7 +32,7 @@ public abstract class DictationLid {
         File file = new File(applicationContext.getFilesDir(), "tinylid.bin");
         byte b2 = 0;
         byte b3 = 1;
-        boolean z3 = System.currentTimeMillis() - mj7.e1().getLong("tinylid_checked", 0L) > 3600000;
+        boolean z3 = System.currentTimeMillis() - oj7.e1().getLong("tinylid_checked", 0L) > 3600000;
         if (z2 && file.exists() && !e) {
             File file2 = new File(applicationContext.getApplicationContext().getFilesDir(), "tinylid.bin");
             if (file2.exists()) {
@@ -62,7 +62,7 @@ public abstract class DictationLid {
     }
 
     public static void b() {
-        mj7.e1().edit().remove("tinylid_lang").apply();
+        oj7.e1().edit().remove("tinylid_lang").apply();
     }
 
     public static /* synthetic */ void c() {
@@ -185,7 +185,7 @@ public abstract class DictationLid {
         if (c == 0) {
             return;
         }
-        a.execute(new nv6((Object) bArr, i2, (Object) jq3Var, (Object) str, (byte) 22));
+        a.execute(new pv6((Object) bArr, i2, (Object) jq3Var, (Object) str, (byte) 22));
     }
 
     public static byte[] k(long j2, byte[] bArr, boolean z) {
@@ -298,7 +298,7 @@ public abstract class DictationLid {
             sb.append(z ? "set" : "rejected");
             sb.append(" in ");
             sb.append(SystemClock.elapsedRealtime() - elapsedRealtime);
-            qs9.r(" ms", sb);
+            ss9.r(" ms", sb);
             return z;
         }
         try {
@@ -328,7 +328,7 @@ public abstract class DictationLid {
                 sb2.append(z ? "set" : "rejected");
                 sb2.append(" in ");
                 sb2.append(SystemClock.elapsedRealtime() - elapsedRealtime);
-                qs9.r(" ms", sb2);
+                ss9.r(" ms", sb2);
                 return z;
             }
             if (z) {
@@ -341,7 +341,7 @@ public abstract class DictationLid {
             sb22.append(z ? "set" : "rejected");
             sb22.append(" in ");
             sb22.append(SystemClock.elapsedRealtime() - elapsedRealtime);
-            qs9.r(" ms", sb22);
+            ss9.r(" ms", sb22);
             return z;
         } finally {
         }

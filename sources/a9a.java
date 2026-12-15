@@ -1,42 +1,47 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class a9a extends bc5 {
-    public final /* synthetic */ byte Q;
-    public final /* synthetic */ naa R;
+public final class a9a extends yp {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ paa d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ a9a(naa naaVar, byte b) {
-        super(40);
-        this.Q = b;
-        this.R = naaVar;
+    public /* synthetic */ a9a(paa paaVar, byte b) {
+        this.c = b;
+        this.d = paaVar;
     }
 
-    @Override // qg9
-    public final void u0(RecyclerView recyclerView, ch9 ch9Var, int i) {
-        switch (this.Q) {
+    @Override // yp
+    public final int i(int i) {
+        int i2;
+        byte b = this.c;
+        paa paaVar = this.d;
+        switch (b) {
             case 0:
-                try {
-                    dz3 dz3Var = new dz3((byte) 3, recyclerView.getContext(), this);
-                    dz3Var.a = i;
-                    v0(dz3Var);
-                    break;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                }
+                return (paaVar.x0.indexOfKey(i) >= 0 || paaVar.A0.indexOfKey(i) >= 0 || i == paaVar.f || i == paaVar.E || i == paaVar.n || i == paaVar.h || i == paaVar.w || i == paaVar.a || i == paaVar.y) ? paaVar.s0.J : ((i < paaVar.F || i >= paaVar.G) && !paaVar.R) ? 5 : 8;
             default:
-                try {
-                    dz3 dz3Var2 = new dz3((byte) 5, recyclerView.getContext(), this);
-                    dz3Var2.a = i;
-                    v0(dz3Var2);
-                    break;
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                    return;
+                y9a y9aVar = paaVar.r0;
+                int d = y9aVar.d(i);
+                if (d == 6) {
+                    return paaVar.s0.J;
                 }
+                if (d == 5) {
+                    return 8;
+                }
+                paa paaVar2 = y9aVar.s;
+                if (paaVar2.a0 == 14) {
+                    ArrayList arrayList = paaVar2.D1;
+                    if (arrayList != null && i >= (i2 = y9aVar.c) && i - i2 < arrayList.size()) {
+                        return 8;
+                    }
+                } else {
+                    if (i > y9aVar.c && (i - r0) - 1 < paaVar2.E1.size()) {
+                        return 8;
+                    }
+                }
+                return 5;
         }
     }
 }

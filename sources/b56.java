@@ -1,32 +1,46 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class b56 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k56 b;
+public final class b56 extends gw1 {
+    public final /* synthetic */ m56 Yd;
 
-    public /* synthetic */ b56(k56 k56Var, byte b) {
-        this.a = b;
-        this.b = k56Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b56(m56 m56Var) {
+        super(null);
+        this.Yd = m56Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        k56 k56Var = this.b;
-        switch (b) {
-            case 0:
-                k56Var.K1.setTranslationY(0.0f);
-                break;
-            default:
-                k56Var.N1 = false;
-                k56Var.K1.setTranslationY(0.0f);
-                k56Var.d0();
-                break;
-        }
+    @Override // gw1
+    public final boolean U7() {
+        return false;
+    }
+
+    @Override // gw1, r02
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e, kx5
+    public final Activity getParentActivity() {
+        return bm.X(this.Yd.getContext());
+    }
+
+    @Override // gw1, org.telegram.ui.ActionBar.e
+    public final cyb getResourceProvider() {
+        return this.Yd.r1;
+    }
+
+    @Override // gw1, r02
+    public final TLRPC.User h() {
+        return ilc.h(this.currentAccount).f();
+    }
+
+    @Override // gw1, org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

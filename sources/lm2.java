@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.view.View;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract class lm2 extends LinearLayout {
     public final Paint a;
@@ -86,7 +86,7 @@ public abstract class lm2 extends LinearLayout {
                     i9 = 7;
                     i4 = 42;
                     i5 = 34;
-                    addView(this.f[i7], j3f.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
+                    addView(this.f[i7], l3f.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
                     this.f[i7].addTextChangedListener(new km2(this, i7, i));
                     this.f[i7].setOnEditorActionListener(new t6(this, (byte) 9));
                     i7++;
@@ -94,7 +94,7 @@ public abstract class lm2 extends LinearLayout {
             }
             i5 = i8;
             i4 = i3;
-            addView(this.f[i7], j3f.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
+            addView(this.f[i7], l3f.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
             this.f[i7].addTextChangedListener(new km2(this, i7, i));
             this.f[i7].setOnEditorActionListener(new t6(this, (byte) 9));
             i7++;
@@ -138,7 +138,7 @@ public abstract class lm2 extends LinearLayout {
                     }
                 }
                 float successProgress = zm2Var.getSuccessProgress();
-                int f = hp2.f(successProgress, hp2.f(zm2Var.getErrorProgress(), hp2.f(zm2Var.getFocusedProgress(), eyb.v0(null, eyb.e6, false), eyb.v0(null, eyb.f6, false)), eyb.v0(null, eyb.k7, false)), eyb.v0(null, eyb.c7, false));
+                int f = hp2.f(successProgress, hp2.f(zm2Var.getErrorProgress(), hp2.f(zm2Var.getFocusedProgress(), gyb.v0(null, gyb.e6, false), gyb.v0(null, gyb.f6, false)), gyb.v0(null, gyb.k7, false)), gyb.v0(null, gyb.c7, false));
                 Paint paint = this.a;
                 paint.setColor(f);
                 RectF rectF = bm.P;
@@ -204,7 +204,7 @@ public abstract class lm2 extends LinearLayout {
             if (i >= zm2VarArr.length) {
                 return sb.toString();
             }
-            sb.append(wf8.i(zm2VarArr[i].getText().toString(), false));
+            sb.append(yf8.i(zm2VarArr[i].getText().toString(), false));
             i++;
         }
     }

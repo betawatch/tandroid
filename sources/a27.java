@@ -1,39 +1,91 @@
 // default package
 
-import android.widget.SeekBar;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+import android.view.View;
+import android.widget.CheckBox;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class a27 implements SeekBar.OnSeekBarChangeListener {
-    public final /* synthetic */ b27 a;
+public final class a27 extends v17 {
+    public final ImageView A;
+    public final ProgressBar B;
+    public final TextView C;
+    public final RelativeLayout D;
+    public final CheckBox E;
+    public final float F;
+    public final int G;
+    public final h6 H;
+    public final /* synthetic */ b27 I;
+    public final View z;
 
-    public a27(b27 b27Var) {
-        this.a = b27Var;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public a27(b27 b27Var, View view) {
+        super(r4, view, (ImageButton) view.findViewById(R.id.mr_cast_mute_button), (MediaRouteVolumeSlider) view.findViewById(R.id.mr_cast_volume_slider));
+        this.I = b27Var;
+        d27 d27Var = b27Var.x;
+        this.H = new h6(this, (byte) 12);
+        this.z = view;
+        this.A = (ImageView) view.findViewById(R.id.mr_cast_route_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_route_progress_bar);
+        this.B = progressBar;
+        this.C = (TextView) view.findViewById(R.id.mr_cast_route_name);
+        this.D = (RelativeLayout) view.findViewById(R.id.mr_cast_volume_layout);
+        CheckBox checkBox = (CheckBox) view.findViewById(R.id.mr_cast_checkbox);
+        this.E = checkBox;
+        Context context = d27Var.E;
+        Drawable a = i2e.a(context, R.drawable.mr_cast_checkbox);
+        if (x4f.h(context)) {
+            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
+        }
+        checkBox.setButtonDrawable(a);
+        x4f.i(context, progressBar);
+        this.F = x4f.c(context);
+        Resources resources = context.getResources();
+        DisplayMetrics displayMetrics = resources.getDisplayMetrics();
+        TypedValue typedValue = new TypedValue();
+        resources.getValue(R.dimen.mr_dynamic_dialog_row_height, typedValue, true);
+        this.G = (int) typedValue.getDimension(displayMetrics);
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            n27 n27Var = (n27) seekBar.getTag();
-            t17 t17Var = (t17) this.a.M.get(n27Var.c);
-            if (t17Var != null) {
-                t17Var.u(i == 0);
+    public final boolean v(p27 p27Var) {
+        if (!p27Var.g()) {
+            pd3 b = this.I.x.r.b(p27Var);
+            if (b == null) {
+                return false;
             }
-            n27Var.j(i);
+            f27 f27Var = (f27) b.b;
+            if ((f27Var != null ? f27Var.b : 1) != 3) {
+                return false;
+            }
         }
+        return true;
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        b27 b27Var = this.a;
-        if (b27Var.N != null) {
-            b27Var.I.removeMessages(2);
+    public final void w(boolean z, boolean z2) {
+        CheckBox checkBox = this.E;
+        checkBox.setEnabled(false);
+        this.z.setEnabled(false);
+        checkBox.setChecked(z);
+        if (z) {
+            this.A.setVisibility(4);
+            this.B.setVisibility(0);
         }
-        b27Var.N = (n27) seekBar.getTag();
-    }
-
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.a.I.sendEmptyMessageDelayed(2, 500L);
+        if (z2) {
+            this.I.D(z ? this.G : 0, this.D);
+        }
     }
 }

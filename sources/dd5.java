@@ -1,18 +1,20 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class dd5 extends vg9 {
-    public final /* synthetic */ vf5 a;
+public final class dd5 extends yp {
+    public final /* synthetic */ xf5 c;
 
-    public dd5(vf5 vf5Var) {
-        this.a = vf5Var;
+    public dd5(xf5 xf5Var) {
+        this.c = xf5Var;
     }
 
-    @Override // vg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.b.invalidate();
+    @Override // yp
+    public final int i(int i) {
+        int size = this.c.c4.e.size();
+        if (size <= 1 || size == 2) {
+            return 6;
+        }
+        return (size != 3 || i == 0 || i == 1) ? 3 : 6;
     }
 }

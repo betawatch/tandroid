@@ -1,56 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.os.CountDownTimer;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Date;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ie9 extends FrameLayout implements xxb {
-    public final mf0 a;
-    public final hw b;
-    public final Paint c;
-    public TLRPC.Chat d;
-    public final ad0 e;
+public final class ie9 extends CountDownTimer {
+    public final /* synthetic */ ne9 a;
 
-    public ie9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.e = new ad0((ayb) null);
-        mf0 mf0Var = new mf0(getContext());
-        this.a = mf0Var;
-        mf0Var.setRoundRadius(bm.M(30.0f));
-        hw hwVar = new hw(context);
-        Paint paint2 = new Paint(1);
-        hwVar.b = paint2;
-        hwVar.c = hwVar.getContext().getDrawable(R.drawable.mini_boost_remove);
-        int i = eyb.b5;
-        paint2.setColor(eyb.v0(null, i, false));
-        this.b = hwVar;
-        hwVar.setAlpha(0.0f);
-        addView(mf0Var, j3f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(hwVar, j3f.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
-        paint.setColor(eyb.v0(null, i, false));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ie9(ne9 ne9Var) {
+        super(Long.MAX_VALUE, 1000L);
+        this.a = ne9Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - bm.M(2.0f), this.c);
-        super.dispatchDraw(canvas);
+    @Override // android.os.CountDownTimer
+    public final void onTick(long j) {
+        ne9 ne9Var = this.a;
+        gg9 gg9Var = ne9Var.j1;
+        ArrayList arrayList = ne9Var.P1;
+        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) obj;
+            if (tL_myBoost.cooldown_until_date > 0) {
+                arrayList2.add(tL_myBoost);
+            }
+            if (tL_myBoost.cooldown_until_date * 1000 < System.currentTimeMillis()) {
+                tL_myBoost.cooldown_until_date = 0;
+            }
+        }
+        if (arrayList2.isEmpty()) {
+            return;
+        }
+        for (int i2 = 0; i2 < gg9Var.getChildCount(); i2++) {
+            View childAt = gg9Var.getChildAt(i2);
+            if (childAt instanceof fca) {
+                fca fcaVar = (fca) childAt;
+                if (arrayList2.contains(fcaVar.getBoost())) {
+                    yva yvaVar = fcaVar.e;
+                    og0 og0Var = fcaVar.d;
+                    int i3 = fcaVar.K.cooldown_until_date;
+                    if (i3 > 0) {
+                        fcaVar.setSubtitle(ki6.a0(null, null, 2131753581, fca.f((i3 * 1000) - System.currentTimeMillis())));
+                        og0Var.setAlpha(0.65f);
+                        yvaVar.setAlpha(0.65f);
+                        fcaVar.i(false, 0.3f);
+                    } else {
+                        fcaVar.setSubtitle(ki6.a0(null, null, 2131753648, ki6.D0().n0().format(new Date(fcaVar.K.expires * 1000))));
+                        if (og0Var.getAlpha() < 1.0f) {
+                            og0Var.animate().alpha(1.0f).start();
+                            yvaVar.animate().alpha(1.0f).start();
+                            fcaVar.i(true, 1.0f);
+                        } else {
+                            og0Var.setAlpha(1.0f);
+                            yvaVar.setAlpha(1.0f);
+                            fcaVar.i(false, 1.0f);
+                        }
+                    }
+                }
+            }
+        }
     }
 
-    @Override // xxb
-    public final void updateColors() {
-        this.c.setColor(eyb.v0(null, eyb.b5, false));
-        invalidate();
-    }
-
-    @Override // xxb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.os.CountDownTimer
+    public final void onFinish() {
     }
 }

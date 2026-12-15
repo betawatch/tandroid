@@ -2,18 +2,18 @@
 
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class zr3 extends h3a {
+public final class zr3 extends j3a {
     public static final /* synthetic */ long f = cy.a.objectFieldOffset(zr3.class.getDeclaredField("_decision$volatile"));
     private volatile /* synthetic */ int _decision$volatile;
 
-    @Override // h3a, g26
+    @Override // j3a, i26
     public final void f(Object obj) {
         g(obj);
     }
 
-    @Override // h3a, g26
+    @Override // j3a, i26
     public final void g(Object obj) {
         while (true) {
             Unsafe unsafe = cy.a;
@@ -21,10 +21,10 @@ public final class zr3 extends h3a {
             int intVolatile = unsafe.getIntVolatile(this, j);
             if (intVolatile != 0) {
                 if (intVolatile == 1) {
-                    xhc.c(f1f.a(this.e), dae.a(obj));
+                    zhc.c(h1f.a(this.e), fae.a(obj));
                     return;
                 } else {
-                    trb.b("Already resumed");
+                    vrb.b("Already resumed");
                     return;
                 }
             }

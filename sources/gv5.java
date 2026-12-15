@@ -1,36 +1,42 @@
 // default package
 
 import j$.util.Objects;
+import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class gv5 extends dkc {
-    public int b;
+public final class gv5 extends fkc {
+    public final fkc b;
     public Object c;
-    public final /* synthetic */ dkc d;
+    public fkc d;
 
-    public gv5(dkc dkcVar) {
+    public gv5(cv5 cv5Var) {
         super((byte) 0);
-        this.d = dkcVar;
+        qi9 qi9Var = cv5Var.e;
+        nv5 nv5Var = qi9Var.a;
+        if (nv5Var == null) {
+            nv5Var = qi9Var.c();
+            qi9Var.a = nv5Var;
+        }
+        this.b = nv5Var.iterator();
+        this.c = null;
+        this.d = e16.e;
     }
 
     @Override // java.util.Iterator
     public final boolean hasNext() {
-        return this.b > 0 || this.d.hasNext();
+        return this.d.hasNext() || this.b.hasNext();
     }
 
     @Override // java.util.Iterator
     public final Object next() {
-        int i = this.b;
-        if (i <= 0) {
-            cz7 cz7Var = (cz7) this.d.next();
-            this.c = cz7Var.a;
-            i = cz7Var.a();
-            this.b = i;
+        if (!this.d.hasNext()) {
+            Map.Entry entry = (Map.Entry) this.b.next();
+            this.c = entry.getKey();
+            this.d = ((vu5) entry.getValue()).iterator();
         }
-        this.b = i - 1;
         Object obj = this.c;
         Objects.requireNonNull(obj);
-        return obj;
+        return new wu5(obj, this.d.next());
     }
 }

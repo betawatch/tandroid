@@ -1,41 +1,23 @@
 // default package
 
-import java.util.Map;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class edf {
-    public static bhc a(bhc bhcVar, String[] strArr, Map map) {
-        int i = 0;
-        if (bhcVar == null) {
-            if (strArr == null) {
-                return null;
-            }
-            if (strArr.length == 1) {
-                return (bhc) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                bhc bhcVar2 = new bhc();
-                int length = strArr.length;
-                while (i < length) {
-                    bhcVar2.a((bhc) map.get(strArr[i]));
-                    i++;
-                }
-                return bhcVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                bhcVar.a((bhc) map.get(strArr[0]));
-                return bhcVar;
-            }
-            if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    bhcVar.a((bhc) map.get(strArr[i]));
-                    i++;
-                }
-            }
+public final class edf {
+    public final Float a;
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return bhcVar;
+        if (obj instanceof edf) {
+            return l6f.a(null, null) && l6f.a(this.a, ((edf) obj).a) && l6f.a(null, null);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, this.a, null});
     }
 }

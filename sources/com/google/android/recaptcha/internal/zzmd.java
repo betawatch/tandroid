@@ -1,27 +1,27 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class zzmd {
     public static void zza(boolean z) {
         if (z) {
             return;
         }
-        jd8.h();
+        ld8.h();
     }
 
     public static void zzb(boolean z, Object obj) {
         if (z) {
             return;
         }
-        hi6.j((String) obj);
+        ji6.j((String) obj);
     }
 
     public static void zzc(boolean z, String str, char c) {
         if (z) {
             return;
         }
-        hi6.j(zzmg.zza(str, Character.valueOf(c)));
+        ji6.j(zzmg.zza(str, Character.valueOf(c)));
     }
 
     public static void zzd(int i, int i2, int i3) {
@@ -34,7 +34,7 @@ public final class zzmd {
         if (z) {
             return;
         }
-        trb.b((String) obj);
+        vrb.b((String) obj);
     }
 
     private static String zzf(int i, int i2, String str) {

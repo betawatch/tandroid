@@ -12,26 +12,26 @@ import java.util.Map;
 import java.util.RandomAccess;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class hg3 {
-    public static final s28 l = new xr2(new v23((byte) 4));
+    public static final v28 l = new xr2(new v23((byte) 4));
     public ba4 a;
     public gd3 b;
-    public ry4 c;
+    public ty4 c;
     public final Context d;
-    public final glf e;
+    public final ilf e;
     public cg3 f;
     public cg3 g;
     public volatile Thread h;
-    public dya i;
+    public fya i;
     public y00 j;
     public Boolean k;
 
-    public hg3(Context context, glf glfVar) {
+    public hg3(Context context, ilf ilfVar) {
         cg3 cg3Var = cg3.F0;
         this.d = context != null ? context.getApplicationContext() : null;
-        this.e = glfVar;
+        this.e = ilfVar;
         if (cg3Var == null) {
             cg3Var.getClass();
             bg3 bg3Var = new bg3(cg3Var);
@@ -42,19 +42,19 @@ public final class hg3 {
         this.g = cg3Var;
         this.j = y00.i;
         if (cg3Var.A0 && context == null) {
-            lqd.f("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
+            nqd.f("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
         }
     }
 
-    public static void a(ry4 ry4Var, cg3 cg3Var, ca4[] ca4VarArr) {
-        int i = ry4Var.a;
+    public static void a(ty4 ty4Var, cg3 cg3Var, ca4[] ca4VarArr) {
+        int i = ty4Var.a;
         for (int i2 = 0; i2 < i; i2++) {
-            ccc cccVar = ((ccc[]) ry4Var.c)[i2];
+            ecc eccVar = ((ecc[]) ty4Var.c)[i2];
             Map map = (Map) cg3Var.D0.get(i2);
-            if (map != null && map.containsKey(cccVar)) {
+            if (map != null && map.containsKey(eccVar)) {
                 Map map2 = (Map) cg3Var.D0.get(i2);
-                if (map2 != null && map2.get(cccVar) != null) {
-                    pfc.e();
+                if (map2 != null && map2.get(eccVar) != null) {
+                    rfc.e();
                     return;
                 }
                 ca4VarArr[i2] = null;
@@ -62,41 +62,41 @@ public final class hg3 {
         }
     }
 
-    public static void b(ry4 ry4Var, cg3 cg3Var, ca4[] ca4VarArr) {
-        for (int i = 0; i < ry4Var.a; i++) {
-            int i2 = ((int[]) ry4Var.b)[i];
+    public static void b(ty4 ty4Var, cg3 cg3Var, ca4[] ca4VarArr) {
+        for (int i = 0; i < ty4Var.a; i++) {
+            int i2 = ((int[]) ty4Var.b)[i];
             if (cg3Var.E0.get(i) || cg3Var.I.contains(Integer.valueOf(i2))) {
                 ca4VarArr[i] = null;
             }
         }
     }
 
-    public static void c(ry4 ry4Var, cg3 cg3Var, ca4[] ca4VarArr) {
-        int i = ry4Var.a;
-        ccc[] cccVarArr = (ccc[]) ry4Var.c;
+    public static void c(ty4 ty4Var, cg3 cg3Var, ca4[] ca4VarArr) {
+        int i = ty4Var.a;
+        ecc[] eccVarArr = (ecc[]) ty4Var.c;
         HashMap hashMap = new HashMap();
         for (int i2 = 0; i2 < i; i2++) {
-            d(cccVarArr[i2], cg3Var, hashMap);
+            d(eccVarArr[i2], cg3Var, hashMap);
         }
-        d((ccc) ry4Var.f, cg3Var, hashMap);
+        d((ecc) ty4Var.f, cg3Var, hashMap);
         for (int i3 = 0; i3 < i; i3++) {
-            hcc hccVar = (hcc) hashMap.get(Integer.valueOf(((int[]) ry4Var.b)[i3]));
-            if (hccVar != null) {
-                bcc bccVar = hccVar.a;
-                zu5 zu5Var = hccVar.b;
-                ca4VarArr[i3] = (zu5Var.isEmpty() || cccVarArr[i3].b(bccVar) == -1) ? null : new ca4(bccVar, h1f.e(zu5Var));
+            jcc jccVar = (jcc) hashMap.get(Integer.valueOf(((int[]) ty4Var.b)[i3]));
+            if (jccVar != null) {
+                dcc dccVar = jccVar.a;
+                bv5 bv5Var = jccVar.b;
+                ca4VarArr[i3] = (bv5Var.isEmpty() || eccVarArr[i3].b(dccVar) == -1) ? null : new ca4(dccVar, j1f.e(bv5Var));
             }
         }
     }
 
-    public static void d(ccc cccVar, cg3 cg3Var, HashMap hashMap) {
-        for (int i = 0; i < cccVar.a; i++) {
-            hcc hccVar = (hcc) cg3Var.H.get(cccVar.a(i));
-            if (hccVar != null) {
-                bcc bccVar = hccVar.a;
-                hcc hccVar2 = (hcc) hashMap.get(Integer.valueOf(bccVar.c));
-                if (hccVar2 == null || (hccVar2.b.isEmpty() && !hccVar.b.isEmpty())) {
-                    hashMap.put(Integer.valueOf(bccVar.c), hccVar);
+    public static void d(ecc eccVar, cg3 cg3Var, HashMap hashMap) {
+        for (int i = 0; i < eccVar.a; i++) {
+            jcc jccVar = (jcc) cg3Var.H.get(eccVar.a(i));
+            if (jccVar != null) {
+                dcc dccVar = jccVar.a;
+                jcc jccVar2 = (jcc) hashMap.get(Integer.valueOf(dccVar.c));
+                if (jccVar2 == null || (jccVar2.b.isEmpty() && !jccVar.b.isEmpty())) {
+                    hashMap.put(Integer.valueOf(dccVar.c), jccVar);
                 }
             }
         }
@@ -112,10 +112,10 @@ public final class hg3 {
         return null;
     }
 
-    public static int f(is4 is4Var, ji9 ji9Var) {
-        for (int i = 0; i < ji9Var.d; i++) {
+    public static int f(is4 is4Var, li9 li9Var) {
+        for (int i = 0; i < li9Var.d; i++) {
             for (int i2 = 0; i2 < is4Var.c.size(); i2++) {
-                if (((l56) is4Var.c.get(i2)).b.equals(ji9Var.get(i))) {
+                if (((n56) is4Var.c.get(i2)).b.equals(li9Var.get(i))) {
                     return i;
                 }
             }
@@ -135,7 +135,7 @@ public final class hg3 {
         if (h2.startsWith(h) || h.startsWith(h2)) {
             return 3;
         }
-        String str2 = pmc.a;
+        String str2 = smc.a;
         return h2.split("-", 2)[0].equals(h.split("-", 2)[0]) ? 2 : 0;
     }
 
@@ -150,11 +150,11 @@ public final class hg3 {
         if ((i & 3584) == 0) {
             return false;
         }
-        icc iccVar = cg3Var.w;
-        if (iccVar.c && (i & 2048) == 0) {
+        kcc kccVar = cg3Var.w;
+        if (kccVar.c && (i & 2048) == 0) {
             return false;
         }
-        if (iccVar.b) {
+        if (kccVar.b) {
             boolean z = (is4Var.R == 0 && is4Var.S == 0) ? false : true;
             boolean z2 = (i & 1024) != 0;
             if (z && !z2) {
@@ -164,47 +164,47 @@ public final class hg3 {
         return true;
     }
 
-    public static ca4 k(ccc cccVar, int[][] iArr, cg3 cg3Var) {
+    public static ca4 k(ecc eccVar, int[][] iArr, cg3 cg3Var) {
         if (cg3Var.w.a != 2) {
             int i = 0;
-            bcc bccVar = null;
+            dcc dccVar = null;
             ag3 ag3Var = null;
-            for (int i2 = 0; i2 < cccVar.a; i2++) {
-                bcc a = cccVar.a(i2);
+            for (int i2 = 0; i2 < eccVar.a; i2++) {
+                dcc a = eccVar.a(i2);
                 int[] iArr2 = iArr[i2];
                 for (int i3 = 0; i3 < a.a; i3++) {
-                    if (e37.c(iArr2[i3], cg3Var.B0)) {
+                    if (g37.c(iArr2[i3], cg3Var.B0)) {
                         ag3 ag3Var2 = new ag3(a.d[i3], iArr2[i3]);
                         if (ag3Var != null) {
                             if (as2.a.c(ag3Var2.b, ag3Var.b).c(ag3Var2.a, ag3Var.a).e() <= 0) {
                             }
                         }
-                        bccVar = a;
+                        dccVar = a;
                         i = i3;
                         ag3Var = ag3Var2;
                     }
                 }
             }
-            if (bccVar != null) {
-                return new ca4(bccVar, i);
+            if (dccVar != null) {
+                return new ca4(dccVar, i);
             }
         }
         return null;
     }
 
-    public static Pair l(int i, ry4 ry4Var, int[][][] iArr, eg3 eg3Var, Comparator comparator) {
+    public static Pair l(int i, ty4 ty4Var, int[][][] iArr, eg3 eg3Var, Comparator comparator) {
         int i2;
         RandomAccess randomAccess;
-        ry4 ry4Var2 = ry4Var;
+        ty4 ty4Var2 = ty4Var;
         ArrayList arrayList = new ArrayList();
-        int i3 = ry4Var2.a;
+        int i3 = ty4Var2.a;
         int i4 = 0;
         while (i4 < i3) {
-            if (i == ((int[]) ry4Var2.b)[i4]) {
-                ccc cccVar = ((ccc[]) ry4Var2.c)[i4];
-                for (int i5 = 0; i5 < cccVar.a; i5++) {
-                    bcc a = cccVar.a(i5);
-                    ji9 q = eg3Var.q(i4, a, iArr[i4][i5]);
+            if (i == ((int[]) ty4Var2.b)[i4]) {
+                ecc eccVar = ((ecc[]) ty4Var2.c)[i4];
+                for (int i5 = 0; i5 < eccVar.a; i5++) {
+                    dcc a = eccVar.a(i5);
+                    li9 q = eg3Var.q(i4, a, iArr[i4][i5]);
                     int i6 = a.a;
                     boolean[] zArr = new boolean[i6];
                     int i7 = 0;
@@ -215,7 +215,7 @@ public final class hg3 {
                             i2 = i3;
                         } else {
                             if (a2 == 1) {
-                                randomAccess = zu5.u(fg3Var);
+                                randomAccess = bv5.u(fg3Var);
                             } else {
                                 ArrayList arrayList2 = new ArrayList();
                                 arrayList2.add(fg3Var);
@@ -241,7 +241,7 @@ public final class hg3 {
                 }
             }
             i4++;
-            ry4Var2 = ry4Var;
+            ty4Var2 = ty4Var;
             i3 = i3;
         }
         if (arrayList.isEmpty()) {
@@ -256,25 +256,25 @@ public final class hg3 {
         return Pair.create(new ca4(fg3Var3.b, iArr2), Integer.valueOf(fg3Var3.a));
     }
 
-    public final void i(kcc kccVar) {
-        if (kccVar == null) {
+    public final void i(mcc mccVar) {
+        if (mccVar == null) {
             return;
         }
-        if (kccVar instanceof cg3) {
-            this.g = (cg3) kccVar;
+        if (mccVar instanceof cg3) {
+            this.g = (cg3) mccVar;
             return;
         }
         bg3 bg3Var = new bg3(this.g);
-        bg3Var.d(kccVar);
+        bg3Var.d(mccVar);
         this.g = new cg3(bg3Var);
     }
 
-    public final void m(kcc kccVar) {
-        if (kccVar instanceof cg3) {
-            n((cg3) kccVar);
+    public final void m(mcc mccVar) {
+        if (mccVar instanceof cg3) {
+            n((cg3) mccVar);
         }
         bg3 bg3Var = new bg3(this.f);
-        bg3Var.d(kccVar);
+        bg3Var.d(mccVar);
         n(new cg3(bg3Var));
     }
 
@@ -285,7 +285,7 @@ public final class hg3 {
             return;
         }
         if (cg3Var.A0 && this.d == null) {
-            lqd.f("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
+            nqd.f("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
         }
         ba4 ba4Var = this.a;
         if (ba4Var != null) {

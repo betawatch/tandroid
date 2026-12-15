@@ -6,7 +6,7 @@ import android.text.TextWatcher;
 import android.text.style.ImageSpan;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class c22 implements TextWatcher {
     public boolean a;
@@ -24,7 +24,7 @@ public final class c22 implements TextWatcher {
         boolean z;
         int i;
         b32 b32Var = this.d;
-        ayb aybVar = b32Var.a;
+        cyb cybVar = b32Var.a;
         jo joVar = b32Var.A0;
         b22 b22Var = b32Var.Y1;
         int i2 = b32Var.N2;
@@ -57,7 +57,7 @@ public final class c22 implements TextWatcher {
                 i = -9999;
             }
             long j = i;
-            joVar2.c(ii6.E(j, ','), joVar2.getVisibility() == 0, true);
+            joVar2.c(ki6.E(j, ','), joVar2.getVisibility() == 0, true);
             if (joVar2.getVisibility() != 0) {
                 joVar2.setVisibility(0);
                 joVar2.setAlpha(0.0f);
@@ -67,20 +67,20 @@ public final class c22 implements TextWatcher {
             joVar2.animate().setListener(null).cancel();
             joVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
             if (i < 0) {
-                gzb.U(joVar2, eyb.j7, aybVar);
+                izb.U(joVar2, gyb.j7, cybVar);
                 z = false;
             } else {
-                gzb.U(joVar2, eyb.s6, aybVar);
+                izb.U(joVar2, gyb.s6, cybVar);
                 z = true;
             }
-            joVar.c(ii6.E(j, ','), false, true);
+            joVar.c(ki6.E(j, ','), false, true);
             joVar.setAlpha(1.0f);
         }
         if (b32Var.d2 != z) {
             b32Var.d2 = z;
             b32Var.R1.invalidate();
         }
-        if (!b32Var.i3 && !mj7.s1(i2).N3() && !glc.h(i2).p() && b32Var.M0 > mj7.s1(i2).n4.p1.f() && b32Var.M0 < mj7.s1(i2).n4.q1.f()) {
+        if (!b32Var.i3 && !oj7.s1(i2).N3() && !ilc.h(i2).p() && b32Var.M0 > oj7.s1(i2).n4.p1.f() && b32Var.M0 < oj7.s1(i2).n4.q1.f()) {
             b32Var.i3 = true;
             b32Var.b1(this.c);
         }

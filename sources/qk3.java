@@ -4,19 +4,19 @@ import android.graphics.Point;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class qk3 implements gj5, vf9 {
+public final class qk3 implements ij5, xf9 {
     public final /* synthetic */ om3 a;
 
     public /* synthetic */ qk3(om3 om3Var) {
         this.a = om3Var;
     }
 
-    @Override // gj5
-    public final void a(hj5 hj5Var, long j) {
+    @Override // ij5
+    public final void a(jj5 jj5Var, long j) {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(zl7.a(-j, 0L));
+        arrayList.add(bm7.a(-j, 0L));
         om3 om3Var = this.a;
         im3 im3Var = om3Var.E2;
         if (om3Var.D2) {
@@ -25,7 +25,7 @@ public final class qk3 implements gj5, vf9 {
         im3Var.r(om3Var, arrayList, null, true, om3Var.L2, om3Var.M2, om3Var.N2, null);
     }
 
-    @Override // vf9
+    @Override // xf9
     public final void e() {
         Point point = bm.q;
         if (point.x > point.y) {
@@ -33,23 +33,23 @@ public final class qk3 implements gj5, vf9 {
         }
     }
 
-    @Override // vf9
+    @Override // xf9
     public final boolean g(float f, float f2, int i, View view) {
-        boolean z = view instanceof h49;
+        boolean z = view instanceof k49;
         om3 om3Var = this.a;
         if (z) {
-            h49 h49Var = (h49) view;
-            if (h49Var.o0) {
-                om3Var.j5(h49Var.getDialogId(), view);
+            k49 k49Var = (k49) view;
+            if (k49Var.o0) {
+                om3Var.j5(k49Var.getDialogId(), view);
                 return true;
             }
         }
         vl3 vl3Var = om3Var.D0;
-        xc9 xc9Var = vl3Var.b0;
+        zc9 zc9Var = vl3Var.b0;
         return om3Var.E4(view, i, f, vl3Var.e0);
     }
 
-    @Override // vf9
+    @Override // xf9
     public final void h(float f) {
         Point point = bm.q;
         if (point.x > point.y) {

@@ -1,64 +1,46 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pba implements zmc {
+public final /* synthetic */ class pba implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sba b;
+    public final /* synthetic */ uba b;
 
-    public /* synthetic */ pba(sba sbaVar, byte b) {
+    public /* synthetic */ pba(uba ubaVar, byte b) {
         this.a = b;
-        this.b = sbaVar;
+        this.b = ubaVar;
     }
 
-    @Override // zmc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        sba sbaVar = this.b;
+        uba ubaVar = this.b;
         switch (b) {
             case 0:
-                String str = (String) obj;
-                ArrayList arrayList = sbaVar.X1;
-                hd7 hd7Var = sbaVar.m2;
-                sbaVar.e2 = str;
-                byte b2 = sbaVar.i2;
-                if (b2 == 1) {
-                    bm.r(hd7Var);
-                    bm.g3(hd7Var, 350L);
-                    break;
-                } else if (b2 == 2) {
-                    if (!TextUtils.isEmpty(str)) {
-                        bm.r(hd7Var);
-                        bm.g3(hd7Var, 350L);
-                        break;
-                    } else {
-                        bm.r(hd7Var);
-                        arrayList.clear();
-                        arrayList.addAll(xo0.f(sbaVar.h2.id));
-                        sbaVar.c1(false, true);
-                        sbaVar.Z0(true);
-                        break;
-                    }
-                } else if (b2 == 3) {
-                    sbaVar.c1(false, true);
-                    sbaVar.Z0(true);
-                    break;
-                }
+                ubaVar.Y0(true);
+                break;
+            case 1:
+                ubaVar.d1(true, false);
+                break;
+            case 2:
+                ubaVar.T0();
+                break;
+            case 3:
+                ubaVar.d1(true, false);
+                break;
+            case 4:
+                ubaVar.d1(true, false);
+                break;
+            case 5:
+                ubaVar.d1(true, false);
+                break;
+            case 6:
+                ubaVar.V1.clear();
+                ubaVar.W1.clear();
+                ubaVar.dismiss();
                 break;
             default:
-                List list = (List) obj;
-                ArrayList arrayList2 = sbaVar.X1;
-                if (!TextUtils.isEmpty(sbaVar.e2)) {
-                    arrayList2.clear();
-                    arrayList2.addAll(list);
-                    sbaVar.d1(true, true);
-                    sbaVar.Z0(true);
-                    break;
-                }
+                ubaVar.dismiss();
                 break;
         }
     }

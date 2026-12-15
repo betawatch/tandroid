@@ -16,12 +16,12 @@ import java.util.Collection;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class Utilities {
     public static final Pattern a = Pattern.compile("[\\-0-9]+");
     public static final SecureRandom b;
-    public static final qed c;
+    public static final sed c;
     public static volatile tr3 d;
     public static volatile tr3 e;
     public static volatile tr3 f;
@@ -38,17 +38,17 @@ public class Utilities {
         SecureRandom secureRandom = new SecureRandom();
         b = secureRandom;
         long nextLong = secureRandom.nextLong();
-        qed qedVar = new qed(0L);
-        long a2 = s5f.a(nextLong);
-        qedVar.a = a2;
-        long a3 = s5f.a(a2);
-        qedVar.b = a3;
-        if (qedVar.a == 0 && a3 == 0) {
-            long a4 = s5f.a(3735928559L);
-            qedVar.a = a4;
-            qedVar.b = s5f.a(a4);
+        sed sedVar = new sed(0L);
+        long a2 = u5f.a(nextLong);
+        sedVar.a = a2;
+        long a3 = u5f.a(a2);
+        sedVar.b = a3;
+        if (sedVar.a == 0 && a3 == 0) {
+            long a4 = u5f.a(3735928559L);
+            sedVar.a = a4;
+            sedVar.b = u5f.a(a4);
         }
-        c = qedVar;
+        c = sedVar;
         d = new tr3("stageQueue");
         e = new tr3("globalQueue");
         f = new tr3("cacheClearQueue");
@@ -85,14 +85,14 @@ public class Utilities {
         return Long.valueOf(j2);
     }
 
-    public static void B(Runnable runnable, zmc... zmcVarArr) {
-        if (zmcVarArr.length == 0) {
+    public static void B(Runnable runnable, cnc... cncVarArr) {
+        if (cncVarArr.length == 0) {
             runnable.run();
             return;
         }
-        hub hubVar = new hub(new int[]{0}, zmcVarArr, runnable, (byte) 15);
-        for (zmc zmcVar : zmcVarArr) {
-            zmcVar.a(hubVar);
+        jub jubVar = new jub(new int[]{0}, cncVarArr, runnable, (byte) 15);
+        for (cnc cncVar : cncVarArr) {
+            cncVar.a(jubVar);
         }
     }
 
@@ -114,7 +114,7 @@ public class Utilities {
         }
         canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
         canvas.restore();
-        stackBlurBitmap(createBitmap, Math.max(10, Math.max(M, M2) / sv7.f2));
+        stackBlurBitmap(createBitmap, Math.max(10, Math.max(M, M2) / uv7.f2));
         return createBitmap;
     }
 
@@ -127,7 +127,7 @@ public class Utilities {
         canvas.scale(createBitmap.getWidth() / bitmap.getWidth(), createBitmap.getHeight() / bitmap.getHeight());
         canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
         canvas.restore();
-        stackBlurBitmap(createBitmap, Math.max(10, Math.max(max, max2) / sv7.f2));
+        stackBlurBitmap(createBitmap, Math.max(10, Math.max(max, max2) / uv7.f2));
         return createBitmap;
     }
 
@@ -386,9 +386,9 @@ public class Utilities {
         return (float) Math.sqrt((f7 * f7) + (f6 * f6));
     }
 
-    public static void u(int i2, zmc... zmcVarArr) {
-        if (zmcVarArr.length > i2) {
-            zmcVarArr[i2].a(new qmc(i2, zmcVarArr));
+    public static void u(int i2, cnc... cncVarArr) {
+        if (cncVarArr.length > i2) {
+            cncVarArr[i2].a(new tmc(i2, cncVarArr));
         }
     }
 
@@ -413,7 +413,7 @@ public class Utilities {
     }
 
     public static void y(Bitmap bitmap, Bitmap bitmap2) {
-        nLibyuvARGBSaleBitmap(bitmap, bitmap2, dt8.F(4));
+        nLibyuvARGBSaleBitmap(bitmap, bitmap2, ft8.F(4));
     }
 
     public static Integer z(CharSequence charSequence) {

@@ -3,7 +3,7 @@
 import android.os.SystemClock;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class fm {
     public final View a;
@@ -42,7 +42,7 @@ public final class fm {
             this.i = elapsedRealtime;
         }
         if (this.h) {
-            float a = o4f.a((elapsedRealtime - this.i) / j, 0.0f, 1.0f);
+            float a = q4f.a((elapsedRealtime - this.i) / j, 0.0f, 1.0f);
             if (elapsedRealtime - this.i >= 0) {
                 int i2 = this.j;
                 int i3 = this.d;

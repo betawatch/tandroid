@@ -9,7 +9,7 @@ import android.widget.EditText;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class f83 extends ViewGroup {
     public final d83 a;
@@ -80,7 +80,7 @@ public final class f83 extends ViewGroup {
         d83 d83Var = new d83(this, context, new xl4(context, new t32(this, ViewConfiguration.get(context).getScaledTouchSlop(), b)), objArr == true ? 1 : 0);
         this.a = d83Var;
         d83Var.setImageResource(R.drawable.msg_clear_input);
-        gzb.s(d83Var, eyb.A6, null, PorterDuff.Mode.SRC_ATOP);
+        izb.s(d83Var, gyb.A6, null, PorterDuff.Mode.SRC_ATOP);
         int M = bm.M(11.0f);
         d83Var.setPadding(M, M, M, M);
         d83Var.setOnClickListener(new f20(b));
@@ -93,7 +93,7 @@ public final class f83 extends ViewGroup {
             }
             View view = viewArr[i];
             if (view != null) {
-                t9f.b(view, 0.02f, 1.2f);
+                v9f.b(view, 0.02f, 1.2f);
                 a(i, view);
             }
             i++;
@@ -106,9 +106,9 @@ public final class f83 extends ViewGroup {
         boolean z2 = i2 == 0;
         boolean z3 = i2 == 2;
         boolean z4 = i > 8;
-        int i3 = eyb.c6;
-        int v0 = eyb.v0(null, i3, false);
-        int o = hp2.o(eyb.v0(null, i3, false), 30);
+        int i3 = gyb.c6;
+        int v0 = gyb.v0(null, i3, false);
+        int o = hp2.o(gyb.v0(null, i3, false), 30);
         float f = 12.0f;
         int M = bm.M((z2 && z) ? 24.0f : 12.0f);
         int M2 = bm.M((z3 && z) ? 24.0f : 12.0f);
@@ -116,11 +116,11 @@ public final class f83 extends ViewGroup {
         if (z2 && z4) {
             f = 24.0f;
         }
-        xv9 g0 = eyb.g0(M, M2, M3, bm.M(f), v0, o, o);
-        czb M4 = gzb.M(i3);
-        czb g = gzb.g(i3, 30);
+        zv9 g0 = gyb.g0(M, M2, M3, bm.M(f), v0, o, o);
+        ezb M4 = izb.M(i3);
+        ezb g = izb.g(i3, 30);
         view.setBackground(g0);
-        gzb.j(view, g0, M4, g, null);
+        izb.j(view, g0, M4, g, null);
     }
 
     @Override // android.view.View
@@ -130,8 +130,8 @@ public final class f83 extends ViewGroup {
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int E = dt8.E(32.0f, getWidth(), 3);
-        int E2 = dt8.E(42.0f, getHeight(), 4);
+        int E = ft8.E(32.0f, getWidth(), 3);
+        int E2 = ft8.E(42.0f, getHeight(), 4);
         int i5 = 0;
         while (true) {
             View[] viewArr = this.c;
@@ -153,8 +153,8 @@ public final class f83 extends ViewGroup {
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
         setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        int E = dt8.E(32.0f, getWidth(), 3);
-        int E2 = dt8.E(42.0f, getHeight(), 4);
+        int E = ft8.E(32.0f, getWidth(), 3);
+        int E2 = ft8.E(42.0f, getHeight(), 4);
         for (View view : this.c) {
             if (view != null) {
                 view.measure(View.MeasureSpec.makeMeasureSpec(E, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(E2, TLObject.FLAG_30));

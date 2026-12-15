@@ -13,7 +13,7 @@ import android.graphics.drawable.Animatable;
 import android.graphics.drawable.Drawable;
 import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ok2 extends Drawable implements Animatable {
     public static final LinearInterpolator h = new LinearInterpolator();
@@ -55,7 +55,7 @@ public final class ok2 extends Drawable implements Animatable {
         int i = mk2Var.j;
         int i2 = iArr[i];
         int i3 = iArr[(i + 1) % iArr.length];
-        mk2Var.u = ((((i2 >> 24) & sv7.d4) + ((int) ((((i3 >> 24) & sv7.d4) - r1) * f2))) << 24) | ((((i2 >> 16) & sv7.d4) + ((int) ((((i3 >> 16) & sv7.d4) - r3) * f2))) << 16) | ((((i2 >> 8) & sv7.d4) + ((int) ((((i3 >> 8) & sv7.d4) - r4) * f2))) << 8) | ((i2 & sv7.d4) + ((int) (f2 * ((i3 & sv7.d4) - r2))));
+        mk2Var.u = ((((i2 >> 24) & uv7.d4) + ((int) ((((i3 >> 24) & uv7.d4) - r1) * f2))) << 24) | ((((i2 >> 16) & uv7.d4) + ((int) ((((i3 >> 16) & uv7.d4) - r3) * f2))) << 16) | ((((i2 >> 8) & uv7.d4) + ((int) ((((i3 >> 8) & uv7.d4) - r4) * f2))) << 8) | ((i2 & uv7.d4) + ((int) (f2 * ((i3 & uv7.d4) - r2))));
     }
 
     public final void a(float f, mk2 mk2Var, boolean z) {

@@ -18,7 +18,7 @@ import org.telegram.messenger.voip.GroupCallEngine;
 import org.telegram.tgnet.TLRPC;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ih4 implements ca3, if4 {
     public static final ConcurrentHashMap I = new ConcurrentHashMap();
@@ -88,13 +88,13 @@ public final class ih4 implements ca3, if4 {
     }
 
     @Override // ca3
-    public final void addTransferListener(ddc ddcVar) {
-        ddcVar.getClass();
+    public final void addTransferListener(fdc fdcVar) {
+        fdcVar.getClass();
         ArrayList arrayList = this.F;
-        if (arrayList.contains(ddcVar)) {
+        if (arrayList.contains(fdcVar)) {
             return;
         }
-        arrayList.add(ddcVar);
+        arrayList.add(fdcVar);
         this.G++;
     }
 
@@ -107,11 +107,11 @@ public final class ih4 implements ca3, if4 {
     */
     public final void c(int i) {
         ia3 ia3Var = this.H;
-        String str = pmc.a;
+        String str = smc.a;
         for (int i2 = 0; i2 < this.G; i2++) {
-            ddc ddcVar = (ddc) this.F.get(i2);
+            fdc fdcVar = (fdc) this.F.get(i2);
             boolean z = this.E;
-            gd3 gd3Var = (gd3) ddcVar;
+            gd3 gd3Var = (gd3) fdcVar;
             synchronized (gd3Var) {
                 if (z) {
                     if (ia3Var != null) {
@@ -144,9 +144,9 @@ public final class ih4 implements ca3, if4 {
         if (this.f) {
             this.f = false;
             ia3 ia3Var = this.H;
-            String str = pmc.a;
+            String str = smc.a;
             for (int i = 0; i < this.G; i++) {
-                ((gd3) ((ddc) this.F.get(i))).g(ia3Var, this.E);
+                ((gd3) ((fdc) this.F.get(i))).g(ia3Var, this.E);
             }
             this.H = null;
         }
@@ -188,7 +188,7 @@ public final class ih4 implements ca3, if4 {
         long j = ia3Var.e;
         this.b = uri;
         for (int i2 = 0; i2 < this.G; i2++) {
-            ((ddc) arrayList.get(i2)).getClass();
+            ((fdc) arrayList.get(i2)).getClass();
         }
         int intValue = Utilities.z(this.b.getQueryParameter("account")).intValue();
         this.x = intValue;
@@ -235,7 +235,7 @@ public final class ih4 implements ca3, if4 {
         this.f = true;
         this.H = ia3Var;
         for (int i4 = 0; i4 < this.G; i4++) {
-            ((gd3) ((ddc) arrayList.get(i4))).h(ia3Var, this.E);
+            ((gd3) ((fdc) arrayList.get(i4))).h(ia3Var, this.E);
         }
         hf4 hf4Var = this.a;
         if (hf4Var != null) {
@@ -264,9 +264,9 @@ public final class ih4 implements ca3, if4 {
                     StringBuilder sb = new StringBuilder("FileStreamLoadOperation ");
                     sb.append(this.s.id);
                     sb.append(" ");
-                    sb.append(bb7.i2(this.s));
+                    sb.append(db7.i2(this.s));
                     sb.append("x");
-                    sb.append(bb7.i2(this.s));
+                    sb.append(db7.i2(this.s));
                     sb.append(" mime_type=");
                     sb.append(this.s.mime_type);
                     sb.append(" codec=");
@@ -300,9 +300,9 @@ public final class ih4 implements ca3, if4 {
         StringBuilder sb2 = new StringBuilder("FileStreamLoadOperation ");
         sb2.append(this.s.id);
         sb2.append(" ");
-        sb2.append(bb7.i2(this.s));
+        sb2.append(db7.i2(this.s));
         sb2.append("x");
-        sb2.append(bb7.i2(this.s));
+        sb2.append(db7.i2(this.s));
         sb2.append(" mime_type=");
         sb2.append(this.s.mime_type);
         sb2.append(" codec=");
@@ -363,7 +363,7 @@ public final class ih4 implements ca3, if4 {
             hf4Var.getClass();
             CountDownLatch countDownLatch = new CountDownLatch(1);
             long[] jArr = new long[2];
-            Utilities.d.b(new yz4(hf4Var, jArr, this.h, i7, countDownLatch));
+            Utilities.d.b(new a05(hf4Var, jArr, this.h, i7, countDownLatch));
             try {
                 countDownLatch.await();
             } catch (Exception unused) {

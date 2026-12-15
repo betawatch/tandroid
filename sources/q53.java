@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class q53 {
     public final Context a;
@@ -31,10 +31,10 @@ public final class q53 {
         if (obj.equals("androidx.credentials.TYPE_CLEAR_RESTORE_CREDENTIAL")) {
             return q53Var.c();
         }
-        if (obj instanceof rz4) {
-            Iterator it = ((rz4) obj).a.iterator();
+        if (obj instanceof tz4) {
+            Iterator it = ((tz4) obj).a.iterator();
             while (it.hasNext()) {
-                if (((d53) it.next()) instanceof tz4) {
+                if (((d53) it.next()) instanceof vz4) {
                     return q53Var.c();
                 }
             }
@@ -63,7 +63,7 @@ public final class q53 {
     public final e53 c() {
         String string;
         Context context = this.a;
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), sv7.P1);
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), uv7.P1);
         ArrayList arrayList = new ArrayList();
         ServiceInfo[] serviceInfoArr = packageInfo.services;
         if (serviceInfoArr != null) {

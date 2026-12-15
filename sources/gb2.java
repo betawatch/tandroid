@@ -6,7 +6,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gb2 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -56,7 +56,7 @@ public final /* synthetic */ class gb2 implements RequestDelegate {
                                         }
                                         nbVar.a(chat, z);
                                         arrayList.add(nbVar);
-                                        ub2Var2.y.addView(nbVar, j3f.o(-1, 72));
+                                        ub2Var2.y.addView(nbVar, l3f.o(-1, 72));
                                     }
                                     ub2Var2.i0();
                                     break;
@@ -106,7 +106,7 @@ public final /* synthetic */ class gb2 implements RequestDelegate {
                                         }
                                         nbVar.a(chat, z);
                                         arrayList.add(nbVar);
-                                        ub2Var2.y.addView(nbVar, j3f.o(-1, 72));
+                                        ub2Var2.y.addView(nbVar, l3f.o(-1, 72));
                                     }
                                     ub2Var2.i0();
                                     break;

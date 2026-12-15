@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class bfe implements gz7 {
+public final class bfe implements iz7 {
     public static final bfe a = new bfe();
-
-    static {
-        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)));
-    }
+    public static final se4 b = new se4("identifiedLanguage", o40.o(n4c.o(fod.class, new ymd(1))));
 
     @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public final void a(Object obj, Object obj2) {
+        ((jz7) obj2).a(b, ((b3f) obj).a);
     }
 }

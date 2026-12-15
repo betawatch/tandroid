@@ -1,30 +1,16 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.app.Person;
+import android.media.session.MediaSessionManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class t95 extends BiometricPrompt$AuthenticationCallback {
-    public final /* synthetic */ v95 a;
-
-    public t95(v95 v95Var) {
-        this.a = v95Var;
+public abstract /* synthetic */ class t95 {
+    public static /* synthetic */ Person.Builder a() {
+        return new Person.Builder();
     }
 
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        v95 v95Var = this.a;
-        if (!v95Var.f() || v95Var.f) {
-            return;
-        }
-        if (i == 10 || i == 5) {
-            v95Var.c("AUTH_CANCELED");
-        } else {
-            v95Var.a();
-        }
-    }
-
-    public final void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
-        this.a.c(null);
+    public static /* synthetic */ void b(int i, int i2, String str) {
+        new MediaSessionManager.RemoteUserInfo(str, i, i2);
     }
 }

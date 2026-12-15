@@ -1,33 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import j$.util.Objects;
+import java.util.AbstractMap;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class eod extends ur2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ wr2 h;
+public final class eod extends omd {
+    public final /* synthetic */ iod r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ eod(wr2 wr2Var, byte b) {
-        super(wr2Var, (char) 0);
-        this.f = b;
-        this.h = wr2Var;
+    public eod(iod iodVar) {
+        super((byte) 2);
+        this.r = iodVar;
     }
 
-    @Override // ur2
-    public final Object b(int i) {
-        byte b = this.f;
-        wr2 wr2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = wr2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new epd(wr2Var, i);
-            default:
-                Object[] objArr2 = wr2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        iod iodVar = this.r;
+        tlf.a(i, iodVar.w);
+        Object[] objArr = iodVar.s;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.w;
     }
 }

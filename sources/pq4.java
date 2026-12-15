@@ -2,14 +2,14 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class pq4 implements kq4 {
-    public final /* synthetic */ zv9 a;
+    public final /* synthetic */ bw9 a;
     public final /* synthetic */ sa3 b;
 
-    public pq4(zv9 zv9Var, sa3 sa3Var) {
-        this.a = zv9Var;
+    public pq4(bw9 bw9Var, sa3 sa3Var) {
+        this.a = bw9Var;
         this.b = sa3Var;
     }
 
@@ -24,7 +24,7 @@ public final class pq4 implements kq4 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:42:0x0082, code lost:
     
-        r10 = new r1c(r9);
+        r10 = new t1c(r9);
         r9 = r8.b;
         r0.d = r9;
         r0.e = null;
@@ -32,7 +32,7 @@ public final class pq4 implements kq4 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:43:0x0096, code lost:
     
-        if (aye.a(r10, r9, r9, r0) == r6) goto L40;
+        if (cye.a(r10, r9, r9, r0) == r6) goto L40;
      */
     /* JADX WARN: Code restructure failed: missing block: B:44:?, code lost:
     
@@ -49,8 +49,8 @@ public final class pq4 implements kq4 {
         oq4 oq4Var;
         int i;
         m03 m03Var;
-        e1a e1aVar;
-        e1a e1aVar2;
+        g1a g1aVar;
+        g1a g1aVar2;
         sa3 sa3Var;
         try {
             if (qz2Var instanceof oq4) {
@@ -62,8 +62,8 @@ public final class pq4 implements kq4 {
                     i = oq4Var.b;
                     m03Var = m03.a;
                     if (i != 0) {
-                        c9f.b(obj);
-                        zv9 zv9Var = this.a;
+                        e9f.b(obj);
+                        bw9 bw9Var = this.a;
                         oq4Var.d = this;
                         oq4Var.e = lq4Var;
                         oq4Var.b = 1;
@@ -71,52 +71,52 @@ public final class pq4 implements kq4 {
                         if (i != 1) {
                             if (i == 2) {
                                 Throwable th = (Throwable) oq4Var.d;
-                                c9f.b(obj);
+                                e9f.b(obj);
                                 throw th;
                             }
                             if (i != 3) {
-                                trb.b("call to 'resume' before 'invoke' with coroutine");
+                                vrb.b("call to 'resume' before 'invoke' with coroutine");
                                 return null;
                             }
-                            e1aVar2 = (e1a) oq4Var.d;
+                            g1aVar2 = (g1a) oq4Var.d;
                             try {
-                                c9f.b(obj);
-                                e1aVar2.releaseIntercepted();
-                                return ojc.a;
+                                e9f.b(obj);
+                                g1aVar2.releaseIntercepted();
+                                return qjc.a;
                             } catch (Throwable th2) {
                                 th = th2;
-                                e1aVar2.releaseIntercepted();
+                                g1aVar2.releaseIntercepted();
                                 throw th;
                             }
                         }
                         lq4Var = oq4Var.e;
                         this = (pq4) oq4Var.d;
-                        c9f.b(obj);
+                        e9f.b(obj);
                     }
-                    e1aVar = new e1a(lq4Var, oq4Var.getContext());
+                    g1aVar = new g1a(lq4Var, oq4Var.getContext());
                     sa3Var = this.b;
-                    oq4Var.d = e1aVar;
+                    oq4Var.d = g1aVar;
                     oq4Var.e = null;
                     oq4Var.b = 3;
-                    if (sa3Var.a(e1aVar, null, oq4Var) != m03Var) {
-                        e1aVar2 = e1aVar;
-                        e1aVar2.releaseIntercepted();
-                        return ojc.a;
+                    if (sa3Var.a(g1aVar, null, oq4Var) != m03Var) {
+                        g1aVar2 = g1aVar;
+                        g1aVar2.releaseIntercepted();
+                        return qjc.a;
                     }
                     return m03Var;
                 }
             }
             sa3Var = this.b;
-            oq4Var.d = e1aVar;
+            oq4Var.d = g1aVar;
             oq4Var.e = null;
             oq4Var.b = 3;
-            if (sa3Var.a(e1aVar, null, oq4Var) != m03Var) {
+            if (sa3Var.a(g1aVar, null, oq4Var) != m03Var) {
             }
             return m03Var;
         } catch (Throwable th3) {
             th = th3;
-            e1aVar2 = e1aVar;
-            e1aVar2.releaseIntercepted();
+            g1aVar2 = g1aVar;
+            g1aVar2.releaseIntercepted();
             throw th;
         }
         oq4Var = new oq4(this, qz2Var);
@@ -125,6 +125,6 @@ public final class pq4 implements kq4 {
         m03Var = m03.a;
         if (i != 0) {
         }
-        e1aVar = new e1a(lq4Var, oq4Var.getContext());
+        g1aVar = new g1a(lq4Var, oq4Var.getContext());
     }
 }

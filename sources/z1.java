@@ -4,11 +4,11 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class z1 implements zz0 {
     static final /* synthetic */ boolean $assertionsDisabled = false;
-    private static bl6 LOG = bl6.a(z1.class);
+    private static dl6 LOG = dl6.a(z1.class);
     private ByteBuffer content;
     long contentStartPosition;
     ba3 dataSource;
@@ -28,10 +28,10 @@ public abstract class z1 implements zz0 {
     public final void a(ByteBuffer byteBuffer) {
         if (b()) {
             byteBuffer.putInt((int) getSize());
-            byteBuffer.put(c06.d(getType()));
+            byteBuffer.put(e06.d(getType()));
         } else {
             byteBuffer.putInt(1);
-            byteBuffer.put(c06.d(getType()));
+            byteBuffer.put(e06.d(getType()));
             byteBuffer.putLong(getSize());
         }
         if ("uuid".equals(getType())) {
@@ -78,7 +78,7 @@ public abstract class z1 implements zz0 {
             writableByteChannel.write((ByteBuffer) this.content.position(0));
             return;
         }
-        ByteBuffer allocate3 = ByteBuffer.allocate(p6e.a(getSize()));
+        ByteBuffer allocate3 = ByteBuffer.allocate(r6e.a(getSize()));
         a(allocate3);
         getContent(allocate3);
         ByteBuffer byteBuffer = this.deadBytes;
@@ -105,7 +105,7 @@ public abstract class z1 implements zz0 {
     }
 
     public String getPath() {
-        return ba8.a(this, "");
+        return da8.a(this, "");
     }
 
     @Override // zz0

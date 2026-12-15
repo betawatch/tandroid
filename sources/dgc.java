@@ -1,67 +1,44 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class dgc extends sh4 {
-    public final /* synthetic */ mgc Y;
+public final class dgc extends c5a {
+    public final /* synthetic */ ogc f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dgc(mgc mgcVar, int i, cgc cgcVar) {
-        super(5, i, cgcVar);
-        this.Y = mgcVar;
+    public dgc(ogc ogcVar, Context context, cyb cybVar) {
+        super(context, 14.0f, cybVar);
+        this.f = ogcVar;
     }
 
-    @Override // sh4
-    public final boolean A1() {
-        mgc mgcVar = this.Y;
-        return mgcVar.n.getAdapter() == mgcVar.w;
-    }
-
-    @Override // ob6
-    public final boolean X0() {
-        return ii6.a0;
-    }
-
-    @Override // bc5, ob6, qg9
-    public final int n0(int i, yj2 yj2Var, ch9 ch9Var) {
-        int i2;
-        View m;
-        mgc mgcVar = this.Y;
-        if (mgcVar.O) {
-            return super.n0(i, yj2Var, ch9Var);
+    @Override // c5a
+    public final void a(String str) {
+        afb afbVar = this.f.w;
+        zeb zebVar = afbVar.T;
+        int i = afbVar.c;
+        if (afbVar.O != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(afbVar.O, true);
+            afbVar.O = 0;
         }
-        int i3 = 0;
-        if (mgcVar.M != null) {
-            return 0;
+        if (afbVar.P != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(afbVar.P, true);
+            afbVar.P = 0;
         }
-        if (mgcVar.N) {
-            while (true) {
-                i2 = 1;
-                if (i3 >= r()) {
-                    break;
-                }
-                cgc cgcVar = mgcVar.n;
-                View q = q(i3);
-                cgcVar.getClass();
-                int T = RecyclerView.T(q);
-                if (T < 1) {
-                    i2 = T;
-                    break;
-                }
-                i3++;
-            }
-            if (i2 == 0 && (m = mgcVar.r.m(i2)) != null && m.getTop() - i > bm.M(58.0f)) {
-                i = m.getTop() - bm.M(58.0f);
-            }
+        if (TextUtils.isEmpty(str)) {
+            afbVar.S = null;
+            afbVar.G.clear();
+            afbVar.J.clear();
+            afbVar.F.clear();
+            afbVar.e.b(false);
+            afbVar.f();
+        } else {
+            afbVar.S = str.toLowerCase();
         }
-        return super.n0(i, yj2Var, ch9Var);
-    }
-
-    @Override // bc5, ob6, qg9
-    public final boolean x0() {
-        return false;
+        bm.r(zebVar);
+        bm.g3(zebVar, 300L);
     }
 }

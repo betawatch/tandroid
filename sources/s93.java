@@ -7,9 +7,9 @@ import java.io.File;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class s93 extends dqb implements tv4 {
+public final class s93 extends fqb implements vv4 {
     public final /* synthetic */ byte a;
     public boolean b;
     public final /* synthetic */ Object c;
@@ -27,20 +27,20 @@ public final class s93 extends dqb implements tv4 {
         Object obj = this.c;
         switch (b) {
             case 0:
-                return new s93((zsa) obj, qz2Var, (byte) 0);
+                return new s93((bta) obj, qz2Var, (byte) 0);
             default:
                 return new s93((fb3) obj, qz2Var, (byte) 1);
         }
     }
 
-    @Override // tv4
+    @Override // vv4
     public final Object invoke(Object obj) {
         byte b = this.a;
-        ojc ojcVar = ojc.a;
+        qjc qjcVar = qjc.a;
         qz2 qz2Var = (qz2) obj;
         switch (b) {
         }
-        return ((s93) create(qz2Var)).invokeSuspend(ojcVar);
+        return ((s93) create(qz2Var)).invokeSuspend(qjcVar);
     }
 
     @Override // yg0
@@ -51,20 +51,20 @@ public final class s93 extends dqb implements tv4 {
         switch (b) {
             case 0:
                 boolean z = this.b;
-                ojc ojcVar = ojc.a;
+                qjc qjcVar = qjc.a;
                 if (z) {
                     if (z) {
-                        c9f.b(obj);
-                        return ojcVar;
+                        e9f.b(obj);
+                        return qjcVar;
                     }
-                    trb.b("call to 'resume' before 'invoke' with coroutine");
+                    vrb.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                c9f.b(obj);
-                zsa zsaVar = (zsa) obj2;
+                e9f.b(obj);
+                bta btaVar = (bta) obj2;
                 this.b = true;
-                SharedPreferences.Editor edit = ((SharedPreferences) zsaVar.e.getValue()).edit();
-                LinkedHashSet linkedHashSet = zsaVar.f;
+                SharedPreferences.Editor edit = ((SharedPreferences) btaVar.e.getValue()).edit();
+                LinkedHashSet linkedHashSet = btaVar.f;
                 if (linkedHashSet == null) {
                     edit.clear();
                 } else {
@@ -77,11 +77,11 @@ public final class s93 extends dqb implements tv4 {
                     wu3.d("Unable to delete migrated keys from SharedPreferences.");
                     return null;
                 }
-                if (((SharedPreferences) zsaVar.e.getValue()).getAll().isEmpty()) {
-                    Context context = zsaVar.c;
-                    String str = zsaVar.d;
+                if (((SharedPreferences) btaVar.e.getValue()).getAll().isEmpty()) {
+                    Context context = btaVar.c;
+                    String str = btaVar.d;
                     if (Build.VERSION.SDK_INT >= 24) {
-                        xsa.a(context, str);
+                        zsa.a(context, str);
                     } else {
                         File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str.concat(".xml"));
                         File file2 = new File(file.getPath() + ".bak");
@@ -92,23 +92,23 @@ public final class s93 extends dqb implements tv4 {
                 if (linkedHashSet != null) {
                     linkedHashSet.clear();
                 }
-                if (ojcVar == m03Var) {
+                if (qjcVar == m03Var) {
                     return m03Var;
                 }
-                return ojcVar;
+                return qjcVar;
             default:
                 boolean z2 = this.b;
                 if (!z2) {
-                    c9f.b(obj);
+                    e9f.b(obj);
                     this.b = true;
                     Object invoke = ((fb3) obj2).invoke(this);
                     return invoke == m03Var ? m03Var : invoke;
                 }
                 if (z2) {
-                    c9f.b(obj);
+                    e9f.b(obj);
                     return obj;
                 }
-                trb.b("call to 'resume' before 'invoke' with coroutine");
+                vrb.b("call to 'resume' before 'invoke' with coroutine");
                 return null;
         }
     }

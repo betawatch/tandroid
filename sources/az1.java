@@ -16,7 +16,7 @@ import java.util.HashMap;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class az1 extends d02 {
     public boolean h2;
@@ -26,8 +26,8 @@ public final class az1 extends d02 {
     public final /* synthetic */ ChatActivityEnterView l2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public az1(ChatActivityEnterView chatActivityEnterView, Context context, ayb aybVar) {
-        super(chatActivityEnterView, context, aybVar);
+    public az1(ChatActivityEnterView chatActivityEnterView, Context context, cyb cybVar) {
+        super(chatActivityEnterView, context, cybVar);
         this.l2 = chatActivityEnterView;
         this.h2 = true;
     }
@@ -110,7 +110,7 @@ public final class az1 extends d02 {
                     Paint paint = qq3Var.q;
                     LinearGradient linearGradient3 = qq3Var.t;
                     Paint paint2 = qq3Var.p;
-                    i5b i5bVar = qq3Var.c;
+                    k5b k5bVar = qq3Var.c;
                     int i5 = i;
                     if (qq3Var.I) {
                         i2 = width2;
@@ -142,7 +142,7 @@ public final class az1 extends d02 {
                         qq3Var.e(linearGradient3, d3, Math.max(d3 + 1.0f, qq3Var.d(uptimeMillis - 0.12f)));
                         f2 = M2;
                         float f10 = uptimeMillis - (qq3Var.a / 1000.0f);
-                        paint.setAlpha(f10 <= 0.0f ? sv7.d4 : (int) (Math.max(0.0f, 1.0f - (f10 / 0.18f)) * 255.0f));
+                        paint.setAlpha(f10 <= 0.0f ? uv7.d4 : (int) (Math.max(0.0f, 1.0f - (f10 / 0.18f)) * 255.0f));
                     } else {
                         f = M;
                         f2 = M2;
@@ -165,7 +165,7 @@ public final class az1 extends d02 {
                     canvas.restore();
                     canvas.restoreToCount(i5);
                     az1Var.getLocationInWindow(iArr);
-                    qq3Var.z = qq3Var.y - ((dt8.B(az1Var) ? az1Var.getOffsetY() : 0.0f) + ((az1Var.getTotalPaddingTop() + iArr[1]) - az1Var.getScrollY()));
+                    qq3Var.z = qq3Var.y - ((ft8.B(az1Var) ? az1Var.getOffsetY() : 0.0f) + ((az1Var.getTotalPaddingTop() + iArr[1]) - az1Var.getScrollY()));
                     canvas.save();
                     canvas.translate(totalPaddingLeft, offsetY + qq3Var.z);
                     if (qq3Var.h != null) {
@@ -196,10 +196,10 @@ public final class az1 extends d02 {
                                 }
                                 qq3Var.m = i3 + 1;
                                 if (!qq3Var.C) {
-                                    i5bVar.h(fArr[i6], fArr[i6 + 1], ((i5bVar.d() * 34.0f) + 10.0f) * f15, (-((i5bVar.d() * 20.0f) + 6.0f)) * f15, Math.min(max, (i5bVar.d() * 0.3f) + 0.26f), 0.0f);
-                                } else if (i5bVar.d() >= 0.45f) {
+                                    k5bVar.h(fArr[i6], fArr[i6 + 1], ((k5bVar.d() * 34.0f) + 10.0f) * f15, (-((k5bVar.d() * 20.0f) + 6.0f)) * f15, Math.min(max, (k5bVar.d() * 0.3f) + 0.26f), 0.0f);
+                                } else if (k5bVar.d() >= 0.45f) {
                                     float[] fArr2 = qq3Var.i;
-                                    i5bVar.h(fArr2[i6], fArr2[i6 + 1], ((i5bVar.d() * 60.0f) + 26.0f) * f15, (-((i5bVar.d() * 44.0f) + 10.0f)) * f15, Math.min(max, (i5bVar.d() * 0.14f) + 0.12f), 0.0f);
+                                    k5bVar.h(fArr2[i6], fArr2[i6 + 1], ((k5bVar.d() * 60.0f) + 26.0f) * f15, (-((k5bVar.d() * 44.0f) + 10.0f)) * f15, Math.min(max, (k5bVar.d() * 0.14f) + 0.12f), 0.0f);
                                 }
                             }
                             while (true) {
@@ -218,10 +218,10 @@ public final class az1 extends d02 {
                                 qq3Var.n = i4 + 1;
                                 float scrollY = az1Var.getScrollY();
                                 if (qq3Var.j[i8] >= scrollY - bm.M(2.0f) && qq3Var.j[i8] <= scrollY + qq3Var.x + bm.M(2.0f)) {
-                                    i5bVar.i((((i5bVar.d() * 16.0f) + 6.0f) * f15) + f16, ((i5bVar.d() - 0.5f) * 14.0f * f15) + f17, f16, f17, Math.min(max, (i5bVar.d() * 0.08f) + qq3Var.F + 0.04f));
+                                    k5bVar.i((((k5bVar.d() * 16.0f) + 6.0f) * f15) + f16, ((k5bVar.d() - 0.5f) * 14.0f * f15) + f17, f16, f17, Math.min(max, (k5bVar.d() * 0.08f) + qq3Var.F + 0.04f));
                                 }
                             }
-                            i5bVar.b(canvas, f3);
+                            k5bVar.b(canvas, f3);
                             canvas.restore();
                             f5 = uptimeMillis * 1000.0f;
                             f6 = qq3Var.a;
@@ -248,7 +248,7 @@ public final class az1 extends d02 {
                         if (i4 < qq3Var.l) {
                         }
                     }
-                    i5bVar.b(canvas, f3);
+                    k5bVar.b(canvas, f3);
                     canvas.restore();
                     f5 = uptimeMillis * 1000.0f;
                     f6 = qq3Var.a;
@@ -306,17 +306,17 @@ public final class az1 extends d02 {
                         String htmlText = primaryClip.getItemAt(0).getHtmlText();
                         if (!TextUtils.isEmpty(htmlText)) {
                             HashMap hashMap = new HashMap();
-                            ArrayList z = rr9.z(htmlText, hashMap);
+                            ArrayList z = tr9.z(htmlText, hashMap);
                             if (!z.isEmpty()) {
-                                if (ps9.d(z, hashMap)) {
-                                    mj7.s1(chatActivityEnterView.R);
+                                if (rs9.d(z, hashMap)) {
+                                    oj7.s1(chatActivityEnterView.R);
                                     boolean z2 = o21.a;
                                     int max = Math.max(0, chatActivityEnterView.F0.getSelectionStart());
                                     int min = Math.min(chatActivityEnterView.F0.getText().length(), chatActivityEnterView.F0.getSelectionEnd());
                                     chatActivityEnterView.q1(chatActivityEnterView.F0.getText().subSequence(0, Math.min(max, min)), chatActivityEnterView.F0.getText().subSequence(Math.max(max, min), chatActivityEnterView.F0.getText().length()), htmlText);
                                     return true;
                                 }
-                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ps9.f(z, false));
+                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(rs9.f(z, false));
                                 ry3.m(spannableStringBuilder, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
                                 bn[] bnVarArr = (bn[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), bn.class);
                                 if (bnVarArr != null) {
@@ -326,14 +326,14 @@ public final class az1 extends d02 {
                                 }
                                 int max2 = Math.max(0, chatActivityEnterView.F0.getSelectionStart());
                                 int min2 = Math.min(chatActivityEnterView.F0.getText().length(), chatActivityEnterView.F0.getSelectionEnd());
-                                ta9[] ta9VarArr = (ta9[]) chatActivityEnterView.F0.getText().getSpans(max2, min2, ta9.class);
-                                if (ta9VarArr == null || ta9VarArr.length <= 0) {
-                                    ua9.c(spannableStringBuilder);
+                                va9[] va9VarArr = (va9[]) chatActivityEnterView.F0.getText().getSpans(max2, min2, va9.class);
+                                if (va9VarArr == null || va9VarArr.length <= 0) {
+                                    wa9.c(spannableStringBuilder);
                                 } else {
-                                    ta9[] ta9VarArr2 = (ta9[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), ta9.class);
-                                    for (int i3 = 0; i3 < ta9VarArr2.length; i3++) {
-                                        spannableStringBuilder.removeSpan(ta9VarArr2[i3]);
-                                        spannableStringBuilder.removeSpan(ta9VarArr2[i3].a);
+                                    va9[] va9VarArr2 = (va9[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), va9.class);
+                                    for (int i3 = 0; i3 < va9VarArr2.length; i3++) {
+                                        spannableStringBuilder.removeSpan(va9VarArr2[i3]);
+                                        spannableStringBuilder.removeSpan(va9VarArr2[i3].a);
                                     }
                                 }
                                 az1 az1Var = chatActivityEnterView.F0;
@@ -356,7 +356,7 @@ public final class az1 extends d02 {
         ChatActivityEnterView chatActivityEnterView = this.l2;
         if (!chatActivityEnterView.A()) {
             if (motionEvent.getAction() == 0 && chatActivityEnterView.O3 != null) {
-                gzb.l(this, 36, eyb.gg, chatActivityEnterView.K4);
+                izb.l(this, 36, gyb.gg, chatActivityEnterView.K4);
                 chatActivityEnterView.O3.O0();
             }
             return super.onTouchEvent(motionEvent);
@@ -371,7 +371,7 @@ public final class az1 extends d02 {
             }
         } else if (this.k2) {
             if (chatActivityEnterView.O3 != null) {
-                gzb.l(this, 36, eyb.gg, chatActivityEnterView.K4);
+                izb.l(this, 36, gyb.gg, chatActivityEnterView.K4);
                 chatActivityEnterView.O3.O0();
             }
             az1 az1Var = chatActivityEnterView.F0;

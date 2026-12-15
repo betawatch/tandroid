@@ -1,31 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class pv8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uv8 b;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class pv8 {
+    public static final pv8 a;
+    public static final pv8 b;
+    public static final pv8 c;
+    public static final /* synthetic */ pv8[] d;
 
-    public /* synthetic */ pv8(uv8 uv8Var, byte b) {
-        this.a = b;
-        this.b = uv8Var;
+    static {
+        pv8 pv8Var = new pv8("DEFAULT", 0);
+        a = pv8Var;
+        pv8 pv8Var2 = new pv8("VERY_LOW", 1);
+        b = pv8Var2;
+        pv8 pv8Var3 = new pv8("HIGHEST", 2);
+        c = pv8Var3;
+        d = new pv8[]{pv8Var, pv8Var2, pv8Var3};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uv8 uv8Var = this.b;
-        switch (b) {
-            case 0:
-                om2 om2Var = uv8Var.h;
-                if (om2Var != null) {
-                    om2Var.close();
-                    break;
-                }
-                break;
-            default:
-                uv8Var.a();
-                break;
-        }
+    public static pv8 valueOf(String str) {
+        return (pv8) Enum.valueOf(pv8.class, str);
+    }
+
+    public static pv8[] values() {
+        return (pv8[]) d.clone();
     }
 }

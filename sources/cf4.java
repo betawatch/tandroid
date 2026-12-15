@@ -2,7 +2,7 @@
 
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class cf4 implements Runnable {
     public final /* synthetic */ byte a;
@@ -37,16 +37,16 @@ public final /* synthetic */ class cf4 implements Runnable {
                 if (z) {
                     int i = hf4Var.b1;
                     if (i == 50331648) {
-                        xbb.c(hf4Var.R).g(a.f(), 3, 1);
+                        zbb.c(hf4Var.R).g(a.f(), 3, 1);
                     } else if (i == 33554432) {
-                        xbb.c(hf4Var.R).g(a.f(), 2, 1);
+                        zbb.c(hf4Var.R).g(a.f(), 2, 1);
                     } else if (i == 16777216) {
-                        xbb.c(hf4Var.R).g(a.f(), 4, 1);
+                        zbb.c(hf4Var.R).g(a.f(), 4, 1);
                     } else if (i == 67108864) {
                         if (str == null || !(str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
-                            xbb.c(hf4Var.R).g(a.f(), 5, 1);
+                            zbb.c(hf4Var.R).g(a.f(), 5, 1);
                         } else {
-                            xbb.c(hf4Var.R).g(a.f(), 7, 1);
+                            zbb.c(hf4Var.R).g(a.f(), 7, 1);
                         }
                     }
                 }

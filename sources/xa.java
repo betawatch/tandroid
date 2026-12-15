@@ -2,23 +2,23 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xa implements vd, xmc {
+public final /* synthetic */ class xa implements vd, anc {
     public final /* synthetic */ ib a;
 
     public /* synthetic */ xa(ib ibVar) {
         this.a = ibVar;
     }
 
-    @Override // xmc
+    @Override // anc
     public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         ut utVar;
-        iic iicVar = (iic) obj;
-        boolean J = iicVar.J(ab.class);
+        kic kicVar = (kic) obj;
+        boolean J = kicVar.J(ab.class);
         ib ibVar = this.a;
         if (J) {
-            String charSequence = iicVar.m.toString();
+            String charSequence = kicVar.m.toString();
             rd rdVar = ibVar.M;
             if (rdVar != null) {
                 rdVar.a(charSequence);
@@ -26,11 +26,11 @@ public final /* synthetic */ class xa implements vd, xmc {
             }
             return;
         }
-        if (!iicVar.J(eb.class) || (utVar = ibVar.O) == null) {
+        if (!kicVar.J(eb.class) || (utVar = ibVar.O) == null) {
             return;
         }
         try {
-            utVar.a(ib.a((bb7) iicVar.I));
+            utVar.a(ib.a((db7) kicVar.I));
         } catch (Exception e) {
             cg4.g(e, true);
         }

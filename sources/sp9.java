@@ -1,98 +1,131 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class sp9 extends Drawable {
-    public final Context a;
-    public final Drawable b;
-    public Drawable c;
-    public int d;
-    public int e;
-    public Drawable f;
-    public boolean g;
+public final class sp9 extends ImageView implements zxb {
+    public final int a;
+    public int b;
+    public boolean c;
+    public boolean d;
+    public byte e;
+    public int f;
+    public final cyb h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    public sp9(Context context, int i) {
-        Drawable e = o40.e(context, i);
-        this.d = eyb.X5;
-        this.g = true;
-        this.a = context;
-        this.b = e;
+    public sp9(int i, cyb cybVar, Context context) {
+        super(context);
+        this.e = (byte) 20;
+        this.f = gyb.X5;
+        this.n = true;
+        this.s = true;
+        this.b = i;
+        this.a = i;
+        this.h = cybVar;
+        if (i != 0) {
+            setImageResource(i);
+        }
+        setScaleType(ImageView.ScaleType.CENTER);
+        v9f.a(this);
+        updateColors();
     }
 
-    public final void a(boolean z) {
-        if (this.g == z) {
+    public final void a() {
+        e(this.a);
+    }
+
+    @Override // zxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(gyb.xi));
+        hashSet.add(Integer.valueOf(gyb.A6));
+        hashSet.add(Integer.valueOf(gyb.c6));
+        hashSet.add(Integer.valueOf(this.f));
+    }
+
+    public final void b() {
+        if (this.s) {
+            this.s = false;
+            updateColors();
+        }
+    }
+
+    public final void c(int i) {
+        if (this.f == i) {
             return;
         }
-        this.g = z;
-        invalidateSelf();
+        this.f = i;
+        updateColors();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int centerX = bounds.centerX();
-        int centerY = bounds.centerY();
-        Drawable drawable = this.b;
-        drawable.setBounds(ds1.A(2, centerX, drawable), ds1.z(2, centerY, drawable), ds1.x(2, centerX, drawable), ds1.m(2, centerY, drawable));
-        drawable.draw(canvas);
-        if (this.g) {
-            int M = bm.M(9.0f) + centerX;
-            int M2 = bm.M(9.0f) + centerY;
-            int v0 = eyb.v0(null, this.d, false);
-            Drawable drawable2 = this.c;
-            Context context = this.a;
-            if (drawable2 == null) {
-                Drawable e = o40.e(context, R.drawable.star_premium_cutout);
-                this.c = e;
-                this.e = v0;
-                e.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            }
-            if (v0 != this.e) {
-                Drawable drawable3 = this.c;
-                this.e = v0;
-                drawable3.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            }
-            if (this.f == null) {
-                this.f = o40.e(context, R.drawable.star_premium);
-            }
-            this.c.setBounds(M - bm.M(9.0f), M2 - bm.M(9.0f), bm.M(9.0f) + M, bm.M(9.0f) + M2);
-            this.c.draw(canvas);
-            this.f.setBounds(M - bm.M(9.0f), M2 - bm.M(9.0f), bm.M(9.0f) + M, bm.M(9.0f) + M2);
-            this.f.draw(canvas);
+    public final void d() {
+        this.c = true;
+        up9 up9Var = new up9(getContext(), this.b);
+        up9Var.d = this.f;
+        up9Var.a(this.d);
+        setImageDrawable(up9Var);
+    }
+
+    public final void e(int i) {
+        if (this.b == i) {
+            return;
+        }
+        this.b = i;
+        if (!this.c) {
+            bm.O3(this, i);
+            return;
+        }
+        up9 up9Var = new up9(getContext(), i);
+        up9Var.d = this.f;
+        up9Var.a(this.d);
+        bm.P3(this, up9Var);
+    }
+
+    @Override // android.view.View
+    public void setEnabled(boolean z) {
+        if (this.n == z) {
+            return;
+        }
+        setClickable(z);
+        ViewPropertyAnimator animate = animate();
+        this.n = z;
+        animate.alpha(z ? 1.0f : 0.5f).setDuration(320L).setInterpolator(f73.h).start();
+    }
+
+    public void setPremiumLocked(boolean z) {
+        this.d = z;
+        if (getDrawable() instanceof up9) {
+            ((up9) getDrawable()).a(z);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return Math.max(bm.M(38.0f), this.b.getIntrinsicHeight());
+    @Override // android.widget.ImageView, android.view.View
+    public void setSelected(boolean z) {
+        if (this.r == z) {
+            return;
+        }
+        this.r = z;
+        updateColors();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return Math.max(bm.M(38.0f), this.b.getIntrinsicWidth());
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return this.b.getOpacity();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
+    @Override // zxb
+    public final void updateColors() {
+        boolean z = this.r;
+        cyb cybVar = this.h;
+        if (!z) {
+            setBackground(gyb.W(gyb.u0(this.f, cybVar), gyb.u0(gyb.c6, cybVar), bm.M(this.e), bm.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(gyb.u0(gyb.A6, cybVar), PorterDuff.Mode.SRC_IN));
+        } else {
+            int v0 = gyb.v0(null, this.s ? gyb.xi : gyb.A6, false);
+            setBackground(gyb.W(gyb.s(gyb.u0(this.f, cybVar), gyb.p1(0.1f, v0)), gyb.p1(0.1f, v0), bm.M(this.e), bm.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+        }
     }
 }

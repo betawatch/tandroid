@@ -1,30 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class a64 implements y1a {
-    @Override // y1a
+public final class a64 implements a2a {
+    @Override // a2a
     public final int a() {
         return 0;
     }
 
-    @Override // y1a
+    @Override // a2a
     public final boolean j() {
         return true;
     }
 
-    @Override // y1a
+    @Override // a2a
     public final int o(long j) {
         return 0;
     }
 
-    @Override // y1a
+    @Override // a2a
     public final int t(rq4 rq4Var, nc3 nc3Var, int i) {
         nc3Var.setFlags(4);
         return -4;
     }
 
-    @Override // y1a
+    @Override // a2a
     public final void b() {
     }
 }

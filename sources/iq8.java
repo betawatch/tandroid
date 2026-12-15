@@ -1,29 +1,49 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iq8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rq8 b;
+public abstract class iq8 extends Drawable {
+    public final zv9 a;
+    public int b;
+    public int c = uv7.d4;
 
-    public /* synthetic */ iq8(rq8 rq8Var, byte b) {
-        this.a = b;
-        this.b = rq8Var;
+    public iq8(cyb cybVar) {
+        int u0 = gyb.u0(gyb.c6, cybVar);
+        this.b = u0;
+        this.a = gyb.V(u0, 0, 0);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        rq8 rq8Var = this.b;
-        switch (b) {
-            case 0:
-                rq8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                rq8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    public abstract void a(int i);
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.c;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.a.setBounds(rect);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            a(i);
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

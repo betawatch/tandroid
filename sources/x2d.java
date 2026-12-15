@@ -2,39 +2,34 @@
 
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class x2d implements Runnable {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a;
     public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ zmc c;
-    public final /* synthetic */ String d;
+    public final /* synthetic */ vmc c;
 
-    public /* synthetic */ x2d(WalletEngine2 walletEngine2, zmc zmcVar, String str) {
+    public /* synthetic */ x2d(WalletEngine2 walletEngine2, vmc vmcVar, byte b) {
+        this.a = b;
         this.b = walletEngine2;
-        this.c = zmcVar;
-        this.d = str;
+        this.c = vmcVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        String str = this.d;
-        zmc zmcVar = this.c;
+        vmc vmcVar = this.c;
         WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, zmcVar);
+                walletEngine2.lambda$emulateRotateKey$33(vmcVar);
+                break;
+            case 1:
+                walletEngine2.lambda$prepareSendNFT$27(vmcVar);
                 break;
             default:
-                walletEngine2.lambda$previewSignMessage$10(zmcVar, str);
+                walletEngine2.lambda$balance$17(vmcVar);
                 break;
         }
-    }
-
-    public /* synthetic */ x2d(WalletEngine2 walletEngine2, String str, zmc zmcVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = zmcVar;
     }
 }

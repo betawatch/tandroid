@@ -4,7 +4,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class p62 implements fw2 {
     public final /* synthetic */ byte a;
@@ -28,13 +28,13 @@ public final /* synthetic */ class p62 implements fw2 {
                 ArrayList arrayList = (ArrayList) obj2;
                 View view = (View) obj;
                 boolean z3 = ChatAttachAlertPhotoLayout.W1;
-                if (view instanceof ug8) {
-                    ug8 ug8Var = (ug8) view;
-                    uu6 photoEntry = ug8Var.getPhotoEntry();
+                if (view instanceof wg8) {
+                    wg8 wg8Var = (wg8) view;
+                    wu6 photoEntry = wg8Var.getPhotoEntry();
                     if (photoEntry != null && arrayList.contains(Integer.valueOf(photoEntry.C)) && z2) {
                         z = true;
                     }
-                    ug8Var.setHasSpoiler(z);
+                    wg8Var.setHasSpoiler(z);
                     break;
                 }
                 break;
@@ -42,13 +42,13 @@ public final /* synthetic */ class p62 implements fw2 {
                 ArrayList arrayList2 = (ArrayList) obj2;
                 View view2 = (View) obj;
                 boolean z4 = ChatAttachAlertPhotoLayout.W1;
-                if (view2 instanceof ug8) {
-                    ug8 ug8Var2 = (ug8) view2;
-                    uu6 photoEntry2 = ug8Var2.getPhotoEntry();
+                if (view2 instanceof wg8) {
+                    wg8 wg8Var2 = (wg8) view2;
+                    wu6 photoEntry2 = wg8Var2.getPhotoEntry();
                     if (photoEntry2 != null && arrayList2.contains(Integer.valueOf(photoEntry2.C)) && z2) {
                         z = true;
                     }
-                    ug8Var2.setHighQuality(z);
+                    wg8Var2.setHighQuality(z);
                     break;
                 }
                 break;

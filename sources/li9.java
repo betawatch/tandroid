@@ -1,59 +1,57 @@
 // default package
 
-import java.util.Map;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class li9 extends lv5 {
-    public final transient dv5 d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
+public final class li9 extends bv5 {
+    public static final li9 e = new li9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public li9(dv5 dv5Var, Object[] objArr, int i, int i2) {
-        this.d = dv5Var;
-        this.e = objArr;
-        this.f = i;
-        this.h = i2;
+    public li9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
-    @Override // tu5, java.util.AbstractCollection, java.util.Collection
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.d.get(key))) {
-                return true;
-            }
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        o7f.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // bv5, vu5
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override // vu5
+    public final Object[] j() {
+        return this.c;
+    }
+
+    @Override // vu5
+    public final int k() {
+        return this.d;
+    }
+
+    @Override // vu5
+    public final int l() {
+        return 0;
+    }
+
+    @Override // vu5
+    public final boolean m() {
         return false;
     }
 
-    @Override // tu5
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
-    }
-
-    @Override // tu5
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final dkc iterator() {
-        return h().listIterator(0);
-    }
-
-    @Override // lv5
-    public final zu5 r() {
-        return new ki9(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.h;
+        return this.d;
     }
 }

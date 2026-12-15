@@ -1,11 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class l0a extends dt6 {
-    @Override // dt6, kt6
-    public final rc3 M(gt6 gt6Var, is4 is4Var, is4 is4Var2, boolean z) {
-        rc3 M = super.M(gt6Var, is4Var, is4Var2, z);
-        return M.d == 1 ? new rc3(gt6Var.a, is4Var, is4Var2, 3, 0) : M;
-    }
+public interface l0a {
+    void onRejoinRequested();
+
+    void onStreamChannels(ArrayList arrayList);
 }

@@ -4,16 +4,16 @@ import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.SQLite.SQLitePreparedStatement;
 import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class yt3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ am7 b;
+    public final /* synthetic */ cm7 b;
     public final /* synthetic */ zt3 c;
 
-    public /* synthetic */ yt3(am7 am7Var, zt3 zt3Var, byte b) {
+    public /* synthetic */ yt3(cm7 cm7Var, zt3 zt3Var, byte b) {
         this.a = b;
-        this.b = am7Var;
+        this.b = cm7Var;
         this.c = zt3Var;
     }
 
@@ -25,12 +25,12 @@ public final /* synthetic */ class yt3 implements Runnable {
         int i = 0;
         SQLitePreparedStatement sQLitePreparedStatement = null;
         zt3 zt3Var = this.c;
-        am7 am7Var = this.b;
+        cm7 cm7Var = this.b;
         switch (b) {
             case 0:
                 try {
                     try {
-                        sQLiteDatabase2 = am7Var.b;
+                        sQLiteDatabase2 = cm7Var.b;
                     } catch (Exception e) {
                         cg4.g(e, true);
                         if (sQLitePreparedStatement == null) {
@@ -69,7 +69,7 @@ public final /* synthetic */ class yt3 implements Runnable {
             default:
                 try {
                     try {
-                        sQLiteDatabase = am7Var.b;
+                        sQLiteDatabase = cm7Var.b;
                     } catch (Exception e2) {
                         cg4.g(e2, true);
                         if (sQLitePreparedStatement == null) {

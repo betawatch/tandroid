@@ -1,17 +1,10 @@
 // default package
 
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class x5e {
-    public static final r5e a;
-    public static final r5e b;
-
-    static {
-        r5e r5eVar = null;
-        try {
-            r5eVar = (r5e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = r5eVar;
-        b = new r5e();
+    public static final w36 a(w36 w36Var) {
+        w36Var.getClass();
+        return w36Var.d().c() ? w36Var : new ly7(w36Var);
     }
 }

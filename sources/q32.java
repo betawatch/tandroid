@@ -6,24 +6,24 @@ import android.graphics.Paint;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public class q32 extends View implements xxb {
-    public final tva a;
+public class q32 extends View implements zxb {
+    public final vva a;
     public final Paint b;
     public float c;
-    public nza d;
-    public final ayb e;
+    public pza d;
+    public final cyb e;
 
-    public q32(Context context, ayb aybVar) {
+    public q32(Context context, cyb cybVar) {
         super(context);
-        tva tvaVar = new tva(new p32((byte) 0), new p32((byte) 1));
-        tvaVar.c = 100.0f;
-        this.a = tvaVar;
+        vva vvaVar = new vva(new p32((byte) 0), new p32((byte) 1));
+        vvaVar.c = 100.0f;
+        this.a = vvaVar;
         Paint paint = new Paint(1);
         this.b = paint;
-        this.e = aybVar;
-        paint.setColor(eyb.u0(eyb.xi, aybVar));
+        this.e = cybVar;
+        paint.setColor(gyb.u0(gyb.xi, cybVar));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(bm.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -43,12 +43,12 @@ public class q32 extends View implements xxb {
     @Override // android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        nza nzaVar = new nza(this, this.a);
-        oza ozaVar = new oza();
-        ozaVar.b(400.0f);
-        ozaVar.a(1.0f);
-        nzaVar.m = ozaVar;
-        this.d = nzaVar;
+        pza pzaVar = new pza(this, this.a);
+        qza qzaVar = new qza();
+        qzaVar.b(400.0f);
+        qzaVar.a(1.0f);
+        pzaVar.m = qzaVar;
+        this.d = pzaVar;
     }
 
     @Override // android.view.View
@@ -64,26 +64,26 @@ public class q32 extends View implements xxb {
     }
 
     public void setLoadProgressAnimated(float f) {
-        nza nzaVar = this.d;
-        if (nzaVar == null) {
+        pza pzaVar = this.d;
+        if (pzaVar == null) {
             setLoadProgress(f);
             return;
         }
-        nzaVar.m.i = f * 100.0f;
-        nzaVar.h();
+        pzaVar.m.i = f * 100.0f;
+        pzaVar.h();
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         try {
-            this.b.setColor(eyb.u0(eyb.xi, this.e));
+            this.b.setColor(gyb.u0(gyb.xi, this.e));
             invalidate();
         } catch (Exception e) {
             cg4.g(e, true);
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class zj0 extends h4c {
+public final class zj0 extends j4c {
     public final int c;
     public final int d;
 
-    public zj0(h4c h4cVar, int i, int i2) {
-        super(h4cVar);
+    public zj0(j4c j4cVar, int i, int i2) {
+        super(j4cVar);
         this.c = i;
         this.d = i2;
     }
 
-    @Override // h4c
+    @Override // j4c
     public final void a(al0 al0Var, byte[] bArr) {
         int i = 0;
         while (true) {

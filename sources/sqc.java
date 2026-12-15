@@ -1,47 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class sqc {
-    public static final sqc d = new sqc(0, 0);
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final int b;
-    public final float c;
+public final class sqc extends Exception {
+    public final is4 a;
 
-    static {
-        String str = pmc.a;
-        e = "0";
-        f = "1";
-        g = "3";
-    }
-
-    public sqc(float f2, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof sqc) {
-            sqc sqcVar = (sqc) obj;
-            if (this.a == sqcVar.a && this.b == sqcVar.b && this.c == sqcVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.c) + ((((sv7.t3 + this.a) * 31) + this.b) * 31);
-    }
-
-    public sqc(int i, int i2) {
-        this(1.0f, i, i2);
+    public sqc(Exception exc, is4 is4Var) {
+        super(exc);
+        this.a = is4Var;
     }
 }

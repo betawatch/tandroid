@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ua3 implements lq4 {
     public final /* synthetic */ byte a;
@@ -24,7 +24,7 @@ public final class ua3 implements lq4 {
         int i;
         Object g;
         byte b = this.a;
-        ojc ojcVar = ojc.a;
+        qjc qjcVar = qjc.a;
         m03 m03Var = m03.a;
         Object obj2 = this.b;
         switch (b) {
@@ -37,27 +37,27 @@ public final class ua3 implements lq4 {
                         Object obj3 = ta3Var.a;
                         i = ta3Var.b;
                         if (i != 0) {
-                            c9f.b(obj3);
+                            e9f.b(obj3);
                             lq4 lq4Var = (lq4) obj2;
-                            fab fabVar = (fab) obj;
-                            if (fabVar instanceof ce9) {
-                                throw ((ce9) fabVar).b;
+                            hab habVar = (hab) obj;
+                            if (habVar instanceof ee9) {
+                                throw ((ee9) habVar).b;
                             }
-                            if (fabVar instanceof f93) {
-                                Object obj4 = ((f93) fabVar).b;
+                            if (habVar instanceof f93) {
+                                Object obj4 = ((f93) habVar).b;
                                 ta3Var.b = 1;
-                                return lq4Var.c(obj4, ta3Var) == m03Var ? m03Var : ojcVar;
+                                return lq4Var.c(obj4, ta3Var) == m03Var ? m03Var : qjcVar;
                             }
-                            if (!(fabVar instanceof tl4 ? true : fabVar instanceof uic)) {
+                            if (!(habVar instanceof tl4 ? true : habVar instanceof wic)) {
                                 throw new ks2();
                             }
-                            trb.b("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
+                            vrb.b("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
                         } else {
                             if (i == 1) {
-                                c9f.b(obj3);
-                                return ojcVar;
+                                e9f.b(obj3);
+                                return qjcVar;
                             }
-                            trb.b("call to 'resume' before 'invoke' with coroutine");
+                            vrb.b("call to 'resume' before 'invoke' with coroutine");
                         }
                         return null;
                     }
@@ -70,18 +70,18 @@ public final class ua3 implements lq4 {
                 return null;
             case 1:
                 jb3 jb3Var = (jb3) obj2;
-                return ((jb3Var.h.Q() instanceof tl4) || (g = jb3Var.g(true, qz2Var)) != m03Var) ? ojcVar : g;
+                return ((jb3Var.h.Q() instanceof tl4) || (g = jb3Var.g(true, qz2Var)) != m03Var) ? qjcVar : g;
             default:
-                uia uiaVar = (uia) obj;
-                jta jtaVar = (jta) obj2;
-                uiaVar.getClass();
-                jtaVar.h = uiaVar;
-                if (jtaVar.j) {
-                    jtaVar.j = false;
-                    jtaVar.b();
+                wia wiaVar = (wia) obj;
+                lta ltaVar = (lta) obj2;
+                wiaVar.getClass();
+                ltaVar.h = wiaVar;
+                if (ltaVar.j) {
+                    ltaVar.j = false;
+                    ltaVar.b();
                 }
-                Object e = jtaVar.e(uiaVar.a.a, gta.a, qz2Var);
-                return e == m03Var ? e : ojcVar;
+                Object e = ltaVar.e(wiaVar.a.a, ita.a, qz2Var);
+                return e == m03Var ? e : qjcVar;
         }
     }
 }

@@ -1,27 +1,27 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
+import android.content.Context;
+import java.io.File;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
 public final class zx9 {
-    public static final zx9 a;
-    public static final zx9 b;
-    public static final /* synthetic */ zx9[] c;
+    public final Context a;
+    public final gx5 b;
+    public File c;
+    public by9 d;
+    public gy9 e;
+    public cy9 f;
+    public dy9 g;
+    public int h;
+    public boolean i = true;
+    public boolean j;
+    public xl4 k;
+    public pub l;
+    public c65 m;
 
-    static {
-        zx9 zx9Var = new zx9("FRONT", 0);
-        a = zx9Var;
-        zx9 zx9Var2 = new zx9("BACK", 1);
-        b = zx9Var2;
-        c = new zx9[]{zx9Var, zx9Var2};
-    }
-
-    public static zx9 valueOf(String str) {
-        return (zx9) Enum.valueOf(zx9.class, str);
-    }
-
-    public static zx9[] values() {
-        return (zx9[]) c.clone();
+    public zx9(Context context, gx5 gx5Var) {
+        this.a = context;
+        this.b = gx5Var;
     }
 }

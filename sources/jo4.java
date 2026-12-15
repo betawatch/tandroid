@@ -7,7 +7,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public abstract /* synthetic */ class jo4 {
     public static float A(float f, float f2, float f3, float f4) {
@@ -19,12 +19,12 @@ public abstract /* synthetic */ class jo4 {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public static void a(s06 s06Var, boolean z) {
-        ((View) s06Var).setVisibility(z ? 4 : 0);
+    public static void a(u06 u06Var, boolean z) {
+        ((View) u06Var).setVisibility(z ? 4 : 0);
     }
 
     public static int b(int i) {
-        int[] G = dt8.G(sv7.J1);
+        int[] G = ft8.G(uv7.J1);
         if (i < 0 || i >= G.length) {
             return 0;
         }
@@ -99,7 +99,7 @@ public abstract /* synthetic */ class jo4 {
                 return "Trip-Hop";
             case 29:
                 return "Vocal";
-            case sv7.S /* 30 */:
+            case uv7.S /* 30 */:
                 return "Jazz+Funk";
             case 31:
                 return "Fusion";
@@ -141,157 +141,157 @@ public abstract /* synthetic */ class jo4 {
                 return "Ethnic";
             case 50:
                 return "Gothic";
-            case sv7.n0 /* 51 */:
+            case uv7.n0 /* 51 */:
                 return "Darkwave";
-            case sv7.o0 /* 52 */:
+            case uv7.o0 /* 52 */:
                 return "Techno-Industrial";
-            case sv7.p0 /* 53 */:
+            case uv7.p0 /* 53 */:
                 return "Electronic";
-            case sv7.q0 /* 54 */:
+            case uv7.q0 /* 54 */:
                 return "Pop-Folk";
-            case sv7.r0 /* 55 */:
+            case uv7.r0 /* 55 */:
                 return "Eurodance";
             case 56:
                 return "Dream";
-            case sv7.t0 /* 57 */:
+            case uv7.t0 /* 57 */:
                 return "Southern Rock";
-            case sv7.u0 /* 58 */:
+            case uv7.u0 /* 58 */:
                 return "Comedy";
-            case sv7.v0 /* 59 */:
+            case uv7.v0 /* 59 */:
                 return "Cult";
-            case sv7.w0 /* 60 */:
+            case uv7.w0 /* 60 */:
                 return "Gangsta";
-            case sv7.x0 /* 61 */:
+            case uv7.x0 /* 61 */:
                 return "Top 40";
-            case sv7.y0 /* 62 */:
+            case uv7.y0 /* 62 */:
                 return "Christian Rap";
-            case sv7.z0 /* 63 */:
+            case uv7.z0 /* 63 */:
                 return "Pop/Funk";
             case 64:
                 return "Jungle";
             case 65:
                 return "Native American";
-            case sv7.C0 /* 66 */:
+            case uv7.C0 /* 66 */:
                 return "Cabaret";
-            case sv7.D0 /* 67 */:
+            case uv7.D0 /* 67 */:
                 return "New Wave";
-            case sv7.E0 /* 68 */:
+            case uv7.E0 /* 68 */:
                 return "Psychadelic";
-            case sv7.F0 /* 69 */:
+            case uv7.F0 /* 69 */:
                 return "Rave";
-            case sv7.G0 /* 70 */:
+            case uv7.G0 /* 70 */:
                 return "Showtunes";
-            case sv7.H0 /* 71 */:
+            case uv7.H0 /* 71 */:
                 return "Trailer";
-            case sv7.I0 /* 72 */:
+            case uv7.I0 /* 72 */:
                 return "Lo-Fi";
-            case sv7.J0 /* 73 */:
+            case uv7.J0 /* 73 */:
                 return "Tribal";
-            case sv7.K0 /* 74 */:
+            case uv7.K0 /* 74 */:
                 return "Acid Punk";
-            case sv7.L0 /* 75 */:
+            case uv7.L0 /* 75 */:
                 return "Acid Jazz";
-            case sv7.M0 /* 76 */:
+            case uv7.M0 /* 76 */:
                 return "Polka";
-            case sv7.N0 /* 77 */:
+            case uv7.N0 /* 77 */:
                 return "Retro";
-            case sv7.O0 /* 78 */:
+            case uv7.O0 /* 78 */:
                 return "Musical";
-            case sv7.P0 /* 79 */:
+            case uv7.P0 /* 79 */:
                 return "Rock & Roll";
             case 80:
                 return "Hard Rock";
-            case sv7.R0 /* 81 */:
+            case uv7.R0 /* 81 */:
                 return "Folk";
-            case sv7.S0 /* 82 */:
+            case uv7.S0 /* 82 */:
                 return "Folk-Rock";
-            case sv7.T0 /* 83 */:
+            case uv7.T0 /* 83 */:
                 return "National Folk";
-            case sv7.U0 /* 84 */:
+            case uv7.U0 /* 84 */:
                 return "Swing";
-            case sv7.V0 /* 85 */:
+            case uv7.V0 /* 85 */:
                 return "Fast Fusion";
-            case sv7.W0 /* 86 */:
+            case uv7.W0 /* 86 */:
                 return "Bebop";
-            case sv7.X0 /* 87 */:
+            case uv7.X0 /* 87 */:
                 return "Latin";
-            case sv7.Y0 /* 88 */:
+            case uv7.Y0 /* 88 */:
                 return "Revival";
-            case sv7.Z0 /* 89 */:
+            case uv7.Z0 /* 89 */:
                 return "Celtic";
-            case sv7.a1 /* 90 */:
+            case uv7.a1 /* 90 */:
                 return "Bluegrass";
-            case sv7.b1 /* 91 */:
+            case uv7.b1 /* 91 */:
                 return "Avantgarde";
-            case sv7.c1 /* 92 */:
+            case uv7.c1 /* 92 */:
                 return "Gothic Rock";
-            case sv7.d1 /* 93 */:
+            case uv7.d1 /* 93 */:
                 return "Progressive Rock";
-            case sv7.e1 /* 94 */:
+            case uv7.e1 /* 94 */:
                 return "Psychedelic Rock";
-            case sv7.f1 /* 95 */:
+            case uv7.f1 /* 95 */:
                 return "Symphonic Rock";
             case 96:
                 return "Slow Rock";
-            case sv7.h1 /* 97 */:
+            case uv7.h1 /* 97 */:
                 return "Big Band";
-            case sv7.i1 /* 98 */:
+            case uv7.i1 /* 98 */:
                 return "Chorus";
-            case sv7.j1 /* 99 */:
+            case uv7.j1 /* 99 */:
                 return "Easy Listening";
-            case sv7.k1 /* 100 */:
+            case uv7.k1 /* 100 */:
                 return "Acoustic";
             case 101:
                 return "Humour";
-            case sv7.m1 /* 102 */:
+            case uv7.m1 /* 102 */:
                 return "Speech";
-            case sv7.n1 /* 103 */:
+            case uv7.n1 /* 103 */:
                 return "Chanson";
-            case sv7.o1 /* 104 */:
+            case uv7.o1 /* 104 */:
                 return "Opera";
-            case sv7.p1 /* 105 */:
+            case uv7.p1 /* 105 */:
                 return "Chamber Music";
-            case sv7.q1 /* 106 */:
+            case uv7.q1 /* 106 */:
                 return "Sonata";
-            case sv7.r1 /* 107 */:
+            case uv7.r1 /* 107 */:
                 return "Symphony";
-            case sv7.s1 /* 108 */:
+            case uv7.s1 /* 108 */:
                 return "Booty Bass";
-            case sv7.t1 /* 109 */:
+            case uv7.t1 /* 109 */:
                 return "Primus";
-            case sv7.u1 /* 110 */:
+            case uv7.u1 /* 110 */:
                 return "Porn Groove";
-            case sv7.v1 /* 111 */:
+            case uv7.v1 /* 111 */:
                 return "Satire";
-            case sv7.w1 /* 112 */:
+            case uv7.w1 /* 112 */:
                 return "Slow Jam";
-            case sv7.x1 /* 113 */:
+            case uv7.x1 /* 113 */:
                 return "Club";
-            case sv7.y1 /* 114 */:
+            case uv7.y1 /* 114 */:
                 return "Tango";
-            case sv7.z1 /* 115 */:
+            case uv7.z1 /* 115 */:
                 return "Samba";
-            case sv7.A1 /* 116 */:
+            case uv7.A1 /* 116 */:
                 return "Folklore";
-            case sv7.B1 /* 117 */:
+            case uv7.B1 /* 117 */:
                 return "Ballad";
-            case sv7.C1 /* 118 */:
+            case uv7.C1 /* 118 */:
                 return "Power Ballad";
-            case sv7.D1 /* 119 */:
+            case uv7.D1 /* 119 */:
                 return "Rhythmic Soul";
-            case sv7.E1 /* 120 */:
+            case uv7.E1 /* 120 */:
                 return "Freestyle";
-            case sv7.F1 /* 121 */:
+            case uv7.F1 /* 121 */:
                 return "Duet";
-            case sv7.G1 /* 122 */:
+            case uv7.G1 /* 122 */:
                 return "Punk Rock";
             case 123:
                 return "Drum Solo";
-            case sv7.H1 /* 124 */:
+            case uv7.H1 /* 124 */:
                 return "A capella";
-            case sv7.I1 /* 125 */:
+            case uv7.I1 /* 125 */:
                 return "Euro-House";
-            case sv7.J1 /* 126 */:
+            case uv7.J1 /* 126 */:
                 return "Dance Hall";
             default:
                 throw null;
@@ -358,20 +358,20 @@ public abstract /* synthetic */ class jo4 {
         return sb;
     }
 
-    public static ArrayList s(uo6 uo6Var, long j) {
+    public static ArrayList s(wo6 wo6Var, long j) {
         ArrayList arrayList = new ArrayList();
-        uo6Var.k(j, arrayList);
+        wo6Var.k(j, arrayList);
         return arrayList;
     }
 
-    public static ArrayList t(bb7 bb7Var) {
+    public static ArrayList t(db7 db7Var) {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(bb7Var);
+        arrayList.add(db7Var);
         return arrayList;
     }
 
     public static void u(float f, int i, int i2, TextView textView, String str) {
-        textView.setText(ii6.M0(i, str));
+        textView.setText(ki6.M0(i, str));
         textView.setTextSize(i2, f);
     }
 

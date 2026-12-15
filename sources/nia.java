@@ -1,69 +1,37 @@
 // default package
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class nia {
-    public static final ji9 d;
-    public static final ji9 e;
-    public static final ji9 f;
-    public static final ji9 g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class nia extends vy0 {
+    public TLRPC.TL_authorization h1;
+    public SessionsActivity i1;
+    public jb9 j1;
 
-    static {
-        xu5 xu5Var = zu5.b;
-        ji9 ji9Var = ji9.e;
-        d = ji9Var;
-        e = zu5.u(40010);
-        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
-        d6f.a(7, objArr);
-        f = zu5.o(7, objArr);
-        g = ji9Var;
-        String str = pmc.a;
-        h = "0";
-        i = "1";
-        j = "2";
+    @Override // vy0, android.app.Dialog
+    public final void show() {
+        super.show();
+        this.j1.d();
     }
 
-    public nia(int i2) {
-        m7f.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", i2 != 0);
-        this.a = i2;
-        this.b = "";
-        this.c = Bundle.EMPTY;
+    public final void y0(String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        alertDialog$Builder.e(new CharSequence[]{ki6.M0(2131751726, null)}, new ii((Object) this, (Object) str, (byte) 11));
+        alertDialog$Builder.o();
     }
 
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(h, this.a);
-        bundle.putString(i, this.b);
-        bundle.putBundle(j, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof nia)) {
-            return false;
-        }
-        nia niaVar = (nia) obj;
-        return this.a == niaVar.a && TextUtils.equals(this.b, niaVar.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, Integer.valueOf(this.a));
-    }
-
-    public nia(String str, Bundle bundle) {
-        this.a = 0;
-        this.b = str;
-        bundle.getClass();
-        this.c = new Bundle(bundle);
+    public final void z0() {
+        TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
+        TLRPC.TL_authorization tL_authorization = this.h1;
+        changeauthorizationsettings.encrypted_requests_disabled = tL_authorization.encrypted_requests_disabled;
+        changeauthorizationsettings.call_requests_disabled = tL_authorization.call_requests_disabled;
+        changeauthorizationsettings.flags = 3;
+        changeauthorizationsettings.hash = tL_authorization.hash;
+        ConnectionsManager.getInstance(this.a).sendRequest(changeauthorizationsettings, new eh2((byte) 0));
     }
 }

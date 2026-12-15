@@ -1,18 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class bwa extends dqb implements hw4 {
-    @Override // yg0
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        return new bwa(2, qz2Var);
+public final class bwa extends rz2 {
+    public Object a;
+    public mq7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ ewa d;
+    public int e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bwa(ewa ewaVar, qz2 qz2Var) {
+        super(qz2Var);
+        this.d = ewaVar;
     }
 
-    @Override // hw4
-    public final Object invoke(Object obj, Object obj2) {
-        bwa bwaVar = (bwa) create((lq4) obj, (qz2) obj2);
-        ojc ojcVar = ojc.a;
-        bwaVar.invokeSuspend(ojcVar);
-        return ojcVar;
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.c(null, this);
     }
 }

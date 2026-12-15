@@ -4,12 +4,12 @@ import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class qn2 extends FrameLayout {
     public final ex a;
     public mn2 b;
-    public zmc c;
+    public cnc c;
     public float d;
     public boolean e;
     public ValueAnimator f;
@@ -19,12 +19,12 @@ public final class qn2 extends FrameLayout {
         ex exVar = new ex(this, activity);
         this.a = exVar;
         exVar.setAdapter(new on2(this, activity, po4Var, (byte) 0));
-        exVar.setLayoutManager(new ob6(0, false));
+        exVar.setLayoutManager(new qb6(0, false));
         exVar.setClipToPadding(false);
         exVar.setVisibility(8);
         exVar.setWillNotDraw(false);
         exVar.setOnItemClickListener(new u(this, (byte) 14));
-        addView(exVar, j3f.c(56.0f, -1));
+        addView(exVar, l3f.c(56.0f, -1));
     }
 
     public final void a(boolean z, boolean z2) {
@@ -53,8 +53,8 @@ public final class qn2 extends FrameLayout {
         this.f.start();
     }
 
-    public void setOnLayoutClick(zmc zmcVar) {
-        this.c = zmcVar;
+    public void setOnLayoutClick(cnc cncVar) {
+        this.c = cncVar;
     }
 
     public void setSelected(mn2 mn2Var) {

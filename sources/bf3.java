@@ -6,9 +6,9 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class bf3 implements at6 {
+public final class bf3 implements ct6 {
     public static bf3 h;
     public boolean a;
     public boolean b;
@@ -20,7 +20,7 @@ public final class bf3 implements at6 {
     public bf3() {
         this.c = new ArrayList();
         this.d = new ArrayList();
-        this.e = new drb(this);
+        this.e = new frb(this);
     }
 
     public static bf3 c() {
@@ -37,124 +37,124 @@ public final class bf3 implements at6 {
         Log.d("PIP_DEBUG", "[utils.pip] ".concat(str));
     }
 
-    public final hn8 a() {
+    public final jn8 a() {
         ArrayList arrayList = (ArrayList) this.c;
         for (int i = 0; i < arrayList.size(); i++) {
-            hn8 hn8Var = (hn8) arrayList.get(i);
-            if (hn8Var.g()) {
-                return hn8Var;
+            jn8 jn8Var = (jn8) arrayList.get(i);
+            if (jn8Var.g()) {
+                return jn8Var;
             }
         }
         return null;
     }
 
-    @Override // at6
-    public final void b(jo8 jo8Var) {
-        at6 at6Var = (at6) this.f;
-        if (at6Var != null) {
-            at6Var.b(jo8Var);
-            jo8Var = ((at6) this.f).e();
+    @Override // ct6
+    public final void b(lo8 lo8Var) {
+        ct6 ct6Var = (ct6) this.f;
+        if (ct6Var != null) {
+            ct6Var.b(lo8Var);
+            lo8Var = ((ct6) this.f).e();
         }
-        ((gh2) this.c).b(jo8Var);
+        ((gh2) this.c).b(lo8Var);
     }
 
     public final void d() {
-        ((drb) this.e).j();
+        ((frb) this.e).j();
     }
 
-    @Override // at6
-    public final jo8 e() {
-        at6 at6Var = (at6) this.f;
-        return at6Var != null ? at6Var.e() : (jo8) ((gh2) this.c).e;
+    @Override // ct6
+    public final lo8 e() {
+        ct6 ct6Var = (ct6) this.f;
+        return ct6Var != null ? ct6Var.e() : (lo8) ((gh2) this.c).e;
     }
 
-    @Override // at6
+    @Override // ct6
     public final long f() {
         if (this.a) {
             return ((gh2) this.c).f();
         }
-        at6 at6Var = (at6) this.f;
-        at6Var.getClass();
-        return at6Var.f();
+        ct6 ct6Var = (ct6) this.f;
+        ct6Var.getClass();
+        return ct6Var.f();
     }
 
-    @Override // at6
+    @Override // ct6
     public final boolean g() {
         if (this.a) {
             return false;
         }
-        at6 at6Var = (at6) this.f;
-        at6Var.getClass();
-        return at6Var.g();
+        ct6 ct6Var = (ct6) this.f;
+        ct6Var.getClass();
+        return ct6Var.g();
     }
 
     public final void i(ei0 ei0Var) {
-        at6 at6Var;
-        at6 k = ei0Var.k();
-        if (k == null || k == (at6Var = (at6) this.f)) {
+        ct6 ct6Var;
+        ct6 k = ei0Var.k();
+        if (k == null || k == (ct6Var = (ct6) this.f)) {
             return;
         }
-        if (at6Var != null) {
+        if (ct6Var != null) {
             throw new d94(2, new IllegalStateException("Multiple renderer media clocks enabled."), 1000);
         }
         this.f = k;
         this.e = ei0Var;
-        k.b((jo8) ((gh2) this.c).e);
+        k.b((lo8) ((gh2) this.c).e);
     }
 
-    public final void j(hn8 hn8Var, int i) {
+    public final void j(jn8 jn8Var, int i) {
         h("dismissed, prevState=" + i);
-        ((ArrayList) this.c).remove(hn8Var);
-        drb drbVar = (drb) this.e;
-        if (hn8Var == drbVar.e) {
-            drbVar.e = null;
+        ((ArrayList) this.c).remove(jn8Var);
+        frb frbVar = (frb) this.e;
+        if (jn8Var == frbVar.e) {
+            frbVar.e = null;
         }
-        if (hn8Var == drbVar.f) {
-            in8 in8Var = drbVar.g;
-            View view = drbVar.h;
-            drbVar.f = null;
-            drbVar.g = null;
-            drbVar.h = null;
-            grb grbVar = drbVar.c;
-            if (grbVar != null) {
-                grbVar.a(null, null);
+        if (jn8Var == frbVar.f) {
+            kn8 kn8Var = frbVar.g;
+            View view = frbVar.h;
+            frbVar.f = null;
+            frbVar.g = null;
+            frbVar.h = null;
+            irb irbVar = frbVar.c;
+            if (irbVar != null) {
+                irbVar.a(null, null);
             }
-            if (in8Var != null) {
-                SurfaceTexture surfaceTexture = in8Var.a;
-                in8Var.a = null;
+            if (kn8Var != null) {
+                SurfaceTexture surfaceTexture = kn8Var.a;
+                kn8Var.a = null;
                 if (surfaceTexture != null) {
                     surfaceTexture.release();
                 }
             }
             if (view != null) {
-                hn8Var.a.s0(view);
+                jn8Var.a.s0(view);
             }
-            LaunchActivity launchActivity = drbVar.b;
-            if (launchActivity != null && drbVar.i && bm.I1(launchActivity)) {
-                drbVar.b.moveTaskToBack(false);
+            LaunchActivity launchActivity = frbVar.b;
+            if (launchActivity != null && frbVar.i && bm.I1(launchActivity)) {
+                frbVar.b.moveTaskToBack(false);
             }
-            drbVar.i = false;
-            u86 u86Var = drbVar.d;
-            if (u86Var != null) {
-                u86Var.b(false);
+            frbVar.i = false;
+            w86 w86Var = frbVar.d;
+            if (w86Var != null) {
+                w86Var.b(false);
             }
         }
         d();
     }
 
-    public final hn8 k(en8 en8Var) {
-        hn8 hn8Var = new hn8(this, en8Var);
-        ((ArrayList) this.c).add(hn8Var);
-        h("register " + en8Var);
+    public final jn8 k(gn8 gn8Var) {
+        jn8 jn8Var = new jn8(this, gn8Var);
+        ((ArrayList) this.c).add(jn8Var);
+        h("register " + gn8Var);
         d();
-        return hn8Var;
+        return jn8Var;
     }
 
-    public bf3(ba4 ba4Var, arb arbVar) {
+    public bf3(ba4 ba4Var, crb crbVar) {
         this.d = ba4Var;
         gh2 gh2Var = new gh2();
-        gh2Var.d = arbVar;
-        gh2Var.e = jo8.d;
+        gh2Var.d = crbVar;
+        gh2Var.e = lo8.d;
         this.c = gh2Var;
         this.a = true;
     }

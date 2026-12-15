@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class og1 implements hf9, i45 {
+public final /* synthetic */ class og1 implements jf9, k45 {
     public final /* synthetic */ ih1 a;
 
-    @Override // hf9
+    @Override // jf9
     public final void e() {
         this.a.i1();
     }
 
-    @Override // i45
+    @Override // k45
     public final void q(int i) {
         this.a.S0(i);
     }

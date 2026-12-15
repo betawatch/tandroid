@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class hy2 extends zh0 {
     public final int F;
@@ -17,16 +17,16 @@ public final class hy2 extends zh0 {
         this.H = x41Var;
     }
 
-    @Override // hh6
+    @Override // jh6
     public final void a() {
         vj2 vj2Var = this.y;
         vj2Var.getClass();
         if (this.I == 0) {
             long j = this.G;
-            for (w1a w1aVar : (w1a[]) vj2Var.c) {
-                if (w1aVar.I != j) {
-                    w1aVar.I = j;
-                    w1aVar.C = true;
+            for (y1a y1aVar : (y1a[]) vj2Var.c) {
+                if (y1aVar.I != j) {
+                    y1aVar.I = j;
+                    y1aVar.C = true;
                 }
             }
             x41 x41Var = this.H;
@@ -37,12 +37,12 @@ public final class hy2 extends zh0 {
         }
         try {
             ia3 b = this.b.b(this.I);
-            ybb ybbVar = this.r;
-            yd3 yd3Var = new yd3(ybbVar, b.e, ybbVar.open(b));
+            acb acbVar = this.r;
+            yd3 yd3Var = new yd3(acbVar, b.e, acbVar.open(b));
             while (!this.J) {
                 try {
                     int b2 = this.H.a.b(yd3Var, x41.s);
-                    m7f.p(b2 != 1);
+                    o7f.p(b2 != 1);
                     if (!(b2 == 0)) {
                         break;
                     }
@@ -54,34 +54,34 @@ public final class hy2 extends zh0 {
             String str = is4Var.s;
             int i = is4Var.V;
             int i2 = is4Var.W;
-            if (um7.k(str) && ((i > 1 || i2 > 1) && i != -1 && i2 != -1)) {
-                fcc P = vj2Var.P(4);
+            if (wm7.k(str) && ((i > 1 || i2 > 1) && i != -1 && i2 != -1)) {
+                hcc P = vj2Var.P(4);
                 int i3 = i * i2;
                 long j5 = (this.n - this.h) / i3;
                 for (int i4 = 1; i4 < i3; i4++) {
-                    P.e(0, new t68());
+                    P.e(0, new v68());
                     P.a(i4 * j5, 0, 0, 0, null);
                 }
             }
-            sse.a(this.r);
+            use.a(this.r);
             this.K = !this.J;
         } catch (Throwable th) {
-            sse.a(this.r);
+            use.a(this.r);
             throw th;
         }
     }
 
-    @Override // ys6
+    @Override // at6
     public final long b() {
         return this.s + this.F;
     }
 
-    @Override // hh6
+    @Override // jh6
     public final void c() {
         this.J = true;
     }
 
-    @Override // ys6
+    @Override // at6
     public final boolean d() {
         return this.K;
     }

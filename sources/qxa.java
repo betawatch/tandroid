@@ -1,66 +1,84 @@
 // default package
 
-import java.net.Inet4Address;
-import java.net.Inet6Address;
 import java.net.InetAddress;
-import java.net.InetSocketAddress;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
+import java.net.UnknownHostException;
+import java.util.Arrays;
 import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class qxa {
     public final SocketFactory a;
     public final ua b;
     public final short c;
-    public final int d;
-    public final short e;
+    public int d = 1;
+    public short e = 250;
+    public boolean f;
+    public Socket g;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public qxa(SocketFactory socketFactory, ua uaVar, int i, int i2, int i3) {
+    public qxa(SocketFactory socketFactory, ua uaVar, int i, f8f f8fVar, SSLSocketFactory sSLSocketFactory) {
         this.a = socketFactory;
         this.b = uaVar;
         this.c = i;
-        this.d = i2;
-        this.e = i3;
     }
 
-    public final Socket a(InetAddress[] inetAddressArr) {
-        q9d q9dVar = new q9d();
-        ArrayList arrayList = new ArrayList(inetAddressArr.length);
-        int i = 0;
-        qd qdVar = null;
-        int i2 = 0;
-        for (InetAddress inetAddress : inetAddressArr) {
-            int i3 = this.d;
-            if ((i3 != 2 || (inetAddress instanceof Inet4Address)) && (i3 != 3 || (inetAddress instanceof Inet6Address))) {
-                int i4 = i2 + this.e;
-                qd qdVar2 = new qd(i4, (byte) 16);
-                arrayList.add(new pxa(q9dVar, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, qdVar, qdVar2));
-                qdVar = qdVar2;
-                i2 = i4;
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00aa  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a() {
+        InetAddress[] inetAddressArr;
+        String str = "";
+        int i = this.d;
+        short s = this.e;
+        SocketFactory socketFactory = this.a;
+        ua uaVar = this.b;
+        sxa sxaVar = new sxa(socketFactory, uaVar, this.c, i, s);
+        UnknownHostException unknownHostException = null;
+        try {
+            inetAddressArr = InetAddress.getAllByName(uaVar.a);
+            try {
+                Arrays.sort(inetAddressArr, new v07((byte) 9));
+            } catch (UnknownHostException e) {
+                e = e;
+                unknownHostException = e;
+                if (inetAddressArr != null) {
+                }
+                if (unknownHostException == null) {
+                }
+                throw new y9d(44, "Failed to resolve hostname " + uaVar + ": " + unknownHostException.getMessage(), unknownHostException);
             }
+        } catch (UnknownHostException e2) {
+            e = e2;
+            inetAddressArr = null;
         }
-        q9dVar.b = arrayList;
-        q9dVar.a = new CountDownLatch(((ArrayList) q9dVar.b).size());
-        ArrayList arrayList2 = (ArrayList) q9dVar.b;
-        int size = arrayList2.size();
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            ((pxa) obj).start();
+        if (inetAddressArr != null || inetAddressArr.length <= 0) {
+            if (unknownHostException == null) {
+                unknownHostException = new UnknownHostException("No IP addresses found");
+            }
+            throw new y9d(44, "Failed to resolve hostname " + uaVar + ": " + unknownHostException.getMessage(), unknownHostException);
         }
-        ((CountDownLatch) q9dVar.a).await();
-        Socket socket = (Socket) q9dVar.c;
-        if (socket != null) {
-            return socket;
+        try {
+            Socket a = sxaVar.a(inetAddressArr);
+            this.g = a;
+            if (a instanceof SSLSocket) {
+                SSLSocket sSLSocket = (SSLSocket) a;
+                String str2 = uaVar.a;
+                if (!this.f || xz7.a.verify(str2, sSLSocket.getSession())) {
+                    return;
+                }
+                try {
+                    str = " (" + sSLSocket.getSession().getPeerPrincipal().toString() + ")";
+                } catch (Exception unused) {
+                }
+                throw new oo5(49, o40.k("The certificate of the peer", str, " does not match the expected hostname (", str2, ")"));
+            }
+        } catch (Exception e3) {
+            throw new y9d(44, "Failed to connect to '" + uaVar + "': " + e3.getMessage(), e3);
         }
-        Exception exc = (Exception) q9dVar.d;
-        if (exc != null) {
-            throw exc;
-        }
-        throw new w9d(44, "No viable interface to connect");
     }
 }

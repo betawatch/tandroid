@@ -4,7 +4,7 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class c13 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -21,10 +21,10 @@ public final /* synthetic */ class c13 implements View.OnClickListener {
         i13 i13Var = this.b;
         switch (b) {
             case 0:
-                zv9 zv9Var = i13Var.b2;
-                if (zv9Var != null) {
+                bw9 bw9Var = i13Var.b2;
+                if (bw9Var != null) {
                     ArrayList arrayList = new ArrayList(i13Var.a2.keySet());
-                    v82 v82Var = (v82) zv9Var.b;
+                    v82 v82Var = (v82) bw9Var.b;
                     ArrayList arrayList2 = v82Var.b1;
                     arrayList2.clear();
                     arrayList2.addAll(arrayList);
@@ -36,10 +36,10 @@ public final /* synthetic */ class c13 implements View.OnClickListener {
                 i13Var.dismiss();
                 break;
             case 1:
-                zv9 zv9Var2 = i13Var.b2;
-                if (zv9Var2 != null) {
+                bw9 bw9Var2 = i13Var.b2;
+                if (bw9Var2 != null) {
                     ArrayList arrayList3 = new ArrayList(i13Var.a2.keySet());
-                    v82 v82Var2 = (v82) zv9Var2.b;
+                    v82 v82Var2 = (v82) bw9Var2.b;
                     ArrayList arrayList4 = v82Var2.b1;
                     arrayList4.clear();
                     arrayList4.addAll(arrayList3);

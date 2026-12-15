@@ -15,9 +15,9 @@ import org.webrtc.EglThread;
 import org.webrtc.JniCommon;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wu3 implements NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, EglThread.ReleaseMonitor, qw4, ez4, Vector.TLDeserializer, gdc, et2, se6, te6, vd, Continuation {
+public final /* synthetic */ class wu3 implements NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, EglThread.ReleaseMonitor, sw4, gz4, Vector.TLDeserializer, idc, et2, ue6, ve6, vd, Continuation {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ wu3(byte b) {
@@ -50,22 +50,22 @@ public final /* synthetic */ class wu3 implements NativeLifecycleLock.NativeDisp
             case 14:
                 return (ScheduledExecutorService) ExecutorsRegistrar.b.get();
             default:
-                y86 y86Var = ExecutorsRegistrar.a;
-                return sic.a;
+                a96 a96Var = ExecutorsRegistrar.a;
+                return uic.a;
         }
     }
 
-    @Override // qw4
+    @Override // sw4
     public final e41 a(m41 m41Var) {
         return m41Var.k(false);
     }
 
-    @Override // gdc
+    @Override // idc
     public final Object apply(Object obj) {
-        aja ajaVar = (aja) obj;
-        String u = bja.b.u(ajaVar);
+        cja cjaVar = (cja) obj;
+        String u = dja.b.u(cjaVar);
         u.getClass();
-        ajaVar.getClass();
+        cjaVar.getClass();
         Log.d("FirebaseSessions", "Session Event Type: SESSION_START");
         byte[] bytes = u.getBytes(wl1.a);
         bytes.getClass();
@@ -89,25 +89,25 @@ public final /* synthetic */ class wu3 implements NativeLifecycleLock.NativeDisp
         JniCommon.nativeReleaseRef(j);
     }
 
-    @Override // te6
+    @Override // ve6
     public final void e(Object obj, io4 io4Var) {
-        ((wo8) obj).d(new vo8(io4Var));
+        ((yo8) obj).d(new xo8(io4Var));
     }
 
-    @Override // se6
+    @Override // ue6
     public final void invoke(Object obj) {
-        wo8 wo8Var = (wo8) obj;
+        yo8 yo8Var = (yo8) obj;
         switch (this.a) {
             case 17:
-                wo8Var.F(new d94(2, new ks2("Player release timed out."), 1003));
+                yo8Var.F(new d94(2, new ks2("Player release timed out."), 1003));
                 break;
             default:
-                wo8Var.onRenderedFirstFrame();
+                yo8Var.onRenderedFirstFrame();
                 break;
         }
     }
 
-    @Override // ez4
+    @Override // gz4
     public final Object n(Object obj) {
         int i = p54.U2;
         return 0;

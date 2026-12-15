@@ -1,15 +1,20 @@
 // default package
 
+import android.graphics.Outline;
 import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class vz9 extends tm0 {
-    @Override // tm0
-    public final rm0 c(View view, jm0 jm0Var, boolean z) {
-        rm0 c = super.c(view, jm0Var, z);
-        c.Q = new z45(bm.O(1.1f), (Math.round(68.85f) << 24) | 16777215, bm.O(1.05f), (Math.round(58.65f) << 24) | 16777215, bm.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
-        c.invalidateSelf();
-        return c;
+public final class vz9 extends ViewOutlineProvider {
+    public final /* synthetic */ f0a a;
+
+    public vz9(f0a f0aVar) {
+        this.a = f0aVar;
+    }
+
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * bm.M(12.0f));
     }
 }

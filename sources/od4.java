@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class od4 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -45,7 +45,7 @@ public final class od4 extends AnimatorListenerAdapter {
                 break;
             default:
                 kq kqVar = (kq) obj2;
-                ((eg9) kqVar.d).scrollBy(0, i - ((int[]) obj)[0]);
+                ((gg9) kqVar.d).scrollBy(0, i - ((int[]) obj)[0]);
                 kqVar.c = null;
                 break;
         }

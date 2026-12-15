@@ -2,7 +2,7 @@
 
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class x41 implements eb4 {
     public static final e31 s = new e31();
@@ -13,7 +13,7 @@ public final class x41 implements eb4 {
     public boolean e;
     public vj2 f;
     public long h;
-    public y7a n;
+    public a8a n;
     public is4[] r;
 
     public x41(cb4 cb4Var, int i, is4 is4Var) {
@@ -35,12 +35,12 @@ public final class x41 implements eb4 {
     }
 
     public final ck2 a() {
-        y7a y7aVar = this.n;
-        if (y7aVar instanceof ck2) {
-            return (ck2) y7aVar;
+        a8a a8aVar = this.n;
+        if (a8aVar instanceof ck2) {
+            return (ck2) a8aVar;
         }
-        if (y7aVar instanceof ms6) {
-            return ((ms6) y7aVar).a;
+        if (a8aVar instanceof os6) {
+            return ((os6) a8aVar).a;
         }
         return null;
     }
@@ -73,7 +73,7 @@ public final class x41 implements eb4 {
                 v41Var.e = v41Var.c;
             } else {
                 v41Var.f = j2;
-                fcc P = vj2Var.P(v41Var.a);
+                hcc P = vj2Var.P(v41Var.a);
                 v41Var.e = P;
                 is4 is4Var = v41Var.d;
                 if (is4Var != null) {
@@ -85,11 +85,11 @@ public final class x41 implements eb4 {
     }
 
     @Override // eb4
-    public final fcc m0(int i, int i2) {
+    public final hcc m0(int i, int i2) {
         SparseArray sparseArray = this.d;
         v41 v41Var = (v41) sparseArray.get(i);
         if (v41Var == null) {
-            m7f.p(this.r == null);
+            o7f.p(this.r == null);
             v41Var = new v41(i, i2, i2 == this.b ? this.c : null);
             vj2 vj2Var = this.f;
             long j = this.h;
@@ -97,7 +97,7 @@ public final class x41 implements eb4 {
                 v41Var.e = v41Var.c;
             } else {
                 v41Var.f = j;
-                fcc P = vj2Var.P(i2);
+                hcc P = vj2Var.P(i2);
                 v41Var.e = P;
                 is4 is4Var = v41Var.d;
                 if (is4Var != null) {
@@ -110,7 +110,7 @@ public final class x41 implements eb4 {
     }
 
     @Override // eb4
-    public final void w0(y7a y7aVar) {
-        this.n = y7aVar;
+    public final void w0(a8a a8aVar) {
+        this.n = a8aVar;
     }
 }

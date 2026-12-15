@@ -1,38 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class fc9 extends mf0 {
-    public final /* synthetic */ boolean H;
-    public final /* synthetic */ gc9 I;
+public final class fc9 {
+    public final TLObject a;
+    public final long b;
+    public int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public fc9(gc9 gc9Var, Context context, int i) {
-        super(context);
-        this.I = gc9Var;
-        this.H = i;
-    }
-
-    @Override // mf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        gc9 gc9Var = this.I;
-        v92 v92Var = gc9Var.F;
-        ic7 ic7Var = gc9.I;
-        if (!this.H) {
-            super.onDraw(canvas);
-        } else {
-            v92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            sgb.h(gc9Var.E, canvas, getImageReceiver(), v92Var);
+    public fc9(int i, TLObject tLObject) {
+        this.a = tLObject;
+        this.c = i;
+        if (tLObject instanceof TLRPC.User) {
+            this.b = ((TLRPC.User) tLObject).id;
+        } else if (tLObject instanceof TLRPC.Chat) {
+            this.b = -((TLRPC.Chat) tLObject).id;
         }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.I.F.a(this, motionEvent);
     }
 }

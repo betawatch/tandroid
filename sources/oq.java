@@ -9,25 +9,25 @@ import android.util.AttributeSet;
 import android.widget.RadioButton;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class oq extends RadioButton implements k3c {
+public final class oq extends RadioButton implements m3c {
     public final op a;
-    public final ry4 b;
+    public final ty4 b;
     public final pr c;
     public iq d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public oq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.radioButtonStyle);
-        i3c.a(context);
-        l1c.a(getContext(), this);
+        k3c.a(context);
+        n1c.a(getContext(), this);
         op opVar = new op(this);
         this.a = opVar;
         opVar.e(attributeSet, R.attr.radioButtonStyle);
-        ry4 ry4Var = new ry4(this);
-        this.b = ry4Var;
-        ry4Var.h(attributeSet, R.attr.radioButtonStyle);
+        ty4 ty4Var = new ty4(this);
+        this.b = ty4Var;
+        ty4Var.h(attributeSet, R.attr.radioButtonStyle);
         pr prVar = new pr(this);
         this.c = prVar;
         prVar.f(attributeSet, R.attr.radioButtonStyle);
@@ -47,9 +47,9 @@ public final class oq extends RadioButton implements k3c {
     @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        ry4 ry4Var = this.b;
-        if (ry4Var != null) {
-            ry4Var.b();
+        ty4 ty4Var = this.b;
+        if (ty4Var != null) {
+            ty4Var.b();
         }
         pr prVar = this.c;
         if (prVar != null) {
@@ -68,17 +68,17 @@ public final class oq extends RadioButton implements k3c {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        ry4 ry4Var = this.b;
-        if (ry4Var != null) {
-            return ry4Var.f();
+        ty4 ty4Var = this.b;
+        if (ty4Var != null) {
+            return ty4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ry4 ry4Var = this.b;
-        if (ry4Var != null) {
-            return ry4Var.g();
+        ty4 ty4Var = this.b;
+        if (ty4Var != null) {
+            return ty4Var.g();
         }
         return null;
     }
@@ -116,18 +116,18 @@ public final class oq extends RadioButton implements k3c {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        ry4 ry4Var = this.b;
-        if (ry4Var != null) {
-            ry4Var.i();
+        ty4 ty4Var = this.b;
+        if (ty4Var != null) {
+            ty4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        ry4 ry4Var = this.b;
-        if (ry4Var != null) {
-            ry4Var.j(i);
+        ty4 ty4Var = this.b;
+        if (ty4Var != null) {
+            ty4Var.j(i);
         }
     }
 
@@ -169,20 +169,20 @@ public final class oq extends RadioButton implements k3c {
 
     @Override // android.widget.TextView
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((lve) getEmojiTextViewHelper().b.a).a(inputFilterArr));
+        super.setFilters(((nve) getEmojiTextViewHelper().b.a).a(inputFilterArr));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ry4 ry4Var = this.b;
-        if (ry4Var != null) {
-            ry4Var.p(colorStateList);
+        ty4 ty4Var = this.b;
+        if (ty4Var != null) {
+            ty4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ry4 ry4Var = this.b;
-        if (ry4Var != null) {
-            ry4Var.q(mode);
+        ty4 ty4Var = this.b;
+        if (ty4Var != null) {
+            ty4Var.q(mode);
         }
     }
 
@@ -204,14 +204,14 @@ public final class oq extends RadioButton implements k3c {
         }
     }
 
-    @Override // k3c
+    @Override // m3c
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         pr prVar = this.c;
         prVar.l(colorStateList);
         prVar.b();
     }
 
-    @Override // k3c
+    @Override // m3c
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         pr prVar = this.c;
         prVar.m(mode);
@@ -220,6 +220,6 @@ public final class oq extends RadioButton implements k3c {
 
     @Override // android.widget.CompoundButton
     public void setButtonDrawable(int i) {
-        setButtonDrawable(g2e.a(getContext(), i));
+        setButtonDrawable(i2e.a(getContext(), i));
     }
 }

@@ -1,59 +1,52 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w76 implements zmc {
+public final /* synthetic */ class w76 implements vd {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ HashMap c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    public /* synthetic */ w76(LaunchActivity launchActivity, byte b) {
+    public /* synthetic */ w76(int i, HashMap hashMap, boolean z, boolean z2, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.b = i;
+        this.c = hashMap;
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override // zmc
-    public final void a(Object obj) {
-        e lastFragment;
-        byte b = this.a;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
+    @Override // vd
+    public final void o(de deVar, int i) {
+        switch (this.a) {
             case 0:
-                TLRPC.User user = (TLRPC.User) obj;
+                int i2 = this.b;
+                HashMap hashMap = this.c;
+                boolean z = this.d;
+                boolean z2 = this.e;
                 String str = LaunchActivity.D1;
-                mj7.s1(launchActivity.P).H3(null, user, null, 0, null, false, false);
+                Utilities.e.b(new nx2(by2.r(i2), hashMap, z, z2, false, (byte) 0));
+                break;
+            case 1:
+                int i3 = this.b;
+                HashMap hashMap2 = this.c;
+                boolean z3 = this.d;
+                boolean z4 = this.e;
+                String str2 = LaunchActivity.D1;
+                Utilities.e.b(new nx2(by2.r(i3), hashMap2, z3, z4, true, (byte) 0));
                 break;
             default:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                String str2 = LaunchActivity.D1;
-                if (launchActivity.p0 != null && booleanValue && ze6.c() < 100 && (lastFragment = launchActivity.p0.getLastFragment()) != null && !(lastFragment instanceof hf6)) {
-                    int b2 = ze6.b();
-                    m41 b0 = m41.b0(lastFragment);
-                    mi0 mi0Var = new mi0(b2 / 100.0f, lastFragment.getThemedColor(eyb.S5));
-                    String M0 = ii6.M0(2131748433, null);
-                    String a0 = ii6.a0("LowPowerEnabledSubtitle", null, 2131748434, String.format("%d%%", Integer.valueOf(b2)));
-                    String M02 = ii6.M0(2131751394, null);
-                    l66 l66Var = new l66(launchActivity, (byte) 11);
-                    b0.getClass();
-                    Context X = b0.X();
-                    ayb aybVar = b0.c;
-                    b41 b41Var = new b41(X, aybVar);
-                    b41Var.a.setImageDrawable(mi0Var);
-                    b41Var.b.setText(M0);
-                    b41Var.c.setText(a0);
-                    c41 c41Var = new c41(aybVar, b0.X(), true);
-                    c41Var.e(M02);
-                    c41Var.b = l66Var;
-                    b41Var.setButton(c41Var);
-                    e41 b3 = b0.b(b41Var, 2750);
-                    b3.j = 5000;
-                    b3.j();
-                    break;
-                }
+                int i4 = this.b;
+                HashMap hashMap3 = this.c;
+                boolean z5 = this.d;
+                boolean z6 = this.e;
+                String str3 = LaunchActivity.D1;
+                Utilities.e.b(new nx2(by2.r(i4), hashMap3, z5, z6, true, (byte) 0));
                 break;
         }
     }

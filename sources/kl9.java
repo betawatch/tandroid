@@ -1,36 +1,26 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class kl9 extends gw1 {
-    public boolean Yd;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique Zd;
-    public final /* synthetic */ long ae;
+public final class kl9 implements qv7 {
+    public final /* synthetic */ uv7 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ cnc d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kl9(Bundle bundle, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
-        super(bundle);
-        this.Zd = tL_starGiftUnique;
-        this.ae = j;
-        this.Yd = false;
+    public kl9(uv7 uv7Var, int i, boolean z, cnc cncVar) {
+        this.a = uv7Var;
+        this.b = i;
+        this.c = z;
+        this.d = cncVar;
     }
 
-    @Override // gw1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.Yd) {
-            return;
-        }
-        this.Yd = true;
-        e41 O = m41.b0(this).O(this.Zd.getDocument(), ii6.M0(2131752860, null), ii6.a0(null, null, 2131752861, si3.r(this.currentAccount, this.ae)));
-        O.s = false;
-        O.j();
-        rn4 rn4Var = this.L9;
-        if (rn4Var != null) {
-            rn4Var.c(true);
+    @Override // qv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        this.a.n(this, uv7.I3);
+        km9 f0 = km9.f0(this.b, this.c);
+        if (f0 != null) {
+            this.d.a(f0);
         }
     }
 }

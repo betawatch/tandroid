@@ -11,24 +11,24 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class zg1 extends gh1 {
-    public final a6d V;
+    public final c6d V;
     public final /* synthetic */ ih1 W;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public zg1(ih1 ih1Var, Context context) {
         super(ih1Var, context);
         this.W = ih1Var;
-        this.V = new a6d();
+        this.V = new c6d();
     }
 
-    @Override // nwa
+    @Override // pwa
     public final void N(Drawable drawable) {
-        a6d a6dVar = this.V;
-        e55 c = a6dVar.c(drawable);
-        a6dVar.a(c);
+        c6d c6dVar = this.V;
+        g55 c = c6dVar.c(drawable);
+        c6dVar.a(c);
         Typeface typeface = bm.a;
         ih1 ih1Var = this.W;
         ih1Var.a.a = c;
@@ -52,14 +52,14 @@ public final class zg1 extends gh1 {
         return true;
     }
 
-    @Override // nwa, android.view.ViewGroup, android.view.View
+    @Override // pwa, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        bb7 bb7Var = MediaController.y().v0;
-        if (bb7Var == null || !bb7Var.i4() || bb7Var.T == 0) {
+        db7 db7Var = MediaController.y().v0;
+        if (db7Var == null || !db7Var.i4() || db7Var.T == 0) {
             return;
         }
-        long B0 = bb7.B0(bb7Var.k);
+        long B0 = db7.B0(db7Var.k);
         ih1 ih1Var = this.W;
         if (B0 == (-ih1Var.f.id)) {
             MediaController.y().o0(ih1Var.O0(false), ih1Var.f0, ih1Var.e0, true);
@@ -70,7 +70,7 @@ public final class zg1 extends gh1 {
     /* JADX WARN: Removed duplicated region for block: B:23:0x0090  */
     /* JADX WARN: Removed duplicated region for block: B:31:0x00af  */
     /* JADX WARN: Removed duplicated region for block: B:49:0x0081  */
-    @Override // nwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // pwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -106,7 +106,7 @@ public final class zg1 extends gh1 {
                 if (i13 == -1) {
                     i13 = 51;
                 }
-                int i14 = i13 & sv7.w1;
+                int i14 = i13 & uv7.w1;
                 int i15 = i13 & 7;
                 if (i15 == 1) {
                     i5 = (((i3 - i) - measuredWidth) / 2) + layoutParams.leftMargin;
@@ -184,11 +184,11 @@ public final class zg1 extends gh1 {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         ih1 ih1Var = this.W;
-        e55 e55Var = ih1Var.a.a;
-        if (e55Var instanceof i55) {
-            i55 i55Var = (i55) e55Var;
-            i55Var.h = size;
-            i55Var.n = size2;
+        g55 g55Var = ih1Var.a.a;
+        if (g55Var instanceof k55) {
+            k55 k55Var = (k55) g55Var;
+            k55Var.h = size;
+            k55Var.n = size2;
         }
         setMeasuredDimension(size, size2);
         int paddingTop = size2 - getPaddingTop();

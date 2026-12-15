@@ -1,40 +1,29 @@
 // default package
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.video.VideoAds;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class qoc implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ VideoCapturerDevice b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoAds b;
 
-    public /* synthetic */ qoc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
-        this.b = videoCapturerDevice;
-        this.d = i;
-        this.c = j;
+    public /* synthetic */ qoc(VideoAds videoAds, byte b) {
+        this.a = b;
+        this.b = videoAds;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        VideoCapturerDevice videoCapturerDevice = this.b;
+        VideoAds videoAds = this.b;
         switch (b) {
             case 0:
-                videoCapturerDevice.lambda$onStateChanged$6(i, j);
+                videoAds.showPremium();
                 break;
             default:
-                videoCapturerDevice.lambda$onStateChanged$7(j, i);
+                videoAds.show();
                 break;
         }
-    }
-
-    public /* synthetic */ qoc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
-        this.b = videoCapturerDevice;
-        this.c = j;
-        this.d = i;
     }
 }

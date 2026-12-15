@@ -1,10 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class jl1 {
-    public static final char[] a = new char[sv7.B1];
-    public static final byte[] b = new byte[sv7.J1];
+    public static final char[] a = new char[uv7.B1];
+    public static final byte[] b = new byte[uv7.J1];
 
     static {
         int i = 0;

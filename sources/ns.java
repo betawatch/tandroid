@@ -8,9 +8,9 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ns extends LinearLayout implements xxb {
+public final class ns extends LinearLayout implements zxb {
     public static final /* synthetic */ int h = 0;
     public Paint a;
     public Paint b;
@@ -23,11 +23,11 @@ public final class ns extends LinearLayout implements xxb {
         this.e = f;
         this.f = true;
         TextView textView = this.d;
-        int v0 = eyb.v0(null, eyb.A6, false);
-        int i = eyb.C6;
-        textView.setTextColor(hp2.f(f, v0, eyb.v0(null, i, false)));
+        int v0 = gyb.v0(null, gyb.A6, false);
+        int i = gyb.C6;
+        textView.setTextColor(hp2.f(f, v0, gyb.v0(null, i, false)));
         Paint paint = this.a;
-        paint.setColor(hp2.f(f, hp2.o(eyb.v0(null, eyb.G6, false), 63), eyb.v0(null, i, false)));
+        paint.setColor(hp2.f(f, hp2.o(gyb.v0(null, gyb.G6, false), 63), gyb.v0(null, i, false)));
         paint.setStrokeWidth(Math.max(2, bm.M(bm.U1(0.5f, 2.0f, f))));
         invalidate();
     }
@@ -60,7 +60,7 @@ public final class ns extends LinearLayout implements xxb {
         canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), paint);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         try {
             if (!this.f || this.d == null) {
@@ -72,7 +72,7 @@ public final class ns extends LinearLayout implements xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

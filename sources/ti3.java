@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ti3 implements im3, dx2 {
     public final /* synthetic */ xi3 a;
@@ -23,11 +23,11 @@ public final /* synthetic */ class ti3 implements im3, dx2 {
     }
 
     @Override // im3
-    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, bac bacVar) {
+    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, dac dacVar) {
         if (arrayList.isEmpty()) {
             return true;
         }
-        long j = ((zl7) arrayList.get(0)).a;
+        long j = ((bm7) arrayList.get(0)).a;
         if (!si3.D(j)) {
             return true;
         }

@@ -1,20 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class od5 extends ve3 {
-    public final /* synthetic */ vf5 F;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.LaunchActivity;
 
-    public od5(vf5 vf5Var) {
-        this.F = vf5Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class od5 extends UndoView {
+    public final /* synthetic */ xf5 k0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public od5(xf5 xf5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.k0 = xf5Var;
     }
 
-    @Override // ve3
-    public final void P(fh9 fh9Var) {
-        vf5 vf5Var = this.F;
-        vf5Var.F1.invalidate();
-        vf5Var.P3.invalidate();
-        vf5Var.b.invalidate();
-        vf5Var.A1();
+    @Override // org.telegram.ui.Components.UndoView
+    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
+        if (this.k0.p2 != null) {
+            return;
+        }
+        super.k(j, i, obj, obj2, runnable, runnable2);
     }
 }

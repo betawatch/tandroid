@@ -6,9 +6,9 @@ import android.graphics.Paint;
 import android.graphics.Picture;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class em extends bd6 implements qb4 {
+public abstract class em extends dd6 implements qb4 {
     public final rb4 R0;
     public Picture S0;
     public float T0;
@@ -77,7 +77,7 @@ public abstract class em extends bd6 implements qb4 {
         return l(charSequence, false);
     }
 
-    @Override // bd6, wva, android.view.View
+    @Override // dd6, yva, android.view.View
     public final void onDraw(Canvas canvas) {
         if (this.S0 == null) {
             super.onDraw(canvas);

@@ -1,56 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class zjd extends th0 {
-    public final /* synthetic */ byte q;
+public final class zjd extends akd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ akd w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zjd(phd phdVar, byte b) {
-        super(y50.a, phdVar);
-        this.q = b;
+    public zjd(akd akdVar, int i, int i2) {
+        super((byte) 1);
+        this.w = akdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult, uh0
-    public final /* bridge */ /* synthetic */ void a(en9 en9Var) {
-        a(en9Var);
+    @Override // java.util.List
+    public final Object get(int i) {
+        hff.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* bridge */ /* synthetic */ en9 d(Status status) {
-        byte b = this.q;
-        return status;
+    @Override // efd
+    public final int m() {
+        return this.w.n() + this.r + this.s;
     }
 
-    @Override // th0
-    public final void n(z55 z55Var) {
-        switch (this.q) {
-            case 0:
-                tjd tjdVar = (tjd) z55Var;
-                dkd dkdVar = (dkd) tjdVar.k();
-                wjd wjdVar = new wjd(this, (byte) 0);
-                GoogleSignInOptions googleSignInOptions = tjdVar.F;
-                Parcel e = dkdVar.e();
-                int i = qjd.a;
-                e.writeStrongBinder(wjdVar);
-                qjd.c(e, googleSignInOptions);
-                dkdVar.f(e, sv7.m1);
-                break;
-            default:
-                tjd tjdVar2 = (tjd) z55Var;
-                dkd dkdVar2 = (dkd) tjdVar2.k();
-                wjd wjdVar2 = new wjd(this, (byte) 1);
-                GoogleSignInOptions googleSignInOptions2 = tjdVar2.F;
-                Parcel e2 = dkdVar2.e();
-                int i2 = qjd.a;
-                e2.writeStrongBinder(wjdVar2);
-                qjd.c(e2, googleSignInOptions2);
-                dkdVar2.f(e2, sv7.n1);
-                break;
-        }
+    @Override // efd
+    public final int n() {
+        return this.w.n() + this.r;
+    }
+
+    @Override // efd
+    public final Object[] o() {
+        return this.w.o();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // akd, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final akd subList(int i, int i2) {
+        hff.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

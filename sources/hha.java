@@ -1,94 +1,122 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class hha implements Iterator, qz2 {
-    public byte a;
-    public Object b;
-    public qz2 c;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class hha extends ccb {
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public float d;
+    public final Paint e;
 
-    public final RuntimeException a() {
-        byte b = this.a;
-        if (b == 4) {
-            return new NoSuchElementException();
+    public hha(boolean z) {
+        if (z) {
+            Paint paint = new Paint(1);
+            this.e = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(bm.M(2.0f));
         }
-        if (b == 5) {
-            return new IllegalStateException("Iterator has failed.");
+    }
+
+    @Override // ccb
+    public final void b(int i) {
+        Paint paint = this.e;
+        if (paint != null) {
+            paint.setColor(i);
         }
-        return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
     }
 
-    public final void c(Object obj, an9 an9Var) {
-        this.b = obj;
-        this.a = (byte) 3;
-        this.c = an9Var;
+    @Override // ccb
+    public final void c(boolean z) {
+        this.a = z;
     }
 
-    @Override // qz2
-    public final d03 getContext() {
-        return v54.a;
+    @Override // ccb
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        byte b;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.e;
+        if (paint == null) {
+            paint = gyb.b2;
+        }
+        Paint paint2 = paint;
+        int i = 0;
+        while (i < 3) {
+            if (i == 0) {
+                paint2.setAlpha((int) (this.d * 255.0f));
+            } else if (i == 2) {
+                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
+            } else {
+                paint2.setAlpha(uv7.d4);
+            }
+            float M = (bm.M(5.0f) * i) + (bm.M(5.0f) * this.d);
+            float f = 8.0f;
+            Canvas canvas2 = canvas;
+            canvas2.drawLine(M, bm.M(this.a ? 3.0f : 4.0f), M + bm.M(4.0f), bm.M(this.a ? 7.0f : 8.0f), paint2);
+            float M2 = bm.M(this.a ? 11.0f : 12.0f);
+            float M3 = M + bm.M(4.0f);
+            if (this.a) {
+                f = 7.0f;
+            }
+            canvas2.drawLine(M, M2, M3, bm.M(f), paint2);
+            i++;
+            canvas = canvas2;
+        }
+        if (!this.c) {
+            return;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.b;
+        this.b = currentTimeMillis;
+        if (j > 50) {
+            j = 50;
+        }
+        this.d = (j / 500.0f) + this.d;
         while (true) {
-            b = this.a;
-            if (b != 0) {
-                break;
+            float f2 = this.d;
+            if (f2 <= 1.0f) {
+                a();
+                return;
             }
-            this.a = (byte) 5;
-            qz2 qz2Var = this.c;
-            qz2Var.getClass();
-            this.c = null;
-            qz2Var.resumeWith(ojc.a);
+            this.d = f2 - 1.0f;
         }
-        if (b == 1) {
-            throw null;
-        }
-        if (b == 2 || b == 3) {
-            return true;
-        }
-        if (b == 4) {
-            return false;
-        }
-        throw a();
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        byte b = this.a;
-        if (b == 0 || b == 1) {
-            if (hasNext()) {
-                return next();
-            }
-            h95.p();
-            return null;
-        }
-        if (b == 2) {
-            this.a = (byte) 1;
-            throw null;
-        }
-        if (b != 3) {
-            throw a();
-        }
-        this.a = (byte) 0;
-        Object obj = this.b;
-        this.b = null;
-        return obj;
+    @Override // ccb
+    public final void e() {
+        this.c = false;
     }
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(14.0f);
     }
 
-    @Override // qz2
-    public final void resumeWith(Object obj) {
-        c9f.b(obj);
-        this.a = (byte) 4;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

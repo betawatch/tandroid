@@ -1,147 +1,60 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class sna extends dg9 {
-    public final Context c;
-    public boolean d;
-    public boolean e;
-    public ArrayList f;
-    public final /* synthetic */ una h;
+public final class sna extends go3 {
+    public final /* synthetic */ tna n;
 
-    public sna(una unaVar, Context context) {
-        this.h = unaVar;
-        this.c = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sna(tna tnaVar, Context context, int i, cyb cybVar) {
+        super(i, cybVar, context, true, true);
+        this.n = tnaVar;
     }
 
-    @Override // dg9
-    public final boolean D(fh9 fh9Var) {
-        return fh9Var.f != 1;
-    }
-
-    public final TLRPC.TL_forumTopic E(int i) {
-        int i2 = i - 1;
-        if (this.d) {
-            i2 = i - 2;
+    @Override // go3, lg9
+    public final void t(hh9 hh9Var, int i) {
+        TLRPC.Chat chat;
+        rm5 rm5Var = (rm5) hh9Var.a;
+        wna wnaVar = this.n.L;
+        TLRPC.User user = null;
+        if (wnaVar.Y1 || wnaVar.Z1) {
+            int i2 = gyb.Wg;
+            int i3 = gyb.Og;
+            izb.X(rm5Var.b, i2, null);
+            rm5Var.I = i3;
+            rm5Var.w.b(gyb.v5, i3, gyb.w5);
         }
-        ArrayList arrayList = this.f;
-        if (arrayList == null || i2 < 0 || i2 >= arrayList.size()) {
-            return null;
-        }
-        return (TLRPC.TL_forumTopic) this.f.get(i2);
-    }
-
-    @Override // jg9
-    public final int b() {
-        ArrayList arrayList = this.f;
-        return (arrayList != null ? arrayList.size() + 1 : 0) + (this.d ? 1 : 0);
-    }
-
-    @Override // jg9
-    public final int d(int i) {
-        return i == 0 ? 1 : 0;
-    }
-
-    @Override // jg9
-    public final void t(fh9 fh9Var, int i) {
-        long j;
-        if (fh9Var.f == 0) {
-            doa doaVar = (doa) fh9Var.a;
-            if (i == 1 && this.d) {
-                doaVar.setAsNewBotForumTopic(this.e);
-                return;
-            }
-            if (this.f != null) {
-                TLRPC.TL_forumTopic E = E(i);
-                una unaVar = this.h;
-                TLRPC.Dialog dialog = unaVar.t2;
-                boolean z = E != null && unaVar.L1.h((long) E.id) >= 0;
-                vna vnaVar = doaVar.b;
-                int i2 = doaVar.f;
-                mf0 mf0Var = doaVar.a;
-                TextView textView = doaVar.c;
-                if (dialog != null) {
-                    TLRPC.Chat M0 = mj7.s1(i2).M0(Long.valueOf(-dialog.id));
-                    if (dialog.id > 0) {
-                        textView.setText(E.title);
-                        j = 0;
-                    } else if (M0 == null) {
-                        j = 0;
-                        textView.setText("");
-                    } else if (M0.monoforum) {
-                        j = 0;
-                        textView.setText(mj7.s1(i2).A1(si3.n(E.from_id), false));
-                    } else {
-                        j = 0;
-                        textView.setText(E.title);
-                    }
-                    if (bf2.p0(M0)) {
-                        mf0Var.setAnimatedEmojiDrawable(null);
-                        mf0Var.setImageDrawable(null);
-                        long n = si3.n(E.from_id);
-                        if (si3.D(n)) {
-                            TLRPC.User X1 = mj7.s1(i2).X1(Long.valueOf(n));
-                            gzb.X(textView, eyb.d5, doaVar.h);
-                            vnaVar.q(X1);
-                            if (X1 != null) {
-                                textView.setText(by2.m(0, X1.first_name, X1.last_name));
-                            } else {
-                                textView.setText("");
-                            }
-                            mf0Var.g(X1, vnaVar);
-                            mf0Var.setRoundRadius(bm.M(28.0f));
-                        } else {
-                            TLRPC.Chat M02 = mj7.s1(i2).M0(Long.valueOf(n));
-                            if (M02 != null) {
-                                textView.setText(M02.title);
-                            } else {
-                                textView.setText("");
-                            }
-                            vnaVar.p(M02);
-                            mf0Var.g(M0, vnaVar);
-                        }
-                    } else if (E.icon_emoji_id != j) {
-                        mf0Var.setImageDrawable(null);
-                        mf0Var.setAnimatedEmojiDrawable(new qm(13, glc.t0, E.icon_emoji_id));
-                    } else {
-                        mf0Var.setAnimatedEmojiDrawable(null);
-                        ms4 ms4Var = new ms4(E.icon_color);
-                        i96 i96Var = new i96(1, null);
-                        String upperCase = E.title.trim().toUpperCase();
-                        i96Var.a(upperCase.length() >= 1 ? upperCase.substring(0, 1) : "");
-                        i96Var.i = 1.8f;
-                        lp2 lp2Var = new lp2(ms4Var, i96Var, 0, 0);
-                        lp2Var.x = true;
-                        mf0Var.setImageDrawable(lp2Var);
-                    }
-                    mf0Var.setRoundRadius((M0 == null || !M0.forum || z) ? bm.M(28.0f) : bm.M(16.0f));
-                    doaVar.d = dialog.id;
-                    doaVar.e = E.id;
+        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) sy6.d0(wnaVar.a).j1.get(i);
+        TLRPC.Peer peer = tL_topPeer.peer;
+        long j = peer.user_id;
+        if (j != 0) {
+            user = oj7.s1(wnaVar.a).X1(Long.valueOf(tL_topPeer.peer.user_id));
+            chat = null;
+        } else {
+            long j2 = peer.channel_id;
+            if (j2 != 0) {
+                j = -j2;
+                chat = oj7.s1(wnaVar.a).M0(Long.valueOf(tL_topPeer.peer.channel_id));
+            } else {
+                long j3 = peer.chat_id;
+                if (j3 != 0) {
+                    j = -j3;
+                    chat = oj7.s1(wnaVar.a).M0(Long.valueOf(tL_topPeer.peer.chat_id));
+                } else {
+                    chat = null;
+                    j = 0;
                 }
             }
         }
-    }
-
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        View view;
-        Context context = this.c;
-        if (i == 0 || i == 2) {
-            doa doaVar = new doa(context, this.h.H0);
-            doaVar.setLayoutParams(new rg9(-1, bm.M(100.0f)));
-            view = doaVar;
-        } else {
-            view = new View(context);
-            view.setLayoutParams(new rg9(-1, a.getCurrentActionBarHeight()));
+        boolean z = j == rm5Var.getDialogId();
+        rm5Var.setTag(Long.valueOf(j));
+        rm5Var.a(j, true, user != null ? wlc.k(user, true) : chat != null ? chat.title : "");
+        boolean z2 = wnaVar.L1.h(j) >= 0;
+        if (rm5Var.x) {
+            rm5Var.w.a(z2, z);
         }
-        return new of9(view);
     }
 }

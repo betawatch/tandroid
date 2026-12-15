@@ -2,7 +2,7 @@
 
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class iv3 {
     public final int a;
@@ -24,7 +24,7 @@ public final class iv3 {
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     public static iv3 a(String str) {
         char c;
-        m7f.f(str.startsWith("Format:"));
+        o7f.f(str.startsWith("Format:"));
         String[] split = TextUtils.split(str.substring(7), ",");
         int i = -1;
         int i2 = -1;
@@ -32,7 +32,7 @@ public final class iv3 {
         int i4 = -1;
         int i5 = -1;
         for (int i6 = 0; i6 < split.length; i6++) {
-            String c2 = r2e.c(split[i6].trim());
+            String c2 = t2e.c(split[i6].trim());
             c2.getClass();
             switch (c2.hashCode()) {
                 case 100571:

@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class eh2 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -29,7 +29,7 @@ public final /* synthetic */ class eh2 implements RequestDelegate {
                 bm.f3(new fk1(tL_error, b));
                 break;
             case 3:
-                bm.f3(new ze7(tLObject, b));
+                bm.f3(new bf7(tLObject, b));
                 break;
             case 4:
                 RectF rectF = ProfileActivity.s7;

@@ -6,17 +6,17 @@ import android.view.ViewGroup;
 import android.widget.HorizontalScrollView;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class bw extends HorizontalScrollView {
-    public final /* synthetic */ hp5 a;
+    public final /* synthetic */ jp5 a;
     public final /* synthetic */ dw b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bw(dw dwVar, Activity activity, hp5 hp5Var) {
+    public bw(dw dwVar, Activity activity, jp5 jp5Var) {
         super(activity);
         this.b = dwVar;
-        this.a = hp5Var;
+        this.a = jp5Var;
     }
 
     @Override // android.view.View
@@ -24,10 +24,10 @@ public final class bw extends HorizontalScrollView {
         dw dwVar;
         TL_iv.pageBlockPreformatted pageblockpreformatted;
         super.onScrollChanged(i, i2, i3, i4);
-        hp5 hp5Var = this.a;
-        if (hp5Var.d != null) {
-            hp5Var.d = null;
-            hp5Var.f = null;
+        jp5 jp5Var = this.a;
+        if (jp5Var.d != null) {
+            jp5Var.d = null;
+            jp5Var.f = null;
         }
         dw dwVar2 = this.b;
         TL_iv.pageBlockPreformatted pageblockpreformatted2 = dwVar2.f;

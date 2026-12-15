@@ -1,62 +1,243 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class jx9 extends FrameLayout {
-    public final Paint a;
-    public final gz8 b;
-    public final RectF c;
-    public final float d;
-    public float e;
+public final class jx9 implements gn8 {
+    public final jn8 a = bf3.c().k(this);
+    public kn8 b;
 
-    public jx9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        gz8 gz8Var = new gz8(this, (byte) 1);
-        this.b = gz8Var;
-        this.c = new RectF();
-        this.d = (bm.M(3.0f) * 0.5f) + bm.M(5.0f);
-        a(paint, 0.2f);
-        a(gz8Var, 1.0f);
-        setWillNotDraw(false);
+    @Override // gn8
+    public final boolean C2() {
+        return false;
     }
 
-    public static void a(Paint paint, float f) {
-        paint.setColor(-1);
-        paint.setAlpha(Math.round(f * 255.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(3.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    @Override // gn8
+    public final View E0() {
+        return null;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float width = getWidth();
-        float f = this.d;
-        RectF rectF = this.c;
-        rectF.set(f, f, width - f, getHeight() - f);
-        canvas.drawOval(rectF, this.a);
-        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
+    @Override // gn8
+    public final boolean F() {
+        TLRPC.Message message;
+        db7 db7Var = MediaController.y().v0;
+        if (db7Var == null) {
+            return false;
+        }
+        if (!db7Var.h4() && ((message = db7Var.k) == null || !message.noforwards)) {
+            long B0 = db7.B0(message);
+            if (!si3.B(B0) && !oj7.s1(db7Var.K1).E2(B0)) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    public Paint getPaint() {
-        return this.b;
+    @Override // gn8
+    public final boolean J0() {
+        return false;
     }
 
-    public void setProgress(float f) {
-        float max = Math.max(0.0f, Math.min(1.0f, f));
-        if (this.e == max) {
+    @Override // gn8
+    public final int L0() {
+        return 1;
+    }
+
+    @Override // gn8
+    public final int R1() {
+        return 1;
+    }
+
+    @Override // gn8
+    public final boolean S() {
+        return false;
+    }
+
+    @Override // gn8
+    public final boolean T(boolean z, float f, d8a d8aVar) {
+        return false;
+    }
+
+    @Override // gn8
+    public final boolean U() {
+        return false;
+    }
+
+    @Override // gn8
+    public final int U0() {
+        return 1;
+    }
+
+    @Override // gn8
+    public final float Z1() {
+        return 0.0f;
+    }
+
+    public final void a() {
+        this.a.b();
+    }
+
+    @Override // gn8
+    public final boolean d1() {
+        return false;
+    }
+
+    @Override // gn8
+    public final void f() {
+        db7 db7Var = MediaController.y().v0;
+        if (db7Var != null) {
+            MediaController.y().P(db7Var, true);
+        }
+    }
+
+    @Override // gn8
+    public final void g(long j) {
+        db7 db7Var = MediaController.y().v0;
+        long duration = getDuration();
+        if (db7Var == null || duration <= 0) {
             return;
         }
-        this.e = max;
-        invalidate();
+        MediaController.y().f0(db7Var, j / duration);
+    }
+
+    @Override // gn8
+    public final boolean g1() {
+        return false;
+    }
+
+    @Override // gn8
+    public final long getDuration() {
+        db7 db7Var = MediaController.y().v0;
+        if (db7Var != null) {
+            return (long) (db7Var.M0() * 1000.0d);
+        }
+        return 0L;
+    }
+
+    @Override // gn8
+    public final boolean k() {
+        return (MediaController.y().v0 == null || MediaController.y().G()) ? false : true;
+    }
+
+    @Override // gn8
+    public final void l() {
+        db7 db7Var = MediaController.y().v0;
+        if (db7Var != null) {
+            MediaController.y().Q(db7Var);
+        }
+    }
+
+    @Override // gn8
+    public final ap8 m1() {
+        return null;
+    }
+
+    @Override // gn8
+    public final long n() {
+        db7 db7Var = MediaController.y().v0;
+        if (db7Var == null) {
+            return 0L;
+        }
+        return (long) (db7Var.M0() * db7Var.b0 * 1000.0d);
+    }
+
+    @Override // gn8
+    public final void p0(Rect rect) {
+        rect.setEmpty();
+    }
+
+    @Override // gn8
+    public final View r0(LaunchActivity launchActivity) {
+        return null;
+    }
+
+    @Override // gn8
+    public final boolean r1() {
+        return false;
+    }
+
+    @Override // gn8
+    public final int v() {
+        return 0;
+    }
+
+    @Override // gn8
+    public final void v1() {
+        this.b = null;
+        MediaController y = MediaController.y();
+        boolean z = this.a.f;
+        if (y.I0 == this) {
+            y.I0 = null;
+            xpc xpcVar = y.F0;
+            if (xpcVar != null) {
+                xpcVar.z0(null);
+            }
+            if (z) {
+                y.l(true, true, false, false);
+            }
+        }
+    }
+
+    @Override // gn8
+    public final boolean v2() {
+        return false;
+    }
+
+    @Override // gn8
+    public final void y(SurfaceTexture surfaceTexture, Bitmap bitmap) {
+        surfaceTexture.release();
+    }
+
+    @Override // gn8
+    public final void A0(View view) {
+    }
+
+    @Override // gn8
+    public final void D2(int i) {
+    }
+
+    @Override // gn8
+    public final void K0(kn8 kn8Var) {
+    }
+
+    @Override // gn8
+    public final void K1(View view) {
+    }
+
+    @Override // gn8
+    public final void O1() {
+    }
+
+    @Override // gn8
+    public final void P0() {
+    }
+
+    @Override // gn8
+    public final void W0(float f) {
+    }
+
+    @Override // gn8
+    public final void o(View view) {
+    }
+
+    @Override // gn8
+    public final void s0(View view) {
+    }
+
+    @Override // gn8
+    public final void m2(int i, ArrayList arrayList) {
+    }
+
+    @Override // gn8
+    public final void p2(Canvas canvas, int i, int i2) {
     }
 }

@@ -14,84 +14,84 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class wp0 extends FrameLayout {
-    public final ayb a;
+    public final cyb a;
     public final mf0 b;
     public final ImageView c;
     public final TextView d;
     public final TextView e;
     public final TextView f;
-    public final gd6 h;
+    public final id6 h;
 
-    public wp0(Activity activity, ayb aybVar) {
+    public wp0(Activity activity, cyb cybVar) {
         super(activity);
-        this.a = aybVar;
+        this.a = cybVar;
         LinearLayout k = zu2.k(activity, 0);
         k.setPadding(bm.M(16.0f), bm.M(5.0f), bm.M(8.0f), bm.M(5.0f));
-        t9f.b(k, 0.025f, 1.4f);
-        addView(k, j3f.e(-1, -1, sv7.D1));
-        int i = eyb.xi;
-        Drawable V = eyb.V(eyb.p1(0.1f, eyb.u0(i, aybVar)), 0, 0);
-        czb K = gzb.K(0.1f, i);
+        v9f.b(k, 0.025f, 1.4f);
+        addView(k, l3f.e(-1, -1, uv7.D1));
+        int i = gyb.xi;
+        Drawable V = gyb.V(gyb.p1(0.1f, gyb.u0(i, cybVar)), 0, 0);
+        ezb K = izb.K(0.1f, i);
         setBackground(V);
-        gzb.j(this, V, null, K, aybVar);
+        izb.j(this, V, null, K, cybVar);
         LinearLayout k2 = zu2.k(activity, 1);
-        k.addView(k2, j3f.p(-1, -2, 1.0f, 3));
+        k.addView(k2, l3f.p(-1, -2, 1.0f, 3));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(0);
-        k2.addView(linearLayout, j3f.q(-1, -2, 0.0f, 51, 0, 0, 0, 0));
+        k2.addView(linearLayout, l3f.q(-1, -2, 0.0f, 51, 0, 0, 0, 0));
         TextView textView = new TextView(activity);
         this.d = textView;
         textView.setTextSize(1, 14.0f);
-        int i2 = eyb.A6;
-        gzb.X(textView, i2, aybVar);
+        int i2 = gyb.A6;
+        izb.X(textView, i2, cybVar);
         textView.setTypeface(bm.o());
-        linearLayout.addView(textView, j3f.p(-2, -2, 0.0f, 16));
-        sv7.i(textView);
+        linearLayout.addView(textView, l3f.p(-2, -2, 0.0f, 16));
+        uv7.i(textView);
         TextView textView2 = new TextView(activity);
         this.f = textView2;
         textView2.setTextSize(1, 11.0f);
-        gzb.X(textView2, i, aybVar);
-        t9f.b(textView2, 0.1f, 1.5f);
+        izb.X(textView2, i, cybVar);
+        v9f.b(textView2, 0.1f, 1.5f);
         textView2.setPadding(bm.M(6.33f), 0, bm.M(6.33f), 0);
-        ShapeDrawable Y = eyb.Y(bm.M(9.0f), eyb.p1(0.1f, eyb.u0(i, aybVar)));
-        czb K2 = gzb.K(0.1f, i);
+        ShapeDrawable Y = gyb.Y(bm.M(9.0f), gyb.p1(0.1f, gyb.u0(i, cybVar)));
+        ezb K2 = izb.K(0.1f, i);
         textView2.setBackground(Y);
-        gzb.j(textView2, Y, K2, null, aybVar);
-        textView2.setText(ii6.M0(2131753142, null));
-        linearLayout.addView(textView2, j3f.q(-2, 17, 0.0f, 19, 5, 1, 0, 0));
+        izb.j(textView2, Y, K2, null, cybVar);
+        textView2.setText(ki6.M0(2131753142, null));
+        linearLayout.addView(textView2, l3f.q(-2, 17, 0.0f, 19, 5, 1, 0, 0));
         TextView textView3 = new TextView(activity);
         this.e = textView3;
         textView3.setVisibility(8);
         textView3.setTextSize(1, 14.0f);
-        gzb.X(textView3, i2, aybVar);
+        izb.X(textView3, i2, cybVar);
         textView3.setTypeface(bm.o());
-        k2.addView(textView3, j3f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2));
-        sv7.i(textView3);
-        gd6 gd6Var = new gd6(activity, null);
-        this.h = gd6Var;
-        gd6Var.setTextSize(1, 13.0f);
-        gzb.G(gd6Var, eyb.Rc, aybVar);
-        gzb.X(gd6Var, i2, aybVar);
-        k2.addView(gd6Var, j3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        sv7.i(gd6Var);
+        k2.addView(textView3, l3f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2));
+        uv7.i(textView3);
+        id6 id6Var = new id6(activity, null);
+        this.h = id6Var;
+        id6Var.setTextSize(1, 13.0f);
+        izb.G(id6Var, gyb.Rc, cybVar);
+        izb.X(id6Var, i2, cybVar);
+        k2.addView(id6Var, l3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        uv7.i(id6Var);
         mf0 mf0Var = new mf0(activity);
         this.b = mf0Var;
         mf0Var.setRoundRadius(bm.M(4.0f));
         mf0Var.setVisibility(8);
-        k.addView(mf0Var, j3f.t(48, 48, 53, 10, 0, 2, 2));
+        k.addView(mf0Var, l3f.t(48, 48, 53, 10, 0, 2, 2));
         ImageView imageView = new ImageView(activity);
         this.c = imageView;
-        imageView.setBackground(eyb.c0(5, eyb.p1(0.2f, eyb.u0(eyb.Q5, aybVar)), -1));
-        t9f.a(imageView);
+        imageView.setBackground(gyb.c0(5, gyb.p1(0.2f, gyb.u0(gyb.Q5, cybVar)), -1));
+        v9f.a(imageView);
         imageView.setImageResource(R.drawable.msg_close);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        gzb.s(imageView, eyb.Oe, aybVar, PorterDuff.Mode.SRC_IN);
+        izb.s(imageView, gyb.Oe, cybVar, PorterDuff.Mode.SRC_IN);
         imageView.setOnClickListener(new f20((byte) 1));
         imageView.setVisibility(8);
-        k.addView(imageView, j3f.t(32, 32, 53, 10, 3, 0, 2));
+        k.addView(imageView, l3f.t(32, 32, 53, 10, 3, 0, 2));
     }
 
     /* JADX WARN: Removed duplicated region for block: B:13:0x013b  */
@@ -101,57 +101,57 @@ public final class wp0 extends FrameLayout {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(final gw1 gw1Var, final bb7 bb7Var, xz xzVar, xz xzVar2) {
+    public final void a(final gw1 gw1Var, final db7 db7Var, xz xzVar, xz xzVar2) {
         boolean z;
         boolean z2;
         float measureText;
         float measureText2;
-        if (bb7Var == null) {
+        if (db7Var == null) {
             return;
         }
-        String str = bb7Var.S0;
+        String str = db7Var.S0;
         TextView textView = this.d;
         CharSequence m = ry3.m(str, textView.getPaint().getFontMetricsInt(), false, null, 0);
-        CharSequence charSequence = bb7Var.v;
-        gd6 gd6Var = this.h;
-        CharSequence m2 = ry3.m(charSequence, gd6Var.getPaint().getFontMetricsInt(), false, null, 0);
-        String str2 = bb7Var.T0;
-        TLRPC.MessageMedia messageMedia = bb7Var.a1;
+        CharSequence charSequence = db7Var.v;
+        id6 id6Var = this.h;
+        CharSequence m2 = ry3.m(charSequence, id6Var.getPaint().getFontMetricsInt(), false, null, 0);
+        String str2 = db7Var.T0;
+        TLRPC.MessageMedia messageMedia = db7Var.a1;
         ImageView imageView = this.c;
         mf0 mf0Var = this.b;
         if (messageMedia != null) {
             mf0Var.setVisibility(0);
             imageView.setVisibility(8);
-            TLRPC.MessageMedia messageMedia2 = bb7Var.a1;
+            TLRPC.MessageMedia messageMedia2 = db7Var.a1;
             TLRPC.Document document = messageMedia2.document;
             if (document != null) {
                 TLRPC.PhotoSize x = xf4.x(document.thumbs, 48, false, null, false);
-                tt5 b = tt5.b(bb7Var.a1.document);
-                tt5 c = tt5.c(x, bb7Var.a1.document);
+                vt5 b = vt5.b(db7Var.a1.document);
+                vt5 c = vt5.c(x, db7Var.a1.document);
                 z = true;
                 mf0Var.h(0, 0L, b, c, null, "48_48", "48_48", null);
             } else {
                 TLRPC.Photo photo = messageMedia2.photo;
                 if (photo != null) {
                     TLRPC.PhotoSize x2 = xf4.x(photo.sizes, 48, true, null, true);
-                    TLRPC.PhotoSize x3 = xf4.x(bb7Var.a1.photo.sizes, 48, true, x2, false);
+                    TLRPC.PhotoSize x3 = xf4.x(db7Var.a1.photo.sizes, 48, true, x2, false);
                     z = true;
-                    mf0Var.h(0, 0L, tt5.i(x2, bb7Var.a1.photo), tt5.i(x3, bb7Var.a1.photo), null, "48_48", "48_48", null);
+                    mf0Var.h(0, 0L, vt5.i(x2, db7Var.a1.photo), vt5.i(x3, db7Var.a1.photo), null, "48_48", "48_48", null);
                 } else {
                     z = true;
                 }
             }
         } else {
             z = true;
-            TLRPC.Photo photo2 = bb7Var.V0;
+            TLRPC.Photo photo2 = db7Var.V0;
             if (photo2 == null) {
                 mf0Var.setVisibility(8);
                 imageView.setVisibility(0);
                 z2 = false;
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ii6.M0(2131744818, null));
-                int i = eyb.xi;
-                ayb aybVar = this.a;
-                spannableStringBuilder.setSpan(new fs4(i, aybVar), 0, spannableStringBuilder.length(), 33);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ki6.M0(2131744818, null));
+                int i = gyb.xi;
+                cyb cybVar = this.a;
+                spannableStringBuilder.setSpan(new fs4(i, cybVar), 0, spannableStringBuilder.length(), 33);
                 spannableStringBuilder.append((CharSequence) " \u2009");
                 spannableStringBuilder.append(m);
                 measureText = textView.getPaint().measureText(spannableStringBuilder.toString());
@@ -160,21 +160,21 @@ public final class wp0 extends FrameLayout {
                 measureText2 = ((M - textView2.getPaint().measureText(textView2.getText().toString())) - bm.M(32.0f)) - bm.M(!z2 ? 58.0f : 0.0f);
                 TextView textView3 = this.e;
                 if (measureText <= measureText2) {
-                    spannableStringBuilder = new SpannableStringBuilder(ii6.M0(2131744818, null));
-                    spannableStringBuilder.setSpan(new fs4(i, aybVar), 0, spannableStringBuilder.length(), 33);
+                    spannableStringBuilder = new SpannableStringBuilder(ki6.M0(2131744818, null));
+                    spannableStringBuilder.setSpan(new fs4(i, cybVar), 0, spannableStringBuilder.length(), 33);
                     textView3.setVisibility(0);
                     textView3.setText(m);
                 } else {
                     textView3.setVisibility(8);
                 }
                 textView.setText(spannableStringBuilder);
-                gd6Var.setText(m2);
-                gd6Var.setOnLinkPressListener(new fd6() { // from class: vp0
-                    @Override // fd6
+                id6Var.setText(m2);
+                id6Var.setOnLinkPressListener(new hd6() { // from class: vp0
+                    @Override // hd6
                     public final void a(ClickableSpan clickableSpan) {
-                        bb7 bb7Var2 = bb7Var;
+                        db7 db7Var2 = db7Var;
                         gw1 gw1Var2 = gw1Var;
-                        gw1Var2.V9(bb7Var2, false, false);
+                        gw1Var2.V9(db7Var2, false, false);
                         if (clickableSpan instanceof URLSpan) {
                             String url = ((URLSpan) clickableSpan).getURL();
                             if (url != null) {
@@ -189,19 +189,19 @@ public final class wp0 extends FrameLayout {
                     }
                 });
                 textView2.setOnClickListener(new k1(xzVar, (byte) 17));
-                setOnClickListener(new wg((Object) this, (Object) gw1Var, (Object) bb7Var, (Object) str2, (byte) 4));
+                setOnClickListener(new wg((Object) this, (Object) gw1Var, (Object) db7Var, (Object) str2, (byte) 4));
                 imageView.setOnClickListener(new k1(xzVar2, (byte) 18));
             }
             TLRPC.PhotoSize x4 = xf4.x(photo2.sizes, 48, true, null, true);
-            mf0Var.h(0, 0L, tt5.i(x4, bb7Var.V0), tt5.i(xf4.x(bb7Var.V0.sizes, 48, true, x4, false), bb7Var.V0), null, "48_48", "48_48", null);
+            mf0Var.h(0, 0L, vt5.i(x4, db7Var.V0), vt5.i(xf4.x(db7Var.V0.sizes, 48, true, x4, false), db7Var.V0), null, "48_48", "48_48", null);
             mf0Var.setVisibility(0);
             imageView.setVisibility(8);
         }
         z2 = z;
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ii6.M0(2131744818, null));
-        int i2 = eyb.xi;
-        ayb aybVar2 = this.a;
-        spannableStringBuilder2.setSpan(new fs4(i2, aybVar2), 0, spannableStringBuilder2.length(), 33);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ki6.M0(2131744818, null));
+        int i2 = gyb.xi;
+        cyb cybVar2 = this.a;
+        spannableStringBuilder2.setSpan(new fs4(i2, cybVar2), 0, spannableStringBuilder2.length(), 33);
         spannableStringBuilder2.append((CharSequence) " \u2009");
         spannableStringBuilder2.append(m);
         measureText = textView.getPaint().measureText(spannableStringBuilder2.toString());
@@ -212,13 +212,13 @@ public final class wp0 extends FrameLayout {
         if (measureText <= measureText2) {
         }
         textView.setText(spannableStringBuilder2);
-        gd6Var.setText(m2);
-        gd6Var.setOnLinkPressListener(new fd6() { // from class: vp0
-            @Override // fd6
+        id6Var.setText(m2);
+        id6Var.setOnLinkPressListener(new hd6() { // from class: vp0
+            @Override // hd6
             public final void a(ClickableSpan clickableSpan) {
-                bb7 bb7Var2 = bb7Var;
+                db7 db7Var2 = db7Var;
                 gw1 gw1Var2 = gw1Var;
-                gw1Var2.V9(bb7Var2, false, false);
+                gw1Var2.V9(db7Var2, false, false);
                 if (clickableSpan instanceof URLSpan) {
                     String url = ((URLSpan) clickableSpan).getURL();
                     if (url != null) {
@@ -233,7 +233,7 @@ public final class wp0 extends FrameLayout {
             }
         });
         textView22.setOnClickListener(new k1(xzVar, (byte) 17));
-        setOnClickListener(new wg((Object) this, (Object) gw1Var, (Object) bb7Var, (Object) str2, (byte) 4));
+        setOnClickListener(new wg((Object) this, (Object) gw1Var, (Object) db7Var, (Object) str2, (byte) 4));
         imageView.setOnClickListener(new k1(xzVar2, (byte) 18));
     }
 }

@@ -1,44 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public enum h6c extends c7c {
+public enum h6c extends e7c {
     public h6c() {
-        super("BeforeDoctypeName", 51);
+        super("CommentEndBang", 49);
     }
 
-    @Override // c7c
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        c4c c4cVar = m4cVar.m;
-        boolean o = ul1Var.o();
-        i6c i6cVar = c7c.q0;
-        if (o) {
-            c4cVar.s();
-            m4cVar.c = i6cVar;
-            return;
-        }
+    @Override // e7c
+    public final void c(o4c o4cVar, ul1 ul1Var) {
+        d4c d4cVar = o4cVar.n;
         char d = ul1Var.d();
+        d6c d6cVar = e7c.k0;
         if (d == 0) {
-            m4cVar.m(this);
-            c4cVar.s();
-            c4cVar.e.append((char) 65533);
-            m4cVar.c = i6cVar;
+            o4cVar.m(this);
+            StringBuilder sb = d4cVar.e;
+            sb.append("--!");
+            sb.append((char) 65533);
+            o4cVar.c = d6cVar;
             return;
         }
-        if (d != ' ') {
-            if (d == 65535) {
-                m4cVar.l(this);
-                c4cVar.s();
-                m4cVar.j();
-                m4cVar.c = c7c.a;
-                return;
-            }
-            if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                return;
-            }
-            c4cVar.s();
-            c4cVar.e.append(d);
-            m4cVar.c = i6cVar;
+        if (d == '-') {
+            d4cVar.e.append("--!");
+            o4cVar.c = e7c.l0;
+            return;
+        }
+        z4c z4cVar = e7c.a;
+        if (d == '>') {
+            o4cVar.i();
+            o4cVar.c = z4cVar;
+        } else if (d == 65535) {
+            o4cVar.l(this);
+            o4cVar.i();
+            o4cVar.c = z4cVar;
+        } else {
+            StringBuilder sb2 = d4cVar.e;
+            sb2.append("--!");
+            sb2.append(d);
+            o4cVar.c = d6cVar;
         }
     }
 }

@@ -8,14 +8,14 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public class e41 {
     public static e41 x;
     public int a;
     public int b;
     public r21 c;
-    public nza d;
+    public pza d;
     public final i31 e;
     public final u21 f;
     public final e g;
@@ -71,7 +71,7 @@ public class e41 {
             i++;
         }
         if (e41Var != null) {
-            e41Var.c(0L, mj7.e1().getBoolean("view_animations", true));
+            e41Var.c(0L, oj7.e1().getBoolean("view_animations", true));
         }
     }
 
@@ -107,7 +107,7 @@ public class e41 {
     }
 
     public final void b() {
-        c(0L, mj7.e1().getBoolean("view_animations", true));
+        c(0L, oj7.e1().getBoolean("view_animations", true));
     }
 
     public final void c(long j, boolean z) {
@@ -120,7 +120,7 @@ public class e41 {
         if (x == this) {
             x = null;
         }
-        WeakHashMap weakHashMap = trc.a;
+        WeakHashMap weakHashMap = vrc.a;
         byte b2 = 1;
         if (i31Var.isLaidOut() || this.u) {
             i31Var.removeCallbacks(this.i);
@@ -199,7 +199,7 @@ public class e41 {
         ViewParent parent = i31Var.getParent();
         u21 u21Var = this.f;
         if (parent != u21Var) {
-            trb.b("Layout has incorrect parent");
+            vrb.b("Layout has incorrect parent");
             return;
         }
         e41 e41Var = x;
@@ -218,20 +218,20 @@ public class e41 {
                     int e = a31Var2 != null ? a31Var2.e(e41Var2.a) : 0;
                     int i9 = e41Var2.p;
                     if (i9 != e) {
-                        nza nzaVar = e41Var2.d;
-                        if (nzaVar == null || !nzaVar.f) {
-                            nza nzaVar2 = new nza(new vo4(i9));
-                            oza ozaVar = new oza();
-                            ozaVar.i = e;
-                            ozaVar.b(900.0f);
-                            ozaVar.a(1.0f);
-                            nzaVar2.m = ozaVar;
-                            e41Var2.d = nzaVar2;
+                        pza pzaVar = e41Var2.d;
+                        if (pzaVar == null || !pzaVar.f) {
+                            pza pzaVar2 = new pza(new vo4(i9));
+                            qza qzaVar = new qza();
+                            qzaVar.i = e;
+                            qzaVar.b(900.0f);
+                            qzaVar.a(1.0f);
+                            pzaVar2.m = qzaVar;
+                            e41Var2.d = pzaVar2;
                             byte b = 1;
-                            nzaVar2.b(new p20(e41Var2, b));
+                            pzaVar2.b(new p20(e41Var2, b));
                             e41Var2.d.a(new qx0(e41Var2, b));
                         } else {
-                            nzaVar.m.i = e;
+                            pzaVar.m.i = e;
                         }
                         e41Var2.d.h();
                     }

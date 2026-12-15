@@ -1,47 +1,37 @@
 // default package
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.io.Closeable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class fn7 implements Closeable, x96 {
-    public static final s33 e = new s33("MobileVisionBase", "", (byte) 1);
-    public final AtomicBoolean a = new AtomicBoolean(false);
-    public final lp6 b;
-    public final CancellationTokenSource c;
-    public final Executor d;
+public final class fn7 extends js5 {
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
 
-    public fn7(lp6 lp6Var, Executor executor) {
-        this.b = lp6Var;
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        this.c = cancellationTokenSource;
-        this.d = executor;
-        ((AtomicInteger) lp6Var.b).incrementAndGet();
-        lp6Var.a(executor, ird.a, cancellationTokenSource.getToken()).addOnFailureListener(aif.f);
+    public fn7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        super("MLLT");
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
     }
 
-    public final synchronized Task c(tw5 tw5Var) {
-        if (this.a.get()) {
-            return Tasks.forException(new bn7("This detector is already closed!", 14));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (tw5Var.b < 32 || tw5Var.c < 32) {
-            return Tasks.forException(new bn7("InputImage width and height should be at least 32!", 3));
+        if (obj == null || fn7.class != obj.getClass()) {
+            return false;
         }
-        return this.b.a(this.d, new wta(this, tw5Var), this.c.getToken());
+        fn7 fn7Var = (fn7) obj;
+        return this.b == fn7Var.b && this.c == fn7Var.c && this.d == fn7Var.d && Arrays.equals(this.e, fn7Var.e) && Arrays.equals(this.f, fn7Var.f);
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    @n08(o96.ON_DESTROY)
-    public synchronized void close() {
-        if (!this.a.getAndSet(true)) {
-            this.c.cancel();
-            this.b.g(this.d);
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(this.f) + ((Arrays.hashCode(this.e) + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
     }
 }

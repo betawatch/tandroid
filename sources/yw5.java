@@ -1,24 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class yw5 implements z59, dba {
-    public final Object a;
+public final class yw5 extends rz2 {
+    public Object a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ wuf c;
+    public int d;
 
-    public /* synthetic */ yw5(Object obj) {
-        this.a = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yw5(wuf wufVar, rz2 rz2Var) {
+        super(rz2Var);
+        this.c = wufVar;
     }
 
-    public static yw5 a(Object obj) {
-        if (obj != null) {
-            return new yw5(obj);
-        }
-        zad.f("instance cannot be null");
-        return null;
-    }
-
-    @Override // a69
-    public final Object get() {
-        return this.a;
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.B(null, this);
     }
 }

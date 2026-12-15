@@ -4,17 +4,17 @@ import android.content.Context;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class kw1 extends FrameLayout {
-    public final ayb a;
+    public final cyb a;
     public jw1 b;
     public v03 c;
     public boolean d;
 
-    public kw1(Context context, ayb aybVar) {
+    public kw1(Context context, cyb cybVar) {
         super(context);
-        this.a = aybVar;
+        this.a = cybVar;
     }
 
     public final void a(int i, boolean z) {
@@ -22,7 +22,7 @@ public final class kw1 extends FrameLayout {
             v03 v03Var = new v03(getContext(), this.a);
             this.c = v03Var;
             v03Var.setReverse(this.d);
-            addView(this.c, j3f.e(-1, 28, 48));
+            addView(this.c, l3f.e(-1, 28, 48));
         }
         this.c.a.c(i, z);
     }
@@ -45,7 +45,7 @@ public final class kw1 extends FrameLayout {
             jw1Var.d = imageView;
             imageView.setBackground(jw1Var.e);
             jw1Var.d.setVisibility(8);
-            jw1Var.addView(jw1Var.d, j3f.e(46, 46, 17));
+            jw1Var.addView(jw1Var.d, l3f.e(46, 46, 17));
         }
         on0 on0Var = jw1Var.a;
         if (!on0Var.f && on0Var.e == 0.0f) {

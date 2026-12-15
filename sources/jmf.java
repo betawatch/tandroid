@@ -1,42 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class jmf extends nuf {
-    private static final jmf zzb;
-    private int zzd;
-    private boolean zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private cof zzi;
-    private int zzj;
-    private boolean zzk;
-
-    static {
-        jmf jmfVar = new jmf();
-        zzb = jmfVar;
-        nuf.e(jmf.class, jmfVar);
-    }
-
-    @Override // nuf
-    public final Object h(int i, nuf nufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new kwf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005ဉ\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", bm2.r, "zzg", wle.n, "zzh", glf.n, "zzi", "zzj", in7.r, "zzk"});
-        }
-        if (i2 == 3) {
-            return new jmf();
-        }
-        if (i2 == 4) {
-            return new noe(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
-    }
+public abstract class jmf {
 }

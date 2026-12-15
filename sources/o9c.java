@@ -1,28 +1,50 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class o9c extends z9c {
-    public final /* synthetic */ bac q3;
+public final class o9c extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ dac c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o9c(bac bacVar, Context context) {
-        super(bacVar, context);
-        this.q3 = bacVar;
+    public /* synthetic */ o9c(dac dacVar, boolean z, byte b) {
+        this.a = b;
+        this.c = dacVar;
+        this.b = z;
     }
 
-    @Override // eg9
-    public final boolean Y0() {
-        ArrayList arrayList = this.q3.b;
-        return (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((u9c) arrayList.get(0)).c == null || ((u9c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) ? false : true;
-    }
-
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.q3.A0();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        byte b = this.a;
+        dac dacVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                dacVar.X0(z ? 1.0f : 0.0f);
+                if (!z) {
+                    Activity parentActivity = dacVar.getParentActivity();
+                    i = ((e) dacVar).classGuid;
+                    bm.j3(parentActivity, i);
+                    dacVar.s0.setVisibility(8);
+                    dacVar.V0(true);
+                    break;
+                } else {
+                    dacVar.r0.setVisibility(8);
+                    break;
+                }
+            default:
+                if (!z) {
+                    dacVar.p0.setVisibility(8);
+                    break;
+                }
+                break;
+        }
     }
 }

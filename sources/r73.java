@@ -5,7 +5,7 @@ import android.util.Log;
 import android.widget.Filter;
 import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class r73 extends Filter {
     public q73 a;
@@ -23,12 +23,12 @@ public final class r73 extends Filter {
     */
     public final Filter.FilterResults performFiltering(CharSequence charSequence) {
         Cursor cursor;
-        lpb lpbVar = (lpb) this.a;
-        SearchView searchView = lpbVar.w;
+        npb npbVar = (npb) this.a;
+        SearchView searchView = npbVar.w;
         String charSequence2 = charSequence == null ? "" : charSequence.toString();
         if (searchView.getVisibility() == 0 && searchView.getWindowVisibility() == 0) {
             try {
-                cursor = lpbVar.f(lpbVar.x, charSequence2);
+                cursor = npbVar.f(npbVar.x, charSequence2);
             } catch (RuntimeException e) {
                 Log.w("SuggestionsAdapter", "Search suggestions query threw an exception.", e);
             }

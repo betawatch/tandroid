@@ -1,151 +1,128 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.GradientDrawable;
+import android.animation.TimeInterpolator;
+import android.content.Context;
 import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class jec extends wz0 {
-    public ImageView O1;
-    public FrameLayout P1;
-    public o61 Q1;
-    public CharSequence R1;
-    public boolean S1;
-    public CharSequence T1;
-    public tw3 U1;
-    public String V1;
-    public String W1;
-    public int X1;
-    public String[] Y1;
-    public String[] Z1;
-    public tjc a2;
-    public boolean b2;
-    public int c2;
-    public int d2;
-    public int e2;
-
-    @Override // wz0
-    public final dg9 B0(eg9 eg9Var) {
-        tjc tjcVar = new tjc(eg9Var, getContext(), this.a, 0, true, new cec(this, (byte) 0), this.H0);
-        this.a2 = tjcVar;
-        tjcVar.r = false;
-        return tjcVar;
+public final class jec extends jic {
+    static {
+        jic.h(new jec());
     }
 
-    @Override // wz0
-    public final CharSequence E0() {
-        return "Translate";
+    public static kic i(int i, CharSequence charSequence, boolean z, View.OnClickListener onClickListener, hd6 hd6Var, View.OnClickListener onClickListener2) {
+        kic M = kic.M(jec.class);
+        M.d = i;
+        M.m = charSequence;
+        M.f = z;
+        M.u = false;
+        M.E = onClickListener;
+        M.H = hd6Var;
+        M.F = onClickListener2;
+        return M;
     }
 
-    @Override // wz0
-    public final void G0(float f) {
-        ImageView imageView = this.O1;
-        float f2 = 1.0f - f;
-        imageView.setAlpha(f2);
-        imageView.setScaleX(bm.U1(0.6f, 1.0f, f2));
-        imageView.setScaleY(bm.U1(0.6f, 1.0f, f2));
-    }
-
-    public final void T0(t06 t06Var, LinearLayout linearLayout, boolean z, String str, Runnable runnable) {
-        int i = eyb.y8;
-        int i2 = eyb.z8;
-        c8 c8Var = new c8(1, this.H0, getContext(), false, false);
-        c8Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        c8Var.setText(str);
-        c8Var.setChecked(z);
-        c8Var.d(eyb.u0(i, this.H0), eyb.u0(i2, this.H0));
-        c8Var.setSelectorColor(eyb.p1(0.12f, eyb.u0(i, this.H0)));
-        c8Var.setOnClickListener(new q(t06Var, z, runnable, (byte) 1));
-        linearLayout.addView(c8Var, j3f.o(-1, -2));
-    }
-
-    public final void U0() {
-        if (this.c2 >= 0) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.c2, true);
-            this.c2 = -1;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // jic
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        int i;
+        ImageView imageView;
+        kec kecVar = (kec) view;
+        CharSequence charSequence = kicVar.m;
+        boolean z2 = kicVar.f;
+        View.OnClickListener onClickListener = kicVar.E;
+        Object obj = kicVar.H;
+        hd6 hd6Var = obj != null ? (hd6) obj : null;
+        boolean z3 = kicVar.u;
+        View.OnClickListener onClickListener2 = kicVar.F;
+        ImageView imageView2 = kecVar.n;
+        TextView textView = kecVar.d;
+        hec hecVar = kecVar.c;
+        iec iecVar = kecVar.f;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence == null ? "" : bn.cloneSpans(charSequence));
+        int i2 = 0;
+        th6[] th6VarArr = (th6[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), th6.class);
+        if (th6VarArr != null) {
+            while (i2 < th6VarArr.length) {
+                int spanStart = spannableStringBuilder.getSpanStart(th6VarArr[i2]);
+                int spanEnd = spannableStringBuilder.getSpanEnd(th6VarArr[i2]);
+                boolean z4 = z3;
+                spannableStringBuilder.removeSpan(th6VarArr[i2]);
+                int i3 = i2;
+                th6 th6Var = th6VarArr[i3];
+                View.OnClickListener onClickListener3 = onClickListener2;
+                th6 th6Var2 = new th6(iecVar, th6Var.a, th6Var.d, null);
+                th6 th6Var3 = th6VarArr[i3];
+                th6Var2.f = th6Var3.f;
+                th6Var2.h = th6Var3.h;
+                th6Var2.n = th6Var3.n;
+                if (!th6Var3.n || hp2.h(gyb.u0(gyb.A6, kecVar.a)) <= 0.5d) {
+                    imageView = imageView2;
+                } else {
+                    float max = Math.max(0.05f, th6VarArr[i3].h);
+                    imageView = imageView2;
+                    th6Var2.a(gyb.p1(Math.min(1.0f, 0.07f / max), -1), gyb.p1(Math.min(1.0f, 0.115f / max), -1));
+                }
+                spannableStringBuilder.setSpan(th6Var2, spanStart, spanEnd, 33);
+                i2 = i3 + 1;
+                z3 = z4;
+                onClickListener2 = onClickListener3;
+                imageView2 = imageView;
+            }
         }
-    }
-
-    public final void V0() {
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        byte b = 1;
-        byte b2 = 0;
-        CharSequence[] charSequenceArr = {this.R1};
-        tL_textWithEntities.entities = qy6.d0(this.a).Y(charSequenceArr, true, true);
-        CharSequence charSequence = charSequenceArr[0];
-        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
-        if (this.U1 != null) {
-            this.Q1.setLoading(true);
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) ii6.M0(2131748497, null));
-        spannableStringBuilder.setSpan(new rh6(null, bm.M(120.0f), 0, null), 0, spannableStringBuilder.length(), 33);
-        this.T1 = spannableStringBuilder;
-        this.S1 = true;
-        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
-        tL_messages_translateText.to_lang = this.W1;
-        tL_messages_translateText.flags |= 2;
-        tL_messages_translateText.text.add(tL_textWithEntities);
-        int i = this.X1;
-        if (i != 1) {
-            tL_messages_translateText.flags |= 4;
-            tL_messages_translateText.tone = this.Y1[i];
-        }
-        this.c2 = ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_translateText, new tc(b2), new cec(this, b));
-        this.a2.O(true);
-    }
-
-    @Override // wz0, vy0
-    public final void b0() {
-        super.b0();
-        ValueAnimator valueAnimator = this.N0;
-        FrameLayout frameLayout = this.P1;
-        if (valueAnimator != null) {
-            frameLayout.setTranslationY(-((Float) valueAnimator.getAnimatedValue()).floatValue());
+        View.OnClickListener onClickListener4 = onClickListener2;
+        boolean z5 = z3;
+        ImageView imageView3 = imageView2;
+        if (!kecVar.h || z2) {
+            i = 0;
+            hecVar.setVisibility(z2 ? 0 : 8);
+            iecVar.setVisibility(!z2 ? 0 : 8);
         } else {
-            frameLayout.setTranslationY(0.0f);
+            i = 0;
+            hecVar.setVisibility(0);
+            iecVar.setVisibility(0);
+            ViewPropertyAnimator withEndAction = hecVar.animate().alpha(0.0f).withEndAction(new wrb(kecVar, (byte) 21));
+            TimeInterpolator timeInterpolator = f73.h;
+            withEndAction.setInterpolator(timeInterpolator).setDuration(320L).start();
+            iecVar.animate().alpha(1.0f).setInterpolator(timeInterpolator).setDuration(320L).start();
         }
+        kecVar.h = z2;
+        textView.setVisibility(z2 ? i : 8);
+        textView.setOnClickListener(onClickListener);
+        kecVar.setClipChildren(z2);
+        hecVar.setText(spannableStringBuilder);
+        iecVar.setText(spannableStringBuilder);
+        iecVar.setTextIsSelectable((z5 || !(th6VarArr == null || th6VarArr.length == 0)) ? i : 1);
+        iecVar.setOnLinkPressListener(hd6Var);
+        imageView3.setVisibility(onClickListener4 != null ? i : 8);
+        imageView3.setOnClickListener(onClickListener4);
+        kecVar.b = z;
+        kecVar.setWillNotDraw(!z);
     }
 
-    @Override // vy0
-    public final void l0() {
-        FrameLayout frameLayout = this.P1;
-        try {
-            super.l0();
-            int u0 = eyb.u0(eyb.U6, this.H0);
-            if (u0 != this.e2) {
-                this.e2 = u0;
-                o0(u0);
-            }
-            if (frameLayout == null || !(frameLayout.getBackground() instanceof GradientDrawable) || u0 == this.d2) {
-                return;
-            }
-            this.d2 = u0;
-            ((GradientDrawable) frameLayout.getBackground()).setColors(new int[]{eyb.p1(0.0f, u0), u0, u0});
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
+    @Override // jic
+    public final boolean c(kic kicVar, kic kicVar2) {
+        return TextUtils.equals(kicVar.m, kicVar2.m) && kicVar.f == kicVar2.f;
     }
 
-    @Override // vy0, android.app.Dialog
-    public final void show() {
-        o61 o61Var = this.Q1;
-        super.show();
-        sz0 sz0Var = this.k1;
-        if (sz0Var != null) {
-            sz0Var.setTitle("Translate");
-        }
-        this.a2.O(false);
-        V0();
-        if (this.U1 != null) {
-            o61Var.setText("Use This Translation");
-            o61Var.setOnClickListener(new bec(this, (byte) 3));
-        }
+    @Override // jic
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        return new kec(context, cybVar);
+    }
+
+    @Override // jic
+    public final boolean e(kic kicVar, kic kicVar2) {
+        return kicVar.d == kicVar2.d;
+    }
+
+    @Override // jic
+    public final boolean f() {
+        return false;
     }
 }

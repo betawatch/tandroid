@@ -10,13 +10,13 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class pw implements Runnable {
     public static final /* synthetic */ pw b = new pw(14);
     public final /* synthetic */ byte a;
 
-    public pw(a09 a09Var, int i) {
+    public pw(c09 c09Var, int i) {
         this.a = (byte) 1;
     }
 
@@ -53,7 +53,7 @@ public final class pw implements Runnable {
                 return;
             case 7:
                 try {
-                    int i = vbc.a;
+                    int i = xbc.a;
                     Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
                     if (i04.j != null) {
                         i04.a().c();
@@ -61,7 +61,7 @@ public final class pw implements Runnable {
                     Trace.endSection();
                     return;
                 } catch (Throwable th) {
-                    int i2 = vbc.a;
+                    int i2 = xbc.a;
                     Trace.endSection();
                     throw th;
                 }
@@ -72,25 +72,25 @@ public final class pw implements Runnable {
                 return;
             case 10:
                 Utilities.b.nextInt();
-                k75[] k75VarArr = sgb.a;
-                sv7.f(glc.t0).k(2, 0);
-                bm.g3(sgb.o, 1000L);
+                m75[] m75VarArr = ugb.a;
+                uv7.f(ilc.t0).k(2, 0);
+                bm.g3(ugb.o, 1000L);
                 LaunchActivity.Q().getFragmentView();
                 return;
             case 11:
-                eyb.j = false;
-                eyb.l(false);
+                gyb.j = false;
+                gyb.l(false);
                 return;
             case 12:
-                eyb.k = false;
-                eyb.l(true);
+                gyb.k = false;
+                gyb.l(true);
                 return;
             case 13:
-                pvc pvcVar = pvc.U;
-                if (pvcVar != null) {
-                    ovc ovcVar = pvcVar.b;
-                    int i3 = ovc.h;
-                    bm.r(ovcVar.f.O);
+                rvc rvcVar = rvc.U;
+                if (rvcVar != null) {
+                    qvc qvcVar = rvcVar.b;
+                    int i3 = qvc.h;
+                    bm.r(qvcVar.f.O);
                     return;
                 }
                 return;

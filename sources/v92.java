@@ -4,19 +4,19 @@ import android.view.View;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class v92 extends pgb {
+public final class v92 extends rgb {
     public final /* synthetic */ byte S = 2;
     public final /* synthetic */ View T;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v92(clc clcVar) {
+    public v92(elc elcVar) {
         super(null, false);
-        this.T = clcVar;
+        this.T = elcVar;
     }
 
-    @Override // pgb
+    @Override // rgb
     public final void f(long j) {
         byte b = this.S;
         View view = this.T;
@@ -26,14 +26,14 @@ public final class v92 extends pgb {
                 w92Var.I.getOrCreateStoryViewer().H(w92Var.getContext(), j, new ff1(this, (byte) 20));
                 break;
             case 1:
-                ((gc9) view).b(j);
+                ((ic9) view).b(j);
                 break;
             default:
-                clc clcVar = (clc) view;
+                elc elcVar = (elc) view;
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
                     Q.getOrCreateStoryViewer().getClass();
-                    Q.getOrCreateStoryViewer().H(clcVar.getContext(), j, kgb.a((eg9) clcVar.getParent()));
+                    Q.getOrCreateStoryViewer().H(elcVar.getContext(), j, mgb.a((gg9) elcVar.getParent()));
                     break;
                 }
                 break;
@@ -41,9 +41,9 @@ public final class v92 extends pgb {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v92(gc9 gc9Var, ayb aybVar) {
-        super(aybVar, false);
-        this.T = gc9Var;
+    public v92(ic9 ic9Var, cyb cybVar) {
+        super(cybVar, false);
+        this.T = ic9Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

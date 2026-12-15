@@ -1,50 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class rwe extends kye {
-    public final int e;
-    public final int f;
+public final class rwe implements iz7 {
+    public static final rwe a = new rwe();
 
-    public rwe(byte[] bArr, int i, int i2) {
-        super(bArr);
-        kye.l(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
     }
 
-    @Override // kye
-    public final byte h(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.e + i];
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i < 0) {
-            StringBuilder sb = new StringBuilder(22);
-            sb.append("Index < 0: ");
-            sb.append(i);
-            throw new ArrayIndexOutOfBoundsException(sb.toString());
-        }
-        StringBuilder sb2 = new StringBuilder(40);
-        sb2.append("Index > length: ");
-        sb2.append(i);
-        sb2.append(", ");
-        sb2.append(i2);
-        throw new ArrayIndexOutOfBoundsException(sb2.toString());
-    }
-
-    @Override // kye
-    public final int i() {
-        return this.f;
-    }
-
-    @Override // kye
-    public final byte k(int i) {
-        return this.b[this.e + i];
-    }
-
-    @Override // kye
-    public final int m() {
-        return this.e;
+        throw null;
     }
 }

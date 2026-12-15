@@ -10,7 +10,7 @@ import android.os.SystemClock;
 import android.view.WindowManager;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class bs2 implements SensorEventListener {
     public float E;
@@ -18,7 +18,7 @@ public final class bs2 implements SensorEventListener {
     public float G;
     public boolean H;
     public long I;
-    public final wi6 a;
+    public final yi6 a;
     public SensorManager b;
     public Sensor c;
     public Sensor d;
@@ -32,8 +32,8 @@ public final class bs2 implements SensorEventListener {
     public boolean x;
     public float y;
 
-    public bs2(wi6 wi6Var) {
-        this.a = wi6Var;
+    public bs2(yi6 yi6Var) {
+        this.a = yi6Var;
     }
 
     public final void a(Location location) {
@@ -95,9 +95,9 @@ public final class bs2 implements SensorEventListener {
         }
         if (windowManager != null && windowManager.getDefaultDisplay() != null) {
             i = windowManager.getDefaultDisplay().getRotation();
-            i2 = sv7.M1;
+            i2 = uv7.M1;
             if (i == 1) {
-                i3 = sv7.N1;
+                i3 = uv7.N1;
                 if (i != 2) {
                     if (i != 3) {
                         i3 = 2;
@@ -161,7 +161,7 @@ public final class bs2 implements SensorEventListener {
             return;
         }
         i = 0;
-        i2 = sv7.M1;
+        i2 = uv7.M1;
         if (i == 1) {
         }
         if (SensorManager.remapCoordinateSystem(this.h, i2, i3, this.n)) {

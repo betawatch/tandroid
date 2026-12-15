@@ -16,7 +16,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class vi3 extends FrameLayout {
     public int a;
@@ -100,19 +100,19 @@ public final class vi3 extends FrameLayout {
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        gr5 gr5Var;
-        gr5 gr5Var2;
+        ir5 ir5Var;
+        ir5 ir5Var2;
         a aVar;
         a aVar2;
         super.dispatchDraw(canvas);
         xi3 xi3Var = this.n;
-        gr5Var = ((e) xi3Var).parentLayout;
-        if (gr5Var != null) {
-            gr5Var2 = ((e) xi3Var).parentLayout;
+        ir5Var = ((e) xi3Var).parentLayout;
+        if (ir5Var != null) {
+            ir5Var2 = ((e) xi3Var).parentLayout;
             aVar = ((e) xi3Var).actionBar;
             int measuredHeight = aVar.getMeasuredHeight();
             aVar2 = ((e) xi3Var).actionBar;
-            ((ActionBarLayout) gr5Var2).n(canvas, sv7.d4, measuredHeight + ((int) aVar2.getTranslationY()));
+            ((ActionBarLayout) ir5Var2).n(canvas, uv7.d4, measuredHeight + ((int) aVar2.getTranslationY()));
         }
     }
 
@@ -122,7 +122,7 @@ public final class vi3 extends FrameLayout {
         a aVar2;
         xi3 xi3Var = this.n;
         Paint paint = xi3Var.d;
-        paint.setColor(eyb.v0(null, eyb.X5, false));
+        paint.setColor(gyb.v0(null, gyb.X5, false));
         aVar = ((e) xi3Var).actionBar;
         float measuredHeight = aVar.getMeasuredHeight();
         aVar2 = ((e) xi3Var).actionBar;
@@ -150,13 +150,13 @@ public final class vi3 extends FrameLayout {
         for (int i3 = 0; i3 < wi3VarArr.length; i3++) {
             wi3 wi3Var = wi3VarArr[i3];
             if (wi3Var != null) {
-                eg9 eg9Var = wi3Var.d;
-                if (eg9Var != null) {
-                    wi3VarArr[i3].d.setPadding(0, measuredHeight - ((ViewGroup.MarginLayoutParams) eg9Var.getLayoutParams()).topMargin, 0, 0);
+                gg9 gg9Var = wi3Var.d;
+                if (gg9Var != null) {
+                    wi3VarArr[i3].d.setPadding(0, measuredHeight - ((ViewGroup.MarginLayoutParams) gg9Var.getLayoutParams()).topMargin, 0, 0);
                 }
-                xc9 xc9Var = wi3VarArr[i3].e;
-                if (xc9Var != null) {
-                    xc9Var.setPadding(0, measuredHeight, 0, 0);
+                zc9 zc9Var = wi3VarArr[i3].e;
+                if (zc9Var != null) {
+                    zc9Var.setPadding(0, measuredHeight, 0, 0);
                 }
             }
         }
@@ -178,15 +178,15 @@ public final class vi3 extends FrameLayout {
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        gr5 gr5Var;
+        ir5 ir5Var;
         float f;
         float f2;
         a aVar;
         float measuredWidth;
         xi3 xi3Var = this.n;
         wi3[] wi3VarArr = xi3Var.f;
-        gr5Var = ((e) xi3Var).parentLayout;
-        if (((ActionBarLayout) gr5Var).h() || a()) {
+        ir5Var = ((e) xi3Var).parentLayout;
+        if (((ActionBarLayout) ir5Var).h() || a()) {
             return false;
         }
         if (motionEvent != null) {
@@ -269,7 +269,7 @@ public final class vi3 extends FrameLayout {
                 int measuredWidth2 = getMeasuredWidth();
                 float f3 = measuredWidth2 / 2;
                 float J = (bm.J(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth2)) * f3) + f3;
-                xi3Var.h.setDuration(Math.max(sv7.f2, Math.min(Math.abs(f) > 0.0f ? Math.round(Math.abs(J / r6) * 1000.0f) << 2 : (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f), 600)));
+                xi3Var.h.setDuration(Math.max(uv7.f2, Math.min(Math.abs(f) > 0.0f ? Math.round(Math.abs(J / r6) * 1000.0f) << 2 : (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f), 600)));
                 xi3Var.h.addListener(new zi2(this, (byte) 7));
                 xi3Var.h.start();
                 xi3Var.n = true;

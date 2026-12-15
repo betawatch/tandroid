@@ -3,7 +3,7 @@
 import android.text.style.CharacterStyle;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class hu1 extends u11 {
     public final /* synthetic */ byte d = 1;
@@ -28,7 +28,7 @@ public final class hu1 extends u11 {
                 break;
             default:
                 if (!z) {
-                    bm.g3(new da7((gd6) view, (byte) 19), 240L);
+                    bm.g3(new da7((id6) view, (byte) 20), 240L);
                     break;
                 }
                 break;
@@ -52,13 +52,13 @@ public final class hu1 extends u11 {
                 lm1Var.invalidate();
                 break;
             default:
-                ((gd6) view).setLoading((CharacterStyle) obj);
+                ((id6) view).setLoading((CharacterStyle) obj);
                 break;
         }
     }
 
-    public hu1(gd6 gd6Var, CharacterStyle characterStyle) {
-        this.e = gd6Var;
+    public hu1(id6 id6Var, CharacterStyle characterStyle) {
+        this.e = id6Var;
         this.f = characterStyle;
     }
 }

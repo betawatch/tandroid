@@ -1,34 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s29 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g39 b;
-    public final /* synthetic */ int c;
+public final /* synthetic */ class s29 implements qb4, wmc {
+    public final /* synthetic */ opa a;
 
-    public /* synthetic */ s29(g39 g39Var, int i, byte b) {
-        this.a = b;
-        this.b = g39Var;
-        this.c = i;
+    public /* synthetic */ s29(opa opaVar) {
+        this.a = opaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        g39 g39Var = this.b;
-        switch (b) {
-            case 0:
-                g39Var.f.scrollBy(0, i);
-                break;
-            default:
-                za zaVar = g39Var.f;
-                if (zaVar != null) {
-                    zaVar.setSpanCount(i);
-                    break;
-                }
-                break;
+    @Override // wmc
+    public final Object f(Integer num, Object obj) {
+        opa opaVar = this.a;
+        opaVar.j();
+        if (num.intValue() != -1) {
+            return Boolean.FALSE;
         }
+        opaVar.i(new r29(opaVar, (byte) 1), null);
+        return Boolean.TRUE;
+    }
+
+    @Override // qb4
+    public final void u(int i, float f, float f2, rb4 rb4Var) {
+        this.a.o();
+    }
+
+    @Override // qb4
+    public final void E(float f, int i) {
     }
 }

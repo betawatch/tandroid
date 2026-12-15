@@ -1,44 +1,33 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class k5a extends wd9 {
-    public final /* synthetic */ l5a g0;
+public final class k5a extends fue {
+    public final /* synthetic */ o5a a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k5a(l5a l5aVar, int i, View view, TLRPC.TL_reactionCount tL_reactionCount, ayb aybVar) {
-        super(null, i, view, tL_reactionCount, true, aybVar);
-        this.g0 = l5aVar;
+    public k5a(o5a o5aVar) {
+        this.a = o5aVar;
     }
 
-    @Override // wd9
-    public final boolean e() {
-        return this.v > 0 || this.t || this.E.k != 1.0f;
+    @Override // fue
+    public final boolean a(int i, int i2) {
+        o5a o5aVar = this.a;
+        return ((l5a) o5aVar.n.get(i)).equals(o5aVar.r.get(i2));
     }
 
-    @Override // wd9
-    public final boolean h() {
-        return !e();
+    @Override // fue
+    public final boolean b(int i, int i2) {
+        o5a o5aVar = this.a;
+        return ((l5a) o5aVar.n.get(i)).a.h == ((l5a) o5aVar.r.get(i2)).a.h;
     }
 
-    @Override // wd9
-    public final int i() {
-        return 18;
+    @Override // fue
+    public final int c() {
+        return this.a.r.size();
     }
 
-    @Override // wd9
-    public final void s(float f) {
-        int i = this.h;
-        l5a l5aVar = this.g0;
-        boolean z = l5aVar.e;
-        m5a m5aVar = l5aVar.s;
-        this.M = hp2.f(f, i, eyb.u0(z ? eyb.ok : eyb.gb, m5aVar.c));
-        int f2 = hp2.f(f, this.f, l5aVar.e ? eyb.u0(eyb.lk, m5aVar.c) : 0);
-        this.N = f2;
-        this.M = eyb.s(f2, this.M);
-        this.O = hp2.f(f, this.g, l5aVar.e ? 1526726655 : eyb.u0(eyb.hb, m5aVar.c));
+    @Override // fue
+    public final int d() {
+        return this.a.n.size();
     }
 }

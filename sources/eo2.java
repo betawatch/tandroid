@@ -12,7 +12,7 @@ import java.util.Set;
 
 /* loaded from: classes.dex */
 public abstract class eo2 extends ko2 {
-    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, tv4 tv4Var) {
+    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, vv4 vv4Var) {
         iterable.getClass();
         sb.append(charSequence2);
         int i = 0;
@@ -21,12 +21,12 @@ public abstract class eo2 extends ko2 {
             if (i > 1) {
                 sb.append(charSequence);
             }
-            jnb.a(sb, obj, tv4Var);
+            lnb.a(sb, obj, vv4Var);
         }
         sb.append(charSequence3);
     }
 
-    public static String f(Iterable iterable, String str, String str2, String str3, tv4 tv4Var, int i) {
+    public static String f(Iterable iterable, String str, String str2, String str3, vv4 vv4Var, int i) {
         if ((i & 1) != 0) {
             str = ", ";
         }
@@ -34,11 +34,11 @@ public abstract class eo2 extends ko2 {
         String str5 = (i & 2) != 0 ? "" : str2;
         String str6 = (i & 4) != 0 ? "" : str3;
         if ((i & 32) != 0) {
-            tv4Var = null;
+            vv4Var = null;
         }
         iterable.getClass();
         StringBuilder sb = new StringBuilder();
-        e(iterable, sb, str4, str5, str6, "...", tv4Var);
+        e(iterable, sb, str4, str5, str6, "...", vv4Var);
         return sb.toString();
     }
 
@@ -46,7 +46,7 @@ public abstract class eo2 extends ko2 {
         Object next;
         iterable.getClass();
         if (i < 0) {
-            kja.j(jo4.n(i, "Requested element count ", " is less than zero."));
+            mja.j(jo4.n(i, "Requested element count ", " is less than zero."));
             return null;
         }
         y54 y54Var = y54.a;
@@ -169,7 +169,7 @@ public abstract class eo2 extends ko2 {
             int size = collection.size();
             if (size != 0) {
                 if (size != 1) {
-                    LinkedHashSet linkedHashSet = new LinkedHashSet(or6.b(collection.size()));
+                    LinkedHashSet linkedHashSet = new LinkedHashSet(qr6.b(collection.size()));
                     i(iterable, linkedHashSet);
                     return linkedHashSet;
                 }

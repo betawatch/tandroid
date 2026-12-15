@@ -1,28 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class suf {
-    public static pef a;
-
-    public static synchronized kuf a(ytf ytfVar) {
-        kuf kufVar;
-        synchronized (suf.class) {
-            pef pefVar = a;
-            if (pefVar == null) {
-                pefVar = new pef((byte) 4);
-                a = pefVar;
-            }
-            kufVar = (kuf) pefVar.c(ytfVar);
-        }
-        return kufVar;
-    }
-
-    public static synchronized kuf b() {
-        kuf a2;
-        synchronized (suf.class) {
-            a2 = a(new ytf());
-        }
-        return a2;
-    }
+public interface suf extends xuf {
 }

@@ -1,14 +1,29 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class s09 extends ivb {
-    @Override // ivb
-    public final int a(int i) {
-        RectF rectF = ProfileActivity.s7;
-        return i;
+public final class s09 extends URLSpan {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ b19 b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s09(b19 b19Var, String str, String str2) {
+        super(str);
+        this.b = b19Var;
+        this.a = str2;
+    }
+
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        v11.u(this.b.f.getParentActivity(), this.a);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(true);
     }
 }

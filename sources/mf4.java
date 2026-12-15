@@ -4,7 +4,7 @@ import java.io.File;
 import java.util.ArrayList;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class mf4 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -60,12 +60,12 @@ public final /* synthetic */ class mf4 implements Runnable {
                     }
                 }
                 if (i == 2) {
-                    st5.z().f();
+                    ut5.z().f();
                     break;
                 }
                 break;
             default:
-                mj7.s1(this.b).k4(this.c, true);
+                oj7.s1(this.b).k4(this.c, true);
                 break;
         }
     }

@@ -6,18 +6,18 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class mf2 extends mf0 {
     Path H;
-    public final /* synthetic */ dza I;
+    public final /* synthetic */ fza I;
     public final /* synthetic */ nf2 J;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mf2(nf2 nf2Var, Context context, dza dzaVar) {
+    public mf2(nf2 nf2Var, Context context, fza fzaVar) {
         super(context);
         this.J = nf2Var;
-        this.I = dzaVar;
+        this.I = fzaVar;
         this.H = new Path();
     }
 
@@ -33,11 +33,11 @@ public final class mf2 extends mf0 {
             canvas.save();
             canvas.clipPath(this.H);
             int o = hp2.o(-1, 82);
-            dza dzaVar = this.I;
-            dzaVar.h(o);
+            fza fzaVar = this.I;
+            fzaVar.h(o);
             ImageReceiver imageReceiver2 = this.a;
-            dzaVar.setBounds((int) imageReceiver2.L0, (int) imageReceiver2.M0, (int) imageReceiver2.w(), (int) this.a.x());
-            dzaVar.draw(canvas);
+            fzaVar.setBounds((int) imageReceiver2.L0, (int) imageReceiver2.M0, (int) imageReceiver2.w(), (int) this.a.x());
+            fzaVar.draw(canvas);
             invalidate();
             canvas.restore();
         }

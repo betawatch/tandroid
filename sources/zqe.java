@@ -1,80 +1,94 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class zqe {
-    public static x43 a(String str, Bundle bundle) {
-        bundle.getClass();
-        try {
-            switch (str.hashCode()) {
-                case -1678407252:
-                    if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
-                        try {
-                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON");
-                            string.getClass();
-                            s73 s73Var = new s73("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle);
-                            if (string.length() != 0) {
-                                try {
-                                    new JSONObject(string);
-                                    return s73Var;
-                                } catch (Exception unused) {
-                                }
-                            }
-                            throw new IllegalArgumentException("credentialJson must not be empty, and must be a valid JSON");
-                        } catch (Exception unused2) {
-                            throw new mv4();
-                        }
+public final class zqe extends ryd {
+    private static volatile v8e zzbg;
+    private static final zqe zzbiv;
+    private int zzbb;
+    private String zzbis = "";
+    private long zzbit;
+    private long zzbiu;
+    private int zzya;
+
+    static {
+        zqe zqeVar = new zqe();
+        zzbiv = zqeVar;
+        ryd.c(zqe.class, zqeVar);
+    }
+
+    public static yqe j() {
+        return (yqe) ((pyd) zzbiv.a(5));
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, v8e] */
+    @Override // ryd
+    public final Object a(int i) {
+        v8e v8eVar;
+        switch (kre.a[i - 1]) {
+            case 1:
+                return new zqe();
+            case 2:
+                return new yqe(zzbiv);
+            case 3:
+                return new aae(zzbiv, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0005\u0000\u0000\u0000\u0001\u0004\u0000\u0002\b\u0001\u0003\u0002\u0002\u0004\u0002\u0003", new Object[]{"zzbb", "zzya", "zzbis", "zzbit", "zzbiu"});
+            case 4:
+                return zzbiv;
+            case 5:
+                v8e v8eVar2 = zzbg;
+                if (v8eVar2 != null) {
+                    return v8eVar2;
+                }
+                synchronized (zqe.class) {
+                    v8e v8eVar3 = zzbg;
+                    v8eVar = v8eVar3;
+                    if (v8eVar3 == null) {
+                        ?? qydVar = new qyd();
+                        zzbg = qydVar;
+                        v8eVar = qydVar;
                     }
-                    throw new mv4();
-                case -1072734346:
-                    if (str.equals("androidx.credentials.TYPE_RESTORE_CREDENTIAL")) {
-                        String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_GET_RESTORE_CREDENTIAL_RESPONSE");
-                        if (string2 == null) {
-                            throw new wu7("The device does not contain a restore credential.");
-                        }
-                        s73 s73Var2 = new s73("androidx.credentials.TYPE_RESTORE_CREDENTIAL", bundle);
-                        if (string2.length() != 0) {
-                            try {
-                                new JSONObject(string2);
-                                return s73Var2;
-                            } catch (Exception unused3) {
-                            }
-                        }
-                        throw new IllegalArgumentException("authenticationResponseJson must not be empty, and must be a valid JSON");
-                    }
-                    throw new mv4();
-                case -543568185:
-                    if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
-                        try {
-                            String string3 = bundle.getString("androidx.credentials.BUNDLE_KEY_ID");
-                            String string4 = bundle.getString("androidx.credentials.BUNDLE_KEY_PASSWORD");
-                            string3.getClass();
-                            string4.getClass();
-                            return new s73(string4, bundle, (byte) 2);
-                        } catch (Exception unused4) {
-                            throw new mv4();
-                        }
-                    }
-                    throw new mv4();
-                case -95037569:
-                    if (str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
-                        try {
-                            String string5 = bundle.getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON");
-                            string5.getClass();
-                            return new s73(string5, bundle, (byte) 3);
-                        } catch (Exception unused5) {
-                            throw new mv4();
-                        }
-                    }
-                    throw new mv4();
-                default:
-                    throw new mv4();
-            }
-        } catch (mv4 unused6) {
-            return new s73(str, bundle, (byte) 0);
+                }
+                return v8eVar;
+            case 6:
+                return (byte) 1;
+            default:
+                bbd.b();
+            case 7:
+                return null;
         }
+    }
+
+    public final int e() {
+        return this.zzya;
+    }
+
+    public final boolean f() {
+        return (this.zzbb & 1) == 1;
+    }
+
+    public final String g() {
+        return this.zzbis;
+    }
+
+    public final long h() {
+        return this.zzbit;
+    }
+
+    public final long i() {
+        return this.zzbiu;
+    }
+
+    public final void k(String str) {
+        this.zzbb |= 2;
+        this.zzbis = str;
+    }
+
+    public final void l(long j) {
+        this.zzbb |= 4;
+        this.zzbit = j;
+    }
+
+    public final void m(long j) {
+        this.zzbb |= 8;
+        this.zzbiu = j;
     }
 }

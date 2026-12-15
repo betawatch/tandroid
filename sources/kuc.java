@@ -1,94 +1,85 @@
 // default package
 
 import android.view.View;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
 import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kuc implements View.OnClickListener {
+public final /* synthetic */ class kuc implements vd, huc, yz7, rxc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yuc b;
+    public final /* synthetic */ avc b;
 
-    public /* synthetic */ kuc(yuc yucVar, byte b) {
+    public /* synthetic */ kuc(avc avcVar, byte b) {
         this.a = b;
-        this.b = yucVar;
+        this.b = avcVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        VoIPService sharedInstance;
+    @Override // rxc
+    public final void c(sxc sxcVar) {
         byte b = this.a;
-        int i = 1;
-        yuc yucVar = this.b;
+        avc avcVar = this.b;
         switch (b) {
-            case 0:
-                if (VoIPService.getSharedInstance() != null) {
-                    bm.r(yucVar.S0);
-                    yucVar.R0 = false;
-                    VoIPService.getSharedInstance().hangUp();
-                    break;
-                }
-                break;
-            case 1:
-                if (yucVar.n0 && yucVar.m0 && System.currentTimeMillis() - yucVar.K0 > 500) {
-                    bm.r(yucVar.S0);
-                    yucVar.R0 = false;
-                    yucVar.K0 = System.currentTimeMillis();
-                    yucVar.a0.setRelativePosition(yucVar.Z);
-                    yucVar.b0 = true;
-                    yucVar.H0 = true;
-                    yucVar.q0 = yucVar.p0;
-                    yucVar.y();
-                    break;
-                }
-                break;
-            case 2:
-                if (yucVar.H0 && System.currentTimeMillis() - yucVar.K0 > 500) {
-                    bm.r(yucVar.S0);
-                    yucVar.R0 = false;
-                    yucVar.K0 = System.currentTimeMillis();
-                    yucVar.Z.setRelativePosition(yucVar.a0);
-                    yucVar.b0 = false;
-                    yucVar.H0 = false;
-                    yucVar.q0 = yucVar.p0;
-                    yucVar.y();
-                    break;
-                }
-                break;
-            case 3:
-                if (System.currentTimeMillis() - yucVar.K0 >= 500) {
-                    yucVar.K0 = System.currentTimeMillis();
-                    boolean z = yucVar.C0;
-                    if (!z && yucVar.B0) {
-                        yucVar.c(!z);
-                        break;
-                    }
-                }
-                break;
             case 4:
-                if (System.currentTimeMillis() - yucVar.K0 >= 500) {
-                    yucVar.K0 = System.currentTimeMillis();
-                    if (yucVar.B0) {
-                        yucVar.c(!yucVar.C0);
-                        break;
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    bm.r(avcVar.S0);
+                    avcVar.R0 = false;
+                    boolean isMicMute = sharedInstance.isMicMute();
+                    boolean z = !isMicMute;
+                    if (avcVar.w0.isTouchExplorationEnabled()) {
+                        sxcVar.announceForAccessibility(ki6.M0(!isMicMute ? 2131754724 : 2131754723, null));
                     }
-                }
-                break;
-            case 5:
-                if (yucVar.L.getTag() != null && (sharedInstance = VoIPService.getSharedInstance()) != null) {
-                    yucVar.s();
-                    if (sharedInstance.isBluetoothOn()) {
-                        i = 2;
-                    } else if (sharedInstance.isSpeakerphoneOn()) {
-                        i = 0;
-                    }
-                    sharedInstance.toggleSpeakerphoneOrShowRouteSheet(yucVar.b, false, Integer.valueOf(i));
+                    sharedInstance.setMicMute(z, false, true);
+                    avcVar.q0 = avcVar.p0;
+                    avcVar.y();
                     break;
                 }
                 break;
             default:
-                yucVar.g();
-                break;
+                bm.r(avcVar.S0);
+                avcVar.R0 = false;
+                if (avcVar.b.checkSelfPermission("android.permission.CAMERA") == 0) {
+                    avcVar.t();
+                    break;
+                } else {
+                    avcVar.b.requestPermissions(new String[]{"android.permission.CAMERA"}, uv7.m1);
+                    break;
+                }
         }
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
+        this.b.u0.b();
+    }
+
+    @Override // yz7
+    public final rdd r1(View view, rdd rddVar) {
+        WindowInsets g = rddVar.g();
+        avc avcVar = this.b;
+        avcVar.r0 = g;
+        ((FrameLayout.LayoutParams) avcVar.j0.getLayoutParams()).bottomMargin = avcVar.r0.getSystemWindowInsetBottom();
+        ((FrameLayout.LayoutParams) avcVar.f0.getLayoutParams()).bottomMargin = avcVar.r0.getSystemWindowInsetBottom();
+        ((FrameLayout.LayoutParams) avcVar.I.getLayoutParams()).topMargin = avcVar.r0.getSystemWindowInsetTop();
+        ((FrameLayout.LayoutParams) avcVar.J.getLayoutParams()).topMargin = avcVar.r0.getSystemWindowInsetTop();
+        ((FrameLayout.LayoutParams) avcVar.L.getLayoutParams()).topMargin = avcVar.r0.getSystemWindowInsetTop() + bm.M(56.0f);
+        ((FrameLayout.LayoutParams) avcVar.Y.getLayoutParams()).topMargin = avcVar.r0.getSystemWindowInsetTop() + bm.M(135.0f);
+        ((FrameLayout.LayoutParams) avcVar.O.getLayoutParams()).topMargin = avcVar.r0.getSystemWindowInsetTop() + bm.M(17.0f);
+        ((FrameLayout.LayoutParams) avcVar.E.getLayoutParams()).topMargin = avcVar.r0.getSystemWindowInsetTop() + bm.M(93.0f);
+        ((FrameLayout.LayoutParams) avcVar.P.getLayoutParams()).topMargin = avcVar.r0.getSystemWindowInsetTop();
+        ((FrameLayout.LayoutParams) avcVar.S.getLayoutParams()).topMargin = avcVar.r0.getSystemWindowInsetTop() + bm.M(118.0f);
+        ((FrameLayout.LayoutParams) avcVar.R.getLayoutParams()).topMargin = avcVar.r0.getSystemWindowInsetTop() + bm.M(380.0f);
+        ((FrameLayout.LayoutParams) avcVar.a0.getLayoutParams()).bottomMargin = avcVar.r0.getSystemWindowInsetBottom();
+        ((FrameLayout.LayoutParams) avcVar.M0.getLayoutParams()).bottomMargin = avcVar.r0.getSystemWindowInsetBottom();
+        avcVar.Z.setInsets(avcVar.r0);
+        avcVar.a0.setInsets(avcVar.r0);
+        avcVar.s.requestLayout();
+        uuc uucVar = avcVar.o0;
+        if (uucVar != null) {
+            uucVar.setBottomPadding(avcVar.r0.getSystemWindowInsetBottom());
+        }
+        return rdd.b;
     }
 }

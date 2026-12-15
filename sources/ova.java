@@ -1,195 +1,400 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
+import java.util.Arrays;
+import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class ova implements u87 {
-    public final lva a;
-    public final oh0 b;
-    public final ayb c;
-    public final xm0 d;
-    public View e;
-    public boolean f;
-    public boolean n;
-    public RectF r;
-    public int s;
-    public int w;
-    public int h = 0;
-    public final int[] x = new int[2];
-    public final Rect y = new Rect();
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public class ova {
+    public int[] a;
+    public Object[] b;
+    public int c;
 
-    public ova(lva lvaVar, oh0 oh0Var, ayb aybVar) {
-        this.a = lvaVar;
-        this.b = oh0Var;
-        this.c = aybVar;
-        this.d = s4e.l(aybVar);
+    public ova(int i) {
+        this.a = i == 0 ? pt3.c : new int[i];
+        this.b = i == 0 ? pt3.e : new Object[i << 1];
     }
 
-    @Override // u87
-    public final boolean a() {
-        return false;
-    }
-
-    @Override // u87
-    public final void b(lva lvaVar, t7 t7Var) {
-        boolean z = lvaVar != null;
-        if (this.f != z) {
-            this.f = z;
-            View view = this.e;
-            if (z) {
-                this.h = view.getVisibility();
-                this.e.setVisibility(4);
-            } else if (view.getVisibility() == 4) {
-                this.e.setVisibility(this.h);
+    public final int b(Object obj) {
+        int i = this.c << 1;
+        Object[] objArr = this.b;
+        if (obj == null) {
+            for (int i2 = 1; i2 < i; i2 += 2) {
+                if (objArr[i2] == null) {
+                    return i2 >> 1;
+                }
+            }
+            return -1;
+        }
+        for (int i3 = 1; i3 < i; i3 += 2) {
+            if (obj.equals(objArr[i3])) {
+                return i3 >> 1;
             }
         }
-    }
-
-    @Override // u87
-    public final boolean c(t7 t7Var, RectF rectF) {
-        RectF rectF2 = this.r;
-        if (rectF2 != null) {
-            rectF.set(rectF2);
-            return true;
-        }
-        rectF.set(0.0f, 0.0f, this.e.getWidth(), this.e.getHeight());
-        return true;
-    }
-
-    @Override // u87
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // u87
-    public final boolean f(t7 t7Var) {
-        return false;
-    }
-
-    @Override // u87
-    public final boolean g() {
-        return true;
-    }
-
-    @Override // u87
-    public final int getButtonsGlassBackgroundColor() {
-        xm0 xm0Var = this.d;
-        return xm0Var.a(xm0Var.e);
-    }
-
-    @Override // u87
-    public final jm0 getButtonsGlassColorProvider() {
-        return this.d;
-    }
-
-    @Override // u87
-    public final int getMenuAnchorTint() {
-        return 0;
-    }
-
-    @Override // u87
-    public final int getMenuDimAlpha() {
         return -1;
     }
 
-    @Override // u87
-    public final int getMenuExtraBelow() {
-        return 0;
+    public final int c(int i, Object obj) {
+        int i2 = this.c;
+        if (i2 == 0) {
+            return -1;
+        }
+        int a = pt3.a(i2, i, this.a);
+        if (a < 0 || gy5.a(obj, this.b[a << 1])) {
+            return a;
+        }
+        int i3 = a + 1;
+        while (i3 < i2 && this.a[i3] == i) {
+            if (gy5.a(obj, this.b[i3 << 1])) {
+                return i3;
+            }
+            i3++;
+        }
+        for (int i4 = a - 1; i4 >= 0 && this.a[i4] == i; i4--) {
+            if (gy5.a(obj, this.b[i4 << 1])) {
+                return i4;
+            }
+        }
+        return ~i3;
     }
 
-    @Override // u87
-    public final jm0 getMenuGlassColorProvider() {
-        return this.d;
+    public final void clear() {
+        int i = this.c;
+        if (i > 0) {
+            this.a = pt3.c;
+            this.b = pt3.e;
+            i = 0;
+            this.c = 0;
+        }
+        if (i <= 0) {
+            return;
+        }
+        vg.b();
     }
 
-    @Override // u87
-    public final View getMenuHostView() {
-        return this.e;
+    public final boolean containsKey(Object obj) {
+        return d(obj) >= 0;
     }
 
-    @Override // u87
-    public final int getMenuMaxHeight() {
-        return 0;
+    public final boolean containsValue(Object obj) {
+        return b(obj) >= 0;
     }
 
-    @Override // u87
-    public final ayb getMenuResourcesProvider() {
-        return this.c;
+    public final int d(Object obj) {
+        return obj == null ? e() : c(obj.hashCode(), obj);
     }
 
-    @Override // u87
-    public final int getMenuRise() {
-        return 0;
+    public final int e() {
+        int i = this.c;
+        if (i == 0) {
+            return -1;
+        }
+        int a = pt3.a(i, 0, this.a);
+        if (a < 0 || this.b[a << 1] == null) {
+            return a;
+        }
+        int i2 = a + 1;
+        while (i2 < i && this.a[i2] == 0) {
+            if (this.b[i2 << 1] == null) {
+                return i2;
+            }
+            i2++;
+        }
+        for (int i3 = a - 1; i3 >= 0 && this.a[i3] == 0; i3--) {
+            if (this.b[i3 << 1] == null) {
+                return i3;
+            }
+        }
+        return ~i2;
     }
 
-    @Override // u87
-    public final int getMenuShiftX() {
-        return this.s;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        try {
+            if (obj instanceof ova) {
+                int i = this.c;
+                if (i != ((ova) obj).c) {
+                    return false;
+                }
+                ova ovaVar = (ova) obj;
+                for (int i2 = 0; i2 < i; i2++) {
+                    Object f = f(i2);
+                    Object i3 = i(i2);
+                    Object obj2 = ovaVar.get(f);
+                    if (i3 == null) {
+                        if (obj2 != null || !ovaVar.containsKey(f)) {
+                            return false;
+                        }
+                    } else if (!i3.equals(obj2)) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (!(obj instanceof Map) || this.c != ((Map) obj).size()) {
+                return false;
+            }
+            int i4 = this.c;
+            for (int i5 = 0; i5 < i4; i5++) {
+                Object f2 = f(i5);
+                Object i6 = i(i5);
+                Object obj3 = ((Map) obj).get(f2);
+                if (i6 == null) {
+                    if (obj3 != null || !((Map) obj).containsKey(f2)) {
+                        return false;
+                    }
+                } else if (!i6.equals(obj3)) {
+                    return false;
+                }
+            }
+            return true;
+        } catch (ClassCastException | NullPointerException unused) {
+        }
+        return false;
     }
 
-    @Override // u87
-    public final int getMenuShiftY() {
-        return this.w;
+    public final Object f(int i) {
+        if (i >= 0 && i < this.c) {
+            return this.b[i << 1];
+        }
+        mja.j(ss9.j(i, "Expected index to be within 0..size()-1, but was "));
+        return null;
     }
 
-    @Override // u87
-    public final View getMenuView() {
-        return this.e;
+    public final Object g(int i) {
+        int i2;
+        if (i < 0 || i >= (i2 = this.c)) {
+            mja.j(ss9.j(i, "Expected index to be within 0..size()-1, but was "));
+            return null;
+        }
+        Object[] objArr = this.b;
+        int i3 = i << 1;
+        Object obj = objArr[i3 + 1];
+        if (i2 <= 1) {
+            clear();
+            return obj;
+        }
+        int i4 = i2 - 1;
+        int[] iArr = this.a;
+        if (iArr.length <= 8 || i2 >= iArr.length / 3) {
+            if (i < i4) {
+                int i5 = i + 1;
+                st.b(i, i5, i2, iArr, iArr);
+                Object[] objArr2 = this.b;
+                st.c(i3, i5 << 1, i2 << 1, objArr2, objArr2);
+            }
+            Object[] objArr3 = this.b;
+            int i6 = i4 << 1;
+            objArr3[i6] = null;
+            objArr3[i6 + 1] = null;
+        } else {
+            int i7 = i2 > 8 ? i2 + (i2 >> 1) : 8;
+            this.a = Arrays.copyOf(iArr, i7);
+            this.b = Arrays.copyOf(this.b, i7 << 1);
+            if (i2 != this.c) {
+                vg.b();
+                return null;
+            }
+            if (i > 0) {
+                st.b(0, 0, i, iArr, this.a);
+                st.c(0, 0, i3, objArr, this.b);
+            }
+            if (i < i4) {
+                int i8 = i + 1;
+                st.b(i, i8, i2, iArr, this.a);
+                st.c(i3, i8 << 1, i2 << 1, objArr, this.b);
+            }
+        }
+        if (i2 == this.c) {
+            this.c = i4;
+            return obj;
+        }
+        vg.b();
+        return null;
     }
 
-    @Override // u87
-    public final lva getOpenMenuOverlay() {
-        if (this.f) {
-            return this.a;
+    public final Object get(Object obj) {
+        int d = d(obj);
+        if (d >= 0) {
+            return this.b[(d << 1) + 1];
         }
         return null;
     }
 
-    @Override // u87
-    public final boolean h() {
-        return false;
+    public final Object getOrDefault(Object obj, Object obj2) {
+        int d = d(obj);
+        return d >= 0 ? this.b[(d << 1) + 1] : obj2;
     }
 
-    @Override // u87
-    public final boolean i() {
-        View view = this.e;
-        if (view == null || this.n) {
+    public final Object h(int i, Object obj) {
+        if (i < 0 || i >= this.c) {
+            mja.j(ss9.j(i, "Expected index to be within 0..size()-1, but was "));
+            return null;
+        }
+        int i2 = (i << 1) + 1;
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i2];
+        objArr[i2] = obj;
+        return obj2;
+    }
+
+    public final int hashCode() {
+        int[] iArr = this.a;
+        Object[] objArr = this.b;
+        int i = this.c;
+        int i2 = 1;
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < i) {
+            Object obj = objArr[i2];
+            i4 += iArr[i3] ^ (obj != null ? obj.hashCode() : 0);
+            i3++;
+            i2 += 2;
+        }
+        return i4;
+    }
+
+    public final Object i(int i) {
+        if (i >= 0 && i < this.c) {
+            return this.b[(i << 1) + 1];
+        }
+        mja.j(ss9.j(i, "Expected index to be within 0..size()-1, but was "));
+        return null;
+    }
+
+    public final boolean isEmpty() {
+        return this.c <= 0;
+    }
+
+    public final Object put(Object obj, Object obj2) {
+        int e;
+        int i;
+        int i2 = this.c;
+        if (obj != null) {
+            i = obj.hashCode();
+            e = c(i, obj);
+        } else {
+            e = e();
+            i = 0;
+        }
+        if (e >= 0) {
+            int i3 = (e << 1) + 1;
+            Object[] objArr = this.b;
+            Object obj3 = objArr[i3];
+            objArr[i3] = obj2;
+            return obj3;
+        }
+        int i4 = ~e;
+        int[] iArr = this.a;
+        if (i2 >= iArr.length) {
+            int i5 = 8;
+            if (i2 >= 8) {
+                i5 = (i2 >> 1) + i2;
+            } else if (i2 < 4) {
+                i5 = 4;
+            }
+            this.a = Arrays.copyOf(iArr, i5);
+            this.b = Arrays.copyOf(this.b, i5 << 1);
+            if (i2 != this.c) {
+                vg.b();
+                return null;
+            }
+        }
+        if (i4 < i2) {
+            int[] iArr2 = this.a;
+            int i6 = i4 + 1;
+            st.b(i6, i4, i2, iArr2, iArr2);
+            Object[] objArr2 = this.b;
+            st.c(i6 << 1, i4 << 1, this.c << 1, objArr2, objArr2);
+        }
+        int i7 = this.c;
+        if (i2 == i7) {
+            int[] iArr3 = this.a;
+            if (i4 < iArr3.length) {
+                iArr3[i4] = i;
+                Object[] objArr3 = this.b;
+                int i8 = i4 << 1;
+                objArr3[i8] = obj;
+                objArr3[i8 + 1] = obj2;
+                this.c = i7 + 1;
+                return null;
+            }
+        }
+        vg.b();
+        return null;
+    }
+
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        return obj3 == null ? put(obj, obj2) : obj3;
+    }
+
+    public final boolean remove(Object obj, Object obj2) {
+        int d = d(obj);
+        if (d < 0 || !gy5.a(obj2, i(d))) {
             return false;
         }
-        int[] iArr = this.x;
-        view.getLocationOnScreen(iArr);
-        View view2 = this.e;
-        Rect rect = this.y;
-        view2.getWindowVisibleDisplayFrame(rect);
-        return (this.e.getHeight() / 2) + iArr[1] > (rect.height() > 0 ? rect.centerY() : bm.q.y / 2);
-    }
-
-    @Override // u87
-    public final boolean j(t7 t7Var) {
+        g(d);
         return true;
     }
 
-    @Override // u87
-    public final rm0 k(lva lvaVar) {
-        rm0 c = this.b.e.c(lvaVar, null, false);
-        c.q(this.d);
-        dt8.s(c, bm.M(21.0f), 6.0f);
-        return c;
-    }
-
-    @Override // u87
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // u87
-    public final void setMenuGlassFrostedProgress(float f) {
-        k55 k55Var = this.b.f;
-        if (k55Var != null) {
-            k55Var.j(f);
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        int d = d(obj);
+        if (d < 0 || !gy5.a(obj2, i(d))) {
+            return false;
         }
+        h(d, obj3);
+        return true;
+    }
+
+    public final int size() {
+        return this.c;
+    }
+
+    public final String toString() {
+        if (isEmpty()) {
+            return "{}";
+        }
+        StringBuilder sb = new StringBuilder(this.c * 28);
+        sb.append('{');
+        int i = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (i2 > 0) {
+                sb.append(", ");
+            }
+            Object f = f(i2);
+            if (f != sb) {
+                sb.append(f);
+            } else {
+                sb.append("(this Map)");
+            }
+            sb.append('=');
+            Object i3 = i(i2);
+            if (i3 != sb) {
+                sb.append(i3);
+            } else {
+                sb.append("(this Map)");
+            }
+        }
+        sb.append('}');
+        return sb.toString();
+    }
+
+    public final Object remove(Object obj) {
+        int d = d(obj);
+        if (d >= 0) {
+            return g(d);
+        }
+        return null;
+    }
+
+    public final Object replace(Object obj, Object obj2) {
+        int d = d(obj);
+        if (d >= 0) {
+            return h(d, obj2);
+        }
+        return null;
     }
 }

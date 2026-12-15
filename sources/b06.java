@@ -1,31 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class b06 extends c4 {
-    public static final Parcelable.Creator<b06> CREATOR = new uff((byte) 16);
-    public ArrayList a;
-    public String b;
-    public String c;
-    public ArrayList d;
-    public boolean e;
-    public String f;
+public final class b06 extends y16 {
+    public static final /* synthetic */ long f = cy.a.objectFieldOffset(b06.class.getDeclaredField("_invoked$volatile"));
+    private volatile /* synthetic */ int _invoked$volatile = 0;
+    public final vv4 e;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.h(parcel, 2, this.a);
-        o9f.l(parcel, 4, this.b);
-        o9f.l(parcel, 5, this.c);
-        o9f.h(parcel, 6, this.d);
-        boolean z = this.e;
-        o9f.q(parcel, 7, 4);
-        parcel.writeInt(z ? 1 : 0);
-        o9f.l(parcel, 8, this.f);
-        o9f.s(parcel, r);
+    public b06(vv4 vv4Var) {
+        this.e = vv4Var;
+    }
+
+    @Override // y16
+    public final boolean k() {
+        return true;
+    }
+
+    @Override // y16
+    public final void l(Throwable th) {
+        if (cy.a.compareAndSwapInt(this, f, 0, 1)) {
+            this.e.invoke(th);
+        }
     }
 }

@@ -1,84 +1,11 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class mu6 {
-    public lu6 A;
-    public CharSequence a;
-    public boolean b;
-    public String c;
-    public long d;
-    public TLRPC.Photo e;
-    public bb7 f;
-    public String g;
-    public String h;
-    public String i;
-    public String j;
-    public String k;
-    public String l;
-    public long m;
-    public ArrayList n;
-    public wu6 o;
-    public ArrayList p;
-    public ArrayList q;
-    public ArrayList r;
-    public zoc s;
-    public long t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public int x;
-    public long y;
-    public Boolean z;
-
-    public abstract String a();
-
-    public final boolean b() {
-        ArrayList arrayList;
-        if (!this.b) {
-            return false;
-        }
-        zoc zocVar = this.s;
-        if (zocVar != null && (zocVar.t || zocVar.a > 0 || zocVar.b > 0)) {
-            return true;
-        }
-        lu6 lu6Var = this.A;
-        return ((lu6Var == null || lu6Var.b()) && this.o == null && this.j == null && ((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null) ? false : true;
-    }
-
-    public final boolean c() {
-        Boolean bool = this.z;
-        return bool == null ? hoa.d1 : bool.booleanValue();
-    }
-
-    public boolean d() {
-        return (this instanceof uu6) && ((uu6) this).d();
-    }
-
-    public void e() {
-        this.a = null;
-        this.g = null;
-        this.e = null;
-        this.f = null;
-        this.c = null;
-        this.i = null;
-        this.h = null;
-        this.j = null;
-        this.l = null;
-        this.k = null;
-        this.u = false;
-        this.v = false;
-        this.w = false;
-        this.x = 0;
-        this.p = null;
-        this.s = null;
-        this.n = null;
-        this.o = null;
-        this.r = null;
-        this.A = null;
-        this.z = null;
-    }
+public final class mu6 {
+    public String a;
+    public String b;
+    public int c;
+    public String d;
+    public db7 e;
 }

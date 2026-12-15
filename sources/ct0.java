@@ -10,7 +10,7 @@ import org.telegram.messenger.camera.CameraView;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ct0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -113,11 +113,11 @@ public final /* synthetic */ class ct0 implements Runnable {
                 ArrayList f1 = bm.f1();
                 File file = (File) f1.get(0);
                 file.getAbsolutePath();
-                if (!TextUtils.isEmpty(hoa.d0)) {
+                if (!TextUtils.isEmpty(joa.d0)) {
                     int size = f1.size();
                     for (int i = 0; i < size; i++) {
                         File file2 = (File) f1.get(i);
-                        if (file2.getAbsolutePath().startsWith(hoa.d0) && file2.canWrite()) {
+                        if (file2.getAbsolutePath().startsWith(joa.d0) && file2.canWrite()) {
                             file = file2;
                         }
                     }
@@ -155,7 +155,7 @@ public final /* synthetic */ class ct0 implements Runnable {
                 break;
             case 20:
                 qc1 qc1Var = (qc1) obj;
-                if (ze6.e(512)) {
+                if (bf6.e(512)) {
                     qc1Var.invalidateSelf();
                     break;
                 }

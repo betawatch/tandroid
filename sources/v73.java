@@ -6,54 +6,54 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class v73 extends naa {
-    public final /* synthetic */ kd9 f2;
+public final class v73 extends paa {
+    public final /* synthetic */ md9 f2;
     public final /* synthetic */ e g2;
     public final /* synthetic */ z73 h2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v73(z73 z73Var, e eVar, Context context, int i, boolean z, ayb aybVar, kd9 kd9Var, e eVar2) {
-        super(eVar, context, false, null, i, z, aybVar, 16);
+    public v73(z73 z73Var, e eVar, Context context, int i, boolean z, cyb cybVar, md9 md9Var, e eVar2) {
+        super(eVar, context, false, null, i, z, cybVar, 16);
         this.h2 = z73Var;
-        this.f2 = kd9Var;
+        this.f2 = md9Var;
         this.g2 = eVar2;
     }
 
-    @Override // naa
+    @Override // paa
     public final void l() {
         this.h2.a.invalidate();
     }
 
-    @Override // naa
+    @Override // paa
     public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        n7a n7aVar = this.h2.c;
-        kd9 kd9Var = this.f2;
+        p7a p7aVar = this.h2.c;
+        md9 md9Var = this.f2;
         e eVar = this.g2;
-        if (eVar != null && !kd9Var.B0 && kd9Var.getWindowType() != 13 && !glc.h(eVar.getCurrentAccount()).p()) {
+        if (eVar != null && !md9Var.B0 && md9Var.getWindowType() != 13 && !ilc.h(eVar.getCurrentAccount()).p()) {
             try {
-                n7aVar.performHapticFeedback(3);
+                p7aVar.performHapticFeedback(3);
             } catch (Exception unused) {
             }
-            new m41(n7aVar, null).r(document, bm.V2(ii6.M0(2131743419, null)), ii6.M0(2131746677, null), new pe2(this, (byte) 25)).j();
+            new m41(p7aVar, null).r(document, bm.V2(ki6.M0(2131743419, null)), ki6.M0(2131746677, null), new pe2(this, (byte) 25)).j();
             return;
         }
         if (l == null && document == null) {
             return;
         }
         if (document != null) {
-            qm.g(glc.t0).e(document);
+            qm.g(ilc.t0).e(document);
         }
         long longValue = l == null ? document.id : l.longValue();
-        yd9 yd9Var = new yd9();
-        yd9Var.g = longValue;
-        yd9Var.h = longValue;
-        kd9Var.i(view, yd9Var, false);
-        bm.w1(n7aVar);
+        ae9 ae9Var = new ae9();
+        ae9Var.g = longValue;
+        ae9Var.h = longValue;
+        md9Var.i(view, ae9Var, false);
+        bm.w1(p7aVar);
     }
 
-    @Override // naa
+    @Override // paa
     public final void p() {
         z73 z73Var = this.h2;
         if (z73Var.w) {
@@ -67,23 +67,23 @@ public final class v73 extends naa {
         if (eVar instanceof gw1) {
             ((gw1) eVar).ba();
         }
-        kd9 kd9Var = this.f2;
-        if (kd9Var.getDelegate() != null) {
-            kd9Var.getDelegate().o();
+        md9 md9Var = this.f2;
+        if (md9Var.getDelegate() != null) {
+            md9Var.getDelegate().o();
         }
     }
 
-    @Override // naa
-    public final void q(v9a v9aVar, yd9 yd9Var) {
-        this.f2.i(v9aVar, yd9Var, false);
+    @Override // paa
+    public final void q(x9a x9aVar, ae9 ae9Var) {
+        this.f2.i(x9aVar, ae9Var, false);
         bm.w1(this.h2.c);
     }
 
-    @Override // naa
+    @Override // paa
     public final boolean t() {
-        kd9 kd9Var = this.f2;
-        if (kd9Var.getDelegate() != null) {
-            return kd9Var.getDelegate().o();
+        md9 md9Var = this.f2;
+        if (md9Var.getDelegate() != null) {
+            return md9Var.getDelegate().o();
         }
         return false;
     }

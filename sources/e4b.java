@@ -1,83 +1,40 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class e4b {
-    public final p4b a;
-    public j4b b;
-    public j4b c;
-    public j4b d;
-    public a4b h;
-    public a4b i;
-    public a4b j;
-    public a4b k;
-    public TL_stars.TL_starGiftUnique l;
-    public long m;
-    public b1b r;
-    public b1b s;
-    public float t;
-    public boolean u;
-    public boolean v;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList g = new ArrayList();
-    public float n = 0.0f;
-    public boolean o = false;
-    public boolean p = false;
-    public boolean q = false;
+public final class e4b extends b4b {
+    public final boolean c;
+    public final ImageReceiver d;
 
-    public e4b(p4b p4bVar) {
-        this.a = p4bVar;
-        p4bVar.c.addOnAttachStateChangeListener(new id(this, (byte) 20));
+    public e4b(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = true;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.d = imageReceiver;
+        m9b.f1(imageReceiver, stargiftattributemodel.document, uv7.p2);
     }
 
+    @Override // b4b
     public final void a() {
-        this.o = false;
-        this.a.c.c();
-        a4b a4bVar = this.h;
-        if (a4bVar != null) {
-            a4bVar.a();
+        if (this.c) {
+            this.d.K();
         }
-        a4b a4bVar2 = this.i;
-        if (a4bVar2 != null) {
-            a4bVar2.a();
-        }
-        a4b a4bVar3 = this.j;
-        if (a4bVar3 != null) {
-            a4bVar3.a();
-        }
-        a4b a4bVar4 = this.k;
-        if (a4bVar4 != null) {
-            a4bVar4.a();
-        }
-        c();
     }
 
-    public final void b() {
-        if (!this.o || this.v) {
-            return;
-        }
-        this.v = true;
-        bm.f3(new y3b(this, (byte) 1));
+    @Override // b4b
+    public final boolean b() {
+        return this.d.y() != null;
     }
 
-    public final void c() {
-        if (this.o) {
-            return;
-        }
-        ArrayList arrayList = this.e;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((c4b) obj).a();
-        }
-        arrayList.clear();
-        this.f.clear();
-        this.g.clear();
+    public e4b(mf0 mf0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = false;
+        this.d = mf0Var.getImageReceiver();
     }
 }

@@ -30,7 +30,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class by2 extends zg0 {
     public static Locale o0;
@@ -111,7 +111,7 @@ public final class by2 extends zg0 {
         this.k0 = new ArrayList();
         this.l0 = new HashMap();
         this.m0 = new HashMap();
-        if (mj7.s1(this.currentAccount).a4.getBoolean("needGetStatuses", false)) {
+        if (oj7.s1(this.currentAccount).a4.getBoolean("needGetStatuses", false)) {
             I();
         }
         hashMap.put("À", "A");
@@ -154,7 +154,7 @@ public final class by2 extends zg0 {
             str2 = str2.trim();
         }
         StringBuilder sb = new StringBuilder((str != null ? str.length() : 0) + (str2 != null ? str2.length() : 0) + 1);
-        if (ii6.b0 == 1) {
+        if (ki6.b0 == 1) {
             if (str == null || str.length() <= 0) {
                 if (str2 != null && str2.length() > 0) {
                     if (i > 0 && str2.length() > i + 2) {
@@ -207,7 +207,7 @@ public final class by2 extends zg0 {
     }
 
     public static String o(TLObject tLObject) {
-        return tLObject instanceof TLRPC.User ? p((TLRPC.User) tLObject) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : ii6.M0(2131749049, null);
+        return tLObject instanceof TLRPC.User ? p((TLRPC.User) tLObject) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : ki6.M0(2131749049, null);
     }
 
     public static String p(TLRPC.User user) {
@@ -305,8 +305,8 @@ public final class by2 extends zg0 {
             if (o21.a) {
                 cg4.b("load contacts from cache");
             }
-            am7 messagesStorage = getMessagesStorage();
-            messagesStorage.a.b(new yj7(messagesStorage, (byte) 20));
+            cm7 messagesStorage = getMessagesStorage();
+            messagesStorage.a.b(new ak7(messagesStorage, (byte) 20));
             return;
         }
         if (o21.a) {
@@ -357,7 +357,7 @@ public final class by2 extends zg0 {
         while (true) {
             int[] iArr = this.J;
             if (i >= iArr.length) {
-                getNotificationCenter().k(sv7.m0, new Object[0]);
+                getNotificationCenter().k(uv7.m0, new Object[0]);
                 return;
             }
             if (z) {
@@ -439,7 +439,7 @@ public final class by2 extends zg0 {
     }
 
     public final void E(HashMap hashMap, ArrayList arrayList, HashMap hashMap2, boolean z) {
-        Utilities.e.b(new yfa(this, z, new ArrayList(this.f0), hashMap2, hashMap, arrayList));
+        Utilities.e.b(new aga(this, z, new ArrayList(this.f0), hashMap2, hashMap, arrayList));
     }
 
     public final void F(final HashMap hashMap, final boolean z, final boolean z2, final boolean z3, final boolean z4, final boolean z5, final boolean z6) {
@@ -994,7 +994,7 @@ public final class by2 extends zg0 {
                             bm.f3(new Runnable() { // from class: kx2
                                 @Override // java.lang.Runnable
                                 public final void run() {
-                                    by2.this.getNotificationCenter().k(sv7.P, Integer.valueOf(i3), hashMap31, Boolean.valueOf(z22), Boolean.valueOf(z25));
+                                    by2.this.getNotificationCenter().k(uv7.P, Integer.valueOf(i3), hashMap31, Boolean.valueOf(z22), Boolean.valueOf(z25));
                                 }
                             });
                             return;
@@ -1155,7 +1155,7 @@ public final class by2 extends zg0 {
             }
         }
         if (!arrayList4.isEmpty()) {
-            am7 messagesStorage = getMessagesStorage();
+            cm7 messagesStorage = getMessagesStorage();
             messagesStorage.getClass();
             if (!arrayList4.isEmpty()) {
                 messagesStorage.a.b(new z51(messagesStorage, arrayList4, (byte) 22));
@@ -1243,7 +1243,7 @@ public final class by2 extends zg0 {
                                     }
                                     boolean z2 = string2.indexOf(".sim") != 0 ? r3 : false;
                                     if (!TextUtils.isEmpty(string)) {
-                                        String i5 = wf8.i(string, r3);
+                                        String i5 = yf8.i(string, r3);
                                         if (!TextUtils.isEmpty(i5)) {
                                             if (i5.startsWith(str3)) {
                                                 try {
@@ -1335,21 +1335,21 @@ public final class by2 extends zg0 {
                                                     String string5 = query.getString(3);
                                                     ArrayList arrayList4 = yx2Var2.f;
                                                     if (string5 == null) {
-                                                        string5 = ii6.M0(2131746933, null);
+                                                        string5 = ki6.M0(2131746933, null);
                                                     }
                                                     arrayList4.add(string5);
                                                 } else if (i6 == 1) {
-                                                    yx2Var2.f.add(ii6.M0(2131746935, null));
+                                                    yx2Var2.f.add(ki6.M0(2131746935, null));
                                                 } else if (i6 == 2) {
-                                                    yx2Var2.f.add(ii6.M0(2131746933, null));
+                                                    yx2Var2.f.add(ki6.M0(2131746933, null));
                                                 } else {
                                                     ArrayList arrayList5 = yx2Var2.f;
                                                     if (i6 == 3) {
-                                                        arrayList5.add(ii6.M0(2131746923, null));
+                                                        arrayList5.add(ki6.M0(2131746923, null));
                                                     } else if (i6 == 12) {
-                                                        arrayList5.add(ii6.M0(2131746934, null));
+                                                        arrayList5.add(ki6.M0(2131746934, null));
                                                     } else {
-                                                        arrayList5.add(ii6.M0(2131746924, null));
+                                                        arrayList5.add(ki6.M0(2131746924, null));
                                                     }
                                                 }
                                                 hashMap4.put(substring, yx2Var2);
@@ -1563,7 +1563,7 @@ public final class by2 extends zg0 {
                                                         yx2Var4.e.add(ay2Var2.d);
                                                         yx2Var4.g.add(str7);
                                                         yx2Var4.h.add(0);
-                                                        yx2Var4.f.add(ii6.M0(2131746924, null));
+                                                        yx2Var4.f.add(ki6.M0(2131746924, null));
                                                         if (hashMap6 == null) {
                                                             hashMap6 = new HashMap();
                                                         }
@@ -1643,17 +1643,17 @@ public final class by2 extends zg0 {
 
     public final void I() {
         L();
-        mj7 messagesController = getMessagesController();
+        oj7 messagesController = getMessagesController();
         messagesController.k1.clear();
         messagesController.r1.clear();
-        SharedPreferences.Editor edit = mj7.s1(this.currentAccount).a4.edit();
+        SharedPreferences.Editor edit = oj7.s1(this.currentAccount).a4.edit();
         edit.putBoolean("needGetStatuses", true).commit();
         getConnectionsManager().sendRequest(new TLRPC.TL_contacts_getStatuses(), new km(this, edit, (byte) 28));
     }
 
     public final void J(boolean z) {
         try {
-            if (mj7.s1(this.currentAccount).a4.getLong("lastReloadStatusTime", 0L) < System.currentTimeMillis() - 10800000 || z) {
+            if (oj7.s1(this.currentAccount).a4.getLong("lastReloadStatusTime", 0L) < System.currentTimeMillis() - 10800000 || z) {
                 I();
             }
         } catch (Exception e) {
@@ -1667,7 +1667,7 @@ public final class by2 extends zg0 {
 
     public final void L() {
         try {
-            mj7.s1(this.currentAccount).a4.edit().putLong("lastReloadStatusTime", System.currentTimeMillis()).commit();
+            oj7.s1(this.currentAccount).a4.edit().putLong("lastReloadStatusTime", System.currentTimeMillis()).commit();
         } catch (Exception e) {
             cg4.g(e, true);
         }
@@ -1718,7 +1718,7 @@ public final class by2 extends zg0 {
                 this.Q = arrayList;
                 break;
         }
-        getNotificationCenter().k(sv7.m0, new Object[0]);
+        getNotificationCenter().k(uv7.m0, new Object[0]);
         I();
     }
 
@@ -1807,7 +1807,7 @@ public final class by2 extends zg0 {
         newInsert3.withValue("mimetype", "vnd.android.cursor.item/vnd.org.telegram.messenger.android.profile");
         newInsert3.withValue("data1", Long.valueOf(user.id));
         newInsert3.withValue("data2", "Telegram Profile");
-        newInsert3.withValue("data3", ii6.a0("ContactShortcutMessage", null, 2131751745, str));
+        newInsert3.withValue("data3", ki6.a0("ContactShortcutMessage", null, 2131751745, str));
         newInsert3.withValue("data4", Long.valueOf(user.id));
         arrayList.add(newInsert3.build());
         ContentProviderOperation.Builder newInsert4 = ContentProviderOperation.newInsert(uri);
@@ -1816,7 +1816,7 @@ public final class by2 extends zg0 {
         String str2 = str;
         newInsert4.withValue("data1", Long.valueOf(user.id));
         newInsert4.withValue("data2", "Telegram Voice Call");
-        newInsert4.withValue("data3", ii6.a0("ContactShortcutVoiceCall", null, 2131751743, str2));
+        newInsert4.withValue("data3", ki6.a0("ContactShortcutVoiceCall", null, 2131751743, str2));
         newInsert4.withValue("data4", Long.valueOf(user.id));
         arrayList.add(newInsert4.build());
         ContentProviderOperation.Builder newInsert5 = ContentProviderOperation.newInsert(uri);
@@ -1824,7 +1824,7 @@ public final class by2 extends zg0 {
         newInsert5.withValue("mimetype", "vnd.android.cursor.item/vnd.org.telegram.messenger.android.call.video");
         newInsert5.withValue("data1", Long.valueOf(user.id));
         newInsert5.withValue("data2", "Telegram Video Call");
-        newInsert5.withValue("data3", ii6.a0("ContactShortcutVideoCall", null, 2131751744, str2));
+        newInsert5.withValue("data3", ki6.a0("ContactShortcutVideoCall", null, 2131751744, str2));
         newInsert5.withValue("data4", Long.valueOf(user.id));
         arrayList.add(newInsert5.build());
     }
@@ -1930,7 +1930,7 @@ public final class by2 extends zg0 {
             TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) this.f0.get(i);
             TLRPC.User X1 = getMessagesController().X1(Long.valueOf(tL_contact.user_id));
             if (X1 != null) {
-                String k = tlc.k(X1, true);
+                String k = wlc.k(X1, true);
                 if (k.length() > 1) {
                     k = k.substring(0, 1);
                 }
@@ -1986,7 +1986,7 @@ public final class by2 extends zg0 {
     }
 
     public final void f() {
-        SharedPreferences sharedPreferences = mj7.s1(this.currentAccount).a4;
+        SharedPreferences sharedPreferences = oj7.s1(this.currentAccount).a4;
         this.y = sharedPreferences.getString("invitelink", null);
         int i = sharedPreferences.getInt("invitelinktime", 0);
         if (this.E) {
@@ -2095,7 +2095,7 @@ public final class by2 extends zg0 {
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
             TLRPC.User user = (TLRPC.User) arrayList.get(i);
-            cgb O1 = getMessagesController().O1();
+            egb O1 = getMessagesController().O1();
             long j = user.id;
             int i2 = O1.a;
             ArrayList arrayList3 = O1.h;
@@ -2122,10 +2122,10 @@ public final class by2 extends zg0 {
                 }
                 i4++;
             }
-            ngb ngbVar = O1.k;
-            ngbVar.b.a.b(new h0b(ngbVar, j, (byte) 4));
-            mj7.s1(i2).B();
-            sv7.f(i2).k(sv7.A5, new Object[0]);
+            pgb pgbVar = O1.k;
+            pgbVar.b.a.b(new j0b(pgbVar, j, (byte) 4));
+            oj7.s1(i2).B();
+            uv7.f(i2).k(uv7.A5, new Object[0]);
             TLRPC.InputUser q1 = getMessagesController().q1(user);
             user.contact = false;
             arrayList2.add(Long.valueOf(user.id));
@@ -2150,18 +2150,18 @@ public final class by2 extends zg0 {
         }
     }
 
-    public final void k(ContentResolver contentResolver, Account account, ArrayList arrayList, uo6 uo6Var, uo6 uo6Var2) {
+    public final void k(ContentResolver contentResolver, Account account, ArrayList arrayList, wo6 wo6Var, wo6 wo6Var2) {
         synchronized (this.f) {
             this.d = true;
         }
         try {
             Uri build = ContactsContract.RawContacts.CONTENT_URI.buildUpon().appendQueryParameter("caller_is_syncadapter", "true").build();
-            if (arrayList.size() > (uo6Var.m() << 1) + 500) {
+            if (arrayList.size() > (wo6Var.m() << 1) + 500) {
                 contentResolver.delete(build, "account_type=? AND account_name=? AND sync2 IS NOT NULL", new String[]{account.type, account.name});
-                for (int i = 0; i < uo6Var.m(); i++) {
-                    long j = uo6Var.j(i);
-                    if (((Long) uo6Var.n(i)).equals(uo6Var2.f(j))) {
-                        uo6Var2.l(j);
+                for (int i = 0; i < wo6Var.m(); i++) {
+                    long j = wo6Var.j(i);
+                    if (((Long) wo6Var.n(i)).equals(wo6Var2.f(j))) {
+                        wo6Var2.l(j);
                     }
                 }
             } else {
@@ -2198,12 +2198,12 @@ public final class by2 extends zg0 {
             str = "https://telegram.org/dl";
         }
         if (i <= 1) {
-            return ii6.a0(null, null, 2131748837, str);
+            return ki6.a0(null, null, 2131748837, str);
         }
         try {
-            return String.format(ii6.J0(i, "InviteTextNum"), Integer.valueOf(i), str);
+            return String.format(ki6.J0(i, "InviteTextNum"), Integer.valueOf(i), str);
         } catch (Exception unused) {
-            return ii6.a0(null, null, 2131748837, str);
+            return ki6.a0(null, null, 2131748837, str);
         }
     }
 

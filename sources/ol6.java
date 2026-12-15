@@ -1,149 +1,49 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public class ol6 extends TextView implements xxb {
-    public final xv9 a;
-    public final oh6 b;
-    public int c;
-    public final /* synthetic */ lo6 d;
+public final /* synthetic */ class ol6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ an6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ol6(lo6 lo6Var, Context context) {
-        super(context);
-        this.d = lo6Var;
-        int i = eyb.C6;
-        xv9 c0 = eyb.c0(eyb.p1(0.1f, eyb.v0(null, i, false)), 7, -1);
-        this.a = c0;
-        oh6 oh6Var = new oh6();
-        this.b = oh6Var;
-        fzb fzbVar = gzb.a;
-        this.c = eyb.p1(0.1f, eyb.v0(null, i, false));
-        c0.setCallback(this);
-        oh6Var.D = true;
-        oh6Var.u = 0.8f;
+    public /* synthetic */ ol6(an6 an6Var, byte b) {
+        this.a = b;
+        this.b = an6Var;
     }
 
-    public boolean a() {
-        return false;
-    }
-
-    @Override // xxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.C6));
-        hashSet.add(Integer.valueOf(eyb.we));
-    }
-
-    public boolean b() {
-        return true;
-    }
-
-    public final void c() {
-        CharSequence text;
-        Layout layout = getLayout();
-        if (layout == null || (text = layout.getText()) == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        an6 an6Var = this.b;
+        switch (b) {
+            case 0:
+                an6Var.N.m();
+                break;
+            case 1:
+                an6Var.O = null;
+                an6Var.P = null;
+                an6Var.o(true);
+                an6Var.e.n(null, null, an6Var.f, null);
+                oj1 oj1Var = an6Var.n;
+                gb9 gb9Var = an6Var.K;
+                oj1Var.setAnimation(gb9Var);
+                gb9Var.I(0);
+                an6Var.M = true;
+                break;
+            case 2:
+                an6Var.M = true;
+                break;
+            default:
+                EditTextBoldCursor editTextBoldCursor = an6Var.c;
+                if (editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                    bm.H3(editTextBoldCursor);
+                    break;
+                }
+                break;
         }
-        wc6 wc6Var = new wc6(true);
-        float M = bm.M(3.0f);
-        float M2 = bm.M(6.0f);
-        wc6Var.q = M;
-        wc6Var.r = M2;
-        int length = text.length();
-        wc6Var.d(layout, 0, 0.0f);
-        layout.getSelectionPath(0, length, wc6Var);
-        RectF rectF = bm.P;
-        rectF.set(wc6Var.s, wc6Var.u, wc6Var.t, wc6Var.v);
-        this.a.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        oh6 oh6Var = this.b;
-        oh6Var.m(wc6Var);
-        oh6Var.k(4.0f);
-        int themedColor = this.d.getThemedColor(eyb.we);
-        oh6Var.h(eyb.p1(0.85f, themedColor), eyb.p1(2.0f, themedColor), eyb.p1(3.5f, themedColor), eyb.p1(6.0f, themedColor));
-        oh6Var.l();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float paddingTop;
-        canvas.save();
-        if ((getGravity() & 16) == 0 || getLayout() == null) {
-            paddingTop = getPaddingTop();
-        } else {
-            paddingTop = ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
-        }
-        canvas.translate(getPaddingLeft(), paddingTop);
-        this.a.draw(canvas);
-        canvas.restore();
-        super.onDraw(canvas);
-        boolean a = a();
-        oh6 oh6Var = this.b;
-        if (a || oh6Var.d()) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), paddingTop);
-            oh6Var.draw(canvas);
-            canvas.restore();
-            invalidate();
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        c();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean b = b();
-        xv9 xv9Var = this.a;
-        if (b && motionEvent.getAction() == 0) {
-            xv9Var.setHotspot(motionEvent.getX(), motionEvent.getY());
-            xv9Var.setState(new int[]{R.attr.state_enabled, R.attr.state_pressed});
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 1) {
-            xv9Var.setState(new int[0]);
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        c();
-    }
-
-    @Override // xxb
-    public final void updateColors() {
-        try {
-            int p1 = eyb.p1(0.1f, eyb.v0(null, eyb.C6, false));
-            xv9 xv9Var = this.a;
-            if (xv9Var != null && p1 != this.c) {
-                eyb.F1(xv9Var, p1, true);
-            }
-            this.c = p1;
-            oh6 oh6Var = this.b;
-            if (oh6Var != null) {
-                int themedColor = this.d.getThemedColor(eyb.we);
-                oh6Var.h(eyb.p1(0.85f, themedColor), eyb.p1(2.0f, themedColor), eyb.p1(3.5f, themedColor), eyb.p1(6.0f, themedColor));
-            }
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

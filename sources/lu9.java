@@ -1,105 +1,111 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.text.Layout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class lu9 extends vn9 implements xxb, gwb {
-    public final ayb n;
-    public final zo9 r;
-    public ju9 s;
-    public final ArrayList w;
-    public boolean x;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class lu9 implements twb {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final int c;
+    public final int d;
 
-    public lu9(Context context, ayb aybVar) {
-        super(context);
-        this.w = new ArrayList();
-        this.n = aybVar;
-        f(bm.M(16.0f), bm.M(1.0f), bm.M(16.0f), bm.M(8.0f));
-        zo9 zo9Var = new zo9(context, aybVar);
-        this.r = zo9Var;
-        zo9Var.setPadding(bm.M(2.0f), bm.M(1.0f), bm.M(2.0f), bm.M(1.0f));
-        zo9Var.setAllowNewlines(false);
-        zo9Var.setInputType(147457);
-        zo9Var.setGravity(8388659);
-        zo9Var.setTextSize(1, Math.max(8, hoa.S0 - 2));
-        zo9Var.setTypeface(bm.q1("fonts/rmedium.ttf"));
-        zo9Var.setTextColorKey(eyb.xi);
-        zo9Var.setAccentHint(true);
-        zo9Var.setHint(ii6.M0(2131754005, null));
-        zo9Var.setListener(new jv8(this, (byte) 9));
-        zo9Var.setDelegate(new un9(this, (byte) 7));
-        addView(zo9Var, j3f.e(-1, -2, 51));
-        updateColors();
+    public /* synthetic */ lu9(Object obj, int i, int i2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // xxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.xi));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ju9 ju9Var = this.s;
-        hwb textSelectionHelper = ju9Var != null ? ((rq9) ju9Var).a.getTextSelectionHelper() : null;
-        if (textSelectionHelper != null) {
-            ArrayList arrayList = this.w;
-            arrayList.clear();
-            j(arrayList);
-            for (int i = 0; i < arrayList.size(); i++) {
-                rwb rwbVar = (rwb) arrayList.get(i);
-                canvas.save();
-                canvas.translate(rwbVar.getX(), rwbVar.getY());
-                textSelectionHelper.Y(canvas, this, i);
-                canvas.restore();
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    public final void g() {
-        wl0 wl0Var;
-        ju9 ju9Var = this.s;
-        if (ju9Var == null || (wl0Var = this.a) == null) {
-            return;
-        }
-        long j = wl0Var.t;
-        TL_iv.RichText f = iv9.f(this.r.getText());
-        HashMap hashMap = ((rq9) ju9Var).a.v3;
-        if (f == null || (f instanceof TL_iv.textEmpty)) {
-            hashMap.remove(Long.valueOf(j));
-        } else {
-            hashMap.put(Long.valueOf(j), f);
+    @Override // twb
+    public final Layout a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (Layout) obj;
+            case 1:
+                return (Layout) obj;
+            case 2:
+                return (Layout) obj;
+            default:
+                return ((twb) obj).a();
         }
     }
 
-    public wl0 getRow() {
-        return this.a;
+    @Override // twb
+    public final Rect c() {
+        byte b = this.a;
+        return null;
     }
 
-    @Override // gwb
-    public final void j(ArrayList arrayList) {
-        zo9 zo9Var = this.r;
-        Layout layout = zo9Var.getLayout();
-        if (layout == null) {
-            return;
+    @Override // twb
+    public final CharSequence getPrefix() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            default:
+                return ((twb) this.b).getPrefix();
         }
-        arrayList.add(new iu9(layout, zo9Var.getPaddingLeft() + zo9Var.getLeft(), zo9Var.getPaddingTop() + zo9Var.getTop(), (byte) 0));
     }
 
-    @Override // xxb
-    public final void updateColors() {
-        zo9 zo9Var = this.r;
-        zo9Var.updateColors();
-        int i = eyb.xi;
-        ayb aybVar = this.n;
-        zo9Var.setTextColor(eyb.u0(i, aybVar));
-        zo9Var.setHintTextColor(eyb.p1(0.5f, eyb.u0(i, aybVar)));
+    @Override // twb
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return 0;
+            case 2:
+                return 1;
+            default:
+                return ((twb) this.b).getRow();
+        }
+    }
+
+    @Override // twb
+    public final CharSequence getText() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Layout) obj).getText();
+            case 1:
+                return ((Layout) obj).getText();
+            case 2:
+                return ((Layout) obj).getText();
+            default:
+                return ((twb) obj).getText();
+        }
+    }
+
+    @Override // twb
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return this.c;
+            case 1:
+                return this.c;
+            case 2:
+                return this.c;
+            default:
+                return ((twb) this.b).getX() + this.c;
+        }
+    }
+
+    @Override // twb
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return this.d;
+            case 1:
+                return this.d;
+            case 2:
+                return this.d;
+            default:
+                return ((twb) this.b).getY() + this.d;
+        }
     }
 }

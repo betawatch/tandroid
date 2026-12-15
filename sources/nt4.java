@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class nt4 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -35,7 +35,7 @@ public final class nt4 extends AnimatorListenerAdapter {
                     fragmentContextView.setVisibility(8);
                     ut4 ut4Var = fragmentContextView.p0;
                     if (ut4Var != null) {
-                        ((roa) ut4Var).b(false);
+                        ((toa) ut4Var).b(false);
                     }
                     fragmentContextView.f = null;
                     if (fragmentContextView.x0) {
@@ -60,7 +60,7 @@ public final class nt4 extends AnimatorListenerAdapter {
                 if (animatorSet3 != null && animatorSet3.equals(animator)) {
                     ut4 ut4Var2 = fragmentContextView.p0;
                     if (ut4Var2 != null) {
-                        ((roa) ut4Var2).b(false);
+                        ((toa) ut4Var2).b(false);
                     }
                     fragmentContextView.f = null;
                     if (fragmentContextView.x0) {
@@ -107,7 +107,7 @@ public final class nt4 extends AnimatorListenerAdapter {
                 if (animatorSet5 != null && animatorSet5.equals(animator)) {
                     ut4 ut4Var3 = fragmentContextView.p0;
                     if (ut4Var3 != null) {
-                        ((roa) ut4Var3).b(false);
+                        ((toa) ut4Var3).b(false);
                     }
                     fragmentContextView.f = null;
                     if (fragmentContextView.x0) {

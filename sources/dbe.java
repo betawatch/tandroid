@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class dbe implements gz7 {
+public final class dbe implements iz7 {
     public static final dbe a = new dbe();
-
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)), 4)));
-    }
+    public static final se4 b = new se4("logEventKey", o40.o(n4c.q(g0e.class, new yyd(1))));
+    public static final se4 c = new se4("eventCount", o40.o(n4c.q(g0e.class, new yyd(2))));
+    public static final se4 d = new se4("inferenceDurationStats", o40.o(n4c.q(g0e.class, new yyd(3))));
 
     @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public final void a(Object obj, Object obj2) {
+        j5e j5eVar = (j5e) obj;
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.a(b, j5eVar.a);
+        jz7Var.a(c, j5eVar.b);
+        jz7Var.a(d, j5eVar.c);
     }
 }

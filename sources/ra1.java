@@ -13,21 +13,21 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ra1 extends hic {
+public final class ra1 extends jic {
     public static final /* synthetic */ int b = 0;
 
     static {
-        hic.h(new ra1());
+        jic.h(new ra1());
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r12v10, types: [boolean, int] */
     /* JADX WARN: Type inference failed for: r12v12 */
     /* JADX WARN: Type inference failed for: r12v9 */
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+    @Override // jic
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
         byte b2;
         boolean z2;
         SpannableString spannableString;
@@ -35,29 +35,29 @@ public final class ra1 extends hic {
         boolean z3;
         ?? r12;
         int i2;
-        ta1 ta1Var = (ta1) iicVar.H;
+        ta1 ta1Var = (ta1) kicVar.H;
         sa1 sa1Var = (sa1) view;
-        View.OnClickListener onClickListener = iicVar.E;
+        View.OnClickListener onClickListener = kicVar.E;
         int i3 = sa1Var.a;
         sd0 sd0Var = sa1Var.b;
-        h49 h49Var = sa1Var.d;
+        k49 k49Var = sa1Var.d;
         ImageView imageView = sa1Var.c;
         boolean z4 = ta1Var.e;
         ArrayList arrayList = ta1Var.c;
         ArrayList arrayList2 = ta1Var.b;
         imageView.setImageResource(z4 ? R.drawable.menu_videocall : R.drawable.menu_call_create_2_24);
         TLRPC.Message message = (TLRPC.Message) arrayList.get(0);
-        String str = ii6.a0 ? "\u202b" : "";
+        String str = ki6.a0 ? "\u202b" : "";
         if (arrayList.size() == 1) {
             StringBuilder m = o40.m(str, "  ");
             b2 = 1;
-            m.append(ii6.t(message.date));
+            m.append(ki6.t(message.date));
             spannableString = new SpannableString(m.toString());
             z2 = false;
         } else {
             b2 = 1;
             z2 = false;
-            spannableString = new SpannableString(String.format(str.concat("  (%d) %s"), Integer.valueOf(arrayList.size()), ii6.t(message.date)));
+            spannableString = new SpannableString(String.format(str.concat("  (%d) %s"), Integer.valueOf(arrayList.size()), ki6.t(message.date)));
         }
         byte b3 = ta1Var.d;
         Object obj = null;
@@ -67,7 +67,7 @@ public final class ra1 extends hic {
                     Drawable mutate = sa1Var.getContext().getResources().getDrawable(R.drawable.mini_call_in_16).mutate();
                     i2 = 0;
                     mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-                    gzb.x(h49Var, mutate, eyb.u6, null, PorterDuff.Mode.MULTIPLY);
+                    izb.x(k49Var, mutate, gyb.u6, null, PorterDuff.Mode.MULTIPLY);
                     sa1Var.h = mutate;
                 } else {
                     i2 = 0;
@@ -76,13 +76,13 @@ public final class ra1 extends hic {
             } else if (b3 == 2) {
                 Drawable mutate2 = sa1Var.getContext().getResources().getDrawable(R.drawable.mini_call_in_16).mutate();
                 mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
-                mutate2.setColorFilter(new PorterDuffColorFilter(eyb.v0(null, eyb.l7, false), PorterDuff.Mode.MULTIPLY));
+                mutate2.setColorFilter(new PorterDuffColorFilter(gyb.v0(null, gyb.l7, false), PorterDuff.Mode.MULTIPLY));
                 spannableString.setSpan(new ImageSpan(mutate2, 0), str.length(), str.length() + 1, 33);
             } else if (b3 == 3) {
                 Drawable mutate3 = sa1Var.getContext().getResources().getDrawable(R.drawable.mini_call_out_16).mutate();
                 boolean z5 = z2;
                 mutate3.setBounds(z5 ? 1 : 0, z5 ? 1 : 0, mutate3.getIntrinsicWidth(), mutate3.getIntrinsicHeight());
-                mutate3.setColorFilter(new PorterDuffColorFilter(eyb.v0(null, eyb.l7, z5), PorterDuff.Mode.MULTIPLY));
+                mutate3.setColorFilter(new PorterDuffColorFilter(gyb.v0(null, gyb.l7, z5), PorterDuff.Mode.MULTIPLY));
                 spannableString.setSpan(new ImageSpan(mutate3, z5 ? 1 : 0), str.length(), str.length() + 1, 33);
             }
             obj = null;
@@ -92,7 +92,7 @@ public final class ra1 extends hic {
                 i = 0;
                 mutate4.setBounds(0, 0, mutate4.getIntrinsicWidth(), mutate4.getIntrinsicHeight());
                 obj = null;
-                gzb.x(h49Var, mutate4, eyb.u6, null, PorterDuff.Mode.MULTIPLY);
+                izb.x(k49Var, mutate4, gyb.u6, null, PorterDuff.Mode.MULTIPLY);
                 sa1Var.f = mutate4;
             } else {
                 i = 0;
@@ -111,21 +111,21 @@ public final class ra1 extends hic {
             if (arrayList2.size() > 3) {
                 sb.append(" ");
                 r12 = 0;
-                sb.append(ii6.G(arrayList2.size() - 3, "AndOther", new Object[0]));
+                sb.append(ki6.G(arrayList2.size() - 3, "AndOther", new Object[0]));
             } else {
                 r12 = 0;
             }
             ArrayList arrayList3 = new ArrayList(arrayList2);
-            arrayList3.add(glc.h(i3).f());
-            h49Var.setAllowEmojiStatus(r12);
-            h49 h49Var2 = sa1Var.d;
+            arrayList3.add(ilc.h(i3).f());
+            k49Var.setAllowEmojiStatus(r12);
+            k49 k49Var2 = sa1Var.d;
             if (!arrayList2.isEmpty()) {
                 obj = arrayList2.get(r12);
             }
-            h49Var2.z(obj, null, sb.toString(), spannableString, false, false);
+            k49Var2.z(obj, null, sb.toString(), spannableString, false, false);
             sd0Var.setVisibility(r12);
-            h49Var.n.f();
-            h49Var.e = true;
+            k49Var.n.f();
+            k49Var.e = true;
             int min = Math.min(3, arrayList3.size());
             for (int i5 = 0; i5 < min; i5++) {
                 sd0Var.b(i5, i3, (TLObject) arrayList3.get(i5));
@@ -135,18 +135,18 @@ public final class ra1 extends hic {
         } else {
             SpannableString spannableString2 = spannableString;
             z3 = false;
-            h49Var.setAllowEmojiStatus(true);
-            h49 h49Var3 = sa1Var.d;
+            k49Var.setAllowEmojiStatus(true);
+            k49 k49Var3 = sa1Var.d;
             if (!arrayList2.isEmpty()) {
                 obj = arrayList2.get(0);
             }
-            h49Var3.z(obj, null, null, spannableString2, false, false);
+            k49Var3.z(obj, null, null, spannableString2, false, false);
             sd0Var.setVisibility(8);
-            h49Var.e = false;
+            k49Var.e = false;
         }
         imageView.setTag(ta1Var);
         imageView.setOnClickListener(onClickListener);
-        boolean z6 = iicVar.e;
+        boolean z6 = kicVar.e;
         yi2 yi2Var = sa1Var.e;
         if (yi2Var == null) {
             return;
@@ -154,8 +154,8 @@ public final class ra1 extends hic {
         yi2Var.a(z6, z3);
     }
 
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+    @Override // jic
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
         return new sa1(context, i);
     }
 }

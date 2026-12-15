@@ -1,82 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import j$.util.DesugarCollections;
+import java.util.List;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class t6f {
-    public static boolean a(int i, CharSequence charSequence) {
-        if (i >= charSequence.length()) {
-            return false;
-        }
-        char charAt = charSequence.charAt(i);
-        switch (charAt) {
-            case '!':
-            case '\"':
-            case '#':
-            case '$':
-            case '%':
-            case '&':
-            case '\'':
-            case '(':
-            case ')':
-            case '*':
-            case '+':
-            case ',':
-            case '-':
-            case '.':
-            case '/':
-                return true;
-            default:
-                switch (charAt) {
-                    case sv7.u0 /* 58 */:
-                    case sv7.v0 /* 59 */:
-                    case sv7.w0 /* 60 */:
-                    case sv7.x0 /* 61 */:
-                    case sv7.y0 /* 62 */:
-                    case sv7.z0 /* 63 */:
-                    case '@':
-                        return true;
-                    default:
-                        switch (charAt) {
-                            case sv7.b1 /* 91 */:
-                            case sv7.c1 /* 92 */:
-                            case sv7.d1 /* 93 */:
-                            case sv7.e1 /* 94 */:
-                            case sv7.f1 /* 95 */:
-                            case '`':
-                                return true;
-                            default:
-                                switch (charAt) {
-                                    case '{':
-                                    case sv7.H1 /* 124 */:
-                                    case sv7.I1 /* 125 */:
-                                    case sv7.J1 /* 126 */:
-                                        return true;
-                                    default:
-                                        return false;
-                                }
-                        }
+    public static final d7f a = new d7f();
+    public static final r7f b = new r7f();
+
+    public abstract void a(h3f h3fVar, h3f h3fVar2, long j);
+
+    public void b(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) dgf.l(obj, j);
+        if (list instanceof y6f) {
+            unmodifiableList = ((y6f) list).zze();
+        } else {
+            if (d7f.c.isAssignableFrom(list.getClass())) {
+                return;
+            }
+            if ((list instanceof sbf) && (list instanceof e5f)) {
+                e5f e5fVar = (e5f) list;
+                if (e5fVar.zza()) {
+                    e5fVar.zzb();
+                    return;
                 }
-        }
-    }
-
-    public static int b(char c, String str, int i, int i2) {
-        while (i < i2) {
-            if (str.charAt(i) != c) {
-                return i;
+                return;
             }
-            i++;
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        return i2;
-    }
-
-    public static int c(int i, int i2, CharSequence charSequence) {
-        while (i < i2) {
-            char charAt = charSequence.charAt(i);
-            if (charAt != '\t' && charAt != ' ') {
-                return i;
-            }
-            i++;
-        }
-        return i2;
+        dgf.d(j, obj, unmodifiableList);
     }
 }

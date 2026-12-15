@@ -16,7 +16,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class it4 extends FrameLayout {
     public final ArrayList a;
@@ -34,7 +34,7 @@ public final class it4 extends FrameLayout {
         this.d = true;
         String classAttribute = attributeSet.getClassAttribute();
         int i = 0;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, xa9.b, 0, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, za9.b, 0, 0);
         classAttribute = classAttribute == null ? obtainStyledAttributes.getString(0) : classAttribute;
         String string = obtainStyledAttributes.getString(1);
         obtainStyledAttributes.recycle();
@@ -42,7 +42,7 @@ public final class it4 extends FrameLayout {
         et4 C = iu4Var.C(id);
         if (classAttribute != null && C == null) {
             if (id == -1) {
-                trb.b(jo4.x("FragmentContainerView must have an android:id to add Fragment ", classAttribute, string != null ? " with tag ".concat(string) : ""));
+                vrb.b(jo4.x("FragmentContainerView must have an android:id to add Fragment ", classAttribute, string != null ? " with tag ".concat(string) : ""));
                 throw null;
             }
             cu4 H = iu4Var.H();
@@ -65,7 +65,7 @@ public final class it4 extends FrameLayout {
             a.G = true;
             te0Var.f(getId(), a, string);
             if (te0Var.g) {
-                trb.b("This transaction is already being added to the back stack");
+                vrb.b("This transaction is already being added to the back stack");
                 throw null;
             }
             iu4 iu4Var2 = te0Var.q;
@@ -136,22 +136,22 @@ public final class it4 extends FrameLayout {
 
     @Override // android.view.ViewGroup, android.view.View
     public final WindowInsets dispatchApplyWindowInsets(WindowInsets windowInsets) {
-        pdd i;
+        rdd i;
         windowInsets.getClass();
-        pdd h = pdd.h(null, windowInsets);
+        rdd h = rdd.h(null, windowInsets);
         View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = this.c;
         if (onApplyWindowInsetsListener != null) {
             onApplyWindowInsetsListener.getClass();
             WindowInsets onApplyWindowInsets = onApplyWindowInsetsListener.onApplyWindowInsets(this, windowInsets);
             onApplyWindowInsets.getClass();
-            i = pdd.h(null, onApplyWindowInsets);
+            i = rdd.h(null, onApplyWindowInsets);
         } else {
-            i = trc.i(this, h);
+            i = vrc.i(this, h);
         }
         if (!i.a.n()) {
             int childCount = getChildCount();
             for (int i2 = 0; i2 < childCount; i2++) {
-                trc.b(getChildAt(i2), i);
+                vrc.b(getChildAt(i2), i);
             }
         }
         return windowInsets;

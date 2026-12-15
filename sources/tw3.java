@@ -2,9 +2,9 @@
 
 import android.text.Editable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tw3 implements zmc {
+public final /* synthetic */ class tw3 implements cnc {
     public final /* synthetic */ yw3 a;
     public final /* synthetic */ int b;
     public final /* synthetic */ int c;
@@ -15,7 +15,7 @@ public final /* synthetic */ class tw3 implements zmc {
         this.c = i2;
     }
 
-    @Override // zmc
+    @Override // cnc
     public final void a(Object obj) {
         CharSequence charSequence = (CharSequence) obj;
         yw3 yw3Var = this.a;

@@ -7,31 +7,31 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class js1 extends pg9 {
+public final class js1 extends rg9 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ js1(byte b) {
         this.a = b;
     }
 
-    @Override // pg9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ch9 ch9Var) {
+    @Override // rg9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, eh9 eh9Var) {
         yd2 yd2Var;
-        wa7 currentMessagesGroup;
+        ya7 currentMessagesGroup;
         yd2 yd2Var2;
-        wa7 currentMessagesGroup2;
+        ya7 currentMessagesGroup2;
         yd2 yd2Var3;
-        wa7 currentMessagesGroup3;
+        ya7 currentMessagesGroup3;
         yd2 yd2Var4;
-        wa7 currentMessagesGroup4;
+        ya7 currentMessagesGroup4;
         switch (this.a) {
             case 0:
                 rect.bottom = 0;
                 if ((view instanceof yd2) && (currentMessagesGroup = (yd2Var = (yd2) view).getCurrentMessagesGroup()) != null) {
                     ArrayList arrayList = currentMessagesGroup.e;
-                    ta7 currentPosition = yd2Var.getCurrentPosition();
+                    va7 currentPosition = yd2Var.getCurrentPosition();
                     if (currentPosition != null && currentPosition.m != null) {
                         Point point = bm.q;
                         float max = Math.max(point.x, point.y) * 0.5f;
@@ -43,13 +43,13 @@ public final class js1 extends pg9 {
                                 int size = arrayList.size();
                                 while (true) {
                                     if (r8 < size) {
-                                        ta7 ta7Var = (ta7) arrayList.get(r8);
-                                        byte b = ta7Var.c;
+                                        va7 va7Var = (va7) arrayList.get(r8);
+                                        byte b = va7Var.c;
                                         byte b2 = currentPosition.c;
-                                        if (b != b2 || ((ta7Var.a == currentPosition.a && ta7Var.b == currentPosition.b && b == b2 && ta7Var.d == currentPosition.d) || b != b2)) {
+                                        if (b != b2 || ((va7Var.a == currentPosition.a && va7Var.b == currentPosition.b && b == b2 && va7Var.d == currentPosition.d) || b != b2)) {
                                             r8++;
                                         } else {
-                                            round = qs9.f(4.0f, (int) Math.ceil(max * ta7Var.f), round);
+                                            round = ss9.f(4.0f, (int) Math.ceil(max * va7Var.f), round);
                                         }
                                     }
                                 }
@@ -83,10 +83,10 @@ public final class js1 extends pg9 {
                 rect.right = bm.M(2.0f);
                 break;
             case 4:
-                super.d(rect, view, recyclerView, ch9Var);
+                super.d(rect, view, recyclerView, eh9Var);
                 int T = RecyclerView.T(view);
                 rect.left = bm.M(8.0f);
-                if (T == ch9Var.b() - 1) {
+                if (T == eh9Var.b() - 1) {
                     rect.right = bm.M(10.0f);
                 }
                 if (T == 0) {
@@ -117,7 +117,7 @@ public final class js1 extends pg9 {
                 rect.bottom = 0;
                 if ((view instanceof yd2) && (currentMessagesGroup2 = (yd2Var2 = (yd2) view).getCurrentMessagesGroup()) != null) {
                     ArrayList arrayList2 = currentMessagesGroup2.e;
-                    ta7 currentPosition2 = yd2Var2.getCurrentPosition();
+                    va7 currentPosition2 = yd2Var2.getCurrentPosition();
                     if (currentPosition2 != null && currentPosition2.m != null) {
                         Point point2 = bm.q;
                         float max2 = Math.max(point2.x, point2.y) * 0.5f;
@@ -129,13 +129,13 @@ public final class js1 extends pg9 {
                                 int size2 = arrayList2.size();
                                 while (true) {
                                     if (r8 < size2) {
-                                        ta7 ta7Var2 = (ta7) arrayList2.get(r8);
-                                        byte b3 = ta7Var2.c;
+                                        va7 va7Var2 = (va7) arrayList2.get(r8);
+                                        byte b3 = va7Var2.c;
                                         byte b4 = currentPosition2.c;
-                                        if (b3 != b4 || ((ta7Var2.a == currentPosition2.a && ta7Var2.b == currentPosition2.b && b3 == b4 && ta7Var2.d == currentPosition2.d) || b3 != b4)) {
+                                        if (b3 != b4 || ((va7Var2.a == currentPosition2.a && va7Var2.b == currentPosition2.b && b3 == b4 && va7Var2.d == currentPosition2.d) || b3 != b4)) {
                                             r8++;
                                         } else {
-                                            round2 = qs9.f(4.0f, (int) Math.ceil(max2 * ta7Var2.f), round2);
+                                            round2 = ss9.f(4.0f, (int) Math.ceil(max2 * va7Var2.f), round2);
                                         }
                                     }
                                 }
@@ -153,7 +153,7 @@ public final class js1 extends pg9 {
                 rect.bottom = 0;
                 if ((view instanceof yd2) && (currentMessagesGroup3 = (yd2Var3 = (yd2) view).getCurrentMessagesGroup()) != null) {
                     ArrayList arrayList3 = currentMessagesGroup3.e;
-                    ta7 currentPosition3 = yd2Var3.getCurrentPosition();
+                    va7 currentPosition3 = yd2Var3.getCurrentPosition();
                     if (currentPosition3 != null && currentPosition3.m != null) {
                         Point point3 = bm.q;
                         float max3 = Math.max(point3.x, point3.y) * 0.5f;
@@ -165,13 +165,13 @@ public final class js1 extends pg9 {
                                 int size3 = arrayList3.size();
                                 while (true) {
                                     if (r8 < size3) {
-                                        ta7 ta7Var3 = (ta7) arrayList3.get(r8);
-                                        byte b5 = ta7Var3.c;
+                                        va7 va7Var3 = (va7) arrayList3.get(r8);
+                                        byte b5 = va7Var3.c;
                                         byte b6 = currentPosition3.c;
-                                        if (b5 != b6 || ((ta7Var3.a == currentPosition3.a && ta7Var3.b == currentPosition3.b && b5 == b6 && ta7Var3.d == currentPosition3.d) || b5 != b6)) {
+                                        if (b5 != b6 || ((va7Var3.a == currentPosition3.a && va7Var3.b == currentPosition3.b && b5 == b6 && va7Var3.d == currentPosition3.d) || b5 != b6)) {
                                             r8++;
                                         } else {
-                                            round3 = qs9.f(4.0f, (int) Math.ceil(max3 * ta7Var3.f), round3);
+                                            round3 = ss9.f(4.0f, (int) Math.ceil(max3 * va7Var3.f), round3);
                                         }
                                     }
                                 }
@@ -189,7 +189,7 @@ public final class js1 extends pg9 {
                 rect.bottom = 0;
                 if ((view instanceof yd2) && (currentMessagesGroup4 = (yd2Var4 = (yd2) view).getCurrentMessagesGroup()) != null) {
                     ArrayList arrayList4 = currentMessagesGroup4.e;
-                    ta7 currentPosition4 = yd2Var4.getCurrentPosition();
+                    va7 currentPosition4 = yd2Var4.getCurrentPosition();
                     if (currentPosition4 != null && currentPosition4.m != null) {
                         Point point4 = bm.q;
                         float max4 = Math.max(point4.x, point4.y) * 0.5f;
@@ -201,13 +201,13 @@ public final class js1 extends pg9 {
                                 int size4 = arrayList4.size();
                                 while (true) {
                                     if (r8 < size4) {
-                                        ta7 ta7Var4 = (ta7) arrayList4.get(r8);
-                                        byte b7 = ta7Var4.c;
+                                        va7 va7Var4 = (va7) arrayList4.get(r8);
+                                        byte b7 = va7Var4.c;
                                         byte b8 = currentPosition4.c;
-                                        if (b7 != b8 || ((ta7Var4.a == currentPosition4.a && ta7Var4.b == currentPosition4.b && b7 == b8 && ta7Var4.d == currentPosition4.d) || b7 != b8)) {
+                                        if (b7 != b8 || ((va7Var4.a == currentPosition4.a && va7Var4.b == currentPosition4.b && b7 == b8 && va7Var4.d == currentPosition4.d) || b7 != b8)) {
                                             r8++;
                                         } else {
-                                            round4 = qs9.f(4.0f, (int) Math.ceil(max4 * ta7Var4.f), round4);
+                                            round4 = ss9.f(4.0f, (int) Math.ceil(max4 * va7Var4.f), round4);
                                         }
                                     }
                                 }
@@ -222,11 +222,11 @@ public final class js1 extends pg9 {
                 }
                 break;
             case 11:
-                if (view.getLayoutParams() instanceof ac5) {
-                    ac5 ac5Var = (ac5) view.getLayoutParams();
-                    if (ac5Var.f == 1) {
+                if (view.getLayoutParams() instanceof cc5) {
+                    cc5 cc5Var = (cc5) view.getLayoutParams();
+                    if (cc5Var.f == 1) {
                         int M3 = bm.M(2.3400002f);
-                        int i5 = ac5Var.e;
+                        int i5 = cc5Var.e;
                         rect.left = (i5 * M3) / 3;
                         rect.right = M3 - (((i5 + 1) * M3) / 3);
                         break;
@@ -234,37 +234,37 @@ public final class js1 extends pg9 {
                 }
                 break;
             case 12:
-                of9 of9Var = (of9) recyclerView.V(view);
-                if (of9Var == null) {
+                qf9 qf9Var = (qf9) recyclerView.V(view);
+                if (qf9Var == null) {
                     rect.left = bm.M(4.0f);
                     rect.right = bm.M(4.0f);
                     break;
                 } else {
-                    int b9 = of9Var.b() % 4;
+                    int b9 = qf9Var.b() % 4;
                     rect.left = b9 == 0 ? 0 : bm.M(4.0f);
                     rect.right = b9 != 3 ? bm.M(4.0f) : 0;
                     break;
                 }
             case 13:
-                of9 of9Var2 = (of9) recyclerView.V(view);
-                if (of9Var2 == null) {
+                qf9 qf9Var2 = (qf9) recyclerView.V(view);
+                if (qf9Var2 == null) {
                     rect.left = bm.M(4.0f);
                     rect.right = bm.M(4.0f);
                     break;
                 } else {
-                    int b10 = of9Var2.b() % 4;
+                    int b10 = qf9Var2.b() % 4;
                     rect.left = b10 == 0 ? 0 : bm.M(4.0f);
                     rect.right = b10 != 3 ? bm.M(4.0f) : 0;
                     break;
                 }
             case 14:
-                of9 of9Var3 = (of9) recyclerView.V(view);
-                if (of9Var3 == null) {
+                qf9 qf9Var3 = (qf9) recyclerView.V(view);
+                if (qf9Var3 == null) {
                     rect.left = bm.M(4.0f);
                     rect.right = bm.M(4.0f);
                     break;
-                } else if (of9Var3.f == 5) {
-                    int b11 = of9Var3.b() % 4;
+                } else if (qf9Var3.f == 5) {
+                    int b11 = qf9Var3.b() % 4;
                     rect.left = b11 == 0 ? 0 : bm.M(4.0f);
                     rect.right = b11 != 3 ? bm.M(4.0f) : 0;
                     break;
@@ -284,19 +284,19 @@ public final class js1 extends pg9 {
                 rect.left = bm.M(12.0f);
                 rect.top = 0;
                 rect.bottom = 0;
-                if (T2 == ch9Var.b() - 1) {
+                if (T2 == eh9Var.b() - 1) {
                     rect.right = bm.M(12.0f);
                     break;
                 }
                 break;
             default:
-                super.d(rect, view, recyclerView, ch9Var);
+                super.d(rect, view, recyclerView, eh9Var);
                 rect.top = 1;
                 break;
         }
     }
 
-    @Override // pg9
+    @Override // rg9
     public final void f(Canvas canvas, RecyclerView recyclerView) {
         Canvas canvas2;
         switch (this.a) {
@@ -308,12 +308,12 @@ public final class js1 extends pg9 {
                 while (i2 < i) {
                     View childAt = recyclerView.getChildAt(i2);
                     View childAt2 = i2 < childCount + (-2) ? recyclerView.getChildAt(i2 + 1) : null;
-                    if (RecyclerView.T(childAt) < 0 || (childAt instanceof vb5) || (childAt2 instanceof vb5)) {
+                    if (RecyclerView.T(childAt) < 0 || (childAt instanceof yb5) || (childAt2 instanceof yb5)) {
                         canvas2 = canvas;
                     } else {
                         float bottom = childAt.getBottom();
                         canvas2 = canvas;
-                        canvas2.drawLine(ii6.a0 ? 0.0f : bm.M(72.0f), bottom, width - (ii6.a0 ? bm.M(72.0f) : 0), bottom, eyb.h0);
+                        canvas2.drawLine(ki6.a0 ? 0.0f : bm.M(72.0f), bottom, width - (ki6.a0 ? bm.M(72.0f) : 0), bottom, gyb.h0);
                     }
                     i2++;
                     canvas = canvas2;

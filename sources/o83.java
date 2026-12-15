@@ -1,22 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class o83 implements jn4 {
-    public yw5 a;
-    public yw5 b;
-    public z59 c;
-    public z59 d;
-    public yw5 e;
-    public z59 f;
-    public yw5 g;
-    public z59 h;
-    public yw5 i;
-    public z59 j;
-    public z59 k;
-    public z59 l;
-    public z59 m;
-    public z59 n;
-    public z59 o;
-    public z59 p;
+    public ax5 a;
+    public ax5 b;
+    public b69 c;
+    public b69 d;
+    public ax5 e;
+    public b69 f;
+    public ax5 g;
+    public b69 h;
+    public ax5 i;
+    public b69 j;
+    public b69 k;
+    public b69 l;
+    public b69 m;
+    public b69 n;
+    public b69 o;
+    public b69 p;
 }

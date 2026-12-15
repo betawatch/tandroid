@@ -6,9 +6,9 @@ import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class so3 implements smc {
+public final /* synthetic */ class so3 implements vmc {
     public final /* synthetic */ byte a = 1;
     public final /* synthetic */ long b;
     public final /* synthetic */ Object c;
@@ -22,7 +22,7 @@ public final /* synthetic */ class so3 implements smc {
         this.e = to3Var;
     }
 
-    @Override // smc
+    @Override // vmc
     public final void a(Object obj, Object obj2) {
         TLRPC.TL_textWithEntities tL_textWithEntities;
         byte b = this.a;
@@ -49,50 +49,50 @@ public final /* synthetic */ class so3 implements smc {
                 }
                 break;
             case 1:
-                qy6 qy6Var = (qy6) obj4;
+                sy6 sy6Var = (sy6) obj4;
                 TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) obj5;
                 TL_aicompose.inputAiComposeStyle inputaicomposestyle2 = (TL_aicompose.inputAiComposeStyle) obj3;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
                 if (tL_error2 != null) {
                     cg4.d("aicompose.setChatStyle failed: " + tL_error2.text);
-                    qy6Var.k();
-                    if (qy6.j((TL_aicompose.inputAiComposeStyle) qy6Var.r1.f(j), inputaicomposestyle)) {
-                        qy6Var.G1(j, inputaicomposestyle2);
+                    sy6Var.k();
+                    if (sy6.j((TL_aicompose.inputAiComposeStyle) sy6Var.r1.f(j), inputaicomposestyle)) {
+                        sy6Var.G1(j, inputaicomposestyle2);
                         break;
                     }
                 }
                 break;
             case 2:
-                t4b t4bVar = (t4b) obj4;
+                v4b v4bVar = (v4b) obj4;
                 de deVar = (de) obj5;
-                u25 u25Var = (u25) obj3;
+                w25 w25Var = (w25) obj3;
                 TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
                 if (stargiftdepositpayload != null) {
-                    wy5 wy5Var = new wy5(t4bVar, new boolean[1], deVar, u25Var, this.b, stargiftdepositpayload);
-                    bra braVar = new bra((Object) new Runnable[]{c.D(t4bVar.a).j(stargiftdepositpayload, new ch7(braVar, wy5Var, (byte) 10))}, (Object) wy5Var, (byte) 9);
-                    bm.g3(braVar, 5000L);
+                    yy5 yy5Var = new yy5(v4bVar, new boolean[1], deVar, w25Var, this.b, stargiftdepositpayload);
+                    dra draVar = new dra((Object) new Runnable[]{c.D(v4bVar.a).j(stargiftdepositpayload, new eh7(draVar, yy5Var, (byte) 10))}, (Object) yy5Var, (byte) 9);
+                    bm.g3(draVar, 5000L);
                     break;
                 } else {
                     deVar.dismiss();
-                    new m41(u25Var.c, t4bVar.H0).g0(tL_error3, false);
+                    new m41(w25Var.c, v4bVar.H0).g0(tL_error3, false);
                     break;
                 }
             default:
                 boolean[] zArr2 = (boolean[]) obj5;
-                ug7 ug7Var = (ug7) obj4;
-                vbd vbdVar = (vbd) obj3;
+                wg7 wg7Var = (wg7) obj4;
+                xbd xbdVar = (xbd) obj3;
                 TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
                 TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
                 if (!zArr2[0]) {
                     zArr2[0] = true;
-                    bm.r(ug7Var);
+                    bm.r(wg7Var);
                     if (tL_messages_botWidgetQueryAnswer == null) {
                         String str = tL_error4 != null ? tL_error4.text : "";
-                        vbdVar.b("WIDGET_RESPONSE_TIMEOUT".equals(str) ? 1 : (str == null || !str.startsWith("FLOOD_WAIT")) ? 3 : 2, null, j);
+                        xbdVar.b("WIDGET_RESPONSE_TIMEOUT".equals(str) ? 1 : (str == null || !str.startsWith("FLOOD_WAIT")) ? 3 : 2, null, j);
                         break;
                     } else {
-                        vbdVar.b(0, pbd.D(tL_messages_botWidgetQueryAnswer.result), j);
+                        xbdVar.b(0, rbd.D(tL_messages_botWidgetQueryAnswer.result), j);
                         break;
                     }
                 }
@@ -100,24 +100,24 @@ public final /* synthetic */ class so3 implements smc {
         }
     }
 
-    public /* synthetic */ so3(qy6 qy6Var, long j, TL_aicompose.inputAiComposeStyle inputaicomposestyle, TL_aicompose.inputAiComposeStyle inputaicomposestyle2) {
-        this.c = qy6Var;
+    public /* synthetic */ so3(sy6 sy6Var, long j, TL_aicompose.inputAiComposeStyle inputaicomposestyle, TL_aicompose.inputAiComposeStyle inputaicomposestyle2) {
+        this.c = sy6Var;
         this.b = j;
         this.d = inputaicomposestyle;
         this.e = inputaicomposestyle2;
     }
 
-    public /* synthetic */ so3(t4b t4bVar, de deVar, u25 u25Var, long j) {
-        this.c = t4bVar;
+    public /* synthetic */ so3(v4b v4bVar, de deVar, w25 w25Var, long j) {
+        this.c = v4bVar;
         this.d = deVar;
-        this.e = u25Var;
+        this.e = w25Var;
         this.b = j;
     }
 
-    public /* synthetic */ so3(boolean[] zArr, ug7 ug7Var, vbd vbdVar, long j) {
+    public /* synthetic */ so3(boolean[] zArr, wg7 wg7Var, xbd xbdVar, long j) {
         this.d = zArr;
-        this.c = ug7Var;
-        this.e = vbdVar;
+        this.c = wg7Var;
+        this.e = xbdVar;
         this.b = j;
     }
 }

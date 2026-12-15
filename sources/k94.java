@@ -1,38 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class k94 implements se6, t57 {
+public final /* synthetic */ class k94 implements ue6, v57 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ k94(int i, xo8 xo8Var, xo8 xo8Var2) {
+    public /* synthetic */ k94(int i, zo8 zo8Var, zo8 zo8Var2) {
         this.a = i;
-        this.b = xo8Var;
-        this.c = xo8Var2;
+        this.b = zo8Var;
+        this.c = zo8Var2;
     }
 
-    @Override // t57
-    public final void a(b37 b37Var, int i) {
-        ((x57) this.b).S(b37Var, i, this.a, (u57) this.c);
+    @Override // v57
+    public final void a(d37 d37Var, int i) {
+        ((z57) this.b).S(d37Var, i, this.a, (w57) this.c);
     }
 
-    @Override // se6
+    @Override // ue6
     public final void invoke(Object obj) {
-        xo8 xo8Var = (xo8) this.b;
-        xo8 xo8Var2 = (xo8) this.c;
-        wo8 wo8Var = (wo8) obj;
+        zo8 zo8Var = (zo8) this.b;
+        zo8 zo8Var2 = (zo8) this.c;
+        yo8 yo8Var = (yo8) obj;
         byte b = this.a;
-        wo8Var.h(b);
-        wo8Var.A(b, xo8Var, xo8Var2);
+        yo8Var.h(b);
+        yo8Var.A(b, zo8Var, zo8Var2);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ k94(x57 x57Var, int i, u57 u57Var) {
-        this.b = x57Var;
+    public /* synthetic */ k94(z57 z57Var, int i, w57 w57Var) {
+        this.b = z57Var;
         this.a = i;
-        this.c = u57Var;
+        this.c = w57Var;
     }
 }

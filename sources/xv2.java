@@ -3,17 +3,17 @@
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class xv2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ smc b;
+    public final /* synthetic */ vmc b;
     public final /* synthetic */ TLObject c;
     public final /* synthetic */ TLRPC.TL_error d;
 
-    public /* synthetic */ xv2(smc smcVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+    public /* synthetic */ xv2(vmc vmcVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
         this.a = b;
-        this.b = smcVar;
+        this.b = vmcVar;
         this.c = tLObject;
         this.d = tL_error;
     }
@@ -23,13 +23,13 @@ public final /* synthetic */ class xv2 implements Runnable {
         byte b = this.a;
         TLRPC.TL_error tL_error = this.d;
         TLObject tLObject = this.c;
-        smc smcVar = this.b;
+        vmc vmcVar = this.b;
         switch (b) {
             case 0:
-                smcVar.a(tLObject, tL_error);
+                vmcVar.a(tLObject, tL_error);
                 break;
             default:
-                smcVar.a(tLObject instanceof TLRPC.TL_payments_starsRevenueStats ? ((TLRPC.TL_payments_starsRevenueStats) tLObject).status : null, tL_error);
+                vmcVar.a(tLObject instanceof TLRPC.TL_payments_starsRevenueStats ? ((TLRPC.TL_payments_starsRevenueStats) tLObject).status : null, tL_error);
                 break;
         }
     }

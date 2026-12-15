@@ -15,9 +15,9 @@ import java.util.Map;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class pz3 extends jg9 {
+public final class pz3 extends lg9 {
     public final TLRPC.TL_inputStickerSetShortName F;
     public TLRPC.TL_messages_stickerSet G;
     public TLRPC.TL_messages_stickerSet H;
@@ -83,7 +83,7 @@ public final class pz3 extends jg9 {
         nz3Var4.n(true);
         bm.r(wy3Var);
         int i4 = b04.y1;
-        qy6 d0 = qy6.d0(b04Var2.a);
+        sy6 d0 = sy6.d0(b04Var2.a);
         this.y = 0;
         ArrayList arrayList4 = this.s;
         arrayList4.clear();
@@ -115,7 +115,7 @@ public final class pz3 extends jg9 {
                 }
                 tL_messages_stickerSet2.documents = j0;
                 tL_messages_stickerSet2.set = new TLRPC.TL_stickerSet();
-                this.G.set.title = ii6.M0(2131750800, null);
+                this.G.set.title = ki6.M0(2131750800, null);
                 arrayList5.add(this.G);
             }
             ArrayList<TLRPC.Document> j02 = d0.j0(0, false);
@@ -130,7 +130,7 @@ public final class pz3 extends jg9 {
                     j02.add(0, b04Var2.k1);
                 }
                 this.H.set = new TLRPC.TL_stickerSet();
-                this.H.set.title = ii6.M0(2131746006, null);
+                this.H.set.title = ki6.M0(2131746006, null);
                 arrayList5.add(this.H);
             }
         }
@@ -202,7 +202,7 @@ public final class pz3 extends jg9 {
                                     } else {
                                         arrayList2 = arrayList9;
                                         i2 = i8;
-                                        ArrayList j = ry3.j(bb7.V(document, null, null), null);
+                                        ArrayList j = ry3.j(db7.V(document, null, null), null);
                                         nz3Var3 = nz3Var4;
                                         int i9 = 0;
                                         while (i9 < j.size()) {
@@ -216,7 +216,7 @@ public final class pz3 extends jg9 {
                                                 arrayList3 = arrayList11;
                                             }
                                             qz3 qz3Var4 = qz3Var3;
-                                            i9 = eaf.c(i9, 1, document.id, arrayList3);
+                                            i9 = gaf.c(i9, 1, document.id, arrayList3);
                                             qz3Var3 = qz3Var4;
                                             j = arrayList12;
                                             document = document;
@@ -260,7 +260,7 @@ public final class pz3 extends jg9 {
                         break;
                         break;
                     }
-                    tL_messages_stickerSet = qy6.d0(b04Var2.a).n0(qy6.b0(stickerSetCovered.set), false);
+                    tL_messages_stickerSet = sy6.d0(b04Var2.a).n0(sy6.b0(stickerSetCovered.set), false);
                     if (tL_messages_stickerSet != null) {
                         qz3Var2 = qz3Var3;
                         nz3Var2 = nz3Var4;
@@ -359,12 +359,12 @@ public final class pz3 extends jg9 {
         f();
     }
 
-    @Override // jg9
+    @Override // lg9
     public final int b() {
         return this.y;
     }
 
-    @Override // jg9
+    @Override // lg9
     public final int d(int i) {
         if (i == 0) {
             return 0;
@@ -382,16 +382,16 @@ public final class pz3 extends jg9 {
         return (i >= arrayList.size() || arrayList.get(i) != this.O.s.j1) ? 2 : 4;
     }
 
-    @Override // jg9
-    public final void t(fh9 fh9Var, int i) {
+    @Override // lg9
+    public final void t(hh9 hh9Var, int i) {
         TLRPC.StickerSet stickerSet;
         qz3 qz3Var = this.O;
         b04 b04Var = qz3Var.s;
-        int i2 = fh9Var.f;
-        View view = fh9Var.a;
+        int i2 = hh9Var.f;
+        View view = hh9Var.a;
         if (i2 == 0) {
             view.setTag(34);
-            view.setLayoutParams(new rg9(-1, (int) b04Var.n1));
+            view.setLayoutParams(new tg9(-1, (int) b04Var.n1));
             return;
         }
         if (i2 == 1) {
@@ -401,17 +401,17 @@ public final class pz3 extends jg9 {
                 if (i3 < arrayList.size()) {
                     TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList.get(i3);
                     String str = (tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null) ? "" : stickerSet.title;
-                    sdb sdbVar = (sdb) view;
+                    udb udbVar = (udb) view;
                     if (this.J == null) {
-                        sdbVar.a(0, str);
+                        udbVar.a(0, str);
                         return;
                     }
                     int indexOf = str.toLowerCase().indexOf(this.J.toLowerCase());
                     if (indexOf < 0) {
-                        sdbVar.a(0, str);
+                        udbVar.a(0, str);
                         return;
                     } else {
-                        sdbVar.b(str, 0, null, indexOf, this.J.length());
+                        udbVar.b(str, 0, null, indexOf, this.J.length());
                         return;
                     }
                 }
@@ -425,7 +425,7 @@ public final class pz3 extends jg9 {
                 int i4 = this.L;
                 if (mz3Var.b != i4) {
                     mz3Var.b = i4;
-                    naa.D(glc.t0, mz3Var.a);
+                    paa.D(ilc.t0, mz3Var.a);
                     return;
                 }
                 return;
@@ -439,12 +439,12 @@ public final class pz3 extends jg9 {
             fz3Var.setSticker(null);
             lp2 lp2Var = fz3Var.a;
             if (lp2Var == null) {
-                ShapeDrawable Y = eyb.Y(bm.M(28.0f), -1);
-                int i5 = eyb.yf;
-                czb K = gzb.K(0.12f, i5);
-                gzb.k(fz3Var, Y, K.a, -1, 2, K.d, b04Var.H0, PorterDuff.Mode.SRC_IN);
+                ShapeDrawable Y = gyb.Y(bm.M(28.0f), -1);
+                int i5 = gyb.yf;
+                ezb K = izb.K(0.12f, i5);
+                izb.k(fz3Var, Y, K.a, -1, 2, K.d, b04Var.H0, PorterDuff.Mode.SRC_IN);
                 Drawable mutate = qz3Var.getResources().getDrawable(R.drawable.filled_add_sticker).mutate();
-                gzb.x(fz3Var, mutate, i5, b04Var.H0, PorterDuff.Mode.MULTIPLY);
+                izb.x(fz3Var, mutate, i5, b04Var.H0, PorterDuff.Mode.MULTIPLY);
                 lp2Var = new lp2(Y, mutate);
                 int M = bm.M(56.0f);
                 int M2 = bm.M(56.0f);
@@ -491,7 +491,7 @@ public final class pz3 extends jg9 {
             }
             fz3Var.b = true;
             fz3Var.h = longValue;
-            qm m = qm.m(fz3Var.c, longValue, null, ze6.e(z ? 1 : 16388) ? 3 : 13);
+            qm m = qm.m(fz3Var.c, longValue, null, bf6.e(z ? 1 : 16388) ? 3 : 13);
             fz3Var.d = m;
             if (fz3Var.w) {
                 m.b(fz3Var);
@@ -499,8 +499,8 @@ public final class pz3 extends jg9 {
         }
     }
 
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    @Override // lg9
+    public final hh9 x(ViewGroup viewGroup, int i) {
         View view;
         qz3 qz3Var = this.O;
         b04 b04Var = qz3Var.s;
@@ -509,7 +509,7 @@ public final class pz3 extends jg9 {
         } else if (i == 1) {
             Context context = qz3Var.getContext();
             int i2 = b04.y1;
-            view = new sdb(context, true, false, b04Var.H0, false);
+            view = new udb(context, true, false, b04Var.H0, false);
         } else if (i == 3) {
             Context context2 = qz3Var.getContext();
             boolean z = qz3Var.a == 0;
@@ -517,12 +517,12 @@ public final class pz3 extends jg9 {
             mz3Var.b = -1;
             mf0 mf0Var = new mf0(context2);
             mz3Var.a = mf0Var;
-            mz3Var.addView(mf0Var, j3f.e(36, 36, 17));
+            mz3Var.addView(mf0Var, l3f.e(36, 36, 17));
             TextView textView = new TextView(context2);
             textView.setTextSize(1, 14.0f);
             textView.setTextColor(-8553090);
-            textView.setText(ii6.M0(z ? 2131747859 : 2131747795, null));
-            mz3Var.addView(textView, j3f.d(-2, -2.0f, 17, 0.0f, 34.0f, 0.0f, 0.0f));
+            textView.setText(ki6.M0(z ? 2131747859 : 2131747795, null));
+            mz3Var.addView(textView, l3f.d(-2, -2.0f, 17, 0.0f, 34.0f, 0.0f, 0.0f));
             view = mz3Var;
         } else if (i == 4) {
             zz3 zz3Var = new zz3(b04Var, qz3Var.getContext());
@@ -532,6 +532,6 @@ public final class pz3 extends jg9 {
         } else {
             view = new fz3(qz3Var.getContext(), qz3Var.b);
         }
-        return new of9(view);
+        return new qf9(view);
     }
 }

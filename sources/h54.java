@@ -19,9 +19,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class h54 extends dg9 {
+public final class h54 extends fg9 {
     public final Context c;
     public int d;
     public final SparseArray e = new SparseArray();
@@ -37,9 +37,9 @@ public final class h54 extends dg9 {
         this.c = context;
     }
 
-    @Override // dg9
-    public final boolean D(fh9 fh9Var) {
-        return fh9Var.a instanceof eg9;
+    @Override // fg9
+    public final boolean D(hh9 hh9Var) {
+        return hh9Var.a instanceof gg9;
     }
 
     public final int E(Object obj) {
@@ -145,8 +145,8 @@ public final class h54 extends dg9 {
                 i = i8;
             } else {
                 if (i8 == -4) {
-                    qy6 d0 = qy6.d0(i4);
-                    SharedPreferences sharedPreferences = mj7.s1(i4).b4;
+                    sy6 d0 = sy6.d0(i4);
+                    SharedPreferences sharedPreferences = oj7.s1(i4).b4;
                     ArrayList arrayList3 = d0.t0[i5];
                     if (p54Var2.n1.isEmpty()) {
                         i = i8;
@@ -291,7 +291,7 @@ public final class h54 extends dg9 {
         }
     }
 
-    @Override // jg9
+    @Override // lg9
     public final int b() {
         int i = this.s;
         if (i != 0) {
@@ -300,7 +300,7 @@ public final class h54 extends dg9 {
         return 0;
     }
 
-    @Override // jg9
+    @Override // lg9
     public final int d(int i) {
         if (i == 0) {
             return 4;
@@ -321,31 +321,31 @@ public final class h54 extends dg9 {
         return "trend2".equals(obj) ? 6 : 3;
     }
 
-    @Override // jg9
+    @Override // lg9
     public final void f() {
         G();
         super.f();
     }
 
-    @Override // jg9
+    @Override // lg9
     public final void q(int i, int i2) {
         G();
         super.q(i, i2);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // jg9
-    public final void t(fh9 fh9Var, int i) {
+    @Override // lg9
+    public final void t(hh9 hh9Var, int i) {
         p54 p54Var = this.w;
         int i2 = p54Var.d1;
-        int i3 = fh9Var.f;
-        View view = fh9Var.a;
+        int i3 = hh9Var.f;
+        View view = hh9Var.a;
         SparseArray sparseArray = this.h;
         if (i3 == 0) {
             TLRPC.Document document = (TLRPC.Document) sparseArray.get(i);
-            vcb vcbVar = (vcb) view;
-            vcbVar.d(document, null, this.n.get(i), null, false, false);
-            vcbVar.setRecent(p54Var.k1.contains(document));
+            xcb xcbVar = (xcb) view;
+            xcbVar.d(document, null, this.n.get(i), null, false, false);
+            xcbVar.setRecent(p54Var.k1.contains(document));
             return;
         }
         ArrayList<TLRPC.Document> arrayList = null;
@@ -381,22 +381,22 @@ public final class h54 extends dg9 {
         final byte b = 0;
         if (i3 != 2) {
             if (i3 == 3) {
-                ((pdb) view).setIsLast(i == this.s - 1);
+                ((rdb) view).setIsLast(i == this.s - 1);
                 return;
             } else {
                 if (i3 == 5) {
-                    ((sdb) view).b(ii6.M0(qy6.d0(i2).s0 ? 2131750791 : 2131750792, null), R.drawable.msg_close, ii6.M0(2131754894, null), 0, 0);
+                    ((udb) view).b(ki6.M0(sy6.d0(i2).s0 ? 2131750791 : 2131750792, null), R.drawable.msg_close, ki6.M0(2131754894, null), 0, 0);
                     return;
                 }
                 return;
             }
         }
-        sdb sdbVar = (sdb) view;
-        sdbVar.setHeaderOnClick(null);
+        udb udbVar = (udb) view;
+        udbVar.setHeaderOnClick(null);
         if (i == p54Var.g1) {
             int i5 = (p54Var.h1 && p54Var.i1 == null) ? 0 : p54Var.i1 != null ? R.drawable.msg_mini_customize : R.drawable.msg_close;
-            TLRPC.Chat M0 = p54Var.K1 != null ? mj7.s1(i2).M0(Long.valueOf(p54Var.K1.id)) : null;
-            sdbVar.a(i5, ii6.a0("CurrentGroupStickers", null, 2131751653, M0 != null ? M0.title : "Group Stickers"));
+            TLRPC.Chat M0 = p54Var.K1 != null ? oj7.s1(i2).M0(Long.valueOf(p54Var.K1.id)) : null;
+            udbVar.a(i5, ki6.a0("CurrentGroupStickers", null, 2131751653, M0 != null ? M0.title : "Group Stickers"));
             return;
         }
         Object obj2 = sparseArray.get(i);
@@ -404,9 +404,9 @@ public final class h54 extends dg9 {
             final TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj2;
             TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
             if (stickerSet != null) {
-                sdbVar.a(0, stickerSet.title);
+                udbVar.a(0, stickerSet.title);
                 if (tL_messages_stickerSet.set.creator && !p54Var.S2) {
-                    sdbVar.setEdit(new View.OnClickListener(this) { // from class: f54
+                    udbVar.setEdit(new View.OnClickListener(this) { // from class: f54
                         public final /* synthetic */ h54 b;
 
                         {
@@ -429,7 +429,7 @@ public final class h54 extends dg9 {
                         }
                     });
                 }
-                sdbVar.setHeaderOnClick(new View.OnClickListener(this) { // from class: f54
+                udbVar.setHeaderOnClick(new View.OnClickListener(this) { // from class: f54
                     public final /* synthetic */ h54 b;
 
                     {
@@ -456,18 +456,18 @@ public final class h54 extends dg9 {
             return;
         }
         if (obj2 == p54Var.k1) {
-            sdbVar.b(ii6.M0(2131746006, null), R.drawable.msg_close, ii6.M0(2131752022, null), 0, 0);
+            udbVar.b(ki6.M0(2131746006, null), R.drawable.msg_close, ki6.M0(2131752022, null), 0, 0);
         } else if (obj2 == p54Var.l1) {
-            sdbVar.a(0, ii6.M0(2131750800, null));
+            udbVar.a(0, ki6.M0(2131750800, null));
         } else if (obj2 == p54Var.m1) {
-            sdbVar.a(0, ii6.M0(2131746591, null));
+            udbVar.a(0, ki6.M0(2131746591, null));
         }
     }
 
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    @Override // lg9
+    public final hh9 x(ViewGroup viewGroup, int i) {
         p54 p54Var = this.w;
-        ayb aybVar = p54Var.a2;
+        cyb cybVar = p54Var.a2;
         final byte b = 0;
         final byte b2 = 1;
         boolean z = true;
@@ -475,32 +475,32 @@ public final class h54 extends dg9 {
         View view = null;
         switch (i) {
             case 0:
-                view = new g54(context, z ? 1 : 0, aybVar, b);
+                view = new g54(context, z ? 1 : 0, cybVar, b);
                 break;
             case 1:
                 view = new u54(context);
                 break;
             case 2:
-                sdb sdbVar = new sdb(this.c, false, false, p54Var.a2, p54Var.j2);
-                sdbVar.setOnIconClickListener(new eh3(this, sdbVar, (byte) 10));
-                view = sdbVar;
+                udb udbVar = new udb(this.c, false, false, p54Var.a2, p54Var.j2);
+                udbVar.setOnIconClickListener(new eh3(this, udbVar, (byte) 10));
+                view = udbVar;
                 break;
             case 3:
-                pdb pdbVar = new pdb(context);
-                pdbVar.setOrientation(1);
+                rdb rdbVar = new rdb(context);
+                rdbVar.setOrientation(1);
                 TextView textView = new TextView(context);
-                gzb.X(textView, eyb.If, null);
+                izb.X(textView, gyb.If, null);
                 zu2.p(14.0f, 1, 2131749117, textView, null);
-                pdbVar.addView(textView, j3f.t(-1, -2, 51, 17, 4, 17, 0));
+                rdbVar.addView(textView, l3f.t(-1, -2, 51, 17, 4, 17, 0));
                 TextView textView2 = new TextView(context);
-                pdbVar.a = textView2;
+                rdbVar.a = textView2;
                 textView2.setPadding(bm.M(17.0f), 0, bm.M(17.0f), 0);
                 textView2.setGravity(17);
-                zu2.s(textView2, eyb.Bi, null, 1, 14.0f);
-                textView2.setBackground(wxb.f(eyb.xi, 4.0f));
-                textView2.setText(ii6.M0(2131752075, null).toUpperCase());
-                pdbVar.addView(textView2, j3f.t(-2, 28, 51, 17, 10, 14, 8));
-                pdbVar.setAddOnClickListener(new View.OnClickListener(this) { // from class: e54
+                zu2.s(textView2, gyb.Bi, null, 1, 14.0f);
+                textView2.setBackground(yxb.f(gyb.xi, 4.0f));
+                textView2.setText(ki6.M0(2131752075, null).toUpperCase());
+                rdbVar.addView(textView2, l3f.t(-2, 28, 51, 17, 10, 14, 8));
+                rdbVar.setAddOnClickListener(new View.OnClickListener(this) { // from class: e54
                     public final /* synthetic */ h54 b;
 
                     {
@@ -523,9 +523,9 @@ public final class h54 extends dg9 {
                             case 1:
                                 p54 p54Var3 = h54Var.w;
                                 int i2 = p54Var3.d1;
-                                ArrayList arrayList = qy6.d0(i2).t0[0];
+                                ArrayList arrayList = sy6.d0(i2).t0[0];
                                 if (!arrayList.isEmpty()) {
-                                    mj7.s1(i2).b4.edit().putLong("featured_hidden", ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id).commit();
+                                    oj7.s1(i2).b4.edit().putLong("featured_hidden", ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id).commit();
                                     h54 h54Var2 = p54Var3.z0;
                                     if (h54Var2 != null) {
                                         h54Var2.q(1, 2);
@@ -544,17 +544,17 @@ public final class h54 extends dg9 {
                         }
                     }
                 });
-                pdbVar.setLayoutParams(new rg9(-1, -2));
-                view = pdbVar;
+                rdbVar.setLayoutParams(new tg9(-1, -2));
+                view = rdbVar;
                 break;
             case 4:
                 View view2 = new View(context);
-                view2.setLayoutParams(new rg9(-1, p54Var.c1));
+                view2.setLayoutParams(new tg9(-1, p54Var.c1));
                 view = view2;
                 break;
             case 5:
-                sdb sdbVar2 = new sdb(this.c, false, false, p54Var.a2, p54Var.j2);
-                sdbVar2.setOnIconClickListener(new View.OnClickListener(this) { // from class: e54
+                udb udbVar2 = new udb(this.c, false, false, p54Var.a2, p54Var.j2);
+                udbVar2.setOnIconClickListener(new View.OnClickListener(this) { // from class: e54
                     public final /* synthetic */ h54 b;
 
                     {
@@ -577,9 +577,9 @@ public final class h54 extends dg9 {
                             case 1:
                                 p54 p54Var3 = h54Var.w;
                                 int i2 = p54Var3.d1;
-                                ArrayList arrayList = qy6.d0(i2).t0[0];
+                                ArrayList arrayList = sy6.d0(i2).t0[0];
                                 if (!arrayList.isEmpty()) {
-                                    mj7.s1(i2).b4.edit().putLong("featured_hidden", ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id).commit();
+                                    oj7.s1(i2).b4.edit().putLong("featured_hidden", ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id).commit();
                                     h54 h54Var2 = p54Var3.z0;
                                     if (h54Var2 != null) {
                                         h54Var2.q(1, 2);
@@ -598,7 +598,7 @@ public final class h54 extends dg9 {
                         }
                     }
                 });
-                view = sdbVar2;
+                view = udbVar2;
                 break;
             case 6:
                 n54 n54Var = new n54(p54Var, false);
@@ -608,7 +608,7 @@ public final class h54 extends dg9 {
                 cvVar.setClipToPadding(false);
                 cvVar.i(new js1((byte) 3));
                 cvVar.setOnItemClickListener(new u(this, (byte) 25));
-                cvVar.setLayoutParams(new rg9(-1, bm.M(52.0f)));
+                cvVar.setLayoutParams(new tg9(-1, bm.M(52.0f)));
                 view = cvVar;
                 break;
             case 7:
@@ -617,12 +617,12 @@ public final class h54 extends dg9 {
                 linearLayout.setOrientation(1);
                 linearLayout.setGravity(17);
                 int M = bm.M(13.0f);
-                int i2 = eyb.yf;
-                ShapeDrawable Y = eyb.Y(M, eyb.p1(0.12f, p54Var.y(i2)));
-                czb K = gzb.K(0.12f, i2);
+                int i2 = gyb.yf;
+                ShapeDrawable Y = gyb.Y(M, gyb.p1(0.12f, p54Var.y(i2)));
+                ezb K = izb.K(0.12f, i2);
                 linearLayout.setBackground(Y);
-                gzb.j(linearLayout, Y, K, null, aybVar);
-                t9f.b(linearLayout, 0.1f, 1.5f);
+                izb.j(linearLayout, Y, K, null, cybVar);
+                v9f.b(linearLayout, 0.1f, 1.5f);
                 final byte b3 = 2;
                 linearLayout.setOnClickListener(new View.OnClickListener(this) { // from class: e54
                     public final /* synthetic */ h54 b;
@@ -647,9 +647,9 @@ public final class h54 extends dg9 {
                             case 1:
                                 p54 p54Var3 = h54Var.w;
                                 int i22 = p54Var3.d1;
-                                ArrayList arrayList = qy6.d0(i22).t0[0];
+                                ArrayList arrayList = sy6.d0(i22).t0[0];
                                 if (!arrayList.isEmpty()) {
-                                    mj7.s1(i22).b4.edit().putLong("featured_hidden", ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id).commit();
+                                    oj7.s1(i22).b4.edit().putLong("featured_hidden", ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id).commit();
                                     h54 h54Var2 = p54Var3.z0;
                                     if (h54Var2 != null) {
                                         h54Var2.q(1, 2);
@@ -670,17 +670,17 @@ public final class h54 extends dg9 {
                 });
                 ImageView imageView = new ImageView(context);
                 imageView.setImageResource(R.drawable.menu_sticker_add);
-                gzb.s(imageView, i2, aybVar, PorterDuff.Mode.SRC_IN);
-                linearLayout.addView(imageView, j3f.t(24, 24, 17, 0, 0, 0, 0));
+                izb.s(imageView, i2, cybVar, PorterDuff.Mode.SRC_IN);
+                linearLayout.addView(imageView, l3f.t(24, 24, 17, 0, 0, 0, 0));
                 TextView textView3 = new TextView(context);
                 textView3.setGravity(17);
-                zu2.s(textView3, i2, aybVar, 1, 11.0f);
-                textView3.setText(ii6.M0(2131751712, null));
-                linearLayout.addView(textView3, j3f.t(-1, -2, 17, 0, 3, 0, 0));
-                frameLayout.addView(linearLayout, j3f.d(-1, -1.0f, sv7.D1, 8.0f, 8.0f, 8.0f, 8.0f));
+                zu2.s(textView3, i2, cybVar, 1, 11.0f);
+                textView3.setText(ki6.M0(2131751712, null));
+                linearLayout.addView(textView3, l3f.t(-1, -2, 17, 0, 3, 0, 0));
+                frameLayout.addView(linearLayout, l3f.d(-1, -1.0f, uv7.D1, 8.0f, 8.0f, 8.0f, 8.0f));
                 view = frameLayout;
                 break;
         }
-        return new of9(view);
+        return new qf9(view);
     }
 }

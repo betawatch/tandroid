@@ -6,13 +6,13 @@ import org.telegram.tgnet.TLObject;
 public final class yq4 extends rz2 {
     public /* synthetic */ Object a;
     public int b;
-    public final /* synthetic */ v37 c;
+    public final /* synthetic */ x37 c;
     public vq4 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yq4(v37 v37Var, qz2 qz2Var) {
+    public yq4(x37 x37Var, qz2 qz2Var) {
         super(qz2Var);
-        this.c = v37Var;
+        this.c = x37Var;
     }
 
     @Override // yg0

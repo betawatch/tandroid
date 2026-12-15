@@ -1,18 +1,15 @@
 // default package
 
-import java.util.HashMap;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class kqb {
-    public final HashMap a = new HashMap();
+    public final RectF a;
+    public final float b;
 
-    public kqb(String str) {
-        for (String str2 : str.split(";")) {
-            String[] split = str2.split(":");
-            if (split.length == 2) {
-                this.a.put(split[0].trim(), split[1].trim());
-            }
-        }
+    public kqb(RectF rectF, float f) {
+        this.a = rectF;
+        this.b = f;
     }
 }

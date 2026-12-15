@@ -1,34 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class fad extends dp {
-    public final /* synthetic */ byte e;
+import android.content.pm.PackageInfo;
+import android.net.Uri;
+import android.webkit.WebView;
+import java.util.Set;
+import java.util.WeakHashMap;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fad(String str, String str2, byte b) {
-        super(str, str2, (byte) 2);
-        this.e = b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class fad {
+    public static final boolean a;
+    public static final WeakHashMap b;
+
+    static {
+        Uri.parse("*");
+        Uri.parse("");
+        a = true;
+        b = new WeakHashMap();
     }
 
-    @Override // ep
-    public final boolean b() {
-        switch (this.e) {
-            case 0:
-                if (!super.b() || !gad.a("MULTI_PROCESS")) {
-                    return false;
-                }
-                boolean z = dad.a;
-                if (gad.b.b()) {
-                    return had.a.getStatics().isMultiProcessEnabled();
-                }
-                pfc.g("This method is not supported by the current version of the framework and the current WebView APK");
-                return false;
-            default:
-                if (gad.a("MULTI_PROFILE")) {
-                    return super.b();
-                }
-                return false;
+    public static void a(WebView webView, String str, Set set, ead eadVar) {
+        if (!iad.c.b()) {
+            rfc.g("This method is not supported by the current version of the framework and the current WebView APK");
+            return;
         }
+        kad c = c(webView);
+        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new xz0(new c09(eadVar, (byte) 23)));
+    }
+
+    public static PackageInfo b() {
+        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
+    }
+
+    public static kad c(WebView webView) {
+        if (!iad.e.b() || !a) {
+            return new kad(jad.a.createWebView(webView));
+        }
+        WeakHashMap weakHashMap = b;
+        kad kadVar = (kad) weakHashMap.get(webView);
+        if (kadVar != null) {
+            return kadVar;
+        }
+        kad kadVar2 = new kad(jad.a.createWebView(webView));
+        weakHashMap.put(webView, kadVar2);
+        return kadVar2;
     }
 }

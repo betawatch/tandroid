@@ -1,46 +1,18 @@
 // default package
 
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class dl9 {
-    public static final long[] a;
+public final class dl9 {
+    public final boolean a;
+    public final CharSequence b;
 
-    static {
-        try {
-            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
-            try {
-                int available = bufferedInputStream.available();
-                if (available % 8 != 0) {
-                    throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
-                }
-                int i = available / 8;
-                long[] jArr = new long[i];
-                SerializedData serializedData = new SerializedData(bufferedInputStream);
-                for (int i2 = 0; i2 < i; i2++) {
-                    jArr[i2] = serializedData.readInt64(true);
-                }
-                bufferedInputStream.close();
-                a = jArr;
-            } catch (Throwable th) {
-                try {
-                    bufferedInputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
-            }
-        } catch (IOException e) {
-            pfc.h("Unable to load lottie_meta.bin", e);
-        } catch (RuntimeException e2) {
-            if (o21.a) {
-                cg4.e("Unable to load lottie_meta.bin", e2);
-            }
-            throw e2;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public dl9(int i, CharSequence charSequence) {
+        this.b = charSequence;
+        this.a = i;
+    }
+
+    public static dl9 a(CharSequence charSequence) {
+        return new dl9(0, charSequence);
     }
 }

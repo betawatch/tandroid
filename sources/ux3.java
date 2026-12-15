@@ -16,13 +16,13 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ux3 extends e {
     public qx3 E;
     public rx3 a;
-    public eg9 b;
-    public z06 c;
+    public gg9 b;
+    public b16 c;
     public ImageView d;
     public final ArrayList e;
     public tx3 f;
@@ -51,47 +51,47 @@ public final class ux3 extends e {
     @Override // org.telegram.ui.ActionBar.e
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(eyb.v6));
-        hashSet.add(Integer.valueOf(eyb.V6));
-        hashSet.add(Integer.valueOf(eyb.X6));
-        hashSet.add(Integer.valueOf(eyb.c6));
-        hashSet.add(Integer.valueOf(eyb.n8));
-        hashSet.add(Integer.valueOf(eyb.u8));
-        hashSet.add(Integer.valueOf(eyb.p8));
-        hashSet.add(Integer.valueOf(eyb.m8));
-        hashSet.add(Integer.valueOf(eyb.X5));
+        hashSet.add(Integer.valueOf(gyb.v6));
+        hashSet.add(Integer.valueOf(gyb.V6));
+        hashSet.add(Integer.valueOf(gyb.X6));
+        hashSet.add(Integer.valueOf(gyb.c6));
+        hashSet.add(Integer.valueOf(gyb.n8));
+        hashSet.add(Integer.valueOf(gyb.u8));
+        hashSet.add(Integer.valueOf(gyb.p8));
+        hashSet.add(Integer.valueOf(gyb.m8));
+        hashSet.add(Integer.valueOf(gyb.X5));
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
         this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
         this.actionBar.setAllowOverlayTitle(false);
-        gr5 gr5Var = this.parentLayout;
-        if (gr5Var != null && ((ActionBarLayout) gr5Var).T0) {
+        ir5 ir5Var = this.parentLayout;
+        if (ir5Var != null && ((ActionBarLayout) ir5Var).T0) {
             this.actionBar.setOccupyStatusBar(false);
         }
         a aVar = this.actionBar;
         if (this.x == 0) {
-            aVar.setTitle(ii6.M0(2131742334, null));
+            aVar.setTitle(ki6.M0(2131742334, null));
         } else {
-            aVar.setTitle(ii6.M0(2131742325, null));
+            aVar.setTitle(ki6.M0(2131742325, null));
         }
-        this.actionBar.x().d(1, ii6.M0(2131751313, null).toUpperCase());
+        this.actionBar.x().d(1, ki6.M0(2131751313, null).toUpperCase());
         this.actionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 14));
         this.a = new rx3(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
-        gzb.h(eyb.U6, null, frameLayout);
+        izb.h(gyb.U6, null, frameLayout);
         this.fragmentView = frameLayout;
-        eg9 eg9Var = new eg9(context, null);
-        this.b = eg9Var;
-        eg9Var.setLayoutManager(new ob6(1, false));
+        gg9 gg9Var = new gg9(context, null);
+        this.b = gg9Var;
+        gg9Var.setLayoutManager(new qb6(1, false));
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setAdapter(this.a);
         ((ve3) this.b.getItemAnimator()).C = false;
-        frameLayout.addView(this.b, j3f.c(-1.0f, -1));
-        z06 z06Var = new z06(new sx3(this));
-        this.c = z06Var;
-        z06Var.h(this.b);
+        frameLayout.addView(this.b, l3f.c(-1.0f, -1));
+        b16 b16Var = new b16(new sx3(this));
+        this.c = b16Var;
+        b16Var.h(this.b);
         this.b.setOnItemClickListener(new l0(this, context, (byte) 12));
         this.b.setOnItemLongClickListener(new vj2(this));
         return this.fragmentView;
@@ -106,39 +106,39 @@ public final class ux3 extends e {
     }
 
     public final void e0(Context context, int i) {
-        wz5 wz5Var;
+        yz5 yz5Var;
         int i2;
         if (i == this.h) {
-            xz5 xz5Var = new xz5(context, this.currentAccount, null, 0L, this, null);
-            xz5Var.c2 = new hx3(this, (byte) 1);
-            sv7.f(xz5Var.a).b(xz5Var, sv7.r);
-            xz5Var.d2 = new ArrayList(mj7.s1(xz5Var.a).F);
-            xz5Var.J0();
+            zz5 zz5Var = new zz5(context, this.currentAccount, null, 0L, this, null);
+            zz5Var.c2 = new hx3(this, (byte) 1);
+            uv7.f(zz5Var.a).b(zz5Var, uv7.r);
+            zz5Var.d2 = new ArrayList(oj7.s1(zz5Var.a).F);
+            zz5Var.J0();
             ArrayList arrayList = this.e;
             int size = arrayList.size();
             int i3 = 0;
             while (true) {
-                wz5Var = xz5Var.K1;
+                yz5Var = zz5Var.K1;
                 if (i3 >= size) {
                     break;
                 }
                 Long l = (Long) arrayList.get(i3);
                 long longValue = l.longValue();
                 boolean y = si3.y(longValue);
-                int i4 = xz5Var.a;
-                jj5 jj5Var = new jj5(wz5Var.getContext(), y ? mj7.s1(i4).M0(Long.valueOf(-longValue)) : mj7.s1(i4).X1(l));
-                wz5Var.a(jj5Var, false);
-                jj5Var.setOnClickListener(xz5Var.h2);
+                int i4 = zz5Var.a;
+                lj5 lj5Var = new lj5(yz5Var.getContext(), y ? oj7.s1(i4).M0(Long.valueOf(-longValue)) : oj7.s1(i4).X1(l));
+                yz5Var.a(lj5Var, false);
+                lj5Var.setOnClickListener(zz5Var.h2);
                 i3++;
             }
-            xz5Var.I0(false);
-            int childCount = wz5Var.getChildCount();
+            zz5Var.I0(false);
+            int childCount = yz5Var.getChildCount();
             Point point = bm.q;
             byte b = point.x >= point.y ? (byte) 0 : (byte) 1;
             if (bm.R1() || b != 0) {
-                xz5Var.i2 = bm.M(144.0f);
+                zz5Var.i2 = bm.M(144.0f);
             } else {
-                xz5Var.i2 = bm.M(56.0f);
+                zz5Var.i2 = bm.M(56.0f);
             }
             boolean R1 = bm.R1();
             int i5 = point.x;
@@ -154,25 +154,25 @@ public final class ux3 extends e {
             int M2 = bm.M(10.0f);
             int i6 = 0;
             for (int i7 = 0; i7 < childCount; i7++) {
-                View childAt = wz5Var.getChildAt(i7);
-                if (childAt instanceof jj5) {
+                View childAt = yz5Var.getChildAt(i7);
+                if (childAt instanceof lj5) {
                     childAt.measure(View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30));
                     if (childAt.getMeasuredWidth() + i6 > M) {
-                        M2 = qs9.v(8.0f, childAt.getMeasuredHeight(), M2);
+                        M2 = ss9.v(8.0f, childAt.getMeasuredHeight(), M2);
                         i6 = 0;
                     }
-                    i6 = qs9.v(9.0f, childAt.getMeasuredWidth(), i6);
+                    i6 = ss9.v(9.0f, childAt.getMeasuredWidth(), i6);
                 }
             }
             int M3 = bm.M(42.0f) + M2;
-            int min = xz5Var.c2 != null ? xz5Var.W1 ? Math.min(xz5Var.i2, M3) : 0 : o40.d(52.0f, Math.min(xz5Var.i2, M3), 0);
-            int i8 = xz5Var.k2;
-            int M4 = xz5Var.V1.m() > 0 ? bm.M(56.0f) : 0;
-            xz5Var.k2 = M4;
-            if (min != xz5Var.e2 || i8 != M4) {
-                xz5Var.e2 = min;
+            int min = zz5Var.c2 != null ? zz5Var.W1 ? Math.min(zz5Var.i2, M3) : 0 : o40.d(52.0f, Math.min(zz5Var.i2, M3), 0);
+            int i8 = zz5Var.k2;
+            int M4 = zz5Var.V1.m() > 0 ? bm.M(56.0f) : 0;
+            zz5Var.k2 = M4;
+            if (min != zz5Var.e2 || i8 != M4) {
+                zz5Var.e2 = min;
             }
-            showDialog(xz5Var);
+            showDialog(zz5Var);
         }
     }
 
@@ -202,12 +202,12 @@ public final class ux3 extends e {
     @Override // org.telegram.ui.ActionBar.e
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new izb(this.actionBar, TLObject.FLAG_31, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.A8));
-        arrayList.add(new izb(this.actionBar, TLObject.FLAG_30, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.y8));
-        arrayList.add(new izb(this.actionBar, 1073741832, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.z8));
-        int i = eyb.k6;
-        arrayList.add(new izb(this.b, 0, new Class[]{yub.class}, new String[]{"textView"}, (Drawable[]) null, (hzb) null, i));
-        arrayList.add(new izb(this.b, 0, new Class[]{yub.class}, new String[]{"imageView"}, (Drawable[]) null, (hzb) null, i));
+        arrayList.add(new kzb(this.actionBar, TLObject.FLAG_31, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.A8));
+        arrayList.add(new kzb(this.actionBar, TLObject.FLAG_30, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.y8));
+        arrayList.add(new kzb(this.actionBar, 1073741832, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.z8));
+        int i = gyb.k6;
+        arrayList.add(new kzb(this.b, 0, new Class[]{avb.class}, new String[]{"textView"}, (Drawable[]) null, (jzb) null, i));
+        arrayList.add(new kzb(this.b, 0, new Class[]{avb.class}, new String[]{"imageView"}, (Drawable[]) null, (jzb) null, i));
         return arrayList;
     }
 

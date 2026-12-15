@@ -1,22 +1,24 @@
 // default package
 
-import java.io.Serializable;
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class uh9 implements Serializable {
-    public final Pattern a;
+public abstract class uh9 {
+    public static final vh9 a;
 
-    public uh9(String str) {
-        Pattern compile = Pattern.compile(str);
-        compile.getClass();
-        this.a = compile;
+    static {
+        vh9 vh9Var = null;
+        try {
+            vh9Var = (vh9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+        }
+        if (vh9Var == null) {
+            vh9Var = new vh9();
+        }
+        a = vh9Var;
     }
 
-    public final String toString() {
-        String pattern = this.a.toString();
-        pattern.getClass();
-        return pattern;
+    public static uk2 a(Class cls) {
+        a.getClass();
+        return new uk2(cls);
     }
 }

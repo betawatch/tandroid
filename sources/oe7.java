@@ -1,150 +1,95 @@
 // default package
 
-import android.os.SystemClock;
 import android.util.SparseArray;
+import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class oe7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mj7 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ oj7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    public /* synthetic */ oe7(mj7 mj7Var, int i, byte b) {
-        this.a = b;
-        this.b = mj7Var;
-        this.c = i;
+    public /* synthetic */ oe7(oj7 oj7Var, ArrayList arrayList, long j, TLRPC.updates_ChannelDifference updates_channeldifference, TLRPC.Chat chat, wo6 wo6Var, int i, long j2) {
+        this.b = oj7Var;
+        this.f = arrayList;
+        this.c = j;
+        this.h = updates_channeldifference;
+        this.n = chat;
+        this.r = wo6Var;
+        this.d = i;
+        this.e = j2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0082  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0094  */
+    /* JADX WARN: Type inference failed for: r8v1, types: [java.io.Serializable, java.lang.Runnable[]] */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        int i;
-        boolean z;
-        long j;
-        boolean z2;
-        long j2;
-        long j3;
-        int i2 = 0;
-        boolean z3 = true;
+        int i = 0;
         switch (this.a) {
             case 0:
-                this.b.getConnectionsManager().cancelRequestsForGuid(this.c);
-                break;
-            case 1:
-                mj7 mj7Var = this.b;
-                int i3 = this.c;
-                if ((mj7Var.Q1 == null && mj7Var.R1 == null && !mj7Var.O1) || ((i = mj7Var.P1) != 0 && i3 < i)) {
-                    uo6 uo6Var = null;
-                    Utilities.d.b(new td7(mj7Var, uo6Var, uo6Var, (byte) 2));
+                oj7 oj7Var = this.b;
+                boolean[] zArr = (boolean[]) this.f;
+                cm7 cm7Var = (cm7) this.h;
+                long j = this.c;
+                ?? r8 = (Runnable[]) this.n;
+                long j2 = this.e;
+                int i2 = this.d;
+                cj7 cj7Var = (cj7) this.r;
+                if (!zArr[0]) {
+                    bm.f3(new lf(oj7Var, zArr, cm7Var.P(j), r8, j2, i2, cj7Var, (byte) 3));
                     break;
                 }
-                break;
-            case 2:
-                mj7 mj7Var2 = this.b;
-                int i4 = this.c;
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                uo6 uo6Var2 = mj7Var2.D0;
-                int m = uo6Var2.m();
-                int i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                int i6 = 0;
-                while (i6 < m) {
-                    SparseArray sparseArray = (SparseArray) uo6Var2.n(i6);
-                    if (sparseArray == null) {
-                        z = z3;
-                        j = elapsedRealtime;
-                    } else {
-                        int size = sparseArray.size();
-                        int i7 = i2;
-                        while (true) {
-                            int i8 = 1000;
-                            if (i7 < size) {
-                                bb7 bb7Var = (bb7) sparseArray.valueAt(i7);
-                                TLRPC.Poll poll = ((TLRPC.TL_messageMediaPoll) bb7Var.k.media).poll;
-                                int i9 = poll.close_date;
-                                boolean z4 = (i9 == 0 || poll.closed) ? false : z3;
-                                if (z4) {
-                                    if (i9 <= i4) {
-                                        z2 = z3;
-                                        j2 = elapsedRealtime;
-                                        boolean z5 = z2;
-                                        if (Math.abs(j2 - bb7Var.w0) < i8) {
-                                            bb7Var.w0 = j2;
-                                            TLRPC.TL_messages_getPollResults tL_messages_getPollResults = new TLRPC.TL_messages_getPollResults();
-                                            tL_messages_getPollResults.peer = mj7Var2.j1(bb7.B0(bb7Var.k));
-                                            tL_messages_getPollResults.msg_id = bb7Var.f1();
-                                            TLRPC.Message message = bb7Var.k;
-                                            if (message != null && bb7Var.D == 17) {
-                                                TLRPC.MessageMedia o1 = bb7.o1(message);
-                                                if (o1 instanceof TLRPC.TL_messageMediaPoll) {
-                                                    j3 = ((TLRPC.TL_messageMediaPoll) o1).poll.hash;
-                                                    tL_messages_getPollResults.poll_hash = j3;
-                                                    mj7Var2.getConnectionsManager().sendRequest(tL_messages_getPollResults, new fa1((byte) 6, mj7Var2, z4));
-                                                }
-                                            }
-                                            j3 = 0;
-                                            tL_messages_getPollResults.poll_hash = j3;
-                                            mj7Var2.getConnectionsManager().sendRequest(tL_messages_getPollResults, new fa1((byte) 6, mj7Var2, z4));
-                                        } else if (!bb7Var.v0 && !z4) {
-                                            sparseArray.remove(bb7Var.f1());
-                                            size--;
-                                            i7--;
-                                        }
-                                        i7++;
-                                        z3 = z5;
-                                        elapsedRealtime = j2;
-                                    } else {
-                                        i5 = Math.min(i5, i9 - i4);
-                                    }
-                                }
-                                z2 = z3;
-                                i8 = 30000;
-                                j2 = elapsedRealtime;
-                                boolean z52 = z2;
-                                if (Math.abs(j2 - bb7Var.w0) < i8) {
-                                }
-                                i7++;
-                                z3 = z52;
-                                elapsedRealtime = j2;
-                            } else {
-                                z = z3;
-                                j = elapsedRealtime;
-                                if (i5 < 5) {
-                                    mj7Var2.F0 = Math.min(mj7Var2.F0, System.currentTimeMillis() - ((5 - i5) * 1000));
-                                }
-                                if (sparseArray.size() == 0) {
-                                    uo6Var2.l(uo6Var2.j(i6));
-                                    m--;
-                                    i6--;
-                                }
-                            }
-                        }
-                    }
-                    i6++;
-                    i2 = 0;
-                    z3 = z;
-                    elapsedRealtime = j;
-                }
-                mj7Var2.E0 = uo6Var2.m();
                 break;
             default:
-                mj7 mj7Var3 = this.b;
-                int i10 = this.c;
-                if (i10 != 1) {
-                    mj7Var3.u4(i10);
-                    break;
-                } else {
-                    mj7Var3.j0 = false;
-                    mj7Var3.B();
-                    break;
+                oj7 oj7Var2 = this.b;
+                ArrayList arrayList = (ArrayList) this.f;
+                long j3 = this.c;
+                TLRPC.updates_ChannelDifference updates_channeldifference = (TLRPC.updates_ChannelDifference) this.h;
+                TLRPC.Chat chat = (TLRPC.Chat) this.n;
+                wo6 wo6Var = (wo6) this.r;
+                int i3 = this.d;
+                long j4 = this.e;
+                if (!arrayList.isEmpty()) {
+                    SparseArray sparseArray = new SparseArray();
+                    int size = arrayList.size();
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        int i4 = i + 1;
+                        TL_update.TL_updateMessageID tL_updateMessageID = (TL_update.TL_updateMessageID) obj;
+                        ArrayList arrayList2 = arrayList;
+                        long[] f2 = oj7Var2.getMessagesStorage().f2(tL_updateMessageID.random_id, -j3, null, tL_updateMessageID.id, 0, -1, 0);
+                        if (f2 != null) {
+                            sparseArray.put(tL_updateMessageID.id, f2);
+                        }
+                        i = i4;
+                        arrayList = arrayList2;
+                    }
+                    if (sparseArray.size() != 0) {
+                        bm.f3(new dg7(oj7Var2, sparseArray, (byte) 1));
+                    }
                 }
+                Utilities.d.b(new xg7(oj7Var2, updates_channeldifference, j3, chat, wo6Var, i3, j4));
+                break;
         }
+    }
+
+    public /* synthetic */ oe7(oj7 oj7Var, boolean[] zArr, cm7 cm7Var, long j, Runnable[] runnableArr, long j2, int i, cj7 cj7Var) {
+        this.b = oj7Var;
+        this.f = zArr;
+        this.h = cm7Var;
+        this.c = j;
+        this.n = runnableArr;
+        this.e = j2;
+        this.d = i;
+        this.r = cj7Var;
     }
 }

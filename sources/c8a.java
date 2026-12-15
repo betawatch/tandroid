@@ -1,25 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class c8a extends zd0 implements d8a {
-    @Override // d8a
-    public final long a() {
-        return -1L;
+public final class c8a {
+    public static final c8a c = new c8a(0, 0);
+    public final long a;
+    public final long b;
+
+    public c8a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // d8a
-    public final long b() {
-        return 0L;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && c8a.class == obj.getClass()) {
+            c8a c8aVar = (c8a) obj;
+            if (this.a == c8aVar.a && this.b == c8aVar.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // d8a
-    public final long c(long j) {
-        return 0L;
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 
-    @Override // d8a
-    public final int g() {
-        return -2147483647;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[timeUs=");
+        sb.append(this.a);
+        sb.append(", position=");
+        return g37.p(sb, this.b, "]");
     }
 }

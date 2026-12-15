@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.RandomAccess;
 import java.util.Set;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class e3 extends AbstractMap {
     public final /* synthetic */ byte a;
@@ -27,11 +27,11 @@ public class e3 extends AbstractMap {
         this.d = map;
     }
 
-    public final uu5 b(Map.Entry entry) {
+    public final wu5 b(Map.Entry entry) {
         Object key = entry.getKey();
-        sp7 sp7Var = (sp7) this.e;
+        up7 up7Var = (up7) this.e;
         List list = (List) ((Collection) entry.getValue());
-        return new uu5(key, list instanceof RandomAccess ? new i3(sp7Var, key, list, null) : new m3(sp7Var, key, list, (m3) null));
+        return new wu5(key, list instanceof RandomAccess ? new i3(up7Var, key, list, null) : new m3(up7Var, key, list, (m3) null));
     }
 
     @Override // java.util.AbstractMap, java.util.Map
@@ -41,8 +41,8 @@ public class e3 extends AbstractMap {
         Map map = this.d;
         switch (b) {
             case 0:
-                sp7 sp7Var = (sp7) serializable;
-                if (map != sp7Var.e) {
+                up7 up7Var = (up7) serializable;
+                if (map != up7Var.e) {
                     d3 d3Var = new d3(this);
                     while (d3Var.hasNext()) {
                         d3Var.next();
@@ -50,12 +50,12 @@ public class e3 extends AbstractMap {
                     }
                     break;
                 } else {
-                    sp7Var.b();
+                    up7Var.b();
                     break;
                 }
             case 1:
                 wr2 wr2Var = (wr2) map;
-                wr2 wr2Var2 = ((nxf) serializable).c;
+                wr2 wr2Var2 = ((pxf) serializable).c;
                 if (wr2Var != wr2Var2) {
                     d3 d3Var2 = new d3(this, (byte) 0);
                     while (d3Var2.hasNext()) {
@@ -73,8 +73,8 @@ public class e3 extends AbstractMap {
                 }
             default:
                 wr2 wr2Var3 = (wr2) map;
-                end endVar = (end) serializable;
-                wr2 wr2Var4 = endVar.c;
+                gnd gndVar = (gnd) serializable;
+                wr2 wr2Var4 = gndVar.c;
                 if (wr2Var3 != wr2Var4) {
                     d3 d3Var3 = new d3(this, (char) 0);
                     while (d3Var3.hasNext()) {
@@ -88,7 +88,7 @@ public class e3 extends AbstractMap {
                         ((Collection) it2.next()).clear();
                     }
                     wr2Var4.clear();
-                    endVar.d = 0;
+                    gndVar.d = 0;
                     break;
                 }
         }
@@ -137,21 +137,21 @@ public class e3 extends AbstractMap {
                 this.b = c3Var2;
                 return c3Var2;
             case 1:
-                pff pffVar = (pff) this.b;
-                if (pffVar != null) {
-                    return pffVar;
+                rff rffVar = (rff) this.b;
+                if (rffVar != null) {
+                    return rffVar;
                 }
-                pff pffVar2 = new pff(this);
-                this.b = pffVar2;
-                return pffVar2;
+                rff rffVar2 = new rff(this);
+                this.b = rffVar2;
+                return rffVar2;
             default:
-                owf owfVar = (owf) this.b;
-                if (owfVar != null) {
-                    return owfVar;
+                qwf qwfVar = (qwf) this.b;
+                if (qwfVar != null) {
+                    return qwfVar;
                 }
-                owf owfVar2 = new owf(this);
-                this.b = owfVar2;
-                return owfVar2;
+                qwf qwfVar2 = new qwf(this);
+                this.b = qwfVar2;
+                return qwfVar2;
         }
     }
 
@@ -192,7 +192,7 @@ public class e3 extends AbstractMap {
                 }
                 Collection collection = (Collection) obj2;
                 if (collection != null) {
-                    sp7 sp7Var = (sp7) serializable;
+                    up7 up7Var = (up7) serializable;
                     List list = (List) collection;
                     break;
                 }
@@ -207,7 +207,7 @@ public class e3 extends AbstractMap {
                 }
                 Collection collection2 = (Collection) obj3;
                 if (collection2 != null) {
-                    nxf nxfVar = (nxf) serializable;
+                    pxf pxfVar = (pxf) serializable;
                     List list2 = (List) collection2;
                     break;
                 }
@@ -222,7 +222,7 @@ public class e3 extends AbstractMap {
                 }
                 Collection collection3 = (Collection) obj4;
                 if (collection3 != null) {
-                    end endVar = (end) serializable;
+                    gnd gndVar = (gnd) serializable;
                     List list3 = (List) collection3;
                     break;
                 }
@@ -244,25 +244,25 @@ public class e3 extends AbstractMap {
         Serializable serializable = this.e;
         switch (b) {
             case 0:
-                return ((sp7) serializable).j();
+                return ((up7) serializable).j();
             case 1:
-                nxf nxfVar = (nxf) serializable;
-                pff pffVar = nxfVar.a;
-                if (pffVar != null) {
-                    return pffVar;
+                pxf pxfVar = (pxf) serializable;
+                rff rffVar = pxfVar.a;
+                if (rffVar != null) {
+                    return rffVar;
                 }
-                pff pffVar2 = new pff(nxfVar, nxfVar.c);
-                nxfVar.a = pffVar2;
-                return pffVar2;
+                rff rffVar2 = new rff(pxfVar, pxfVar.c);
+                pxfVar.a = rffVar2;
+                return rffVar2;
             default:
-                end endVar = (end) serializable;
-                ykd ykdVar = endVar.a;
-                if (ykdVar != null) {
-                    return ykdVar;
+                gnd gndVar = (gnd) serializable;
+                ald aldVar = gndVar.a;
+                if (aldVar != null) {
+                    return aldVar;
                 }
-                ykd ykdVar2 = new ykd(endVar, endVar.c);
-                endVar.a = ykdVar2;
-                return ykdVar2;
+                ald aldVar2 = new ald(gndVar, gndVar.c);
+                gndVar.a = aldVar2;
+                return aldVar2;
         }
     }
 
@@ -273,14 +273,14 @@ public class e3 extends AbstractMap {
         Map map = this.d;
         switch (b) {
             case 0:
-                sp7 sp7Var = (sp7) serializable;
+                up7 up7Var = (up7) serializable;
                 Collection collection = (Collection) map.remove(obj);
                 if (collection == null) {
                     return null;
                 }
-                Collection m = sp7Var.m();
+                Collection m = up7Var.m();
                 m.addAll(collection);
-                sp7Var.f -= collection.size();
+                up7Var.f -= collection.size();
                 collection.clear();
                 return m;
             case 1:
@@ -294,14 +294,14 @@ public class e3 extends AbstractMap {
                 collection2.clear();
                 return arrayList;
             default:
-                end endVar = (end) serializable;
+                gnd gndVar = (gnd) serializable;
                 Collection collection3 = (Collection) ((wr2) map).remove(obj);
                 if (collection3 == null) {
                     return null;
                 }
                 ArrayList arrayList2 = new ArrayList(3);
                 arrayList2.addAll(collection3);
-                endVar.d -= collection3.size();
+                gndVar.d -= collection3.size();
                 collection3.clear();
                 return arrayList2;
         }

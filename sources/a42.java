@@ -4,9 +4,9 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a42 implements uf9, f42 {
+public final /* synthetic */ class a42 implements wf9, f42 {
     public final /* synthetic */ o42 a;
 
     public /* synthetic */ a42(o42 o42Var) {
@@ -20,11 +20,11 @@ public final /* synthetic */ class a42 implements uf9, f42 {
         o42Var.V.b(tL_userContact_old2, z, i, j);
     }
 
-    @Override // uf9
+    @Override // wf9
     public final boolean c(int i, View view) {
         Object O;
         o42 o42Var = this.a;
-        jg9 adapter = o42Var.L.getAdapter();
+        lg9 adapter = o42Var.L.getAdapter();
         k42 k42Var = o42Var.R;
         if (adapter == k42Var) {
             O = k42Var.E(i);

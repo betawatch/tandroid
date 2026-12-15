@@ -12,7 +12,7 @@ import java.util.UUID;
 import org.telegram.messenger.voip.CallAudioDevice;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class is4 {
     public static final String A0;
@@ -84,7 +84,7 @@ public final class is4 {
     public int Y;
     public final String a;
     public final String b;
-    public final zu5 c;
+    public final bv5 c;
     public final String d;
     public final int e;
     public final int f;
@@ -94,7 +94,7 @@ public final class is4 {
     public final int j;
     public final int k;
     public final String l;
-    public final lm7 m;
+    public final nm7 m;
     public final String n;
     public boolean o;
     public long p;
@@ -110,7 +110,7 @@ public final class is4 {
     public final boolean z;
 
     static {
-        String str = pmc.a;
+        String str = smc.a;
         i0 = "9";
         j0 = "a";
         k0 = "b";
@@ -150,48 +150,48 @@ public final class is4 {
         boolean z;
         String str;
         this.a = hs4Var.a;
-        String U = pmc.U(hs4Var.d);
+        String U = smc.U(hs4Var.d);
         this.d = U;
         if (hs4Var.c.isEmpty() && hs4Var.b != null) {
-            this.c = zu5.u(new l56(U, hs4Var.b));
+            this.c = bv5.u(new n56(U, hs4Var.b));
             this.b = hs4Var.b;
         } else if (hs4Var.c.isEmpty() || hs4Var.b != null) {
             if (!hs4Var.c.isEmpty() || hs4Var.b != null) {
                 for (int i = 0; i < hs4Var.c.size(); i++) {
-                    if (!((l56) hs4Var.c.get(i)).b.equals(hs4Var.b)) {
+                    if (!((n56) hs4Var.c.get(i)).b.equals(hs4Var.b)) {
                     }
                 }
                 z = false;
-                m7f.p(z);
+                o7f.p(z);
                 this.c = hs4Var.c;
                 this.b = hs4Var.b;
             }
             z = true;
-            m7f.p(z);
+            o7f.p(z);
             this.c = hs4Var.c;
             this.b = hs4Var.b;
         } else {
-            zu5 zu5Var = hs4Var.c;
-            this.c = zu5Var;
-            int size = zu5Var.size();
+            bv5 bv5Var = hs4Var.c;
+            this.c = bv5Var;
+            int size = bv5Var.size();
             int i2 = 0;
             while (true) {
                 if (i2 >= size) {
-                    str = ((l56) zu5Var.get(0)).b;
+                    str = ((n56) bv5Var.get(0)).b;
                     break;
                 }
-                Object obj = zu5Var.get(i2);
+                Object obj = bv5Var.get(i2);
                 i2++;
-                l56 l56Var = (l56) obj;
-                if (TextUtils.equals(l56Var.a, U)) {
-                    str = l56Var.b;
+                n56 n56Var = (n56) obj;
+                if (TextUtils.equals(n56Var.a, U)) {
+                    str = n56Var.b;
                     break;
                 }
             }
             this.b = str;
         }
         this.e = hs4Var.e;
-        m7f.o("Auxiliary track type must only be set to a value other than AUXILIARY_TRACK_TYPE_UNDEFINED only when ROLE_FLAG_AUXILIARY is set", hs4Var.h == 0 || (hs4Var.f & 32768) != 0);
+        o7f.o("Auxiliary track type must only be set to a value other than AUXILIARY_TRACK_TYPE_UNDEFINED only when ROLE_FLAG_AUXILIARY is set", hs4Var.h == 0 || (hs4Var.f & 32768) != 0);
         this.f = hs4Var.f;
         this.g = hs4Var.g;
         this.h = hs4Var.h;
@@ -238,7 +238,7 @@ public final class is4 {
         this.O = i7;
         if (i6 != -1 && i7 != -1) {
             if (!(Integer.bitCount(i7) == i6)) {
-                trb.b(saf.a("channelCount and channelMask are inconsistent. channelCount=%s, channelMask=%s", Integer.valueOf(i6), Integer.valueOf(i7)));
+                vrb.b(uaf.a("channelCount and channelMask are inconsistent. channelCount=%s, channelMask=%s", Integer.valueOf(i6), Integer.valueOf(i7)));
                 throw null;
             }
         }
@@ -271,7 +271,7 @@ public final class is4 {
             return "null";
         }
         int i2 = is4Var.e;
-        zu5 zu5Var = is4Var.c;
+        bv5 bv5Var = is4Var.c;
         String str3 = is4Var.d;
         int i3 = is4Var.P;
         int i4 = is4Var.O;
@@ -293,7 +293,7 @@ public final class is4 {
         String str5 = is4Var.n;
         String str6 = is4Var.s;
         int i14 = is4Var.f;
-        b36 b36Var = new b36(String.valueOf(','));
+        d36 d36Var = new d36(String.valueOf(','));
         StringBuilder r = jo4.r("id=");
         r.append(is4Var.a);
         r.append(", mimeType=");
@@ -347,7 +347,7 @@ public final class is4 {
             f = f6;
             c = 0;
             r.append(", drm=[");
-            b36Var.c(r, linkedHashSet.iterator());
+            d36Var.c(r, linkedHashSet.iterator());
             r.append(']');
         } else {
             f = -1.0f;
@@ -371,7 +371,7 @@ public final class is4 {
             r.append(", par=");
             Object[] objArr = new Object[1];
             objArr[c] = Float.valueOf(f4);
-            String str7 = pmc.a;
+            String str7 = smc.a;
             r.append(String.format(Locale.US, "%.3f", objArr));
         }
         if (no2Var != null) {
@@ -383,7 +383,7 @@ public final class is4 {
                     String b = no2.b(no2Var.a);
                     String a = no2.a(no2Var.b);
                     String c2 = no2.c(no2Var.c);
-                    String str8 = pmc.a;
+                    String str8 = smc.a;
                     Locale locale = Locale.US;
                     str2 = o40.k(b, "/", a, "/", c2);
                 } else {
@@ -427,14 +427,14 @@ public final class is4 {
             r.append(", language=");
             r.append(str3);
         }
-        if (!zu5Var.isEmpty()) {
+        if (!bv5Var.isEmpty()) {
             r.append(", labels=[");
-            b36Var.c(r, a4f.b(zu5Var, new y41((byte) 7)).iterator());
+            d36Var.c(r, c4f.b(bv5Var, new y41((byte) 7)).iterator());
             r.append("]");
         }
         if (i2 != 0) {
             r.append(", selectionFlags=[");
-            String str9 = pmc.a;
+            String str9 = smc.a;
             ArrayList arrayList = new ArrayList();
             if ((i2 & 4) != 0) {
                 arrayList.add(CallAudioDevice.NAME_AUTO);
@@ -445,12 +445,12 @@ public final class is4 {
             if ((i2 & 2) != 0) {
                 arrayList.add("forced");
             }
-            b36Var.c(r, arrayList.iterator());
+            d36Var.c(r, arrayList.iterator());
             r.append("]");
         }
         if (i14 != 0) {
             r.append(", roleFlags=[");
-            String str10 = pmc.a;
+            String str10 = smc.a;
             ArrayList arrayList2 = new ArrayList();
             if ((i14 & 1) != 0) {
                 arrayList2.add("main");
@@ -501,7 +501,7 @@ public final class is4 {
             if ((i & 32768) != 0) {
                 arrayList2.add("auxiliary");
             }
-            b36Var.c(r, arrayList2.iterator());
+            d36Var.c(r, arrayList2.iterator());
             r.append("]");
         } else {
             i = i14;
@@ -509,7 +509,7 @@ public final class is4 {
         if ((i & 32768) != 0) {
             r.append(", auxiliaryTrackType=");
             int i18 = is4Var.h;
-            String str11 = pmc.a;
+            String str11 = smc.a;
             if (i18 == 0) {
                 str = "undefined";
             } else if (i18 == 1) {
@@ -520,7 +520,7 @@ public final class is4 {
                 str = "depth-inverse";
             } else {
                 if (i18 != 4) {
-                    trb.b("Unsupported auxiliary track type");
+                    vrb.b("Unsupported auxiliary track type");
                     return null;
                 }
                 str = "depth metadata";
@@ -598,14 +598,14 @@ public final class is4 {
 
     public final is4 d(is4 is4Var) {
         String str;
-        zu5 zu5Var;
+        bv5 bv5Var;
         String str2;
         int i;
         float f;
         if (this == is4Var) {
             return this;
         }
-        int h = um7.h(this.t);
+        int h = wm7.h(this.t);
         String str3 = is4Var.a;
         float f2 = is4Var.g;
         int i2 = is4Var.V;
@@ -614,7 +614,7 @@ public final class is4 {
         if (str4 == null) {
             str4 = this.b;
         }
-        zu5 zu5Var2 = (!is4Var.c.isEmpty() ? is4Var : this).c;
+        bv5 bv5Var2 = (!is4Var.c.isEmpty() ? is4Var : this).c;
         if ((h != 3 && h != 1) || (str = is4Var.d) == null) {
             str = this.d;
         }
@@ -628,8 +628,8 @@ public final class is4 {
         }
         String str5 = this.l;
         if (str5 == null) {
-            String w = pmc.w(h, is4Var.l);
-            if (pmc.e0(w).length == 1) {
+            String w = smc.w(h, is4Var.l);
+            if (smc.e0(w).length == 1) {
                 str5 = w;
             }
         }
@@ -637,19 +637,19 @@ public final class is4 {
         if (str6 == null) {
             str6 = is4Var.n;
         }
-        lm7 lm7Var = is4Var.m;
-        lm7 lm7Var2 = this.m;
-        if (lm7Var2 != null) {
-            lm7Var = lm7Var2.b(lm7Var);
+        nm7 nm7Var = is4Var.m;
+        nm7 nm7Var2 = this.m;
+        if (nm7Var2 != null) {
+            nm7Var = nm7Var2.b(nm7Var);
         }
         float f3 = this.F;
         if (f3 == -1.0f) {
-            zu5Var = zu5Var2;
+            bv5Var = bv5Var2;
             if (h == 2) {
                 f3 = is4Var.F;
             }
         } else {
-            zu5Var = zu5Var2;
+            bv5Var = bv5Var2;
         }
         int i6 = this.e | is4Var.e;
         int i7 = this.f | is4Var.f;
@@ -720,7 +720,7 @@ public final class is4 {
         hs4 a = a();
         a.a = str3;
         a.b = str4;
-        a.c = zu5.q(zu5Var);
+        a.c = bv5.q(bv5Var);
         a.d = str;
         a.e = i6;
         a.f = i7;
@@ -728,7 +728,7 @@ public final class is4 {
         a.i = i4;
         a.j = i5;
         a.k = str5;
-        a.l = lm7Var;
+        a.l = nm7Var;
         a.m = str6;
         a.w = hu3Var3;
         a.a(f4);
@@ -763,8 +763,8 @@ public final class is4 {
         int floatToIntBits = (((((((Float.floatToIntBits(this.g) + ((((((hashCode2 + (str3 == null ? 0 : str3.hashCode())) * 31) + this.e) * 31) + this.f) * 31)) * 31) + this.h) * 31) + this.i) * 31) + this.j) * 31;
         String str4 = this.l;
         int hashCode3 = (floatToIntBits + (str4 == null ? 0 : str4.hashCode())) * 31;
-        lm7 lm7Var = this.m;
-        int hashCode4 = (hashCode3 + (lm7Var == null ? 0 : lm7Var.hashCode())) * 961;
+        nm7 nm7Var = this.m;
+        int hashCode4 = (hashCode3 + (nm7Var == null ? 0 : nm7Var.hashCode())) * 961;
         String str5 = this.n;
         int hashCode5 = (hashCode4 + (str5 == null ? 0 : str5.hashCode())) * 31;
         String str6 = this.s;
@@ -803,6 +803,6 @@ public final class is4 {
         sb.append(", ");
         sb.append(this.O);
         sb.append(", ");
-        return qs9.k(sb, this.P, "])");
+        return ss9.k(sb, this.P, "])");
     }
 }

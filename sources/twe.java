@@ -1,112 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public enum twe implements snd {
-    b(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(sv7.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(sv7.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(sv7.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(sv7.r1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.s1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.t1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(sv7.u1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.A1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.e3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.f3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.j3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.Z4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.a5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.b5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(400),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(406),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(407),
-    c(9999);
+public final class twe extends mye {
+    public final int e;
+    public final int f;
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    twe(int i) {
-        this.a = i;
+    public twe(byte[] bArr, int i, int i2) {
+        super(bArr);
+        mye.l(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
     }
 
-    @Override // snd
-    public final int zza() {
-        return this.a;
+    @Override // mye
+    public final byte h(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.e + i];
+        }
+        if (i < 0) {
+            StringBuilder sb = new StringBuilder(22);
+            sb.append("Index < 0: ");
+            sb.append(i);
+            throw new ArrayIndexOutOfBoundsException(sb.toString());
+        }
+        StringBuilder sb2 = new StringBuilder(40);
+        sb2.append("Index > length: ");
+        sb2.append(i);
+        sb2.append(", ");
+        sb2.append(i2);
+        throw new ArrayIndexOutOfBoundsException(sb2.toString());
+    }
+
+    @Override // mye
+    public final int i() {
+        return this.f;
+    }
+
+    @Override // mye
+    public final byte k(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override // mye
+    public final int m() {
+        return this.e;
     }
 }

@@ -2,7 +2,7 @@
 
 import java.io.IOException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class xl2 extends IOException {
     /* JADX WARN: Illegal instructions before constructor call */
@@ -18,7 +18,7 @@ public final class xl2 extends IOException {
             } else if (i != 2) {
                 str = "unknown";
             } else {
-                m7f.p((j == -9223372036854775807L || j2 == -9223372036854775807L) ? false : true);
+                o7f.p((j == -9223372036854775807L || j2 == -9223372036854775807L) ? false : true);
                 str = "start exceeds end. Start time: " + j + ", End time: " + j2;
             }
         } else {

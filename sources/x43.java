@@ -4,7 +4,7 @@ import android.os.Bundle;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class x43 {
     public Object a;
@@ -71,7 +71,7 @@ public abstract class x43 {
         this.a = bundle;
     }
 
-    public x43(v9d v9dVar, String str, am5 am5Var) {
-        this.a = v9dVar;
+    public x43(x9d x9dVar, String str, cm5 cm5Var) {
+        this.a = x9dVar;
     }
 }

@@ -16,17 +16,17 @@ import java.util.HashMap;
 import org.telegram.messenger.BringAppForegroundService;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class hy3 implements j9d {
+public final class hy3 implements l9d {
     public final /* synthetic */ ky3 a;
 
     public hy3(ky3 ky3Var) {
         this.a = ky3Var;
     }
 
-    @Override // j9d
-    public final void a(boolean z, f9d f9dVar, float f, boolean z2) {
+    @Override // l9d
+    public final void a(boolean z, h9d h9dVar, float f, boolean z2) {
         if (!z) {
             if (a.x) {
                 try {
@@ -38,7 +38,7 @@ public final class hy3 implements j9d {
             ky3 ky3Var = this.a;
             if (z2) {
                 ky3Var.setOnShowListener(ky3Var.H1);
-                bf9 B0 = this.a.B0(false, f);
+                df9 B0 = this.a.B0(false, f);
                 TextureView textureView = this.a.i1.getTextureView();
                 ImageView textureImageView = this.a.i1.getTextureImageView();
                 float f2 = B0.c / textureView.getLayoutParams().width;
@@ -89,14 +89,14 @@ public final class hy3 implements j9d {
                 this.a.k1.setAlpha(1.0f);
                 this.a.k1.setVisibility(4);
             }
-            f9dVar.run();
+            h9dVar.run();
             this.a.F();
             return;
         }
         TextureView textureView2 = ky3Var6.i1.getTextureView();
         View controlsView = this.a.i1.getControlsView();
         ImageView textureImageView2 = this.a.i1.getTextureImageView();
-        bf9 B02 = this.a.B0(true, f);
+        df9 B02 = this.a.B0(true, f);
         float width = B02.c / textureView2.getWidth();
         AnimatorSet animatorSet = new AnimatorSet();
         Property property = View.SCALE_X;
@@ -118,11 +118,11 @@ public final class hy3 implements j9d {
         animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4, ofFloat5, ofFloat6, ofFloat7, ofFloat8, ofFloat9, ofInt, ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) property5, 0.0f), ObjectAnimator.ofFloat(controlsView, (Property<View, Float>) property5, 0.0f));
         animatorSet.setInterpolator(new DecelerateInterpolator());
         animatorSet.setDuration(250L);
-        animatorSet.addListener(new v5(this, f9dVar, (byte) 21));
+        animatorSet.addListener(new v5(this, h9dVar, (byte) 21));
         animatorSet.start();
     }
 
-    @Override // j9d
+    @Override // l9d
     public final TextureView b(View view, boolean z, float f, int i, boolean z2) {
         ky3 ky3Var = this.a;
         Activity activity = ky3Var.o1;
@@ -167,7 +167,7 @@ public final class hy3 implements j9d {
         }
     }
 
-    @Override // j9d
+    @Override // l9d
     public final void c() {
         ky3 ky3Var = this.a;
         if (ky3Var.i1.f()) {
@@ -175,7 +175,7 @@ public final class hy3 implements j9d {
         }
     }
 
-    @Override // j9d
+    @Override // l9d
     public final void e() {
         ky3 ky3Var = this.a;
         gy3 gy3Var = ky3Var.h1;
@@ -183,12 +183,12 @@ public final class hy3 implements j9d {
         ky3Var.p1.setVisibility(0);
         ky3Var.q1.setVisibility(4);
         gy3Var.setKeepScreenOn(true);
-        m9d m9dVar = ky3Var.i1;
-        m9dVar.setVisibility(4);
-        m9dVar.getControlsView().setVisibility(4);
-        m9dVar.getTextureView().setVisibility(4);
-        if (m9dVar.getTextureImageView() != null) {
-            m9dVar.getTextureImageView().setVisibility(4);
+        o9d o9dVar = ky3Var.i1;
+        o9dVar.setVisibility(4);
+        o9dVar.getControlsView().setVisibility(4);
+        o9dVar.getTextureView().setVisibility(4);
+        if (o9dVar.getTextureImageView() != null) {
+            o9dVar.getTextureImageView().setVisibility(4);
         }
         ky3Var.i1.g(null, null, null, null, false);
         HashMap hashMap = new HashMap();
@@ -200,10 +200,10 @@ public final class hy3 implements j9d {
         }
     }
 
-    @Override // j9d
+    @Override // l9d
     public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
         ky3 ky3Var = this.a;
-        m9d m9dVar = ky3Var.i1;
+        o9d o9dVar = ky3Var.i1;
         int[] iArr = ky3Var.u1;
         if (z) {
             view.setTranslationY(0.0f);
@@ -216,11 +216,11 @@ public final class hy3 implements j9d {
             return null;
         }
         ky3Var.E1 = true;
-        m9dVar.getAspectRatioView().getLocationInWindow(iArr);
+        o9dVar.getAspectRatioView().getLocationInWindow(iArr);
         iArr[0] = iArr[0] - ky3Var.M();
         iArr[1] = (int) (iArr[1] - ky3Var.b.getTranslationY());
-        TextureView textureView2 = m9dVar.getTextureView();
-        ImageView textureImageView = m9dVar.getTextureImageView();
+        TextureView textureView2 = o9dVar.getTextureView();
+        ImageView textureImageView = o9dVar.getTextureImageView();
         AnimatorSet animatorSet = new AnimatorSet();
         Property property = View.SCALE_X;
         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textureImageView, (Property<ImageView, Float>) property, 1.0f);
@@ -237,8 +237,8 @@ public final class hy3 implements j9d {
         return null;
     }
 
-    @Override // j9d
-    public final void g(m9d m9dVar, boolean z) {
+    @Override // l9d
+    public final void g(o9d o9dVar, boolean z) {
         Activity activity = this.a.o1;
         if (z) {
             try {
@@ -256,17 +256,17 @@ public final class hy3 implements j9d {
         }
     }
 
-    @Override // j9d
+    @Override // l9d
     public final ViewGroup h() {
         return this.a.c;
     }
 
-    @Override // j9d
+    @Override // l9d
     public final boolean i() {
         return true;
     }
 
-    @Override // j9d
+    @Override // l9d
     public final void d(float f) {
     }
 }

@@ -1,119 +1,148 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class cra extends dg9 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public int e;
-    public final /* synthetic */ rsa f;
+public final class cra extends y06 {
+    public wpa e;
+    public final /* synthetic */ tsa f;
 
-    public cra(rsa rsaVar, Context context) {
-        this.f = rsaVar;
-        this.c = context;
-        E(false);
+    public cra(tsa tsaVar) {
+        this.f = tsaVar;
     }
 
-    @Override // dg9
-    public final boolean D(fh9 fh9Var) {
+    @Override // y06
+    public final void a(RecyclerView recyclerView, hh9 hh9Var) {
+        super.a(recyclerView, hh9Var);
+        hh9Var.a.setPressed(false);
+    }
+
+    @Override // y06
+    public final int f(RecyclerView recyclerView, hh9 hh9Var) {
+        lg9 adapter = recyclerView.getAdapter();
+        qsa qsaVar = adapter instanceof qsa ? (qsa) adapter : null;
+        if (!l() || qsaVar == null || !qsaVar.M(hh9Var.b())) {
+            return y06.m(0, 0);
+        }
+        nra nraVar = this.f.n0[0];
+        wpa wpaVar = nraVar != null ? nraVar.h : null;
+        this.e = wpaVar;
+        if (wpaVar != null) {
+            wpaVar.setItemAnimator(nraVar.d);
+        }
+        return y06.m(15, 0);
+    }
+
+    @Override // y06
+    public final boolean l() {
+        tsa tsaVar = this.f;
+        if (tsaVar.F1) {
+            return true;
+        }
+        spa spaVar = tsaVar.c0;
+        return spaVar != null && spaVar.f;
+    }
+
+    @Override // y06
+    public final boolean o(RecyclerView recyclerView, hh9 hh9Var, hh9 hh9Var2) {
+        xfb xfbVar;
+        ArrayList arrayList;
+        lg9 adapter = recyclerView.getAdapter();
+        qsa qsaVar = adapter instanceof qsa ? (qsa) adapter : null;
+        if (qsaVar == null || !qsaVar.M(hh9Var.b()) || !qsaVar.M(hh9Var2.b())) {
+            return false;
+        }
+        int b = hh9Var.b();
+        int b2 = hh9Var2.b();
+        ArrayList arrayList2 = qsaVar.E;
+        if (!qsaVar.h && (xfbVar = qsaVar.s) != null && b >= 0 && b < xfbVar.i.size() && b2 >= 0 && b2 < qsaVar.s.i.size()) {
+            if ((qsaVar.s instanceof rfb) || qsaVar.n > 0) {
+                arrayList = new ArrayList();
+                for (int i = 0; i < qsaVar.s.i.size(); i++) {
+                    arrayList.add(Integer.valueOf(((db7) qsaVar.s.i.get(i)).f1()));
+                }
+            } else {
+                arrayList = new ArrayList(qsaVar.s.g);
+            }
+            if (!qsaVar.F) {
+                arrayList2.clear();
+                arrayList2.addAll(arrayList);
+                qsaVar.F = true;
+            }
+            db7 db7Var = (db7) qsaVar.s.i.get(b);
+            arrayList.remove(Integer.valueOf(db7Var.f1()));
+            arrayList.add(Utilities.j(b2, arrayList.size(), 0), Integer.valueOf(db7Var.f1()));
+            qsaVar.s.C(arrayList, false);
+            qsaVar.j(b, b2);
+        }
         return true;
     }
 
-    public final void E(boolean z) {
-        rsa rsaVar = this.f;
-        long j = rsaVar.m1;
-        e eVar = rsaVar.y1;
-        if (eVar != null) {
-            if (si3.y(j)) {
-                TLRPC.Chat M0 = mj7.s1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
-                if (M0 == null || !bf2.V(M0)) {
-                    return;
-                }
-            } else if (mj7.s1(eVar.getCurrentAccount()).X1(Long.valueOf(j)) == null) {
-                return;
-            }
-            mi7 L0 = mj7.s1(eVar.getCurrentAccount()).L0(j);
-            ArrayList arrayList = this.d;
-            arrayList.clear();
-            int i = 0;
-            if (L0 != null) {
-                ArrayList arrayList2 = L0.b;
-                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                    TLObject tLObject = (TLObject) arrayList2.get(i2);
-                    if ((tLObject instanceof TLRPC.Chat) && bf2.r0((TLRPC.Chat) tLObject)) {
-                        arrayList.add(tLObject);
-                    } else {
-                        arrayList.add(tLObject);
-                    }
-                }
-            }
-            if (!arrayList.isEmpty() && !glc.h(eVar.getCurrentAccount()).p()) {
-                i = L0.c;
-            }
-            this.e = i;
-            if (z) {
-                f();
-            }
+    @Override // y06
+    public final void q(hh9 hh9Var, int i) {
+        xfb xfbVar;
+        ArrayList arrayList;
+        wpa wpaVar = this.e;
+        if (wpaVar != null && hh9Var != null) {
+            wpaVar.i1(false);
         }
-    }
-
-    @Override // jg9
-    public final int b() {
-        return this.d.size();
-    }
-
-    @Override // jg9
-    public final int d(int i) {
-        return (this.e <= 0 || i != this.d.size() + (-1)) ? 17 : 18;
-    }
-
-    @Override // jg9
-    public final void t(fh9 fh9Var, int i) {
-        h49 h49Var;
-        int i2 = fh9Var.f;
-        View view = fh9Var.a;
-        if (i2 == 17) {
-            if (!(view instanceof h49)) {
-                return;
-            } else {
-                h49Var = (h49) view;
+        wpa wpaVar2 = this.e;
+        if (i != 0) {
+            if (wpaVar2 != null) {
+                wpaVar2.O0(false);
             }
-        } else if (i2 != 18) {
-            h49Var = null;
-        } else if (!(view instanceof ora)) {
+            if (hh9Var != null) {
+                hh9Var.a.setPressed(true);
+                return;
+            }
             return;
-        } else {
-            h49Var = ((ora) view).b;
         }
-        h49 h49Var2 = h49Var;
-        if (h49Var2 != null) {
-            ArrayList arrayList = this.d;
-            h49Var2.z(arrayList.get(i), null, null, null, false, false);
-            h49Var2.M = i != arrayList.size() - 1;
+        if (wpaVar2 != null && (wpaVar2.getAdapter() instanceof qsa)) {
+            qsa qsaVar = (qsa) this.e.getAdapter();
+            ArrayList arrayList2 = qsaVar.E;
+            if (!qsaVar.h && (xfbVar = qsaVar.s) != null && qsaVar.F) {
+                if (qsaVar.y) {
+                    qsaVar.F = false;
+                } else {
+                    if ((xfbVar instanceof rfb) || qsaVar.n > 0) {
+                        arrayList = new ArrayList();
+                        for (int i2 = 0; i2 < qsaVar.s.i.size(); i2++) {
+                            arrayList.add(Integer.valueOf(((db7) qsaVar.s.i.get(i2)).f1()));
+                        }
+                    } else {
+                        arrayList = xfbVar.g;
+                    }
+                    boolean z = arrayList2.size() != arrayList.size();
+                    if (!z) {
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 >= arrayList2.size()) {
+                                break;
+                            }
+                            if (arrayList2.get(i3) != arrayList.get(i3)) {
+                                z = true;
+                                break;
+                            }
+                            i3++;
+                        }
+                    }
+                    if (z) {
+                        qsaVar.s.C(arrayList, true);
+                    }
+                    qsaVar.F = false;
+                }
+            }
+        }
+        wpa wpaVar3 = this.e;
+        if (wpaVar3 != null) {
+            wpaVar3.setItemAnimator(null);
         }
     }
 
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        View view;
-        rsa rsaVar = this.f;
-        if (i == 18) {
-            e eVar = rsaVar.y1;
-            view = new ora(eVar == null ? glc.t0 : eVar.getCurrentAccount(), this.c, rsaVar.m1 > 0, rsaVar.I1, new afa(this, (byte) 9));
-        } else {
-            h49 h49Var = new h49(this.c, rsaVar.I1);
-            h49Var.F0 = true;
-            view = h49Var;
-        }
-        view.setLayoutParams(new rg9(-1, -2));
-        return new of9(view);
+    @Override // y06
+    public final void r(hh9 hh9Var) {
     }
 }

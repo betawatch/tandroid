@@ -1,11 +1,22 @@
 // default package
 
-import android.media.MediaRouter;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public interface t27 {
-    void a(MediaRouter.RouteInfo routeInfo, int i);
+public final class t27 {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Bundle e;
 
-    void b(MediaRouter.RouteInfo routeInfo, int i);
+    public t27(s27 s27Var) {
+        this.a = s27Var.a;
+        this.b = s27Var.b;
+        this.c = s27Var.c;
+        this.d = s27Var.d;
+        Bundle bundle = s27Var.e;
+        this.e = bundle == null ? Bundle.EMPTY : new Bundle(bundle);
+    }
 }

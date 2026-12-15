@@ -2,17 +2,17 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class au1 extends sl8 {
+public final class au1 extends ul8 {
     public final /* synthetic */ gw1 a;
 
     public au1(gw1 gw1Var) {
         this.a = gw1Var;
     }
 
-    @Override // sl8, yl8
-    public final zl8 M(bb7 bb7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.a.b7(bb7Var, fileLocation, i, z, false);
+    @Override // ul8, am8
+    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.a.b7(db7Var, fileLocation, i, z, false);
     }
 }

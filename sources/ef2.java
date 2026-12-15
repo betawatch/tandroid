@@ -9,15 +9,15 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ef2 extends lm1 {
     public final RectF A0;
     public StaticLayout y0;
     public int z0;
 
-    public ef2(ayb aybVar, Context context, boolean z) {
-        super(aybVar, context, z);
+    public ef2(cyb cybVar, Context context, boolean z) {
+        super(cybVar, context, z);
         this.A0 = new RectF();
     }
 
@@ -39,7 +39,7 @@ public final class ef2 extends lm1 {
             return super.G(i, textPaint, charSequence);
         }
         CharSequence j0 = j0(charSequence, textPaint);
-        StaticLayout staticLayout = new StaticLayout(ry3.n(bm.V2(ii6.M0(2131743922, null)), textPaint.getFontMetricsInt(), false, null, 0, 1.0f, 0), textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        StaticLayout staticLayout = new StaticLayout(ry3.n(bm.V2(ki6.M0(2131743922, null)), textPaint.getFontMetricsInt(), false, null, 0, 1.0f, 0), textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
         this.y0 = staticLayout;
         this.z0 = bm.M(12.0f) + staticLayout.getHeight();
         return new StaticLayout(j0, textPaint, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
@@ -92,13 +92,13 @@ public final class ef2 extends lm1 {
         return bm.M(24.0f) + this.z0;
     }
 
-    @Override // lm1, zq5
+    @Override // lm1, br5
     public float getCheckBoxTranslation() {
         return 0.0f;
     }
 
     @Override // lm1
-    public ta7 getCurrentPosition() {
+    public va7 getCurrentPosition() {
         return null;
     }
 
@@ -112,7 +112,7 @@ public final class ef2 extends lm1 {
         return getMeasuredHeight();
     }
 
-    @Override // lm1, zq5
+    @Override // lm1, br5
     public float getSlidingOffsetX() {
         return 0.0f;
     }

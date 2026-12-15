@@ -1,16 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class e6a extends ve3 {
-    public final /* synthetic */ vl3 F;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public e6a(vl3 vl3Var) {
-        this.F = vl3Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class e6a extends xg9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vl3 b;
+
+    public /* synthetic */ e6a(vl3 vl3Var, byte b) {
+        this.a = b;
+        this.b = vl3Var;
     }
 
-    @Override // ve3
-    public final void P(fh9 fh9Var) {
-        this.F.invalidate();
+    @Override // xg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        vl3 vl3Var = this.b;
+        switch (b) {
+            case 0:
+                vl3Var.T();
+                break;
+            default:
+                vl3Var.T();
+                break;
+        }
     }
 }

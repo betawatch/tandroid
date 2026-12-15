@@ -1,27 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oj8 implements zmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xj8 b;
+import android.util.FloatProperty;
 
-    public /* synthetic */ oj8(xj8 xj8Var, byte b) {
-        this.a = b;
-        this.b = xj8Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class oj8 extends FloatProperty {
+    public oj8() {
+        super("progress");
     }
 
-    @Override // zmc
-    public final void a(Object obj) {
-        byte b = this.a;
-        xj8 xj8Var = this.b;
-        switch (b) {
-            case 0:
-                new m41(xj8Var.b.f0, null).m(l41.r, 1, -115203550, -1, null).j();
-                break;
-            default:
-                new m41(xj8Var.b.f0, null).m(l41.r, 1, -115203550, -1, null).j();
-                break;
-        }
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        return Float.valueOf(((gm8) obj).a);
+    }
+
+    public final void setValue(Object obj, float f) {
+        ((gm8) obj).b(f);
     }
 }

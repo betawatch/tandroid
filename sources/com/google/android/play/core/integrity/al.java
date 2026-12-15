@@ -2,21 +2,21 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class al implements jfd {
-    private final nfd a;
-    private final nfd b;
-    private final nfd c;
+public final class al implements lfd {
+    private final pfd a;
+    private final pfd b;
+    private final pfd c;
 
-    public al(nfd nfdVar, nfd nfdVar2, nfd nfdVar3, nfd nfdVar4) {
-        this.a = nfdVar;
-        this.b = nfdVar2;
-        this.c = nfdVar3;
+    public al(pfd pfdVar, pfd pfdVar2, pfd pfdVar3, pfd pfdVar4) {
+        this.a = pfdVar;
+        this.b = pfdVar2;
+        this.c = pfdVar3;
     }
 
-    @Override // nfd
+    @Override // pfd
     public final /* bridge */ /* synthetic */ Object a() {
-        return new aj((Context) this.a.a(), (igd) this.b.a(), ((au) this.c).a(), new i());
+        return new aj((Context) this.a.a(), (kgd) this.b.a(), ((au) this.c).a(), new i());
     }
 }

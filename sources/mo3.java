@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class mo3 {
     public static final String[] D = {"crownGradient", "pavilionGradient", "lightSweep", "crownSweep", "rightCrownSweep", "leftCrownSweep", "pavilionSweep", "rightPavilionSweep", "leftPavilionSweep"};
@@ -51,7 +51,7 @@ public final class mo3 {
         try {
             String[] strArr = {"diamond", "sparkle", "copy"};
             for (int i2 = 0; i2 < 3; i2++) {
-                this.a[i2] = xte.a(context, j(context, i2 == 2 ? "fullscreenVertex" : strArr[i2] + "Vertex"), j(context, strArr[i2] + "Fragment"));
+                this.a[i2] = zte.a(context, j(context, i2 == 2 ? "fullscreenVertex" : strArr[i2] + "Vertex"), j(context, strArr[i2] + "Fragment"));
             }
             float[] a = a(context, "frames");
             this.m = a;
@@ -149,7 +149,7 @@ public final class mo3 {
 
     public static float i(float f) {
         float max = Math.max(0.0f, Math.min(1.0f, f));
-        return l4c.z(max, 2.0f, 3.0f, max * max);
+        return n4c.z(max, 2.0f, 3.0f, max * max);
     }
 
     public static String j(Context context, String str) {
@@ -230,7 +230,7 @@ public final class mo3 {
             int i13 = i6;
             int i14 = i9;
             if (GLES20.glCheckFramebufferStatus(i14) != 36053) {
-                trb.b("Incomplete diamond framebuffer");
+                vrb.b("Incomplete diamond framebuffer");
                 return;
             }
             GLES20.glBindFramebuffer(i14, iArr[1]);
@@ -241,7 +241,7 @@ public final class mo3 {
             i4 = i13;
             GLES20.glFramebufferTexture2D(i14, 36064, 3553, iArr3[i13], i4);
             if (GLES20.glCheckFramebufferStatus(i14) != 36053) {
-                trb.b("Incomplete diamond framebuffer");
+                vrb.b("Incomplete diamond framebuffer");
                 return;
             }
         }

@@ -11,9 +11,9 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class lw1 extends FrameLayout implements xxb {
+public final class lw1 extends FrameLayout implements zxb {
     private Path a;
     public float b;
     public int c;
@@ -26,7 +26,7 @@ public final class lw1 extends FrameLayout implements xxb {
     public lw1(Context context) {
         super(context);
         this.a = new Path();
-        this.c = eyb.v0(null, eyb.xi, false);
+        this.c = gyb.v0(null, gyb.xi, false);
         this.d = true;
         TextView textView = new TextView(context);
         textView.setTextSize(1, 14.0f);
@@ -34,28 +34,28 @@ public final class lw1 extends FrameLayout implements xxb {
         textView.setAlpha(0.0f);
         textView.setGravity(17);
         textView.setTypeface(bm.o());
-        addView(textView, j3f.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(textView, l3f.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         radialProgressView.setSize(bm.M(18.0f));
         radialProgressView.setAlpha(0.0f);
         radialProgressView.setScaleX(0.0f);
         radialProgressView.setScaleY(0.0f);
-        addView(radialProgressView, j3f.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        addView(radialProgressView, l3f.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
         View view = new View(context);
         this.h = view;
-        int i = eyb.zi;
-        Drawable c0 = eyb.c0(eyb.v0(null, i, false), 2, -1);
-        czb M = gzb.M(i);
+        int i = gyb.zi;
+        Drawable c0 = gyb.c0(gyb.v0(null, i, false), 2, -1);
+        ezb M = izb.M(i);
         view.setBackground(c0);
-        gzb.j(view, c0, null, M, null);
-        addView(view, j3f.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        izb.j(view, c0, null, M, null);
+        addView(view, l3f.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
         setWillNotDraw(false);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.Of));
-        hashSet.add(Integer.valueOf(eyb.xi));
+        hashSet.add(Integer.valueOf(gyb.Of));
+        hashSet.add(Integer.valueOf(gyb.xi));
     }
 
     @Override // android.view.View
@@ -106,21 +106,21 @@ public final class lw1 extends FrameLayout implements xxb {
 
     public void setProgress(float f) {
         this.b = f;
-        this.e = hp2.f(f, eyb.v0(null, eyb.Of, false), this.c);
+        this.e = hp2.f(f, gyb.v0(null, gyb.Of, false), this.c);
         for (int i = 0; i < getChildCount(); i++) {
             getChildAt(i).setAlpha(f);
         }
         invalidate();
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         try {
             if (this.d) {
-                this.c = eyb.v0(null, eyb.xi, false);
+                this.c = gyb.v0(null, gyb.xi, false);
             }
             if (this.e != 0) {
-                this.e = hp2.f(this.b, eyb.v0(null, eyb.Of, false), this.c);
+                this.e = hp2.f(this.b, gyb.v0(null, gyb.Of, false), this.c);
                 invalidate();
             }
         } catch (Exception e) {

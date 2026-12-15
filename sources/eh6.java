@@ -1,15 +1,40 @@
 // default package
 
-import java.io.IOException;
+import android.net.Uri;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public interface eh6 {
-    void i(hh6 hh6Var, long j, long j2, boolean z);
+public final class eh6 {
+    public static final AtomicLong h = new AtomicLong();
+    public final long a;
+    public final ia3 b;
+    public final Uri c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final long g;
 
-    void l(hh6 hh6Var, long j, long j2);
+    public eh6(dh6 dh6Var) {
+        this.a = dh6Var.a;
+        this.b = dh6Var.b;
+        this.c = dh6Var.d;
+        this.d = dh6Var.e;
+        this.e = dh6Var.c;
+        this.f = dh6Var.f;
+        this.g = dh6Var.g;
+    }
 
-    void r(hh6 hh6Var, long j, long j2, int i);
-
-    fh6 z(hh6 hh6Var, long j, long j2, IOException iOException, int i);
+    public final dh6 a() {
+        dh6 dh6Var = new dh6();
+        dh6Var.a = this.a;
+        dh6Var.b = this.b;
+        dh6Var.d = this.c;
+        dh6Var.e = this.d;
+        dh6Var.c = this.e;
+        dh6Var.f = this.f;
+        dh6Var.g = this.g;
+        return dh6Var;
+    }
 }

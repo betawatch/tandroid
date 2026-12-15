@@ -1,37 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class vx5 {
-    public final int a;
-    public final int b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class vx5 implements w36 {
+    public static final vx5 a = new vx5();
+    public static final ov8 b = new ov8("kotlin.Int", nv8.d);
 
-    public vx5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override // w36
+    public final void b(k40 k40Var, Object obj) {
+        k40Var.d(((Number) obj).intValue());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && vx5.class == obj.getClass()) {
-            vx5 vx5Var = (vx5) obj;
-            if (this.a == vx5Var.a && this.b == vx5Var.b) {
-                return true;
-            }
-        }
-        return false;
+    @Override // w36
+    public final Object c(cwf cwfVar) {
+        return Integer.valueOf(cwfVar.c());
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return qs9.k(sb, this.b, ")");
+    @Override // w36
+    public final rha d() {
+        return b;
     }
 }

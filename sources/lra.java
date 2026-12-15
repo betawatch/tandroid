@@ -1,130 +1,157 @@
 // default package
 
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class lra extends FrameLayout {
-    public l27 E;
-    public int F;
-    public k09 G;
-    public uy9 H;
-    public boolean I;
-    public int J;
-    public boolean K;
-    public float L;
-    public boolean M;
-    public final Paint N;
-    public ayb O;
-    public Drawable P;
-    public long a;
-    public boolean b;
-    public ObjectAnimator c;
-    public ve3 d;
-    public xg9 e;
-    public xg9 f;
-    public upa h;
-    public kra n;
-    public vpa r;
-    public eqa s;
-    public gqa w;
-    public spa x;
-    public dqa y;
+public final class lra extends fg9 {
+    public final Context c;
+    public final s4a e;
+    public kra f;
+    public final TLRPC.Chat n;
+    public final /* synthetic */ tsa s;
+    public ArrayList d = new ArrayList();
+    public int h = 0;
+    public int r = 0;
 
-    public lra(Context context) {
-        super(context);
-        this.N = new Paint();
+    public lra(tsa tsaVar, Context context) {
+        this.s = tsaVar;
+        this.c = context;
+        s4a s4aVar = new s4a(true);
+        this.e = s4aVar;
+        s4aVar.a = new jra(this);
+        this.n = tsaVar.G1.f();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public void setDrawPageBackground(boolean z) {
-        if (this.M != z) {
-            this.M = z;
-            invalidate();
+    @Override // lg9
+    public final void A(hh9 hh9Var) {
+        View view = hh9Var.a;
+        if (view instanceof hq6) {
+            ((hq6) view).a();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public void setWallpaper(Drawable drawable) {
-        Drawable drawable2 = this.P;
-        if (drawable2 != drawable) {
-            if (drawable2 != null) {
-                drawable2.setCallback(null);
-            }
-            this.P = drawable;
-            if (drawable != null) {
-                drawable.setCallback(this);
-            }
-            invalidate();
-        }
+    @Override // fg9
+    public final boolean D(hh9 hh9Var) {
+        return true;
     }
 
-    public final void c(Canvas canvas) {
-        int min = Math.min(0, this.h.getTop());
-        int max = Math.max(getHeight(), this.h.getBottom());
-        int M = bm.M(2.0f);
-        if (this.P != null) {
-            canvas.save();
-            int i = -M;
-            canvas.clipRect(i, min, getWidth() + M, max);
-            this.P.setBounds(i, min, getWidth() + M, max);
-            this.P.draw(canvas);
-            canvas.restore();
+    public final TLObject E(int i) {
+        s4a s4aVar = this.e;
+        int size = s4aVar.g.size();
+        if (i < 0 || i >= size) {
+            return null;
+        }
+        return (TLObject) s4aVar.g.get(i);
+    }
+
+    public final void F(String str, boolean z) {
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
+        }
+        this.d.clear();
+        this.e.f(null, null);
+        this.e.g(null, true, false, true, false, bf2.T(this.n) ? this.n.id : 0L, false, 2, 0);
+        f();
+        byte b = 0;
+        int i = 0;
+        while (true) {
+            nra[] nraVarArr = this.s.n0;
+            if (i >= nraVarArr.length) {
+                break;
+            }
+            if (nraVarArr[i].F == 7 && !TextUtils.isEmpty(str)) {
+                this.s.n0[i].w.e(true, z);
+            }
+            i++;
+        }
+        if (TextUtils.isEmpty(str)) {
             return;
         }
-        if (this.M) {
-            int u0 = eyb.u0(eyb.U6, this.O);
-            Paint paint = this.N;
-            paint.setColor(u0);
-            canvas.drawRect(-M, min, getWidth() + M, max, paint);
-        }
+        tr3 tr3Var = Utilities.g;
+        kra kraVar = new kra(this, str, b);
+        this.f = kraVar;
+        tr3Var.c(kraVar, 300L);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        c(canvas);
-        super.dispatchDraw(canvas);
-        k09 k09Var = this.G;
-        if (k09Var == null || k09Var.getVisibility() != 0) {
+    @Override // lg9
+    public final int b() {
+        return this.h;
+    }
+
+    @Override // lg9
+    public final int d(int i) {
+        return 22;
+    }
+
+    @Override // lg9
+    public final void f() {
+        int size = this.e.g.size();
+        this.h = size;
+        if (size > 0) {
+            tsa tsaVar = this.s;
+            if (tsaVar.Y0) {
+                nra nraVar = tsaVar.n0[0];
+                if (nraVar.F == 7 && nraVar.h.getAdapter() != this) {
+                    tsaVar.E1(false);
+                }
+            }
+        }
+        super.f();
+    }
+
+    @Override // lg9
+    public final void t(hh9 hh9Var, int i) {
+        TLRPC.User X1;
+        SpannableStringBuilder spannableStringBuilder;
+        tsa tsaVar = this.s;
+        e eVar = tsaVar.y1;
+        TLObject E = E(i);
+        if (E instanceof TLRPC.ChannelParticipant) {
+            X1 = eVar.getMessagesController().X1(Long.valueOf(db7.C1(((TLRPC.ChannelParticipant) E).peer)));
+        } else if (!(E instanceof TLRPC.ChatParticipant)) {
             return;
+        } else {
+            X1 = eVar.getMessagesController().X1(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
         }
-        lf9 fastScroll = this.h.getFastScroll();
-        if (fastScroll != null) {
-            float M = bm.M(36.0f) + fastScroll.getScrollBarY();
-            if (this.F == 9) {
-                M += bm.M(64.0f);
+        wlc.p(X1);
+        s4a s4aVar = this.e;
+        s4aVar.g.size();
+        String str = s4aVar.n;
+        if (str != null) {
+            String r = wlc.r(X1);
+            spannableStringBuilder = new SpannableStringBuilder(r);
+            int B1 = bm.B1(r, str);
+            if (B1 != -1) {
+                spannableStringBuilder.setSpan(new fs4(gyb.k6, tsaVar.I1), B1, str.length() + B1, 33);
             }
-            int i = this.F;
-            if (i == 8 || rsa.x0(i)) {
-                M += bm.M(42.0f);
-            }
-            float measuredWidth = (getMeasuredWidth() - this.G.getMeasuredWidth()) - bm.M(16.0f);
-            this.G.setPivotX(r2.getMeasuredWidth());
-            this.G.setPivotY(0.0f);
-            this.G.setTranslationX(measuredWidth);
-            this.G.setTranslationY(M);
+        } else {
+            spannableStringBuilder = null;
         }
-        if (fastScroll.getProgress() > 0.85f) {
-            rsa.q1(this, null, false);
+        View view = hh9Var.a;
+        if (view instanceof hq6) {
+            hq6 hq6Var = (hq6) view;
+            hq6Var.setTag(Integer.valueOf(i));
+            hq6Var.c(X1, spannableStringBuilder, null, false);
         }
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.n) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.P || super.verifyDrawable(drawable);
+    @Override // lg9
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        tsa tsaVar = this.s;
+        hq6 hq6Var = new hq6(this.c, 9, 5, true, tsaVar.I1);
+        izb.h(gyb.X5, tsaVar.I1, hq6Var);
+        hq6Var.setDelegate(new jra(this));
+        return new qf9(hq6Var);
     }
 }

@@ -15,7 +15,7 @@ import org.telegram.messenger.voip.OpusDred;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class gp3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -59,11 +59,11 @@ public final /* synthetic */ class gp3 implements Runnable {
                 }
                 return;
             case 1:
-                KeyPairGenerator keyPairGenerator2 = uwe.b;
+                KeyPairGenerator keyPairGenerator2 = wwe.b;
                 if (keyPairGenerator2 == null) {
                     try {
                         keyPairGenerator2 = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
-                        uwe.b = keyPairGenerator2;
+                        wwe.b = keyPairGenerator2;
                     } catch (Exception e2) {
                         cg4.g(e2, true);
                     }
@@ -100,14 +100,14 @@ public final /* synthetic */ class gp3 implements Runnable {
                 }
                 return;
             case 2:
-                sv7.e().k(sv7.S1, Boolean.valueOf(z));
+                uv7.e().k(uv7.S1, Boolean.valueOf(z));
                 return;
             case 3:
-                Iterator it = ze6.n.iterator();
+                Iterator it = bf6.n.iterator();
                 while (it.hasNext()) {
-                    zmc zmcVar = (zmc) it.next();
-                    if (zmcVar != null) {
-                        zmcVar.a(Boolean.valueOf(z));
+                    cnc cncVar = (cnc) it.next();
+                    if (cncVar != null) {
+                        cncVar.a(Boolean.valueOf(z));
                     }
                 }
                 return;
@@ -115,7 +115,7 @@ public final /* synthetic */ class gp3 implements Runnable {
                 OpusDred.lambda$loadDocument$9(z);
                 return;
             default:
-                sv7.e().k(sv7.s4, Boolean.FALSE, Boolean.valueOf(z));
+                uv7.e().k(uv7.s4, Boolean.FALSE, Boolean.valueOf(z));
                 return;
         }
     }

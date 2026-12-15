@@ -1,53 +1,29 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PointF;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class yda extends pg9 {
-    public final PointF a = new PointF();
-    public final /* synthetic */ zda b;
+public final class yda extends View {
+    public final /* synthetic */ TL_stars.StarGift a;
+    public final /* synthetic */ float b;
 
-    public yda(zda zdaVar) {
-        this.b = zdaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yda(Context context, TL_stars.StarGift starGift, float f) {
+        super(context);
+        this.a = starGift;
+        this.b = f;
     }
 
-    @Override // pg9
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        float f;
-        kwa kwaVar;
-        float height = recyclerView.getHeight();
-        float width = recyclerView.getWidth();
-        zda zdaVar = this.b;
-        uda udaVar = zdaVar.k2;
-        tda tdaVar = zdaVar.Y1;
-        eg9 eg9Var = zdaVar.j1;
-        PointF pointF = this.a;
-        float f2 = 0.0f;
-        if (itc.b(tdaVar, eg9Var, pointF)) {
-            float f3 = pointF.x;
-            height = Math.min(height, pointF.y);
-            f2 = Math.max(0.0f, pointF.y + tdaVar.getMeasuredHeight());
-            f = f3;
-            width = tdaVar.getMeasuredWidth() + f3;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.a == null) {
+            super.onMeasure(i, i2);
         } else {
-            f = 0.0f;
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), TLObject.FLAG_30), i2);
         }
-        if (itc.b(udaVar, eg9Var, pointF)) {
-            height = Math.min(height, pointF.y);
-            f2 = Math.max(f2, pointF.y + udaVar.getMeasuredHeight() + bm.M(12.0f));
-        }
-        if (height >= f2 || (kwaVar = tdaVar.M) == null) {
-            return;
-        }
-        float height2 = (f2 - height) / kwaVar.getHeight();
-        canvas.save();
-        canvas.clipRect(f, height, width, f2);
-        canvas.translate(f, height);
-        canvas.scale(height2, height2);
-        tdaVar.M.draw(canvas);
-        canvas.restore();
     }
 }

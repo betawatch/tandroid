@@ -9,7 +9,7 @@ import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
 import org.webrtc.TextureBufferImpl;
 import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class gl implements Callable {
     public final /* synthetic */ byte a;
@@ -37,33 +37,33 @@ public final /* synthetic */ class gl implements Callable {
             case 1:
                 o13 o13Var = (o13) ((ne1) obj).f;
                 o13Var.getClass();
-                w37.v();
-                v37 v37Var = o13Var.c;
-                hh4 hh4Var = (hh4) v37Var.c;
-                String str = (String) v37Var.b;
+                y37.v();
+                x37 x37Var = o13Var.c;
+                hh4 hh4Var = (hh4) x37Var.c;
+                String str = (String) x37Var.b;
                 if (new File((File) hh4Var.c, str).exists()) {
                     if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                         Log.v("FirebaseCrashlytics", "Found previous crash marker.", null);
                     }
-                    new File((File) ((hh4) v37Var.c).c, str).delete();
+                    new File((File) ((hh4) x37Var.c).c, str).delete();
                 } else if (o13Var.e() == null || !o13Var.j.c()) {
                     z = false;
                 }
                 return Boolean.valueOf(z);
             case 2:
-                return new q16((JsReplyProxyBoundaryInterface) obj);
+                return new s16((JsReplyProxyBoundaryInterface) obj);
             case 3:
                 ud1 ud1Var = (ud1) ((rq4) obj).c;
                 pv2 pv2Var = (pv2) ud1Var.e;
-                ila ilaVar = (ila) ud1Var.b;
+                kla klaVar = (kla) ud1Var.b;
                 String str2 = (String) pv2Var.a;
-                w37.w();
+                y37.w();
                 try {
-                    HashMap U = pv2.U(ilaVar);
+                    HashMap U = pv2.U(klaVar);
                     lp3 lp3Var = new lp3(str2, U);
                     lp3Var.z("User-Agent", "Crashlytics Android SDK/20.1.1");
                     lp3Var.z("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
-                    pv2.P(lp3Var, ilaVar);
+                    pv2.P(lp3Var, klaVar);
                     String concat = "Requesting settings from ".concat(str2);
                     if (Log.isLoggable("FirebaseCrashlytics", 3)) {
                         Log.d("FirebaseCrashlytics", concat, null);

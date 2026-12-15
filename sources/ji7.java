@@ -2,39 +2,34 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ji7 extends n81 {
-    public final /* synthetic */ mj7 e;
+    public final /* synthetic */ oj7 e;
 
-    public ji7(mj7 mj7Var) {
-        this.e = mj7Var;
+    public ji7(oj7 oj7Var) {
+        this.e = oj7Var;
     }
 
     @Override // n81
-    public final boolean b(Object obj) {
-        return true;
-    }
-
-    @Override // n81
-    public final void e(int i, Object obj, smc smcVar) {
-        this.e.getMessagesStorage().a.b(new fi7(i, (f) smcVar, (byte) 1));
+    public final void e(int i, Object obj, vmc vmcVar) {
+        this.e.getMessagesStorage().a.b(new hi7(i, (f) vmcVar, (byte) 0));
     }
 
     @Override // n81
     public final void f(int i, Object obj, long j, m81 m81Var) {
-        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
-        tL_messages_getAvailableEffects.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new gi7(m81Var, (byte) 1));
+        TLRPC.TL_help_getAppConfig tL_help_getAppConfig = new TLRPC.TL_help_getAppConfig();
+        tL_help_getAppConfig.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(tL_help_getAppConfig, new ii7(m81Var, (byte) 0));
     }
 
     @Override // n81
     public final void g(int i, Object obj, Object obj2) {
-        am7.a0(i).a.b(new f33(i, obj2, (byte) 28));
+        cm7.a0(i).a.b(new f33(i, (TLRPC.TL_help_appConfig) obj2, (byte) 27));
     }
 
     @Override // n81
-    public final void h(int i, long j) {
-        this.e.a4.edit().putLong("effects_last_" + i, j).apply();
+    public final boolean j(Object obj) {
+        return false;
     }
 }

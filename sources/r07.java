@@ -1,147 +1,85 @@
 // default package
 
-import android.widget.SeekBar;
-import j$.util.DesugarCollections;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$TransferCallback;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class r07 extends i27 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dq b;
+public final class r07 extends MediaRouter2$TransferCallback {
+    public final /* synthetic */ s07 a;
 
-    public /* synthetic */ r07(dq dqVar, byte b) {
-        this.a = b;
-        this.b = dqVar;
+    public r07(s07 s07Var) {
+        this.a = s07Var;
     }
 
-    @Override // i27
-    public final void d(n27 n27Var) {
-        byte b = this.a;
-        dq dqVar = this.b;
-        switch (b) {
-            case 0:
-                ((u07) dqVar).f();
-                break;
-            case 2:
-                ((q17) dqVar).e();
-                break;
-            case 3:
-                ((b27) dqVar).n();
-                break;
+    public final void onStop(MediaRouter2.RoutingController routingController) {
+        s07 s07Var = this.a;
+        h27 h27Var = (h27) s07Var.w.remove(routingController);
+        if (h27Var == null) {
+            Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
+            return;
+        }
+        y55 y55Var = (y55) s07Var.s.b;
+        if (h27Var != y55Var.e) {
+            int i = y55.F;
+            return;
+        }
+        p27 c = y55Var.c();
+        if (y55Var.e() != c) {
+            y55Var.j(c, 2);
         }
     }
 
-    @Override // i27
-    public final void e(n27 n27Var) {
-        pd3 b;
-        d27 d27Var;
-        byte b2 = this.a;
-        dq dqVar = this.b;
-        switch (b2) {
-            case 0:
-                ((u07) dqVar).f();
-                break;
-            case 1:
-                ((g17) dqVar).q(true);
-                break;
-            case 2:
-                ((q17) dqVar).e();
-                break;
-            default:
-                b27 b27Var = (b27) dqVar;
-                if (n27Var == b27Var.r && n27.a() != null) {
-                    m27 m27Var = n27Var.a;
-                    p27.b();
-                    for (n27 n27Var2 : DesugarCollections.unmodifiableList(m27Var.b)) {
-                        if (!DesugarCollections.unmodifiableList(b27Var.r.v).contains(n27Var2) && (b = b27Var.r.b(n27Var2)) != null && (d27Var = (d27) b.b) != null && d27Var.d && !b27Var.w.contains(n27Var2)) {
-                            b27Var.o();
-                            b27Var.l();
-                            break;
-                        }
-                    }
-                }
-                b27Var.n();
-                break;
+    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
+        p27 p27Var;
+        s07 s07Var = this.a;
+        s07Var.w.remove(routingController);
+        if (routingController2 == s07Var.r.getSystemController()) {
+            y55 y55Var = (y55) s07Var.s.b;
+            p27 c = y55Var.c();
+            if (y55Var.e() != c) {
+                y55Var.j(c, 3);
+                return;
+            }
+            return;
         }
+        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
+        if (selectedRoutes.isEmpty()) {
+            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
+            return;
+        }
+        int i = 0;
+        String id = ji6.g(selectedRoutes.get(0)).getId();
+        s07Var.w.put(routingController2, new o07(s07Var, routingController2, id));
+        y55 y55Var2 = (y55) s07Var.s.b;
+        ArrayList arrayList = y55Var2.j;
+        int size = arrayList.size();
+        while (true) {
+            if (i >= size) {
+                p27Var = null;
+                break;
+            }
+            Object obj = arrayList.get(i);
+            i++;
+            p27Var = (p27) obj;
+            if (p27Var.c() == y55Var2.r && TextUtils.equals(id, p27Var.b)) {
+                break;
+            }
+        }
+        if (p27Var == null) {
+            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
+        } else {
+            y55Var2.j(p27Var, 3);
+        }
+        s07Var.r(routingController2);
     }
 
-    @Override // i27
-    public final void f(n27 n27Var) {
-        byte b = this.a;
-        dq dqVar = this.b;
-        switch (b) {
-            case 0:
-                ((u07) dqVar).f();
-                break;
-            case 2:
-                ((q17) dqVar).e();
-                break;
-            case 3:
-                ((b27) dqVar).n();
-                break;
-        }
-    }
-
-    @Override // i27
-    public final void g(n27 n27Var) {
-        byte b = this.a;
-        dq dqVar = this.b;
-        switch (b) {
-            case 0:
-                ((u07) dqVar).dismiss();
-                break;
-            case 2:
-                ((q17) dqVar).dismiss();
-                break;
-            case 3:
-                b27 b27Var = (b27) dqVar;
-                b27Var.r = n27Var;
-                b27Var.o();
-                b27Var.l();
-                break;
-        }
-    }
-
-    @Override // i27
-    public final void i() {
-        byte b = this.a;
-        dq dqVar = this.b;
-        switch (b) {
-            case 1:
-                ((g17) dqVar).q(false);
-                break;
-            case 3:
-                ((b27) dqVar).n();
-                break;
-        }
-    }
-
-    @Override // i27
-    public final void k(n27 n27Var) {
-        t17 t17Var;
-        byte b = this.a;
-        dq dqVar = this.b;
-        switch (b) {
-            case 1:
-                g17 g17Var = (g17) dqVar;
-                SeekBar seekBar = (SeekBar) g17Var.i0.get(n27Var);
-                int i = n27Var.p;
-                short s = g17.G0;
-                if (seekBar != null && g17Var.d0 != n27Var) {
-                    seekBar.setProgress(i);
-                    break;
-                }
-                break;
-            case 3:
-                int i2 = b27.k0;
-                b27 b27Var = (b27) dqVar;
-                if (b27Var.N != n27Var && (t17Var = (t17) b27Var.M.get(n27Var.c)) != null) {
-                    int i3 = t17Var.v.p;
-                    t17Var.u(i3 == 0);
-                    t17Var.x.setProgress(i3);
-                    break;
-                }
-                break;
-        }
+    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
+        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
     }
 }

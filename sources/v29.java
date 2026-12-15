@@ -1,55 +1,140 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class v29 extends una {
-    public final /* synthetic */ e Q2;
-    public final /* synthetic */ mpa R2;
+public final class v29 extends zsc {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ cyb b;
+    public final /* synthetic */ opa c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v29(mpa mpaVar, Context context, String str, String str2, ayb aybVar, e eVar) {
-        super(context, null, str, false, str2, false, aybVar);
-        this.R2 = mpaVar;
-        this.Q2 = eVar;
+    public v29(opa opaVar, int i, cyb cybVar) {
+        this.c = opaVar;
+        this.a = i;
+        this.b = cybVar;
     }
 
-    @Override // una
-    public final void G0(uo6 uo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        m41 b0;
-        if (!z || (b0 = m41.b0(this.Q2)) == null) {
-            return;
-        }
-        if (uo6Var.m() == 1) {
-            long j = uo6Var.j(0);
-            if (j == glc.h(this.a).n) {
-                e41 G = b0.G(R.raw.saved_messages, 5000, bm.V2(ii6.a0(null, null, 2131749739, new Object[0])));
-                G.s = false;
-                G.j();
-            } else {
-                int i2 = this.a;
-                if (j < 0) {
-                    e41 G2 = b0.G(R.raw.forward, 5000, bm.V2(ii6.a0(null, null, 2131749743, tL_forumTopic != null ? tL_forumTopic.title : mj7.s1(i2).M0(Long.valueOf(-j)).title)));
-                    G2.s = false;
-                    G2.j();
-                } else {
-                    e41 G3 = b0.G(R.raw.forward, 5000, bm.V2(ii6.a0(null, null, 2131749743, mj7.s1(i2).X1(Long.valueOf(j)).first_name)));
-                    G3.s = false;
-                    G3.j();
-                }
+    @Override // zsc
+    public final void a(ArrayList arrayList) {
+        opa opaVar = this.c;
+        w6b w6bVar = opaVar.e;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Integer num = (Integer) obj;
+            int intValue = num.intValue();
+            if (intValue != -1 && intValue != -2) {
+                arrayList2.add(num);
             }
+        }
+        w6bVar.l(arrayList2);
+        i39 currentPage = opaVar.getCurrentPage();
+        if (currentPage != null) {
+            int f = currentPage.d ? w6bVar.f(currentPage.e.d) + 1 : 0;
+            opaVar.n.g(0.0f, f, f);
+        }
+    }
+
+    @Override // zsc
+    public final void b(View view, int i, int i2) {
+        x6b x6bVar;
+        boolean z;
+        i39 i39Var = (i39) view;
+        opa opaVar = this.c;
+        w6b w6bVar = opaVar.e;
+        if (i2 == 0) {
+            x6bVar = opaVar.d;
+            z = false;
         } else {
-            e41 Q = b0.Q(R.raw.forward, 36, bm.V2(ii6.G(uo6Var.m(), "GiftCollectionSharedToManyChats", Integer.valueOf(uo6Var.m()))));
-            Q.s = false;
-            Q.j();
+            int i3 = i - 1;
+            if (i3 < 0) {
+                w6bVar.getClass();
+            } else if (i3 < w6bVar.d().size()) {
+                x6bVar = w6bVar.e(((TL_stars.TL_starGiftCollection) w6bVar.d().get(i3)).collection_id);
+                z = true;
+            }
+            x6bVar = null;
+            z = true;
         }
-        try {
-            this.R2.performHapticFeedback(3);
-        } catch (Exception unused) {
+        i39Var.d = z;
+        i39Var.e = x6bVar;
+        if (x6bVar != null) {
+            x6bVar.a();
         }
+        i39Var.g(false);
+        LinearLayout linearLayout = i39Var.E;
+        if (linearLayout != null) {
+            linearLayout.setVisibility(i39Var.a.e.h() ? 0 : 8);
+        }
+        i39Var.setVisibleHeight(opaVar.W);
+        i39Var.setHasTabs(!w6bVar.d().isEmpty());
+    }
+
+    @Override // zsc
+    public final boolean c(int i) {
+        return i != 0;
+    }
+
+    @Override // zsc
+    public final View d(int i) {
+        if (i == -1) {
+            return null;
+        }
+        int i2 = this.a;
+        cyb cybVar = this.b;
+        opa opaVar = this.c;
+        i39 i39Var = new i39(opaVar, i2, cybVar);
+        o45 o45Var = opaVar.P;
+        if (o45Var != null) {
+            o45Var.b(i39Var.f);
+        }
+        return i39Var;
+    }
+
+    @Override // zsc
+    public final int e() {
+        return this.c.e.d().size() + 1;
+    }
+
+    @Override // zsc
+    public final int f(int i) {
+        if (i == 0) {
+            return -2;
+        }
+        return ((TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1)).collection_id;
+    }
+
+    @Override // zsc
+    public final CharSequence g(int i) {
+        if (i == 0) {
+            return ki6.M0(2131750197, null);
+        }
+        TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1);
+        if (tL_starGiftCollection == null) {
+            return null;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_starGiftCollection.title);
+        if (tL_starGiftCollection.icon != null) {
+            TextPaint textPaint = new TextPaint(1);
+            textPaint.setTextSize(bm.M(16.0f));
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("e ");
+            spannableStringBuilder2.setSpan(new bn(tL_starGiftCollection.icon, textPaint.getFontMetricsInt()), 0, 1, 33);
+            spannableStringBuilder.insert(0, (CharSequence) spannableStringBuilder2);
+        }
+        return spannableStringBuilder;
+    }
+
+    @Override // zsc
+    public final int h(int i) {
+        return i == 0 ? 0 : 1;
     }
 }

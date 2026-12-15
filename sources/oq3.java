@@ -20,7 +20,7 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract class oq3 {
     public static ArrayList a;
@@ -31,7 +31,7 @@ public abstract class oq3 {
     public static synchronized ArrayList a() {
         synchronized (oq3.class) {
             if (a == null) {
-                String string = mj7.e1().getString("speech_models", null);
+                String string = oj7.e1().getString("speech_models", null);
                 if (string == null) {
                     return null;
                 }
@@ -46,7 +46,7 @@ public abstract class oq3 {
                     a = arrayList;
                 } catch (Throwable th) {
                     cg4.e("Dictation: speech models: cached list unreadable", th);
-                    mj7.e1().edit().remove("speech_models").apply();
+                    oj7.e1().edit().remove("speech_models").apply();
                 }
             }
             return a;
@@ -54,7 +54,7 @@ public abstract class oq3 {
     }
 
     public static boolean b() {
-        lt3 q = lt3.q(glc.k());
+        lt3 q = lt3.q(ilc.k());
         int e = a.e();
         kt3 p = e == 1 ? q.p() : e == 2 ? q.o() : q.n();
         return p != null && p.g;
@@ -80,7 +80,7 @@ public abstract class oq3 {
     public static int c(TLRPC.TL_transcriptionModel tL_transcriptionModel, File file, boolean z, nq3 nq3Var) {
         int i;
         int i2;
-        ql7 ql7Var;
+        sl7 sl7Var;
         File file2;
         BufferedInputStream bufferedInputStream;
         int i3 = 0;
@@ -88,15 +88,15 @@ public abstract class oq3 {
             TLRPC.Document document = tL_transcriptionModel.document;
             String str = "speech_doc_" + file.getName();
             if (file.exists()) {
-                if (mj7.e1().getLong(str, 0L) != document.id) {
-                    if (!z && (!a.o() || !lt3.q(glc.k()).p().g)) {
+                if (oj7.e1().getLong(str, 0L) != document.id) {
+                    if (!z && (!a.o() || !lt3.q(ilc.k()).p().g)) {
                         cg4.b("Dictation: speech models: " + file.getName() + " has an update, not on Wi-Fi / auto-download");
                         return 0;
                     }
                 }
             }
             long elapsedRealtime = SystemClock.elapsedRealtime();
-            int k = glc.k();
+            int k = ilc.k();
             xf4 H = xf4.H(k);
             File L = xf4.L(document, null, true, true);
             if (L.exists()) {
@@ -109,9 +109,9 @@ public abstract class oq3 {
                 File[] fileArr = new File[1];
                 long[] jArr = {SystemClock.elapsedRealtime()};
                 mq3 mq3Var = new mq3(s, jArr, nq3Var, fileArr, L, countDownLatch);
-                int[] iArr = {sv7.Z1, sv7.a2, sv7.b2};
+                int[] iArr = {uv7.Z1, uv7.a2, uv7.b2};
                 i = -1;
-                bm.f3(new be7(k, (Object) iArr, (Object) mq3Var, (Object) H, (Object) document, (byte) 13));
+                bm.f3(new de7(k, (Object) iArr, (Object) mq3Var, (Object) H, (Object) document, (byte) 13));
                 while (true) {
                     try {
                         try {
@@ -128,8 +128,8 @@ public abstract class oq3 {
                             }
                             i3 = i2;
                         } catch (InterruptedException unused2) {
-                            ql7Var = new ql7(k, (Object) iArr, (Object) mq3Var, (byte) 21);
-                            bm.f3(ql7Var);
+                            sl7Var = new sl7(k, (Object) iArr, (Object) mq3Var, (byte) 21);
+                            bm.f3(sl7Var);
                             File file3 = fileArr[i2];
                             if (file3 == null) {
                             }
@@ -137,12 +137,12 @@ public abstract class oq3 {
                             }
                         }
                     } catch (Throwable th) {
-                        bm.f3(new ql7(k, (Object) iArr, (Object) mq3Var, (byte) 21));
+                        bm.f3(new sl7(k, (Object) iArr, (Object) mq3Var, (byte) 21));
                         throw th;
                     }
                 }
-                ql7Var = new ql7(k, (Object) iArr, (Object) mq3Var, (byte) 21);
-                bm.f3(ql7Var);
+                sl7Var = new sl7(k, (Object) iArr, (Object) mq3Var, (byte) 21);
+                bm.f3(sl7Var);
                 File file32 = fileArr[i2];
                 file2 = (file32 == null && file32.exists()) ? fileArr[i2] : null;
             }
@@ -196,7 +196,7 @@ public abstract class oq3 {
                         cg4.b("Dictation: speech models: couldn't store " + file.getName());
                         return i;
                     }
-                    mj7.e1().edit().putLong(str, document.id).apply();
+                    oj7.e1().edit().putLong(str, document.id).apply();
                     cg4.b("Dictation: speech models: " + file.getName() + " (" + TextUtils.join(",", tL_transcriptionModel.languages) + " v" + tL_transcriptionModel.version + "), " + file2.length() + " → " + file.length() + " bytes in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
                     return 1;
                 } catch (Throwable th4) {
@@ -233,7 +233,7 @@ public abstract class oq3 {
 
     public static boolean d() {
         ArrayList a2 = a();
-        long currentTimeMillis = System.currentTimeMillis() - mj7.e1().getLong("speech_models_checked", 0L);
+        long currentTimeMillis = System.currentTimeMillis() - oj7.e1().getLong("speech_models_checked", 0L);
         if (a2 == null) {
             return true;
         }
@@ -247,7 +247,7 @@ public abstract class oq3 {
         sb.append(o21.c);
         sb.append("/");
         sb.append(DictationAsr.B0());
-        return !sb.toString().equals(mj7.e1().getString("speech_models_build", null));
+        return !sb.toString().equals(oj7.e1().getString("speech_models_build", null));
     }
 
     public static synchronized CountDownLatch e() {
@@ -261,8 +261,8 @@ public abstract class oq3 {
             if (j != 0 && elapsedRealtime - j < 60000) {
                 return null;
             }
-            int k = glc.k();
-            if (!glc.q(k)) {
+            int k = ilc.k();
+            if (!ilc.q(k)) {
                 return null;
             }
             b = elapsedRealtime;
@@ -297,7 +297,7 @@ public abstract class oq3 {
     }
 
     public static void g(File file) {
-        mj7.e1().edit().remove("speech_doc_" + file.getName()).apply();
+        oj7.e1().edit().remove("speech_doc_" + file.getName()).apply();
     }
 
     public static boolean h() {
@@ -328,7 +328,7 @@ public abstract class oq3 {
         if (tL_transcriptionModel == null || !file.exists()) {
             return false;
         }
-        SharedPreferences e1 = mj7.e1();
+        SharedPreferences e1 = oj7.e1();
         StringBuilder sb = new StringBuilder("speech_doc_");
         sb.append(file.getName());
         return e1.getLong(sb.toString(), 0L) != tL_transcriptionModel.document.id;
@@ -355,7 +355,7 @@ public abstract class oq3 {
             i++;
             ((TLRPC.TL_transcriptionModel) obj).serializeToStream(serializedData);
         }
-        mj7.e1().edit().putString("speech_models", Base64.encodeToString(serializedData.toByteArray(), 2)).putLong("speech_models_checked", System.currentTimeMillis()).putString("speech_models_build", o21.c + "/" + DictationAsr.B0()).apply();
+        oj7.e1().edit().putString("speech_models", Base64.encodeToString(serializedData.toByteArray(), 2)).putLong("speech_models_checked", System.currentTimeMillis()).putString("speech_models_build", o21.c + "/" + DictationAsr.B0()).apply();
         serializedData.cleanup();
     }
 }

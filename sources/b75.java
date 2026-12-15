@@ -1,21 +1,19 @@
 // default package
 
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
+import android.accounts.Account;
+import java.util.HashMap;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class b75 implements en9 {
-    public final Status a;
-    public final GoogleSignInAccount b;
-
-    public b75(GoogleSignInAccount googleSignInAccount, Status status) {
-        this.b = googleSignInAccount;
-        this.a = status;
-    }
-
-    @Override // en9
-    public final Status a() {
-        return this.a;
-    }
+public final class b75 {
+    public HashSet a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public String e;
+    public Account f;
+    public String g;
+    public HashMap h;
+    public String i;
 }

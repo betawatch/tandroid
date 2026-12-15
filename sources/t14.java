@@ -1,11 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class t14 extends xt8 {
+public final class t14 extends zt8 {
     @Override // android.view.View
     public final void invalidate() {
-        if (bp5.b(this)) {
+        if (dp5.b(this)) {
             return;
         }
         super.invalidate();
@@ -13,7 +13,7 @@ public final class t14 extends xt8 {
 
     @Override // android.view.View
     public final void invalidate(int i, int i2, int i3, int i4) {
-        if (bp5.b(this)) {
+        if (dp5.b(this)) {
             return;
         }
         super.invalidate(i, i2, i3, i4);

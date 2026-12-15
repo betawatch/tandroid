@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class qke implements gz7 {
-    public static final qke a = new qke();
+public final class qke extends fkc {
+    public boolean b;
+    public final /* synthetic */ Object c;
 
-    static {
-        l4c.y(l4c.n(bnd.class, new yld(1)));
+    public qke(Object obj) {
+        super((byte) 12);
+        this.c = obj;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return !this.b;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (this.b) {
+            j95.p();
+            return null;
         }
-        throw null;
+        this.b = true;
+        return this.c;
     }
 }

@@ -1,6 +1,115 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.graphics.PointF;
+import android.util.Log;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class dh9 {
+    public int a = -1;
+    public RecyclerView b;
+    public sg9 c;
+    public boolean d;
+    public boolean e;
+    public View f;
+    public final ch9 g;
+    public boolean h;
+
+    public dh9() {
+        ch9 ch9Var = new ch9();
+        ch9Var.d = -1;
+        ch9Var.f = false;
+        ch9Var.g = 0;
+        ch9Var.a = 0;
+        ch9Var.b = 0;
+        ch9Var.c = TLObject.FLAG_31;
+        ch9Var.e = null;
+        this.g = ch9Var;
+    }
+
+    public static void b(PointF pointF) {
+        float f = pointF.x;
+        float f2 = pointF.y;
+        float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
+        pointF.x /= sqrt;
+        pointF.y /= sqrt;
+    }
+
+    public PointF a(int i) {
+        sg9 sg9Var = this.c;
+        if (sg9Var instanceof qb6) {
+            return ((qb6) sg9Var).D0(i);
+        }
+        Log.w("RecyclerView", "You should override computeScrollVectorForPosition when the LayoutManager does not implement " + qb6.class.getCanonicalName());
+        return null;
+    }
+
+    public final void c(int i, int i2) {
+        PointF a;
+        RecyclerView recyclerView = this.b;
+        if (this.a == -1 || recyclerView == null) {
+            h();
+        }
+        if (this.d && this.f == null && this.c != null && (a = a(this.a)) != null) {
+            float f = a.x;
+            if (f != 0.0f || a.y != 0.0f) {
+                recyclerView.z0((int) Math.signum(f), (int) Math.signum(a.y), null);
+            }
+        }
+        this.d = false;
+        View view = this.f;
+        ch9 ch9Var = this.g;
+        if (view != null) {
+            this.b.getClass();
+            if (RecyclerView.U(view) == this.a) {
+                View view2 = this.f;
+                eh9 eh9Var = recyclerView.v0;
+                g(view2, ch9Var);
+                ch9Var.a(recyclerView);
+                h();
+            } else {
+                Log.e("RecyclerView", "Passed over target position while smooth scrolling.");
+                this.f = null;
+            }
+        }
+        if (this.e) {
+            eh9 eh9Var2 = recyclerView.v0;
+            d(i, i2, ch9Var);
+            boolean z = ch9Var.d >= 0;
+            ch9Var.a(recyclerView);
+            if (z && this.e) {
+                this.d = true;
+                recyclerView.s0.a();
+            }
+        }
+    }
+
+    public abstract void d(int i, int i2, ch9 ch9Var);
+
+    public abstract void f();
+
+    public abstract void g(View view, ch9 ch9Var);
+
+    public final void h() {
+        if (this.e) {
+            this.e = false;
+            f();
+            this.b.v0.a = -1;
+            this.f = null;
+            this.a = -1;
+            this.d = false;
+            sg9 sg9Var = this.c;
+            if (sg9Var.e == this) {
+                sg9Var.e = null;
+            }
+            this.c = null;
+            this.b = null;
+        }
+    }
+
+    public void e() {
+    }
 }

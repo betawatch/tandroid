@@ -1,760 +1,499 @@
 // default package
 
-import android.app.NotificationManager;
-import android.app.PendingIntent;
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.media.MediaMetadata;
-import android.net.Uri;
+import android.content.SharedPreferences;
+import android.graphics.Paint;
 import android.os.Bundle;
+import android.os.HandlerThread;
 import android.os.Looper;
-import android.os.Parcel;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.support.v4.media.session.a;
-import android.support.v4.media.session.f;
-import android.text.TextUtils;
+import android.text.SpannableStringBuilder;
 import android.util.Log;
-import com.google.android.gms.cast.CastDevice;
-import com.google.android.gms.cast.MediaInfo;
-import com.google.android.gms.cast.framework.ReconnectionService;
-import com.google.android.gms.cast.framework.media.MediaIntentReceiver;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class cwf {
-    public static final cl6 v = new cl6("MediaSessionManager", null);
-    public final Context a;
-    public final ze1 b;
-    public final ksd c;
-    public final hja d;
-    public final yw7 e;
-    public final ComponentName f;
-    public final ComponentName g;
-    public final mo2 h;
-    public final mo2 i;
-    public final ukf j;
-    public final bi9 k;
-    public final v3e l;
-    public final uqf m;
-    public vi9 n;
-    public CastDevice o;
-    public w37 p;
-    public boolean q;
-    public PlaybackStateCompat.CustomAction r;
-    public PlaybackStateCompat.CustomAction s;
-    public PlaybackStateCompat.CustomAction t;
-    public PlaybackStateCompat.CustomAction u;
+public final class cwf implements yj9, OnSuccessListener {
+    public static cwf e;
+    public int a;
+    public final Object b;
+    public Object c;
+    public Object d;
 
-    public cwf(Context context, ze1 ze1Var, ksd ksdVar) {
-        yw7 yw7Var;
-        this.a = context;
-        this.b = ze1Var;
-        this.c = ksdVar;
-        cl6 cl6Var = we1.l;
-        l7f.e("Must be called from the main thread.");
-        we1 we1Var = we1.n;
-        ukf ukfVar = null;
-        this.d = we1Var != null ? we1Var.b() : null;
-        xe1 xe1Var = ze1Var.f;
-        this.e = xe1Var == null ? null : xe1Var.d;
-        this.m = new uqf(this, (byte) 2);
-        String str = xe1Var == null ? null : xe1Var.b;
-        this.f = !TextUtils.isEmpty(str) ? new ComponentName(context, str) : null;
-        String str2 = xe1Var == null ? null : xe1Var.a;
-        this.g = !TextUtils.isEmpty(str2) ? new ComponentName(context, str2) : null;
-        mo2 mo2Var = new mo2(context);
-        this.h = mo2Var;
-        mo2Var.f = new o1e(this);
-        mo2 mo2Var2 = new mo2(context);
-        this.i = mo2Var2;
-        mo2Var2.f = new tle(this);
-        this.k = new bi9(Looper.getMainLooper(), (byte) 3);
-        cl6 cl6Var2 = ukf.u;
-        xe1 xe1Var2 = ze1Var.f;
-        byte b = 5;
-        if (xe1Var2 != null && (yw7Var = xe1Var2.d) != null) {
-            x8e x8eVar = yw7Var.W;
-            if (x8eVar != null) {
-                ArrayList a = pwf.a(x8eVar);
-                int[] b2 = pwf.b(x8eVar);
-                int size = a == null ? 0 : a.size();
-                if (a == null || a.isEmpty()) {
-                    Log.e(cl6Var2.a, cl6Var2.d(fv7.class.getSimpleName().concat(" doesn't provide any action."), new Object[0]));
-                } else if (a.size() > 5) {
-                    Log.e(cl6Var2.a, cl6Var2.d(fv7.class.getSimpleName().concat(" provides more than 5 actions."), new Object[0]));
-                } else if (b2 == null || (b2.length) == 0) {
-                    Log.e(cl6Var2.a, cl6Var2.d(fv7.class.getSimpleName().concat(" doesn't provide any actions for compact view."), new Object[0]));
-                } else {
-                    for (int i : b2) {
-                        if (i < 0 || i >= size) {
-                            Log.e(cl6Var2.a, cl6Var2.d(fv7.class.getSimpleName().concat("provides a compact view action whose index is out of bounds."), new Object[0]));
-                            break;
-                        }
-                    }
-                }
-            }
-            ukfVar = new ukf(context);
-        }
-        this.j = ukfVar;
-        this.l = new v3e(this, b);
-    }
-
-    public final void a(vi9 vi9Var, CastDevice castDevice) {
-        ComponentName componentName;
-        ze1 ze1Var = this.b;
-        xe1 xe1Var = ze1Var == null ? null : ze1Var.f;
-        if (this.q || ze1Var == null || xe1Var == null || this.e == null || vi9Var == null || castDevice == null || (componentName = this.g) == null) {
-            v.b("skip attaching media session", new Object[0]);
-            return;
-        }
-        this.n = vi9Var;
-        vi9Var.p(this.m);
-        this.o = castDevice;
-        Intent intent = new Intent("android.intent.action.MEDIA_BUTTON");
-        intent.setComponent(componentName);
-        Context context = this.a;
-        PendingIntent broadcast = PendingIntent.getBroadcast(context, 0, intent, 67108864);
-        boolean z = xe1Var.f;
-        byte b = 1;
-        if (z) {
-            w37 w37Var = new w37(context, "CastMediaSession", componentName, broadcast);
-            this.p = w37Var;
-            j(0, null);
-            CastDevice castDevice2 = this.o;
-            if (castDevice2 != null && !TextUtils.isEmpty(castDevice2.d)) {
-                Bundle bundle = new Bundle();
-                String string = context.getResources().getString(R.string.cast_casting_to_device, this.o.d);
-                pt ptVar = MediaMetadataCompat.d;
-                if (ptVar.containsKey("android.media.metadata.ALBUM_ARTIST") && ((Integer) ptVar.get("android.media.metadata.ALBUM_ARTIST")).intValue() != 1) {
-                    hi6.j("The android.media.metadata.ALBUM_ARTIST key cannot be used to put a String");
-                    return;
-                } else {
-                    bundle.putCharSequence("android.media.metadata.ALBUM_ARTIST", string);
-                    w37Var.n0(new MediaMetadataCompat(bundle));
-                }
-            }
-            w37Var.l0(new aq7(this, b), null);
-            w37Var.j0(true);
-            this.c.T(w37Var);
-        }
-        this.q = true;
-        b();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00a1  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d6  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x0103  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x011c  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x00a4  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b() {
-        MediaInfo d;
-        sz6 sz6Var;
-        boolean z;
-        boolean z2;
-        j01 j01Var;
-        Uri uri;
-        fza fzaVar;
-        k07 c;
-        MediaInfo mediaInfo;
-        vi9 vi9Var = this.n;
-        if (vi9Var != null) {
-            int s = vi9Var.s();
-            MediaInfo d2 = vi9Var.d();
-            if (vi9Var.k() && (c = vi9Var.c()) != null && (mediaInfo = c.a) != null) {
-                d2 = mediaInfo;
-            }
-            j(s, d2);
-            if (!vi9Var.h()) {
-                h();
-                i();
-                return;
-            }
-            if (s != 0) {
-                ukf ukfVar = this.j;
-                if (ukfVar != null) {
-                    v.b("Update media notification.", new Object[0]);
-                    CastDevice castDevice = this.o;
-                    vi9 vi9Var2 = this.n;
-                    w37 w37Var = this.p;
-                    if (castDevice != null && vi9Var2 != null && w37Var != null && (d = vi9Var2.d()) != null && (sz6Var = d.d) != null) {
-                        ArrayList arrayList = sz6Var.a;
-                        o67 e = vi9Var2.e();
-                        if (e != null) {
-                            int i = e.G;
-                            if (i == 1 || i == 2 || i == 3) {
-                                z = true;
-                                z2 = z;
-                                boolean z3 = vi9Var2.f() == 2;
-                                int i2 = d.b;
-                                sz6.c(1, "com.google.android.gms.cast.metadata.TITLE");
-                                String string = sz6Var.b.getString("com.google.android.gms.cast.metadata.TITLE");
-                                String str = castDevice.d;
-                                j01 j01Var2 = new j01(z3, i2, string, str, ((j37) w37Var.b).c, z, z2);
-                                boolean z4 = z3;
-                                boolean z5 = z;
-                                boolean z6 = z2;
-                                j01Var = ukfVar.k;
-                                if (j01Var != null || z4 != j01Var.a || i2 != j01Var.b || !ef1.d(string, (String) j01Var.f) || !ef1.d(str, (String) j01Var.g) || z5 != j01Var.c || z6 != j01Var.d) {
-                                    ukfVar.k = j01Var2;
-                                    ukfVar.b();
-                                }
-                                fza fzaVar2 = new fza((arrayList != null || arrayList.isEmpty()) ? null : (o8d) arrayList.get(0));
-                                uri = (Uri) fzaVar2.c;
-                                fzaVar = ukfVar.l;
-                                if (fzaVar != null || !ef1.d(uri, (Uri) fzaVar.c)) {
-                                    mo2 mo2Var = ukfVar.i;
-                                    mo2Var.f = new sgc(ukfVar, fzaVar2, (byte) 18);
-                                    mo2Var.J(uri);
-                                }
-                            } else {
-                                Integer num = (Integer) e.O.get(e.c);
-                                if (num != null) {
-                                    boolean z7 = num.intValue() > 0;
-                                    z = num.intValue() < e.H.size() + (-1);
-                                    z2 = z7;
-                                    if (vi9Var2.f() == 2) {
-                                    }
-                                    int i22 = d.b;
-                                    sz6.c(1, "com.google.android.gms.cast.metadata.TITLE");
-                                    String string2 = sz6Var.b.getString("com.google.android.gms.cast.metadata.TITLE");
-                                    String str2 = castDevice.d;
-                                    j01 j01Var22 = new j01(z3, i22, string2, str2, ((j37) w37Var.b).c, z, z2);
-                                    boolean z42 = z3;
-                                    boolean z52 = z;
-                                    boolean z62 = z2;
-                                    j01Var = ukfVar.k;
-                                    if (j01Var != null) {
-                                    }
-                                    ukfVar.k = j01Var22;
-                                    ukfVar.b();
-                                    fza fzaVar22 = new fza((arrayList != null || arrayList.isEmpty()) ? null : (o8d) arrayList.get(0));
-                                    uri = (Uri) fzaVar22.c;
-                                    fzaVar = ukfVar.l;
-                                    if (fzaVar != null) {
-                                    }
-                                    mo2 mo2Var2 = ukfVar.i;
-                                    mo2Var2.f = new sgc(ukfVar, fzaVar22, (byte) 18);
-                                    mo2Var2.J(uri);
-                                }
-                            }
-                        }
-                        z = false;
-                        z2 = z;
-                        if (vi9Var2.f() == 2) {
-                        }
-                        int i222 = d.b;
-                        sz6.c(1, "com.google.android.gms.cast.metadata.TITLE");
-                        String string22 = sz6Var.b.getString("com.google.android.gms.cast.metadata.TITLE");
-                        String str22 = castDevice.d;
-                        j01 j01Var222 = new j01(z3, i222, string22, str22, ((j37) w37Var.b).c, z, z2);
-                        boolean z422 = z3;
-                        boolean z522 = z;
-                        boolean z622 = z2;
-                        j01Var = ukfVar.k;
-                        if (j01Var != null) {
-                        }
-                        ukfVar.k = j01Var222;
-                        ukfVar.b();
-                        fza fzaVar222 = new fza((arrayList != null || arrayList.isEmpty()) ? null : (o8d) arrayList.get(0));
-                        uri = (Uri) fzaVar222.c;
-                        fzaVar = ukfVar.l;
-                        if (fzaVar != null) {
-                        }
-                        mo2 mo2Var22 = ukfVar.i;
-                        mo2Var22.f = new sgc(ukfVar, fzaVar222, (byte) 18);
-                        mo2Var22.J(uri);
-                    }
-                }
-                if (vi9Var.k()) {
-                    return;
-                }
-                g(true);
-            }
-        }
-    }
-
-    public final long c(String str, int i, Bundle bundle) {
-        long j;
-        int hashCode = str.hashCode();
-        if (hashCode != -945151566) {
-            if (hashCode != -945080078) {
-                if (hashCode == 235550565 && str.equals(MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK)) {
-                    int i2 = 3;
-                    if (i == 3) {
-                        j = 514;
-                    } else {
-                        i2 = i;
-                        j = 512;
-                    }
-                    if (i2 != 2) {
-                        return j;
-                    }
-                    return 516L;
-                }
-            } else if (str.equals(MediaIntentReceiver.ACTION_SKIP_PREV)) {
-                vi9 vi9Var = this.n;
-                if (vi9Var != null && vi9Var.h()) {
-                    o67 e = vi9Var.e();
-                    l7f.h(e);
-                    if ((e.n & 128) != 0 || e.G != 0) {
-                        return 16L;
-                    }
-                    Integer num = (Integer) e.O.get(e.c);
-                    if (num != null && num.intValue() > 0) {
-                        return 16L;
-                    }
-                }
-                bundle.putBoolean("android.media.playback.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS", true);
-                return 0L;
-            }
-        } else if (str.equals(MediaIntentReceiver.ACTION_SKIP_NEXT)) {
-            vi9 vi9Var2 = this.n;
-            if (vi9Var2 != null && vi9Var2.h()) {
-                o67 e2 = vi9Var2.e();
-                l7f.h(e2);
-                if ((e2.n & 64) != 0 || e2.G != 0) {
-                    return 32L;
-                }
-                Integer num2 = (Integer) e2.O.get(e2.c);
-                if (num2 != null && num2.intValue() < e2.H.size() - 1) {
-                    return 32L;
-                }
-            }
-            bundle.putBoolean("android.media.playback.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT", true);
-        }
-        return 0L;
-    }
-
-    public final Uri d(sz6 sz6Var) {
-        xe1 xe1Var = this.b.f;
-        if (xe1Var != null) {
-            xe1Var.b();
-        }
-        ArrayList arrayList = sz6Var.a;
-        o8d o8dVar = (arrayList == null || arrayList.isEmpty()) ? null : (o8d) sz6Var.a.get(0);
-        if (o8dVar == null) {
-            return null;
-        }
-        return o8dVar.b;
-    }
-
-    public final void e(int i, Bitmap bitmap) {
-        MediaMetadata metadata;
-        w37 w37Var = this.p;
-        if (w37Var == null) {
-            return;
-        }
-        if (bitmap == null) {
-            bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
-            bitmap.eraseColor(0);
-        }
-        w37 w37Var2 = this.p;
-        MediaMetadataCompat mediaMetadataCompat = null;
-        if (w37Var2 != null && (metadata = ((a) ((yt4) w37Var2.c).b).a.getMetadata()) != null) {
-            pt ptVar = MediaMetadataCompat.d;
-            Parcel obtain = Parcel.obtain();
-            metadata.writeToParcel(obtain, 0);
-            obtain.setDataPosition(0);
-            MediaMetadataCompat createFromParcel = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
-            obtain.recycle();
-            createFromParcel.b = metadata;
-            mediaMetadataCompat = createFromParcel;
-        }
-        uz6 uz6Var = mediaMetadataCompat == null ? new uz6() : new uz6(mediaMetadataCompat);
-        uz6Var.h(i == 0 ? "android.media.metadata.DISPLAY_ICON" : "android.media.metadata.ALBUM_ART", bitmap);
-        w37Var.n0(new MediaMetadataCompat(uz6Var.a));
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0148  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x011f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void f(f fVar, String str, ev7 ev7Var) {
-        PlaybackStateCompat.CustomAction customAction;
-        PlaybackStateCompat.CustomAction customAction2;
-        PlaybackStateCompat.CustomAction customAction3;
-        int hashCode = str.hashCode();
-        Context context = this.a;
-        PlaybackStateCompat.CustomAction customAction4 = null;
-        yw7 yw7Var = this.e;
-        switch (hashCode) {
-            case -1699820260:
-                if (str.equals(MediaIntentReceiver.ACTION_REWIND)) {
-                    customAction = this.s;
-                    if (customAction == null && yw7Var != null) {
-                        long j = yw7Var.c;
-                        cl6 cl6Var = pwf.a;
-                        int i = yw7Var.S;
-                        if (j == 10000) {
-                            i = yw7Var.T;
-                        } else if (j == 30000) {
-                            i = yw7Var.U;
-                        }
-                        int i2 = yw7Var.E;
-                        if (j == 10000) {
-                            i2 = yw7Var.F;
-                        } else if (j == 30000) {
-                            i2 = yw7Var.G;
-                        }
-                        String string = context.getResources().getString(i);
-                        if (!TextUtils.isEmpty(string)) {
-                            if (i2 == 0) {
-                                hi6.j("You must specify an icon resource id to build a CustomAction");
-                                break;
-                            } else {
-                                customAction2 = new PlaybackStateCompat.CustomAction(MediaIntentReceiver.ACTION_REWIND, string, i2, null);
-                                this.s = customAction2;
-                                customAction4 = customAction2;
-                                if (customAction4 != null) {
-                                    fVar.a(customAction4);
-                                    break;
-                                }
-                            }
-                        } else {
-                            hi6.j("You must specify a name to build a CustomAction");
-                            break;
-                        }
-                    }
-                    customAction4 = customAction;
-                    if (customAction4 != null) {
-                    }
-                }
-                if (ev7Var != null) {
-                    String str2 = ev7Var.c;
-                    int i3 = ev7Var.b;
-                    if (!TextUtils.isEmpty(str)) {
-                        if (!TextUtils.isEmpty(str2)) {
-                            if (i3 == 0) {
-                                hi6.j("You must specify an icon resource id to build a CustomAction");
-                                break;
-                            } else {
-                                customAction4 = new PlaybackStateCompat.CustomAction(str, str2, i3, null);
-                            }
-                        } else {
-                            hi6.j("You must specify a name to build a CustomAction");
-                            break;
-                        }
-                    } else {
-                        hi6.j("You must specify an action to build a CustomAction");
-                        break;
-                    }
-                }
-                if (customAction4 != null) {
-                }
-                break;
-            case -668151673:
-                if (str.equals(MediaIntentReceiver.ACTION_STOP_CASTING)) {
-                    customAction = this.t;
-                    if (customAction == null && yw7Var != null) {
-                        String string2 = context.getResources().getString(yw7Var.V);
-                        int i4 = yw7Var.H;
-                        if (!TextUtils.isEmpty(string2)) {
-                            if (i4 == 0) {
-                                hi6.j("You must specify an icon resource id to build a CustomAction");
-                                break;
-                            } else {
-                                customAction3 = new PlaybackStateCompat.CustomAction(MediaIntentReceiver.ACTION_STOP_CASTING, string2, i4, null);
-                                this.t = customAction3;
-                                customAction4 = customAction3;
-                                if (customAction4 != null) {
-                                }
-                            }
-                        } else {
-                            hi6.j("You must specify a name to build a CustomAction");
-                            break;
-                        }
-                    }
-                    customAction4 = customAction;
-                    if (customAction4 != null) {
-                    }
-                }
-                if (ev7Var != null) {
-                }
-                if (customAction4 != null) {
-                }
-                break;
-            case -124479363:
-                if (str.equals(MediaIntentReceiver.ACTION_DISCONNECT)) {
-                    customAction = this.u;
-                    if (customAction == null && yw7Var != null) {
-                        String string3 = context.getResources().getString(yw7Var.V);
-                        int i5 = yw7Var.H;
-                        if (!TextUtils.isEmpty(string3)) {
-                            if (i5 == 0) {
-                                hi6.j("You must specify an icon resource id to build a CustomAction");
-                                break;
-                            } else {
-                                customAction3 = new PlaybackStateCompat.CustomAction(MediaIntentReceiver.ACTION_DISCONNECT, string3, i5, null);
-                                this.u = customAction3;
-                                customAction4 = customAction3;
-                                if (customAction4 != null) {
-                                }
-                            }
-                        } else {
-                            hi6.j("You must specify a name to build a CustomAction");
-                            break;
-                        }
-                    }
-                    customAction4 = customAction;
-                    if (customAction4 != null) {
-                    }
-                }
-                if (ev7Var != null) {
-                }
-                if (customAction4 != null) {
-                }
-                break;
-            case 1362116196:
-                if (str.equals(MediaIntentReceiver.ACTION_FORWARD)) {
-                    customAction = this.r;
-                    if (customAction == null && yw7Var != null) {
-                        long j2 = yw7Var.c;
-                        cl6 cl6Var2 = pwf.a;
-                        int i6 = yw7Var.P;
-                        if (j2 == 10000) {
-                            i6 = yw7Var.Q;
-                        } else if (j2 == 30000) {
-                            i6 = yw7Var.R;
-                        }
-                        int i7 = yw7Var.w;
-                        if (j2 == 10000) {
-                            i7 = yw7Var.x;
-                        } else if (j2 == 30000) {
-                            i7 = yw7Var.y;
-                        }
-                        String string4 = context.getResources().getString(i6);
-                        if (!TextUtils.isEmpty(string4)) {
-                            if (i7 == 0) {
-                                hi6.j("You must specify an icon resource id to build a CustomAction");
-                                break;
-                            } else {
-                                customAction2 = new PlaybackStateCompat.CustomAction(MediaIntentReceiver.ACTION_FORWARD, string4, i7, null);
-                                this.r = customAction2;
-                                customAction4 = customAction2;
-                                if (customAction4 != null) {
-                                }
-                            }
-                        } else {
-                            hi6.j("You must specify a name to build a CustomAction");
-                            break;
-                        }
-                    }
-                    customAction4 = customAction;
-                    if (customAction4 != null) {
-                    }
-                }
-                if (ev7Var != null) {
-                }
-                if (customAction4 != null) {
-                }
+    public cwf(byte b) {
+        switch (b) {
+            case 3:
+                io ioVar = new io(true, true, true);
+                this.d = ioVar;
+                Paint paint = new Paint(1);
+                ioVar.w(bm.M(13.0f));
+                ioVar.u(-1);
+                ioVar.x(bm.o());
+                paint.setColor(hp2.o(-16777216, 58));
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                this.b = spannableStringBuilder;
+                spannableStringBuilder.append((CharSequence) " ").setSpan(new ii3(bm.M(1.0f)), 0, 1, 0);
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+                this.c = spannableStringBuilder2;
+                spannableStringBuilder2.append((CharSequence) " ").setSpan(new ii3(bm.M(1.0f)), 0, 1, 0);
                 break;
             default:
-                if (ev7Var != null) {
-                }
-                if (customAction4 != null) {
-                }
+                this.b = new Object();
+                this.c = null;
+                this.d = null;
+                this.a = 0;
                 break;
         }
     }
 
-    public final void g(boolean z) {
-        if (this.b.h) {
-            bi9 bi9Var = this.k;
-            v3e v3eVar = this.l;
-            if (v3eVar != null) {
-                bi9Var.removeCallbacks(v3eVar);
-            }
-            Context context = this.a;
-            Intent intent = new Intent(context, (Class<?>) ReconnectionService.class);
-            intent.setPackage(context.getPackageName());
-            try {
-                context.startService(intent);
-            } catch (IllegalStateException unused) {
-                if (z) {
-                    bi9Var.postDelayed(v3eVar, 1000L);
-                }
+    public static synchronized cwf t(Context context) {
+        cwf cwfVar;
+        synchronized (cwf.class) {
+            cwfVar = e;
+            if (cwfVar == null) {
+                cwfVar = new cwf(context, Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1, new uy7("MessengerIpcClient"))));
+                e = cwfVar;
             }
         }
+        return cwfVar;
     }
 
-    public final void h() {
-        ukf ukfVar = this.j;
-        if (ukfVar != null) {
-            v.b("Stopping media notification.", new Object[0]);
-            mo2 mo2Var = ukfVar.i;
-            mo2Var.K();
-            mo2Var.f = null;
-            NotificationManager notificationManager = ukfVar.b;
-            if (notificationManager != null) {
-                notificationManager.cancel("castMediaNotification", 1);
+    public final cwf a(rha rhaVar) {
+        byte b;
+        rhaVar.getClass();
+        f36 f36Var = (f36) this.b;
+        oed b2 = tef.b(f36Var, rhaVar);
+        ncc nccVar = (ncc) this.d;
+        kq kqVar = (kq) nccVar.c;
+        int i = kqVar.b + 1;
+        kqVar.b = i;
+        Object[] objArr = (Object[]) kqVar.c;
+        if (i == objArr.length) {
+            int i2 = i << 1;
+            kqVar.c = Arrays.copyOf(objArr, i2);
+            kqVar.d = Arrays.copyOf((int[]) kqVar.d, i2);
+        }
+        ((Object[]) kqVar.c)[i] = rhaVar;
+        nccVar.h(b2.a);
+        String str = (String) nccVar.f;
+        int i3 = nccVar.b;
+        while (true) {
+            int r = nccVar.r(i3);
+            b = 10;
+            if (r == -1) {
+                nccVar.b = r;
+                break;
             }
+            char charAt = str.charAt(r);
+            if (charAt != '\t' && charAt != '\n' && charAt != '\r' && charAt != ' ') {
+                nccVar.b = r;
+                b = b1e.a(charAt);
+                break;
+            }
+            i3 = r + 1;
         }
+        if (b != 4) {
+            int ordinal = b2.ordinal();
+            return (ordinal == 1 || ordinal == 2 || ordinal == 3) ? new cwf(f36Var, b2, nccVar, rhaVar) : ((oed) this.c) == b2 ? this : new cwf(f36Var, b2, nccVar, rhaVar);
+        }
+        ncc.m(nccVar, "Unexpected leading comma", 0, 6);
+        throw null;
     }
 
-    public final void i() {
-        if (this.b.h) {
-            this.k.removeCallbacks(this.l);
-            Context context = this.a;
-            Intent intent = new Intent(context, (Class<?>) ReconnectionService.class);
-            intent.setPackage(context.getPackageName());
-            context.stopService(intent);
-        }
-    }
-
-    public final void j(int i, MediaInfo mediaInfo) {
-        PlaybackStateCompat b;
-        w37 w37Var;
-        sz6 sz6Var;
-        MediaMetadataCompat mediaMetadataCompat;
-        Bitmap bitmap;
-        MediaMetadata metadata;
-        PendingIntent activity;
-        int i2;
-        w37 w37Var2 = this.p;
-        if (w37Var2 != null) {
-            j37 j37Var = (j37) w37Var2.b;
-            Bundle bundle = new Bundle();
-            f fVar = new f();
-            vi9 vi9Var = this.n;
-            yw7 yw7Var = this.e;
-            if (vi9Var == null || this.j == null) {
-                b = fVar.b();
-            } else {
-                fVar.c(i, (vi9Var.s() == 0 || vi9Var.j()) ? 0L : vi9Var.a(), 1.0f);
-                if (i == 0) {
-                    b = fVar.b();
+    public final int b(rha rhaVar) {
+        f36 f36Var = (f36) this.b;
+        ncc nccVar = (ncc) this.d;
+        rhaVar.getClass();
+        oed oedVar = (oed) this.c;
+        int ordinal = oedVar.ordinal();
+        boolean z = false;
+        byte b = 2;
+        int i = -1;
+        if (ordinal == 0) {
+            boolean u = nccVar.u();
+            if (nccVar.e()) {
+                String g = nccVar.g();
+                nccVar.h(':');
+                rhaVar.getClass();
+                g.getClass();
+                jqd.a(f36Var, rhaVar);
+                int d = rhaVar.d(g);
+                if (d != -3) {
+                    i = d;
                 } else {
-                    x8e x8eVar = yw7Var != null ? yw7Var.W : null;
-                    vi9 vi9Var2 = this.n;
-                    long j = (vi9Var2 == null || vi9Var2.j() || this.n.n()) ? 0L : 256L;
-                    if (x8eVar != null) {
-                        ArrayList a = pwf.a(x8eVar);
-                        if (a != null) {
-                            int size = a.size();
-                            int i3 = 0;
-                            while (i3 < size) {
-                                Object obj = a.get(i3);
-                                i3++;
-                                ArrayList arrayList = a;
-                                ev7 ev7Var = (ev7) obj;
-                                int i4 = size;
-                                String str = ev7Var.a;
-                                if (TextUtils.equals(str, MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK) || TextUtils.equals(str, MediaIntentReceiver.ACTION_SKIP_PREV) || TextUtils.equals(str, MediaIntentReceiver.ACTION_SKIP_NEXT)) {
-                                    j |= c(str, i, bundle);
-                                } else {
-                                    f(fVar, str, ev7Var);
-                                }
-                                size = i4;
-                                a = arrayList;
-                            }
-                        }
-                    } else if (yw7Var != null) {
-                        ArrayList arrayList2 = yw7Var.a;
-                        int size2 = arrayList2.size();
-                        int i5 = 0;
-                        while (i5 < size2) {
-                            Object obj2 = arrayList2.get(i5);
-                            i5++;
-                            ArrayList arrayList3 = arrayList2;
-                            String str2 = (String) obj2;
-                            if (TextUtils.equals(str2, MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK) || TextUtils.equals(str2, MediaIntentReceiver.ACTION_SKIP_PREV) || TextUtils.equals(str2, MediaIntentReceiver.ACTION_SKIP_NEXT)) {
-                                i2 = size2;
-                                j |= c(str2, i, bundle);
-                            } else {
-                                i2 = size2;
-                                f(fVar, str2, null);
-                            }
-                            size2 = i2;
-                            arrayList2 = arrayList3;
-                        }
+                    ekd ekdVar = f36Var.c;
+                    j53 j53Var = new j53(rhaVar, f36Var, b);
+                    ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) ekdVar.a;
+                    Map map = (Map) concurrentHashMap.get(rhaVar);
+                    cm5 cm5Var = jqd.a;
+                    Object obj = map != null ? map.get(cm5Var) : null;
+                    if (obj == null) {
+                        obj = null;
                     }
-                    fVar.e = j;
-                    b = fVar.b();
+                    if (obj == null) {
+                        obj = j53Var.invoke();
+                        Object obj2 = concurrentHashMap.get(rhaVar);
+                        if (obj2 == null) {
+                            obj2 = new ConcurrentHashMap(2);
+                            concurrentHashMap.put(rhaVar, obj2);
+                        }
+                        ((Map) obj2).put(cm5Var, obj);
+                    }
+                    Integer num = (Integer) ((Map) obj).get(g);
+                    i = num != null ? num.intValue() : -3;
                 }
-            }
-            w37Var2.o0(b);
-            if (yw7Var != null && yw7Var.X) {
-                bundle.putBoolean("android.media.playback.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS", true);
-            }
-            if (yw7Var != null && yw7Var.Y) {
-                bundle.putBoolean("android.media.playback.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT", true);
-            }
-            if (bundle.containsKey("android.media.playback.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS") || bundle.containsKey("android.media.playback.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT")) {
-                j37Var.a.setExtras(bundle);
-            }
-            if (i == 0) {
-                w37Var2.n0(new MediaMetadataCompat(new Bundle()));
-                return;
-            }
-            if (this.n != null) {
-                ComponentName componentName = this.f;
-                if (componentName == null) {
-                    activity = null;
-                } else {
-                    Intent intent = new Intent();
-                    intent.setComponent(componentName);
-                    activity = PendingIntent.getActivity(this.a, 0, intent, 201326592);
+                if (i == -3) {
+                    String obj3 = ((String) nccVar.f).subSequence(0, nccVar.b).toString();
+                    obj3.getClass();
+                    nccVar.l(obj3.lastIndexOf(g, obj3.length() - 1), "Encountered an unknown key '" + g + '\'', "Use 'ignoreUnknownKeys = true' in 'Json {}' builder to ignore unknown keys.");
+                    throw null;
                 }
-                if (activity != null) {
-                    j37Var.a.setSessionActivity(activity);
+            } else if (u) {
+                a2f.a(nccVar, "object");
+                throw null;
+            }
+        } else if (ordinal != 2) {
+            boolean u2 = nccVar.u();
+            if (nccVar.e()) {
+                int i2 = this.a;
+                if (i2 != -1 && !u2) {
+                    ncc.m(nccVar, "Expected end of the array or comma", 0, 6);
+                    throw null;
                 }
+                i = i2 + 1;
+                this.a = i;
+            } else if (u2) {
+                a2f.a(nccVar, "array");
+                throw null;
             }
-            vi9 vi9Var3 = this.n;
-            if (vi9Var3 == null || (w37Var = this.p) == null || mediaInfo == null || (sz6Var = mediaInfo.d) == null) {
-                return;
+        } else {
+            int i3 = this.a;
+            boolean z2 = i3 % 2 != 0;
+            if (!z2) {
+                nccVar.h(':');
+            } else if (i3 != -1) {
+                z = nccVar.u();
             }
-            Bundle bundle2 = sz6Var.b;
-            long j2 = vi9Var3.j() ? 0L : mediaInfo.e;
-            sz6.c(1, "com.google.android.gms.cast.metadata.TITLE");
-            String string = bundle2.getString("com.google.android.gms.cast.metadata.TITLE");
-            sz6.c(1, "com.google.android.gms.cast.metadata.SUBTITLE");
-            String string2 = bundle2.getString("com.google.android.gms.cast.metadata.SUBTITLE");
-            w37 w37Var3 = this.p;
-            if (w37Var3 == null || (metadata = ((a) ((yt4) w37Var3.c).b).a.getMetadata()) == null) {
-                mediaMetadataCompat = null;
-            } else {
-                pt ptVar = MediaMetadataCompat.d;
-                Parcel obtain = Parcel.obtain();
-                metadata.writeToParcel(obtain, 0);
-                obtain.setDataPosition(0);
-                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
-                obtain.recycle();
-                mediaMetadataCompat.b = metadata;
-            }
-            uz6 uz6Var = mediaMetadataCompat == null ? new uz6() : new uz6(mediaMetadataCompat);
-            uz6Var.i(j2);
-            if (string != null) {
-                uz6Var.j("android.media.metadata.TITLE", string);
-                uz6Var.j("android.media.metadata.DISPLAY_TITLE", string);
-            }
-            if (string2 != null) {
-                uz6Var.j("android.media.metadata.DISPLAY_SUBTITLE", string2);
-            }
-            w37Var.n0(new MediaMetadataCompat(uz6Var.a));
-            Uri d = d(sz6Var);
-            if (d != null) {
-                this.h.J(d);
-                bitmap = null;
-            } else {
-                bitmap = null;
-                e(0, null);
-            }
-            Uri d2 = d(sz6Var);
-            if (d2 != null) {
-                this.i.J(d2);
-            } else {
-                e(3, bitmap);
+            if (nccVar.e()) {
+                if (z2) {
+                    int i4 = this.a;
+                    int i5 = nccVar.b;
+                    if (i4 == -1) {
+                        if (z) {
+                            ncc.m(nccVar, "Unexpected leading comma", i5, 4);
+                            throw null;
+                        }
+                    } else if (!z) {
+                        ncc.m(nccVar, "Expected comma after the key-value pair", i5, 4);
+                        throw null;
+                    }
+                }
+                i = this.a + 1;
+                this.a = i;
+            } else if (z) {
+                a2f.a(nccVar, "object");
+                throw null;
             }
         }
+        if (oedVar != oed.e) {
+            kq kqVar = (kq) nccVar.c;
+            ((int[]) kqVar.d)[kqVar.b] = i;
+        }
+        return i;
+    }
+
+    public final int c() {
+        ncc nccVar = (ncc) this.d;
+        long i = nccVar.i();
+        int i2 = (int) i;
+        if (i == i2) {
+            return i2;
+        }
+        ncc.m(nccVar, "Failed to parse int for input '" + i + '\'', 0, 6);
+        throw null;
+    }
+
+    @Override // yj9
+    public final void d(zj9 zj9Var) {
+        q();
+    }
+
+    @Override // yj9
+    public final void e() {
+        q();
+    }
+
+    public final int f(rha rhaVar, int i) {
+        rhaVar.getClass();
+        return c();
+    }
+
+    public final long g() {
+        return ((ncc) this.d).i();
+    }
+
+    public final long h(rha rhaVar, int i) {
+        rhaVar.getClass();
+        return g();
+    }
+
+    public final boolean i() {
+        boolean z;
+        ncc nccVar = (ncc) this.d;
+        int r = nccVar.r(nccVar.t());
+        String str = (String) nccVar.f;
+        int length = str.length() - r;
+        if (length >= 4 && r != -1) {
+            int i = 0;
+            while (true) {
+                if (i < 4) {
+                    if ("null".charAt(i) != str.charAt(r + i)) {
+                        break;
+                    }
+                    i++;
+                } else if (length <= 4 || b1e.a(str.charAt(r + 4)) != 0) {
+                    nccVar.b = r + 4;
+                    z = true;
+                }
+            }
+        }
+        z = false;
+        return !z;
+    }
+
+    public final Object j(rha rhaVar, int i, w36 w36Var, Object obj) {
+        rhaVar.getClass();
+        w36Var.getClass();
+        if (w36Var.d().c() || i()) {
+            return l(w36Var);
+        }
+        return null;
+    }
+
+    public final Object k(rha rhaVar, int i, w36 w36Var, Object obj) {
+        kq kqVar = (kq) ((ncc) this.d).c;
+        rhaVar.getClass();
+        w36Var.getClass();
+        boolean z = ((oed) this.c) == oed.e && (i & 1) == 0;
+        if (z) {
+            int[] iArr = (int[]) kqVar.d;
+            int i2 = kqVar.b;
+            if (iArr[i2] == -2) {
+                ((Object[]) kqVar.c)[i2] = kn7.c;
+            }
+        }
+        Object l = l(w36Var);
+        if (z) {
+            int[] iArr2 = (int[]) kqVar.d;
+            int i3 = kqVar.b;
+            if (iArr2[i3] != -2) {
+                int i4 = i3 + 1;
+                kqVar.b = i4;
+                Object[] objArr = (Object[]) kqVar.c;
+                if (i4 == objArr.length) {
+                    int i5 = i4 << 1;
+                    kqVar.c = Arrays.copyOf(objArr, i5);
+                    iArr2 = Arrays.copyOf((int[]) kqVar.d, i5);
+                    kqVar.d = iArr2;
+                }
+            }
+            Object[] objArr2 = (Object[]) kqVar.c;
+            int i6 = kqVar.b;
+            objArr2[i6] = l;
+            iArr2[i6] = -2;
+        }
+        return l;
+    }
+
+    public final Object l(w36 w36Var) {
+        w36Var.getClass();
+        try {
+            return w36Var.c(this);
+        } catch (bn7 e2) {
+            String message = e2.getMessage();
+            message.getClass();
+            if (knb.f(0, 2, message, "at path") >= 0) {
+                throw e2;
+            }
+            throw new bn7(e2.a, e2.getMessage() + " at path: " + ((kq) ((ncc) this.d).c).m(), e2);
+        }
+    }
+
+    public final String m() {
+        return ((ncc) this.d).j();
+    }
+
+    public final String n(rha rhaVar, int i) {
+        rhaVar.getClass();
+        return m();
+    }
+
+    public final void o(rha rhaVar) {
+        ncc nccVar = (ncc) this.d;
+        rhaVar.getClass();
+        if (nccVar.u()) {
+            a2f.a(nccVar, "");
+            throw null;
+        }
+        nccVar.h(((oed) this.c).b);
+        kq kqVar = (kq) nccVar.c;
+        int i = kqVar.b;
+        int[] iArr = (int[]) kqVar.d;
+        if (iArr[i] == -2) {
+            iArr[i] = -1;
+            i--;
+            kqVar.b = i;
+        }
+        if (i != -1) {
+            kqVar.b = i - 1;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0068  */
+    /* JADX WARN: Removed duplicated region for block: B:13:? A[RETURN, SYNTHETIC] */
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onSuccess(Object obj) {
+        bme bmeVar = (bme) this.b;
+        String str = (String) this.c;
+        int i = this.a;
+        SharedPreferences sharedPreferences = (SharedPreferences) this.d;
+        Bundle bundle = (Bundle) obj;
+        jja jjaVar = bmeVar.a;
+        n7f.h(jjaVar);
+        utd utdVar = bmeVar.b;
+        if (i != 3) {
+            if (i == 2) {
+                i = 2;
+            }
+            if (i != 1 || i == 2) {
+                y7f y7fVar = new y7f(sharedPreferences, bmeVar, bmeVar.c, bundle, str);
+                jjaVar.a(new ejd((Object) y7fVar, (byte) 9));
+                if (utdVar == null) {
+                    s2f s2fVar = new s2f(y7fVar, (byte) 0);
+                    utd.i.b("register callback = %s", s2fVar);
+                    n7f.e("Must be called from the main thread.");
+                    utdVar.b.add(s2fVar);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        mo2 mo2Var = new mo2(bmeVar, bmeVar.c, str);
+        jjaVar.a(new zid(mo2Var, (byte) 11));
+        if (utdVar != null) {
+            s2f s2fVar2 = new s2f(mo2Var, (byte) 1);
+            utd.i.b("register callback = %s", s2fVar2);
+            n7f.e("Must be called from the main thread.");
+            utdVar.b.add(s2fVar2);
+        }
+        if (i != 1) {
+        }
+        y7f y7fVar2 = new y7f(sharedPreferences, bmeVar, bmeVar.c, bundle, str);
+        jjaVar.a(new ejd((Object) y7fVar2, (byte) 9));
+        if (utdVar == null) {
+        }
+    }
+
+    public final Looper p() {
+        Looper looper;
+        synchronized (this.b) {
+            looper = (Looper) this.c;
+            if (looper == null) {
+                o7f.p(this.a == 0 && ((HandlerThread) this.d) == null);
+                HandlerThread handlerThread = new HandlerThread("ExoPlayer:Playback", -16);
+                this.d = handlerThread;
+                handlerThread.start();
+                looper = ((HandlerThread) this.d).getLooper();
+                this.c = looper;
+            }
+            this.a++;
+        }
+        return looper;
+    }
+
+    public final void q() {
+        float[] fArr = (float[]) this.b;
+        Arrays.fill(fArr, 0.0f);
+        Iterator it = ((zj9) this.d).iterator();
+        while (it.hasNext()) {
+            rd6 rd6Var = (rd6) it.next();
+            fArr[((Integer) rd6Var.a).intValue()] = rd6Var.c();
+        }
+        ((on1) this.c).run();
+    }
+
+    public final void r() {
+        HandlerThread handlerThread;
+        synchronized (this.b) {
+            o7f.p(this.a > 0);
+            int i = this.a - 1;
+            this.a = i;
+            if (i == 0 && (handlerThread = (HandlerThread) this.d) != null) {
+                handlerThread.quit();
+                this.d = null;
+                this.c = null;
+            }
+        }
+    }
+
+    public final void s(int i, boolean z, boolean z2) {
+        int numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(this.a);
+        int b = n4e.b(this.a, 1 << i, z);
+        this.a = b;
+        int numberOfLeadingZeros2 = 31 - Integer.numberOfLeadingZeros(b);
+        if (numberOfLeadingZeros != numberOfLeadingZeros2) {
+            ((zj9) this.d).h(Integer.valueOf(numberOfLeadingZeros2), z2);
+        }
+    }
+
+    public final synchronized Task u(yqf yqfVar) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            Log.d("MessengerIpcClient", "Queueing ".concat(yqfVar.toString()));
+        }
+        if (!((fnf) this.d).a(yqfVar)) {
+            fnf fnfVar = new fnf(this);
+            this.d = fnfVar;
+            fnfVar.a(yqfVar);
+        }
+        return yqfVar.b.getTask();
+    }
+
+    public cwf(Context context, ScheduledExecutorService scheduledExecutorService) {
+        this.d = new fnf(this);
+        this.a = 1;
+        this.c = scheduledExecutorService;
+        this.b = context.getApplicationContext();
+    }
+
+    public cwf(on1 on1Var) {
+        this.b = new float[32];
+        this.a = 1;
+        this.d = new zj9(this, vo.a, 240L);
+        this.c = on1Var;
+    }
+
+    public cwf(f36 f36Var, oed oedVar, ncc nccVar, rha rhaVar) {
+        rhaVar.getClass();
+        this.b = f36Var;
+        this.c = oedVar;
+        this.d = nccVar;
+        this.a = -1;
+    }
+
+    public /* synthetic */ cwf(bme bmeVar, String str, int i, SharedPreferences sharedPreferences) {
+        this.b = bmeVar;
+        this.c = str;
+        this.a = i;
+        this.d = sharedPreferences;
     }
 }

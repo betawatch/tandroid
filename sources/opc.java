@@ -1,65 +1,48 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class opc extends o3 {
-    public static final /* synthetic */ yl4 h;
-    public static final /* synthetic */ yl4 n;
-    public static final /* synthetic */ yl4 r;
-    public int e;
-    public int[] f;
+public final class opc extends c4 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public static final el6 d = new el6("VideoInfo", null);
+    public static final Parcelable.Creator<opc> CREATOR = new m5e((byte) 9);
 
-    static {
-        sb4 sb4Var = new sb4(opc.class, "VideoMediaHeaderBox.java");
-        h = sb4Var.e(sb4Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
-        n = sb4Var.e(sb4Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
-        r = sb4Var.e(sb4Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
-        sb4Var.e(sb4Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
-        sb4Var.e(sb4Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
+    public opc(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = i1f.f(byteBuffer);
-        this.f = new int[3];
-        for (int i = 0; i < 3; i++) {
-            this.f[i] = i1f.f(byteBuffer);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        j1f.d(this.e, byteBuffer);
-        for (int i : this.f) {
-            j1f.d(i, byteBuffer);
+        if (!(obj instanceof opc)) {
+            return false;
         }
+        opc opcVar = (opc) obj;
+        return this.b == opcVar.b && this.a == opcVar.a && this.c == opcVar.c;
     }
 
-    @Override // z1
-    public final long getContentSize() {
-        return 12L;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Integer.valueOf(this.c)});
     }
 
-    public final String toString() {
-        aia b = sb4.b(r, this, this);
-        cl9.a().getClass();
-        cl9.b(b);
-        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
-        ds1.s(sb4.b(h, this, this));
-        sb.append(this.e);
-        sb.append(";opcolor0=");
-        yl4 yl4Var = n;
-        ds1.s(sb4.b(yl4Var, this, this));
-        sb.append(this.f[0]);
-        sb.append(";opcolor1=");
-        ds1.s(sb4.b(yl4Var, this, this));
-        sb.append(this.f[1]);
-        sb.append(";opcolor2=");
-        ds1.s(sb4.b(yl4Var, this, this));
-        return qs9.k(sb, this.f[2], "]");
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q9f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        q9f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        q9f.s(parcel, r);
     }
 }

@@ -6,20 +6,20 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_feed;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class qc4 extends hic {
+public final class qc4 extends jic {
     public static final /* synthetic */ int b = 0;
 
     static {
-        hic.h(new qc4());
+        jic.h(new qc4());
     }
 
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+    @Override // jic
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
         Drawable drawable;
         sc4 sc4Var = (sc4) view;
-        rc4 rc4Var = (rc4) iicVar.H;
+        rc4 rc4Var = (rc4) kicVar.H;
         int i = sc4.S;
         ArrayList arrayList = sc4Var.d;
         ArrayList arrayList2 = sc4Var.R;
@@ -77,7 +77,7 @@ public final class qc4 extends hic {
                 qd4Var2.setCompoundDrawablePadding(bm.M(5.0f));
             }
             qd4Var2.a(rc4Var.b.contains(Integer.valueOf(interestCategory.id)), false);
-            t9f.a(qd4Var2);
+            v9f.a(qd4Var2);
             qd4Var2.setContentDescription(interestCategory.title);
             qd4Var2.setOnClickListener(new eh3(rc4Var, interestCategory, (byte) 11));
             arrayList.add(qd4Var2);
@@ -85,26 +85,26 @@ public final class qc4 extends hic {
         }
     }
 
-    @Override // hic
-    public final boolean c(iic iicVar, iic iicVar2) {
-        rc4 rc4Var = (rc4) iicVar.H;
-        rc4 rc4Var2 = (rc4) iicVar2.H;
+    @Override // jic
+    public final boolean c(kic kicVar, kic kicVar2) {
+        rc4 rc4Var = (rc4) kicVar.H;
+        rc4 rc4Var2 = (rc4) kicVar2.H;
         return rc4Var.a.equals(rc4Var2.a) && rc4Var.b.equals(rc4Var2.b);
     }
 
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        sc4 sc4Var = new sc4(i, aybVar, context);
-        sc4Var.c.setText(ii6.M0(2131747945, null));
+    @Override // jic
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        sc4 sc4Var = new sc4(i, cybVar, context);
+        sc4Var.c.setText(ki6.M0(2131747945, null));
         return sc4Var;
     }
 
-    @Override // hic
-    public final boolean e(iic iicVar, iic iicVar2) {
+    @Override // jic
+    public final boolean e(kic kicVar, kic kicVar2) {
         return true;
     }
 
-    @Override // hic
+    @Override // jic
     public final boolean f() {
         return false;
     }

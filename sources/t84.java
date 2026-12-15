@@ -7,7 +7,7 @@ import java.io.Serializable;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class t84 {
     public final int a;
@@ -369,7 +369,7 @@ public final class t84 {
         StringBuilder sb = new StringBuilder("(");
         sb.append(x84.E[this.a]);
         sb.append(", data length:");
-        return qs9.k(sb, this.d.length, ")");
+        return ss9.k(sb, this.d.length, ")");
     }
 
     public t84(int i, int i2, byte[] bArr) {

@@ -5,7 +5,7 @@ import android.app.job.JobService;
 import android.util.Base64;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class JobInfoSchedulerService extends JobService {
     public static final /* synthetic */ int a = 0;
@@ -16,15 +16,15 @@ public class JobInfoSchedulerService extends JobService {
         String string2 = jobParameters.getExtras().getString("extras");
         int i = jobParameters.getExtras().getInt("priority");
         int i2 = jobParameters.getExtras().getInt("attemptNumber");
-        rfc.b(getApplicationContext());
-        w37 a2 = cc0.a();
+        tfc.b(getApplicationContext());
+        y37 a2 = cc0.a();
         a2.k0(string);
-        a2.d = ov8.b(i);
+        a2.d = qv8.b(i);
         if (string2 != null) {
             a2.c = Base64.decode(string2, 0);
         }
-        kb0 kb0Var = rfc.a().d;
-        ((Executor) kb0Var.e).execute(new qla((Object) kb0Var, (Object) a2.r(), i2, (Object) new sj5(this, jobParameters, (byte) 17), (byte) 18));
+        kb0 kb0Var = tfc.a().d;
+        ((Executor) kb0Var.e).execute(new sla((Object) kb0Var, (Object) a2.r(), i2, (Object) new uj5(this, jobParameters, (byte) 17), (byte) 18));
         return true;
     }
 

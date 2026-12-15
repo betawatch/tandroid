@@ -1,64 +1,98 @@
 // default package
 
-import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.math.RoundingMode;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class j8a extends h8a {
-    public final cn9 j;
-    public final cn9 k;
-    public final long l;
+public abstract class j8a extends o8a {
+    public final long d;
+    public final long e;
+    public final ArrayList f;
+    public final long g;
+    public final long h;
+    public final long i;
 
-    public j8a(qb9 qb9Var, long j, long j2, long j3, long j4, long j5, ArrayList arrayList, long j6, cn9 cn9Var, cn9 cn9Var2, long j7, long j8) {
-        super(qb9Var, j, j2, j3, j5, arrayList, j6, j7, j8);
-        this.j = cn9Var;
-        this.k = cn9Var2;
-        this.l = j4;
+    public j8a(sb9 sb9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
+        super(sb9Var, j, j2);
+        this.d = j3;
+        this.e = j4;
+        this.f = arrayList;
+        this.i = j5;
+        this.g = j6;
+        this.h = j7;
     }
 
-    @Override // m8a
-    public final m8a a() {
-        return new j8a(this.a, this.b, 0L, this.d, this.l, this.e, this.f, this.i, this.j, this.k, this.g, this.h);
+    public final long c(long j, long j2) {
+        long e = e(j);
+        return e != -1 ? e : (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
     }
 
-    @Override // m8a
-    public final qb9 b(wk9 wk9Var) {
-        cn9 cn9Var = this.j;
-        if (cn9Var == null) {
-            return this.a;
+    public final long d(long j, long j2) {
+        long e = e(j);
+        long j3 = this.d;
+        if (e == -1) {
+            long j4 = this.g;
+            if (j4 != -9223372036854775807L) {
+                return Math.max(j3, g((j2 - this.h) - j4, j));
+            }
         }
-        is4 is4Var = wk9Var.a;
-        return new qb9(0L, -1L, cn9Var.j(is4Var.k, 0L, 0L, is4Var.a));
+        return j3;
     }
 
-    @Override // h8a
-    public final long e(long j) {
-        if (this.f != null) {
-            return r0.size();
+    public abstract long e(long j);
+
+    public final long f(long j, long j2) {
+        long j3 = this.b;
+        long j4 = this.d;
+        ArrayList arrayList = this.f;
+        if (arrayList != null) {
+            return (((m8a) arrayList.get((int) (j - j4))).b * 1000000) / j3;
         }
-        long j2 = this.l;
-        if (j2 != -1) {
-            return (j2 - this.d) + 1;
-        }
-        if (j == -9223372036854775807L) {
-            return -1L;
-        }
-        BigInteger multiply = BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.b));
-        BigInteger multiply2 = BigInteger.valueOf(this.e).multiply(BigInteger.valueOf(1000000L));
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        int i = dj0.a;
-        return new BigDecimal(multiply).divide(new BigDecimal(multiply2), 0, roundingMode).toBigIntegerExact().longValue();
+        long e = e(j2);
+        return (e == -1 || j != (j4 + e) - 1) ? (this.e * 1000000) / j3 : j2 - h(j);
     }
 
-    @Override // h8a
-    public final qb9 i(uk9 uk9Var, long j) {
+    public final long g(long j, long j2) {
+        long e = e(j2);
+        long j3 = this.d;
+        if (e != 0) {
+            if (this.f != null) {
+                long j4 = (e + j3) - 1;
+                long j5 = j3;
+                while (j5 <= j4) {
+                    long j6 = ((j4 - j5) / 2) + j5;
+                    long h = h(j6);
+                    if (h < j) {
+                        j5 = j6 + 1;
+                    } else {
+                        if (h <= j) {
+                            return j6;
+                        }
+                        j4 = j6 - 1;
+                    }
+                }
+                return j5 == j3 ? j5 : j4;
+            }
+            long j7 = (j / ((this.e * 1000000) / this.b)) + j3;
+            if (j7 >= j3) {
+                return e == -1 ? j7 : Math.min(j7, (j3 + e) - 1);
+            }
+        }
+        return j3;
+    }
+
+    public final long h(long j) {
         ArrayList arrayList = this.f;
         long j2 = j - this.d;
-        long j3 = arrayList != null ? ((k8a) arrayList.get((int) j2)).a : j2 * this.e;
-        is4 is4Var = uk9Var.a;
-        return new qb9(0L, -1L, this.k.j(is4Var.k, j, j3, is4Var.a));
+        long j3 = arrayList != null ? ((m8a) arrayList.get((int) j2)).a - this.c : j2 * this.e;
+        String str = smc.a;
+        return smc.b0(j3, 1000000L, this.b, RoundingMode.DOWN);
+    }
+
+    public abstract sb9 i(wk9 wk9Var, long j);
+
+    public boolean j() {
+        return this.f != null;
     }
 }

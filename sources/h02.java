@@ -6,7 +6,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class h02 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -211,9 +211,9 @@ public final /* synthetic */ class h02 implements ValueAnimator.AnimatorUpdateLi
                 d54Var.x = floatValue6;
                 View view2 = d54Var.w;
                 if (view2 == null) {
-                    n7a n7aVar = d54Var.s;
-                    if (n7aVar != null) {
-                        n7aVar.invalidate();
+                    p7a p7aVar = d54Var.s;
+                    if (p7aVar != null) {
+                        p7aVar.invalidate();
                         break;
                     }
                 } else {

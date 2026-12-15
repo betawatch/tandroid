@@ -15,9 +15,9 @@ import android.view.View;
 import java.util.Arrays;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class bd0 extends View implements h29 {
+public abstract class bd0 extends View implements j29 {
     public final GradientDrawable[] E;
     public final boolean[] F;
     public final float[] G;
@@ -30,7 +30,7 @@ public abstract class bd0 extends View implements h29 {
     public int N;
     public float O;
     public int P;
-    public l29 Q;
+    public n29 Q;
     public final TextPaint R;
     public float S;
     public int T;
@@ -110,24 +110,24 @@ public abstract class bd0 extends View implements h29 {
         return this.U;
     }
 
-    @Override // h29
+    @Override // j29
     public final void a() {
         Arrays.fill(this.F, false);
         postInvalidateOnAnimation();
     }
 
-    @Override // h29
+    @Override // j29
     public final void b(boolean z) {
         this.F[!z ? 1 : 0] = true;
         postInvalidateOnAnimation();
     }
 
-    @Override // h29
+    @Override // j29
     public final void d() {
         invalidate();
     }
 
-    public l29 getProfileGalleryView() {
+    public n29 getProfileGalleryView() {
         return this.Q;
     }
 
@@ -210,7 +210,7 @@ public abstract class bd0 extends View implements h29 {
                 paint5.setAlpha((int) (this.H * 255.0f));
             }
             z = true;
-            int E = dt8.E((realCount - 1) << 1, getMeasuredWidth() - bm.M(10.0f), realCount);
+            int E = ft8.E((realCount - 1) << 1, getMeasuredWidth() - bm.M(10.0f), realCount);
             int M = bm.M(8.0f);
             int i4 = 0;
             z2 = false;
@@ -280,7 +280,7 @@ public abstract class bd0 extends View implements h29 {
                 if (i4 == this.N) {
                     this.I[i4] = 0.75f;
                 } else if (this.b == 3) {
-                    paint6.setAlpha((int) (bm.X1(f73.j.getInterpolation(this.I[i4]), i2, sv7.d4) * this.H));
+                    paint6.setAlpha((int) (bm.X1(f73.j.getInterpolation(this.I[i4]), i2, uv7.d4) * this.H));
                 }
                 canvas.drawRoundRect(rectF, bm.M(1.0f), bm.M(1.0f), i4 == this.N ? paint3 : paint6);
                 i4++;
@@ -426,11 +426,11 @@ public abstract class bd0 extends View implements h29 {
         gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
     }
 
-    public void setProfileGalleryView(l29 l29Var) {
-        this.Q = l29Var;
+    public void setProfileGalleryView(n29 n29Var) {
+        this.Q = n29Var;
     }
 
-    @Override // h29
+    @Override // j29
     public void c() {
     }
 }

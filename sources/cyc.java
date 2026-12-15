@@ -1,86 +1,96 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class cyc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hyc b;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
 
-    public /* synthetic */ cyc(hyc hycVar, byte b) {
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cyc implements cnc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jyc b;
+
+    public /* synthetic */ cyc(jyc jycVar, byte b) {
         this.a = b;
-        this.b = hycVar;
+        this.b = jycVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // cnc
+    public final void a(Object obj) {
+        myc mycVar;
+        int I0;
         byte b = this.a;
-        hyc hycVar = this.b;
+        byte b2 = 0;
+        jyc jycVar = this.b;
         switch (b) {
             case 0:
-                if (hycVar.c == 3) {
-                    if (hycVar.b.c()) {
-                        bm.g3(this, 300L);
-                        break;
-                    } else {
-                        hycVar.j("draft gone", true);
+                String str = (String) obj;
+                if (jycVar.c == 3 && (mycVar = jycVar.h) != null) {
+                    mycVar.setBusy(false);
+                    if (str != null && !str.trim().isEmpty()) {
+                        jycVar.n = str;
+                        jycVar.h.r(str);
                         break;
                     }
-                }
-                break;
-            case 1:
-                float[] fArr = hycVar.Z;
-                if (hycVar.c == 4) {
-                    if (hycVar.b.b(fArr)) {
-                        float f = fArr[0];
-                        float f2 = fArr[1];
-                        boolean z = fArr[2] > 0.5f;
-                        if (Math.abs(f - hycVar.T) > 5.0E-4f || Math.abs(f2 - hycVar.U) > 5.0E-4f || z != hycVar.X) {
-                            if (z && !hycVar.X) {
-                                hycVar.V = hycVar.T;
-                                hycVar.W = hycVar.U;
-                            }
-                            if (z != hycVar.X) {
-                                StringBuilder sb = new StringBuilder("VoiceLive: field: trim ");
-                                sb.append(z ? "drag" : "release");
-                                sb.append(" l=");
-                                sb.append(f);
-                                sb.append(" r=");
-                                sb.append(f2);
-                                sb.append(" total=");
-                                sb.append(hycVar.S);
-                                sb.append(" frozen=");
-                                sb.append(hycVar.j0 != null);
-                                cg4.b(sb.toString());
-                            }
-                            hycVar.T = f;
-                            hycVar.U = f2;
-                            hycVar.X = z;
-                            hycVar.r();
-                            if (!z) {
-                                int i = 0;
-                                for (boolean z2 : hycVar.g(hycVar.b(), hycVar.T, hycVar.U)) {
-                                    if (z2) {
-                                        i++;
-                                    }
-                                }
-                                StringBuilder l = qs9.l(i, "VoiceLive: field: trim applied, ", " of ");
-                                l.append(hycVar.b().size());
-                                l.append(" words cut, text ");
-                                l.append(hycVar.n.length());
-                                l.append(" chars");
-                                cg4.b(l.toString());
-                            }
-                        }
-                    }
-                    bm.g3(this, 50L);
-                    break;
                 }
                 break;
             default:
-                if (hycVar.c != 0) {
-                    hycVar.v();
-                    if (hycVar.c != 0) {
-                        bm.g3(this, 250L);
+                if (!jycVar.n.trim().isEmpty()) {
+                    c cVar = jycVar.b;
+                    String trim = jycVar.n.trim();
+                    if (!trim.isEmpty() && jycVar.h != null) {
+                        bm.r(jycVar.p0);
+                        bm.r(jycVar.o0);
+                        Drawable drawable = null;
+                        if (fef.a == jycVar) {
+                            fef.a = null;
+                        }
+                        cr3 cr3Var = jycVar.f;
+                        if (cr3Var != null) {
+                            cr3Var.c();
+                            jycVar.f = null;
+                        }
+                        qp3 qp3Var = jycVar.d;
+                        if (qp3Var != null) {
+                            qp3Var.d();
+                            jycVar.d = null;
+                        }
+                        jycVar.e = null;
+                        jycVar.c = (byte) 3;
+                        cg4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
+                        jycVar.h.setListening(false);
+                        cVar.e();
+                        if (jycVar.K == null) {
+                            jycVar.K = trim;
+                        }
+                        boolean z = obj instanceof uo3;
+                        jycVar.h.setStyleLabel(z ? ((uo3) obj).a() : null);
+                        myc mycVar2 = jycVar.h;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        if (z) {
+                            uo3 uo3Var = (uo3) obj;
+                            long j = uo3Var.b;
+                            if (j != 0) {
+                                drawable = qm.m(chatActivityEnterView.R, j, null, 2);
+                            } else if (uo3Var.d) {
+                                drawable = new sc(chatActivityEnterView.getContext());
+                                if (gyb.I.o()) {
+                                    I0 = -1;
+                                } else {
+                                    int i = gyb.A6;
+                                    int i2 = ChatActivityEnterView.U7;
+                                    I0 = chatActivityEnterView.I0(i);
+                                }
+                                drawable.setColorFilter(new PorterDuffColorFilter(I0, PorterDuff.Mode.SRC_IN));
+                            }
+                        }
+                        mycVar2.setStyleIcon(drawable);
+                        jycVar.h.setReview(true);
+                        jycVar.h.setBusy(true);
+                        cVar.f(obj, jycVar.K, new cyc(jycVar, b2));
+                        bm.g3(jycVar.L, 400L);
                         break;
                     }
                 }

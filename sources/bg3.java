@@ -5,9 +5,9 @@ import android.util.SparseBooleanArray;
 import java.util.HashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class bg3 extends jcc {
+public final class bg3 extends lcc {
     public final boolean J;
     public final boolean K;
     public final boolean L;
@@ -36,18 +36,18 @@ public final class bg3 extends jcc {
         this.R = cg3Var.E0.clone();
     }
 
-    @Override // jcc
-    public final void a(hcc hccVar) {
-        this.H.put(hccVar.a, hccVar);
+    @Override // lcc
+    public final void a(jcc jccVar) {
+        this.H.put(jccVar.a, jccVar);
     }
 
-    @Override // jcc
-    public final kcc b() {
+    @Override // lcc
+    public final mcc b() {
         return new cg3(this);
     }
 
-    @Override // jcc
-    public final jcc c() {
+    @Override // lcc
+    public final lcc c() {
         super.c();
         return this;
     }

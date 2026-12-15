@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class h92 implements g62, i32 {
     public final /* synthetic */ q92 a;
@@ -37,7 +37,7 @@ public final /* synthetic */ class h92 implements g62, i32 {
     @Override // i32
     public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
         if (!arrayList.isEmpty()) {
-            this.a.K.d2((bb7) arrayList.get(0));
+            this.a.K.d2((db7) arrayList.get(0));
         }
         this.b.W(true);
     }

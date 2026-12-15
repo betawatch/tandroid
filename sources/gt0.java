@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gt0 implements RequestDelegate {
     public final /* synthetic */ byte a = 0;
@@ -23,12 +23,12 @@ public final /* synthetic */ class gt0 implements RequestDelegate {
     public final /* synthetic */ Object g;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ gt0(int i, de deVar, Context context, long j, ayb aybVar, kv0 kv0Var, p pVar) {
+    public /* synthetic */ gt0(int i, de deVar, Context context, long j, cyb cybVar, kv0 kv0Var, p pVar) {
         this.b = i;
         this.d = deVar;
         this.e = context;
         this.c = j;
-        this.f = aybVar;
+        this.f = cybVar;
         this.g = kv0Var;
         this.h = pVar;
     }
@@ -44,13 +44,13 @@ public final /* synthetic */ class gt0 implements RequestDelegate {
         Object obj5 = this.d;
         switch (b) {
             case 0:
-                bm.f3(new jt0(tLObject, this.b, (de) obj5, (Context) obj3, this.c, (ayb) obj4, (kv0) obj2, (p) obj));
+                bm.f3(new jt0(tLObject, this.b, (de) obj5, (Context) obj3, this.c, (cyb) obj4, (kv0) obj2, (p) obj));
                 break;
             case 1:
                 bm.f3(new jt0(this.b, tL_error, (zt0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (g00) obj2, (e) obj, this.c));
                 break;
             case 2:
-                vf5 vf5Var = (vf5) obj5;
+                xf5 xf5Var = (xf5) obj5;
                 HashSet hashSet = (HashSet) obj3;
                 AtomicInteger atomicInteger = (AtomicInteger) obj4;
                 ze2 ze2Var = (ze2) obj2;
@@ -59,16 +59,16 @@ public final /* synthetic */ class gt0 implements RequestDelegate {
                 long j = this.c;
                 if (z) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    mj7.s1(vf5Var.a).Z3(updates, false);
-                    bm.f3(new bh2(vf5Var, updates, j, (byte) 24));
+                    oj7.s1(xf5Var.a).Z3(updates, false);
+                    bm.f3(new bh2(xf5Var, updates, j, (byte) 24));
                 } else {
-                    vf5Var.getClass();
+                    xf5Var.getClass();
                     if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
                         hashSet.add(Long.valueOf(j));
                     }
                 }
                 if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
-                    bm.f3(new hb5(vf5Var, hashSet, ze2Var, str, (byte) 2));
+                    bm.f3(new kb5(xf5Var, hashSet, ze2Var, str, (byte) 2));
                     break;
                 }
                 break;
@@ -78,27 +78,27 @@ public final /* synthetic */ class gt0 implements RequestDelegate {
                 break;
             default:
                 Activity activity = (Activity) obj5;
-                ayb aybVar = (ayb) obj4;
+                cyb cybVar = (cyb) obj4;
                 byte[] bArr = (byte[]) obj3;
                 gw1 gw1Var = (gw1) obj2;
-                bb7 bb7Var = (bb7) obj;
+                db7 db7Var = (db7) obj;
                 if (tLObject == null) {
                     if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                        bm.g3(new fk9(gw1Var, activity, aybVar, bb7Var, (byte) 1), 200L);
+                        bm.g3(new hk9(gw1Var, activity, cybVar, db7Var, (byte) 1), 200L);
                         break;
                     }
                 } else if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption)) {
                     if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported)) {
                         if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                            bm.g3(new cn1(gw1Var, i, bb7Var), 200L);
+                            bm.g3(new cn1(gw1Var, i, db7Var), 200L);
                             break;
                         }
                     } else {
-                        bm.g3(new fk9(gw1Var, activity, aybVar, bb7Var, (byte) 0), 200L);
+                        bm.g3(new hk9(gw1Var, activity, cybVar, db7Var, (byte) 0), 200L);
                         break;
                     }
                 } else {
-                    bm.f3(new zv6(tLObject, (Object) activity, (Object) aybVar, this.c, (Object) bArr, (Object) gw1Var, (Object) bb7Var, (byte) 4));
+                    bm.f3(new bw6(tLObject, (Object) activity, (Object) cybVar, this.c, (Object) bArr, (Object) gw1Var, (Object) db7Var, (byte) 4));
                     break;
                 }
                 break;
@@ -115,8 +115,8 @@ public final /* synthetic */ class gt0 implements RequestDelegate {
         this.c = j;
     }
 
-    public /* synthetic */ gt0(vf5 vf5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, ze2 ze2Var, String str) {
-        this.d = vf5Var;
+    public /* synthetic */ gt0(xf5 xf5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, ze2 ze2Var, String str) {
+        this.d = xf5Var;
         this.c = j;
         this.e = hashSet;
         this.f = atomicInteger;
@@ -125,13 +125,13 @@ public final /* synthetic */ class gt0 implements RequestDelegate {
         this.h = str;
     }
 
-    public /* synthetic */ gt0(Activity activity, ayb aybVar, long j, byte[] bArr, gw1 gw1Var, bb7 bb7Var, int i) {
+    public /* synthetic */ gt0(Activity activity, cyb cybVar, long j, byte[] bArr, gw1 gw1Var, db7 db7Var, int i) {
         this.d = activity;
-        this.f = aybVar;
+        this.f = cybVar;
         this.c = j;
         this.e = bArr;
         this.g = gw1Var;
-        this.h = bb7Var;
+        this.h = db7Var;
         this.b = i;
     }
 

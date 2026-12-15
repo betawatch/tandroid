@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class yz1 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -47,11 +47,11 @@ public final class yz1 extends AnimatorListenerAdapter {
                 h44Var.n.setVisibility(b2 != 3 ? 8 : 0);
                 break;
             default:
-                ki5 ki5Var = (ki5) frameLayout;
-                if (!ki5Var.c()) {
-                    ki5Var.b(b2);
+                mi5 mi5Var = (mi5) frameLayout;
+                if (!mi5Var.c()) {
+                    mi5Var.b(b2);
                 }
-                ki5Var.e0 = null;
+                mi5Var.e0 = null;
                 break;
         }
     }

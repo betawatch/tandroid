@@ -4,7 +4,7 @@ import android.content.DialogInterface;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pu0 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
@@ -46,16 +46,16 @@ public final /* synthetic */ class pu0 implements DialogInterface.OnCancelListen
                 ConnectionsManager.getInstance(((p44) ((m44) obj).c.b).G.d1).cancelRequest(i, true);
                 break;
             case 6:
-                ConnectionsManager.getInstance(((vf5) obj).j1.a).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((xf5) obj).j1.a).cancelRequest(i, true);
                 break;
             case 7:
-                ((oj6) obj).getConnectionsManager().cancelRequest(i, true);
+                ((qj6) obj).getConnectionsManager().cancelRequest(i, true);
                 break;
             case 8:
-                ((t6a) obj).getConnectionsManager().cancelRequest(i, true);
+                ((v6a) obj).getConnectionsManager().cancelRequest(i, true);
                 break;
             default:
-                ((h1c) obj).e0(i);
+                ((j1c) obj).e0(i);
                 break;
         }
     }

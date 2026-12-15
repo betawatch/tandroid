@@ -2,11 +2,11 @@
 
 import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ek2 {
     public final de0 a;
-    public final fcc b;
+    public final hcc b;
     public final int c;
     public final int d;
     public final long e;
@@ -21,7 +21,7 @@ public final class ek2 {
     public long[] n;
     public int[] o;
 
-    public ek2(int i, de0 de0Var, fcc fccVar, boolean z) {
+    public ek2(int i, de0 de0Var, hcc hccVar, boolean z) {
         int i2 = de0Var.d;
         this.a = de0Var;
         this.f = z;
@@ -30,14 +30,14 @@ public final class ek2 {
         if (a != 1 && a != 2) {
             z2 = false;
         }
-        m7f.f(z2);
+        o7f.f(z2);
         int i3 = (((i % 10) + 48) << 8) | ((i / 10) + 48);
         this.c = (a == 2 ? 1667497984 : 1651965952) | i3;
         long j = de0Var.b * 1000000;
         long j2 = de0Var.c;
-        String str = pmc.a;
-        this.e = pmc.b0(i2, j, j2, RoundingMode.DOWN);
-        this.b = fccVar;
+        String str = smc.a;
+        this.e = smc.b0(i2, j, j2, RoundingMode.DOWN);
+        this.b = hccVar;
         this.d = a == 2 ? i3 | 1650720768 : -1;
         this.m = -1L;
         this.n = new long[512];
@@ -45,23 +45,23 @@ public final class ek2 {
         this.g = i2;
     }
 
-    public final a8a a(int i) {
-        return new a8a((this.e / this.g) * this.o[i], this.n[i]);
+    public final c8a a(int i) {
+        return new c8a((this.e / this.g) * this.o[i], this.n[i]);
     }
 
-    public final x7a b(long j) {
+    public final z7a b(long j) {
         if (this.l == 0) {
-            a8a a8aVar = new a8a(0L, this.m);
-            return new x7a(a8aVar, a8aVar);
+            c8a c8aVar = new c8a(0L, this.m);
+            return new z7a(c8aVar, c8aVar);
         }
         int i = (int) (j / (this.e / this.g));
-        int e = pmc.e(this.o, i, true, true);
+        int e = smc.e(this.o, i, true, true);
         if (this.o[e] == i) {
-            a8a a = a(e);
-            return new x7a(a, a);
+            c8a a = a(e);
+            return new z7a(a, a);
         }
-        a8a a2 = a(e);
+        c8a a2 = a(e);
         int i2 = e + 1;
-        return i2 < this.n.length ? new x7a(a2, a(i2)) : new x7a(a2, a2);
+        return i2 < this.n.length ? new z7a(a2, a(i2)) : new z7a(a2, a2);
     }
 }

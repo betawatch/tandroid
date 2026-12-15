@@ -1,401 +1,87 @@
 // default package
 
-import android.os.Build;
-import android.os.Looper;
-import android.text.TextUtils;
-import android.util.Base64;
-import android.view.inputmethod.InputMethodInfo;
-import android.view.inputmethod.InputMethodManager;
-import android.view.inputmethod.InputMethodSubtype;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_feed;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class fu7 {
-    public static final fu7[] j = new fu7[4];
-    public static final String[] k = {"ai", "psychology", "politics", "crypto", "biotech", "games", "sport", "health", "inspiration"};
-    public boolean c;
-    public boolean d;
-    public String e;
-    public HashSet f;
-    public TL_feed.TL_interestCategories h;
-    public boolean i;
-    public boolean a = true;
-    public final HashSet b = new HashSet();
-    public final ArrayList g = new ArrayList();
+public final /* synthetic */ class fu7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ cnc c;
 
-    public static void a(int i, TL_feed.FeedSettings feedSettings) {
-        if (feedSettings != null) {
-            if (Looper.myLooper() != Looper.getMainLooper()) {
-                bm.f3(new ki7(i, (Object) feedSettings, (byte) 4));
-                return;
-            }
-            if (feedSettings.exclude_archive && !mj7.s1(i).a4.getBoolean("news_src_archive_answered", false)) {
-                mj7.s1(i).a4.edit().putBoolean("news_src_archive_answered", true).apply();
-            }
-            if (!feedSettings.filter_ids.isEmpty() && !mj7.s1(i).a4.getBoolean("news_src_folders_answered", false)) {
-                mj7.s1(i).a4.edit().putBoolean("news_src_folders_answered", true).apply();
-            }
-            if (!TextUtils.isEmpty(feedSettings.for_you_translate_to_lang) && !mj7.s1(i).a4.getBoolean("news_tr_answered", false)) {
-                mj7.s1(i).a4.edit().putBoolean("news_tr_answered", true).apply();
-            }
-            fu7 e = e(i);
-            boolean z = !feedSettings.exclude_archive;
-            HashSet hashSet = new HashSet(feedSettings.filter_ids);
-            String str = feedSettings.for_you_translate_to_lang;
-            boolean isEmpty = TextUtils.isEmpty(str);
-            boolean z2 = !isEmpty;
-            HashSet hashSet2 = feedSettings.for_you_do_not_translate_langs == null ? null : new HashSet(feedSettings.for_you_do_not_translate_langs);
-            boolean z3 = e.a;
-            HashSet hashSet3 = e.b;
-            if (z == z3 && hashSet.equals(hashSet3) && feedSettings.open_added == e.c && z2 == e.d && (isEmpty || str.equals(e.e))) {
-                HashSet hashSet4 = e.f;
-                if (hashSet2 == null) {
-                    if (hashSet4 == null) {
-                        return;
-                    }
-                } else if (hashSet2.equals(hashSet4)) {
-                    return;
-                }
-            }
-            e.a = z;
-            hashSet3.clear();
-            hashSet3.addAll(hashSet);
-            e.c = feedSettings.open_added;
-            e.d = z2;
-            if (!isEmpty) {
-                e.e = str;
-            }
-            e.f = hashSet2;
-            e.q(i);
-            sv7.f(i).k(sv7.R, new Object[0]);
-        }
+    public /* synthetic */ fu7(int i, cnc cncVar, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = cncVar;
     }
 
-    public static int b(int i) {
-        mj7 s1 = mj7.s1(i);
-        ArrayList W0 = s1.W0(1);
-        int size = W0.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = W0.get(i3);
-            i3++;
-            TLRPC.Dialog dialog = (TLRPC.Dialog) obj;
-            if (dialog != null) {
-                long j2 = dialog.id;
-                if (j2 < 0) {
-                    TLRPC.Chat M0 = s1.M0(Long.valueOf(-j2));
-                    if (bf2.V(M0) && !bf2.r0(M0)) {
-                        i2++;
-                    }
-                }
-            }
-        }
-        return i2;
-    }
-
-    public static HashSet c(int i) {
-        HashSet hashSet = new HashSet();
-        try {
-            InputMethodManager inputMethodManager = (InputMethodManager) a.b.getSystemService("input_method");
-            Iterator<InputMethodInfo> it = inputMethodManager.getEnabledInputMethodList().iterator();
-            while (it.hasNext()) {
-                for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(it.next(), true)) {
-                    if ("keyboard".equals(inputMethodSubtype.getMode())) {
-                        String i2 = tu7.i((Build.VERSION.SDK_INT < 24 || TextUtils.isEmpty(inputMethodSubtype.getLanguageTag())) ? inputMethodSubtype.getLocale() : inputMethodSubtype.getLanguageTag());
-                        if (!i2.isEmpty() && zdc.F0(i2, null, null, false) != null) {
-                            hashSet.add(i2);
-                        }
-                    }
-                }
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-        if (hashSet.isEmpty()) {
-            String language = Locale.getDefault().getLanguage();
-            hashSet.add(TextUtils.isEmpty(language) ? "en" : language.toLowerCase());
-        }
-        hashSet.remove(tu7.l(i));
-        return hashSet;
-    }
-
-    public static ArrayList d(int i) {
-        mj7 s1 = mj7.s1(i);
-        k5 a = k5.a(i);
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList(s1.y);
-        ArrayList T0 = s1.T0();
-        int size = T0.size();
-        int i2 = 0;
-        while (i2 < size) {
-            int i3 = i2 + 1;
-            ri7 ri7Var = (ri7) T0.get(i2);
-            if (i(ri7Var)) {
-                int size2 = arrayList2.size();
-                int i4 = 0;
-                while (true) {
-                    if (i4 < size2) {
-                        int i5 = i4 + 1;
-                        TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList2.get(i4);
-                        if (dialog != null) {
-                            long j2 = dialog.id;
-                            if (j2 < 0 && bf2.V(s1.M0(Long.valueOf(-j2))) && ri7Var.b(a, dialog.id, dialog, true)) {
-                                arrayList.add(ri7Var);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final cnc cncVar = this.c;
+        final int i = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 0;
+                bm.f3(new Runnable() { // from class: gu7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        cnc cncVar2 = cncVar;
+                        int i2 = i;
+                        TLObject tLObject2 = tLObject;
+                        switch (b3) {
+                            case 0:
+                                TL_feed.FeedSettings p = tLObject2 instanceof TL_feed.FeedMessages ? hu7.p((TL_feed.FeedMessages) tLObject2) : null;
+                                hu7.a(i2, p);
+                                cncVar2.a(Boolean.valueOf(p != null));
                                 break;
-                            }
-                        }
-                        i4 = i5;
-                    }
-                }
-            }
-            i2 = i3;
-        }
-        return arrayList;
-    }
-
-    public static fu7 e(int i) {
-        fu7[] fu7VarArr = j;
-        if (fu7VarArr[i] == null) {
-            fu7 fu7Var = new fu7();
-            fu7VarArr[i] = fu7Var;
-            String string = mj7.s1(i).a4.getString("news_settings_cache", null);
-            if (string != null) {
-                try {
-                    SerializedData serializedData = new SerializedData(Base64.decode(string, 0));
-                    fu7Var.a = serializedData.readBool(false);
-                    int readInt32 = serializedData.readInt32(false);
-                    for (int i2 = 0; i2 < readInt32; i2++) {
-                        fu7Var.b.add(Integer.valueOf(serializedData.readInt32(false)));
-                    }
-                    fu7Var.c = serializedData.readBool(false);
-                    fu7Var.d = serializedData.readBool(false);
-                    String readString = serializedData.readString(false);
-                    fu7Var.e = readString.isEmpty() ? null : readString;
-                    if (serializedData.readBool(false)) {
-                        fu7Var.f = new HashSet();
-                        int readInt322 = serializedData.readInt32(false);
-                        for (int i3 = 0; i3 < readInt322; i3++) {
-                            fu7Var.f.add(serializedData.readString(false));
+                            default:
+                                boolean z = tLObject2 instanceof TL_feed.FeedSettings;
+                                if (z) {
+                                    hu7.a(i2, (TL_feed.FeedSettings) tLObject2);
+                                }
+                                if (cncVar2 != null) {
+                                    cncVar2.a(Boolean.valueOf(z));
+                                    break;
+                                }
+                                break;
                         }
                     }
-                    serializedData.cleanup();
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                }
-            }
-        }
-        return fu7VarArr[i];
-    }
-
-    public static TL_feed.TL_interestCategories f(int i) {
-        fu7 e = e(i);
-        if (!e.i) {
-            e.i = true;
-            String string = mj7.s1(i).a4.getString("news_interests_cache", null);
-            if (string != null) {
-                try {
-                    SerializedData serializedData = new SerializedData(Base64.decode(string, 0));
-                    TL_feed.InterestCategories TLdeserialize = TL_feed.InterestCategories.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                    if (TLdeserialize instanceof TL_feed.TL_interestCategories) {
-                        e.h = (TL_feed.TL_interestCategories) TLdeserialize;
-                    }
-                    serializedData.cleanup();
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                }
-            }
-        }
-        return e.h;
-    }
-
-    public static HashSet g(int i) {
-        HashSet hashSet = e(i).f;
-        if (hashSet == null) {
-            return null;
-        }
-        return new HashSet(hashSet);
-    }
-
-    public static boolean h(int i, long j2) {
-        TLRPC.Dialog dialog;
-        mj7 s1 = mj7.s1(i);
-        TLRPC.Chat M0 = s1.M0(Long.valueOf(-j2));
-        if (M0 != null && !M0.in_news && (dialog = (TLRPC.Dialog) s1.T.f(j2)) != null) {
-            if (dialog.folder_id != 1 || e(i).a) {
-                HashSet hashSet = e(i).b;
-                if (!hashSet.isEmpty()) {
-                    k5 a = k5.a(i);
-                    ArrayList T0 = s1.T0();
-                    int size = T0.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        int i3 = i2 + 1;
-                        ri7 ri7Var = (ri7) T0.get(i2);
-                        if (ri7Var != null && hashSet.contains(Integer.valueOf(ri7Var.a))) {
-                            long j3 = j2;
-                            if (!ri7Var.b(a, j3, dialog, true)) {
-                                j2 = j3;
-                            }
+                });
+                break;
+            default:
+                final byte b3 = 1;
+                bm.f3(new Runnable() { // from class: gu7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        cnc cncVar2 = cncVar;
+                        int i2 = i;
+                        TLObject tLObject2 = tLObject;
+                        switch (b32) {
+                            case 0:
+                                TL_feed.FeedSettings p = tLObject2 instanceof TL_feed.FeedMessages ? hu7.p((TL_feed.FeedMessages) tLObject2) : null;
+                                hu7.a(i2, p);
+                                cncVar2.a(Boolean.valueOf(p != null));
+                                break;
+                            default:
+                                boolean z = tLObject2 instanceof TL_feed.FeedSettings;
+                                if (z) {
+                                    hu7.a(i2, (TL_feed.FeedSettings) tLObject2);
+                                }
+                                if (cncVar2 != null) {
+                                    cncVar2.a(Boolean.valueOf(z));
+                                    break;
+                                }
+                                break;
                         }
-                        i2 = i3;
                     }
-                }
-            }
-            return true;
+                });
+                break;
         }
-        return false;
-    }
-
-    public static boolean i(ri7 ri7Var) {
-        if (ri7Var == null || ri7Var.d() || ri7Var.p) {
-            return false;
-        }
-        return (ri7Var.g & (mj7.x5 | 96)) == 0;
-    }
-
-    public static ArrayList j(List list) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList(list);
-        for (int i = 0; i < 9; i++) {
-            String str = k[i];
-            int i2 = 0;
-            while (true) {
-                if (i2 >= arrayList2.size()) {
-                    break;
-                }
-                TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) arrayList2.get(i2);
-                String str2 = interestCategory.title;
-                if (str2 != null && str2.trim().equalsIgnoreCase(str)) {
-                    arrayList.add(interestCategory);
-                    arrayList2.remove(i2);
-                    break;
-                }
-                i2++;
-            }
-        }
-        arrayList.addAll(arrayList2);
-        return arrayList;
-    }
-
-    public static void k(int i, zmc zmcVar) {
-        fu7 e = e(i);
-        TL_feed.TL_feed_setForYouSettings tL_feed_setForYouSettings = new TL_feed.TL_feed_setForYouSettings();
-        if (e.d) {
-            tL_feed_setForYouSettings.translate_to_lang = tu7.l(i);
-        }
-        tL_feed_setForYouSettings.do_not_translate_langs = e.f == null ? new ArrayList<>() : new ArrayList<>(e.f);
-        ConnectionsManager.getInstance(i).sendRequest(tL_feed_setForYouSettings, new du7(i, zmcVar, (byte) 1));
-    }
-
-    public static void l(int i, zmc zmcVar) {
-        fu7 e = e(i);
-        TL_feed.TL_feed_getFeed tL_feed_getFeed = new TL_feed.TL_feed_getFeed();
-        tL_feed_getFeed.filter_id = 0;
-        tL_feed_getFeed.limit = 1;
-        TL_feed.FeedSourcesSettings feedSourcesSettings = new TL_feed.FeedSourcesSettings();
-        tL_feed_getFeed.settings = feedSourcesSettings;
-        feedSourcesSettings.exclude_archive = !e.a;
-        feedSourcesSettings.filter_ids = new ArrayList<>(e.b);
-        ConnectionsManager.getInstance(i).sendRequest(tL_feed_getFeed, new du7(i, zmcVar, (byte) 0));
-    }
-
-    public static void m(int i, long j2, zmc zmcVar, boolean z) {
-        TLRPC.Chat Q;
-        if (z) {
-            ArrayList arrayList = e(i).g;
-            arrayList.remove(Long.valueOf(j2));
-            arrayList.add(0, Long.valueOf(j2));
-        } else {
-            e(i).g.remove(Long.valueOf(j2));
-        }
-        mj7 s1 = mj7.s1(i);
-        if (s1.M0(Long.valueOf(j2)) == null && (Q = am7.a0(i).Q(j2)) != null) {
-            s1.b4(Q, true);
-        }
-        TLRPC.InputChannel h1 = s1.h1(j2);
-        if (h1 instanceof TLRPC.TL_inputChannelEmpty) {
-            return;
-        }
-        TL_feed.TL_feed_setChannelHidden tL_feed_setChannelHidden = new TL_feed.TL_feed_setChannelHidden();
-        tL_feed_setChannelHidden.channel = h1;
-        tL_feed_setChannelHidden.hidden = z;
-        ConnectionsManager.getInstance(i).sendRequest(tL_feed_setChannelHidden, new v76(i, j2, zmcVar, z));
-    }
-
-    public static void n(int i, HashSet hashSet, HashSet hashSet2) {
-        if (!mj7.s1(i).a4.getBoolean("news_src_folders_answered", false)) {
-            mj7.s1(i).a4.edit().putBoolean("news_src_folders_answered", true).apply();
-        }
-        HashSet hashSet3 = new HashSet(hashSet2);
-        if (hashSet3.containsAll(hashSet)) {
-            hashSet3.clear();
-        }
-        fu7 e = e(i);
-        e.b.clear();
-        e.b.addAll(hashSet3);
-        e.q(i);
-    }
-
-    public static void o(int i, HashSet hashSet) {
-        fu7 e = e(i);
-        e.f = new HashSet(hashSet);
-        e.q(i);
-    }
-
-    public static TL_feed.FeedSettings p(TL_feed.FeedMessages feedMessages) {
-        if (feedMessages instanceof TL_feed.TL_feedMessages) {
-            return ((TL_feed.TL_feedMessages) feedMessages).settings;
-        }
-        if (feedMessages instanceof TL_feed.TL_feedMessagesNotModified) {
-            return ((TL_feed.TL_feedMessagesNotModified) feedMessages).settings;
-        }
-        return null;
-    }
-
-    public final void q(int i) {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeBool(this.a);
-        HashSet hashSet = this.b;
-        serializedData.writeInt32(hashSet.size());
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            serializedData.writeInt32(((Integer) it.next()).intValue());
-        }
-        serializedData.writeBool(this.c);
-        serializedData.writeBool(this.d);
-        String str = this.e;
-        if (str == null) {
-            str = "";
-        }
-        serializedData.writeString(str);
-        serializedData.writeBool(this.f != null);
-        HashSet hashSet2 = this.f;
-        if (hashSet2 != null) {
-            serializedData.writeInt32(hashSet2.size());
-            Iterator it2 = this.f.iterator();
-            while (it2.hasNext()) {
-                serializedData.writeString((String) it2.next());
-            }
-        }
-        mj7.s1(i).a4.edit().putString("news_settings_cache", Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
-        serializedData.cleanup();
-    }
-
-    public final void r(int i) {
-        SerializedData serializedData = new SerializedData();
-        this.h.serializeToStream(serializedData);
-        mj7.s1(i).a4.edit().putString("news_interests_cache", Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
-        serializedData.cleanup();
     }
 }

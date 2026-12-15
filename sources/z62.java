@@ -4,9 +4,9 @@ import j$.util.Objects;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class z62 extends due {
+public final class z62 extends fue {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -17,7 +17,7 @@ public final class z62 extends due {
         this.c = objArr2;
     }
 
-    @Override // due
+    @Override // fue
     public final boolean a(int i, int i2) {
         byte b = this.a;
         Object obj = this.b;
@@ -42,7 +42,7 @@ public final class z62 extends due {
         }
     }
 
-    @Override // due
+    @Override // fue
     public final boolean b(int i, int i2) {
         TLRPC.TL_contact tL_contact;
         String str;
@@ -53,8 +53,8 @@ public final class z62 extends due {
             case 0:
                 Object obj3 = ((Object[]) obj2)[i];
                 Object obj4 = ((Object[]) obj)[i2];
-                if ((obj3 instanceof lx4) && (obj4 instanceof lx4)) {
-                    return ((lx4) obj3).d((lx4) obj4);
+                if ((obj3 instanceof nx4) && (obj4 instanceof nx4)) {
+                    return ((nx4) obj3).d((nx4) obj4);
                 }
                 if (obj3 != obj4) {
                     return (obj3 instanceof Integer) && obj3.equals(obj4);
@@ -98,24 +98,24 @@ public final class z62 extends due {
             case 2:
                 return ((Integer) ((ArrayList) obj2).get(i)).equals(((z34) obj).n.get(i2));
             case 3:
-                return ((Long) ((ArrayList) obj2).get(i)).longValue() == ((v05) ((z05) obj).j1.get(i2)).a;
+                return ((Long) ((ArrayList) obj2).get(i)).longValue() == ((x05) ((b15) obj).j1.get(i2)).a;
             case 4:
-                di5 di5Var = (di5) obj;
+                fi5 fi5Var = (fi5) obj;
                 ArrayList arrayList = (ArrayList) obj2;
-                if (i >= arrayList.size() || i2 >= di5Var.e.size()) {
+                if (i >= arrayList.size() || i2 >= fi5Var.e.size()) {
                     return false;
                 }
-                return ((af2) arrayList.get(i)).equals(di5Var.e.get(i2));
+                return ((af2) arrayList.get(i)).equals(fi5Var.e.get(i2));
             case 5:
-                return Objects.equals(((ArrayList) obj2).get(i), ((zf9) obj).n.get(i2));
+                return Objects.equals(((ArrayList) obj2).get(i), ((bg9) obj).n.get(i2));
             case 6:
-                return ((Long) ((ArrayList) obj2).get(i)).equals(((naa) obj).w0.get(i2));
+                return ((Long) ((ArrayList) obj2).get(i)).equals(((paa) obj).w0.get(i2));
             default:
-                return ((qac) ((ArrayList) obj2).get(i)).a() == ((qac) ((pac) obj).c.get(i2)).a();
+                return ((sac) ((ArrayList) obj2).get(i)).a() == ((sac) ((rac) obj).c.get(i2)).a();
         }
     }
 
-    @Override // due
+    @Override // fue
     public final int c() {
         byte b = this.a;
         Object obj = this.c;
@@ -127,19 +127,19 @@ public final class z62 extends due {
             case 2:
                 return ((z34) obj).n.size();
             case 3:
-                return ((z05) obj).j1.size();
+                return ((b15) obj).j1.size();
             case 4:
-                return ((di5) obj).e.size();
+                return ((fi5) obj).e.size();
             case 5:
-                return ((zf9) obj).n.size();
+                return ((bg9) obj).n.size();
             case 6:
-                return ((naa) obj).w0.size();
+                return ((paa) obj).w0.size();
             default:
-                return ((pac) obj).c.size();
+                return ((rac) obj).c.size();
         }
     }
 
-    @Override // due
+    @Override // fue
     public final int d() {
         byte b = this.a;
         Object obj = this.b;

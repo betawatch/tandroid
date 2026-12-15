@@ -6,9 +6,9 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uq3 implements jq3, xi5 {
+public final /* synthetic */ class uq3 implements jq3, zi5 {
     public final /* synthetic */ int a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
@@ -51,8 +51,8 @@ public final /* synthetic */ class uq3 implements jq3, xi5 {
             lp3 lp3Var2 = cr3Var.m;
             lp3 o0 = z2 ? DictationAsr.o0(str2, lp3Var2) : DictationAsr.p0(str2, lp3Var2, false);
             if (o0 != null) {
-                if (n.b >= 0.6f && (str = n.a) != null && !str.equals(mj7.e1().getString("tinylid_lang", null))) {
-                    mj7.e1().edit().putString("tinylid_lang", str).apply();
+                if (n.b >= 0.6f && (str = n.a) != null && !str.equals(oj7.e1().getString("tinylid_lang", null))) {
+                    oj7.e1().edit().putString("tinylid_lang", str).apply();
                 }
                 cr3Var.n(n.a);
             }
@@ -101,7 +101,7 @@ public final /* synthetic */ class uq3 implements jq3, xi5 {
         }
     }
 
-    @Override // xi5
+    @Override // zi5
     public final void b(ArrayList arrayList, boolean z, boolean z2) {
         PrivacyControlActivity privacyControlActivity = (PrivacyControlActivity) this.c;
         boolean[] zArr = privacyControlActivity.G;

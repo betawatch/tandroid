@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-final class zzao extends dqb implements hw4 {
+final class zzao extends fqb implements jw4 {
     int zza;
     final /* synthetic */ zzar zzb;
     final /* synthetic */ String zzc;
@@ -22,9 +22,9 @@ final class zzao extends dqb implements hw4 {
         return zzaoVar;
     }
 
-    @Override // hw4
+    @Override // jw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzao) create((zzhk) obj, (qz2) obj2)).invokeSuspend(ojc.a);
+        return ((zzao) create((zzhk) obj, (qz2) obj2)).invokeSuspend(qjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:15:0x0038, code lost:
@@ -53,7 +53,7 @@ final class zzao extends dqb implements hw4 {
             obj = zzarVar.zzg(e, this);
         }
         if (i == 0) {
-            c9f.b(obj);
+            e9f.b(obj);
             zzhk zzhkVar = (zzhk) this.zzd;
             zzar zzarVar2 = this.zzb;
             int zza = zzarVar2.zza();
@@ -62,10 +62,10 @@ final class zzao extends dqb implements hw4 {
             obj = new zzhf(37, zzanVar, new Integer(zza)).zza(zzhkVar, this);
         } else {
             if (i != 1) {
-                c9f.b(obj);
+                e9f.b(obj);
                 return (zzat) obj;
             }
-            c9f.b(obj);
+            e9f.b(obj);
         }
         return (zzat) obj;
     }

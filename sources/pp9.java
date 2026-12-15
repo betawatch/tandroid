@@ -1,71 +1,188 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.text.SpannableString;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.HorizontalScrollView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class pp9 extends HorizontalScrollView {
-    public final lp3 a;
-    public final gn b;
-    public final gn c;
-    public final /* synthetic */ up9 d;
+public final class pp9 implements q44 {
+    public final /* synthetic */ wp9 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pp9(up9 up9Var, Context context) {
-        super(context);
-        this.d = up9Var;
-        this.a = new lp3((byte) 8);
-        f73 f73Var = f73.h;
-        this.b = new gn(300L, this, f73Var);
-        this.c = new gn(300L, this, f73Var);
+    public pp9(wp9 wp9Var) {
+        this.a = wp9Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(canScrollHorizontally(-1));
-        float d2 = this.c.d(canScrollHorizontally(1));
-        if (d > 0.0f || d2 > 0.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), sv7.d4, 31);
-        } else {
-            canvas2 = canvas;
+    @Override // q44
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // q44
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // q44
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // q44
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // q44
+    public final int f() {
+        return 0;
+    }
+
+    @Override // q44
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // q44
+    public final void j(int i) {
+        bp9 focusedEditTextOrNull;
+        wp9 wp9Var = this.a;
+        if (i != 0 && (focusedEditTextOrNull = wp9Var.Q.getFocusedEditTextOrNull()) != null) {
+            wp9Var.S0 = focusedEditTextOrNull;
+            wp9Var.T0 = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
         }
-        super.dispatchDraw(canvas2);
-        if (d > 0.0f || d2 > 0.0f) {
-            canvas2.save();
-            lp3 lp3Var = this.a;
-            if (d > 0.0f) {
-                RectF rectF = bm.P;
-                rectF.set(getScrollX(), 0.0f, bm.M(48.0f) + getScrollX(), getHeight());
-                lp3Var.q(canvas2, rectF, 0, d);
+        boolean z = i != 0;
+        wp9Var.D0 = z;
+        wp9Var.c0(z);
+    }
+
+    @Override // q44
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // q44
+    public final boolean l() {
+        bp9 u0 = this.a.u0();
+        if (u0 == null || u0.length() == 0) {
+            return false;
+        }
+        u0.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override // q44
+    public final void m(String str) {
+        wp9 wp9Var = this.a;
+        bp9 u0 = wp9Var.u0();
+        if (u0 != null) {
+            int v0 = wp9Var.v0(u0);
+            try {
+                CharSequence m = ry3.m(str, u0.getPaint().getFontMetricsInt(), false, null, 0);
+                u0.setText(u0.getText().insert(v0, m));
+                int length = v0 + m.length();
+                u0.setSelection(length, length);
+                if (u0 == wp9Var.S0) {
+                    wp9Var.T0 = length;
+                }
+            } catch (Exception unused) {
             }
-            if (d2 > 0.0f) {
-                RectF rectF2 = bm.P;
-                rectF2.set((getWidth() + getScrollX()) - bm.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
-                lp3Var.q(canvas2, rectF2, 2, d2);
-            }
-            canvas2.restore();
         }
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int mode = View.MeasureSpec.getMode(i);
-        if (mode == 1073741824) {
-            super.onMeasure(i, i2);
-            return;
+    @Override // q44
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override // q44
+    public final void s(ArrayList arrayList) {
+        this.a.presentFragment(new StickersActivity(5, arrayList));
+    }
+
+    @Override // q44
+    public final void v() {
+        this.a.presentFragment(new StickersActivity(0, null));
+    }
+
+    @Override // q44
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        wp9 wp9Var = this.a;
+        bp9 u0 = wp9Var.u0();
+        if (u0 != null) {
+            int v0 = wp9Var.v0(u0);
+            try {
+                if (str == null) {
+                    str = "😀";
+                }
+                SpannableString spannableString = new SpannableString(str);
+                bn bnVar = document != null ? new bn(document, u0.getPaint().getFontMetricsInt()) : new bn(j, u0.getPaint().getFontMetricsInt());
+                bnVar.cacheType = qm.f();
+                spannableString.setSpan(bnVar, 0, spannableString.length(), 33);
+                u0.setText(u0.getText().insert(v0, spannableString));
+                int length = v0 + spannableString.length();
+                u0.setSelection(length, length);
+                if (u0 == wp9Var.S0) {
+                    wp9Var.T0 = length;
+                }
+            } catch (Exception unused) {
+            }
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-        int measuredWidth = getMeasuredWidth();
-        int i3 = this.d.l0;
-        if (mode == Integer.MIN_VALUE) {
-            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
-        }
-        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
+    }
+
+    @Override // q44
+    public final boolean z() {
+        return this.a.D0;
+    }
+
+    @Override // q44
+    public final void n() {
+    }
+
+    @Override // q44
+    public final void p() {
+    }
+
+    @Override // q44
+    public final void t() {
+    }
+
+    @Override // q44
+    public final void g(ogc ogcVar) {
+    }
+
+    @Override // q44
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // q44
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // q44
+    public final void r(int i) {
+    }
+
+    @Override // q44
+    public final void y(long j) {
+    }
+
+    @Override // q44
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override // q44
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // q44
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override // q44
+    public final void x(View view, TLRPC.Document document, String str, Object obj, za7 za7Var, boolean z, int i) {
     }
 }

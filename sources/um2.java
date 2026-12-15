@@ -4,7 +4,7 @@ import android.graphics.Typeface;
 import android.text.TextPaint;
 import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class um2 extends CharacterStyle {
     public final String a;
@@ -17,16 +17,16 @@ public final class um2 extends CharacterStyle {
         this.a = str;
         this.b = str2;
         int length = str2 == null ? 0 : str2.length();
-        uv8 uv8Var = xm2.a;
+        wv8 wv8Var = xm2.a;
         this.c = length > 120 ? 5 : length > 50 ? 3 : 2;
     }
 
     @Override // android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
         if (this.d) {
-            textPaint.setTextSize(bm.M(hoa.S0 - this.c));
+            textPaint.setTextSize(bm.M(joa.S0 - this.c));
         }
-        textPaint.setColor(eyb.v0(null, eyb.Pc, false));
+        textPaint.setColor(gyb.v0(null, gyb.Pc, false));
         textPaint.setTypeface(Typeface.MONOSPACE);
         textPaint.setUnderlineText(false);
     }

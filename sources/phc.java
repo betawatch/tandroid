@@ -1,75 +1,83 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class phc implements RequestDelegate {
+public final /* synthetic */ class phc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vhc b;
+    public final /* synthetic */ xhc b;
 
-    public /* synthetic */ phc(vhc vhcVar, byte b) {
+    public /* synthetic */ phc(xhc xhcVar, byte b) {
         this.a = b;
-        this.b = vhcVar;
+        this.b = xhcVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        final byte b2 = 0;
-        final byte b3 = 1;
-        final vhc vhcVar = this.b;
+        int i = 0;
+        xhc xhcVar = this.b;
         switch (b) {
             case 0:
-                bm.f3(new Runnable() { // from class: shc
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        vhc vhcVar2 = vhcVar;
-                        switch (b4) {
-                            case 0:
-                                vhcVar2.k0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                vhcVar2.l0(tLObject2, tL_error2);
-                                break;
-                        }
+                EditTextBoldCursor editTextBoldCursor = xhcVar.n;
+                if (editTextBoldCursor != null) {
+                    if (editTextBoldCursor.length() == 0) {
+                        xhcVar.G0(true);
+                        return;
                     }
-                });
-                break;
+                    xhcVar.c0[2].L(49);
+                    xhcVar.c0[2].P(false, 0.0f);
+                    xhcVar.a.d();
+                    return;
+                }
+                return;
             case 1:
-                bm.f3(new rhc(vhcVar, tL_error, b3));
-                break;
+                EditTextBoldCursor editTextBoldCursor2 = xhcVar.n;
+                if (editTextBoldCursor2 == null || editTextBoldCursor2.getVisibility() != 0) {
+                    return;
+                }
+                xhcVar.n.requestFocus();
+                bm.H3(xhcVar.n);
+                return;
             case 2:
-                bm.f3(new rhc(vhcVar, tL_error, b2));
-                break;
+                yl6 yl6Var = xhcVar.s;
+                if (yl6Var == null || yl6Var.getVisibility() != 0) {
+                    return;
+                }
+                xhcVar.s.f[0].requestFocus();
+                return;
             case 3:
-                bm.f3(new rhc(vhcVar, tL_error, (byte) 3));
-                break;
-            default:
-                vhcVar.getClass();
-                bm.f3(new Runnable() { // from class: shc
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        vhc vhcVar2 = vhcVar;
-                        switch (b4) {
-                            case 0:
-                                vhcVar2.k0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                vhcVar2.l0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
+                if (xhcVar.d0 != null) {
+                    xhcVar.G0(false);
+                    return;
+                }
+                return;
+            case 4:
+                xhcVar.q0();
+                return;
+            case 5:
+                bm.g3(new phc(xhcVar, (byte) 7), 150L);
+                return;
+            case 6:
+                xhcVar.J0();
+                return;
+            case 7:
+                zm2[] zm2VarArr = xhcVar.s.f;
+                int length = zm2VarArr.length;
+                while (i < length) {
+                    zm2VarArr[i].B(0.0f);
+                    i++;
+                }
+                return;
+        }
+        while (true) {
+            zm2[] zm2VarArr2 = xhcVar.s.f;
+            if (i >= zm2VarArr2.length) {
+                return;
+            }
+            zm2VarArr2[i].B(0.0f);
+            i++;
         }
     }
 }

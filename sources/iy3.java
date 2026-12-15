@@ -6,9 +6,9 @@ import java.util.Locale;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class iy3 extends w4e {
+public final class iy3 extends y4e {
     public final /* synthetic */ boolean a;
     public final /* synthetic */ ky3 b;
 
@@ -17,18 +17,18 @@ public final class iy3 extends w4e {
         this.a = z;
     }
 
-    @Override // w4e, qy0
+    @Override // y4e, qy0
     public final void a() {
         String valueOf;
         int intValue;
         ky3 ky3Var = this.b;
         RadialProgressView radialProgressView = ky3Var.n1;
         gy3 gy3Var = ky3Var.h1;
-        m9d m9dVar = ky3Var.i1;
+        o9d o9dVar = ky3Var.i1;
         if (this.a && ky3Var.i1.g(ky3Var.A1, null, null, ky3Var.y1, true)) {
             radialProgressView.setVisibility(4);
             gy3Var.setVisibility(4);
-            m9dVar.setVisibility(0);
+            o9dVar.setVisibility(0);
             return;
         }
         radialProgressView.setVisibility(0);
@@ -36,17 +36,17 @@ public final class iy3 extends w4e {
         ky3Var.p1.setVisibility(0);
         ky3Var.q1.setVisibility(4);
         gy3Var.setKeepScreenOn(true);
-        m9dVar.setVisibility(4);
-        m9dVar.getControlsView().setVisibility(4);
-        m9dVar.getTextureView().setVisibility(4);
-        if (m9dVar.getTextureImageView() != null) {
-            m9dVar.getTextureImageView().setVisibility(4);
+        o9dVar.setVisibility(4);
+        o9dVar.getControlsView().setVisibility(4);
+        o9dVar.getTextureView().setVisibility(4);
+        if (o9dVar.getTextureImageView() != null) {
+            o9dVar.getTextureImageView().setVisibility(4);
         }
         ky3Var.i1.g(null, null, null, null, false);
         HashMap hashMap = new HashMap();
         hashMap.put("Referer", "messenger.telegram.org");
         try {
-            String youtubeId = m9dVar.getYoutubeId();
+            String youtubeId = o9dVar.getYoutubeId();
             if (youtubeId == null) {
                 gy3Var.loadUrl(ky3Var.A1, hashMap);
                 return;
@@ -83,16 +83,16 @@ public final class iy3 extends w4e {
         }
     }
 
-    @Override // w4e, qy0
+    @Override // y4e, qy0
     public final boolean b() {
         ky3 ky3Var = this.b;
-        m9d m9dVar = ky3Var.i1;
-        boolean z = m9dVar.U;
+        o9d o9dVar = ky3Var.i1;
+        boolean z = o9dVar.U;
         if (z) {
             if (z) {
-                m9dVar.U = false;
-                m9dVar.m();
-                m9dVar.l(false);
+                o9dVar.U = false;
+                o9dVar.m();
+                o9dVar.l(false);
             }
             return false;
         }

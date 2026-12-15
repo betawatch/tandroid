@@ -9,7 +9,7 @@ import java.util.WeakHashMap;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ExternalActionActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class uq implements ViewTreeObserver.OnGlobalLayoutListener {
     public final /* synthetic */ byte a;
@@ -42,7 +42,7 @@ public final class uq implements ViewTreeObserver.OnGlobalLayoutListener {
             case 1:
                 cr crVar = (cr) obj;
                 fr frVar2 = crVar.X;
-                WeakHashMap weakHashMap = trc.a;
+                WeakHashMap weakHashMap = vrc.a;
                 if (!frVar2.isAttachedToWindow() || !frVar2.getGlobalVisibleRect(crVar.V)) {
                     crVar.dismiss();
                     break;
@@ -80,23 +80,23 @@ public final class uq implements ViewTreeObserver.OnGlobalLayoutListener {
                 }
                 break;
             case 4:
-                g17 g17Var = (g17) obj;
-                g17Var.V.getViewTreeObserver().removeGlobalOnLayoutListener(this);
-                HashSet hashSet = g17Var.Y;
+                i17 i17Var = (i17) obj;
+                i17Var.V.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+                HashSet hashSet = i17Var.Y;
                 if (hashSet != null && hashSet.size() != 0) {
-                    w07 w07Var = new w07(g17Var, b2);
-                    int firstVisiblePosition = g17Var.V.getFirstVisiblePosition();
+                    y07 y07Var = new y07(i17Var, b2);
+                    int firstVisiblePosition = i17Var.V.getFirstVisiblePosition();
                     boolean z = false;
-                    while (i < g17Var.V.getChildCount()) {
-                        View childAt = g17Var.V.getChildAt(i);
-                        if (g17Var.Y.contains((n27) g17Var.W.getItem(firstVisiblePosition + i))) {
+                    while (i < i17Var.V.getChildCount()) {
+                        View childAt = i17Var.V.getChildAt(i);
+                        if (i17Var.Y.contains((p27) i17Var.W.getItem(firstVisiblePosition + i))) {
                             AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 1.0f);
-                            alphaAnimation.setDuration(g17Var.z0);
+                            alphaAnimation.setDuration(i17Var.z0);
                             alphaAnimation.setFillEnabled(true);
                             alphaAnimation.setFillAfter(true);
                             z = z;
                             if (!z) {
-                                alphaAnimation.setAnimationListener(w07Var);
+                                alphaAnimation.setAnimationListener(y07Var);
                                 z = true;
                             }
                             childAt.clearAnimation();
@@ -107,26 +107,26 @@ public final class uq implements ViewTreeObserver.OnGlobalLayoutListener {
                     }
                     break;
                 } else {
-                    g17Var.j(true);
+                    i17Var.j(true);
                     break;
                 }
             case 5:
-                l38 l38Var = (l38) obj;
-                l38Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                int currentItem = l38Var.e.getCurrentItem();
-                l38Var.h = currentItem;
-                l38Var.d(currentItem, 0);
+                n38 n38Var = (n38) obj;
+                n38Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                int currentItem = n38Var.e.getCurrentItem();
+                n38Var.h = currentItem;
+                n38Var.d(currentItem, 0);
                 break;
             default:
-                n0b n0bVar = (n0b) obj;
-                d97 d97Var = n0bVar.n;
-                if (n0bVar.a() && !d97Var.O) {
-                    View view2 = n0bVar.y;
+                p0b p0bVar = (p0b) obj;
+                f97 f97Var = p0bVar.n;
+                if (p0bVar.a() && !f97Var.O) {
+                    View view2 = p0bVar.y;
                     if (view2 != null && view2.isShown()) {
-                        d97Var.f();
+                        f97Var.f();
                         break;
                     } else {
-                        n0bVar.dismiss();
+                        p0bVar.dismiss();
                         break;
                     }
                 }

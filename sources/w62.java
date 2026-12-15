@@ -7,18 +7,18 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.ShutterButton;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class w62 implements cua {
+public final class w62 implements eua {
     public File a;
     public boolean b;
-    public final /* synthetic */ ayb c;
+    public final /* synthetic */ cyb c;
     public final /* synthetic */ FrameLayout d;
     public final /* synthetic */ ChatAttachAlertPhotoLayout e;
 
-    public w62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, ayb aybVar, FrameLayout frameLayout) {
+    public w62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, cyb cybVar, FrameLayout frameLayout) {
         this.e = chatAttachAlertPhotoLayout;
-        this.c = aybVar;
+        this.c = cybVar;
         this.d = frameLayout;
     }
 
@@ -31,13 +31,13 @@ public final class w62 implements cua {
             return;
         }
         byte b = 0;
-        if (shutterButton.getState() == dua.b) {
+        if (shutterButton.getState() == fua.b) {
             chatAttachAlertPhotoLayout.L0();
             CameraController.getInstance().stopVideoRecording(chatAttachAlertPhotoLayout.e0.getCameraSession(), false);
-            shutterButton.a(dua.a);
+            shutterButton.a(fua.a);
         } else {
             if (!chatAttachAlertPhotoLayout.J0) {
-                l4c.x(null, 2131749280, new m41(chatAttachAlertPhotoLayout.e0, this.c), null);
+                n4c.x(null, 2131749280, new m41(chatAttachAlertPhotoLayout.e0, this.c), null);
                 return;
             }
             e eVar = b32Var.k1;

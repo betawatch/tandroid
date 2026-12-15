@@ -1,27 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class sv9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uv9 b;
+import java.util.Iterator;
 
-    public /* synthetic */ sv9(uv9 uv9Var, byte b) {
-        this.a = b;
-        this.b = uv9Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class sv9 implements Iterator {
+    public byte a;
+    public Object b;
+    public int c;
+    public int d;
+    public final /* synthetic */ tv9 e;
+
+    public sv9(tv9 tv9Var) {
+        this.e = tv9Var;
+        this.c = tv9Var.d;
+        this.d = tv9Var.c;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uv9 uv9Var = this.b;
-        switch (b) {
-            case 0:
-                uv9Var.g(false);
-                break;
-            default:
-                sv7.f(uv9Var.c).k(sv7.j5, new Object[0]);
-                break;
+    public final boolean a() {
+        this.a = (byte) 3;
+        int i = this.c;
+        if (i == 0) {
+            this.a = (byte) 2;
+            return false;
         }
+        tv9 tv9Var = this.e;
+        Object[] objArr = tv9Var.a;
+        int i2 = this.d;
+        this.b = objArr[i2];
+        this.a = (byte) 1;
+        this.d = (i2 + 1) % tv9Var.b;
+        this.c = i - 1;
+        return true;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        byte b = this.a;
+        if (b == 0) {
+            return a();
+        }
+        if (b == 1) {
+            return true;
+        }
+        if (b == 2) {
+            return false;
+        }
+        ji6.j("hasNext called when the iterator is in the FAILED state.");
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        if (b == 1) {
+            this.a = (byte) 0;
+            return this.b;
+        }
+        if (b == 2 || !a()) {
+            j95.p();
+            return null;
+        }
+        this.a = (byte) 0;
+        return this.b;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

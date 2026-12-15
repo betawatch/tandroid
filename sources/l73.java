@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class l73 implements mob {
-    public static final p61 c = new p61(new y41(3), er7.b);
-    public final zu5 a;
+public final class l73 implements oob {
+    public static final p61 c = new p61(new y41(3), gr7.b);
+    public final bv5 a;
     public final long[] b;
 
     /* JADX WARN: Removed duplicated region for block: B:45:0x0104  */
@@ -16,13 +16,13 @@ public final class l73 implements mob {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public l73(ji9 ji9Var) {
+    public l73(li9 li9Var) {
         long j;
-        int i = ji9Var.d;
+        int i = li9Var.d;
         long j2 = -9223372036854775807L;
         int i2 = 0;
         if (i == 1) {
-            xu5 listIterator = ji9Var.listIterator(0);
+            zu5 listIterator = li9Var.listIterator(0);
             Object next = listIterator.next();
             if (listIterator.hasNext()) {
                 StringBuilder sb = new StringBuilder("expected one element but was: <");
@@ -42,14 +42,14 @@ public final class l73 implements mob {
             long j3 = k73Var.b;
             long j4 = k73Var.c;
             long j5 = j3 == -9223372036854775807L ? 0L : j3;
-            zu5 zu5Var = k73Var.a;
+            bv5 bv5Var = k73Var.a;
             if (j4 == -9223372036854775807L) {
-                this.a = zu5.u(zu5Var);
+                this.a = bv5.u(bv5Var);
                 this.b = new long[]{j5};
                 return;
             } else {
-                xu5 xu5Var = zu5.b;
-                this.a = zu5.v(zu5Var, ji9.e);
+                zu5 zu5Var = bv5.b;
+                this.a = bv5.v(bv5Var, li9.e);
                 this.b = new long[]{j5, j4 + j5};
                 return;
             }
@@ -58,31 +58,31 @@ public final class l73 implements mob {
         this.b = jArr;
         Arrays.fill(jArr, Long.MAX_VALUE);
         ArrayList arrayList = new ArrayList();
-        ji9 w = zu5.w(c, ji9Var);
+        li9 w = bv5.w(c, li9Var);
         int i3 = 0;
         while (i2 < w.d) {
             k73 k73Var2 = (k73) w.get(i2);
             long j6 = k73Var2.b;
             long j7 = k73Var2.c;
-            zu5 zu5Var2 = k73Var2.a;
+            bv5 bv5Var2 = k73Var2.a;
             j6 = j6 == j2 ? 0L : j6;
             long j8 = j6 + j7;
             if (i3 != 0) {
                 int i4 = i3 - 1;
                 long j9 = this.b[i4];
                 if (j9 >= j6) {
-                    if (j9 == j6 && ((zu5) arrayList.get(i4)).isEmpty()) {
-                        arrayList.set(i4, zu5Var2);
+                    if (j9 == j6 && ((bv5) arrayList.get(i4)).isEmpty()) {
+                        arrayList.set(i4, bv5Var2);
                         j = j2;
                     } else {
                         j = j2;
-                        lqd.f("CuesWithTimingSubtitle", "Truncating unsupported overlapping cues.");
+                        nqd.f("CuesWithTimingSubtitle", "Truncating unsupported overlapping cues.");
                         this.b[i4] = j6;
-                        arrayList.set(i4, zu5Var2);
+                        arrayList.set(i4, bv5Var2);
                     }
                     if (j7 == j) {
                         this.b[i3] = j8;
-                        arrayList.add(ji9.e);
+                        arrayList.add(li9.e);
                         i3++;
                     }
                     i2++;
@@ -91,42 +91,42 @@ public final class l73 implements mob {
             }
             j = j2;
             this.b[i3] = j6;
-            arrayList.add(zu5Var2);
+            arrayList.add(bv5Var2);
             i3++;
             if (j7 == j) {
             }
             i2++;
             j2 = j;
         }
-        this.a = zu5.q(arrayList);
+        this.a = bv5.q(arrayList);
     }
 
-    @Override // mob
+    @Override // oob
     public final int b(long j) {
-        int b = pmc.b(this.b, j, false);
+        int b = smc.b(this.b, j, false);
         if (b < this.a.size()) {
             return b;
         }
         return -1;
     }
 
-    @Override // mob
+    @Override // oob
     public final long d(int i) {
-        m7f.f(i < this.a.size());
+        o7f.f(i < this.a.size());
         return this.b[i];
     }
 
-    @Override // mob
+    @Override // oob
     public final List g(long j) {
-        int f = pmc.f(this.b, j, false);
+        int f = smc.f(this.b, j, false);
         if (f != -1) {
-            return (zu5) this.a.get(f);
+            return (bv5) this.a.get(f);
         }
-        xu5 xu5Var = zu5.b;
-        return ji9.e;
+        zu5 zu5Var = bv5.b;
+        return li9.e;
     }
 
-    @Override // mob
+    @Override // oob
     public final int h() {
         return this.a.size();
     }

@@ -1,23 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class x2c extends h3a implements Runnable {
-    public final long f;
+public final class x2c extends vs4 {
+    public final nz6 f;
 
-    public x2c(long j, qz2 qz2Var) {
-        super(qz2Var, qz2Var.getContext());
-        this.f = j;
+    public x2c(l2c l2cVar, nz6 nz6Var) {
+        super(l2cVar);
+        this.f = nz6Var;
     }
 
-    @Override // c2, g26
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        kte.b(this.d);
-        i(new w2c("Timed out waiting for " + this.f + " ms", this));
+    @Override // vs4, l2c
+    public final k2c m(int i, k2c k2cVar, long j) {
+        super.m(i, k2cVar, j);
+        nz6 nz6Var = this.f;
+        k2cVar.b = nz6Var;
+        iz6 iz6Var = nz6Var.b;
+        return k2cVar;
     }
 }

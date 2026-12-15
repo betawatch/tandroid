@@ -1,72 +1,62 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jc8 implements zmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kc8 b;
+public final class jc8 extends gg9 {
+    public final /* synthetic */ boolean g3;
+    public final /* synthetic */ tc8 h3;
 
-    public /* synthetic */ jc8(kc8 kc8Var, byte b) {
-        this.a = b;
-        this.b = kc8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public jc8(tc8 tc8Var, Context context, cyb cybVar, int i) {
+        super(context, cybVar);
+        this.h3 = tc8Var;
+        this.g3 = i;
     }
 
-    @Override // zmc
-    public final void a(Object obj) {
-        int i;
-        wc8 wc8Var;
-        rc8 rc8Var;
-        byte b = this.a;
-        kc8 kc8Var = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                rc8 rc8Var2 = kc8Var.e;
-                TL_stars.StarGift starGift = num.intValue() == 0 ? null : (TL_stars.StarGift) rc8Var2.N.get(num);
-                rc8Var2.L = starGift;
-                yc8 yc8Var = rc8Var2.q0;
-                yl9 yl9Var = rc8Var2.K;
-                if (starGift == null) {
-                    if (yl9Var != null) {
-                        yl9Var.i();
-                        rc8Var2.K = null;
-                    }
-                } else if (yl9Var == null || !yl9Var.k(starGift.id)) {
-                    i = ((e) yc8Var).currentAccount;
-                    yl9 yl9Var2 = new yl9(i, rc8Var2.L.id, new jc8(kc8Var, (byte) 2));
-                    yl9Var2.w = true;
-                    rc8Var2.K = yl9Var2;
-                    yl9Var2.q(false);
-                }
-                rc8Var2.e();
-                (yc8Var.J.getCurrentPosition() == 1 ? yc8Var.n : yc8Var.h).d();
-                break;
-            case 1:
-                rc8 rc8Var3 = kc8Var.e;
-                rc8Var3.h = ((Integer) obj).intValue();
-                rc8Var3.r = null;
-                rc8Var3.s = null;
-                rc8Var3.J = null;
-                rc8Var3.j(true);
-                rc8Var3.i();
-                rc8Var3.f(true);
-                qc8 qc8Var = rc8Var3.E;
-                if (qc8Var != null) {
-                    qc8Var.invalidate();
-                }
-                yc8 yc8Var2 = rc8Var3.q0;
-                rc8 rc8Var4 = yc8Var2.n;
-                if (rc8Var4 != null && (wc8Var = rc8Var4.a) != null && (rc8Var = yc8Var2.h) != null) {
-                    wc8Var.a(rc8Var.h);
-                    break;
-                }
-                break;
-            default:
-                kc8Var.e.d();
-                break;
+    @Override // gg9
+    public final Integer c1(int i) {
+        tc8 tc8Var = this.h3;
+        if ((i < tc8Var.c0 || i >= tc8Var.d0) && (i < tc8Var.e0 || i >= tc8Var.f0)) {
+            return super.c1(i);
         }
+        return 0;
+    }
+
+    @Override // gg9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        tc8 tc8Var = this.h3;
+        zc8 zc8Var = tc8Var.F;
+        if (!tc8Var.H || zc8Var == null || tc8Var.G == null) {
+            return;
+        }
+        int save = canvas.save();
+        canvas.translate(zc8Var.getLeft() + tc8Var.G.getLeft(), tc8Var.G.getTop());
+        zc8Var.draw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        tc8 tc8Var = this.h3;
+        tc8Var.h();
+        if (tc8Var.L != null) {
+            if (tc8Var.K == null || !tc8Var.b()) {
+                return;
+            }
+            tc8Var.K.q(false);
+            return;
+        }
+        ad8 ad8Var = tc8Var.q0;
+        x6b x6bVar = this.g3 ? ad8Var.c : ad8Var.b;
+        if (x6bVar == null || !tc8Var.b()) {
+            return;
+        }
+        x6bVar.a();
     }
 }

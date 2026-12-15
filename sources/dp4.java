@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dp4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dyb b;
+    public final /* synthetic */ fyb b;
 
-    public /* synthetic */ dp4(dyb dybVar, byte b) {
+    public /* synthetic */ dp4(fyb fybVar, byte b) {
         this.a = b;
-        this.b = dybVar;
+        this.b = fybVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        dyb dybVar = this.b;
+        fyb fybVar = this.b;
         switch (b) {
             case 0:
-                sv7.e().k(sv7.y4, dybVar, Boolean.TRUE, null, -1);
+                uv7.e().k(uv7.y4, fybVar, Boolean.TRUE, null, -1);
                 break;
             default:
-                dybVar.r();
+                fybVar.r();
                 break;
         }
     }

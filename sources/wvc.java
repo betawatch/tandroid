@@ -1,32 +1,52 @@
 // default package
 
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wvc implements Runnable {
+public final /* synthetic */ class wvc implements RequestDelegate {
     public final /* synthetic */ byte a;
     public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ TLRPC.GroupCallParticipant c;
 
-    public /* synthetic */ wvc(VoIPService voIPService, TLRPC.GroupCallParticipant groupCallParticipant, byte b) {
+    public /* synthetic */ wvc(VoIPService voIPService, byte b) {
         this.a = b;
         this.b = voIPService;
-        this.c = groupCallParticipant;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        TLRPC.GroupCallParticipant groupCallParticipant = this.c;
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$29(groupCallParticipant);
+                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
+                break;
+            case 1:
+                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
+                break;
+            case 2:
+                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
+                break;
+            case 3:
+                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
+                break;
+            case 4:
+                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
+                break;
+            case 5:
+                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
+                break;
+            case 6:
+                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
+                break;
+            case 7:
+                voIPService.lambda$hangUp$4(tLObject, tL_error);
                 break;
             default:
-                voIPService.lambda$startConferenceGroupCall$40(groupCallParticipant);
+                voIPService.lambda$hangUp$5(tLObject, tL_error);
                 break;
         }
     }

@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hu2 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -39,18 +39,18 @@ public final /* synthetic */ class hu2 implements RequestDelegate {
                 ((ConferenceCall) obj4).lambda$poll$8((TL_phone.getGroupCallChainBlocks) obj3, this.b, (AtomicBoolean) obj2, (AtomicInteger) obj, tLObject, tL_error);
                 break;
             case 1:
-                mj7 mj7Var = (mj7) obj4;
+                oj7 oj7Var = (oj7) obj4;
                 TLRPC.TL_messages_setChatAvailableReactions tL_messages_setChatAvailableReactions = (TLRPC.TL_messages_setChatAvailableReactions) obj3;
                 ja2 ja2Var = (ja2) obj2;
                 ka2 ka2Var = (ka2) obj;
-                mj7Var.getClass();
+                oj7Var.getClass();
                 if (tLObject == null) {
-                    bm.f3(new bf7(ka2Var, tL_error, (byte) 10));
+                    bm.f3(new df7(ka2Var, tL_error, (byte) 10));
                     break;
                 } else {
-                    mj7Var.Z3((TLRPC.Updates) tLObject, false);
+                    oj7Var.Z3((TLRPC.Updates) tLObject, false);
                     long j = this.b;
-                    TLRPC.ChatFull N0 = mj7Var.N0(j);
+                    TLRPC.ChatFull N0 = oj7Var.N0(j);
                     if (N0 != null) {
                         if (N0 instanceof TLRPC.TL_chatFull) {
                             N0.flags |= 262144;
@@ -59,13 +59,13 @@ public final /* synthetic */ class hu2 implements RequestDelegate {
                             N0.flags |= TLObject.FLAG_30;
                         }
                         N0.available_reactions = tL_messages_setChatAvailableReactions.available_reactions;
-                        mj7Var.getMessagesStorage().S1(N0, false);
+                        oj7Var.getMessagesStorage().S1(N0, false);
                     }
-                    bm.f3(new iw6((Object) mj7Var, (Object) ja2Var, j, (byte) 4));
+                    bm.f3(new kw6((Object) oj7Var, (Object) ja2Var, j, (byte) 4));
                     break;
                 }
             case 2:
-                bm.f3(new zv6(tL_error, (gw1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
+                bm.f3(new bw6(tL_error, (gw1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
                 break;
             default:
                 bm.f3(new vn1(obj4, (Object) tLObject, this.b, obj3, obj2, obj, (byte) 6));

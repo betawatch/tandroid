@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bx3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -33,13 +33,13 @@ public final /* synthetic */ class bx3 implements Runnable {
                 cx3Var.h();
                 ArrayList arrayList = cx3Var.a;
                 if (!arrayList.isEmpty()) {
-                    ((dza) arrayList.get(0)).q = new bx3(cx3Var, (byte) 3);
+                    ((fza) arrayList.get(0)).q = new bx3(cx3Var, (byte) 3);
                     float sqrt = (float) Math.sqrt(Math.pow(cx3Var.getHeight(), 2.0d) + Math.pow(cx3Var.getWidth(), 2.0d));
                     int size = arrayList.size();
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        ((dza) obj).j(cx3Var.w, cx3Var.x, sqrt, true);
+                        ((fza) obj).j(cx3Var.w, cx3Var.x, sqrt, true);
                     }
                     break;
                 }

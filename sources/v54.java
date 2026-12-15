@@ -2,7 +2,7 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class v54 implements d03, Serializable {
     public static final v54 a = new v54();
@@ -34,7 +34,7 @@ public final class v54 implements d03, Serializable {
     }
 
     @Override // d03
-    public final Object fold(Object obj, hw4 hw4Var) {
+    public final Object fold(Object obj, jw4 jw4Var) {
         return obj;
     }
 }

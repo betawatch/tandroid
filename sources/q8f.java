@@ -1,111 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public enum q8f implements szd {
-    b(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(5),
-    c(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(sv7.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(sv7.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(sv7.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(sv7.r1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.s1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.t1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(sv7.u1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.A1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.e3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.f3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.j3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.Z4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(sv7.a5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(sv7.b5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(400),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(406),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(407),
-    d(9999);
-
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    q8f(int i) {
-        this.a = i;
-    }
-
-    @Override // szd
-    public final int zza() {
-        return this.a;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public abstract class q8f {
+    public static boolean a(float[] fArr) {
+        if (fArr != null && fArr.length == 8) {
+            float f = fArr[0];
+            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
+                return true;
+            }
+        }
+        return false;
     }
 }

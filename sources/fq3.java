@@ -17,7 +17,7 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract class fq3 {
     public static final HashMap a = new HashMap();
@@ -41,11 +41,11 @@ public abstract class fq3 {
 
     public static void b(LinkedHashMap linkedHashMap) {
         try {
-            fi6 fi6Var = ii6.D0().B;
-            if (fi6Var != null && !TextUtils.isEmpty(fi6Var.c)) {
-                a(linkedHashMap, Locale.forLanguageTag(fi6Var.c.replace('_', '-')));
+            hi6 hi6Var = ki6.D0().B;
+            if (hi6Var != null && !TextUtils.isEmpty(hi6Var.c)) {
+                a(linkedHashMap, Locale.forLanguageTag(hi6Var.c.replace('_', '-')));
             }
-            a(linkedHashMap, ii6.D0().y);
+            a(linkedHashMap, ki6.D0().y);
         } catch (Exception e) {
             cg4.g(e, true);
         }
@@ -76,7 +76,7 @@ public abstract class fq3 {
         kb1 e;
         ArrayList arrayList;
         try {
-            if (!glc.q(i) || (f = glc.h(i).f()) == null || TextUtils.isEmpty(f.phone) || (e = wf8.g().e(f.phone)) == null || (arrayList = e.a) == null) {
+            if (!ilc.q(i) || (f = ilc.h(i).f()) == null || TextUtils.isEmpty(f.phone) || (e = yf8.g().e(f.phone)) == null || (arrayList = e.a) == null) {
                 return;
             }
             int size = arrayList.size();
@@ -151,7 +151,7 @@ public abstract class fq3 {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         c(linkedHashMap, context);
         if (linkedHashMap.isEmpty()) {
-            int i = glc.t0;
+            int i = ilc.t0;
             e(linkedHashMap);
             b(linkedHashMap);
             d(linkedHashMap, i);

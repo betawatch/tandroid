@@ -1,15 +1,49 @@
 // default package
 
+import android.os.Build;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public interface mi6 {
-    String a();
+public final class mi6 {
+    public static final mi6 b = a(new Locale[0]);
+    public final oi6 a;
 
-    Object b();
+    public mi6(oi6 oi6Var) {
+        this.a = oi6Var;
+    }
 
-    Locale get(int i);
+    public static mi6 a(Locale... localeArr) {
+        return Build.VERSION.SDK_INT >= 24 ? new mi6(new pi6(ui0.e(localeArr))) : new mi6(new ni6(localeArr));
+    }
 
-    int size();
+    public static mi6 b(String str) {
+        if (str == null || str.isEmpty()) {
+            return b;
+        }
+        String[] split = str.split(",", -1);
+        int length = split.length;
+        Locale[] localeArr = new Locale[length];
+        for (int i = 0; i < length; i++) {
+            String str2 = split[i];
+            int i2 = li6.a;
+            localeArr[i] = Locale.forLanguageTag(str2);
+        }
+        return a(localeArr);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof mi6) {
+            return this.a.equals(((mi6) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
+    }
 }

@@ -1,110 +1,102 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class hr7 extends vy0 {
-    public final rs1 h1;
-    public final ArrayList i1;
-    public boolean j1;
-    public FrameLayout k1;
-    public Integer l1;
+public final class hr7 extends FrameLayout {
+    public final gn a;
+    public final Paint b;
+    private final Path c;
+    public float d;
+    public final /* synthetic */ jr7 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hr7(Context context, ayb aybVar, View... viewArr) {
-        super(1, aybVar, context, true);
-        List asList = Arrays.asList(viewArr);
-        ArrayList arrayList = new ArrayList();
-        this.i1 = arrayList;
-        if (asList != null) {
-            arrayList.addAll(asList);
-        }
-        fr7 fr7Var = new fr7(this, context);
-        this.b = fr7Var;
-        rs1 rs1Var = new rs1((byte) 3, context, this);
-        this.h1 = rs1Var;
-        int i = this.s0;
-        rs1Var.setPadding(i, 0, i, bm.n);
-        fr7Var.addView(rs1Var, j3f.e(-1, -1, sv7.D1));
+    public hr7(jr7 jr7Var, Context context) {
+        super(context);
+        this.e = jr7Var;
+        this.a = new gn(250L, this, f73.h);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Path();
+        setWillNotDraw(false);
+        paint.setColor(gyb.u0(gyb.b5, jr7Var.H0));
     }
 
-    @Override // vy0
-    public final boolean A() {
-        return this.h1.getCurrentPosition() == 0;
-    }
-
-    public final void A0(LinearLayout linearLayout) {
-        FrameLayout frameLayout = this.k1;
-        if (frameLayout == null) {
-            FrameLayout frameLayout2 = new FrameLayout(getContext());
-            this.k1 = frameLayout2;
-            frameLayout2.setClipChildren(false);
-            this.k1.setClipToPadding(false);
-            this.b.addView(this.k1, j3f.e(-1, -2, 80));
-        } else {
-            frameLayout.removeAllViews();
-        }
-        this.k1.addView(linearLayout, j3f.e(-1, -2, 80));
-        rs1 rs1Var = this.h1;
-        int i = this.s0;
-        rs1Var.setPadding(i, 0, i, 0);
-        ((fr7) this.b).requestLayout();
-    }
-
-    @Override // vy0
-    public final boolean D(MotionEvent motionEvent) {
-        return this.h1.getCurrentPosition() == 0;
-    }
-
-    @Override // vy0, android.app.Dialog
-    public final void onBackPressed() {
-        rs1 rs1Var = this.h1;
-        if (rs1Var.getCurrentPosition() <= 0) {
-            super.onBackPressed();
-            return;
-        }
-        for (View view : rs1Var.getViewPages()) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        jr7 jr7Var = this.e;
+        Integer num = jr7Var.l1;
+        int intValue = num != null ? num.intValue() : gyb.u0(gyb.b5, jr7Var.H0);
+        Paint paint = this.b;
+        paint.setColor(intValue);
+        View[] viewPages = jr7Var.h1.getViewPages();
+        this.d = 0.0f;
+        for (View view : viewPages) {
             if (view != null) {
-                bm.w1(view);
+                float i = Utilities.i(1.0f - Math.abs(view.getTranslationX() / Math.max(1, view.getMeasuredWidth())), 1.0f, 0.0f);
+                float f2 = this.d;
+                if (view instanceof ir7) {
+                    ir7 ir7Var = (ir7) view;
+                    f = Math.max(0.0f, ir7Var.getHeight() - ir7Var.a.getMeasuredHeight());
+                } else {
+                    f = 0.0f;
+                }
+                this.d = (f * i) + f2;
+                view.getVisibility();
             }
         }
-        rs1Var.E(rs1Var.getCurrentPosition() - 1);
+        float e = this.a.e(false, this.d <= ((float) bm.m) ? 1.0f : 0.0f);
+        float max = Math.max(bm.m, this.d) - (bm.m * e);
+        this.d = max;
+        RectF rectF = bm.P;
+        rectF.set(jr7Var.s0, max, getWidth() - jr7Var.s0, bm.M(8.0f) + getHeight());
+        float X1 = bm.X1(e, bm.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, X1, X1, paint);
+        if (jr7Var.E != null) {
+            jr7Var.E.setTranslationY(Math.max((jr7Var.b.getY() + this.d) + jr7Var.r0, jr7Var.E.getHeight() + (bm.M(56.0f) + bm.m)) - jr7Var.E.getBottom());
+        }
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, X1, X1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // vy0, android.app.Dialog
-    public final void show() {
-        if (!this.j1) {
-            this.j1 = true;
-            this.h1.setAdapter(new yo2(this, (byte) 3));
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.d) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        super.show();
-        Integer num = this.l1;
-        if (num != null) {
-            t0(num.intValue());
-        }
+        this.e.dismiss();
+        return true;
     }
 
-    public final void y0(gr7 gr7Var) {
-        this.i1.add(gr7Var);
-        if (this.j1) {
-            rs1 rs1Var = this.h1;
-            rs1Var.D(false);
-            rs1Var.m(false);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        jr7 jr7Var = this.e;
+        FrameLayout frameLayout = jr7Var.k1;
+        if (frameLayout != null) {
+            frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), 0);
+            i3 = jr7Var.k1.getMeasuredHeight();
+        } else {
+            i3 = 0;
         }
-    }
-
-    public final void z0(int i) {
-        this.l1 = Integer.valueOf(i);
-        o0(i);
-        H(i);
-        ((fr7) this.b).invalidate();
+        jr7Var.h1.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - i3), TLObject.FLAG_30));
+        setMeasuredDimension(size, size2);
     }
 }

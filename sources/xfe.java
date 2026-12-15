@@ -1,56 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class xfe implements Cloneable {
-    public final vhe a;
-    public vhe b;
+public final class xfe implements iz7 {
+    public static final xfe a = new xfe();
 
-    public xfe(vhe vheVar) {
-        this.a = vheVar;
-        if (vheVar.m()) {
-            hi6.j("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = (vhe) vheVar.d(4);
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
     }
 
-    public final vhe a() {
-        boolean m = this.b.m();
-        vhe vheVar = this.b;
-        if (m) {
-            vheVar.getClass();
-            bqe.c.a(vheVar.getClass()).zzf(vheVar);
-            vheVar.j();
-            vheVar = this.b;
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        vheVar.getClass();
-        if (vhe.c(vheVar, true)) {
-            return vheVar;
-        }
-        throw new nte();
-    }
-
-    public final void b() {
-        if (this.b.m()) {
-            return;
-        }
-        vhe vheVar = (vhe) this.a.d(4);
-        bqe.c.a(vheVar.getClass()).zzg(vheVar, this.b);
-        this.b = vheVar;
-    }
-
-    public final Object clone() {
-        xfe xfeVar = (xfe) this.a.d(5);
-        boolean m = this.b.m();
-        vhe vheVar = this.b;
-        if (m) {
-            vheVar.getClass();
-            bqe.c.a(vheVar.getClass()).zzf(vheVar);
-            vheVar.j();
-            vheVar = this.b;
-        }
-        xfeVar.b = vheVar;
-        return xfeVar;
+        throw null;
     }
 }

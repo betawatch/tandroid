@@ -18,7 +18,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ro0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -28,31 +28,30 @@ public final /* synthetic */ class ro0 implements RequestDelegate {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ ro0(t6a t6aVar, TLRPC.DecryptedMessage decryptedMessage, TLRPC.EncryptedChat encryptedChat, TLRPC.Message message, bb7 bb7Var, String str) {
+    public /* synthetic */ ro0(v6a v6aVar, TLRPC.DecryptedMessage decryptedMessage, TLRPC.EncryptedChat encryptedChat, TLRPC.Message message, db7 db7Var, String str) {
         this.a = (byte) 15;
-        this.e = t6aVar;
+        this.e = v6aVar;
         this.b = decryptedMessage;
         this.c = encryptedChat;
         this.d = message;
-        this.f = bb7Var;
+        this.f = db7Var;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v0, types: [byte] */
-    /* JADX WARN: Type inference failed for: r5v25 */
-    /* JADX WARN: Type inference failed for: r5v26, types: [int] */
-    /* JADX WARN: Type inference failed for: r5v44 */
+    /* JADX WARN: Type inference failed for: r4v0, types: [byte] */
+    /* JADX WARN: Type inference failed for: r4v25 */
+    /* JADX WARN: Type inference failed for: r4v26, types: [int] */
+    /* JADX WARN: Type inference failed for: r4v39 */
     @Override // org.telegram.tgnet.RequestDelegate
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         TLRPC.Document document;
         TLRPC.Photo photo;
         byte b = this.a;
         String str = "";
-        byte b2 = 16;
-        byte b3 = 4;
+        byte b2 = 4;
         final int i = 0;
         i = 0;
-        final byte b4 = 1;
+        final byte b3 = 1;
         Object obj = this.f;
         Object obj2 = this.d;
         Object obj3 = this.c;
@@ -60,73 +59,73 @@ public final /* synthetic */ class ro0 implements RequestDelegate {
         Object obj5 = this.e;
         switch (b) {
             case 0:
-                bm.f3(new fh7(tL_error, (zmc) obj5, tLObject, (mj7) obj4, (TLRPC.TL_inputInvoicePremiumGiftCode) obj3, (e) obj2, (zmc) obj, (byte) 2));
+                bm.f3(new hh7(tL_error, (cnc) obj5, tLObject, (oj7) obj4, (TLRPC.TL_inputInvoicePremiumGiftCode) obj3, (e) obj2, (cnc) obj, (byte) 2));
                 break;
             case 1:
-                bm.f3(new fh7(tL_error, (zmc) obj5, tLObject, (mj7) obj4, (TLRPC.TL_inputInvoicePremiumGiftCode) obj3, (e) obj2, (zmc) obj, (byte) 3));
+                bm.f3(new hh7(tL_error, (cnc) obj5, tLObject, (oj7) obj4, (TLRPC.TL_inputInvoicePremiumGiftCode) obj3, (e) obj2, (cnc) obj, (byte) 3));
                 break;
             case 2:
-                bm.f3(new ag7((Object) tLObject, obj5, obj4, obj3, obj2, obj, (byte) 5));
+                bm.f3(new cg7((Object) tLObject, obj5, obj4, obj3, obj2, obj, (byte) 5));
                 break;
             case 3:
-                bm.f3(new ag7(obj5, obj4, obj3, (String) obj2, tLObject, obj, (byte) 7));
+                bm.f3(new cg7(obj5, obj4, obj3, (String) obj2, tLObject, obj, (byte) 7));
                 break;
             case 4:
-                bm.f3(new fh7((ov7) obj5, tL_error, (TLObject) obj4, (Object) tLObject, obj3, obj2, obj, (byte) 6));
+                bm.f3(new hh7((qv7) obj5, tL_error, (TLObject) obj4, (Object) tLObject, obj3, obj2, obj, (byte) 6));
                 break;
             case 5:
-                bm.f3(new fh7((qv1) obj5, (de) obj4, tLObject, (HashSet) obj3, (TLRPC.TL_inputGroupCallInviteMessage) obj2, (bb7) obj, tL_error));
+                bm.f3(new hh7((qv1) obj5, (de) obj4, tLObject, (HashSet) obj3, (TLRPC.TL_inputGroupCallInviteMessage) obj2, (db7) obj, tL_error));
                 break;
             case 6:
                 String str2 = LaunchActivity.D1;
-                bm.f3(new fh7((LaunchActivity) obj5, (de) obj4, tL_error, (String) obj3, (Bundle) obj2, tLObject, (TL_account.sendConfirmPhoneCode) obj));
+                bm.f3(new hh7((LaunchActivity) obj5, (de) obj4, tL_error, (String) obj3, (Bundle) obj2, tLObject, (TL_account.sendConfirmPhoneCode) obj));
                 break;
             case 7:
-                vn6 vn6Var = (vn6) obj5;
+                xn6 xn6Var = (xn6) obj5;
                 TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode = (TLRPC.TL_inputStorePaymentAuthCode) obj4;
                 Purchase purchase = (Purchase) obj3;
                 TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore = (TLRPC.TL_payments_canPurchaseStore) obj2;
-                hb5 hb5Var = (hb5) obj;
+                kb5 kb5Var = (kb5) obj;
                 if (!(tLObject instanceof TLRPC.Updates)) {
                     if (tL_error != null) {
-                        bm.f3(new g86(hb5Var, b2));
+                        bm.f3(new g76(kb5Var, (byte) 17));
                         break;
                     }
                 } else {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    ArrayList z0 = mj7.z0(updates, TL_update.TL_updateSentPhoneCode.class);
+                    ArrayList z0 = oj7.z0(updates, TL_update.TL_updateSentPhoneCode.class);
                     int size = z0.size();
                     int i2 = 0;
                     while (i2 < size) {
                         Object obj6 = z0.get(i2);
                         i2++;
-                        bm.f3(new un6(vn6Var, tL_inputStorePaymentAuthCode, (TL_update.TL_updateSentPhoneCode) obj6, b4));
+                        bm.f3(new wn6(xn6Var, tL_inputStorePaymentAuthCode, (TL_update.TL_updateSentPhoneCode) obj6, b3));
                     }
-                    vn6Var.w.getMessagesController().Z3(updates, false);
+                    xn6Var.w.getMessagesController().Z3(updates, false);
                     mj0.h().d(purchase, tL_payments_canPurchaseStore.purpose, null);
-                    bm.f3(new qn6(vn6Var, b3));
+                    bm.f3(new sn6(xn6Var, b2));
                     break;
                 }
                 break;
             case 8:
-                bm.f3(new fh7((ov7) obj5, tL_error, tLObject, obj4, obj3, obj2, obj, (byte) 14));
+                bm.f3(new hh7((qv7) obj5, tL_error, tLObject, obj4, obj3, obj2, obj, (byte) 14));
                 break;
             case 9:
-                bm.f3(new ag7((Object) tL_error, obj5, obj4, obj3, obj2, obj, (byte) 20));
+                bm.f3(new cg7((Object) tL_error, obj5, obj4, obj3, obj2, obj, (byte) 20));
                 break;
             case 10:
-                final mj7 mj7Var = (mj7) obj4;
+                final oj7 oj7Var = (oj7) obj4;
                 TLRPC.TL_theme tL_theme = (TLRPC.TL_theme) obj5;
-                final dyb dybVar = (dyb) obj3;
+                final fyb fybVar = (fyb) obj3;
                 TLRPC.TL_inputThemeSettings tL_inputThemeSettings = (TLRPC.TL_inputThemeSettings) obj2;
-                final cyb cybVar = (cyb) obj;
-                String l = tL_theme != null ? tL_theme.title : dybVar.l();
+                final eyb eybVar = (eyb) obj;
+                String l = tL_theme != null ? tL_theme.title : fybVar.l();
                 int lastIndexOf = l.lastIndexOf(".attheme");
                 if (lastIndexOf > 0) {
                     l = l.substring(0, lastIndexOf);
                 }
                 if (tLObject == null) {
-                    bm.f3(new un6((Object) mj7Var, (Object) dybVar, (Object) cybVar, (byte) 21));
+                    bm.f3(new wn6((Object) oj7Var, (Object) fybVar, (Object) eybVar, (byte) 21));
                     break;
                 } else {
                     TLRPC.Document document2 = (TLRPC.Document) tLObject;
@@ -150,41 +149,41 @@ public final /* synthetic */ class ro0 implements RequestDelegate {
                             updatetheme.flags = i3 | 15;
                         }
                         updatetheme.format = "android";
-                        mj7Var.getConnectionsManager().sendRequest(updatetheme, new RequestDelegate() { // from class: lf7
+                        oj7Var.getConnectionsManager().sendRequest(updatetheme, new RequestDelegate() { // from class: nf7
                             @Override // org.telegram.tgnet.RequestDelegate
                             public final void run(final TLObject tLObject2, TLRPC.TL_error tL_error2) {
-                                switch (b4) {
+                                switch (b3) {
                                     case 0:
-                                        final byte b5 = 1;
-                                        final mj7 mj7Var2 = mj7Var;
-                                        final dyb dybVar2 = dybVar;
-                                        final cyb cybVar2 = cybVar;
-                                        bm.f3(new Runnable() { // from class: rg7
+                                        final byte b4 = 1;
+                                        final oj7 oj7Var2 = oj7Var;
+                                        final fyb fybVar2 = fybVar;
+                                        final eyb eybVar2 = eybVar;
+                                        bm.f3(new Runnable() { // from class: tg7
                                             @Override // java.lang.Runnable
                                             public final void run() {
-                                                byte b6 = b5;
-                                                cyb cybVar3 = cybVar2;
-                                                dyb dybVar3 = dybVar2;
+                                                byte b5 = b4;
+                                                eyb eybVar3 = eybVar2;
+                                                fyb fybVar3 = fybVar2;
                                                 TLObject tLObject3 = tLObject2;
-                                                mj7 mj7Var3 = mj7Var2;
-                                                switch (b6) {
+                                                oj7 oj7Var3 = oj7Var2;
+                                                switch (b5) {
                                                     case 0:
                                                         if (!(tLObject3 instanceof TLRPC.TL_theme)) {
-                                                            mj7Var3.getNotificationCenter().k(sv7.O2, dybVar3, cybVar3);
+                                                            oj7Var3.getNotificationCenter().k(uv7.O2, fybVar3, eybVar3);
                                                             break;
                                                         } else {
-                                                            eyb.H1(dybVar3, cybVar3, (TLRPC.TL_theme) tLObject3, mj7Var3.currentAccount, false);
-                                                            mj7Var3.getNotificationCenter().k(sv7.N2, dybVar3, cybVar3);
+                                                            gyb.H1(fybVar3, eybVar3, (TLRPC.TL_theme) tLObject3, oj7Var3.currentAccount, false);
+                                                            oj7Var3.getNotificationCenter().k(uv7.N2, fybVar3, eybVar3);
                                                             break;
                                                         }
                                                     default:
                                                         if (!(tLObject3 instanceof TLRPC.TL_theme)) {
-                                                            mj7Var3.getNotificationCenter().k(sv7.O2, dybVar3, cybVar3);
+                                                            oj7Var3.getNotificationCenter().k(uv7.O2, fybVar3, eybVar3);
                                                             break;
                                                         } else {
-                                                            eyb.H1(dybVar3, cybVar3, (TLRPC.TL_theme) tLObject3, mj7Var3.currentAccount, false);
-                                                            mj7Var3.h2(dybVar3, cybVar3, dybVar3 == eyb.J);
-                                                            mj7Var3.getNotificationCenter().k(sv7.N2, dybVar3, cybVar3);
+                                                            gyb.H1(fybVar3, eybVar3, (TLRPC.TL_theme) tLObject3, oj7Var3.currentAccount, false);
+                                                            oj7Var3.h2(fybVar3, eybVar3, fybVar3 == gyb.J);
+                                                            oj7Var3.getNotificationCenter().k(uv7.N2, fybVar3, eybVar3);
                                                             break;
                                                         }
                                                 }
@@ -192,36 +191,36 @@ public final /* synthetic */ class ro0 implements RequestDelegate {
                                         });
                                         break;
                                     default:
-                                        final byte b6 = 0;
-                                        final mj7 mj7Var3 = mj7Var;
-                                        final dyb dybVar3 = dybVar;
-                                        final cyb cybVar3 = cybVar;
-                                        bm.f3(new Runnable() { // from class: rg7
+                                        final byte b5 = 0;
+                                        final oj7 oj7Var3 = oj7Var;
+                                        final fyb fybVar3 = fybVar;
+                                        final eyb eybVar3 = eybVar;
+                                        bm.f3(new Runnable() { // from class: tg7
                                             @Override // java.lang.Runnable
                                             public final void run() {
-                                                byte b62 = b6;
-                                                cyb cybVar32 = cybVar3;
-                                                dyb dybVar32 = dybVar3;
+                                                byte b52 = b5;
+                                                eyb eybVar32 = eybVar3;
+                                                fyb fybVar32 = fybVar3;
                                                 TLObject tLObject3 = tLObject2;
-                                                mj7 mj7Var32 = mj7Var3;
-                                                switch (b62) {
+                                                oj7 oj7Var32 = oj7Var3;
+                                                switch (b52) {
                                                     case 0:
                                                         if (!(tLObject3 instanceof TLRPC.TL_theme)) {
-                                                            mj7Var32.getNotificationCenter().k(sv7.O2, dybVar32, cybVar32);
+                                                            oj7Var32.getNotificationCenter().k(uv7.O2, fybVar32, eybVar32);
                                                             break;
                                                         } else {
-                                                            eyb.H1(dybVar32, cybVar32, (TLRPC.TL_theme) tLObject3, mj7Var32.currentAccount, false);
-                                                            mj7Var32.getNotificationCenter().k(sv7.N2, dybVar32, cybVar32);
+                                                            gyb.H1(fybVar32, eybVar32, (TLRPC.TL_theme) tLObject3, oj7Var32.currentAccount, false);
+                                                            oj7Var32.getNotificationCenter().k(uv7.N2, fybVar32, eybVar32);
                                                             break;
                                                         }
                                                     default:
                                                         if (!(tLObject3 instanceof TLRPC.TL_theme)) {
-                                                            mj7Var32.getNotificationCenter().k(sv7.O2, dybVar32, cybVar32);
+                                                            oj7Var32.getNotificationCenter().k(uv7.O2, fybVar32, eybVar32);
                                                             break;
                                                         } else {
-                                                            eyb.H1(dybVar32, cybVar32, (TLRPC.TL_theme) tLObject3, mj7Var32.currentAccount, false);
-                                                            mj7Var32.h2(dybVar32, cybVar32, dybVar32 == eyb.J);
-                                                            mj7Var32.getNotificationCenter().k(sv7.N2, dybVar32, cybVar32);
+                                                            gyb.H1(fybVar32, eybVar32, (TLRPC.TL_theme) tLObject3, oj7Var32.currentAccount, false);
+                                                            oj7Var32.h2(fybVar32, eybVar32, fybVar32 == gyb.J);
+                                                            oj7Var32.getNotificationCenter().k(uv7.N2, fybVar32, eybVar32);
                                                             break;
                                                         }
                                                 }
@@ -245,41 +244,41 @@ public final /* synthetic */ class ro0 implements RequestDelegate {
                             createtheme.settings = tL_inputThemeSettings;
                             createtheme.flags |= 8;
                         }
-                        mj7Var.getConnectionsManager().sendRequest(createtheme, new RequestDelegate() { // from class: lf7
+                        oj7Var.getConnectionsManager().sendRequest(createtheme, new RequestDelegate() { // from class: nf7
                             @Override // org.telegram.tgnet.RequestDelegate
                             public final void run(final TLObject tLObject2, TLRPC.TL_error tL_error2) {
                                 switch (i) {
                                     case 0:
-                                        final byte b5 = 1;
-                                        final mj7 mj7Var2 = mj7Var;
-                                        final dyb dybVar2 = dybVar;
-                                        final cyb cybVar2 = cybVar;
-                                        bm.f3(new Runnable() { // from class: rg7
+                                        final byte b4 = 1;
+                                        final oj7 oj7Var2 = oj7Var;
+                                        final fyb fybVar2 = fybVar;
+                                        final eyb eybVar2 = eybVar;
+                                        bm.f3(new Runnable() { // from class: tg7
                                             @Override // java.lang.Runnable
                                             public final void run() {
-                                                byte b62 = b5;
-                                                cyb cybVar32 = cybVar2;
-                                                dyb dybVar32 = dybVar2;
+                                                byte b52 = b4;
+                                                eyb eybVar32 = eybVar2;
+                                                fyb fybVar32 = fybVar2;
                                                 TLObject tLObject3 = tLObject2;
-                                                mj7 mj7Var32 = mj7Var2;
-                                                switch (b62) {
+                                                oj7 oj7Var32 = oj7Var2;
+                                                switch (b52) {
                                                     case 0:
                                                         if (!(tLObject3 instanceof TLRPC.TL_theme)) {
-                                                            mj7Var32.getNotificationCenter().k(sv7.O2, dybVar32, cybVar32);
+                                                            oj7Var32.getNotificationCenter().k(uv7.O2, fybVar32, eybVar32);
                                                             break;
                                                         } else {
-                                                            eyb.H1(dybVar32, cybVar32, (TLRPC.TL_theme) tLObject3, mj7Var32.currentAccount, false);
-                                                            mj7Var32.getNotificationCenter().k(sv7.N2, dybVar32, cybVar32);
+                                                            gyb.H1(fybVar32, eybVar32, (TLRPC.TL_theme) tLObject3, oj7Var32.currentAccount, false);
+                                                            oj7Var32.getNotificationCenter().k(uv7.N2, fybVar32, eybVar32);
                                                             break;
                                                         }
                                                     default:
                                                         if (!(tLObject3 instanceof TLRPC.TL_theme)) {
-                                                            mj7Var32.getNotificationCenter().k(sv7.O2, dybVar32, cybVar32);
+                                                            oj7Var32.getNotificationCenter().k(uv7.O2, fybVar32, eybVar32);
                                                             break;
                                                         } else {
-                                                            eyb.H1(dybVar32, cybVar32, (TLRPC.TL_theme) tLObject3, mj7Var32.currentAccount, false);
-                                                            mj7Var32.h2(dybVar32, cybVar32, dybVar32 == eyb.J);
-                                                            mj7Var32.getNotificationCenter().k(sv7.N2, dybVar32, cybVar32);
+                                                            gyb.H1(fybVar32, eybVar32, (TLRPC.TL_theme) tLObject3, oj7Var32.currentAccount, false);
+                                                            oj7Var32.h2(fybVar32, eybVar32, fybVar32 == gyb.J);
+                                                            oj7Var32.getNotificationCenter().k(uv7.N2, fybVar32, eybVar32);
                                                             break;
                                                         }
                                                 }
@@ -287,36 +286,36 @@ public final /* synthetic */ class ro0 implements RequestDelegate {
                                         });
                                         break;
                                     default:
-                                        final byte b6 = 0;
-                                        final mj7 mj7Var3 = mj7Var;
-                                        final dyb dybVar3 = dybVar;
-                                        final cyb cybVar3 = cybVar;
-                                        bm.f3(new Runnable() { // from class: rg7
+                                        final byte b5 = 0;
+                                        final oj7 oj7Var3 = oj7Var;
+                                        final fyb fybVar3 = fybVar;
+                                        final eyb eybVar3 = eybVar;
+                                        bm.f3(new Runnable() { // from class: tg7
                                             @Override // java.lang.Runnable
                                             public final void run() {
-                                                byte b62 = b6;
-                                                cyb cybVar32 = cybVar3;
-                                                dyb dybVar32 = dybVar3;
+                                                byte b52 = b5;
+                                                eyb eybVar32 = eybVar3;
+                                                fyb fybVar32 = fybVar3;
                                                 TLObject tLObject3 = tLObject2;
-                                                mj7 mj7Var32 = mj7Var3;
-                                                switch (b62) {
+                                                oj7 oj7Var32 = oj7Var3;
+                                                switch (b52) {
                                                     case 0:
                                                         if (!(tLObject3 instanceof TLRPC.TL_theme)) {
-                                                            mj7Var32.getNotificationCenter().k(sv7.O2, dybVar32, cybVar32);
+                                                            oj7Var32.getNotificationCenter().k(uv7.O2, fybVar32, eybVar32);
                                                             break;
                                                         } else {
-                                                            eyb.H1(dybVar32, cybVar32, (TLRPC.TL_theme) tLObject3, mj7Var32.currentAccount, false);
-                                                            mj7Var32.getNotificationCenter().k(sv7.N2, dybVar32, cybVar32);
+                                                            gyb.H1(fybVar32, eybVar32, (TLRPC.TL_theme) tLObject3, oj7Var32.currentAccount, false);
+                                                            oj7Var32.getNotificationCenter().k(uv7.N2, fybVar32, eybVar32);
                                                             break;
                                                         }
                                                     default:
                                                         if (!(tLObject3 instanceof TLRPC.TL_theme)) {
-                                                            mj7Var32.getNotificationCenter().k(sv7.O2, dybVar32, cybVar32);
+                                                            oj7Var32.getNotificationCenter().k(uv7.O2, fybVar32, eybVar32);
                                                             break;
                                                         } else {
-                                                            eyb.H1(dybVar32, cybVar32, (TLRPC.TL_theme) tLObject3, mj7Var32.currentAccount, false);
-                                                            mj7Var32.h2(dybVar32, cybVar32, dybVar32 == eyb.J);
-                                                            mj7Var32.getNotificationCenter().k(sv7.N2, dybVar32, cybVar32);
+                                                            gyb.H1(fybVar32, eybVar32, (TLRPC.TL_theme) tLObject3, oj7Var32.currentAccount, false);
+                                                            oj7Var32.h2(fybVar32, eybVar32, fybVar32 == gyb.J);
+                                                            oj7Var32.getNotificationCenter().k(uv7.N2, fybVar32, eybVar32);
                                                             break;
                                                         }
                                                 }
@@ -331,44 +330,44 @@ public final /* synthetic */ class ro0 implements RequestDelegate {
                 }
                 break;
             case 11:
-                mj7 mj7Var2 = (mj7) obj4;
+                oj7 oj7Var2 = (oj7) obj4;
                 de deVar = (de) obj5;
                 lr1 lr1Var = (lr1) obj3;
                 e eVar = (e) obj2;
                 Bundle bundle = (Bundle) obj;
                 if (tLObject != null) {
-                    bm.f3(new ag7((Object) mj7Var2, (Object) deVar, (Object) lr1Var, (Object) tLObject, (Object) eVar, (Object) bundle, (byte) 21));
+                    bm.f3(new cg7((Object) oj7Var2, (Object) deVar, (Object) lr1Var, (Object) tLObject, (Object) eVar, (Object) bundle, (byte) 21));
                     break;
                 }
                 break;
             case 12:
-                bm.f3(new ag7(obj5, obj4, obj3, (String) obj2, tLObject, obj, (byte) 23));
+                bm.f3(new cg7(obj5, obj4, obj3, (String) obj2, tLObject, obj, (byte) 23));
                 break;
             case 13:
-                bm.f3(new fh7((x88) obj5, tLObject, (String) obj4, (TLRPC.TL_secureRequiredType) obj3, (y88) obj2, tL_error, (yt4) obj));
+                bm.f3(new hh7((z88) obj5, tLObject, (String) obj4, (TLRPC.TL_secureRequiredType) obj3, (a98) obj2, tL_error, (yt4) obj));
                 break;
             case 14:
-                t6a t6aVar = (t6a) obj5;
+                v6a v6aVar = (v6a) obj5;
                 Activity activity = (Activity) obj4;
                 de deVar2 = (de) obj3;
                 byte[] bArr = (byte[]) obj2;
                 TLRPC.User user = (TLRPC.User) obj;
                 if (tL_error != null) {
-                    t6aVar.f.clear();
-                    bm.f3(new p6a(t6aVar, activity, deVar2, b4));
+                    v6aVar.f.clear();
+                    bm.f3(new r6a(v6aVar, activity, deVar2, b3));
                     break;
                 } else {
-                    bm.f3(new q6a((Object) t6aVar, (Object) activity, (Object) deVar2, (Object) tLObject, (Object) bArr, (Object) user, (byte) 0));
+                    bm.f3(new s6a((Object) v6aVar, (Object) activity, (Object) deVar2, (Object) tLObject, (Object) bArr, (Object) user, (byte) 0));
                     break;
                 }
             case 15:
-                t6a t6aVar2 = (t6a) obj5;
+                v6a v6aVar2 = (v6a) obj5;
                 TLRPC.DecryptedMessage decryptedMessage = (TLRPC.DecryptedMessage) obj4;
                 TLRPC.EncryptedChat encryptedChat = (TLRPC.EncryptedChat) obj3;
                 TLRPC.Message message = (TLRPC.Message) obj2;
-                bb7 bb7Var = (bb7) obj;
+                db7 db7Var = (db7) obj;
                 if (tL_error == null && (decryptedMessage.action instanceof TLRPC.TL_decryptedMessageActionNotifyLayer)) {
-                    TLRPC.EncryptedChat a1 = t6aVar2.getMessagesController().a1(Integer.valueOf(encryptedChat.id));
+                    TLRPC.EncryptedChat a1 = v6aVar2.getMessagesController().a1(Integer.valueOf(encryptedChat.id));
                     TLRPC.EncryptedChat encryptedChat2 = a1 == null ? encryptedChat : a1;
                     byte[] bArr2 = encryptedChat2.key_hash;
                     if (bArr2 == null) {
@@ -386,21 +385,21 @@ public final /* synthetic */ class ro0 implements RequestDelegate {
                             System.arraycopy(encryptedChat.key_hash, 0, bArr5, 0, 16);
                             System.arraycopy(o, 0, bArr5, 16, 20);
                             encryptedChat2.key_hash = bArr5;
-                            t6aVar2.getMessagesStorage().a2(encryptedChat2);
+                            v6aVar2.getMessagesStorage().a2(encryptedChat2);
                         } catch (Throwable th) {
                             cg4.g(th, true);
                         }
                     }
-                    t6aVar2.a.remove(Integer.valueOf(encryptedChat2.id));
+                    v6aVar2.a.remove(Integer.valueOf(encryptedChat2.id));
                     int i4 = encryptedChat2.layer;
                     Typeface typeface2 = bm.a;
-                    encryptedChat2.layer = (i4 & (-65536)) | sv7.g2;
-                    am7 messagesStorage = t6aVar2.getMessagesStorage();
-                    messagesStorage.a.b(new ak7(messagesStorage, encryptedChat2, (byte) 2));
+                    encryptedChat2.layer = (i4 & (-65536)) | uv7.g2;
+                    cm7 messagesStorage = v6aVar2.getMessagesStorage();
+                    messagesStorage.a.b(new ck7(messagesStorage, encryptedChat2, (byte) 2));
                 }
                 if (tL_error != null) {
-                    t6aVar2.getMessagesStorage().Q0(0, message);
-                    bm.f3(new uy9((Object) t6aVar2, (Object) message, (byte) 10));
+                    v6aVar2.getMessagesStorage().Q0(0, message);
+                    bm.f3(new wy9((Object) v6aVar2, (Object) message, (byte) 10));
                     break;
                 } else {
                     String str3 = message.attachPath;
@@ -412,10 +411,10 @@ public final /* synthetic */ class ro0 implements RequestDelegate {
                             message.date = messages_sentencryptedmessage.date;
                         }
                     }
-                    if (bb7Var != null) {
+                    if (db7Var != null) {
                         TLRPC.EncryptedFile encryptedFile = messages_sentencryptedmessage.file;
                         if (encryptedFile instanceof TLRPC.TL_encryptedFile) {
-                            TLRPC.Message message2 = bb7Var.k;
+                            TLRPC.Message message2 = db7Var.k;
                             TLRPC.MessageMedia messageMedia = message2.media;
                             if ((messageMedia instanceof TLRPC.TL_messageMediaPhoto) && (photo = messageMedia.photo) != null) {
                                 TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) o40.h(1, photo.sizes);
@@ -431,12 +430,12 @@ public final /* synthetic */ class ro0 implements RequestDelegate {
                                 tL_fileEncryptedLocation.local_id = encryptedFile.key_fingerprint;
                                 String str5 = photoSize.location.volume_id + "_" + photoSize.location.local_id;
                                 File file = new File(xf4.A(4), str4.concat(".jpg"));
-                                t6aVar2.getFileLoader().getClass();
+                                v6aVar2.getFileLoader().getClass();
                                 file.renameTo(xf4.K(photoSize));
-                                st5.z().O(str4, str5, tt5.i(photoSize, message2.media.photo), true);
+                                ut5.z().O(str4, str5, vt5.i(photoSize, message2.media.photo), true);
                                 ArrayList arrayList = new ArrayList();
                                 arrayList.add(message2);
-                                t6aVar2.getMessagesStorage().n1(arrayList, false, true, false, 0, false, 0, 0L);
+                                v6aVar2.getMessagesStorage().n1(arrayList, false, true, false, 0, false, 0, 0L);
                             } else if ((messageMedia instanceof TLRPC.TL_messageMediaDocument) && (document = messageMedia.document) != null) {
                                 messageMedia.document = new TLRPC.TL_documentEncrypted();
                                 TLRPC.Document document3 = message2.media.document;
@@ -460,47 +459,47 @@ public final /* synthetic */ class ro0 implements RequestDelegate {
                                 String str6 = message2.attachPath;
                                 if (str6 != null && str6.startsWith(xf4.A(4).getAbsolutePath())) {
                                     File file2 = new File(message2.attachPath);
-                                    xf4 fileLoader = t6aVar2.getFileLoader();
+                                    xf4 fileLoader = v6aVar2.getFileLoader();
                                     TLRPC.Document document4 = message2.media.document;
                                     fileLoader.getClass();
                                     if (file2.renameTo(xf4.K(document4))) {
-                                        bb7Var.z0 = bb7Var.y0;
-                                        bb7Var.y0 = false;
+                                        db7Var.z0 = db7Var.y0;
+                                        db7Var.y0 = false;
                                         message2.attachPath = "";
                                     }
                                 }
                                 ArrayList arrayList3 = new ArrayList();
                                 arrayList3.add(message2);
-                                t6aVar2.getMessagesStorage().n1(arrayList3, false, true, false, 0, false, 0, 0L);
+                                v6aVar2.getMessagesStorage().n1(arrayList3, false, true, false, 0, false, 0, 0L);
                             }
-                            i = bb7Var.p1();
+                            i = db7Var.p1();
                         }
                     }
-                    t6aVar2.getMessagesStorage().a.b(new oa6((Object) t6aVar2, (Object) message, (Object) messages_sentencryptedmessage, i, (byte) 29));
+                    v6aVar2.getMessagesStorage().a.b(new qa6((Object) v6aVar2, (Object) message, (Object) messages_sentencryptedmessage, i, (byte) 29));
                     break;
                 }
                 break;
             case 16:
-                bm.f3(new q6a((bba) obj5, tL_error, (TLRPC.TL_inputCheckPasswordSRP) obj4, (TLRPC.User) obj3, (TwoStepVerificationActivity) obj2, (TLRPC.TL_channels_editCreator) obj));
+                bm.f3(new s6a((dba) obj5, tL_error, (TLRPC.TL_inputCheckPasswordSRP) obj4, (TLRPC.User) obj3, (TwoStepVerificationActivity) obj2, (TLRPC.TL_channels_editCreator) obj));
                 break;
             case 17:
-                bm.f3(new q6a(obj5, tLObject, obj4, obj3, obj2, obj, (byte) 4));
+                bm.f3(new s6a(obj5, tLObject, obj4, obj3, obj2, obj, (byte) 4));
                 break;
             case 18:
-                bm.f3(new fh7((e7b) obj5, tLObject, (bb7) obj4, (TLRPC.InputInvoice) obj3, (zmc) obj2, (m41) obj, tL_error));
+                bm.f3(new hh7((g7b) obj5, tLObject, (db7) obj4, (TLRPC.InputInvoice) obj3, (cnc) obj2, (m41) obj, tL_error));
                 break;
             case 19:
-                bm.f3(new q6a(obj5, tLObject, obj4, obj3, obj2, obj, (byte) 12));
+                bm.f3(new s6a(obj5, tLObject, obj4, obj3, obj2, obj, (byte) 12));
                 break;
             default:
-                bm.f3(new q6a(obj5, tLObject, obj4, obj3, obj2, obj, (byte) 17));
+                bm.f3(new s6a(obj5, tLObject, obj4, obj3, obj2, obj, (byte) 17));
                 break;
         }
     }
 
-    public /* synthetic */ ro0(mj7 mj7Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public /* synthetic */ ro0(oj7 oj7Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = mj7Var;
+        this.b = oj7Var;
         this.e = obj;
         this.c = obj2;
         this.d = obj3;

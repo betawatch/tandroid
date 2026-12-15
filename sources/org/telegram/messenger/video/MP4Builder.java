@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class MP4Builder {
     private boolean splitMdat;
@@ -52,7 +52,7 @@ public class MP4Builder {
         return this.currentMp4Movie.addTrack(mediaFormat, z);
     }
 
-    public void createCtts(Track track, z1a z1aVar) {
+    public void createCtts(Track track, b2a b2aVar) {
         int[] sampleCompositions = track.getSampleCompositions();
         if (sampleCompositions == null) {
             return;
@@ -71,7 +71,7 @@ public class MP4Builder {
         wt2Var.e = Collections.EMPTY_LIST;
         ds1.s(sb4.c(wt2.f, wt2Var, wt2Var, arrayList));
         wt2Var.e = arrayList;
-        z1aVar.a(wt2Var);
+        b2aVar.a(wt2Var);
     }
 
     public jh4 createFileTypeBox(boolean z) {
@@ -104,28 +104,28 @@ public class MP4Builder {
         return this;
     }
 
-    public co7 createMovieBox(Mp4Movie mp4Movie) {
-        co7 co7Var = new co7("moov");
-        do7 do7Var = new do7("mvhd");
-        do7Var.r = 1.0d;
-        do7Var.s = 1.0f;
-        hs6 hs6Var = hs6.j;
-        do7Var.w = hs6Var;
+    public eo7 createMovieBox(Mp4Movie mp4Movie) {
+        eo7 eo7Var = new eo7("moov");
+        fo7 fo7Var = new fo7("mvhd");
+        fo7Var.r = 1.0d;
+        fo7Var.s = 1.0f;
+        js6 js6Var = js6.j;
+        fo7Var.w = js6Var;
         Date date = new Date();
-        ds1.s(sb4.c(do7.R, do7Var, do7Var, date));
-        do7Var.e = date;
+        ds1.s(sb4.c(fo7.R, fo7Var, fo7Var, date));
+        fo7Var.e = date;
         long j = 4294967296L;
-        if (bte.a(date) >= 4294967296L) {
-            do7Var.h();
+        if (dte.a(date) >= 4294967296L) {
+            fo7Var.h();
         }
         Date date2 = new Date();
-        ds1.s(sb4.c(do7.S, do7Var, do7Var, date2));
-        do7Var.f = date2;
-        if (bte.a(date2) >= 4294967296L) {
-            do7Var.h();
+        ds1.s(sb4.c(fo7.S, fo7Var, fo7Var, date2));
+        fo7Var.f = date2;
+        if (dte.a(date2) >= 4294967296L) {
+            fo7Var.h();
         }
-        ds1.s(sb4.c(do7.V, do7Var, do7Var, hs6Var));
-        do7Var.w = hs6Var;
+        ds1.s(sb4.c(fo7.V, fo7Var, fo7Var, js6Var));
+        fo7Var.w = js6Var;
         long timescale = getTimescale(mp4Movie);
         ArrayList<Track> tracks = mp4Movie.getTracks();
         int size = tracks.size();
@@ -145,40 +145,40 @@ public class MP4Builder {
             j = j3;
         }
         long j4 = j;
-        ds1.s(sb4.c(do7.U, do7Var, do7Var, new Long(j2)));
-        do7Var.n = j2;
+        ds1.s(sb4.c(fo7.U, fo7Var, fo7Var, new Long(j2)));
+        fo7Var.n = j2;
         if (j2 >= j4) {
-            do7Var.h();
+            fo7Var.h();
         }
-        ds1.s(sb4.c(do7.T, do7Var, do7Var, new Long(timescale)));
-        do7Var.h = timescale;
+        ds1.s(sb4.c(fo7.T, fo7Var, fo7Var, new Long(timescale)));
+        fo7Var.h = timescale;
         long size2 = mp4Movie.getTracks().size() + 1;
-        ds1.s(sb4.c(do7.W, do7Var, do7Var, new Long(size2)));
-        do7Var.x = size2;
-        co7Var.a(do7Var);
+        ds1.s(sb4.c(fo7.W, fo7Var, fo7Var, new Long(size2)));
+        fo7Var.x = size2;
+        eo7Var.a(fo7Var);
         ArrayList<Track> tracks2 = mp4Movie.getTracks();
         int size3 = tracks2.size();
         while (i < size3) {
             Track track3 = tracks2.get(i);
             i++;
-            co7Var.a(createTrackBox(track3, mp4Movie));
+            eo7Var.a(createTrackBox(track3, mp4Movie));
         }
-        return co7Var;
+        return eo7Var;
     }
 
     public zz0 createStbl(Track track) {
-        z1a z1aVar = new z1a("stbl");
-        createStsd(track, z1aVar);
-        createStts(track, z1aVar);
-        createCtts(track, z1aVar);
-        createStss(track, z1aVar);
-        createStsc(track, z1aVar);
-        createStsz(track, z1aVar);
-        createStco(track, z1aVar);
-        return z1aVar;
+        b2a b2aVar = new b2a("stbl");
+        createStsd(track, b2aVar);
+        createStts(track, b2aVar);
+        createCtts(track, b2aVar);
+        createStss(track, b2aVar);
+        createStsc(track, b2aVar);
+        createStsz(track, b2aVar);
+        createStco(track, b2aVar);
+        return b2aVar;
     }
 
-    public void createStco(Track track, z1a z1aVar) {
+    public void createStco(Track track, b2a b2aVar) {
         ArrayList arrayList = new ArrayList();
         ArrayList<Sample> samples = track.getSamples();
         int size = samples.size();
@@ -201,19 +201,19 @@ public class MP4Builder {
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
             jArr[i2] = ((Long) arrayList.get(i2)).longValue();
         }
-        kab kabVar = new kab("stco");
-        kabVar.f = new long[0];
-        ds1.s(sb4.c(kab.n, kabVar, kabVar, jArr));
-        kabVar.f = jArr;
-        z1aVar.a(kabVar);
+        mab mabVar = new mab("stco");
+        mabVar.f = new long[0];
+        ds1.s(sb4.c(mab.n, mabVar, mabVar, jArr));
+        mabVar.f = jArr;
+        b2aVar.a(mabVar);
     }
 
-    public void createStsc(Track track, z1a z1aVar) {
-        b2a b2aVar = new b2a("stsc");
-        b2aVar.e = Collections.EMPTY_LIST;
+    public void createStsc(Track track, b2a b2aVar) {
+        d2a d2aVar = new d2a("stsc");
+        d2aVar.e = Collections.EMPTY_LIST;
         LinkedList linkedList = new LinkedList();
-        ds1.s(sb4.c(b2a.h, b2aVar, b2aVar, linkedList));
-        b2aVar.e = linkedList;
+        ds1.s(sb4.c(d2a.h, d2aVar, d2aVar, linkedList));
+        d2aVar.e = linkedList;
         int size = track.getSamples().size();
         int i = -1;
         int i2 = 1;
@@ -224,147 +224,147 @@ public class MP4Builder {
             i3++;
             if (i4 == size - 1 || size2 != track.getSamples().get(i4 + 1).getOffset()) {
                 if (i != i3) {
-                    ds1.s(sb4.b(b2a.f, b2aVar, b2aVar));
-                    b2aVar.e.add(new a2a(i2, i3, 1L));
+                    ds1.s(sb4.b(d2a.f, d2aVar, d2aVar));
+                    d2aVar.e.add(new c2a(i2, i3, 1L));
                     i = i3;
                 }
                 i2++;
                 i3 = 0;
             }
         }
-        z1aVar.a(b2aVar);
+        b2aVar.a(d2aVar);
     }
 
-    public void createStsd(Track track, z1a z1aVar) {
-        z1aVar.a(track.getSampleDescriptionBox());
+    public void createStsd(Track track, b2a b2aVar) {
+        b2aVar.a(track.getSampleDescriptionBox());
     }
 
-    public void createStss(Track track, z1a z1aVar) {
+    public void createStss(Track track, b2a b2aVar) {
         long[] syncSamples = track.getSyncSamples();
         if (syncSamples == null || syncSamples.length <= 0) {
             return;
         }
-        uqb uqbVar = new uqb("stss");
-        ds1.s(sb4.c(uqb.h, uqbVar, uqbVar, syncSamples));
-        uqbVar.e = syncSamples;
-        z1aVar.a(uqbVar);
+        wqb wqbVar = new wqb("stss");
+        ds1.s(sb4.c(wqb.h, wqbVar, wqbVar, syncSamples));
+        wqbVar.e = syncSamples;
+        b2aVar.a(wqbVar);
     }
 
-    public void createStsz(Track track, z1a z1aVar) {
-        x1a x1aVar = new x1a("stsz");
-        x1aVar.f = new long[0];
+    public void createStsz(Track track, b2a b2aVar) {
+        z1a z1aVar = new z1a("stsz");
+        z1aVar.f = new long[0];
         long[] jArr = this.track2SampleSizes.get(track);
-        ds1.s(sb4.c(x1a.s, x1aVar, x1aVar, jArr));
-        x1aVar.f = jArr;
-        z1aVar.a(x1aVar);
+        ds1.s(sb4.c(z1a.s, z1aVar, z1aVar, jArr));
+        z1aVar.f = jArr;
+        b2aVar.a(z1aVar);
     }
 
-    public void createStts(Track track, z1a z1aVar) {
+    public void createStts(Track track, b2a b2aVar) {
         ArrayList arrayList = new ArrayList();
-        c2c c2cVar = null;
+        e2c e2cVar = null;
         for (long j : track.getSampleDurations()) {
-            if (c2cVar == null || c2cVar.b != j) {
-                c2cVar = new c2c(1L, j);
-                arrayList.add(c2cVar);
+            if (e2cVar == null || e2cVar.b != j) {
+                e2cVar = new e2c(1L, j);
+                arrayList.add(e2cVar);
             } else {
-                c2cVar.a++;
+                e2cVar.a++;
             }
         }
-        d2c d2cVar = new d2c("stts");
-        d2cVar.e = Collections.EMPTY_LIST;
-        ds1.s(sb4.c(d2c.f, d2cVar, d2cVar, arrayList));
-        d2cVar.e = arrayList;
-        z1aVar.a(d2cVar);
+        f2c f2cVar = new f2c("stts");
+        f2cVar.e = Collections.EMPTY_LIST;
+        ds1.s(sb4.c(f2c.f, f2cVar, f2cVar, arrayList));
+        f2cVar.e = arrayList;
+        b2aVar.a(f2cVar);
     }
 
-    public ybc createTrackBox(Track track, Mp4Movie mp4Movie) {
-        ybc ybcVar = new ybc("trak");
-        dcc dccVar = new dcc("tkhd");
-        hs6 hs6Var = hs6.j;
-        dccVar.x = hs6Var;
-        aia c = sb4.c(dcc.a0, dccVar, dccVar, new Boolean(true));
-        cl9.a().getClass();
-        cl9.b(c);
-        dccVar.g(dccVar.d() | 1);
-        aia c2 = sb4.c(dcc.b0, dccVar, dccVar, new Boolean(true));
-        cl9.a().getClass();
-        cl9.b(c2);
-        dccVar.g(dccVar.d() | 2);
-        aia c3 = sb4.c(dcc.c0, dccVar, dccVar, new Boolean(true));
-        cl9.a().getClass();
-        cl9.b(c3);
-        dccVar.g(dccVar.d() | 4);
+    public acc createTrackBox(Track track, Mp4Movie mp4Movie) {
+        acc accVar = new acc("trak");
+        fcc fccVar = new fcc("tkhd");
+        js6 js6Var = js6.j;
+        fccVar.x = js6Var;
+        cia c = sb4.c(fcc.a0, fccVar, fccVar, new Boolean(true));
+        el9.a().getClass();
+        el9.b(c);
+        fccVar.g(fccVar.d() | 1);
+        cia c2 = sb4.c(fcc.b0, fccVar, fccVar, new Boolean(true));
+        el9.a().getClass();
+        el9.b(c2);
+        fccVar.g(fccVar.d() | 2);
+        cia c3 = sb4.c(fcc.c0, fccVar, fccVar, new Boolean(true));
+        el9.a().getClass();
+        el9.b(c3);
+        fccVar.g(fccVar.d() | 4);
         if (track.isAudio()) {
-            ds1.s(sb4.c(dcc.X, dccVar, dccVar, hs6Var));
-            dccVar.x = hs6Var;
+            ds1.s(sb4.c(fcc.X, fccVar, fccVar, js6Var));
+            fccVar.x = js6Var;
         } else {
-            hs6 matrix = mp4Movie.getMatrix();
-            ds1.s(sb4.c(dcc.X, dccVar, dccVar, matrix));
-            dccVar.x = matrix;
+            js6 matrix = mp4Movie.getMatrix();
+            ds1.s(sb4.c(fcc.X, fccVar, fccVar, matrix));
+            fccVar.x = matrix;
         }
-        ds1.s(sb4.c(dcc.V, dccVar, dccVar, new Integer(0)));
-        dccVar.s = 0;
+        ds1.s(sb4.c(fcc.V, fccVar, fccVar, new Integer(0)));
+        fccVar.s = 0;
         Date creationTime = track.getCreationTime();
-        ds1.s(sb4.c(dcc.Q, dccVar, dccVar, creationTime));
-        dccVar.e = creationTime;
-        if (bte.a(creationTime) >= 4294967296L) {
-            dccVar.h();
+        ds1.s(sb4.c(fcc.Q, fccVar, fccVar, creationTime));
+        fccVar.e = creationTime;
+        if (dte.a(creationTime) >= 4294967296L) {
+            fccVar.h();
         }
         long timescale = (getTimescale(mp4Movie) * track.getDuration()) / track.getTimeScale();
-        ds1.s(sb4.c(dcc.T, dccVar, dccVar, new Long(timescale)));
-        dccVar.n = timescale;
+        ds1.s(sb4.c(fcc.T, fccVar, fccVar, new Long(timescale)));
+        fccVar.n = timescale;
         if (timescale >= 4294967296L) {
-            dccVar.g(1);
+            fccVar.g(1);
         }
         double height = track.getHeight();
-        ds1.s(sb4.c(dcc.Z, dccVar, dccVar, new Double(height)));
-        dccVar.E = height;
+        ds1.s(sb4.c(fcc.Z, fccVar, fccVar, new Double(height)));
+        fccVar.E = height;
         double width = track.getWidth();
-        ds1.s(sb4.c(dcc.Y, dccVar, dccVar, new Double(width)));
-        dccVar.y = width;
-        ds1.s(sb4.c(dcc.U, dccVar, dccVar, new Integer(0)));
-        dccVar.r = 0;
+        ds1.s(sb4.c(fcc.Y, fccVar, fccVar, new Double(width)));
+        fccVar.y = width;
+        ds1.s(sb4.c(fcc.U, fccVar, fccVar, new Integer(0)));
+        fccVar.r = 0;
         Date date = new Date();
-        ds1.s(sb4.c(dcc.R, dccVar, dccVar, date));
-        dccVar.f = date;
-        if (bte.a(date) >= 4294967296L) {
-            dccVar.h();
+        ds1.s(sb4.c(fcc.R, fccVar, fccVar, date));
+        fccVar.f = date;
+        if (dte.a(date) >= 4294967296L) {
+            fccVar.h();
         }
         long trackId = track.getTrackId() + 1;
-        ds1.s(sb4.c(dcc.S, dccVar, dccVar, new Long(trackId)));
-        dccVar.h = trackId;
+        ds1.s(sb4.c(fcc.S, fccVar, fccVar, new Long(trackId)));
+        fccVar.h = trackId;
         float volume = track.getVolume();
-        ds1.s(sb4.c(dcc.W, dccVar, dccVar, new Float(volume)));
-        dccVar.w = volume;
-        ybcVar.a(dccVar);
+        ds1.s(sb4.c(fcc.W, fccVar, fccVar, new Float(volume)));
+        fccVar.w = volume;
+        accVar.a(fccVar);
         q93 q93Var = new q93("mdia", (byte) 2);
-        ybcVar.a(q93Var);
-        wy6 wy6Var = new wy6("mdhd");
-        wy6Var.e = new Date();
-        wy6Var.f = new Date();
-        wy6Var.r = "eng";
+        accVar.a(q93Var);
+        yy6 yy6Var = new yy6("mdhd");
+        yy6Var.e = new Date();
+        yy6Var.f = new Date();
+        yy6Var.r = "eng";
         Date creationTime2 = track.getCreationTime();
-        ds1.s(sb4.c(wy6.F, wy6Var, wy6Var, creationTime2));
-        wy6Var.e = creationTime2;
+        ds1.s(sb4.c(yy6.F, yy6Var, yy6Var, creationTime2));
+        yy6Var.e = creationTime2;
         long duration = track.getDuration();
-        ds1.s(sb4.c(wy6.H, wy6Var, wy6Var, new Long(duration)));
-        wy6Var.n = duration;
+        ds1.s(sb4.c(yy6.H, yy6Var, yy6Var, new Long(duration)));
+        yy6Var.n = duration;
         long timeScale = track.getTimeScale();
-        ds1.s(sb4.c(wy6.G, wy6Var, wy6Var, new Long(timeScale)));
-        wy6Var.h = timeScale;
-        ds1.s(sb4.c(wy6.I, wy6Var, wy6Var, "eng"));
-        wy6Var.r = "eng";
-        q93Var.a(wy6Var);
-        tk5 tk5Var = new tk5("hdlr");
-        tk5Var.f = null;
-        tk5Var.s = true;
+        ds1.s(sb4.c(yy6.G, yy6Var, yy6Var, new Long(timeScale)));
+        yy6Var.h = timeScale;
+        ds1.s(sb4.c(yy6.I, yy6Var, yy6Var, "eng"));
+        yy6Var.r = "eng";
+        q93Var.a(yy6Var);
+        vk5 vk5Var = new vk5("hdlr");
+        vk5Var.f = null;
+        vk5Var.s = true;
         String str = track.isAudio() ? "SoundHandle" : "VideoHandle";
-        ds1.s(sb4.c(tk5.y, tk5Var, tk5Var, str));
-        tk5Var.f = str;
+        ds1.s(sb4.c(vk5.y, vk5Var, vk5Var, str));
+        vk5Var.f = str;
         String handler = track.getHandler();
-        ds1.s(sb4.c(tk5.E, tk5Var, tk5Var, handler));
-        tk5Var.e = handler;
-        q93Var.a(tk5Var);
+        ds1.s(sb4.c(vk5.E, vk5Var, vk5Var, handler));
+        vk5Var.e = handler;
+        q93Var.a(vk5Var);
         q93 q93Var2 = new q93("minf", (byte) 3);
         q93Var2.a(track.getMediaHeaderBox());
         q93 q93Var3 = new q93("dinf", (byte) 0);
@@ -376,7 +376,7 @@ public class MP4Builder {
         q93Var2.a(q93Var3);
         q93Var2.a(createStbl(track));
         q93Var.a(q93Var2);
-        return ybcVar;
+        return accVar;
     }
 
     public void finishMovie(File file) {
@@ -499,7 +499,7 @@ public class MP4Builder {
         return this.fc.position();
     }
 
-    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
     private static class InterleaveChunkMdat implements zz0 {
         private long contentSize;
         private long dataOffset;
@@ -523,7 +523,7 @@ public class MP4Builder {
             } else {
                 allocate.putInt(1);
             }
-            allocate.put(c06.d("mdat"));
+            allocate.put(e06.d("mdat"));
             if (isSmallBox(size)) {
                 allocate.put(new byte[8]);
             } else {
@@ -577,7 +577,7 @@ public class MP4Builder {
         }
     }
 
-    public void createSidx(Track track, z1a z1aVar) {
+    public void createSidx(Track track, b2a b2aVar) {
     }
 
     public void finishMovie() {

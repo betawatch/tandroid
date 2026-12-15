@@ -3,12 +3,12 @@
 import android.content.Context;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class qz3 extends lz3 {
     public final gz3 b;
     public final pz3 c;
-    public final bc5 d;
+    public final dc5 d;
     public final nz3 e;
     public final uz3 f;
     public byte h;
@@ -28,12 +28,12 @@ public final class qz3 extends lz3 {
         pz3 pz3Var = new pz3(this);
         this.c = pz3Var;
         gz3Var.setAdapter(pz3Var);
-        bc5 bc5Var = new bc5(this.h);
-        this.d = bc5Var;
-        gz3Var.setLayoutManager(bc5Var);
+        dc5 dc5Var = new dc5(this.h);
+        this.d = dc5Var;
+        gz3Var.setLayoutManager(dc5Var);
         gz3Var.setClipToPadding(true);
         gz3Var.setVerticalScrollBarEnabled(false);
-        bc5Var.O = new is1(this, (byte) 4);
+        dc5Var.O = new is1(this, (byte) 4);
         byte b = 23;
         gz3Var.setOnItemClickListener(new u(this, b));
         gz3Var.setOnScrollListener(new br2(this, (byte) 8));
@@ -44,15 +44,15 @@ public final class qz3 extends lz3 {
         ve3Var.g = (short) 160;
         ve3Var.i = f73.g;
         gz3Var.setItemAnimator(ve3Var);
-        addView(gz3Var, j3f.c(-1.0f, -1));
+        addView(gz3Var, l3f.c(-1.0f, -1));
         int i = b04.y1;
         uz3 uz3Var = new uz3(context, b04Var.H0);
         this.f = uz3Var;
         uz3Var.x = new la2(this, b);
-        addView(uz3Var, j3f.e(-1, -2, 48));
+        addView(uz3Var, l3f.e(-1, -2, 48));
         nz3 nz3Var = new nz3(this, context, b04Var.H0);
         this.e = nz3Var;
-        addView(nz3Var, j3f.c(36.0f, -1));
+        addView(nz3Var, l3f.c(36.0f, -1));
     }
 
     @Override // lz3
@@ -98,7 +98,7 @@ public final class qz3 extends lz3 {
             bm.f3(pz3Var.N);
         }
         uz3Var.a(i, b04Var.p1);
-        qy6.d0(b04Var.a).D(i == 0 ? 5 : 0);
+        sy6.d0(b04Var.a).D(i == 0 ? 5 : 0);
     }
 
     @Override // lz3

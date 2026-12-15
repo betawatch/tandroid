@@ -1,14 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class aja {
-    public final gja a;
-    public final rs b;
+    public static final zia Companion = new zia();
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
 
-    public aja(gja gjaVar, rs rsVar) {
-        this.a = gjaVar;
-        this.b = rsVar;
+    public /* synthetic */ aja(int i, String str, String str2, int i2, long j) {
+        if (15 != (i & 15)) {
+            j7f.a(i, 15, yia.a.d());
+            throw null;
+        }
+        this.a = str;
+        this.b = str2;
+        this.c = i2;
+        this.d = j;
     }
 
     public final boolean equals(Object obj) {
@@ -19,14 +28,24 @@ public final class aja {
             return false;
         }
         aja ajaVar = (aja) obj;
-        return this.a.equals(ajaVar.a) && this.b.equals(ajaVar.b);
+        return gy5.a(this.a, ajaVar.a) && gy5.a(this.b, ajaVar.b) && this.c == ajaVar.c && this.d == ajaVar.d;
     }
 
     public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + (i84.b.hashCode() * 31)) * 31);
+        int h = (zu2.h(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
+        long j = this.d;
+        return h + ((int) (j ^ (j >>> 32)));
     }
 
     public final String toString() {
-        return "SessionEvent(eventType=" + i84.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
+    }
+
+    public aja(String str, String str2, int i, long j) {
+        str2.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

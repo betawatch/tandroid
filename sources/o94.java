@@ -1,25 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class o94 implements f67 {
+public final class o94 implements h67 {
     public final Object a;
-    public final fs6 b;
-    public j2c c;
+    public final hs6 b;
+    public l2c c;
 
-    public o94(Object obj, fs6 fs6Var) {
+    public o94(Object obj, hs6 hs6Var) {
         this.a = obj;
-        this.b = fs6Var;
-        this.c = fs6Var.o;
+        this.b = hs6Var;
+        this.c = hs6Var.o;
     }
 
-    @Override // f67
+    @Override // h67
     public final Object a() {
         return this.a;
     }
 
-    @Override // f67
-    public final j2c b() {
+    @Override // h67
+    public final l2c b() {
         return this.c;
     }
 }

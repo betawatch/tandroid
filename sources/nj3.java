@@ -12,7 +12,7 @@ import org.telegram.ui.FiltersSetupActivity;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nj3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -42,7 +42,7 @@ public final /* synthetic */ class nj3 implements Runnable {
                 break;
             case 1:
                 om3 om3Var = this.b;
-                SharedPreferences e1 = mj7.e1();
+                SharedPreferences e1 = oj7.e1();
                 long j = e1.getLong("cache_hint_period", 604800000L);
                 if (j <= 604800000) {
                     j = 2592000000L;
@@ -103,10 +103,10 @@ public final /* synthetic */ class nj3 implements Runnable {
                 om3Var6.presentFragment(new iq2(bundle));
                 break;
             case 9:
-                this.b.presentFragment(new k1d());
+                this.b.presentFragment(new m1d());
                 break;
             case 10:
-                this.b.presentFragment(new ala(null));
+                this.b.presentFragment(new cla(null));
                 break;
             case 11:
                 om3 om3Var7 = this.b;
@@ -137,48 +137,48 @@ public final /* synthetic */ class nj3 implements Runnable {
                     SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
                     String str = "Blue";
                     String string = sharedPreferences.getString("lastDayTheme", "Blue");
-                    if (eyb.O0(string) == null || eyb.O0(string).o()) {
+                    if (gyb.O0(string) == null || gyb.O0(string).o()) {
                         string = "Blue";
                     }
                     String str2 = "Dark Blue";
                     String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                    if (eyb.O0(string2) == null || !eyb.O0(string2).o()) {
+                    if (gyb.O0(string2) == null || !gyb.O0(string2).o()) {
                         string2 = "Dark Blue";
                     }
-                    dyb dybVar = eyb.I;
+                    fyb fybVar = gyb.I;
                     if (!string.equals(string2)) {
                         str2 = string2;
-                    } else if (dybVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                    } else if (fybVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
                         str2 = string2;
-                        boolean equals = str.equals(dybVar.k());
-                        dyb O0 = !equals ? eyb.O0(str2) : eyb.O0(str);
+                        boolean equals = str.equals(fybVar.k());
+                        fyb O0 = !equals ? gyb.O0(str2) : gyb.O0(str);
                         t7Var = om3Var9.l0;
                         if (t7Var != null) {
                             int[] iArr = {(om3Var9.l0.getIconView().getMeasuredWidth() / 2) + r3, (om3Var9.l0.getIconView().getMeasuredHeight() / 2) + r3};
                             t7Var.getLocationInWindow(iArr);
                             int i4 = iArr[0];
                             int i5 = iArr[1];
-                            sv7.e().k(sv7.y4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), null, null, null, Boolean.TRUE);
+                            uv7.e().k(uv7.y4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), null, null, null, Boolean.TRUE);
                         }
                         m41 b0 = m41.b0(om3Var9);
                         yj3 yj3Var = new yj3(om3Var9, b);
-                        i = eyb.o;
+                        i = gyb.o;
                         if (i == 0) {
                             if (b0 != null) {
                                 try {
-                                    b0.J(R.raw.auto_night_off, i == 3 ? ii6.M0(2131753771, "AutoNightSystemModeOff") : ii6.M0(2131753776, "AutoNightModeOff"), ii6.M0(2131745129, "Settings"), 5000, false, yj3Var).j();
+                                    b0.J(R.raw.auto_night_off, i == 3 ? ki6.M0(2131753771, "AutoNightSystemModeOff") : ki6.M0(2131753776, "AutoNightModeOff"), ki6.M0(2131745129, "Settings"), 5000, false, yj3Var).j();
                                 } catch (Exception e) {
                                     cg4.g(e, true);
                                 }
                             }
-                            eyb.o = 0;
-                            eyb.u1();
-                            eyb.x();
+                            gyb.o = 0;
+                            gyb.u1();
+                            gyb.x();
                             break;
                         }
                     }
                     str = string;
-                    boolean equals2 = str.equals(dybVar.k());
+                    boolean equals2 = str.equals(fybVar.k());
                     if (!equals2) {
                     }
                     t7Var = om3Var9.l0;
@@ -186,7 +186,7 @@ public final /* synthetic */ class nj3 implements Runnable {
                     }
                     m41 b02 = m41.b0(om3Var9);
                     yj3 yj3Var2 = new yj3(om3Var9, b);
-                    i = eyb.o;
+                    i = gyb.o;
                     if (i == 0) {
                     }
                 }
@@ -198,7 +198,7 @@ public final /* synthetic */ class nj3 implements Runnable {
                 this.b.presentFragment(new wa1(null));
                 break;
             case 18:
-                this.b.presentFragment(new cj5(new Bundle()));
+                this.b.presentFragment(new ej5(new Bundle()));
                 break;
             case 19:
                 this.b.b4();
@@ -216,7 +216,7 @@ public final /* synthetic */ class nj3 implements Runnable {
                 if (om3Var10.E2 != null && !arrayList.isEmpty()) {
                     ArrayList arrayList2 = new ArrayList();
                     while (i2 < arrayList.size()) {
-                        arrayList2.add(zl7.a(((Long) arrayList.get(i2)).longValue(), 0L));
+                        arrayList2.add(bm7.a(((Long) arrayList.get(i2)).longValue(), 0L));
                         i2++;
                     }
                     om3Var10.E2.r(om3Var10, arrayList2, om3Var10.D1.getFieldText(), false, om3Var10.L2, om3Var10.M2, om3Var10.N2, null);
@@ -231,7 +231,7 @@ public final /* synthetic */ class nj3 implements Runnable {
                 if (om3Var11.E2 != null && !arrayList3.isEmpty()) {
                     ArrayList arrayList4 = new ArrayList();
                     while (i2 < arrayList3.size()) {
-                        arrayList4.add(zl7.a(((Long) arrayList3.get(i2)).longValue(), 0L));
+                        arrayList4.add(bm7.a(((Long) arrayList3.get(i2)).longValue(), 0L));
                         i2++;
                     }
                     om3Var11.E2.r(om3Var11, arrayList4, om3Var11.D1.getFieldText(), false, om3Var11.L2, om3Var11.M2, om3Var11.N2, null);
@@ -254,12 +254,12 @@ public final /* synthetic */ class nj3 implements Runnable {
                 break;
             case 28:
                 om3 om3Var13 = this.b;
-                am7 messagesStorage = om3Var13.getMessagesStorage();
-                messagesStorage.a.b(new yj7(messagesStorage, (byte) 23));
-                Toast.makeText(om3Var13.getParentActivity(), ii6.M0(2131751610, null), 0).show();
+                cm7 messagesStorage = om3Var13.getMessagesStorage();
+                messagesStorage.a.b(new ak7(messagesStorage, (byte) 23));
+                Toast.makeText(om3Var13.getParentActivity(), ki6.M0(2131751610, null), 0).show();
                 break;
             default:
-                mj7 messagesController = this.b.getMessagesController();
+                oj7 messagesController = this.b.getMessagesController();
                 messagesController.w1.b();
                 messagesController.x1.b();
                 break;

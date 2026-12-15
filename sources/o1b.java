@@ -1,39 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o1b implements zmc {
+public final /* synthetic */ class o1b implements umc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ t4b b;
-    public final /* synthetic */ b25 c;
+    public final /* synthetic */ v4b b;
 
-    public /* synthetic */ o1b(t4b t4bVar, b25 b25Var, byte b) {
+    public /* synthetic */ o1b(v4b v4bVar, byte b) {
         this.a = b;
-        this.b = t4bVar;
-        this.c = b25Var;
+        this.b = v4bVar;
     }
 
-    @Override // zmc
-    public final void a(Object obj) {
+    @Override // umc
+    public final Object run() {
         byte b = this.a;
-        b25 b25Var = this.c;
-        t4b t4bVar = this.b;
-        Boolean bool = (Boolean) obj;
+        v4b v4bVar = this.b;
         switch (b) {
             case 0:
-                t4bVar.b2.setLoading(bool.booleanValue());
-                if (b25Var != null) {
-                    b25Var.z0(bool.booleanValue());
-                    break;
+                if (v4bVar.I) {
+                    return null;
                 }
-                break;
+                my0 my0Var = v4bVar.c;
+                e41.a(my0Var, new b3b(v4bVar, my0Var));
+                return new m41(my0Var, v4bVar.H0);
             default:
-                t4bVar.b2.setLoading(bool.booleanValue());
-                if (b25Var != null) {
-                    b25Var.z0(bool.booleanValue());
-                    break;
-                }
-                break;
+                return v4bVar.j();
         }
     }
 }

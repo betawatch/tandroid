@@ -3,19 +3,19 @@
 import android.util.Log;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class q13 {
-    public static final wle c = new wle();
-    public final o28 a;
+    public static final yle c = new yle();
+    public final r28 a;
     public final AtomicReference b = new AtomicReference(null);
 
-    public q13(o28 o28Var) {
-        this.a = o28Var;
-        o28Var.a(new ow2(this, (byte) 2));
+    public q13(r28 r28Var) {
+        this.a = r28Var;
+        r28Var.a(new ow2(this, (byte) 2));
     }
 
-    public final wle a() {
+    public final yle a() {
         q13 q13Var = (q13) this.b.get();
         return q13Var == null ? c : q13Var.a();
     }

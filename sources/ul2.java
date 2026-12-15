@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ul2 implements y1a {
-    public final y1a a;
+public final class ul2 implements a2a {
+    public final a2a a;
     public final boolean b;
     public boolean c;
     public final /* synthetic */ vl2 d;
 
-    public ul2(vl2 vl2Var, y1a y1aVar, boolean z) {
+    public ul2(vl2 vl2Var, a2a a2aVar, boolean z) {
         this.d = vl2Var;
-        this.a = y1aVar;
+        this.a = a2aVar;
         this.b = z;
     }
 
-    @Override // y1a
+    @Override // a2a
     public final int a() {
         int a = this.a.a();
         if (this.d.r != Long.MIN_VALUE) {
@@ -23,17 +23,17 @@ public final class ul2 implements y1a {
         return this.b ? (a & (-3)) | 4 : a;
     }
 
-    @Override // y1a
+    @Override // a2a
     public final void b() {
         this.a.b();
     }
 
-    @Override // y1a
+    @Override // a2a
     public final boolean j() {
         return !this.d.b() && this.a.j();
     }
 
-    @Override // y1a
+    @Override // a2a
     public final int o(long j) {
         if (this.d.b()) {
             return -3;
@@ -41,7 +41,7 @@ public final class ul2 implements y1a {
         return this.a.o(j);
     }
 
-    @Override // y1a
+    @Override // a2a
     public final int t(rq4 rq4Var, nc3 nc3Var, int i) {
         vl2 vl2Var = this.d;
         if (vl2Var.b()) {

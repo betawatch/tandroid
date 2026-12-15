@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class nf1 {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final class nf1 {
     public final void a() {
         int i;
         int i2 = this.c;
-        m7f.p(i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0)));
+        o7f.p(i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0)));
     }
 
     public final int b() {
@@ -37,7 +37,7 @@ public final class nf1 {
     }
 
     public final int d() {
-        m7f.p(this.d == 0);
+        o7f.p(this.d == 0);
         return this.c;
     }
 
@@ -87,7 +87,7 @@ public final class nf1 {
                 int min = Math.min(i, 8 - this.e);
                 byte[] bArr3 = this.b;
                 int i9 = i8 + 1;
-                int i10 = ((bArr3[i8] & 255) >> this.e) & (sv7.d4 >> (8 - min));
+                int i10 = ((bArr3[i8] & 255) >> this.e) & (uv7.d4 >> (8 - min));
                 while (min < i) {
                     i10 |= (bArr3[i9] & 255) << min;
                     min += 8;
@@ -116,7 +116,7 @@ public final class nf1 {
         if (i7 == 0) {
             return;
         }
-        byte b3 = (byte) (bArr[i2] & (sv7.d4 >> i7));
+        byte b3 = (byte) (bArr[i2] & (uv7.d4 >> i7));
         bArr[i2] = b3;
         int i8 = this.d;
         if (i8 + i7 > 8) {
@@ -142,17 +142,17 @@ public final class nf1 {
     public final long h(int i) {
         if (i <= 32) {
             int f = f(i);
-            String str = pmc.a;
+            String str = smc.a;
             return f & 4294967295L;
         }
         int f2 = f(i - 32);
         int f3 = f(32);
-        String str2 = pmc.a;
+        String str2 = smc.a;
         return ((f2 & 4294967295L) << 32) | (f3 & 4294967295L);
     }
 
     public final void i(int i, byte[] bArr) {
-        m7f.p(this.d == 0);
+        o7f.p(this.d == 0);
         System.arraycopy(this.b, this.c, bArr, 0, i);
         this.c += i;
         a();
@@ -165,9 +165,9 @@ public final class nf1 {
         this.e = i;
     }
 
-    public final void k(t68 t68Var) {
-        j(t68Var.c, t68Var.a);
-        l(t68Var.b << 3);
+    public final void k(v68 v68Var) {
+        j(v68Var.c, v68Var.a);
+        l(v68Var.b << 3);
     }
 
     public final void l(int i) {
@@ -214,13 +214,13 @@ public final class nf1 {
                     i8 -= 8;
                     this.e = i8;
                 }
-                m7f.p(i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0)));
+                o7f.p(i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0)));
                 break;
         }
     }
 
     public final void o(int i) {
-        m7f.p(this.d == 0);
+        o7f.p(this.d == 0);
         this.c += i;
         a();
     }
@@ -239,6 +239,6 @@ public final class nf1 {
 
     public nf1() {
         this.a = (byte) 1;
-        this.b = pmc.b;
+        this.b = smc.b;
     }
 }

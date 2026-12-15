@@ -1,27 +1,97 @@
 // default package
 
+import android.os.DeadObjectException;
 import android.os.RemoteException;
 import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class pid {
-    public final byte a;
+public final class pid extends whd {
+    public final eub b;
+    public final TaskCompletionSource c;
+    public final ytf d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pid(int i) {
-        this.a = i;
+    public pid(int i, eub eubVar, TaskCompletionSource taskCompletionSource, ytf ytfVar) {
+        super(i);
+        this.c = taskCompletionSource;
+        this.b = eubVar;
+        this.d = ytfVar;
+        if (i == 2 && eubVar.b) {
+            ji6.j("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
+            throw null;
+        }
     }
 
-    public static Status e(RemoteException remoteException) {
-        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
+    @Override // rid
+    public final void a(Status status) {
+        Exception a;
+        switch (this.d.a) {
+            case 13:
+                a = d2e.a(status);
+                break;
+            default:
+                int i = status.a;
+                int i2 = status.a;
+                String str = status.b;
+                if (i != 8) {
+                    if (str == null) {
+                        str = m9e.a(i2);
+                    }
+                    a = new fm4(str);
+                    break;
+                } else {
+                    if (str == null) {
+                        str = m9e.a(i2);
+                    }
+                    a = new e50(str);
+                    break;
+                }
+        }
+        this.c.trySetException(a);
     }
 
-    public abstract void a(Status status);
+    @Override // rid
+    public final void b(RuntimeException runtimeException) {
+        this.c.trySetException(runtimeException);
+    }
 
-    public abstract void b(RuntimeException runtimeException);
+    @Override // rid
+    public final void c(ugc ugcVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) ugcVar.c;
+        TaskCompletionSource taskCompletionSource = this.c;
+        map.put(taskCompletionSource, valueOf);
+        taskCompletionSource.getTask().addOnCompleteListener(new hza(ugcVar, taskCompletionSource));
+    }
 
-    public abstract void c(sgc sgcVar, boolean z);
+    @Override // rid
+    public final void d(ohd ohdVar) {
+        TaskCompletionSource taskCompletionSource = this.c;
+        try {
+            this.b.c(ohdVar.b, taskCompletionSource);
+        } catch (DeadObjectException e) {
+            throw e;
+        } catch (RemoteException e2) {
+            a(rid.e(e2));
+        } catch (RuntimeException e3) {
+            taskCompletionSource.trySetException(e3);
+        }
+    }
 
-    public abstract void d(mhd mhdVar);
+    @Override // whd
+    public final yb4[] f(ohd ohdVar) {
+        return this.b.a;
+    }
+
+    @Override // whd
+    public final boolean g(ohd ohdVar) {
+        return this.b.b;
+    }
+
+    @Override // whd
+    public final int h(ohd ohdVar) {
+        return this.b.c;
+    }
 }

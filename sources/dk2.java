@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class dk2 extends h2 {
     public static final /* synthetic */ yl4 e;
@@ -11,13 +11,13 @@ public abstract class dk2 extends h2 {
     }
 
     public final String toString() {
-        aia b = sb4.b(e, this, this);
-        cl9.a().getClass();
-        cl9.b(b);
+        cia b = sb4.b(e, this, this);
+        el9.a().getClass();
+        el9.b(b);
         StringBuilder sb = new StringBuilder(getClass().getSimpleName());
         sb.append("[entryCount=");
-        kab kabVar = (kab) this;
-        ds1.s(sb4.b(kab.h, kabVar, kabVar));
-        return qs9.k(sb, kabVar.f.length, "]");
+        mab mabVar = (mab) this;
+        ds1.s(sb4.b(mab.h, mabVar, mabVar));
+        return ss9.k(sb, mabVar.f.length, "]");
     }
 }

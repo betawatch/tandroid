@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.util.Map;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class gdf implements gz7 {
-    public static final gdf a = new gdf();
-
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class gdf {
+    public static dhc a(dhc dhcVar, String[] strArr, Map map) {
+        int i = 0;
+        if (dhcVar == null) {
+            if (strArr == null) {
+                return null;
+            }
+            if (strArr.length == 1) {
+                return (dhc) map.get(strArr[0]);
+            }
+            if (strArr.length > 1) {
+                dhc dhcVar2 = new dhc();
+                int length = strArr.length;
+                while (i < length) {
+                    dhcVar2.a((dhc) map.get(strArr[i]));
+                    i++;
+                }
+                return dhcVar2;
+            }
+        } else if (strArr != null) {
+            if (strArr.length == 1) {
+                dhcVar.a((dhc) map.get(strArr[0]));
+                return dhcVar;
+            }
+            if (strArr.length > 1) {
+                int length2 = strArr.length;
+                while (i < length2) {
+                    dhcVar.a((dhc) map.get(strArr[i]));
+                    i++;
+                }
+            }
         }
-        throw null;
+        return dhcVar;
     }
 }

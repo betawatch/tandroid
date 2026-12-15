@@ -10,20 +10,20 @@ import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class yr4 {
-    public static final ep6 a = new ep6(16);
+    public static final gp6 a = new gp6(16);
     public static final ThreadPoolExecutor b;
     public static final Object c;
-    public static final mva d;
+    public static final ova d;
 
     static {
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 10000L, TimeUnit.MILLISECONDS, new LinkedBlockingDeque(), new yk9());
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 10000L, TimeUnit.MILLISECONDS, new LinkedBlockingDeque(), new al9());
         threadPoolExecutor.allowCoreThreadTimeOut(true);
         b = threadPoolExecutor;
         c = new Object();
-        d = new mva(0);
+        d = new ova(0);
     }
 
     public static String a(int i, List list) {
@@ -50,10 +50,10 @@ public abstract class yr4 {
         xr4 xr4Var;
         int i2;
         Typeface b2;
-        ep6 ep6Var = a;
-        ycf.a("getFontSync");
+        gp6 gp6Var = a;
+        adf.a("getFontSync");
         try {
-            Typeface typeface = (Typeface) ep6Var.a(str);
+            Typeface typeface = (Typeface) gp6Var.a(str);
             if (typeface != null) {
                 xr4Var = new xr4(typeface);
             } else {
@@ -68,13 +68,13 @@ public abstract class yr4 {
                                 xr4Var = new xr4(i2);
                             } else if (list2.size() <= 1 || Build.VERSION.SDK_INT < 29) {
                                 es4[] es4VarArr = (es4[]) list2.get(0);
-                                idf idfVar = yhc.a;
-                                ycf.a("TypefaceCompat.createFromFontInfo");
+                                kdf kdfVar = aic.a;
+                                adf.a("TypefaceCompat.createFromFontInfo");
                                 try {
-                                    b2 = yhc.a.b(context, es4VarArr, i);
+                                    b2 = aic.a.b(context, es4VarArr, i);
                                     Trace.endSection();
                                     if (b2 == null) {
-                                        ep6Var.b(str, b2);
+                                        gp6Var.b(str, b2);
                                         xr4Var = new xr4(b2);
                                     } else {
                                         xr4Var = new xr4(-3);
@@ -82,10 +82,10 @@ public abstract class yr4 {
                                 } finally {
                                 }
                             } else {
-                                idf idfVar2 = yhc.a;
-                                ycf.a("TypefaceCompat.createFromFontInfoWithFallback");
+                                kdf kdfVar2 = aic.a;
+                                adf.a("TypefaceCompat.createFromFontInfoWithFallback");
                                 try {
-                                    b2 = yhc.a.c(context, list2, i);
+                                    b2 = aic.a.c(context, list2, i);
                                     Trace.endSection();
                                     if (b2 == null) {
                                     }

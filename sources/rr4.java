@@ -16,15 +16,15 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class rr4 {
-    public static final ep6 a = new ep6(2);
+    public static final gp6 a = new gp6(2);
     public static final v23 b = new v23((byte) 20);
 
     public static ds4 a(Context context, List list) {
         ds4 ds4Var;
-        ycf.a("FontProvider.getFontFamilyResult");
+        adf.a("FontProvider.getFontFamilyResult");
         try {
             ArrayList arrayList = new ArrayList();
             int i = 0;
@@ -50,20 +50,20 @@ public abstract class rr4 {
 
     public static ProviderInfo b(PackageManager packageManager, sr4 sr4Var, Resources resources) {
         v23 v23Var = b;
-        ep6 ep6Var = a;
-        ycf.a("FontProvider.getProvider");
+        gp6 gp6Var = a;
+        adf.a("FontProvider.getProvider");
         try {
             List list = sr4Var.d;
             String str = sr4Var.a;
             String str2 = sr4Var.b;
             if (list == null) {
-                list = hye.b(resources, 0);
+                list = jye.b(resources, 0);
             }
             qr4 qr4Var = new qr4();
             qr4Var.a = str;
             qr4Var.b = str2;
             qr4Var.c = list;
-            ProviderInfo providerInfo = (ProviderInfo) ep6Var.a(qr4Var);
+            ProviderInfo providerInfo = (ProviderInfo) gp6Var.a(qr4Var);
             if (providerInfo == null) {
                 providerInfo = packageManager.resolveContentProvider(str, 0);
                 if (providerInfo == null) {
@@ -87,7 +87,7 @@ public abstract class rr4 {
                                 break;
                             }
                         }
-                        ep6Var.b(qr4Var, providerInfo);
+                        gp6Var.b(qr4Var, providerInfo);
                     }
                 }
                 Trace.endSection();
@@ -101,7 +101,7 @@ public abstract class rr4 {
 
     /* JADX WARN: Finally extract failed */
     public static es4[] c(Context context, sr4 sr4Var, String str) {
-        ycf.a("FontProvider.query");
+        adf.a("FontProvider.query");
         try {
             ArrayList arrayList = new ArrayList();
             Uri build = new Uri.Builder().scheme("content").authority(str).build();
@@ -110,7 +110,7 @@ public abstract class rr4 {
             Cursor cursor = null;
             try {
                 String[] strArr = {"_id", "file_id", "font_ttc_index", "font_variation_settings", "font_weight", "font_italic", "result_code"};
-                ycf.a("ContentQueryWrapper.query");
+                adf.a("ContentQueryWrapper.query");
                 try {
                     cursor = xl4Var.t(build, strArr, new String[]{sr4Var.c});
                     Trace.endSection();

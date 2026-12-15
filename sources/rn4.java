@@ -16,7 +16,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public class rn4 extends View {
     public static final byte E;
@@ -38,8 +38,8 @@ public class rn4 extends View {
     public final ArrayList r;
 
     static {
-        y = hoa.o() == 0 ? (byte) 50 : (byte) 60;
-        E = hoa.o() == 0 ? (byte) 20 : (byte) 30;
+        y = joa.o() == 0 ? (byte) 50 : (byte) 60;
+        E = joa.o() == 0 ? (byte) 20 : (byte) 30;
         F = new int[]{-13845272, -6421296, -79102, -187561, -14185218, -10897300};
         G = new int[]{-1944197, -10498574, -9623, -2399389, -1870160};
         H = new int[]{-14778113, -15677815, -42601, -26844, -13639175};
@@ -314,7 +314,7 @@ public class rn4 extends View {
                     arrayList.add(a(true));
                 }
             }
-            float w2 = qs9.w(i, 16.0f, 0.15f, this.e);
+            float w2 = ss9.w(i, 16.0f, 0.15f, this.e);
             this.e = w2;
             if (w2 < 0.2f) {
                 this.e = 0.2f;

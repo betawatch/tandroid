@@ -1,15 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class l67 {
-    public final bi0 a;
-    public final g67 b;
-    public final k67 c;
+import android.util.Pair;
 
-    public l67(bi0 bi0Var, g67 g67Var, k67 k67Var) {
-        this.a = bi0Var;
-        this.b = g67Var;
-        this.c = k67Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class l67 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m67 b;
+    public final /* synthetic */ Pair c;
+
+    public /* synthetic */ l67(m67 m67Var, Pair pair, byte b) {
+        this.a = b;
+        this.b = m67Var;
+        this.c = pair;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Pair pair = this.c;
+        m67 m67Var = this.b;
+        switch (b) {
+            case 0:
+                m67Var.b.i.I(((Integer) pair.first).intValue(), (c67) pair.second);
+                break;
+            default:
+                m67Var.b.i.y(((Integer) pair.first).intValue(), (c67) pair.second);
+                break;
+        }
     }
 }

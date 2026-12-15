@@ -15,9 +15,9 @@ import android.graphics.Typeface;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class jl0 extends pg9 implements ip5 {
+public final class jl0 extends rg9 implements kp5 {
     public final Rect E;
     public final RectF F;
     public Bitmap G;
@@ -26,7 +26,7 @@ public final class jl0 extends pg9 implements ip5 {
     public int J;
     public float K;
     public boolean L;
-    public cg9 M;
+    public eg9 M;
     public float[] N;
     public int[] O;
     public short[] P;
@@ -40,13 +40,13 @@ public final class jl0 extends pg9 implements ip5 {
     public float X;
     public float Y;
     public float[] Z;
-    public final eg9 a;
+    public final gg9 a;
     public float[] a0;
-    public final anc b;
+    public final dnc b;
     public short[] b0;
-    public final anc c;
+    public final dnc c;
     public int c0;
-    public final xmc d;
+    public final anc d;
     public int d0;
     public final int e;
     public boolean e0;
@@ -64,7 +64,7 @@ public final class jl0 extends pg9 implements ip5 {
     public final Paint x;
     public final RectF y;
 
-    public jl0(eg9 eg9Var, anc ancVar, anc ancVar2, int i, float f, xmc xmcVar, boolean z, boolean z2, cg9 cg9Var, boolean z3) {
+    public jl0(gg9 gg9Var, dnc dncVar, dnc dncVar2, int i, float f, anc ancVar, boolean z, boolean z2, eg9 eg9Var, boolean z3) {
         Paint paint = new Paint();
         this.x = paint;
         this.y = new RectF();
@@ -80,33 +80,33 @@ public final class jl0 extends pg9 implements ip5 {
         this.b0 = new short[96];
         this.f0 = new float[48];
         this.h0 = new float[32];
-        this.a = eg9Var;
-        this.b = ancVar;
-        this.c = ancVar2;
+        this.a = gg9Var;
+        this.b = dncVar;
+        this.c = dncVar2;
         this.e = i;
         this.f = f;
-        this.d = xmcVar;
+        this.d = ancVar;
         this.h = z;
         this.L = z2;
-        this.M = cg9Var;
+        this.M = eg9Var;
         this.j0 = z3;
         paint.setColor(-1);
     }
 
-    @Override // ip5
-    public final void a(vob vobVar, RectF rectF) {
-        vobVar.b = true;
+    @Override // kp5
+    public final void a(xob xobVar, RectF rectF) {
+        xobVar.b = true;
     }
 
-    @Override // pg9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ch9 ch9Var) {
+    @Override // rg9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, eh9 eh9Var) {
         int b;
         if (t(view)) {
             int i = this.e;
             rect.right = i;
             rect.left = i;
-            fh9 V = recyclerView.V(view);
-            jg9 adapter = recyclerView.getAdapter();
+            hh9 V = recyclerView.V(view);
+            lg9 adapter = recyclerView.getAdapter();
             if (V == null || adapter == null || (b = V.b()) == -1) {
                 return;
             }
@@ -119,7 +119,7 @@ public final class jl0 extends pg9 implements ip5 {
         }
     }
 
-    @Override // ip5
+    @Override // kp5
     public final void e(Canvas canvas, RectF rectF) {
         canvas.save();
         try {
@@ -132,11 +132,11 @@ public final class jl0 extends pg9 implements ip5 {
         }
     }
 
-    @Override // pg9
+    @Override // rg9
     public final void f(Canvas canvas, RecyclerView recyclerView) {
-        eg9 eg9Var = this.a;
-        if (recyclerView == eg9Var) {
-            int sectionsBackgroundColorForDecoration = eg9Var.getSectionsBackgroundColorForDecoration();
+        gg9 gg9Var = this.a;
+        if (recyclerView == gg9Var) {
+            int sectionsBackgroundColorForDecoration = gg9Var.getSectionsBackgroundColorForDecoration();
             Paint paint = this.s;
             if (paint.getColor() != sectionsBackgroundColorForDecoration) {
                 paint.setColor(sectionsBackgroundColorForDecoration);
@@ -149,7 +149,7 @@ public final class jl0 extends pg9 implements ip5 {
             }
             int ordinal = this.M.ordinal();
             if (ordinal == 0) {
-                canvas.drawRect(0.0f, 0.0f, eg9Var.getWidth(), eg9Var.getHeight(), paint);
+                canvas.drawRect(0.0f, 0.0f, gg9Var.getWidth(), gg9Var.getHeight(), paint);
                 o(canvas);
                 return;
             }
@@ -157,7 +157,7 @@ public final class jl0 extends pg9 implements ip5 {
                 int q = q(1.0f);
                 Paint paint2 = this.w;
                 paint2.setColor(q);
-                canvas.drawRect(0.0f, 0.0f, eg9Var.getWidth(), eg9Var.getHeight(), paint2);
+                canvas.drawRect(0.0f, 0.0f, gg9Var.getWidth(), gg9Var.getHeight(), paint2);
                 l(canvas, 0.0f);
                 this.U = true;
                 o(canvas);
@@ -187,7 +187,7 @@ public final class jl0 extends pg9 implements ip5 {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:88:0x0295  */
     /* JADX WARN: Removed duplicated region for block: B:91:? A[RETURN, SYNTHETIC] */
-    @Override // pg9
+    @Override // rg9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -197,15 +197,15 @@ public final class jl0 extends pg9 implements ip5 {
         Canvas canvas2;
         int i2;
         jl0 jl0Var2 = this;
-        eg9 eg9Var = jl0Var2.a;
-        if (recyclerView != eg9Var) {
+        gg9 gg9Var = jl0Var2.a;
+        if (recyclerView != gg9Var) {
             return;
         }
         float f = jl0Var2.f;
         if (f <= 0.0f || jl0Var2.j0) {
             return;
         }
-        int sectionsBackgroundColorForDecoration = eg9Var.getSectionsBackgroundColorForDecoration();
+        int sectionsBackgroundColorForDecoration = gg9Var.getSectionsBackgroundColorForDecoration();
         Paint paint = jl0Var2.s;
         if (paint.getColor() != sectionsBackgroundColorForDecoration) {
             paint.setColor(sectionsBackgroundColorForDecoration);
@@ -231,28 +231,28 @@ public final class jl0 extends pg9 implements ip5 {
             paint2.setShader(new BitmapShader(bitmap2, tileMode, tileMode));
         }
         int i4 = -1;
-        for (int i5 = 0; i5 < eg9Var.getChildCount(); i5++) {
-            View childAt = eg9Var.getChildAt(i5);
-            int max2 = ((childAt instanceof yf9) && childAt.getVisibility() == 0) ? Math.max(0, ((rsa) ((yf9) childAt)).getSectionContentAboveTop()) : 0;
+        for (int i5 = 0; i5 < gg9Var.getChildCount(); i5++) {
+            View childAt = gg9Var.getChildAt(i5);
+            int max2 = ((childAt instanceof ag9) && childAt.getVisibility() == 0) ? Math.max(0, ((tsa) ((ag9) childAt)).getSectionContentAboveTop()) : 0;
             if (max2 > 0) {
                 if (i4 < 0) {
                     i4 = canvas.save();
                 }
-                float C1 = eg9.C1(childAt);
-                canvas.clipRect(0.0f, C1 - max2, eg9Var.getWidth(), C1, Region.Op.DIFFERENCE);
+                float C1 = gg9.C1(childAt);
+                canvas.clipRect(0.0f, C1 - max2, gg9Var.getWidth(), C1, Region.Op.DIFFERENCE);
             }
         }
-        boolean z = jl0Var2.L && jl0Var2.M == cg9.b;
+        boolean z = jl0Var2.L && jl0Var2.M == eg9.b;
         jl0Var2.e0 = z;
         if (z) {
             jl0Var2.c0 = 0;
             jl0Var2.d0 = 0;
         }
-        if (eg9Var.e0()) {
-            int paddingLeft = eg9Var.getPaddingLeft();
+        if (gg9Var.e0()) {
+            int paddingLeft = gg9Var.getPaddingLeft();
             int i6 = jl0Var2.e;
             float f3 = paddingLeft + i6;
-            float width = (eg9Var.getWidth() - eg9Var.getPaddingRight()) - i6;
+            float width = (gg9Var.getWidth() - gg9Var.getPaddingRight()) - i6;
             float f4 = f * 0.2f;
             int i7 = 0;
             for (jl0 jl0Var3 = jl0Var2; i7 < jl0Var3.i0; jl0Var3 = jl0Var) {
@@ -286,39 +286,39 @@ public final class jl0 extends pg9 implements ip5 {
         } else {
             int i8 = 0;
             jl0 jl0Var4 = jl0Var2;
-            while (i8 < eg9Var.getChildCount()) {
-                View childAt2 = eg9Var.getChildAt(i8);
-                fh9 V = eg9Var.V(childAt2);
+            while (i8 < gg9Var.getChildCount()) {
+                View childAt2 = gg9Var.getChildAt(i8);
+                hh9 V = gg9Var.V(childAt2);
                 int T = RecyclerView.T(childAt2);
-                if (childAt2 != eg9Var.getEmptyView() && childAt2.getVisibility() == 0 && childAt2.getAlpha() > 0.0f && T != -1 && ((V == null || !V.j()) && jl0Var4.t(childAt2) && !eg9Var.n1(T))) {
+                if (childAt2 != gg9Var.getEmptyView() && childAt2.getVisibility() == 0 && childAt2.getAlpha() > 0.0f && T != -1 && ((V == null || !V.j()) && jl0Var4.t(childAt2) && !gg9Var.n1(T))) {
                     float x = childAt2.getX();
                     float width2 = childAt2.getWidth() + x;
                     if (!jl0Var4.u(T - 1)) {
-                        if ((((childAt2 instanceof yf9) && childAt2.getVisibility() == 0) ? Math.max(0, ((rsa) ((yf9) childAt2)).getSectionContentAboveTop()) : 0) <= 0) {
-                            jl0Var4.p(x, width2, eg9.C1(childAt2), 1.0f, canvas);
+                        if ((((childAt2 instanceof ag9) && childAt2.getVisibility() == 0) ? Math.max(0, ((tsa) ((ag9) childAt2)).getSectionContentAboveTop()) : 0) <= 0) {
+                            jl0Var4.p(x, width2, gg9.C1(childAt2), 1.0f, canvas);
                         }
                     }
                     if (!jl0Var4.u(T + 1)) {
-                        jl0Var4.j(x, width2, eg9.M0(childAt2), 1.0f, canvas);
+                        jl0Var4.j(x, width2, gg9.M0(childAt2), 1.0f, canvas);
                     }
                 }
                 i8++;
                 jl0Var4 = this;
             }
         }
-        if (eg9Var.L2 != null) {
-            for (int i9 = 0; i9 < eg9Var.L2.size(); i9++) {
-                long longValue = ((Long) eg9Var.L2.get(i9)).longValue();
+        if (gg9Var.L2 != null) {
+            for (int i9 = 0; i9 < gg9Var.L2.size(); i9++) {
+                long longValue = ((Long) gg9Var.L2.get(i9)).longValue();
                 Typeface typeface = bm.a;
-                View a1 = eg9Var.a1((int) (longValue >> 32));
-                View a12 = eg9Var.a1((int) longValue);
+                View a1 = gg9Var.a1((int) (longValue >> 32));
+                View a12 = gg9Var.a1((int) longValue);
                 if (a1 != 0) {
-                    if ((((a1 instanceof yf9) && a1.getVisibility() == 0) ? Math.max(0, ((rsa) ((yf9) a1)).getSectionContentAboveTop()) : 0) <= 0) {
-                        p(a1.getX(), a1.getX() + a1.getWidth(), eg9.C1(a1), 1.0f, canvas);
+                    if ((((a1 instanceof ag9) && a1.getVisibility() == 0) ? Math.max(0, ((tsa) ((ag9) a1)).getSectionContentAboveTop()) : 0) <= 0) {
+                        p(a1.getX(), a1.getX() + a1.getWidth(), gg9.C1(a1), 1.0f, canvas);
                     }
                 }
                 if (a12 != null) {
-                    j(a12.getX(), a12.getWidth() + a12.getX(), eg9.M0(a12), 1.0f, canvas);
+                    j(a12.getX(), a12.getWidth() + a12.getX(), gg9.M0(a12), 1.0f, canvas);
                 }
             }
         }
@@ -551,13 +551,13 @@ public final class jl0 extends pg9 implements ip5 {
         jl0 jl0Var;
         float f2;
         float f3;
-        eg9 eg9Var = this.a;
-        float width = eg9Var.getWidth();
-        float height = eg9Var.getHeight();
-        int paddingLeft = eg9Var.getPaddingLeft();
+        gg9 gg9Var = this.a;
+        float width = gg9Var.getWidth();
+        float height = gg9Var.getHeight();
+        int paddingLeft = gg9Var.getPaddingLeft();
         int i = this.e;
         float max = Math.max(0.0f, Math.min(width, paddingLeft + i));
-        float max2 = Math.max(max, Math.min(width, (width - eg9Var.getPaddingRight()) - i));
+        float max2 = Math.max(max, Math.min(width, (width - gg9Var.getPaddingRight()) - i));
         if (max >= max2) {
             i(0.0f, 0.0f, width, height, canvas);
             return;
@@ -667,13 +667,13 @@ public final class jl0 extends pg9 implements ip5 {
         if (view == 0 || view2 == null) {
             return;
         }
-        float bottomInfoMargin = view2 instanceof a36 ? ((a36) view2).getBottomInfoMargin() : 0.0f;
+        float bottomInfoMargin = view2 instanceof c36 ? ((c36) view2).getBottomInfoMargin() : 0.0f;
         float left = view.getLeft();
         float f = this.f;
-        eg9 eg9Var = this.a;
-        float max = Math.max((-f) - eg9Var.getSectionsOverscanTop(), eg9.C1(view) - (z ? f : 0.0f));
+        gg9 gg9Var = this.a;
+        float max = Math.max((-f) - gg9Var.getSectionsOverscanTop(), gg9.C1(view) - (z ? f : 0.0f));
         float right = view.getRight();
-        float min = Math.min(eg9Var.getHeight() - (-f), (eg9.M0(view2) + (z2 ? f : 0.0f)) - bottomInfoMargin);
+        float min = Math.min(gg9Var.getHeight() - (-f), (gg9.M0(view2) + (z2 ? f : 0.0f)) - bottomInfoMargin);
         RectF rectF = this.y;
         rectF.set(left, max, right, min);
         if (rectF.bottom >= rectF.top) {
@@ -688,7 +688,7 @@ public final class jl0 extends pg9 implements ip5 {
             int T2 = RecyclerView.T(view2);
             boolean z4 = false;
             if (!z && !u(T - 1)) {
-                if ((((view instanceof yf9) && view.getVisibility() == 0) ? Math.max(0, ((rsa) ((yf9) view)).getSectionContentAboveTop()) : 0) <= 0) {
+                if ((((view instanceof ag9) && view.getVisibility() == 0) ? Math.max(0, ((tsa) ((ag9) view)).getSectionContentAboveTop()) : 0) <= 0) {
                     z3 = true;
                     if (!z2 && !u(T2 + 1)) {
                         z4 = true;
@@ -775,9 +775,9 @@ public final class jl0 extends pg9 implements ip5 {
         RectF rectF3;
         float f4;
         View a1;
-        fh9 V;
-        eg9 eg9Var = this.a;
-        boolean e0 = eg9Var.e0();
+        hh9 V;
+        gg9 gg9Var = this.a;
+        boolean e0 = gg9Var.e0();
         boolean z = this.j0;
         RectF rectF4 = this.y;
         int i = this.e;
@@ -788,15 +788,15 @@ public final class jl0 extends pg9 implements ip5 {
             this.g0 = 0;
             this.i0 = 0;
             int i2 = 0;
-            while (i2 < eg9Var.getChildCount()) {
-                View childAt = eg9Var.getChildAt(i2);
-                if (childAt != eg9Var.getEmptyView() && childAt.getVisibility() == 0 && childAt.getAlpha() > f7 && t(childAt)) {
-                    float C1 = eg9.C1(childAt);
-                    float M0 = eg9.M0(childAt);
-                    fh9 V2 = eg9Var.V(childAt);
+            while (i2 < gg9Var.getChildCount()) {
+                View childAt = gg9Var.getChildAt(i2);
+                if (childAt != gg9Var.getEmptyView() && childAt.getVisibility() == 0 && childAt.getAlpha() > f7 && t(childAt)) {
+                    float C1 = gg9.C1(childAt);
+                    float M0 = gg9.M0(childAt);
+                    hh9 V2 = gg9Var.V(childAt);
                     if (V2 != null && V2.j() && childAt.getAlpha() < 1.0f) {
                         int i3 = V2.i;
-                        if (i3 >= 0 && (a1 = eg9Var.a1(((int) Math.ceil(i3 / 1000.0d)) + 1)) != null && M0 > a1.getY() && t(a1) && (V = eg9Var.V(a1)) != null && !V.j()) {
+                        if (i3 >= 0 && (a1 = gg9Var.a1(((int) Math.ceil(i3 / 1000.0d)) + 1)) != null && M0 > a1.getY() && t(a1) && (V = gg9Var.V(a1)) != null && !V.j()) {
                             C1 -= 1.0f;
                             M0 = a1.getY();
                         }
@@ -911,7 +911,7 @@ public final class jl0 extends pg9 implements ip5 {
                         f15 = f22;
                     }
                     if (f13 > f17) {
-                        rectF4.set(eg9Var.getPaddingLeft() + i, f17, (eg9Var.getWidth() - eg9Var.getPaddingRight()) - i, f13);
+                        rectF4.set(gg9Var.getPaddingLeft() + i, f17, (gg9Var.getWidth() - gg9Var.getPaddingRight()) - i, f13);
                         if (!z) {
                             rectF3 = rectF4;
                             n(canvas, rectF3, f15);
@@ -965,9 +965,9 @@ public final class jl0 extends pg9 implements ip5 {
             int i25 = -1;
             View view = null;
             View view2 = null;
-            while (i23 < eg9Var.getChildCount()) {
-                View childAt2 = eg9Var.getChildAt(i23);
-                if (childAt2 == eg9Var.getEmptyView() || childAt2.getVisibility() != 0 || childAt2.getAlpha() <= 0.0f || !t(childAt2) || eg9Var.n1(RecyclerView.T(childAt2))) {
+            while (i23 < gg9Var.getChildCount()) {
+                View childAt2 = gg9Var.getChildAt(i23);
+                if (childAt2 == gg9Var.getEmptyView() || childAt2.getVisibility() != 0 || childAt2.getAlpha() <= 0.0f || !t(childAt2) || gg9Var.n1(RecyclerView.T(childAt2))) {
                     m(canvas, view, view2, r(i24, view), s(i25, view2));
                     i24 = -1;
                     i25 = -1;
@@ -991,25 +991,25 @@ public final class jl0 extends pg9 implements ip5 {
             }
             m(canvas, view, view2, r(i24, view), s(i25, view2));
         }
-        if (eg9Var.L2 != null) {
+        if (gg9Var.L2 != null) {
             int i26 = 0;
-            while (i26 < eg9Var.L2.size()) {
-                long longValue = ((Long) eg9Var.L2.get(i26)).longValue();
+            while (i26 < gg9Var.L2.size()) {
+                long longValue = ((Long) gg9Var.L2.get(i26)).longValue();
                 Typeface typeface = bm.a;
                 int i27 = (int) (longValue >> 32);
                 int i28 = (int) longValue;
-                float height = eg9Var.getHeight() + f5;
+                float height = gg9Var.getHeight() + f5;
                 float f28 = -f5;
-                for (int i29 = 0; i29 < eg9Var.getChildCount(); i29++) {
-                    View childAt3 = eg9Var.getChildAt(i29);
+                for (int i29 = 0; i29 < gg9Var.getChildCount(); i29++) {
+                    View childAt3 = gg9Var.getChildAt(i29);
                     int T = RecyclerView.T(childAt3);
                     if (T >= i27 && T <= i28) {
-                        height = Math.min(height, eg9.C1(childAt3));
-                        f28 = Math.max(f28, eg9.M0(childAt3));
+                        height = Math.min(height, gg9.C1(childAt3));
+                        f28 = Math.max(f28, gg9.M0(childAt3));
                     }
                 }
                 if (height < f28) {
-                    rectF.set(eg9Var.getPaddingLeft() + i, height, (eg9Var.getWidth() - eg9Var.getPaddingRight()) - i, f28);
+                    rectF.set(gg9Var.getPaddingLeft() + i, height, (gg9Var.getWidth() - gg9Var.getPaddingRight()) - i, f28);
                     if (!z) {
                         rectF2 = rectF;
                         f3 = f;
@@ -1053,7 +1053,7 @@ public final class jl0 extends pg9 implements ip5 {
         if (view == null || i > 0) {
             return false;
         }
-        jg9 adapter = this.a.getAdapter();
+        lg9 adapter = this.a.getAdapter();
         int T = RecyclerView.T(view);
         if (adapter == null || T <= 0) {
             return false;
@@ -1065,11 +1065,11 @@ public final class jl0 extends pg9 implements ip5 {
         if (view == null) {
             return false;
         }
-        eg9 eg9Var = this.a;
-        if (i < eg9Var.getChildCount() - 1) {
+        gg9 gg9Var = this.a;
+        if (i < gg9Var.getChildCount() - 1) {
             return false;
         }
-        jg9 adapter = eg9Var.getAdapter();
+        lg9 adapter = gg9Var.getAdapter();
         int T = RecyclerView.T(view);
         if (adapter == null || T < 0 || T >= adapter.b() - 1) {
             return false;
@@ -1082,28 +1082,28 @@ public final class jl0 extends pg9 implements ip5 {
     }
 
     public final boolean u(int i) {
-        eg9 eg9Var = this.a;
-        jg9 adapter = eg9Var.getAdapter();
+        gg9 gg9Var = this.a;
+        lg9 adapter = gg9Var.getAdapter();
         if (i < 0 || adapter == null || i >= adapter.b()) {
             return false;
         }
-        View a1 = eg9Var.a1(i);
+        View a1 = gg9Var.a1(i);
         if (a1 != null) {
-            return t(a1) && !eg9Var.n1(i);
+            return t(a1) && !gg9Var.n1(i);
         }
-        return ((Boolean) this.c.a(Integer.valueOf(adapter.d(i)))).booleanValue() && !eg9Var.n1(i);
+        return ((Boolean) this.c.a(Integer.valueOf(adapter.d(i)))).booleanValue() && !gg9Var.n1(i);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final boolean v(float f) {
         int i = 0;
         while (true) {
-            eg9 eg9Var = this.a;
-            if (i >= eg9Var.getChildCount()) {
+            gg9 gg9Var = this.a;
+            if (i >= gg9Var.getChildCount()) {
                 return false;
             }
-            View childAt = eg9Var.getChildAt(i);
-            if ((((childAt instanceof yf9) && childAt.getVisibility() == 0) ? Math.max(0, ((rsa) ((yf9) childAt)).getSectionContentAboveTop()) : 0) > 0 && Math.abs(eg9.C1(childAt) - f) < 1.0f) {
+            View childAt = gg9Var.getChildAt(i);
+            if ((((childAt instanceof ag9) && childAt.getVisibility() == 0) ? Math.max(0, ((tsa) ((ag9) childAt)).getSectionContentAboveTop()) : 0) > 0 && Math.abs(gg9.C1(childAt) - f) < 1.0f) {
                 return true;
             }
             i++;

@@ -8,9 +8,9 @@ import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public class x34 extends v3a {
+public class x34 extends x3a {
     public float A0;
     public boolean B0;
     public boolean C0;
@@ -23,14 +23,14 @@ public class x34 extends v3a {
     public float z0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x34(p54 p54Var, Context context, ayb aybVar) {
-        super(aybVar, context, p54Var.j2);
+    public x34(p54 p54Var, Context context, cyb cybVar) {
+        super(cybVar, context, p54Var.j2);
         this.E0 = p54Var;
         this.y0 = true;
         this.v0 = ViewConfiguration.get(context).getScaledTouchSlop();
     }
 
-    @Override // v3a, android.widget.HorizontalScrollView, android.view.ViewGroup
+    @Override // x3a, android.widget.HorizontalScrollView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         if (this.s != null) {
             return super.onInterceptTouchEvent(motionEvent);
@@ -48,7 +48,7 @@ public class x34 extends v3a {
             if (p54Var.P0 != null && Math.abs(motionEvent.getRawY() - this.A0) >= this.v0) {
                 this.B0 = true;
                 this.A0 = motionEvent.getRawY();
-                ((mnc) p54Var.P0).d();
+                ((pnc) p54Var.P0).d();
                 if (this.w0) {
                     p54Var.h.i();
                     this.w0 = false;
@@ -59,7 +59,7 @@ public class x34 extends v3a {
         return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // v3a, android.widget.HorizontalScrollView, android.view.View
+    @Override // x3a, android.widget.HorizontalScrollView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         p54 p54Var = this.E0;
         ex3 ex3Var = p54Var.g2;
@@ -90,7 +90,7 @@ public class x34 extends v3a {
             } else if (Math.abs(motionEvent.getRawY() - this.A0) >= f) {
                 this.B0 = true;
                 this.A0 = motionEvent.getRawY();
-                ((mnc) p54Var.P0).d();
+                ((pnc) p54Var.P0).d();
                 if (this.w0) {
                     e34Var.i();
                     this.w0 = false;
@@ -156,25 +156,25 @@ public class x34 extends v3a {
             int action = motionEvent.getAction();
             w34 w34Var = p54Var.P0;
             if (action == 1) {
-                mnc mncVar = (mnc) w34Var;
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) mncVar.c;
-                if (mncVar.a()) {
+                pnc pncVar = (pnc) w34Var;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) pncVar.c;
+                if (pncVar.a()) {
                     chatActivityEnterView.t4 = false;
-                    if ((!mncVar.a || yVelocity < bm.M(200.0f)) && (mncVar.a || yVelocity > bm.M(-200.0f))) {
-                        boolean z = mncVar.a;
+                    if ((!pncVar.a || yVelocity < bm.M(200.0f)) && (pncVar.a || yVelocity > bm.M(-200.0f))) {
+                        boolean z = pncVar.a;
                         float f2 = chatActivityEnterView.r4;
                         if (!z ? f2 < 0.4f : f2 > 0.6f) {
                             chatActivityEnterView.Z1(z, true, true, true);
                         }
                     }
-                    chatActivityEnterView.Z1(!mncVar.a, true, true, true);
+                    chatActivityEnterView.Z1(!pncVar.a, true, true, true);
                 }
             } else {
-                mnc mncVar2 = (mnc) w34Var;
-                ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) mncVar2.c;
+                pnc pncVar2 = (pnc) w34Var;
+                ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) pncVar2.c;
                 if (chatActivityEnterView2.m4) {
                     chatActivityEnterView2.t4 = false;
-                    chatActivityEnterView2.Z1(mncVar2.a, true, false, true);
+                    chatActivityEnterView2.Z1(pncVar2.a, true, false, true);
                 }
             }
             this.y0 = true;
@@ -183,11 +183,11 @@ public class x34 extends v3a {
         } else {
             w34 w34Var2 = p54Var.P0;
             int round = Math.round(motionEvent.getRawY() - this.A0);
-            mnc mncVar3 = (mnc) w34Var2;
-            ChatActivityEnterView chatActivityEnterView3 = (ChatActivityEnterView) mncVar3.c;
-            if (mncVar3.a()) {
+            pnc pncVar3 = (pnc) w34Var2;
+            ChatActivityEnterView chatActivityEnterView3 = (ChatActivityEnterView) pncVar3.c;
+            if (pncVar3.a()) {
                 Point point = bm.q;
-                int max = Math.max(Math.min(round + mncVar3.b, 0), -(chatActivityEnterView3.s4 - (point.x > point.y ? chatActivityEnterView3.n3 : chatActivityEnterView3.m3)));
+                int max = Math.max(Math.min(round + pncVar3.b, 0), -(chatActivityEnterView3.s4 - (point.x > point.y ? chatActivityEnterView3.n3 : chatActivityEnterView3.m3)));
                 if (chatActivityEnterView3.F7 == null) {
                     float f3 = max;
                     chatActivityEnterView3.V0.setTranslationY(f3);

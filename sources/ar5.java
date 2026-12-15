@@ -1,21 +1,14 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import android.os.IInterface;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class ar5 extends ActionBarLayout {
-    public final /* synthetic */ m0 z1;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public interface ar5 extends IInterface {
+    void C(wq5 wq5Var);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ar5(Activity activity, m0 m0Var) {
-        super(activity, false);
-        this.z1 = m0Var;
-    }
+    void F(wq5 wq5Var);
 
-    @Override // org.telegram.ui.ActionBar.ActionBarLayout, gr5
-    public final vy0 getBottomSheet() {
-        return ((vy0[]) this.z1.b)[0];
-    }
+    PlaybackStateCompat h();
 }

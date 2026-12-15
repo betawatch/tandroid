@@ -1,49 +1,43 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class pq9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kr9 b;
-    public final /* synthetic */ wl0 c;
+    public final /* synthetic */ bp9 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ pq9(kr9 kr9Var, wl0 wl0Var, byte b) {
+    public /* synthetic */ pq9(bp9 bp9Var, int i, byte b) {
         this.a = b;
-        this.b = kr9Var;
-        this.c = wl0Var;
+        this.b = bp9Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        wl0 wl0Var = this.c;
-        kr9 kr9Var = this.b;
+        int i = this.c;
+        bp9 bp9Var = this.b;
         switch (b) {
             case 0:
-                View J1 = kr9Var.J1(wl0Var);
-                if (J1 instanceof gv9) {
-                    gv9 gv9Var = (gv9) J1;
-                    gv9Var.A();
-                    gv9Var.getEditText().setSelection(0);
-                    break;
-                }
+                bp9Var.P();
+                bp9Var.setSelection(Math.max(0, Math.min(i, bp9Var.length())));
                 break;
             case 1:
-                kr9Var.g3(wl0Var);
+                bp9Var.P();
+                bp9Var.setSelection(Math.max(0, Math.min(i, bp9Var.length())));
                 break;
             case 2:
-                kr9Var.g3(wl0Var);
+                bp9Var.P();
+                bp9Var.setSelection(Math.max(0, Math.min(i, bp9Var.length())));
                 break;
             case 3:
-                kr9Var.h3(wl0Var);
-                break;
-            case 4:
-                kr9Var.g3(wl0Var);
+                bp9Var.P();
+                bp9Var.setSelection(Math.min(i, bp9Var.length()));
                 break;
             default:
-                kr9Var.g3(wl0Var);
+                bp9Var.P();
+                bp9Var.setSelection(Math.max(0, Math.min(i, bp9Var.length())));
                 break;
         }
     }

@@ -1,97 +1,55 @@
 // default package
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Map;
+import android.content.ActivityNotFoundException;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.common.api.GoogleApiActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class nid extends uhd {
-    public final bub b;
-    public final TaskCompletionSource c;
-    public final wtf d;
+public final class nid implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Intent b;
+    public final /* synthetic */ Object c;
 
-    public nid(int i, bub bubVar, TaskCompletionSource taskCompletionSource, wtf wtfVar) {
-        super(i);
-        this.c = taskCompletionSource;
-        this.b = bubVar;
-        this.d = wtfVar;
-        if (i == 2 && bubVar.b) {
-            hi6.j("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
-            throw null;
-        }
+    public /* synthetic */ nid(Intent intent, Object obj, byte b) {
+        this.a = b;
+        this.b = intent;
+        this.c = obj;
     }
 
-    @Override // pid
-    public final void a(Status status) {
-        Exception a;
-        switch (this.d.a) {
-            case 13:
-                a = b2e.a(status);
-                break;
-            default:
-                int i = status.a;
-                int i2 = status.a;
-                String str = status.b;
-                if (i != 8) {
-                    if (str == null) {
-                        str = k9e.a(i2);
-                    }
-                    a = new fm4(str);
-                    break;
-                } else {
-                    if (str == null) {
-                        str = k9e.a(i2);
-                    }
-                    a = new e50(str);
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.c;
+        Intent intent = this.b;
+        switch (b) {
+            case 0:
+                if (intent != null) {
+                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
                     break;
                 }
+                break;
+            default:
+                if (intent != null) {
+                    ((y96) obj).startActivityForResult(intent, 2);
+                    break;
+                }
+                break;
         }
-        this.c.trySetException(a);
     }
 
-    @Override // pid
-    public final void b(RuntimeException runtimeException) {
-        this.c.trySetException(runtimeException);
-    }
-
-    @Override // pid
-    public final void c(sgc sgcVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        Map map = (Map) sgcVar.c;
-        TaskCompletionSource taskCompletionSource = this.c;
-        map.put(taskCompletionSource, valueOf);
-        taskCompletionSource.getTask().addOnCompleteListener(new fza(sgcVar, taskCompletionSource));
-    }
-
-    @Override // pid
-    public final void d(mhd mhdVar) {
-        TaskCompletionSource taskCompletionSource = this.c;
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
         try {
-            this.b.c(mhdVar.b, taskCompletionSource);
-        } catch (DeadObjectException e) {
-            throw e;
-        } catch (RemoteException e2) {
-            a(pid.e(e2));
-        } catch (RuntimeException e3) {
-            taskCompletionSource.trySetException(e3);
+            try {
+                a();
+            } catch (ActivityNotFoundException e) {
+                Log.e("DialogRedirect", true == Build.FINGERPRINT.contains("generic") ? "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store." : "Failed to start resolution intent.", e);
+            }
+        } finally {
+            dialogInterface.dismiss();
         }
-    }
-
-    @Override // uhd
-    public final yb4[] f(mhd mhdVar) {
-        return this.b.a;
-    }
-
-    @Override // uhd
-    public final boolean g(mhd mhdVar) {
-        return this.b.b;
-    }
-
-    @Override // uhd
-    public final int h(mhd mhdVar) {
-        return this.b.c;
     }
 }

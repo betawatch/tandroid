@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.CheckBox;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class z extends FrameLayout {
     public final /* synthetic */ PhotoViewer a;
@@ -92,8 +92,8 @@ public final class z extends FrameLayout {
                     if (actionMasked != 5) {
                     }
                 }
-                bb7 bb7Var = photoViewer.S4;
-                if (bb7Var == null || !bb7Var.s4()) {
+                db7 db7Var = photoViewer.S4;
+                if (db7Var == null || !db7Var.s4()) {
                     photoViewer.A1();
                 }
             }
@@ -148,8 +148,8 @@ public final class z extends FrameLayout {
         Canvas canvas2;
         PhotoViewer photoViewer = this.a;
         Paint paint = photoViewer.N0;
-        ik8 ik8Var = photoViewer.r5;
-        if (ik8Var != null && ik8Var.getVisibility() == 0) {
+        kk8 kk8Var = photoViewer.r5;
+        if (kk8Var != null && kk8Var.getVisibility() == 0) {
             View view = (View) photoViewer.r5.getParent();
             float min = Math.min(photoViewer.r5.getAlpha(), view != null ? view.getAlpha() : 1.0f);
             if (min > 0.0f) {
@@ -192,7 +192,7 @@ public final class z extends FrameLayout {
             }
             CheckBox checkBox = photoViewer.O0;
             if (checkBox != null) {
-                checkBox.post(new hl8(this, (byte) 3));
+                checkBox.post(new il8(this, (byte) 4));
             }
         }
         if (photoViewer.T5) {

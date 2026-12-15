@@ -4,9 +4,9 @@ import android.graphics.Canvas;
 import android.graphics.RectF;
 import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sp3 implements aq3, o15 {
+public final /* synthetic */ class sp3 implements aq3, q15 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ zp3 b;
 
@@ -24,7 +24,7 @@ public final /* synthetic */ class sp3 implements aq3, o15 {
         return 0;
     }
 
-    @Override // o15
+    @Override // q15
     public final void b(Canvas canvas) {
         byte b = this.a;
         zp3 zp3Var = this.b;

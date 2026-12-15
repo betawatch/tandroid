@@ -1,56 +1,29 @@
 // default package
 
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class nc9 extends LinearLayout {
-    public boolean a;
+public final class nc9 extends xg9 {
+    public final /* synthetic */ qb6 a;
+    public final /* synthetic */ tc9 b;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        jc9 jc9Var = null;
-        if (this.a) {
-            i3 = 0;
-        } else {
-            i3 = 0;
-            for (int i4 = 0; i4 < getChildCount(); i4++) {
-                if (getChildAt(i4) instanceof rc9) {
-                    jc9Var = ((rc9) getChildAt(i4)).e;
-                    if (jc9Var.getAdapter().b() == jc9Var.getChildCount()) {
-                        int childCount = jc9Var.getChildCount();
-                        for (int i5 = 0; i5 < childCount; i5++) {
-                            jc9Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(bm.M(1000.0f), 0), i2);
-                            if (jc9Var.getChildAt(i5).getMeasuredWidth() > i3) {
-                                i3 = jc9Var.getChildAt(i5).getMeasuredWidth();
-                            }
-                        }
-                        i3 += bm.M(16.0f);
-                    }
-                }
+    public nc9(tc9 tc9Var, qb6 qb6Var) {
+        this.b = tc9Var;
+        this.a = qb6Var;
+    }
+
+    @Override // xg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int loadCount;
+        tc9 tc9Var = this.b;
+        if (tc9Var.x && tc9Var.y && !tc9Var.w) {
+            int M0 = this.a.M0();
+            int b = tc9Var.f.b() - 1;
+            loadCount = tc9Var.getLoadCount();
+            if (M0 >= b - loadCount) {
+                tc9Var.c();
             }
         }
-        int size = View.MeasureSpec.getSize(i);
-        if (size < bm.M(240.0f)) {
-            size = bm.M(240.0f);
-        }
-        if (size > bm.M(280.0f)) {
-            size = bm.M(280.0f);
-        }
-        if (size < 0) {
-            size = 0;
-        }
-        if (i3 == 0 || i3 >= size) {
-            i3 = size;
-        }
-        if (jc9Var != null) {
-            for (int i6 = 0; i6 < jc9Var.getChildCount(); i6++) {
-                jc9Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
-            }
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
     }
 }

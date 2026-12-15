@@ -1,49 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class z6e extends g7e {
-    public final transient int c;
-    public final transient int d;
-    public final /* synthetic */ g7e e;
-
-    public z6e(g7e g7eVar, int i, int i2) {
-        this.e = g7eVar;
-        this.c = i;
-        this.d = i2;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        jhf.a(i, this.d);
-        return this.e.get(i + this.c);
-    }
-
-    @Override // t6e
-    public final int i() {
-        return this.e.j() + this.c + this.d;
-    }
-
-    @Override // t6e
-    public final int j() {
-        return this.e.j() + this.c;
-    }
-
-    @Override // t6e
-    public final Object[] l() {
-        return this.e.l();
-    }
-
-    @Override // g7e, java.util.List
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public final g7e subList(int i, int i2) {
-        jhf.b(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+public abstract class z6e {
+    public static i21 a(int i, g21 g21Var, int i2) {
+        int i3 = i2 & 2;
+        g21 g21Var2 = g21.a;
+        if (i3 != 0) {
+            g21Var = g21Var2;
+        }
+        if (i == -2) {
+            if (g21Var != g21Var2) {
+                return new fv2(1, g21Var);
+            }
+            kg1.p.getClass();
+            return new i21(jg1.b);
+        }
+        if (i != -1) {
+            return i != 0 ? i != Integer.MAX_VALUE ? g21Var == g21Var2 ? new i21(i) : new fv2(i, g21Var) : new i21(ConnectionsManager.DEFAULT_DATACENTER_ID) : g21Var == g21Var2 ? new i21(0) : new fv2(1, g21Var);
+        }
+        if (g21Var == g21Var2) {
+            return new fv2(1, g21.b);
+        }
+        ji6.j("CONFLATED capacity cannot be used with non-default onBufferOverflow");
+        return null;
     }
 }

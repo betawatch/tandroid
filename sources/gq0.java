@@ -3,7 +3,7 @@
 import android.graphics.Paint;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class gq0 {
     public final RectF a = new RectF();
@@ -19,7 +19,7 @@ public final class gq0 {
     public final Paint k;
     public final io l;
     public int m;
-    public final xv9 n;
+    public final zv9 n;
     public final nk2 o;
     public final tf1 p;
 
@@ -37,7 +37,7 @@ public final class gq0 {
         this.k = new Paint(1);
         io ioVar = new io(true, false, true);
         this.l = ioVar;
-        xv9 V = eyb.V(0, 9, 9);
+        zv9 V = gyb.V(0, 9, 9);
         this.n = V;
         nk2 nk2Var = new nk2(-1);
         this.o = nk2Var;

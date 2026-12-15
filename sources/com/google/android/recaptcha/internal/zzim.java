@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-final class zzim extends dqb implements hw4 {
+final class zzim extends fqb implements jw4 {
     public static final /* synthetic */ int zze = 0;
     int zza;
     final /* synthetic */ zziz zzb;
@@ -27,19 +27,19 @@ final class zzim extends dqb implements hw4 {
         return zzimVar;
     }
 
-    @Override // hw4
+    @Override // jw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzim) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
+        return ((zzim) create((l03) obj, (qz2) obj2)).invokeSuspend(qjc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
         Object zzh;
         int i = this.zza;
-        ojc ojcVar = ojc.a;
-        c9f.b(obj);
+        qjc qjcVar = qjc.a;
+        e9f.b(obj);
         if (i != 0) {
-            return ojcVar;
+            return qjcVar;
         }
         l03 l03Var = (l03) this.zzf;
         while (true) {
@@ -49,8 +49,8 @@ final class zzim extends dqb implements hw4 {
             }
             List list = this.zzc;
             if (zzizVar.zza() < list.size()) {
-                s16 s16Var = (s16) l03Var.c().get(am5.c);
-                if (!(s16Var != null ? s16Var.isActive() : true)) {
+                u16 u16Var = (u16) l03Var.c().get(cm5.c);
+                if (!(u16Var != null ? u16Var.isActive() : true)) {
                     break;
                 }
                 zzzu zzzuVar = (zzzu) list.get(zzizVar.zza());
@@ -58,11 +58,11 @@ final class zzim extends dqb implements hw4 {
                     zzip.zzf(this.zzd, zzzuVar, zzizVar);
                 } catch (Exception e) {
                     zzzuVar.zzk();
-                    b5e.a(zzzuVar.zzg());
+                    d5e.a(zzzuVar.zzg());
                     List zzj = zzzuVar.zzj();
                     final zzip zzipVar = this.zzd;
-                    eo2.f(zzj, null, null, null, new tv4(zzipVar) { // from class: com.google.android.recaptcha.internal.zzil
-                        @Override // tv4
+                    eo2.f(zzj, null, null, null, new vv4(zzipVar) { // from class: com.google.android.recaptcha.internal.zzil
+                        @Override // vv4
                         public final Object invoke(Object obj2) {
                             ((zzzt) obj2).getClass();
                             return "";
@@ -80,6 +80,6 @@ final class zzim extends dqb implements hw4 {
                 break;
             }
         }
-        return ojcVar;
+        return qjcVar;
     }
 }

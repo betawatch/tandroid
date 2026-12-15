@@ -1,83 +1,195 @@
 // default package
 
+import android.graphics.RectF;
 import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class sc6 extends cj5 {
-    public sc6(vc6 vc6Var, Bundle bundle) {
-        super(bundle);
+public final /* synthetic */ class sc6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
+
+    public /* synthetic */ sc6(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    public final void A0(TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
-        int i = 0;
-        if (!(tLObject instanceof TLRPC.Updates)) {
-            if (!(tLObject instanceof TL_phone.groupCall)) {
-                if (tL_error != null) {
-                    vc6.d().g0(tL_error, false);
-                    return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        b19 b19Var;
+        byte b = this.a;
+        byte b2 = 3;
+        byte b3 = 1;
+        byte b4 = 0;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                zy8 zy8Var = profileActivity.O;
+                if (zy8Var != null) {
+                    zy8Var.j1(14);
+                    profileActivity.v3(false);
+                    break;
                 }
-                return;
-            }
-            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
-            mj7.s1(this.currentAccount).k4(groupcall.users, false);
-            mj7.s1(this.currentAccount).d4(groupcall.chats, false);
-            if (LaunchActivity.I1 != null) {
-                TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
-                TLRPC.GroupCall groupCall = groupcall.call;
-                tL_inputGroupCall.id = groupCall.id;
-                tL_inputGroupCall.access_hash = groupCall.access_hash;
-                jvc.g(LaunchActivity.I1, this.currentAccount, tL_inputGroupCall, false, groupCall, hashSet);
-                return;
-            }
-            return;
+                break;
+            case 1:
+                zy8 zy8Var2 = profileActivity.O;
+                if (zy8Var2 != null) {
+                    zy8Var2.j1(14);
+                    profileActivity.v3(false);
+                    break;
+                }
+                break;
+            case 2:
+                bm.g3(new sc6(profileActivity, b4), 200L);
+                break;
+            case 3:
+                bm.g3(new sc6(profileActivity, b3), 200L);
+                break;
+            case 4:
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.v3(true);
+                break;
+            case 5:
+                RectF rectF2 = ProfileActivity.s7;
+                TLRPC.UserFull userFull = profileActivity.w2;
+                if (userFull != null) {
+                    bm.g(db7.h0(userFull.note, false));
+                    m41.b0(profileActivity).i(ki6.M0(2131743750, null)).j();
+                    break;
+                }
+                break;
+            case 6:
+                RectF rectF3 = ProfileActivity.s7;
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", profileActivity.e1);
+                bundle.putBoolean("focus_notes", true);
+                profileActivity.presentFragment(new tw2(bundle, profileActivity.A0));
+                break;
+            case 7:
+                RectF rectF4 = ProfileActivity.s7;
+                profileActivity.o3(false);
+                break;
+            case 8:
+                RectF rectF5 = ProfileActivity.s7;
+                profileActivity.presentFragment(new UserInfoActivity());
+                break;
+            case 9:
+                RectF rectF6 = ProfileActivity.s7;
+                profileActivity.o3(true);
+                break;
+            case 10:
+                RectF rectF7 = ProfileActivity.s7;
+                profileActivity.presentFragment(new m28());
+                break;
+            case 11:
+                RectF rectF8 = ProfileActivity.s7;
+                profileActivity.presentFragment(new pj6());
+                break;
+            case 12:
+                RectF rectF9 = ProfileActivity.s7;
+                profileActivity.presentFragment(new ig1(null));
+                break;
+            case 13:
+                RectF rectF10 = ProfileActivity.s7;
+                profileActivity.presentFragment(new UserInfoActivity());
+                break;
+            case 14:
+                RectF rectF11 = ProfileActivity.s7;
+                profileActivity.presentFragment(new x8(3));
+                break;
+            case 15:
+                RectF rectF12 = ProfileActivity.s7;
+                kh0 kh0Var = new kh0();
+                kh0Var.a = true;
+                profileActivity.showAsSheet(new PrivacyControlActivity(11, false), kh0Var);
+                break;
+            case 16:
+                RectF rectF13 = ProfileActivity.s7;
+                profileActivity.Z2(true);
+                if (profileActivity.k2.isRunning()) {
+                    profileActivity.k2.cancel();
+                }
+                profileActivity.z3(1.0f);
+                break;
+            case 17:
+                RectF rectF14 = ProfileActivity.s7;
+                profileActivity.E5.setVisibility(8);
+                break;
+            case 18:
+                RectF rectF15 = ProfileActivity.s7;
+                oj7 messagesController = profileActivity.getMessagesController();
+                long a = profileActivity.a();
+                messagesController.getClass();
+                TLRPC.TL_users_getUsers tL_users_getUsers = new TLRPC.TL_users_getUsers();
+                tL_users_getUsers.id.add(messagesController.o1(a));
+                ConnectionsManager.getInstance(messagesController.currentAccount).sendRequest(tL_users_getUsers, new zd7(messagesController, b2));
+                break;
+            case 19:
+                RectF rectF16 = ProfileActivity.s7;
+                profileActivity.k4(false, false);
+                break;
+            case 20:
+                RectF rectF17 = ProfileActivity.s7;
+                profileActivity.T1();
+                break;
+            case 21:
+                RectF rectF18 = ProfileActivity.s7;
+                zy8 zy8Var3 = profileActivity.O;
+                if (zy8Var3 != null) {
+                    zy8Var3.S1(true);
+                    profileActivity.O.H1();
+                    break;
+                }
+                break;
+            case 22:
+                RectF rectF19 = ProfileActivity.s7;
+                if (!profileActivity.a.f0() && (b19Var = profileActivity.d) != null) {
+                    b19Var.f();
+                    break;
+                }
+                break;
+            case 23:
+                RectF rectF20 = ProfileActivity.s7;
+                profileActivity.F1();
+                break;
+            case 24:
+                RectF rectF21 = ProfileActivity.s7;
+                profileActivity.k4(false, false);
+                break;
+            case 25:
+                RectF rectF22 = ProfileActivity.s7;
+                profileActivity.R2();
+                break;
+            case 26:
+                RectF rectF23 = ProfileActivity.s7;
+                profileActivity.getClass();
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("chat_id", profileActivity.f1);
+                bundle2.putLong("user_id", profileActivity.e1);
+                profileActivity.presentFragment(new y89(bundle2));
+                break;
+            case 27:
+                RectF rectF24 = ProfileActivity.s7;
+                profileActivity.getClass();
+                profileActivity.presentFragment(new ig1(null));
+                break;
+            case 28:
+                RectF rectF25 = ProfileActivity.s7;
+                profileActivity.getSendMessagesHelper().q0(rga.b("/start", profileActivity.e1, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                break;
+            default:
+                zy8 zy8Var4 = profileActivity.O;
+                if (zy8Var4 != null) {
+                    zy8Var4.j1(14);
+                    profileActivity.v3(false);
+                    break;
+                }
+                break;
         }
-        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-        mj7.s1(this.currentAccount).k4(updates.users, false);
-        mj7.s1(this.currentAccount).d4(updates.chats, false);
-        ArrayList z0 = mj7.z0(updates, TL_update.TL_updateGroupCall.class);
-        int size = z0.size();
-        TLRPC.GroupCall groupCall2 = null;
-        while (i < size) {
-            Object obj = z0.get(i);
-            i++;
-            groupCall2 = ((TL_update.TL_updateGroupCall) obj).call;
-        }
-        if (LaunchActivity.I1 == null || groupCall2 == null) {
-            return;
-        }
-        TLRPC.TL_inputGroupCall tL_inputGroupCall2 = new TLRPC.TL_inputGroupCall();
-        tL_inputGroupCall2.id = groupCall2.id;
-        tL_inputGroupCall2.access_hash = groupCall2.access_hash;
-        jvc.g(LaunchActivity.I1, this.currentAccount, tL_inputGroupCall2, false, groupCall2, hashSet);
-    }
-
-    @Override // cj5
-    public final void s0(HashSet hashSet) {
-        if (hashSet.size() == 1) {
-            TLRPC.User X1 = getMessagesController().X1((Long) hashSet.iterator().next());
-            TLRPC.UserFull Y1 = getMessagesController().Y1(X1.id);
-            if (Y1 == null) {
-                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
-                tL_users_getFullUser.id = getMessagesController().o1(X1.id);
-                getConnectionsManager().sendRequest(tL_users_getFullUser, new oz3(this, X1, (byte) 17));
-                return;
-            }
-            jvc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, getAccountInstance());
-        } else {
-            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
-            createconferencecall.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(createconferencecall, new oz3(this, hashSet, (byte) 18));
-        }
-        finishFragment();
     }
 }

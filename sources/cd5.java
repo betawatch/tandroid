@@ -1,20 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class cd5 extends ve3 {
-    public final /* synthetic */ vf5 F;
+public final class cd5 {
+    public final /* synthetic */ xf5 a;
 
-    public cd5(vf5 vf5Var) {
-        this.F = vf5Var;
-    }
-
-    @Override // ve3
-    public final void P(fh9 fh9Var) {
-        vf5 vf5Var = this.F;
-        vf5Var.F1.invalidate();
-        vf5Var.P3.invalidate();
-        vf5Var.b.invalidate();
-        vf5Var.A1();
+    public cd5(xf5 xf5Var) {
+        this.a = xf5Var;
     }
 }

@@ -1,33 +1,39 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class f46 {
-    public static final f46 a;
-    public static final f46 b;
-    public static final f46 c;
-    public static final f46 d;
-    public static final /* synthetic */ f46[] e;
+import android.view.View;
+import android.view.ViewTreeObserver;
 
-    static {
-        f46 f46Var = new f46("STATE_FULLY_HIDDEN", 0);
-        a = f46Var;
-        f46 f46Var2 = new f46("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
-        b = f46Var2;
-        f46 f46Var3 = new f46("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
-        c = f46Var3;
-        f46 f46Var4 = new f46("STATE_FULLY_VISIBLE", 3);
-        d = f46Var4;
-        e = new f46[]{f46Var, f46Var2, f46Var3, f46Var4};
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final class f46 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ g46 c;
+
+    public f46(g46 g46Var, boolean z, View view) {
+        this.c = g46Var;
+        this.a = z;
+        this.b = view;
     }
 
-    public static f46 valueOf(String str) {
-        return (f46) Enum.valueOf(f46.class, str);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        boolean z = this.a;
+        g46 g46Var = this.c;
+        if (z) {
+            g46Var.b = view.getRootView();
+        }
+        View view2 = this.b;
+        view2.getViewTreeObserver().addOnGlobalLayoutListener(g46Var.j);
+        view2.addOnLayoutChangeListener(g46Var.i);
     }
 
-    public static f46[] values() {
-        return (f46[]) e.clone();
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        View view2 = this.b;
+        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
+        g46 g46Var = this.c;
+        viewTreeObserver.removeOnGlobalLayoutListener(g46Var.j);
+        view2.removeOnLayoutChangeListener(g46Var.i);
     }
 }

@@ -11,14 +11,14 @@ import android.text.style.LineHeightSpan;
 import android.view.View;
 import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract /* synthetic */ class iw1 {
-    public static void a(vob vobVar, View view) {
+    public static void a(xob xobVar, View view) {
         if (Build.VERSION.SDK_INT >= 29) {
-            vobVar.a(view.getUniqueDrawingId());
+            xobVar.a(view.getUniqueDrawingId());
         } else {
-            vobVar.b = true;
+            xobVar.b = true;
         }
     }
 

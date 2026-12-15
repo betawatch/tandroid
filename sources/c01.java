@@ -2,24 +2,24 @@
 
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class c01 implements uz7 {
+public final class c01 implements wz7 {
     public long a;
     public long b;
     public Object c;
     public Object d;
 
     public c01(long j, int i) {
-        m7f.p(((hk) this.c) == null);
+        o7f.p(((hk) this.c) == null);
         this.a = j;
         this.b = j + i;
     }
 
-    @Override // uz7
+    @Override // wz7
     public final void T(long j) {
-        long[] jArr = (long[]) ((v37) this.d).b;
-        this.b = jArr[pmc.f(jArr, j, true)];
+        long[] jArr = (long[]) ((x37) this.d).b;
+        this.b = jArr[smc.f(jArr, j, true)];
     }
 
     public final fe4 a(int i, long j) {
@@ -62,7 +62,7 @@ public final class c01 implements uz7 {
         throw exc3;
     }
 
-    @Override // uz7
+    @Override // wz7
     public final long g(yd3 yd3Var) {
         long j = this.b;
         if (j < 0) {
@@ -73,9 +73,9 @@ public final class c01 implements uz7 {
         return j2;
     }
 
-    @Override // uz7
-    public final y7a j() {
-        m7f.p(this.a != -1);
+    @Override // wz7
+    public final a8a j() {
+        o7f.p(this.a != -1);
         return new zd0((eo4) this.c, this.a, (byte) 1);
     }
 

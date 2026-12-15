@@ -1,61 +1,9 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class wr6 {
-    public final dld a;
-
-    public wr6(dld dldVar) {
-        l7f.h(dldVar);
-        this.a = dldVar;
-    }
-
-    public final void a(el0 el0Var) {
-        dld dldVar = this.a;
-        try {
-            kr5 kr5Var = el0Var.a;
-            jxf jxfVar = (jxf) dldVar;
-            Parcel R = jxfVar.R();
-            lwd.c(R, kr5Var);
-            jxfVar.V(R, 18);
-        } catch (RemoteException e) {
-            zad.g(e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof wr6)) {
-            return false;
-        }
-        try {
-            dld dldVar = this.a;
-            dld dldVar2 = ((wr6) obj).a;
-            jxf jxfVar = (jxf) dldVar;
-            Parcel R = jxfVar.R();
-            lwd.c(R, dldVar2);
-            Parcel Q = jxfVar.Q(R, 16);
-            boolean z = Q.readInt() != 0;
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            zad.g(e);
-            return false;
-        }
-    }
-
-    public final int hashCode() {
-        try {
-            jxf jxfVar = (jxf) this.a;
-            Parcel Q = jxfVar.Q(jxfVar.R(), 17);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            zad.g(e);
-            return 0;
-        }
-    }
+public final class wr6 extends TL_iv.RichText {
+    public int a;
 }

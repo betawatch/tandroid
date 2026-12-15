@@ -1,59 +1,65 @@
 // default package
 
-import android.content.Context;
 import java.nio.ByteBuffer;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class qpc extends kf3 {
-    public final /* synthetic */ vpc d;
+public final class qpc extends o3 {
+    public static final /* synthetic */ yl4 h;
+    public static final /* synthetic */ yl4 n;
+    public static final /* synthetic */ yl4 r;
+    public int e;
+    public int[] f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qpc(vpc vpcVar, Context context) {
-        super(context);
-        this.d = vpcVar;
+    static {
+        sb4 sb4Var = new sb4(qpc.class, "VideoMediaHeaderBox.java");
+        h = sb4Var.e(sb4Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
+        n = sb4Var.e(sb4Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
+        r = sb4Var.e(sb4Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
+        sb4Var.e(sb4Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
+        sb4Var.e(sb4Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
     }
 
-    /* JADX WARN: Type inference failed for: r11v3, types: [float[], java.io.Serializable] */
-    @Override // kf3
-    public final ed3 b(Context context) {
-        k40 k40Var = new k40(context, (byte) 2);
-        hv9 hv9Var = new hv9();
-        hv9Var.f = this.d;
-        at4 at4Var = new at4();
-        at4Var.d = new float[0];
-        at4Var.e = (byte) 3;
-        at4Var.c = new float[513];
-        at4Var.a = new float[1024];
-        at4Var.b = new float[1024];
-        int[] iArr = new int[1024];
-        at4Var.f = iArr;
-        iArr[0] = 0;
-        int i = 512;
-        int i2 = 1;
-        while (i2 < 1024) {
-            for (int i3 = 0; i3 < i2; i3++) {
-                int[] iArr2 = at4Var.f;
-                iArr2[i3 + i2] = iArr2[i3] + i;
-            }
-            i2 <<= 1;
-            i >>= 1;
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = k1f.f(byteBuffer);
+        this.f = new int[3];
+        for (int i = 0; i < 3; i++) {
+            this.f[i] = k1f.f(byteBuffer);
         }
-        at4Var.g = new float[1024];
-        at4Var.h = new float[1024];
-        for (int i4 = 0; i4 < 1024; i4++) {
-            double d = (-3.1415927f) / i4;
-            at4Var.g[i4] = (float) Math.sin(d);
-            at4Var.h[i4] = (float) Math.cos(d);
+    }
+
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        l1f.d(this.e, byteBuffer);
+        for (int i : this.f) {
+            l1f.d(i, byteBuffer);
         }
-        hv9Var.c = at4Var;
-        hv9Var.d = new float[1024];
-        hv9Var.a = 0;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(TLObject.FLAG_13);
-        hv9Var.e = allocateDirect;
-        allocateDirect.position(0);
-        k40Var.d = new w37(new w30[]{new eub(hv9Var)});
-        return k40Var.b();
+    }
+
+    @Override // z1
+    public final long getContentSize() {
+        return 12L;
+    }
+
+    public final String toString() {
+        cia b = sb4.b(r, this, this);
+        el9.a().getClass();
+        el9.b(b);
+        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
+        ds1.s(sb4.b(h, this, this));
+        sb.append(this.e);
+        sb.append(";opcolor0=");
+        yl4 yl4Var = n;
+        ds1.s(sb4.b(yl4Var, this, this));
+        sb.append(this.f[0]);
+        sb.append(";opcolor1=");
+        ds1.s(sb4.b(yl4Var, this, this));
+        sb.append(this.f[1]);
+        sb.append(";opcolor2=");
+        ds1.s(sb4.b(yl4Var, this, this));
+        return ss9.k(sb, this.f[2], "]");
     }
 }

@@ -17,7 +17,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class hr0 extends View {
     public final RectF E;
@@ -33,10 +33,10 @@ public final class hr0 extends View {
     public final gn O;
     public boolean P;
     public final gn Q;
-    public final vub R;
-    public final vub S;
+    public final xub R;
+    public final xub S;
     public final lp3 T;
-    public vub U;
+    public xub U;
     public Drawable V;
     public Drawable W;
     public final Paint a;
@@ -97,8 +97,8 @@ public final class hr0 extends View {
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
-        this.R = new vub(ii6.M0(2131753050, null), 13.0f, bm.o());
-        this.S = new vub(ii6.M0(2131753049, null), 13.0f, bm.o());
+        this.R = new xub(ki6.M0(2131753050, null), 13.0f, bm.o());
+        this.S = new xub(ki6.M0(2131753049, null), 13.0f, bm.o());
         paint2.setPathEffect(new CornerPathEffect(bm.M(1.0f)));
         path.rewind();
         path.moveTo(-bm.O(1.33f), bm.O(0.16f));
@@ -169,13 +169,13 @@ public final class hr0 extends View {
         float d = this.M.d(this.L);
         float d2 = this.O.d(this.N);
         float M7 = (rectF2.left - bm.M(18.0f)) - (rectF.left + bm.M(38.0f));
-        vub vubVar = this.U;
-        if (vubVar == null) {
+        xub xubVar = this.U;
+        if (xubVar == null) {
             f = 38.0f;
             M = 0.0f;
         } else {
             f = 38.0f;
-            M = vubVar.c + bm.M(this.V != null ? 30.0f : 12.0f);
+            M = xubVar.c + bm.M(this.V != null ? 30.0f : 12.0f);
         }
         float min = Math.min(M7, M);
         float U1 = bm.U1(bm.U1(this.S.c, this.R.c, d) + bm.M(12.0f), min, d2);
@@ -197,7 +197,7 @@ public final class hr0 extends View {
         Object obj = this.f0;
         Paint paint3 = this.a;
         if (obj == null || Build.VERSION.SDK_INT < 31 || !canvas.isHardwareAccelerated() || !((webView = this.g0) == null || webView.getLayerType() == 2)) {
-            paint3.setColor(eyb.p1(0.35f, -16777216));
+            paint3.setColor(gyb.p1(0.35f, -16777216));
             canvas.drawPath(this.d, paint3);
         } else {
             if (this.a0 == null) {
@@ -217,7 +217,7 @@ public final class hr0 extends View {
             canvas.translate(bm.M(8.0f), 0.0f);
             canvas.drawRenderNode(this.a0);
             canvas.restore();
-            paint3.setColor(eyb.p1(0.22f, -16777216));
+            paint3.setColor(gyb.p1(0.22f, -16777216));
             canvas.drawPaint(paint3);
             canvas.restore();
         }
@@ -236,17 +236,17 @@ public final class hr0 extends View {
         }
         canvas.restore();
         Canvas canvas2 = canvas;
-        canvas2.saveLayerAlpha((rectF5.left + bm.M(30.0f)) - bm.M(10.0f), rectF5.top, rectF5.right, rectF5.bottom, sv7.d4, 31);
+        canvas2.saveLayerAlpha((rectF5.left + bm.M(30.0f)) - bm.M(10.0f), rectF5.top, rectF5.right, rectF5.bottom, uv7.d4, 31);
         if (d2 <= 0.0f || this.U == null) {
             f2 = d2;
             f3 = 1.0f;
         } else {
             canvas2.save();
-            canvas2.translate(e37.z(1.0f, d2, min, rectF5.left + bm.M(30.0f)), rectF5.centerY());
-            vub vubVar2 = this.U;
-            vubVar2.p = ((rectF5.right - bm.M(this.V != null ? 30.0f : 12.0f)) - (rectF5.left + bm.M(30.0f))) + 2.0f;
+            canvas2.translate(g37.z(1.0f, d2, min, rectF5.left + bm.M(30.0f)), rectF5.centerY());
+            xub xubVar2 = this.U;
+            xubVar2.p = ((rectF5.right - bm.M(this.V != null ? 30.0f : 12.0f)) - (rectF5.left + bm.M(30.0f))) + 2.0f;
             f3 = 1.0f;
-            vubVar2.c(0.0f, 0.0f, d2, -1, canvas);
+            xubVar2.c(0.0f, 0.0f, d2, -1, canvas);
             f2 = d2;
             canvas2 = canvas;
             canvas2.translate(this.U.j() + bm.M(5.0f), 0.0f);
@@ -307,7 +307,7 @@ public final class hr0 extends View {
             canvas.translate(-bm.O(8.166f), bm.O(3.5f));
             float f16 = (d3 * 0.5f) + 0.5f;
             canvas.scale(f16, f16);
-            int p1 = eyb.p1(0.4f, -1);
+            int p1 = gyb.p1(0.4f, -1);
             Paint paint4 = this.e;
             paint4.setColor(p1);
             canvas.drawPath(this.f, paint4);
@@ -315,13 +315,13 @@ public final class hr0 extends View {
             float f17 = 0.5f + currentTimeMillis;
             canvas.save();
             canvas.clipRect(-bm.M(5.0f), bm.U1(-bm.O(3.5f), bm.O(3.5f), currentTimeMillis), bm.M(5.0f), bm.U1(-bm.O(3.5f), bm.O(3.5f), f17));
-            paint4.setColor(eyb.p1(f3, -1));
+            paint4.setColor(gyb.p1(f3, -1));
             canvas.drawPath(this.f, paint4);
             canvas.restore();
             if (f17 > f3) {
                 canvas.save();
                 canvas.clipRect(-bm.M(5.0f), bm.U1(-bm.O(3.5f), bm.O(3.5f), 0.0f), bm.M(5.0f), bm.U1(-bm.O(3.5f), bm.O(3.5f), f17 - f3));
-                paint4.setColor(eyb.p1(f3, -1));
+                paint4.setColor(gyb.p1(f3, -1));
                 canvas.drawPath(this.f, paint4);
                 canvas.restore();
             }

@@ -14,9 +14,9 @@ import java.util.HashSet;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public class NotificationImageProvider extends ContentProvider implements ov7 {
+public class NotificationImageProvider extends ContentProvider implements qv7 {
     public static String d;
     public static UriMatcher e;
     public final HashSet a = new HashSet();
@@ -28,9 +28,9 @@ public class NotificationImageProvider extends ContentProvider implements ov7 {
         return 0;
     }
 
-    @Override // ov7
+    @Override // qv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.a2) {
+        if (i == uv7.a2) {
             synchronized (this.b) {
                 String str = (String) objArr[0];
                 if (this.a.remove(str)) {
@@ -61,8 +61,8 @@ public class NotificationImageProvider extends ContentProvider implements ov7 {
 
     @Override // android.content.ContentProvider
     public final boolean onCreate() {
-        for (int i = 0; i < glc.c(); i++) {
-            sv7.f(i).a(this, sv7.a2);
+        for (int i = 0; i < ilc.c(); i++) {
+            uv7.f(i).a(this, uv7.a2);
         }
         return true;
     }
@@ -138,8 +138,8 @@ public class NotificationImageProvider extends ContentProvider implements ov7 {
 
     @Override // android.content.ContentProvider
     public final void shutdown() {
-        for (int i = 0; i < glc.c(); i++) {
-            sv7.f(i).n(this, sv7.a2);
+        for (int i = 0; i < ilc.c(); i++) {
+            uv7.f(i).n(this, uv7.a2);
         }
     }
 

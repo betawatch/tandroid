@@ -1,267 +1,252 @@
 // default package
 
-import j$.util.DesugarTimeZone;
-import java.io.BufferedWriter;
-import java.io.Closeable;
+import java.io.BufferedInputStream;
+import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
-import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
-import java.io.Writer;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.net.InetAddress;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
-import java.util.Map;
+import java.util.StringTokenizer;
 import java.util.logging.Level;
-import java.util.zip.GZIPOutputStream;
+import javax.net.ssl.SSLException;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ar7 implements Closeable {
-    public final int a;
-    public final String b;
-    public final InputStream c;
-    public final long d;
-    public final m02 e = new m02(this, (byte) 1);
-    public final HashMap f = new HashMap();
-    public int h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+public final class ar7 {
+    public final zq7 a;
+    public final OutputStream b;
+    public final BufferedInputStream c;
+    public int d;
+    public int e;
+    public String f;
+    public int g;
+    public HashMap h;
+    public final HashMap i;
+    public yq7 j;
+    public final String k;
+    public String l;
+    public final /* synthetic */ er7 m;
 
-    public ar7(int i, String str, InputStream inputStream, long j) {
-        this.a = i;
-        this.b = str;
-        this.c = inputStream;
-        this.d = j;
-        this.n = j < 0;
-        this.s = true;
-    }
-
-    public static void c(PrintWriter printWriter, String str, String str2) {
-        printWriter.append((CharSequence) str).append(": ").append((CharSequence) str2).append("\r\n");
-    }
-
-    public final String a(String str) {
-        return (String) this.f.get(str.toLowerCase());
-    }
-
-    public final boolean b() {
-        return "close".equals(a("connection"));
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        InputStream inputStream = this.c;
-        if (inputStream != null) {
-            inputStream.close();
+    public ar7(er7 er7Var, zq7 zq7Var, InputStream inputStream, OutputStream outputStream, InetAddress inetAddress) {
+        this.m = er7Var;
+        this.a = zq7Var;
+        this.c = new BufferedInputStream(inputStream, TLObject.FLAG_13);
+        this.b = outputStream;
+        this.k = (inetAddress.isLoopbackAddress() || inetAddress.isAnyLocalAddress()) ? "127.0.0.1" : inetAddress.getHostAddress().toString();
+        if (!inetAddress.isLoopbackAddress() && !inetAddress.isAnyLocalAddress()) {
+            inetAddress.getHostName().getClass();
         }
+        this.i = new HashMap();
     }
 
-    public final void d(OutputStream outputStream) {
-        int i;
-        String str = this.b;
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("E, d MMM yyyy HH:mm:ss 'GMT'", Locale.US);
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("GMT"));
-        int i2 = this.a;
-        try {
-            if (i2 == 0) {
-                throw new Error("sendResponse(): Status can't be null.");
-            }
-            String str2 = new vq7(str).b;
-            if (str2 == null) {
-                str2 = "US-ASCII";
-            }
-            PrintWriter printWriter = new PrintWriter((Writer) new BufferedWriter(new OutputStreamWriter(outputStream, str2)), false);
-            PrintWriter append = printWriter.append("HTTP/1.1 ");
-            StringBuilder sb = new StringBuilder("");
-            switch (i2) {
-                case 1:
-                    i = 101;
-                    break;
-                case 2:
-                    i = sv7.d3;
-                    break;
-                case 3:
-                    i = sv7.e3;
-                    break;
-                case 4:
-                    i = sv7.f3;
-                    break;
-                case 5:
-                    i = sv7.h3;
-                    break;
-                case 6:
-                    i = sv7.j3;
-                    break;
-                case 7:
-                    i = sv7.k3;
-                    break;
-                case 8:
-                    i = sv7.X4;
-                    break;
-                case 9:
-                    i = sv7.Y4;
-                    break;
-                case 10:
-                    i = sv7.Z4;
-                    break;
-                case 11:
-                    i = sv7.a5;
-                    break;
-                case 12:
-                    i = sv7.d5;
-                    break;
-                case 13:
-                    i = 400;
-                    break;
-                case 14:
-                    i = 401;
-                    break;
-                case 15:
-                    i = 403;
-                    break;
-                case 16:
-                    i = 404;
-                    break;
-                case 17:
-                    i = 405;
-                    break;
-                case 18:
-                    i = 406;
-                    break;
-                case 19:
-                    i = 408;
-                    break;
-                case 20:
-                    i = 409;
-                    break;
-                case 21:
-                    i = 410;
-                    break;
-                case 22:
-                    i = 411;
-                    break;
-                case 23:
-                    i = 412;
-                    break;
-                case 24:
-                    i = 413;
-                    break;
-                case 25:
-                    i = 415;
-                    break;
-                case 26:
-                    i = 416;
-                    break;
-                case 27:
-                    i = 417;
-                    break;
-                case 28:
-                    i = 429;
-                    break;
-                case 29:
-                    i = 500;
-                    break;
-                case sv7.S /* 30 */:
-                    i = 501;
-                    break;
-                case 31:
-                    i = 503;
-                    break;
-                case 32:
-                    i = 505;
-                    break;
-                default:
-                    throw null;
-            }
-            sb.append(i);
-            sb.append(" ");
-            sb.append(e37.b(i2));
-            append.append(sb.toString()).append(" \r\n");
-            if (str != null) {
-                c(printWriter, "Content-Type", str);
-            }
-            if (a("date") == null) {
-                c(printWriter, "Date", simpleDateFormat.format(new Date()));
-            }
-            for (Map.Entry entry : this.e.entrySet()) {
-                c(printWriter, (String) entry.getKey(), (String) entry.getValue());
-            }
-            if (a("connection") == null) {
-                c(printWriter, "Connection", this.s ? "keep-alive" : "close");
-            }
-            if (a("content-length") != null) {
-                this.r = false;
-            }
-            if (this.r) {
-                c(printWriter, "Content-Encoding", "gzip");
-                this.n = true;
-            }
-            InputStream inputStream = this.c;
-            long j = inputStream != null ? this.d : 0L;
-            if (this.h != 5 && this.n) {
-                c(printWriter, "Transfer-Encoding", "chunked");
-            } else if (!this.r) {
-                j = f(printWriter, j);
-            }
-            printWriter.append("\r\n");
-            printWriter.flush();
-            if (this.h != 5 && this.n) {
-                zq7 zq7Var = new zq7(outputStream);
-                if (this.r) {
-                    GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(zq7Var);
-                    e(gZIPOutputStream, -1L);
-                    gZIPOutputStream.finish();
-                } else {
-                    e(zq7Var, -1L);
-                }
-                zq7Var.a();
-            } else if (this.r) {
-                GZIPOutputStream gZIPOutputStream2 = new GZIPOutputStream(outputStream);
-                e(gZIPOutputStream2, -1L);
-                gZIPOutputStream2.finish();
+    public static void b(String str, HashMap hashMap) {
+        String trim;
+        String str2;
+        StringTokenizer stringTokenizer = new StringTokenizer(str, "&");
+        while (stringTokenizer.hasMoreTokens()) {
+            String nextToken = stringTokenizer.nextToken();
+            int indexOf = nextToken.indexOf(61);
+            if (indexOf >= 0) {
+                trim = er7.a(nextToken.substring(0, indexOf)).trim();
+                str2 = er7.a(nextToken.substring(indexOf + 1));
             } else {
-                e(outputStream, j);
+                trim = er7.a(nextToken).trim();
+                str2 = "";
             }
-            outputStream.flush();
-            cr7.c(inputStream);
-        } catch (IOException e) {
-            cr7.d.log(Level.SEVERE, "Could not send response to the client", (Throwable) e);
+            List list = (List) hashMap.get(trim);
+            if (list == null) {
+                list = new ArrayList();
+                hashMap.put(trim, list);
+            }
+            list.add(str2);
         }
     }
 
-    public final void e(OutputStream outputStream, long j) {
-        byte[] bArr = new byte[TLObject.FLAG_14];
-        boolean z = j == -1;
+    public static int d(int i, byte[] bArr) {
+        int i2;
+        int i3 = 0;
         while (true) {
-            if (j <= 0 && !z) {
-                return;
+            int i4 = i3 + 1;
+            if (i4 >= i) {
+                return 0;
             }
-            int read = this.c.read(bArr, 0, (int) (z ? 16384L : Math.min(j, 16384L)));
-            if (read <= 0) {
-                return;
+            byte b = bArr[i3];
+            if (b == 13 && bArr[i4] == 10 && (i2 = i3 + 3) < i && bArr[i3 + 2] == 13 && bArr[i2] == 10) {
+                return i3 + 4;
             }
-            outputStream.write(bArr, 0, read);
-            if (!z) {
-                j -= read;
+            if (b == 10 && bArr[i4] == 10) {
+                return i3 + 2;
             }
+            i3 = i4;
         }
     }
 
-    public final long f(PrintWriter printWriter, long j) {
-        String a = a("content-length");
-        if (a != null) {
-            try {
-                j = Long.parseLong(a);
-            } catch (NumberFormatException unused) {
-                cr7.d.severe("content-length was no number ".concat(a));
+    public final void a(BufferedReader bufferedReader, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+        String a;
+        try {
+            String readLine = bufferedReader.readLine();
+            if (readLine == null) {
+                return;
             }
+            StringTokenizer stringTokenizer = new StringTokenizer(readLine);
+            if (!stringTokenizer.hasMoreTokens()) {
+                throw new dr7("BAD REQUEST: Syntax error. Usage: GET /example/file.html");
+            }
+            hashMap.put("method", stringTokenizer.nextToken());
+            if (!stringTokenizer.hasMoreTokens()) {
+                throw new dr7("BAD REQUEST: Missing URI. Usage: GET /example/file.html");
+            }
+            String nextToken = stringTokenizer.nextToken();
+            int indexOf = nextToken.indexOf(63);
+            if (indexOf >= 0) {
+                b(nextToken.substring(indexOf + 1), hashMap2);
+                a = er7.a(nextToken.substring(0, indexOf));
+            } else {
+                a = er7.a(nextToken);
+            }
+            if (stringTokenizer.hasMoreTokens()) {
+                this.l = stringTokenizer.nextToken();
+            } else {
+                this.l = "HTTP/1.1";
+                er7.d.log(Level.FINE, "no protocol version specified, strange. Assuming HTTP/1.1.");
+            }
+            String readLine2 = bufferedReader.readLine();
+            while (readLine2 != null && !readLine2.trim().isEmpty()) {
+                int indexOf2 = readLine2.indexOf(58);
+                if (indexOf2 >= 0) {
+                    hashMap3.put(readLine2.substring(0, indexOf2).trim().toLowerCase(Locale.US), readLine2.substring(indexOf2 + 1).trim());
+                }
+                readLine2 = bufferedReader.readLine();
+            }
+            hashMap.put("uri", a);
+        } catch (IOException e) {
+            throw new dr7("SERVER INTERNAL ERROR: IOException: " + e.getMessage(), e);
         }
-        printWriter.print("Content-Length: " + j + "\r\n");
-        return j;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0092 A[Catch: dr7 -> 0x0141, IOException -> 0x0153, SSLException -> 0x0174, SocketTimeoutException -> 0x019b, SocketException -> 0x019d, all -> 0x019f, TryCatch #0 {dr7 -> 0x0141, blocks: (B:4:0x0015, B:6:0x001f, B:10:0x0028, B:12:0x0035, B:14:0x003e, B:16:0x0044, B:17:0x004d, B:20:0x0076, B:21:0x0080, B:51:0x0088, B:24:0x008e, B:26:0x0092, B:29:0x00b8, B:32:0x00c3, B:35:0x00e0, B:38:0x00e9, B:40:0x00f2, B:45:0x00ff, B:46:0x0104, B:48:0x0105, B:49:0x0126, B:55:0x0127, B:56:0x0132, B:60:0x0133, B:61:0x013e, B:59:0x0140), top: B:3:0x0015, outer: #8 }] */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0105 A[Catch: dr7 -> 0x0141, IOException -> 0x0153, SSLException -> 0x0174, SocketTimeoutException -> 0x019b, SocketException -> 0x019d, all -> 0x019f, TryCatch #0 {dr7 -> 0x0141, blocks: (B:4:0x0015, B:6:0x001f, B:10:0x0028, B:12:0x0035, B:14:0x003e, B:16:0x0044, B:17:0x004d, B:20:0x0076, B:21:0x0080, B:51:0x0088, B:24:0x008e, B:26:0x0092, B:29:0x00b8, B:32:0x00c3, B:35:0x00e0, B:38:0x00e9, B:40:0x00f2, B:45:0x00ff, B:46:0x0104, B:48:0x0105, B:49:0x0126, B:55:0x0127, B:56:0x0132, B:60:0x0133, B:61:0x013e, B:59:0x0140), top: B:3:0x0015, outer: #8 }] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c() {
+        int D;
+        HashMap hashMap = this.i;
+        er7 er7Var = this.m;
+        zq7 zq7Var = this.a;
+        BufferedInputStream bufferedInputStream = this.c;
+        OutputStream outputStream = this.b;
+        try {
+            try {
+                try {
+                    try {
+                        byte[] bArr = new byte[TLObject.FLAG_13];
+                        boolean z = false;
+                        this.d = 0;
+                        this.e = 0;
+                        bufferedInputStream.mark(TLObject.FLAG_13);
+                        try {
+                            int read = bufferedInputStream.read(bArr, 0, TLObject.FLAG_13);
+                            if (read == -1) {
+                                er7.c(bufferedInputStream);
+                                er7.c(outputStream);
+                                throw new SocketException("NanoHttpd Shutdown");
+                            }
+                            while (read > 0) {
+                                int i = this.e + read;
+                                this.e = i;
+                                int d = d(i, bArr);
+                                this.d = d;
+                                if (d > 0) {
+                                    break;
+                                }
+                                int i2 = this.e;
+                                read = bufferedInputStream.read(bArr, i2, 8192 - i2);
+                            }
+                            if (this.d < this.e) {
+                                bufferedInputStream.reset();
+                                bufferedInputStream.skip(this.d);
+                            }
+                            this.h = new HashMap();
+                            hashMap.clear();
+                            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new ByteArrayInputStream(bArr, 0, this.e)));
+                            HashMap hashMap2 = new HashMap();
+                            a(bufferedReader, hashMap2, this.h, hashMap);
+                            String str = this.k;
+                            if (str != null) {
+                                hashMap.put("remote-addr", str);
+                                hashMap.put("http-client-ip", str);
+                            }
+                            String str2 = (String) hashMap2.get("method");
+                            if (str2 != null) {
+                                try {
+                                    D = g37.D(str2);
+                                } catch (IllegalArgumentException unused) {
+                                }
+                                this.g = D;
+                                if (D != 0) {
+                                    throw new dr7("BAD REQUEST: Syntax error. HTTP verb " + ((String) hashMap2.get("method")) + " unhandled.");
+                                }
+                                this.f = (String) hashMap2.get("uri");
+                                this.j = new yq7(hashMap);
+                                String str3 = (String) hashMap.get("connection");
+                                boolean z2 = "HTTP/1.1".equals(this.l) && (str3 == null || !str3.matches("(?i).*close.*"));
+                                cr7 d2 = er7Var.d(this);
+                                String str4 = (String) hashMap.get("accept-encoding");
+                                this.j.h();
+                                d2.h = this.g;
+                                if (er7.f(d2) && str4 != null && str4.contains("gzip")) {
+                                    z = true;
+                                }
+                                d2.r = z;
+                                d2.s = z2;
+                                d2.d(outputStream);
+                                if (!z2 || d2.b()) {
+                                    throw new SocketException("NanoHttpd Shutdown");
+                                }
+                                er7.c(d2);
+                                zq7Var.clear();
+                                return;
+                            }
+                            D = 0;
+                            this.g = D;
+                            if (D != 0) {
+                            }
+                        } catch (SSLException e) {
+                            throw e;
+                        } catch (IOException unused2) {
+                            er7.c(bufferedInputStream);
+                            er7.c(outputStream);
+                            throw new SocketException("NanoHttpd Shutdown");
+                        }
+                    } catch (dr7 e2) {
+                        er7.b(e2.a, "text/plain", e2.getMessage()).d(outputStream);
+                        er7.c(outputStream);
+                    }
+                } catch (SSLException e3) {
+                    er7.b(29, "text/plain", "SSL PROTOCOL FAILURE: " + e3.getMessage()).d(outputStream);
+                    er7.c(outputStream);
+                } catch (IOException e4) {
+                    er7.b(29, "text/plain", "SERVER INTERNAL ERROR: IOException: " + e4.getMessage()).d(outputStream);
+                    er7.c(outputStream);
+                }
+            } catch (SocketException e5) {
+                throw e5;
+            } catch (SocketTimeoutException e6) {
+                throw e6;
+            }
+        } finally {
+            er7.c(null);
+            zq7Var.clear();
+        }
     }
 }

@@ -2,7 +2,7 @@
 
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class m02 extends HashMap {
     public final /* synthetic */ byte a;
@@ -18,14 +18,14 @@ public final class m02 extends HashMap {
         switch (this.a) {
             case 0:
                 byte b = ((p02) this.b).w;
-                eb9 eb9Var = (eb9) super.get(obj);
-                if (eb9Var != null) {
-                    return eb9Var;
+                gb9 gb9Var = (gb9) super.get(obj);
+                if (gb9Var != null) {
+                    return gb9Var;
                 }
                 o02 o02Var = (o02) obj;
-                eb9 eb9Var2 = new eb9(o02Var.c, bm.M(b), bm.M(b));
-                put(o02Var, eb9Var2);
-                return eb9Var2;
+                gb9 gb9Var2 = new gb9(o02Var.c, bm.M(b), bm.M(b));
+                put(o02Var, gb9Var2);
+                return gb9Var2;
             default:
                 return super.get(obj);
         }
@@ -37,7 +37,7 @@ public final class m02 extends HashMap {
             case 1:
                 String str = (String) obj;
                 String str2 = (String) obj2;
-                ((ar7) this.b).f.put(str == null ? str : str.toLowerCase(), str2);
+                ((cr7) this.b).f.put(str == null ? str : str.toLowerCase(), str2);
                 return (String) super.put(str, str2);
             default:
                 return super.put(obj, obj2);

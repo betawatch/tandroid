@@ -1,20 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public enum i5c extends c7c {
+public enum i5c extends e7c {
     public i5c() {
-        super("CharacterReferenceInData", 1);
+        super("ScriptDataDoubleEscapeStart", 27);
     }
 
-    @Override // c7c
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        int[] c = m4cVar.c(null, false);
-        if (c == null) {
-            m4cVar.f('&');
-        } else {
-            m4cVar.h(new String(c, 0, c.length));
-        }
-        m4cVar.c = c7c.a;
+    @Override // e7c
+    public final void c(o4c o4cVar, ul1 ul1Var) {
+        e7c.a(o4cVar, ul1Var, e7c.S, e7c.L);
     }
 }

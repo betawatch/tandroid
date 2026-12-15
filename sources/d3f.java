@@ -1,27 +1,98 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class d3f {
-    public static w56 a() {
-        v56 v56Var = (v56) an7.c().a(v56.class);
-        xle xleVar = v56Var.b;
-        xleVar.getClass();
-        ldf ldfVar = v56Var.a;
-        w56 w56Var = new w56(xleVar, ldfVar, (Executor) v56Var.c.a.get());
-        q9d q9dVar = new q9d();
-        q9dVar.c = w56Var.f;
-        byd bydVar = new byd((byte) 9);
-        bydVar.c = w56.e();
-        q9dVar.d = new z3f(bydVar);
-        oy oyVar = new oy(q9dVar, 1);
-        Task task = ldfVar.e;
-        l4c.c(1, new re1(ldfVar, oyVar, bxe.c, task.isSuccessful() ? (String) task.getResult() : l96.c.a(ldfVar.g), (byte) 3));
-        ((AtomicInteger) ((xle) w56Var.d.get()).b).incrementAndGet();
-        return w56Var;
+public abstract class d3f implements Cloneable {
+    public final h3f a;
+    public h3f b;
+    public boolean c = false;
+
+    public d3f(h3f h3fVar) {
+        this.a = h3fVar;
+        this.b = (h3f) h3fVar.d(4);
+    }
+
+    public static void b(h3f h3fVar, h3f h3fVar2) {
+        zbf zbfVar = zbf.c;
+        zbfVar.getClass();
+        zbfVar.a(h3fVar.getClass()).d(h3fVar, h3fVar2);
+    }
+
+    public final void a(h3f h3fVar) {
+        if (this.c) {
+            d();
+            this.c = false;
+        }
+        b(this.b, h3fVar);
+    }
+
+    public final void c(byte[] bArr, int i, l0f l0fVar) {
+        if (this.c) {
+            d();
+            this.c = false;
+        }
+        try {
+            zbf zbfVar = zbf.c;
+            h3f h3fVar = this.b;
+            zbfVar.getClass();
+            rcf a = zbfVar.a(h3fVar.getClass());
+            h3f h3fVar2 = this.b;
+            qqd qqdVar = new qqd();
+            l0fVar.getClass();
+            a.c(h3fVar2, bArr, 0, i, qqdVar);
+        } catch (z4f e) {
+            throw e;
+        } catch (IOException e2) {
+            rfc.h("Reading from byte array should not throw IOException.", e2);
+        } catch (IndexOutOfBoundsException unused) {
+            throw z4f.a();
+        }
+    }
+
+    public final /* synthetic */ Object clone() {
+        d3f d3fVar = (d3f) this.a.d(5);
+        d3fVar.a(e());
+        return d3fVar;
+    }
+
+    public final void d() {
+        h3f h3fVar = (h3f) this.b.d(4);
+        b(h3fVar, this.b);
+        this.b = h3fVar;
+    }
+
+    public final h3f e() {
+        boolean z = this.c;
+        h3f h3fVar = this.b;
+        if (z) {
+            return h3fVar;
+        }
+        zbf zbfVar = zbf.c;
+        zbfVar.getClass();
+        zbfVar.a(h3fVar.getClass()).b(h3fVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final h3f f() {
+        h3f e = e();
+        boolean z = true;
+        byte byteValue = ((Byte) e.d(1)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue == 0) {
+                z = false;
+            } else {
+                zbf zbfVar = zbf.c;
+                zbfVar.getClass();
+                z = zbfVar.a(e.getClass()).a(e);
+                e.d(2);
+            }
+        }
+        if (z) {
+            return e;
+        }
+        throw new ks2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

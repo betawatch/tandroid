@@ -1,39 +1,51 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class gfd extends ffd {
-    public static final gfd s = new gfd(new Object[0]);
-    public final transient Object[] r;
+public final class gfd extends hfd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ hfd w;
 
-    public gfd(Object[] objArr) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gfd(hfd hfdVar, int i, int i2) {
         super((byte) 0);
-        this.r = objArr;
+        this.w = hfdVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override // java.util.List
     public final Object get(int i) {
-        wef.a(i, 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+        yef.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    @Override // ffd, cfd
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
+    @Override // efd
+    public final int i() {
+        return this.w.j() + this.r + this.s;
     }
 
-    @Override // cfd
+    @Override // efd
+    public final int j() {
+        return this.w.j() + this.r;
+    }
+
+    @Override // efd
     public final Object[] k() {
-        return this.r;
+        return this.w.k();
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return 0;
+        return this.s;
+    }
+
+    @Override // hfd, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final hfd subList(int i, int i2) {
+        yef.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

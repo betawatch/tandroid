@@ -12,7 +12,7 @@ import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class zx1 extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -102,7 +102,7 @@ public final class zx1 extends FrameLayout {
                                     rm0Var2.setAlpha((int) (f8 * 255.0f));
                                     rm0Var2.draw(canvas);
                                 } else {
-                                    paint.setColor(eyb.p1(f8, chatActivityEnterView.I0(eyb.De)));
+                                    paint.setColor(gyb.p1(f8, chatActivityEnterView.I0(gyb.De)));
                                     canvas.drawRoundRect(rectF, bm.M(f2), bm.M(f2), paint);
                                 }
                                 canvas.restore();
@@ -171,8 +171,8 @@ public final class zx1 extends FrameLayout {
         switch (b) {
             case 1:
                 if (view != null && view == chatActivityEnterView.F0) {
-                    return chatActivityEnterView.x0(canvas, new rmc() { // from class: ay1
-                        @Override // rmc
+                    return chatActivityEnterView.x0(canvas, new umc() { // from class: ay1
+                        @Override // umc
                         public final Object run() {
                             return zx1.this.a(canvas, view, j);
                         }

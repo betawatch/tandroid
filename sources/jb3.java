@@ -3,41 +3,41 @@
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class jb3 implements ja3 {
     public final ch4 a;
-    public final lx8 b;
+    public final nx8 b;
     public final l03 c;
-    public final a09 d;
+    public final c09 d;
     public int f;
-    public m0b g;
-    public final aia i;
-    public final yqb k;
-    public final aia l;
-    public final kq7 e = new kq7();
+    public o0b g;
+    public final cia i;
+    public final arb k;
+    public final cia l;
+    public final mq7 e = new mq7();
     public final pv2 h = new pv2((byte) 22);
-    public final yqb j = new yqb(new oa3(this, 1));
+    public final arb j = new arb(new oa3(this, 1));
 
-    public jb3(ch4 ch4Var, List list, lx8 lx8Var, l03 l03Var) {
+    public jb3(ch4 ch4Var, List list, nx8 nx8Var, l03 l03Var) {
         this.a = ch4Var;
-        this.b = lx8Var;
+        this.b = nx8Var;
         this.c = l03Var;
         qz2 qz2Var = null;
         byte b = 0;
-        this.d = new a09(new va3(this, qz2Var, b), (byte) 9);
-        this.i = new aia(this, list);
-        this.k = new yqb(new oa3(this, b));
-        this.l = new aia(l03Var, new gb3(this, b), new uj1(this, qz2Var, (byte) 5));
+        this.d = new c09(new va3(this, qz2Var, b), (byte) 9);
+        this.i = new cia(this, list);
+        this.k = new arb(new oa3(this, b));
+        this.l = new cia(l03Var, new gb3(this, b), new uj1(this, qz2Var, (byte) 5));
     }
 
     @Override // ja3
-    public final Object a(hw4 hw4Var, rz2 rz2Var) {
-        ukc ukcVar = (ukc) rz2Var.getContext().get(in7.d);
-        if (ukcVar != null) {
-            ukcVar.a(this);
+    public final Object a(jw4 jw4Var, rz2 rz2Var) {
+        wkc wkcVar = (wkc) rz2Var.getContext().get(kn7.d);
+        if (wkcVar != null) {
+            wkcVar.a(this);
         }
-        return u5e.c(new ukc(ukcVar, this), new tj1(this, hw4Var, null, (byte) 1), rz2Var);
+        return w5e.c(new wkc(wkcVar, this), new tj1(this, jw4Var, null, (byte) 1), rz2Var);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:13:0x004e A[Catch: all -> 0x005d, TryCatch #0 {all -> 0x005d, blocks: (B:11:0x0046, B:13:0x004e, B:15:0x0052, B:16:0x0055), top: B:10:0x0046 }] */
@@ -49,7 +49,7 @@ public final class jb3 implements ja3 {
     public final Object b(rz2 rz2Var) {
         wa3 wa3Var;
         int i;
-        kq7 kq7Var;
+        mq7 mq7Var;
         int i2;
         try {
             if (rz2Var instanceof wa3) {
@@ -60,48 +60,48 @@ public final class jb3 implements ja3 {
                     Object obj = wa3Var.c;
                     i = wa3Var.e;
                     if (i != 0) {
-                        c9f.b(obj);
+                        e9f.b(obj);
                         wa3Var.a = this;
-                        kq7Var = this.e;
-                        wa3Var.b = kq7Var;
+                        mq7Var = this.e;
+                        wa3Var.b = mq7Var;
                         wa3Var.e = 1;
-                        Object d = kq7Var.d(wa3Var);
+                        Object d = mq7Var.d(wa3Var);
                         m03 m03Var = m03.a;
                         if (d == m03Var) {
                             return m03Var;
                         }
                     } else {
                         if (i != 1) {
-                            trb.b("call to 'resume' before 'invoke' with coroutine");
+                            vrb.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        kq7 kq7Var2 = wa3Var.b;
+                        mq7 mq7Var2 = wa3Var.b;
                         jb3 jb3Var = wa3Var.a;
-                        c9f.b(obj);
-                        kq7Var = kq7Var2;
+                        e9f.b(obj);
+                        mq7Var = mq7Var2;
                         this = jb3Var;
                     }
                     i2 = this.f - 1;
                     this.f = i2;
                     if (i2 == 0) {
-                        m0b m0bVar = this.g;
-                        if (m0bVar != null) {
-                            m0bVar.cancel(null);
+                        o0b o0bVar = this.g;
+                        if (o0bVar != null) {
+                            o0bVar.cancel(null);
                         }
                         this.g = null;
                     }
-                    kq7Var.f(null);
-                    return ojc.a;
+                    mq7Var.f(null);
+                    return qjc.a;
                 }
             }
             i2 = this.f - 1;
             this.f = i2;
             if (i2 == 0) {
             }
-            kq7Var.f(null);
-            return ojc.a;
+            mq7Var.f(null);
+            return qjc.a;
         } catch (Throwable th) {
-            kq7Var.f(null);
+            mq7Var.f(null);
             throw th;
         }
         wa3Var = new wa3(this, rz2Var);
@@ -111,8 +111,8 @@ public final class jb3 implements ja3 {
         }
     }
 
-    public final xx5 c() {
-        return (xx5) this.k.getValue();
+    public final zx5 c() {
+        return (zx5) this.k.getValue();
     }
 
     /* JADX WARN: Can't wrap try/catch for region: R(10:0|1|(2:3|(6:5|6|7|(8:49|(1:(1:(2:53|54))(3:55|56|57))|58|59|18|(1:20)(1:24)|21|22)(5:9|10|11|(2:13|14)(3:27|(1:29)|(2:31|(1:33)(2:38|39))(2:40|(2:42|43)(2:44|45)))|26)|35|36))|63|6|7|(0)(0)|35|36|(1:(0))) */
@@ -150,7 +150,7 @@ public final class jb3 implements ja3 {
     /* JADX WARN: Type inference failed for: r11v1, types: [java.lang.Object] */
     /* JADX WARN: Type inference failed for: r11v10, types: [gs2, java.lang.Object] */
     /* JADX WARN: Type inference failed for: r11v2 */
-    /* JADX WARN: Type inference failed for: r11v3, types: [bn9] */
+    /* JADX WARN: Type inference failed for: r11v3, types: [dn9] */
     /* JADX WARN: Type inference failed for: r11v4 */
     /* JADX WARN: Type inference failed for: r11v5, types: [java.lang.Object] */
     /* JADX WARN: Type inference failed for: r11v9 */
@@ -162,12 +162,12 @@ public final class jb3 implements ja3 {
     /* JADX WARN: Type inference failed for: r9v21 */
     /* JADX WARN: Type inference failed for: r9v3 */
     /* JADX WARN: Type inference failed for: r9v4 */
-    /* JADX WARN: Type inference failed for: r9v5, types: [g26, gs2] */
+    /* JADX WARN: Type inference failed for: r9v5, types: [gs2, i26] */
     /* JADX WARN: Type inference failed for: r9v8, types: [fs2] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object d(q97 q97Var, rz2 rz2Var) {
+    public final Object d(s97 s97Var, rz2 rz2Var) {
         xa3 xa3Var;
         int i;
         Throwable th;
@@ -190,59 +190,59 @@ public final class jb3 implements ja3 {
                             if (i == 2) {
                                 gs2 gs2Var3 = xa3Var.c;
                                 jb3 jb3Var = xa3Var.b;
-                                q97 q97Var2 = (q97) xa3Var.a;
-                                c9f.b(r11);
+                                s97 s97Var2 = (s97) xa3Var.a;
+                                e9f.b(r11);
                                 gs2Var = gs2Var3;
                                 r9 = jb3Var;
-                                q97Var = q97Var2;
+                                s97Var = s97Var2;
                             } else if (i != 3) {
-                                trb.b("call to 'resume' before 'invoke' with coroutine");
+                                vrb.b("call to 'resume' before 'invoke' with coroutine");
                                 return null;
                             }
                         }
                         this = (fs2) xa3Var.a;
-                        c9f.b(r11);
+                        e9f.b(r11);
                     } catch (Throwable th2) {
                         th = th2;
-                        r11 = new bn9(th);
-                        a = dn9.a(r11);
+                        r11 = new dn9(th);
+                        a = fn9.a(r11);
                         ?? r92 = (gs2) this;
                         if (a == null) {
                         }
-                        return ojc.a;
+                        return qjc.a;
                     }
-                    a = dn9.a(r11);
+                    a = fn9.a(r11);
                     ?? r922 = (gs2) this;
                     if (a == null) {
                         r922.B(r11);
                     } else {
                         r922.P(a);
                     }
-                    return ojc.a;
+                    return qjc.a;
                 }
-                c9f.b(r11);
-                r11 = q97Var.b;
+                e9f.b(r11);
+                r11 = s97Var.b;
                 try {
-                    fab Q = this.h.Q();
+                    hab Q = this.h.Q();
                     if (Q instanceof f93) {
-                        hw4 hw4Var = q97Var.a;
-                        d03 d03Var = q97Var.d;
+                        jw4 jw4Var = s97Var.a;
+                        d03 d03Var = s97Var.d;
                         xa3Var.a = r11;
                         xa3Var.f = 1;
-                        c = c().c(new fb3((jb3) this, d03Var, hw4Var, (qz2) null), xa3Var);
+                        c = c().c(new fb3((jb3) this, d03Var, jw4Var, (qz2) null), xa3Var);
                         gs2Var2 = r11;
                     } else {
-                        if (!(Q instanceof ce9 ? true : Q instanceof uic)) {
+                        if (!(Q instanceof ee9 ? true : Q instanceof wic)) {
                             if (Q instanceof tl4) {
                                 throw ((tl4) Q).b;
                             }
                             throw new ks2();
                         }
-                        if (Q != q97Var.c) {
+                        if (Q != s97Var.c) {
                             Q.getClass();
-                            throw ((ce9) Q).b;
+                            throw ((ee9) Q).b;
                         }
-                        xa3Var.a = q97Var;
+                        xa3Var.a = s97Var;
                         xa3Var.b = this;
                         xa3Var.c = r11;
                         xa3Var.f = 2;
@@ -254,20 +254,20 @@ public final class jb3 implements ja3 {
                 } catch (Throwable th3) {
                     th = th3;
                     this = r11;
-                    r11 = new bn9(th);
-                    a = dn9.a(r11);
+                    r11 = new dn9(th);
+                    a = fn9.a(r11);
                     ?? r9222 = (gs2) this;
                     if (a == null) {
                     }
-                    return ojc.a;
+                    return qjc.a;
                 }
-                hw4 hw4Var2 = q97Var.a;
-                d03 d03Var2 = q97Var.d;
+                jw4 jw4Var2 = s97Var.a;
+                d03 d03Var2 = s97Var.d;
                 xa3Var.a = gs2Var;
                 xa3Var.b = null;
                 xa3Var.c = null;
                 xa3Var.f = 3;
-                c = r9.c().c(new fb3((jb3) r9, d03Var2, hw4Var2, (qz2) null), xa3Var);
+                c = r9.c().c(new fb3((jb3) r9, d03Var2, jw4Var2, (qz2) null), xa3Var);
                 gs2Var2 = gs2Var;
             }
         }
@@ -277,13 +277,13 @@ public final class jb3 implements ja3 {
         m03 m03Var2 = m03.a;
         if (i == 0) {
         }
-        hw4 hw4Var22 = q97Var.a;
-        d03 d03Var22 = q97Var.d;
+        jw4 jw4Var22 = s97Var.a;
+        d03 d03Var22 = s97Var.d;
         xa3Var.a = gs2Var;
         xa3Var.b = null;
         xa3Var.c = null;
         xa3Var.f = 3;
-        c = r9.c().c(new fb3((jb3) r9, d03Var22, hw4Var22, (qz2) null), xa3Var);
+        c = r9.c().c(new fb3((jb3) r9, d03Var22, jw4Var22, (qz2) null), xa3Var);
         gs2Var2 = gs2Var;
     }
 
@@ -296,7 +296,7 @@ public final class jb3 implements ja3 {
     public final Object e(rz2 rz2Var) {
         ya3 ya3Var;
         int i;
-        kq7 kq7Var;
+        mq7 mq7Var;
         int i2;
         try {
             if (rz2Var instanceof ya3) {
@@ -308,44 +308,44 @@ public final class jb3 implements ja3 {
                     i = ya3Var.e;
                     qz2 qz2Var = null;
                     if (i != 0) {
-                        c9f.b(obj);
+                        e9f.b(obj);
                         ya3Var.a = this;
-                        kq7Var = this.e;
-                        ya3Var.b = kq7Var;
+                        mq7Var = this.e;
+                        ya3Var.b = mq7Var;
                         ya3Var.e = 1;
-                        Object d = kq7Var.d(ya3Var);
+                        Object d = mq7Var.d(ya3Var);
                         m03 m03Var = m03.a;
                         if (d == m03Var) {
                             return m03Var;
                         }
                     } else {
                         if (i != 1) {
-                            trb.b("call to 'resume' before 'invoke' with coroutine");
+                            vrb.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        kq7 kq7Var2 = ya3Var.b;
+                        mq7 mq7Var2 = ya3Var.b;
                         jb3 jb3Var = ya3Var.a;
-                        c9f.b(obj);
-                        kq7Var = kq7Var2;
+                        e9f.b(obj);
+                        mq7Var = mq7Var2;
                         this = jb3Var;
                     }
                     i2 = this.f + 1;
                     this.f = i2;
                     if (i2 == 1) {
-                        this.g = u5e.b(this.c, new za3(this, qz2Var, (byte) 0));
+                        this.g = w5e.b(this.c, new za3(this, qz2Var, (byte) 0));
                     }
-                    kq7Var.f(null);
-                    return ojc.a;
+                    mq7Var.f(null);
+                    return qjc.a;
                 }
             }
             i2 = this.f + 1;
             this.f = i2;
             if (i2 == 1) {
             }
-            kq7Var.f(null);
-            return ojc.a;
+            mq7Var.f(null);
+            return qjc.a;
         } catch (Throwable th) {
-            kq7Var.f(null);
+            mq7Var.f(null);
             throw th;
         }
         ya3Var = new ya3(this, rz2Var);
@@ -390,39 +390,39 @@ public final class jb3 implements ja3 {
                     i = ab3Var.e;
                     m03 m03Var = m03.a;
                     if (i != 0) {
-                        c9f.b(obj);
-                        xx5 c = c();
+                        e9f.b(obj);
+                        zx5 c = c();
                         ab3Var.a = this;
                         ab3Var.e = 1;
                         obj = c.b(ab3Var);
                     } else {
                         if (i != 1) {
                             if (i != 2) {
-                                trb.b("call to 'resume' before 'invoke' with coroutine");
+                                vrb.b("call to 'resume' before 'invoke' with coroutine");
                                 return null;
                             }
                             i2 = ab3Var.b;
                             jb3Var = ab3Var.a;
                             try {
-                                c9f.b(obj);
-                                return ojc.a;
+                                e9f.b(obj);
+                                return qjc.a;
                             } catch (Throwable th2) {
                                 th = th2;
-                                jb3Var.h.W(new ce9(i2, th));
+                                jb3Var.h.W(new ee9(i2, th));
                                 throw th;
                             }
                         }
                         this = ab3Var.a;
-                        c9f.b(obj);
+                        e9f.b(obj);
                     }
                     intValue = ((Number) obj).intValue();
-                    aia aiaVar = this.i;
+                    cia ciaVar = this.i;
                     ab3Var.a = this;
                     ab3Var.b = intValue;
                     ab3Var.e = 2;
                 }
             }
-            aia aiaVar2 = this.i;
+            cia ciaVar2 = this.i;
             ab3Var.a = this;
             ab3Var.b = intValue;
             ab3Var.e = 2;
@@ -430,7 +430,7 @@ public final class jb3 implements ja3 {
             jb3Var = this;
             i2 = intValue;
             th = th3;
-            jb3Var.h.W(new ce9(i2, th));
+            jb3Var.h.W(new ee9(i2, th));
             throw th;
         }
         ab3Var = new ab3(this, rz2Var);
@@ -457,10 +457,10 @@ public final class jb3 implements ja3 {
         int i;
         m03 m03Var;
         jb3 jb3Var;
-        fab fabVar;
+        hab habVar;
         boolean z2;
         jb3 jb3Var2;
-        g68 g68Var;
+        i68 i68Var;
         if (qz2Var instanceof bb3) {
             bb3Var = (bb3) qz2Var;
             int i2 = bb3Var.f;
@@ -471,13 +471,13 @@ public final class jb3 implements ja3 {
                 qz2 qz2Var2 = null;
                 m03Var = m03.a;
                 if (i != 0) {
-                    c9f.b(obj);
-                    fab Q = this.h.Q();
-                    if (Q instanceof uic) {
-                        trb.b("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
+                    e9f.b(obj);
+                    hab Q = this.h.Q();
+                    if (Q instanceof wic) {
+                        vrb.b("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
                         return null;
                     }
-                    xx5 c = c();
+                    zx5 c = c();
                     bb3Var.a = this;
                     bb3Var.b = Q;
                     bb3Var.c = z;
@@ -485,7 +485,7 @@ public final class jb3 implements ja3 {
                     Object b = c.b(bb3Var);
                     if (b != m03Var) {
                         jb3Var = this;
-                        fabVar = Q;
+                        habVar = Q;
                         obj = b;
                     }
                     return m03Var;
@@ -493,38 +493,38 @@ public final class jb3 implements ja3 {
                 if (i != 1) {
                     if (i == 2) {
                         jb3Var2 = bb3Var.a;
-                        c9f.b(obj);
-                        g68Var = (g68) obj;
-                        fab fabVar2 = (fab) g68Var.a;
-                        if (((Boolean) g68Var.b).booleanValue()) {
+                        e9f.b(obj);
+                        i68Var = (i68) obj;
+                        hab habVar2 = (hab) i68Var.a;
+                        if (((Boolean) i68Var.b).booleanValue()) {
                         }
-                        return fabVar2;
+                        return habVar2;
                     }
                     if (i != 3) {
-                        trb.b("call to 'resume' before 'invoke' with coroutine");
+                        vrb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                     jb3Var2 = bb3Var.a;
-                    c9f.b(obj);
-                    g68Var = (g68) obj;
-                    fab fabVar22 = (fab) g68Var.a;
-                    if (((Boolean) g68Var.b).booleanValue()) {
-                        jb3Var2.h.W(fabVar22);
+                    e9f.b(obj);
+                    i68Var = (i68) obj;
+                    hab habVar22 = (hab) i68Var.a;
+                    if (((Boolean) i68Var.b).booleanValue()) {
+                        jb3Var2.h.W(habVar22);
                     }
-                    return fabVar22;
+                    return habVar22;
                 }
                 z = bb3Var.c;
-                fabVar = bb3Var.b;
+                habVar = bb3Var.b;
                 jb3Var = bb3Var.a;
-                c9f.b(obj);
+                e9f.b(obj);
                 int intValue = ((Number) obj).intValue();
-                z2 = fabVar instanceof f93;
-                int i3 = !z2 ? fabVar.a : -1;
+                z2 = habVar instanceof f93;
+                int i3 = !z2 ? habVar.a : -1;
                 if (!z2 && intValue == i3) {
-                    return fabVar;
+                    return habVar;
                 }
                 if (z) {
-                    xx5 c2 = jb3Var.c();
+                    zx5 c2 = jb3Var.c();
                     db3 db3Var = new db3(jb3Var, i3, qz2Var2, (byte) 0);
                     bb3Var.a = jb3Var;
                     bb3Var.b = null;
@@ -532,14 +532,14 @@ public final class jb3 implements ja3 {
                     obj = c2.e(db3Var, bb3Var);
                     if (obj != m03Var) {
                         jb3Var2 = jb3Var;
-                        g68Var = (g68) obj;
-                        fab fabVar222 = (fab) g68Var.a;
-                        if (((Boolean) g68Var.b).booleanValue()) {
+                        i68Var = (i68) obj;
+                        hab habVar222 = (hab) i68Var.a;
+                        if (((Boolean) i68Var.b).booleanValue()) {
                         }
-                        return fabVar222;
+                        return habVar222;
                     }
                 } else {
-                    xx5 c3 = jb3Var.c();
+                    zx5 c3 = jb3Var.c();
                     cb3 cb3Var = new cb3(jb3Var, null);
                     bb3Var.a = jb3Var;
                     bb3Var.b = null;
@@ -547,11 +547,11 @@ public final class jb3 implements ja3 {
                     obj = c3.c(cb3Var, bb3Var);
                     if (obj != m03Var) {
                         jb3Var2 = jb3Var;
-                        g68Var = (g68) obj;
-                        fab fabVar2222 = (fab) g68Var.a;
-                        if (((Boolean) g68Var.b).booleanValue()) {
+                        i68Var = (i68) obj;
+                        hab habVar2222 = (hab) i68Var.a;
+                        if (((Boolean) i68Var.b).booleanValue()) {
                         }
-                        return fabVar2222;
+                        return habVar2222;
                     }
                 }
                 return m03Var;
@@ -565,7 +565,7 @@ public final class jb3 implements ja3 {
         if (i != 0) {
         }
         int intValue2 = ((Number) obj2).intValue();
-        z2 = fabVar instanceof f93;
+        z2 = habVar instanceof f93;
         if (!z2) {
         }
         if (!z2) {
@@ -615,15 +615,15 @@ public final class jb3 implements ja3 {
     public final Object h(boolean z, rz2 rz2Var) {
         eb3 eb3Var;
         int i;
-        ph9 ph9Var;
+        rh9 rh9Var;
         q03 q03Var;
         jb3 jb3Var;
         boolean z2;
-        ph9 ph9Var2;
+        rh9 rh9Var2;
         q03 q03Var2;
         Object c;
-        nh9 nh9Var;
-        ph9 ph9Var3;
+        ph9 ph9Var;
+        rh9 rh9Var3;
         jb3 jb3Var2;
         int i2;
         Object obj;
@@ -639,10 +639,10 @@ public final class jb3 implements ja3 {
                 m03 m03Var = m03.a;
                 switch (i) {
                     case 0:
-                        c9f.b(obj2);
+                        e9f.b(obj2);
                         int i4 = 3;
                         if (!z) {
-                            xx5 c2 = c();
+                            zx5 c2 = c();
                             eb3Var.a = this;
                             eb3Var.e = z;
                             eb3Var.r = 3;
@@ -659,9 +659,9 @@ public final class jb3 implements ja3 {
                     case 1:
                         z = eb3Var.e;
                         this = (jb3) eb3Var.a;
-                        c9f.b(obj2);
+                        e9f.b(obj2);
                         int hashCode = obj2 != null ? obj2.hashCode() : 0;
-                        xx5 c3 = this.c();
+                        zx5 c3 = this.c();
                         eb3Var.a = this;
                         eb3Var.b = obj2;
                         eb3Var.e = z;
@@ -682,33 +682,33 @@ public final class jb3 implements ja3 {
                         obj = eb3Var.b;
                         jb3Var2 = (jb3) eb3Var.a;
                         try {
-                            c9f.b(obj2);
+                            e9f.b(obj2);
                             return new f93(i2, ((Number) obj2).intValue(), obj);
                         } catch (q03 e) {
                             e = e;
                             this = jb3Var2;
-                            ph9Var = new ph9();
-                            lx8 lx8Var = this.b;
+                            rh9Var = new rh9();
+                            nx8 nx8Var = this.b;
                             eb3Var.a = this;
                             eb3Var.b = e;
-                            eb3Var.c = ph9Var;
-                            eb3Var.d = ph9Var;
+                            eb3Var.c = rh9Var;
+                            eb3Var.d = rh9Var;
                             eb3Var.e = z;
                             eb3Var.r = 5;
-                            Object invoke = ((tv4) lx8Var.b).invoke(e);
+                            Object invoke = ((vv4) nx8Var.b).invoke(e);
                             if (invoke != m03Var) {
                                 q03Var = e;
                                 obj2 = invoke;
                                 jb3Var = this;
                                 z2 = z;
-                                ph9Var2 = ph9Var;
-                                ph9Var2.a = obj2;
-                                nh9 nh9Var2 = new nh9();
+                                rh9Var2 = rh9Var;
+                                rh9Var2.a = obj2;
+                                ph9 ph9Var2 = new ph9();
                                 try {
-                                    fb3 fb3Var = new fb3(ph9Var, jb3Var, nh9Var2, (qz2) null);
+                                    fb3 fb3Var = new fb3(rh9Var, jb3Var, ph9Var2, (qz2) null);
                                     eb3Var.a = q03Var;
-                                    eb3Var.b = ph9Var;
-                                    eb3Var.c = nh9Var2;
+                                    eb3Var.b = rh9Var;
+                                    eb3Var.c = ph9Var2;
                                     eb3Var.d = null;
                                     eb3Var.r = 6;
                                     if (z2) {
@@ -718,7 +718,7 @@ public final class jb3 implements ja3 {
                                 } catch (Throwable th) {
                                     th = th;
                                     q03Var2 = q03Var;
-                                    wve.a(q03Var2, th);
+                                    yve.a(q03Var2, th);
                                     throw q03Var2;
                                 }
                             }
@@ -727,9 +727,9 @@ public final class jb3 implements ja3 {
                     case 3:
                         z = eb3Var.e;
                         this = (jb3) eb3Var.a;
-                        c9f.b(obj2);
+                        e9f.b(obj2);
                         int intValue = ((Number) obj2).intValue();
-                        xx5 c4 = this.c();
+                        zx5 c4 = this.c();
                         db3 db3Var = new db3(this, intValue, qz2Var, b);
                         eb3Var.a = this;
                         eb3Var.e = z;
@@ -738,21 +738,21 @@ public final class jb3 implements ja3 {
                         break;
                     case 4:
                         boolean z3 = eb3Var.e;
-                        c9f.b(obj2);
+                        e9f.b(obj2);
                         return (f93) obj2;
                     case 5:
                         z2 = eb3Var.e;
-                        ph9Var2 = eb3Var.d;
-                        ph9Var = (ph9) eb3Var.c;
+                        rh9Var2 = eb3Var.d;
+                        rh9Var = (rh9) eb3Var.c;
                         q03Var = (q03) eb3Var.b;
                         jb3Var = (jb3) eb3Var.a;
-                        c9f.b(obj2);
-                        ph9Var2.a = obj2;
-                        nh9 nh9Var22 = new nh9();
-                        fb3 fb3Var2 = new fb3(ph9Var, jb3Var, nh9Var22, (qz2) null);
+                        e9f.b(obj2);
+                        rh9Var2.a = obj2;
+                        ph9 ph9Var22 = new ph9();
+                        fb3 fb3Var2 = new fb3(rh9Var, jb3Var, ph9Var22, (qz2) null);
                         eb3Var.a = q03Var;
-                        eb3Var.b = ph9Var;
-                        eb3Var.c = nh9Var22;
+                        eb3Var.b = rh9Var;
+                        eb3Var.c = ph9Var22;
                         eb3Var.d = null;
                         eb3Var.r = 6;
                         if (z2) {
@@ -762,27 +762,27 @@ public final class jb3 implements ja3 {
                             c = fb3Var2.invoke(eb3Var);
                         }
                         if (c != m03Var) {
-                            nh9Var = nh9Var22;
-                            ph9Var3 = ph9Var;
-                            Object obj3 = ph9Var3.a;
-                            return new f93(obj3 != null ? obj3.hashCode() : 0, nh9Var.a, obj3);
+                            ph9Var = ph9Var22;
+                            rh9Var3 = rh9Var;
+                            Object obj3 = rh9Var3.a;
+                            return new f93(obj3 != null ? obj3.hashCode() : 0, ph9Var.a, obj3);
                         }
                         return m03Var;
                     case 6:
-                        nh9Var = (nh9) eb3Var.c;
-                        ph9Var3 = (ph9) eb3Var.b;
+                        ph9Var = (ph9) eb3Var.c;
+                        rh9Var3 = (rh9) eb3Var.b;
                         q03Var2 = (q03) eb3Var.a;
                         try {
-                            c9f.b(obj2);
-                            Object obj32 = ph9Var3.a;
-                            return new f93(obj32 != null ? obj32.hashCode() : 0, nh9Var.a, obj32);
+                            e9f.b(obj2);
+                            Object obj32 = rh9Var3.a;
+                            return new f93(obj32 != null ? obj32.hashCode() : 0, ph9Var.a, obj32);
                         } catch (Throwable th2) {
                             th = th2;
-                            wve.a(q03Var2, th);
+                            yve.a(q03Var2, th);
                             throw q03Var2;
                         }
                     default:
-                        trb.b("call to 'resume' before 'invoke' with coroutine");
+                        vrb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                 }
             }
@@ -805,7 +805,7 @@ public final class jb3 implements ja3 {
     public final Object i(Object obj, boolean z, rz2 rz2Var) {
         hb3 hb3Var;
         int i;
-        nh9 nh9Var;
+        ph9 ph9Var;
         if (rz2Var instanceof hb3) {
             hb3Var = (hb3) rz2Var;
             int i2 = hb3Var.d;
@@ -814,27 +814,27 @@ public final class jb3 implements ja3 {
                 Object obj2 = hb3Var.b;
                 i = hb3Var.d;
                 if (i != 0) {
-                    c9f.b(obj2);
-                    nh9 nh9Var2 = new nh9();
+                    e9f.b(obj2);
+                    ph9 ph9Var2 = new ph9();
                     fh4 fh4Var = (fh4) this.j.getValue();
-                    ib3 ib3Var = new ib3(nh9Var2, this, obj, z, null);
-                    hb3Var.a = nh9Var2;
+                    ib3 ib3Var = new ib3(ph9Var2, this, obj, z, null);
+                    hb3Var.a = ph9Var2;
                     hb3Var.d = 1;
                     Object b = fh4Var.b(ib3Var, hb3Var);
                     m03 m03Var = m03.a;
                     if (b == m03Var) {
                         return m03Var;
                     }
-                    nh9Var = nh9Var2;
+                    ph9Var = ph9Var2;
                 } else {
                     if (i != 1) {
-                        trb.b("call to 'resume' before 'invoke' with coroutine");
+                        vrb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    nh9Var = hb3Var.a;
-                    c9f.b(obj2);
+                    ph9Var = hb3Var.a;
+                    e9f.b(obj2);
                 }
-                return new Integer(nh9Var.a);
+                return new Integer(ph9Var.a);
             }
         }
         hb3Var = new hb3(this, rz2Var);
@@ -842,6 +842,6 @@ public final class jb3 implements ja3 {
         i = hb3Var.d;
         if (i != 0) {
         }
-        return new Integer(nh9Var.a);
+        return new Integer(ph9Var.a);
     }
 }

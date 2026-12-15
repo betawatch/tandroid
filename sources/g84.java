@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class g84 implements y1a {
+public final class g84 implements a2a {
     public final is4 a;
     public long[] c;
     public boolean d;
@@ -19,7 +19,7 @@ public final class g84 implements y1a {
         c(h84Var, z);
     }
 
-    @Override // y1a
+    @Override // a2a
     public final int a() {
         return 0;
     }
@@ -35,10 +35,10 @@ public final class g84 implements y1a {
         long j3 = this.n;
         if (j3 == -9223372036854775807L) {
             if (j2 != -9223372036854775807L) {
-                this.h = pmc.b(jArr, j2, false);
+                this.h = smc.b(jArr, j2, false);
             }
         } else {
-            int b = pmc.b(jArr, j3, true);
+            int b = smc.b(jArr, j3, true);
             this.h = b;
             if (this.d && b == this.c.length) {
                 j = j3;
@@ -47,20 +47,20 @@ public final class g84 implements y1a {
         }
     }
 
-    @Override // y1a
+    @Override // a2a
     public final boolean j() {
         return true;
     }
 
-    @Override // y1a
+    @Override // a2a
     public final int o(long j) {
-        int max = Math.max(this.h, pmc.b(this.c, j, true));
+        int max = Math.max(this.h, smc.b(this.c, j, true));
         int i = max - this.h;
         this.h = max;
         return i;
     }
 
-    @Override // y1a
+    @Override // a2a
     public final int t(rq4 rq4Var, nc3 nc3Var, int i) {
         int i2 = this.h;
         boolean z = i2 == this.c.length;
@@ -89,7 +89,7 @@ public final class g84 implements y1a {
         return -4;
     }
 
-    @Override // y1a
+    @Override // a2a
     public final void b() {
     }
 }

@@ -4,29 +4,29 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e32 implements smc {
+public final /* synthetic */ class e32 implements vmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ l32 b;
-    public final /* synthetic */ mj7 c;
+    public final /* synthetic */ oj7 c;
     public final /* synthetic */ int d;
 
-    public /* synthetic */ e32(l32 l32Var, mj7 mj7Var, int i, byte b) {
+    public /* synthetic */ e32(l32 l32Var, oj7 oj7Var, int i, byte b) {
         this.a = b;
         this.b = l32Var;
-        this.c = mj7Var;
+        this.c = oj7Var;
         this.d = i;
     }
 
-    @Override // smc
+    @Override // vmc
     public final void a(Object obj, Object obj2) {
         TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio;
         TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio2;
         byte b = this.a;
         boolean z = false;
         int i = this.d;
-        mj7 mj7Var = this.c;
+        oj7 oj7Var = this.c;
         l32 l32Var = this.b;
         switch (b) {
             case 0:
@@ -34,7 +34,7 @@ public final /* synthetic */ class e32 implements smc {
                 l32Var.p0 = -1;
                 l32Var.y0 = false;
                 if (messages_botresults != null) {
-                    mj7Var.k4(messages_botresults.users, false);
+                    oj7Var.k4(messages_botresults.users, false);
                     ArrayList<TLRPC.BotInlineResult> arrayList = messages_botresults.results;
                     int size = arrayList.size();
                     int i2 = 0;
@@ -54,7 +54,7 @@ public final /* synthetic */ class e32 implements smc {
                                 TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                 tL_message.from_id = tL_peerUser;
                                 TLRPC.Peer peer = tL_message.peer_id;
-                                long e = glc.h(i).e();
+                                long e = ilc.h(i).e();
                                 tL_peerUser.user_id = e;
                                 peer.user_id = e;
                                 tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -64,10 +64,10 @@ public final /* synthetic */ class e32 implements smc {
                                 tL_messageMediaDocument.flags |= 3;
                                 tL_messageMediaDocument.document = tL_botInlineMediaResult.document;
                                 tL_message.flags |= 768;
-                                ku6 ku6Var = new ku6();
-                                bb7 bb7Var = new bb7(i, tL_message, false, true);
-                                ku6Var.e = bb7Var;
-                                TLRPC.Document F0 = bb7Var.F0();
+                                mu6 mu6Var = new mu6();
+                                db7 db7Var = new db7(i, tL_message, false, true);
+                                mu6Var.e = db7Var;
+                                TLRPC.Document F0 = db7Var.F0();
                                 if (F0 != null) {
                                     int i4 = 0;
                                     while (true) {
@@ -80,10 +80,10 @@ public final /* synthetic */ class e32 implements smc {
                                         }
                                     }
                                     if (tL_documentAttributeAudio != null) {
-                                        ku6Var.a = tL_documentAttributeAudio.performer;
-                                        ku6Var.b = tL_documentAttributeAudio.title;
-                                        ku6Var.c = (int) tL_documentAttributeAudio.duration;
-                                        l32Var.b0.add(ku6Var);
+                                        mu6Var.a = tL_documentAttributeAudio.performer;
+                                        mu6Var.b = tL_documentAttributeAudio.title;
+                                        mu6Var.c = (int) tL_documentAttributeAudio.duration;
+                                        l32Var.b0.add(mu6Var);
                                     }
                                 }
                             }
@@ -101,18 +101,18 @@ public final /* synthetic */ class e32 implements smc {
                 l32Var.j0 = -1;
                 l32Var.l0 = false;
                 if (messages_messages != null) {
-                    mj7Var.k4(messages_messages.users, false);
-                    mj7Var.d4(messages_messages.chats, false);
+                    oj7Var.k4(messages_messages.users, false);
+                    oj7Var.d4(messages_messages.chats, false);
                     ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
                     int size2 = arrayList3.size();
                     int i5 = 0;
                     while (i5 < size2) {
                         TLRPC.Message message = arrayList3.get(i5);
                         i5++;
-                        ku6 ku6Var2 = new ku6();
-                        bb7 bb7Var2 = new bb7(i, message, false, true);
-                        ku6Var2.e = bb7Var2;
-                        TLRPC.Document F02 = bb7Var2.F0();
+                        mu6 mu6Var2 = new mu6();
+                        db7 db7Var2 = new db7(i, message, false, true);
+                        mu6Var2.e = db7Var2;
+                        TLRPC.Document F02 = db7Var2.F0();
                         if (F02 != null) {
                             int i6 = 0;
                             while (true) {
@@ -125,10 +125,10 @@ public final /* synthetic */ class e32 implements smc {
                                 }
                             }
                             if (tL_documentAttributeAudio2 != null) {
-                                ku6Var2.a = tL_documentAttributeAudio2.performer;
-                                ku6Var2.b = tL_documentAttributeAudio2.title;
-                                ku6Var2.c = (int) tL_documentAttributeAudio2.duration;
-                                arrayList2.add(ku6Var2);
+                                mu6Var2.a = tL_documentAttributeAudio2.performer;
+                                mu6Var2.b = tL_documentAttributeAudio2.title;
+                                mu6Var2.c = (int) tL_documentAttributeAudio2.duration;
+                                arrayList2.add(mu6Var2);
                             }
                         }
                     }

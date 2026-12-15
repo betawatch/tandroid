@@ -3,7 +3,7 @@
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ot implements Iterator, Map.Entry {
     public int a;
@@ -19,7 +19,7 @@ public final class ot implements Iterator, Map.Entry {
     @Override // java.util.Map.Entry
     public final boolean equals(Object obj) {
         if (!this.c) {
-            trb.b("This container does not support retaining Map.Entry objects");
+            vrb.b("This container does not support retaining Map.Entry objects");
             return false;
         }
         if (obj instanceof Map.Entry) {
@@ -27,7 +27,7 @@ public final class ot implements Iterator, Map.Entry {
             Object key = entry.getKey();
             int i = this.b;
             pt ptVar = this.d;
-            if (ey5.a(key, ptVar.f(i)) && ey5.a(entry.getValue(), ptVar.i(this.b))) {
+            if (gy5.a(key, ptVar.f(i)) && gy5.a(entry.getValue(), ptVar.i(this.b))) {
                 return true;
             }
         }
@@ -39,7 +39,7 @@ public final class ot implements Iterator, Map.Entry {
         if (this.c) {
             return this.d.f(this.b);
         }
-        trb.b("This container does not support retaining Map.Entry objects");
+        vrb.b("This container does not support retaining Map.Entry objects");
         return null;
     }
 
@@ -48,7 +48,7 @@ public final class ot implements Iterator, Map.Entry {
         if (this.c) {
             return this.d.i(this.b);
         }
-        trb.b("This container does not support retaining Map.Entry objects");
+        vrb.b("This container does not support retaining Map.Entry objects");
         return null;
     }
 
@@ -60,7 +60,7 @@ public final class ot implements Iterator, Map.Entry {
     @Override // java.util.Map.Entry
     public final int hashCode() {
         if (!this.c) {
-            trb.b("This container does not support retaining Map.Entry objects");
+            vrb.b("This container does not support retaining Map.Entry objects");
             return 0;
         }
         int i = this.b;
@@ -73,7 +73,7 @@ public final class ot implements Iterator, Map.Entry {
     @Override // java.util.Iterator
     public final Object next() {
         if (!hasNext()) {
-            h95.p();
+            j95.p();
             return null;
         }
         this.b++;
@@ -84,7 +84,7 @@ public final class ot implements Iterator, Map.Entry {
     @Override // java.util.Iterator
     public final void remove() {
         if (!this.c) {
-            trb.a();
+            vrb.a();
             return;
         }
         this.d.g(this.b);
@@ -98,7 +98,7 @@ public final class ot implements Iterator, Map.Entry {
         if (this.c) {
             return this.d.h(this.b, obj);
         }
-        trb.b("This container does not support retaining Map.Entry objects");
+        vrb.b("This container does not support retaining Map.Entry objects");
         return null;
     }
 

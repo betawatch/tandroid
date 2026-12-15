@@ -4,7 +4,7 @@ import android.animation.ValueAnimator;
 import android.view.View;
 import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public class e61 {
     public View a;
@@ -18,10 +18,10 @@ public class e61 {
     public boolean i;
     public float j;
 
-    public e61(r58 r58Var) {
+    public e61(t58 t58Var) {
         this.e = (byte) 0;
         this.h = 1.0f;
-        this.a = r58Var;
+        this.a = t58Var;
         this.b = 1.5f;
         this.c = 1.0f;
         this.d = 2.0f;

@@ -1,25 +1,15 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
+import java.io.IOException;
 
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class n2e {
-    public static final p3e a = new p3e();
-    public static final q3e b = new q3e();
-
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) nfe.l(j, obj);
-        if (list instanceof i2e) {
-            unmodifiableList = ((i2e) list).g();
-        } else if (p3e.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
+    public static void a(Appendable appendable, char c) {
+        try {
+            appendable.append(c);
+        } catch (IOException e) {
+            vrb.c(e);
         }
-        nfe.d(j, obj, unmodifiableList);
     }
-
-    public abstract void b(pyd pydVar, pyd pydVar2, long j);
 }

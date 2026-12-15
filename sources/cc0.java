@@ -3,33 +3,33 @@
 import android.util.Base64;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class cc0 {
     public final String a;
     public final byte[] b;
-    public final nv8 c;
+    public final pv8 c;
 
-    public cc0(String str, byte[] bArr, nv8 nv8Var) {
+    public cc0(String str, byte[] bArr, pv8 pv8Var) {
         this.a = str;
         this.b = bArr;
-        this.c = nv8Var;
+        this.c = pv8Var;
     }
 
-    public static w37 a() {
-        w37 w37Var = new w37((byte) 8);
-        w37Var.d = nv8.a;
-        return w37Var;
+    public static y37 a() {
+        y37 y37Var = new y37((byte) 8);
+        y37Var.d = pv8.a;
+        return y37Var;
     }
 
-    public final cc0 b(nv8 nv8Var) {
-        w37 a = a();
+    public final cc0 b(pv8 pv8Var) {
+        y37 a = a();
         a.k0(this.a);
-        if (nv8Var == null) {
-            zad.f("Null priority");
+        if (pv8Var == null) {
+            bbd.f("Null priority");
             return null;
         }
-        a.d = nv8Var;
+        a.d = pv8Var;
         a.c = this.b;
         return a.r();
     }

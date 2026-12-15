@@ -5,7 +5,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class x44 {
     public final ArrayList a = new ArrayList();
@@ -27,10 +27,10 @@ public final class x44 {
         ArrayList arrayList = this.a;
         if (z) {
             arrayList.add(x);
-            am7.a0(i).N(x, ek1Var);
+            cm7.a0(i).N(x, ek1Var);
             return;
         }
-        mj7 s1 = mj7.s1(i);
+        oj7 s1 = oj7.s1(i);
         TLObject c2 = s1.c2(s1.r3);
         if (c2 instanceof TLRPC.User) {
             arrayList.add(x);

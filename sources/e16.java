@@ -1,28 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class e16 extends dkc {
-    public final Object b;
-    public boolean c;
+public final class e16 extends v2 {
+    public static final e16 e = new e16(new Object[0]);
+    public final Object[] d;
 
-    public e16(Object obj) {
-        super((byte) 0);
-        this.b = obj;
+    public e16(Object[] objArr) {
+        super(objArr.length, 0);
+        this.d = objArr;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return !this.c;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.c) {
-            h95.p();
-            return null;
-        }
-        this.c = true;
-        return this.b;
+    @Override // v2
+    public final Object a(int i) {
+        return this.d[i];
     }
 }

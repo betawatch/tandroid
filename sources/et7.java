@@ -1,68 +1,23 @@
 // default package
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class et7 extends vg9 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ it7 b;
-    public final /* synthetic */ jt7 c;
-    public final /* synthetic */ nt7 d;
+public final class et7 extends wd4 {
+    public final /* synthetic */ int F;
+    public final /* synthetic */ ko0 G;
 
-    public et7(nt7 nt7Var, int i, it7 it7Var, jt7 jt7Var) {
-        this.d = nt7Var;
-        this.a = i;
-        this.b = it7Var;
-        this.c = jt7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public et7(ko0 ko0Var, Context context, kt7 kt7Var, cyb cybVar, mi7 mi7Var, int i) {
+        super(context, kt7Var, cybVar, mi7Var);
+        this.G = ko0Var;
+        this.F = i;
     }
 
-    @Override // vg9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            nt7 nt7Var = this.d;
-            ft7[] ft7VarArr = nt7Var.Y;
-            int i2 = this.a;
-            ft7VarArr[i2] = null;
-            if (i2 == 2) {
-                if (nt7Var.getParentActivity() != null) {
-                    bm.w1(nt7Var.getParentActivity().getCurrentFocus());
-                }
-            } else if (nt7Var.N && TextUtils.isEmpty(nt7Var.R)) {
-                nt7Var.y0();
-            }
-        }
-    }
-
-    @Override // vg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        nt7 nt7Var = this.d;
-        vm5 vm5Var = nt7Var.z0;
-        if (vm5Var != null) {
-            vm5Var.invalidate();
-        }
-        int i3 = this.a;
-        if (i3 != 2) {
-            nt7Var.f2();
-            nt7Var.W1(i3);
-            nt7Var.c2(i3, true);
-        }
-        jt7 jt7Var = this.c;
-        if (i2 >= 0) {
-            if (this.b.g3.M0() >= r2.h3.E.size() - 5 && !jt7Var.v) {
-                nt7Var.t1(i3, false);
-            }
-        }
-        if (i3 == 1) {
-            nt7Var.v1(jt7Var);
-        }
-        if (nt7Var.Y0()) {
-            return;
-        }
-        nt7Var.X1(i3);
-        nt7Var.e2(i3);
-        nt7Var.E1(i3);
-        nt7Var.C1(i3);
+    @Override // wd4, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return !((pt7) this.G.c).X0(this.F) && super.onInterceptTouchEvent(motionEvent);
     }
 }

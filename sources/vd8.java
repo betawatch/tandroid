@@ -1,83 +1,100 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.ImageView;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class vd8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ ff8 c;
+public final class vd8 extends kg6 {
+    public final /* synthetic */ smb i0;
+    public final /* synthetic */ hf8 j0;
 
-    public /* synthetic */ vd8(ff8 ff8Var, boolean z, byte b) {
-        this.a = b;
-        this.c = ff8Var;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vd8(hf8 hf8Var, Context context, smb smbVar, hmb hmbVar, View view, FrameLayout frameLayout, smb smbVar2) {
+        super(context, smbVar, hmbVar, view, frameLayout);
+        this.j0 = hf8Var;
+        this.i0 = smbVar2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        float hideInterfaceAlpha;
-        byte b = this.a;
-        boolean z = this.b;
-        ff8 ff8Var = this.c;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    ff8Var.S2.setVisibility(8);
-                    ff8Var.S2.k();
-                    break;
+    @Override // kg6
+    public final void g(long j) {
+        q38 q38Var = this.j0.z1;
+        if (q38Var != null) {
+            ArrayList arrayList = q38Var.h;
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (((p38) arrayList.get(i)).a == j) {
+                    ((p38) arrayList.get(i)).h = true;
                 }
-                break;
-            default:
-                ckb ckbVar = ff8Var.d0;
-                b6 b6Var = ff8Var.W;
-                ImageView imageView = ff8Var.V;
-                ImageView imageView2 = ff8Var.U;
-                cf8 cf8Var = ff8Var.P0;
-                ff8Var.E3 = z ? 1.0f : 0.0f;
-                cf8Var.setTranslationY((-bm.M(8.0f)) * ff8Var.E3);
-                cf8Var.setAlpha(1.0f - ff8Var.E3);
-                imageView2.setTranslationY((-bm.M(8.0f)) * ff8Var.E3);
-                imageView2.setAlpha(1.0f - ff8Var.E3);
-                imageView.setTranslationY((-bm.M(8.0f)) * ff8Var.E3);
-                imageView.setAlpha(1.0f - ff8Var.E3);
-                b6Var.setTranslationY((-bm.M(8.0f)) * ff8Var.E3);
-                b6Var.setAlpha((1.0f - ff8Var.E3) * ff8Var.F2);
-                ge8 ge8Var = ff8Var.x1;
-                if (ge8Var != null) {
-                    ge8Var.setTranslationY(bm.M(8.0f) * ff8Var.E3);
-                    ff8Var.x1.setAlpha(1.0f - ff8Var.E3);
-                }
-                if (ckbVar != null) {
-                    ckbVar.setTranslationY((-bm.M(8.0f)) * ff8Var.E3);
-                    ckbVar.setAlpha(1.0f - ff8Var.E3);
-                }
-                ff8Var.l0.setAlpha(1.0f - ff8Var.E3);
-                bf8 bf8Var = ff8Var.r1;
-                float f = bf8Var != null ? ((hmb) bf8Var).d.W : 0.0f;
-                hideInterfaceAlpha = ff8Var.getHideInterfaceAlpha();
-                ge8 ge8Var2 = ff8Var.e0;
-                if (ge8Var2 != null) {
-                    ge8Var2.setAlpha((1.0f - ff8Var.E3) * (1.0f - f) * hideInterfaceAlpha);
-                }
-                ImageView imageView3 = ff8Var.o0;
-                if (imageView3 != null) {
-                    imageView3.setAlpha((1.0f - ff8Var.E3) * (1.0f - f) * hideInterfaceAlpha);
-                }
-                ge8 ge8Var3 = ff8Var.q0;
-                if (ge8Var3 != null) {
-                    ge8Var3.setAlpha((1.0f - ff8Var.E3) * (1.0f - f) * hideInterfaceAlpha);
-                }
-                yd8 yd8Var = ff8Var.C1;
-                if (yd8Var != null) {
-                    yd8Var.setAlpha(1.0f - ff8Var.E3);
-                    ff8Var.invalidate();
-                }
-                ff8Var.D0.invalidate();
-                break;
+            }
         }
+    }
+
+    @Override // kg6
+    public final TLRPC.Peer getDefaultSendAs() {
+        sg6 sg6Var = this.i0.B0;
+        if (sg6Var != null) {
+            return sg6Var.l();
+        }
+        return null;
+    }
+
+    @Override // kg6
+    public final void h(int i, int i2, long j) {
+        q38 q38Var = this.j0.z1;
+        if (q38Var == null) {
+            return;
+        }
+        int i3 = q38Var.a;
+        ArrayList arrayList = q38Var.h;
+        arrayList.add(new p38(q38Var, q38Var, i3, j, i2, arrayList.size() < 5));
+        q38Var.invalidate();
+    }
+
+    @Override // kg6
+    public final void i() {
+        hf8 hf8Var = this.j0;
+        hf8Var.A1.setCount((int) getStarsCount());
+        hf8Var.A1.setFilled(this.a0 != null);
+    }
+
+    @Override // kg6
+    public final void p(boolean z, boolean z2) {
+        if (!z2 || this.g0 != z) {
+            this.g0 = z;
+            ValueAnimator valueAnimator = this.f0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.f0 = null;
+            }
+            cv cvVar = this.c;
+            cvVar.invalidate();
+            if (z2) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(cvVar.getAlpha(), z ? 0.0f : 1.0f);
+                this.f0 = ofFloat;
+                ofFloat.addUpdateListener(new nd4((Object) this, (byte) 29));
+                this.f0.addListener(new gj4((byte) 11, this, z));
+                this.f0.setDuration(420L);
+                this.f0.setInterpolator(f73.h);
+                this.f0.start();
+            } else {
+                this.a.setAlpha(z ? 0.0f : 0.5f);
+                cvVar.setAlpha(z ? 0.0f : 1.0f);
+            }
+            invalidate();
+        }
+        op2 op2Var = this.j0.y1;
+        if (op2Var != null) {
+            op2Var.a(z, z2);
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        this.j0.n0.setVisibility(i);
     }
 }

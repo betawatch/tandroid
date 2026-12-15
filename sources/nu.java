@@ -3,9 +3,9 @@
 import android.net.Uri;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nu implements rmc {
+public final /* synthetic */ class nu implements umc {
     public final /* synthetic */ o a;
     public final /* synthetic */ String b;
     public final /* synthetic */ boolean[] c;
@@ -18,7 +18,7 @@ public final /* synthetic */ class nu implements rmc {
         this.d = suVar;
     }
 
-    @Override // rmc
+    @Override // umc
     public final Object run() {
         String str = this.b;
         if (!v11.g(Uri.parse(str), false, this.c)) {

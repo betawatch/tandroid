@@ -1,31 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class zga implements d31 {
-    public final /* synthetic */ e41 a;
-    public final /* synthetic */ bha b;
+public final class zga extends xg9 {
+    public final /* synthetic */ qy1 a;
 
-    public zga(bha bhaVar, e41 e41Var) {
-        this.b = bhaVar;
-        this.a = e41Var;
+    public zga(qy1 qy1Var) {
+        this.a = qy1Var;
     }
 
-    @Override // d31
-    public final void a() {
-        this.b.H.add(this.a);
-    }
-
-    @Override // d31
-    public final void b() {
-        this.b.H.remove(this.a);
-    }
-
-    @Override // d31
-    public final void c() {
-    }
-
-    @Override // d31
-    public final void d(e41 e41Var) {
+    @Override // xg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        qy1 qy1Var = this.a;
+        View view = qy1Var.v;
+        boolean z = qy1Var.x.H0() != 0;
+        Boolean bool = qy1Var.y;
+        if (bool == null || z != bool.booleanValue()) {
+            view.animate().cancel();
+            view.animate().alpha(z ? 1.0f : 0.0f).setDuration(150L).start();
+            qy1Var.y = Boolean.valueOf(z);
+        }
     }
 }

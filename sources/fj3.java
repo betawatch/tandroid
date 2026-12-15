@@ -8,9 +8,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.Collections;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class fj3 extends eg9 {
+public final class fj3 extends gg9 {
     public final /* synthetic */ byte g3;
     public final /* synthetic */ dl3 h3;
 
@@ -21,7 +21,7 @@ public final class fj3 extends eg9 {
         this.h3 = dl3Var;
     }
 
-    @Override // eg9, android.view.ViewGroup, android.view.View
+    @Override // gg9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         Canvas canvas2;
         switch (this.g3) {
@@ -67,7 +67,7 @@ public final class fj3 extends eg9 {
         }
     }
 
-    @Override // eg9, android.view.ViewGroup, android.view.View
+    @Override // gg9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.g3) {
             case 0:
@@ -83,7 +83,7 @@ public final class fj3 extends eg9 {
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.g3) {
             case 0:
@@ -95,7 +95,7 @@ public final class fj3 extends eg9 {
         return super.drawChild(canvas, view, j);
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         switch (this.g3) {
             case 1:
@@ -105,7 +105,7 @@ public final class fj3 extends eg9 {
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         switch (this.g3) {
             case 0:
@@ -122,7 +122,7 @@ public final class fj3 extends eg9 {
         }
     }
 
-    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         switch (this.g3) {
             case 1:
@@ -136,9 +136,9 @@ public final class fj3 extends eg9 {
     public final void p0(int i) {
         switch (this.g3) {
             case 1:
-                vm5 vm5Var = this.h3.K;
-                if (vm5Var != null) {
-                    vm5Var.f(true);
+                xm5 xm5Var = this.h3.K;
+                if (xm5Var != null) {
+                    xm5Var.f(true);
                     break;
                 }
                 break;

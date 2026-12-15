@@ -4,29 +4,29 @@ import android.os.Bundle;
 import android.os.ResultReceiver;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class f53 {
     public static o33 a(String str, String str2) {
-        return ey5.a(str, "CREATE_CANCELED") ? new m33(str2) : ey5.a(str, "CREATE_INTERRUPTED") ? new q33(str2) : new n33(str2, (byte) 2);
+        return gy5.a(str, "CREATE_CANCELED") ? new m33(str2) : gy5.a(str, "CREATE_INTERRUPTED") ? new q33(str2) : new n33(str2, (byte) 2);
     }
 
-    public static pz4 b(String str, String str2) {
+    public static rz4 b(String str, String str2) {
         if (str != null) {
             int hashCode = str.hashCode();
             if (hashCode != -1567968963) {
                 if (hashCode != -154594663) {
                     if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
-                        return new wu7(str2);
+                        return new yu7(str2);
                     }
                 } else if (str.equals("GET_INTERRUPTED")) {
-                    return new qz4(str2);
+                    return new sz4(str2);
                 }
             } else if (str.equals("GET_CANCELED_TAG")) {
-                return new mz4(str2);
+                return new oz4(str2);
             }
         }
-        return new oz4(str2, (byte) 2);
+        return new qz4(str2, (byte) 2);
     }
 
     public static void c(ResultReceiver resultReceiver, String str, String str2) {

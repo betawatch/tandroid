@@ -11,11 +11,11 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class c04 extends View {
-    public final ayb E;
-    public smc F;
+    public final cyb E;
+    public vmc F;
     public int G;
     public boolean H;
     public long I;
@@ -34,7 +34,7 @@ public final class c04 extends View {
     public final gn x;
     public final gn y;
 
-    public c04(Context context, ayb aybVar) {
+    public c04(Context context, cyb cybVar) {
         super(context);
         this.a = bm.M(bm.R1() ? 40.0f : 32.0f);
         this.b = new Drawable[11];
@@ -47,18 +47,18 @@ public final class c04 extends View {
         this.y = new gn(125L, this, f73Var);
         this.G = -1;
         this.H = true;
-        this.E = aybVar;
+        this.E = cybVar;
         this.c = getResources().getDrawable(R.drawable.stickers_back_all);
         this.d = getResources().getDrawable(R.drawable.stickers_back_arrow);
         a();
     }
 
     public final void a() {
-        int i = eyb.b5;
-        ayb aybVar = this.E;
-        eyb.A1(eyb.u0(i, aybVar), this.c);
-        eyb.A1(eyb.u0(i, aybVar), this.d);
-        zt2.b.setColorFilter(new PorterDuffColorFilter(eyb.u0(eyb.yf, aybVar), PorterDuff.Mode.SRC_IN));
+        int i = gyb.b5;
+        cyb cybVar = this.E;
+        gyb.A1(gyb.u0(i, cybVar), this.c);
+        gyb.A1(gyb.u0(i, cybVar), this.d);
+        zt2.b.setColorFilter(new PorterDuffColorFilter(gyb.u0(gyb.yf, cybVar), PorterDuff.Mode.SRC_IN));
     }
 
     public String getEmoji() {
@@ -84,7 +84,7 @@ public final class c04 extends View {
         drawable2.draw(canvas);
         if (c04Var.e != null) {
             boolean z2 = c04Var.f;
-            ayb aybVar = c04Var.E;
+            cyb cybVar = c04Var.E;
             int[] iArr = c04Var.n;
             gn gnVar = c04Var.x;
             Paint paint = c04Var.s;
@@ -100,7 +100,7 @@ public final class c04 extends View {
                 int i2 = M3 + i;
                 rectF.set((int) ((f2 * e) + bm.M((e * 4.0f) + 5.0f)), f3, r4 + i, i2);
                 rectF.inset(bm.M(-2.0f), bm.M(-2.0f));
-                paint.setColor(eyb.u0(eyb.c6, aybVar));
+                paint.setColor(gyb.u0(gyb.c6, cybVar));
                 canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
                 for (int i3 = 0; i3 < 6; i3++) {
                     Drawable drawable3 = drawableArr[i3];
@@ -124,7 +124,7 @@ public final class c04 extends View {
                 float max = Math.max(0.0f, Math.min(f, -e2));
                 rectF.set((int) ((i * (e2 + f)) + bm.M((r6 * 4.0f) + (Math.max(0.0f, Math.min(f, r6)) * 3.0f) + 5.0f)), bm.X1(max, ((bm.M(f) + i) * i4) + bm.M(3.0f), (c04Var.getMeasuredHeight() - i) / 2), r6 + i, r9 + i);
                 rectF.inset(bm.M(-2.0f), bm.M(max * (-2.0f)));
-                paint.setColor(eyb.p1(bm.U1(f, 0.5f, max), eyb.u0(eyb.c6, aybVar)));
+                paint.setColor(gyb.p1(bm.U1(f, 0.5f, max), gyb.u0(gyb.c6, cybVar)));
                 canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
                 int i6 = i5;
                 while (i6 < 5) {
@@ -143,7 +143,7 @@ public final class c04 extends View {
             char c = z;
             drawableArr[c].setBounds(bm.M(5.0f), (getMeasuredHeight() - i) / 2, bm.M(5.0f) + i, (getMeasuredHeight() + i) / 2);
             drawableArr[c].draw(canvas);
-            canvas.drawRect(bm.M(8.45f) + i, bm.M(2.0f), qs9.v(8.45f, i, 1), getMeasuredHeight() - bm.M(6.0f), eyb.h0);
+            canvas.drawRect(bm.M(8.45f) + i, bm.M(2.0f), ss9.v(8.45f, i, 1), getMeasuredHeight() - bm.M(6.0f), gyb.h0);
         }
     }
 
@@ -206,9 +206,9 @@ public final class c04 extends View {
         }
         if (iArr2[0] != iArr[0] || iArr2[1] != iArr[1]) {
             bm.Z3(this);
-            smc smcVar = this.F;
-            if (smcVar != null) {
-                smcVar.a(Integer.valueOf(iArr[0]), Integer.valueOf(iArr[1]));
+            vmc vmcVar = this.F;
+            if (vmcVar != null) {
+                vmcVar.a(Integer.valueOf(iArr[0]), Integer.valueOf(iArr[1]));
             }
         }
         invalidate();
@@ -223,7 +223,7 @@ public final class c04 extends View {
         invalidate();
     }
 
-    public void setOnSelectionUpdateListener(smc smcVar) {
-        this.F = smcVar;
+    public void setOnSelectionUpdateListener(vmc vmcVar) {
+        this.F = vmcVar;
     }
 }

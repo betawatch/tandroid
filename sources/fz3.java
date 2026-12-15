@@ -8,7 +8,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class fz3 extends View {
     public lp2 a;
@@ -18,15 +18,15 @@ public final class fz3 extends View {
     public final gz3 e;
     public ImageReceiver f;
     public long h;
-    public final vt5[] n;
+    public final xt5[] n;
     public ImageReceiver r;
     public final e61 s;
     public boolean w;
 
     public fz3(Context context, gz3 gz3Var) {
         super(context);
-        this.c = glc.t0;
-        this.n = new vt5[2];
+        this.c = ilc.t0;
+        this.n = new xt5[2];
         this.s = new e61(this);
         setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
         this.e = gz3Var;
@@ -47,7 +47,7 @@ public final class fz3 extends View {
             this.b = true;
             this.h = document.id;
             int i = b04.y1;
-            qm l = qm.l(this.c, ze6.e(z ? 1 : 16388) ? 3 : 13, document);
+            qm l = qm.l(this.c, bf6.e(z ? 1 : 16388) ? 3 : 13, document);
             this.d = l;
             if (this.w) {
                 l.b(this);
@@ -168,10 +168,10 @@ public final class fz3 extends View {
             this.f.p0(!this.b ? this : this.e);
             TLRPC.PhotoSize x = xf4.x(document.thumbs, 90, false, null, false);
             String str = "video/webm".equals(document.mime_type) ? "80_80_g" : "80_80";
-            if (!ze6.e(1)) {
+            if (!bf6.e(1)) {
                 str = str.concat("_firstframe");
             }
-            this.f.Z(tt5.b(document), str, tt5.c(x, document), "80_80", null, 0L, null, document, 0);
+            this.f.Z(vt5.b(document), str, vt5.c(x, document), "80_80", null, 0L, null, document, 0);
         }
     }
 }

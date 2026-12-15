@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gg2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -29,21 +29,21 @@ public final /* synthetic */ class gg2 implements View.OnClickListener {
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
                 jo joVar = vg2Var.P1;
                 if (p22Var != chatAttachAlertPhotoLayout) {
-                    joVar.setText(ii6.M0(2131745171, null));
+                    joVar.setText(ki6.M0(2131745171, null));
                     b32 b32Var2 = vg2Var.N1;
                     b32Var2.d1(b32Var2.p1);
                     break;
                 } else {
-                    joVar.setText(ii6.M0(2131752097, null));
+                    joVar.setText(ki6.M0(2131752097, null));
                     b32 b32Var3 = vg2Var.N1;
                     if (b32Var3.x1 == null) {
                         p22[] p22VarArr = b32Var3.F1;
                         Context context = b32Var3.getContext();
-                        ayb aybVar = b32Var3.a;
-                        z32 z32Var = new z32(b32Var3, aybVar, context);
+                        cyb cybVar = b32Var3.a;
+                        z32 z32Var = new z32(b32Var3, cybVar, context);
                         z32Var.K = bm.M(80.0f);
                         z32Var.N = (byte) 3;
-                        cv cvVar = new cv(z32Var, context, aybVar, (byte) 7);
+                        cv cvVar = new cv(z32Var, context, cybVar, (byte) 7);
                         z32Var.J = cvVar;
                         uz0 uz0Var = new uz0(z32Var, context);
                         z32Var.M = uz0Var;
@@ -52,8 +52,8 @@ public final /* synthetic */ class gg2 implements View.OnClickListener {
                         cvVar.setItemAnimator(null);
                         cvVar.setLayoutAnimation(null);
                         cvVar.setVerticalScrollBarEnabled(false);
-                        gzb.l(cvVar, 21, eyb.u5, aybVar);
-                        z32Var.addView(cvVar, j3f.c(-1.0f, -1));
+                        izb.l(cvVar, 21, gyb.u5, cybVar);
+                        z32Var.addView(cvVar, l3f.c(-1.0f, -1));
                         z32Var.a(cvVar);
                         cvVar.setOnScrollListener(new y(z32Var, (byte) 18));
                         js0 js0Var = new js0(z32Var, z32Var.K, b2);

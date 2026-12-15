@@ -1,19 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class o2e implements gz7 {
-    public static final o2e a = new o2e();
-
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class o2e {
+    public static final int a(rt rtVar, Object obj, int i) {
+        int i2 = rtVar.c;
+        if (i2 == 0) {
+            return -1;
         }
-        throw null;
+        try {
+            int a = pt3.a(i2, i, rtVar.a);
+            if (a < 0 || gy5.a(obj, rtVar.b[a])) {
+                return a;
+            }
+            int i3 = a + 1;
+            while (i3 < i2 && rtVar.a[i3] == i) {
+                if (gy5.a(obj, rtVar.b[i3])) {
+                    return i3;
+                }
+                i3++;
+            }
+            for (int i4 = a - 1; i4 >= 0 && rtVar.a[i4] == i; i4--) {
+                if (gy5.a(obj, rtVar.b[i4])) {
+                    return i4;
+                }
+            }
+            return ~i3;
+        } catch (IndexOutOfBoundsException unused) {
+            vg.b();
+            return 0;
+        }
     }
 }

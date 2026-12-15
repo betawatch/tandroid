@@ -10,26 +10,26 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class k60 extends m60 {
-    public static final Parcelable.Creator<k60> CREATOR = new jxe((byte) 18);
-    public final iqe a;
-    public final iqe b;
-    public final iqe c;
+    public static final Parcelable.Creator<k60> CREATOR = new lxe((byte) 18);
+    public final kqe a;
+    public final kqe b;
+    public final kqe c;
     public final String[] d;
 
     public k60(byte[] bArr, byte[] bArr2, byte[] bArr3, String[] strArr) {
-        l7f.h(bArr);
-        iqe o = iqe.o(bArr.length, bArr);
-        l7f.h(bArr2);
-        iqe o2 = iqe.o(bArr2.length, bArr2);
-        l7f.h(bArr3);
-        iqe o3 = iqe.o(bArr3.length, bArr3);
+        n7f.h(bArr);
+        kqe o = kqe.o(bArr.length, bArr);
+        n7f.h(bArr2);
+        kqe o2 = kqe.o(bArr2.length, bArr2);
+        n7f.h(bArr3);
+        kqe o3 = kqe.o(bArr3.length, bArr3);
         this.a = o;
         this.b = o2;
         this.c = o3;
-        l7f.h(strArr);
+        n7f.h(strArr);
         this.d = strArr;
     }
 
@@ -38,14 +38,16 @@ public final class k60 extends m60 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final JSONObject b() {
-        kve kveVar;
+        long j;
+        long j2;
+        mve mveVar;
         byte[] bArr;
         String[] strArr = this.d;
-        iqe iqeVar = this.c;
+        kqe kqeVar = this.c;
         try {
             JSONObject jSONObject = new JSONObject();
-            jSONObject.put("clientDataJSON", u3e.b(this.b.p()));
-            jSONObject.put("attestationObject", u3e.b(iqeVar.p()));
+            jSONObject.put("clientDataJSON", w3e.b(this.b.p()));
+            jSONObject.put("attestationObject", w3e.b(kqeVar.p()));
             JSONArray jSONArray = new JSONArray();
             for (int i = 0; i < strArr.length; i++) {
                 if (strArr[i].equals("cable")) {
@@ -58,18 +60,18 @@ public final class k60 extends m60 {
                 jSONObject.put("transports", jSONArray);
                 try {
                     try {
-                        kve kveVar2 = (kve) ((vue) kve.d(iqeVar.p()).b(vue.class)).b.get(new zue("authData"));
-                        if (kveVar2 == null) {
+                        mve mveVar2 = (mve) ((xue) mve.d(kqeVar.p()).b(xue.class)).b.get(new bve("authData"));
+                        if (mveVar2 == null) {
                             try {
                                 throw new IllegalArgumentException("attestation object missing authData");
-                            } catch (ave e) {
+                            } catch (cve e) {
                                 e = e;
                                 throw new IllegalArgumentException("authData value has wrong type", e);
                             }
                         }
-                        iqe iqeVar2 = ((vte) kveVar2.b(vte.class)).a;
-                        byte[] bArr2 = iqeVar2.b;
-                        ByteBuffer asReadOnlyBuffer = ByteBuffer.wrap(bArr2, 0, iqeVar2.k()).asReadOnlyBuffer();
+                        kqe kqeVar2 = ((xte) mveVar2.b(xte.class)).a;
+                        byte[] bArr2 = kqeVar2.b;
+                        ByteBuffer asReadOnlyBuffer = ByteBuffer.wrap(bArr2, 0, kqeVar2.k()).asReadOnlyBuffer();
                         try {
                             asReadOnlyBuffer.position(asReadOnlyBuffer.position() + 32);
                             if ((asReadOnlyBuffer.get() & 64) == 0) {
@@ -86,119 +88,119 @@ public final class k60 extends m60 {
                             try {
                                 try {
                                     int position = asReadOnlyBuffer.position();
-                                    int n = iqe.n(position, bArr2.length, iqeVar2.k());
-                                    zve zveVar = new zve((n == 0 ? iqe.c : new rpe(bArr2, position, n)).m());
+                                    int n = kqe.n(position, bArr2.length, kqeVar2.k());
+                                    bwe bweVar = new bwe((n == 0 ? kqe.c : new tpe(bArr2, position, n)).m());
                                     try {
-                                        kve a = uif.a(zveVar);
+                                        mve a = wif.a(bweVar);
                                         try {
-                                            zveVar.close();
+                                            bweVar.close();
                                         } catch (IOException unused) {
                                         }
-                                        hzd hzdVar = ((vue) a.b(vue.class)).b;
-                                        kve kveVar3 = (kve) hzdVar.get(new mue(3L));
-                                        kve kveVar4 = (kve) hzdVar.get(new mue(1L));
-                                        if (kveVar3 == null || kveVar4 == null) {
+                                        jzd jzdVar = ((xue) a.b(xue.class)).b;
+                                        mve mveVar3 = (mve) jzdVar.get(new oue(3L));
+                                        mve mveVar4 = (mve) jzdVar.get(new oue(1L));
+                                        if (mveVar3 == null || mveVar4 == null) {
                                             throw new IllegalArgumentException("COSE key missing required fields");
                                         }
                                         try {
-                                            long j = ((mue) kveVar3.b(mue.class)).a;
-                                            long j2 = ((mue) kveVar4.b(mue.class)).a;
-                                            try {
-                                                if (j2 != 1) {
-                                                    if (j2 != 2) {
-                                                        bArr = null;
-                                                        jSONObject.put("authenticatorData", u3e.b(iqeVar2.p()));
-                                                        jSONObject.put("publicKeyAlgorithm", j);
-                                                        if (bArr != null) {
-                                                            jSONObject.put("publicKey", Base64.encodeToString(bArr, 11));
-                                                        }
-                                                        return jSONObject;
+                                            j = ((oue) mveVar3.b(oue.class)).a;
+                                            j2 = ((oue) mveVar4.b(oue.class)).a;
+                                        } catch (cve e3) {
+                                            e = e3;
+                                        }
+                                        try {
+                                            if (j2 != 1) {
+                                                if (j2 != 2) {
+                                                    bArr = null;
+                                                    jSONObject.put("authenticatorData", w3e.b(kqeVar2.p()));
+                                                    jSONObject.put("publicKeyAlgorithm", j);
+                                                    if (bArr != null) {
+                                                        jSONObject.put("publicKey", Base64.encodeToString(bArr, 11));
                                                     }
-                                                    j2 = 2;
+                                                    return jSONObject;
                                                 }
-                                                if (kveVar == null) {
+                                                j2 = 2;
+                                            }
+                                            if (mveVar == null) {
+                                                throw new IllegalArgumentException("COSE key missing required fields");
+                                            }
+                                            long j3 = ((oue) mveVar.b(oue.class)).a;
+                                            if (j2 == 2 && j3 == 1) {
+                                                mve mveVar5 = (mve) jzdVar.get(new oue(-2L));
+                                                mve mveVar6 = (mve) jzdVar.get(new oue(-3L));
+                                                if (mveVar5 == null || mveVar6 == null) {
                                                     throw new IllegalArgumentException("COSE key missing required fields");
                                                 }
-                                                long j3 = ((mue) kveVar.b(mue.class)).a;
-                                                if (j2 == 2 && j3 == 1) {
-                                                    kve kveVar5 = (kve) hzdVar.get(new mue(-2L));
-                                                    kve kveVar6 = (kve) hzdVar.get(new mue(-3L));
-                                                    if (kveVar5 == null || kveVar6 == null) {
-                                                        throw new IllegalArgumentException("COSE key missing required fields");
-                                                    }
-                                                    iqe iqeVar3 = ((vte) kveVar5.b(vte.class)).a;
-                                                    iqe iqeVar4 = ((vte) kveVar6.b(vte.class)).a;
-                                                    if (iqeVar3.b.length != 32 || iqeVar4.b.length != 32) {
-                                                        throw new IllegalArgumentException("COSE coordinates are the wrong size");
-                                                    }
-                                                    bArr = gif.a(Base64.decode("MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE", 0), iqeVar3.p(), iqeVar4.p());
-                                                } else if (j2 == 1 && j3 == 6) {
-                                                    kve kveVar7 = (kve) hzdVar.get(new mue(-2L));
-                                                    if (kveVar7 == null) {
-                                                        throw new IllegalArgumentException("COSE key missing required fields");
-                                                    }
-                                                    iqe iqeVar5 = ((vte) kveVar7.b(vte.class)).a;
-                                                    if (iqeVar5.b.length != 32) {
-                                                        throw new IllegalArgumentException("COSE coordinates are the wrong size");
-                                                    }
-                                                    bArr = gif.a(Base64.decode("MCowBQYDK2VwAyEA", 0), iqeVar5.p());
-                                                } else {
-                                                    bArr = null;
+                                                kqe kqeVar3 = ((xte) mveVar5.b(xte.class)).a;
+                                                kqe kqeVar4 = ((xte) mveVar6.b(xte.class)).a;
+                                                if (kqeVar3.b.length != 32 || kqeVar4.b.length != 32) {
+                                                    throw new IllegalArgumentException("COSE coordinates are the wrong size");
                                                 }
-                                                jSONObject.put("authenticatorData", u3e.b(iqeVar2.p()));
-                                                jSONObject.put("publicKeyAlgorithm", j);
-                                                if (bArr != null) {
+                                                bArr = iif.a(Base64.decode("MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE", 0), kqeVar3.p(), kqeVar4.p());
+                                            } else if (j2 == 1 && j3 == 6) {
+                                                mve mveVar7 = (mve) jzdVar.get(new oue(-2L));
+                                                if (mveVar7 == null) {
+                                                    throw new IllegalArgumentException("COSE key missing required fields");
                                                 }
-                                                return jSONObject;
-                                            } catch (ave e3) {
-                                                e = e3;
-                                                throw new IllegalArgumentException("COSE key ill-formed", e);
+                                                kqe kqeVar5 = ((xte) mveVar7.b(xte.class)).a;
+                                                if (kqeVar5.b.length != 32) {
+                                                    throw new IllegalArgumentException("COSE coordinates are the wrong size");
+                                                }
+                                                bArr = iif.a(Base64.decode("MCowBQYDK2VwAyEA", 0), kqeVar5.p());
+                                            } else {
+                                                bArr = null;
                                             }
-                                            kveVar = (kve) hzdVar.get(new mue(-1L));
-                                        } catch (ave e4) {
+                                            jSONObject.put("authenticatorData", w3e.b(kqeVar2.p()));
+                                            jSONObject.put("publicKeyAlgorithm", j);
+                                            if (bArr != null) {
+                                            }
+                                            return jSONObject;
+                                        } catch (cve e4) {
                                             e = e4;
+                                            throw new IllegalArgumentException("COSE key ill-formed", e);
                                         }
+                                        mveVar = (mve) jzdVar.get(new oue(-1L));
                                     } catch (Throwable th) {
                                         try {
                                             try {
-                                                zveVar.close();
-                                            } catch (ave e5) {
+                                                bweVar.close();
+                                            } catch (IOException unused2) {
+                                            }
+                                            try {
+                                                throw th;
+                                            } catch (jue e5) {
                                                 e = e5;
                                                 throw new IllegalArgumentException("failed to parse COSE key", e);
                                             }
-                                        } catch (IOException unused2) {
-                                        }
-                                        try {
-                                            throw th;
-                                        } catch (hue e6) {
+                                        } catch (cve e6) {
                                             e = e6;
                                             throw new IllegalArgumentException("failed to parse COSE key", e);
                                         }
                                     }
-                                } catch (hue e7) {
+                                } catch (jue e7) {
                                     e = e7;
                                     throw new IllegalArgumentException("failed to parse COSE key", e);
                                 }
-                            } catch (ave e8) {
+                            } catch (cve e8) {
                                 e = e8;
                                 throw new IllegalArgumentException("failed to parse COSE key", e);
                             }
                         } catch (IllegalArgumentException e9) {
                             e = e9;
                         }
-                    } catch (ave e10) {
+                    } catch (cve e10) {
                         e = e10;
                     }
-                } catch (ave e11) {
+                } catch (cve e11) {
                     e = e11;
                     throw new IllegalArgumentException("failed to parse attestation object", e);
-                } catch (hue e12) {
+                } catch (jue e12) {
                     e = e12;
                     throw new IllegalArgumentException("failed to parse attestation object", e);
                 }
             } catch (JSONException e13) {
                 e = e13;
-                pfc.h("Error encoding AuthenticatorAttestationResponse to JSON object", e);
+                rfc.h("Error encoding AuthenticatorAttestationResponse to JSON object", e);
                 return null;
             }
         } catch (JSONException e14) {
@@ -211,7 +213,7 @@ public final class k60 extends m60 {
             return false;
         }
         k60 k60Var = (k60) obj;
-        return j6f.a(this.a, k60Var.a) && j6f.a(this.b, k60Var.b) && j6f.a(this.c, k60Var.c);
+        return l6f.a(this.a, k60Var.a) && l6f.a(this.b, k60Var.b) && l6f.a(this.c, k60Var.c);
     }
 
     public final int hashCode() {
@@ -219,25 +221,25 @@ public final class k60 extends m60 {
     }
 
     public final String toString() {
-        cn9 cn9Var = new cn9(getClass().getSimpleName(), (byte) 28);
-        nme nmeVar = ene.d;
+        en9 en9Var = new en9(getClass().getSimpleName(), (byte) 28);
+        pme pmeVar = gne.d;
         byte[] p = this.a.p();
-        cn9Var.B(nmeVar.c(p.length, p), "keyHandle");
+        en9Var.B(pmeVar.c(p.length, p), "keyHandle");
         byte[] p2 = this.b.p();
-        cn9Var.B(nmeVar.c(p2.length, p2), "clientDataJSON");
+        en9Var.B(pmeVar.c(p2.length, p2), "clientDataJSON");
         byte[] p3 = this.c.p();
-        cn9Var.B(nmeVar.c(p3.length, p3), "attestationObject");
-        cn9Var.B(Arrays.toString(this.d), "transports");
-        return cn9Var.toString();
+        en9Var.B(pmeVar.c(p3.length, p3), "attestationObject");
+        en9Var.B(Arrays.toString(this.d), "transports");
+        return en9Var.toString();
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.c(parcel, 2, this.a.p());
-        o9f.c(parcel, 3, this.b.p());
-        o9f.c(parcel, 4, this.c.p());
-        o9f.m(parcel, 5, this.d);
-        o9f.s(parcel, r);
+        int r = q9f.r(parcel, 20293);
+        q9f.c(parcel, 2, this.a.p());
+        q9f.c(parcel, 3, this.b.p());
+        q9f.c(parcel, 4, this.c.p());
+        q9f.m(parcel, 5, this.d);
+        q9f.s(parcel, r);
     }
 }

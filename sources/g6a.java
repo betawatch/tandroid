@@ -1,11 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public interface g6a {
-    void finish();
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class g6a extends ve3 {
+    public final /* synthetic */ vl3 F;
 
-    void h(float f);
+    public g6a(vl3 vl3Var) {
+        this.F = vl3Var;
+    }
 
-    void w(ki3 ki3Var);
+    @Override // ve3
+    public final void P(hh9 hh9Var) {
+        this.F.invalidate();
+    }
 }

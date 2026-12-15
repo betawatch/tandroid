@@ -1,47 +1,42 @@
 // default package
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class y8a extends yp {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ naa d;
+public final /* synthetic */ class y8a implements cnc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LinkedHashSet b;
+    public final /* synthetic */ Runnable c;
 
-    public /* synthetic */ y8a(naa naaVar, byte b) {
-        this.c = b;
-        this.d = naaVar;
+    public /* synthetic */ y8a(LinkedHashSet linkedHashSet, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = linkedHashSet;
+        this.c = runnable;
     }
 
-    @Override // yp
-    public final int i(int i) {
-        int i2;
-        byte b = this.c;
-        naa naaVar = this.d;
+    @Override // cnc
+    public final void a(Object obj) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        LinkedHashSet linkedHashSet = this.b;
         switch (b) {
             case 0:
-                return (naaVar.x0.indexOfKey(i) >= 0 || naaVar.A0.indexOfKey(i) >= 0 || i == naaVar.f || i == naaVar.E || i == naaVar.n || i == naaVar.h || i == naaVar.w || i == naaVar.a || i == naaVar.y) ? naaVar.s0.J : ((i < naaVar.F || i >= naaVar.G) && !naaVar.R) ? 5 : 8;
+                ArrayList arrayList = (ArrayList) obj;
+                if (arrayList != null) {
+                    linkedHashSet.addAll(arrayList);
+                }
+                runnable.run();
+                break;
             default:
-                w9a w9aVar = naaVar.r0;
-                int d = w9aVar.d(i);
-                if (d == 6) {
-                    return naaVar.s0.J;
+                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
+                if (tL_emojiList != null) {
+                    linkedHashSet.addAll(tL_emojiList.document_id);
                 }
-                if (d == 5) {
-                    return 8;
-                }
-                naa naaVar2 = w9aVar.s;
-                if (naaVar2.a0 == 14) {
-                    ArrayList arrayList = naaVar2.D1;
-                    if (arrayList != null && i >= (i2 = w9aVar.c) && i - i2 < arrayList.size()) {
-                        return 8;
-                    }
-                } else {
-                    if (i > w9aVar.c && (i - r0) - 1 < naaVar2.E1.size()) {
-                        return 8;
-                    }
-                }
-                return 5;
+                runnable.run();
+                break;
         }
     }
 }

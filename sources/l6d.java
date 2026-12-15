@@ -1,139 +1,48 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class l6d implements ov7 {
-    public static final ur3 e = new ur3("wallpaperMaskQueue", true);
-    public static final l6d[] f = new l6d[32];
-    public final int a;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final HashMap d = new HashMap();
+public final /* synthetic */ class l6d implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ n6d b;
+    public final /* synthetic */ m6d c;
+    public final /* synthetic */ b6d d;
 
-    public l6d(int i) {
-        this.a = i;
+    public /* synthetic */ l6d(n6d n6dVar, b6d b6dVar, m6d m6dVar) {
+        this.b = n6dVar;
+        this.d = b6dVar;
+        this.c = m6dVar;
     }
 
-    public static String b(TLRPC.WallPaper wallPaper) {
-        if (!TextUtils.isEmpty(wallPaper.slug)) {
-            return wallPaper.slug;
-        }
-        return "id" + wallPaper.id;
-    }
-
-    public final void a(k6d k6dVar, z5d z5dVar) {
-        zo5 zo5Var = k6dVar.a;
-        ArrayList arrayList = k6dVar.d;
-        String a = zo5Var.a();
-        HashMap hashMap = this.d;
-        if (z5dVar == null) {
-            hashMap.put(a, Long.valueOf(SystemClock.elapsedRealtime()));
-        } else {
-            hashMap.remove(a);
-        }
-        this.b.remove(a);
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            ((zmc) arrayList.get(i)).a(z5dVar);
-        }
-    }
-
-    public final void c(k6d k6dVar) {
-        int i = this.a;
-        xf4.H(i);
-        File L = xf4.L(k6dVar.e, null, true, true);
-        if (L.exists()) {
-            e.postRunnable(new d0d(this, k6dVar, L, (byte) 10));
-            return;
-        }
-        String s = xf4.s(null, k6dVar.e);
-        HashMap hashMap = this.c;
-        if (hashMap.isEmpty()) {
-            sv7.f(i).a(this, sv7.a2);
-            sv7.f(i).a(this, sv7.b2);
-        }
-        hashMap.put(s, k6dVar);
-        xf4 H = xf4.H(i);
-        tt5 b = tt5.b(k6dVar.e);
-        Object obj = k6dVar.f;
-        if (obj == null) {
-            obj = "wallpaper";
-        }
-        H.X(b, obj, null, 1, 1);
-    }
-
-    public final void d(String str, boolean z, TLRPC.Document document, Object obj, zmc zmcVar) {
-        zo5 c = zo5.c(str);
-        String a = c.a();
-        Long l = (Long) this.d.get(a);
-        if (l != null && SystemClock.elapsedRealtime() - l.longValue() < 60000) {
-            zmcVar.a(null);
-            return;
-        }
-        HashMap hashMap = this.b;
-        k6d k6dVar = (k6d) hashMap.get(a);
-        if (k6dVar != null) {
-            k6dVar.d.add(zmcVar);
-            return;
-        }
-        k6d k6dVar2 = new k6d(c, str);
-        k6dVar2.c = z ? str : null;
-        k6dVar2.e = document;
-        k6dVar2.f = obj;
-        k6dVar2.d.add(zmcVar);
-        hashMap.put(a, k6dVar2);
-        e.postRunnable(new xzc(this, str, c, k6dVar2, (byte) 6));
-    }
-
-    @Override // ov7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = sv7.b2;
-        int i4 = sv7.a2;
-        if (i == i4 || i == i3) {
-            String str = (String) objArr[0];
-            HashMap hashMap = this.c;
-            k6d k6dVar = (k6d) hashMap.remove(str);
-            if (k6dVar == null) {
-                return;
-            }
-            if (hashMap.isEmpty()) {
-                sv7.f(i2).n(this, i4);
-                sv7.f(i2).n(this, i3);
-            }
-            if (i != i4) {
-                e(k6dVar);
-                return;
-            }
-            xf4.H(i2);
-            e.postRunnable(new d0d(this, k6dVar, xf4.L(k6dVar.e, null, true, true), (byte) 10));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        b6d b6dVar = this.d;
+        m6d m6dVar = this.c;
+        n6d n6dVar = this.b;
+        switch (b) {
+            case 0:
+                if (b6dVar == null) {
+                    if (m6dVar.e == null) {
+                        n6dVar.e(m6dVar);
+                        break;
+                    } else {
+                        n6dVar.c(m6dVar);
+                        break;
+                    }
+                } else {
+                    n6dVar.a(m6dVar, b6dVar);
+                    break;
+                }
+            default:
+                n6dVar.a(m6dVar, b6dVar);
+                break;
         }
     }
 
-    public final void e(k6d k6dVar) {
-        boolean z = k6dVar.g;
-        String str = k6dVar.b;
-        if (!z && str.equals(k6dVar.c)) {
-            long j = a.b.getSharedPreferences(ConnectionsManager.getInstance(this.a).isTestBackend() ? "wallpaper_patterns_test" : "wallpaper_patterns", 0).getLong("rejected_".concat(str), 0L);
-            if (j == 0 || Math.abs(System.currentTimeMillis() - j) >= 86400000) {
-                k6dVar.g = true;
-                TL_account.getWallPaper getwallpaper = new TL_account.getWallPaper();
-                TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
-                tL_inputWallPaperSlug.slug = str;
-                getwallpaper.wallpaper = tL_inputWallPaperSlug;
-                ConnectionsManager.getInstance(this.a).sendRequest(getwallpaper, new u2b(this, k6dVar, (byte) 26));
-                return;
-            }
-        }
-        a(k6dVar, null);
+    public /* synthetic */ l6d(n6d n6dVar, m6d m6dVar, b6d b6dVar) {
+        this.b = n6dVar;
+        this.c = m6dVar;
+        this.d = b6dVar;
     }
 }

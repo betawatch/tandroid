@@ -1,91 +1,45 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import android.os.Build;
-import java.nio.ByteBuffer;
-import java.nio.IntBuffer;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import android.widget.ViewSwitcher;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class exb {
-    public final Bitmap a;
-    public int b;
-
-    public exb(Bitmap bitmap) {
-        this.a = bitmap;
-    }
-
-    public static int b(iwa iwaVar) {
-        int i = (int) iwaVar.a;
-        int i2 = (int) iwaVar.b;
-        int[] iArr = new int[1];
-        GLES20.glGenTextures(1, iArr, 0);
-        int i3 = iArr[0];
-        GLES20.glBindTexture(3553, i3);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        GLES20.glTexImage2D(3553, 0, 6408, i, i2, 0, 6408, 5121, null);
-        return i3;
-    }
-
-    public final void a(boolean z) {
-        Bitmap bitmap;
-        int i = this.b;
-        if (i != 0) {
-            GLES20.glDeleteTextures(1, new int[]{i}, 0);
-            this.b = 0;
-            if (!z || (bitmap = this.a) == null || bitmap.isRecycled()) {
-                return;
+public class exb extends ViewSwitcher {
+    public final void a(CharSequence charSequence, boolean z, boolean z2) {
+        if (z2 || !TextUtils.equals(charSequence, getCurrentView().getText())) {
+            if (!z) {
+                getCurrentView().setText(charSequence);
+            } else {
+                getNextView().setText(charSequence);
+                showNext();
             }
-            bitmap.recycle();
         }
     }
 
-    public final int c() {
-        int i = this.b;
-        if (i != 0) {
-            return i;
+    @Override // android.widget.ViewSwitcher, android.widget.ViewAnimator, android.view.ViewGroup
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        if (view instanceof TextView) {
+            super.addView(view, i, layoutParams);
+        } else {
+            ld8.h();
         }
-        Bitmap bitmap = this.a;
-        if (bitmap == null || bitmap.isRecycled()) {
-            return 0;
-        }
-        int[] iArr = new int[1];
-        GLES20.glGenTextures(1, iArr, 0);
-        int i2 = iArr[0];
-        this.b = i2;
-        GLES20.glBindTexture(3553, i2);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        try {
-            GLUtils.texImage2D(3553, 0, 6408, this.a, 5121, 0);
-        } catch (Exception e) {
-            cg4.g(e, true);
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            int i3 = width * height;
-            int[] iArr2 = new int[i3];
-            this.a.getPixels(iArr2, 0, width, 0, 0, width, height);
-            for (int i4 = 0; i4 < i3; i4++) {
-                int i5 = iArr2[i4];
-                iArr2[i4] = (i5 & (-16711936)) | ((i5 & sv7.d4) << 16) | ((i5 >> 16) & sv7.d4);
-            }
-            GLES20.glTexImage2D(3553, 0, 6408, width, height, 0, 6408, 5121, IntBuffer.wrap(iArr2));
-        }
-        if (!bitmap.isRecycled() && Build.VERSION.SDK_INT <= 28) {
-            int pixel = bitmap.getPixel(0, 0);
-            int i6 = ((-16711936) & pixel) | ((pixel & sv7.d4) << 16) | ((pixel >> 16) & sv7.d4);
-            ByteBuffer allocateDirect = ByteBuffer.allocateDirect(4);
-            allocateDirect.putInt(i6).position(0);
-            GLES20.glTexSubImage2D(3553, 0, 0, 0, 1, 1, 6408, 5121, allocateDirect);
-        }
-        wdf.a();
-        return this.b;
+    }
+
+    @Override // android.widget.ViewAnimator
+    public TextView getCurrentView() {
+        return (TextView) super.getCurrentView();
+    }
+
+    @Override // android.widget.ViewSwitcher
+    public TextView getNextView() {
+        return (TextView) super.getNextView();
+    }
+
+    public void setText(CharSequence charSequence) {
+        a(charSequence, true, false);
     }
 }

@@ -11,9 +11,9 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ei implements vd, m79, lj0 {
+public final /* synthetic */ class ei implements vd, o79, lj0 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -36,7 +36,7 @@ public final /* synthetic */ class ei implements vd, m79, lj0 {
     
         continue;
      */
-    @Override // m79
+    @Override // o79
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -51,12 +51,12 @@ public final /* synthetic */ class ei implements vd, m79, lj0 {
             StringBuilder sb = new StringBuilder("BillingController.launchBillingFlow, checked consumables: ");
             sb.append(qj0Var.a);
             sb.append(" ");
-            qs9.r(qj0Var.c, sb);
+            ss9.r(qj0Var.c, sb);
             mj0Var.l(activity, k5Var, inputStorePaymentPurpose, list2, oj0Var, false);
             return;
         }
         cg4.b("BillingController.launchBillingFlow, checked consumables: OK");
-        ag7 ag7Var = new ag7((Object) mj0Var, (Object) activity, (Object) k5Var, (Object) inputStorePaymentPurpose, (Object) list2, (Object) oj0Var, (byte) 2);
+        cg7 cg7Var = new cg7((Object) mj0Var, (Object) activity, (Object) k5Var, (Object) inputStorePaymentPurpose, (Object) list2, (Object) oj0Var, (byte) 2);
         AtomicInteger atomicInteger = new AtomicInteger(0);
         ArrayList arrayList = new ArrayList();
         Iterator it = list.iterator();
@@ -73,12 +73,12 @@ public final /* synthetic */ class ei implements vd, m79, lj0 {
                             ej0 ej0Var = mj0Var.d;
                             String b = purchase.b();
                             if (b == null) {
-                                hi6.j("Purchase token must be set");
+                                ji6.j("Purchase token must be set");
                                 return;
                             } else {
                                 cw2 cw2Var = new cw2();
                                 cw2Var.a = b;
-                                ej0Var.a(cw2Var, new rh(purchase, arrayList, str, atomicInteger, ag7Var));
+                                ej0Var.a(cw2Var, new rh(purchase, arrayList, str, atomicInteger, cg7Var));
                             }
                         }
                     }
@@ -87,11 +87,11 @@ public final /* synthetic */ class ei implements vd, m79, lj0 {
                 atomicInteger.incrementAndGet();
                 h1 a = qj0.a();
                 a.a = 0;
-                mj0Var.m(a.a(), Collections.singletonList(purchase), new jy6((Object) arrayList, (Object) atomicInteger, (Object) ag7Var, (byte) 16));
+                mj0Var.m(a.a(), Collections.singletonList(purchase), new ly6((Object) arrayList, (Object) atomicInteger, (Object) cg7Var, (byte) 16));
             }
         }
         if (atomicInteger.get() == 0) {
-            ag7Var.run();
+            cg7Var.run();
         }
     }
 
@@ -107,7 +107,7 @@ public final /* synthetic */ class ei implements vd, m79, lj0 {
         switch (b) {
             case 2:
                 TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode = (TLRPC.TL_inputStorePaymentPremiumGiftCode) obj6;
-                tL_inputStorePaymentPremiumGiftCode.currency = ((sx8) list.get(0)).a().c;
+                tL_inputStorePaymentPremiumGiftCode.currency = ((ux8) list.get(0)).a().c;
                 tL_inputStorePaymentPremiumGiftCode.amount = (long) (Math.pow(10.0d, mj0.h().g(((TLRPC.TL_premiumGiftCodeOption) obj5).currency)) * (r0.b / 1000000.0d));
                 TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore = new TLRPC.TL_payments_canPurchaseStore();
                 tL_payments_canPurchaseStore.purpose = tL_inputStorePaymentPremiumGiftCode;
@@ -115,7 +115,7 @@ public final /* synthetic */ class ei implements vd, m79, lj0 {
                 break;
             default:
                 TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway = (TLRPC.TL_inputStorePaymentPremiumGiveaway) obj6;
-                tL_inputStorePaymentPremiumGiveaway.currency = ((sx8) list.get(0)).a().c;
+                tL_inputStorePaymentPremiumGiveaway.currency = ((ux8) list.get(0)).a().c;
                 tL_inputStorePaymentPremiumGiveaway.amount = (long) (Math.pow(10.0d, mj0.h().g(((TLRPC.TL_premiumGiftCodeOption) obj5).currency)) * (r0.b / 1000000.0d));
                 TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore2 = new TLRPC.TL_payments_canPurchaseStore();
                 tL_payments_canPurchaseStore2.purpose = tL_inputStorePaymentPremiumGiveaway;
@@ -140,17 +140,17 @@ public final /* synthetic */ class ei implements vd, m79, lj0 {
                 k5 k5Var = (k5) obj5;
                 gw1 gw1Var = (gw1) obj4;
                 TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                bb7 bb7Var = (bb7) obj2;
+                db7 db7Var = (db7) obj2;
                 dj2[] dj2VarArr = (dj2[]) obj;
                 if (user != null) {
-                    am7 a0 = am7.a0(k5Var.a);
-                    a0.a.b(new fk7(a0, gw1Var.a(), user.id, (byte) 3));
+                    cm7 a0 = cm7.a0(k5Var.a);
+                    a0.a.b(new hk7(a0, gw1Var.a(), user.id, (byte) 3));
                 } else {
-                    am7 a02 = am7.a0(k5Var.a);
-                    a02.a.b(new fk7(a02, gw1Var.a(), -chat.id, (byte) 3));
+                    cm7 a02 = cm7.a0(k5Var.a);
+                    a02.a.b(new hk7(a02, gw1Var.a(), -chat.id, (byte) 3));
                 }
                 TLRPC.TL_contacts_blockFromReplies tL_contacts_blockFromReplies = new TLRPC.TL_contacts_blockFromReplies();
-                tL_contacts_blockFromReplies.msg_id = bb7Var.f1();
+                tL_contacts_blockFromReplies.msg_id = db7Var.f1();
                 tL_contacts_blockFromReplies.delete_message = true;
                 tL_contacts_blockFromReplies.delete_history = true;
                 if (dj2VarArr[0].b()) {
@@ -166,13 +166,13 @@ public final /* synthetic */ class ei implements vd, m79, lj0 {
                 ConnectionsManager.getInstance(k5Var.a).sendRequest(tL_contacts_blockFromReplies, new tf(k5Var, b2));
                 break;
             default:
-                d98 d98Var = (d98) obj6;
-                s98 s98Var = d98Var.a;
-                s98Var.Z[0].setText((String) obj5);
-                s98Var.Z[1].setText((String) obj4);
-                s98Var.Z[2].setText((String) obj3);
-                s98Var.R1(true, true);
-                d98Var.c((j38) obj2, (yt4) obj);
+                f98 f98Var = (f98) obj6;
+                u98 u98Var = f98Var.a;
+                u98Var.Z[0].setText((String) obj5);
+                u98Var.Z[1].setText((String) obj4);
+                u98Var.Z[2].setText((String) obj3);
+                u98Var.R1(true, true);
+                f98Var.c((j28) obj2, (yt4) obj);
                 break;
         }
     }
@@ -187,13 +187,13 @@ public final /* synthetic */ class ei implements vd, m79, lj0 {
         this.h = obj6;
     }
 
-    public /* synthetic */ ei(TLRPC.User user, k5 k5Var, gw1 gw1Var, TLRPC.Chat chat, bb7 bb7Var, dj2[] dj2VarArr, ayb aybVar) {
+    public /* synthetic */ ei(TLRPC.User user, k5 k5Var, gw1 gw1Var, TLRPC.Chat chat, db7 db7Var, dj2[] dj2VarArr, cyb cybVar) {
         this.a = (byte) 0;
         this.c = user;
         this.b = k5Var;
         this.d = gw1Var;
         this.e = chat;
-        this.f = bb7Var;
+        this.f = db7Var;
         this.h = dj2VarArr;
     }
 }

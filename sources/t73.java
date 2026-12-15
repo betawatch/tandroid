@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class t73 implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,13 +20,13 @@ public final /* synthetic */ class t73 implements Runnable {
                 z73Var.a.invalidate();
                 break;
             default:
-                n7a n7aVar = z73Var.c;
-                if (n7aVar.getParent() != null) {
+                p7a p7aVar = z73Var.c;
+                if (p7aVar.getParent() != null) {
                     if (z73Var.d) {
-                        bm.E2(n7aVar);
+                        bm.E2(p7aVar);
                     } else {
                         try {
-                            z73Var.b.removeView(n7aVar);
+                            z73Var.b.removeView(p7aVar);
                         } catch (Exception unused) {
                         }
                     }

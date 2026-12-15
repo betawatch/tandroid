@@ -28,7 +28,7 @@ import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class hq4 {
     public final Rect A = new Rect();
@@ -54,7 +54,7 @@ public final class hq4 {
     public final int d;
     public final int e;
     public final RelativeLayout f;
-    public final syb g;
+    public final uyb g;
     public final fq4 h;
     public final FrameLayout i;
     public final View j;
@@ -88,7 +88,7 @@ public final class hq4 {
         this.P = -4;
         this.b = view;
         this.a = context;
-        ayb aybVar = jq4Var.n;
+        cyb cybVar = jq4Var.n;
         int i3 = jq4Var.i;
         RelativeLayout relativeLayout = new RelativeLayout(context);
         ViewGroup.MarginLayoutParams marginLayoutParams = new ViewGroup.MarginLayoutParams(-2, -2);
@@ -104,7 +104,7 @@ public final class hq4 {
         tm0 tm0Var = jq4Var.o;
         if (tm0Var != null) {
             rm0 c = tm0Var.c(relativeLayout, null, true);
-            xm0 xm0Var = new xm0(aybVar);
+            xm0 xm0Var = new xm0(cybVar);
             f = 1.0f;
             f2 = 12.0f;
             xm0Var.e = new g10((byte) 18);
@@ -125,12 +125,12 @@ public final class hq4 {
             float M2 = bm.M(12.0f);
             gradientDrawable.setCornerRadii(new float[]{M2, M2, M2, M2, M2, M2, M2, M2});
             if (i3 == 0) {
-                i = eyb.b5;
+                i = gyb.b5;
             } else {
                 if (i3 == 2) {
                     gradientDrawable.setColor(-115203550);
                 } else if (i3 == 1) {
-                    i = eyb.X5;
+                    i = gyb.X5;
                 }
                 i = -1;
             }
@@ -139,7 +139,7 @@ public final class hq4 {
             }
             relativeLayout.setBackground(gradientDrawable);
             if (i >= 0) {
-                gzb.x(relativeLayout, gradientDrawable, i, aybVar, PorterDuff.Mode.SRC_IN);
+                izb.x(relativeLayout, gradientDrawable, i, cybVar, PorterDuff.Mode.SRC_IN);
             }
         }
         relativeLayout.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
@@ -189,39 +189,39 @@ public final class hq4 {
         View view2 = new View(context);
         this.j = view2;
         if (i3 == 0) {
-            int i4 = eyb.d5;
-            int u02 = eyb.u0(i4, aybVar);
-            int i5 = eyb.c6;
+            int i4 = gyb.d5;
+            int u02 = gyb.u0(i4, cybVar);
+            int i5 = gyb.c6;
             i2 = M3;
-            xv9 c0 = eyb.c0(eyb.u0(i5, aybVar), 1, -1);
-            czb M4 = gzb.M(i5);
+            zv9 c0 = gyb.c0(gyb.u0(i5, cybVar), 1, -1);
+            ezb M4 = izb.M(i5);
             cq4Var.setBackground(c0);
-            gzb.j(cq4Var, c0, null, M4, aybVar);
-            xv9 c02 = eyb.c0(eyb.u0(i5, aybVar), 2, -1);
-            czb M5 = gzb.M(i5);
+            izb.j(cq4Var, c0, null, M4, cybVar);
+            zv9 c02 = gyb.c0(gyb.u0(i5, cybVar), 2, -1);
+            ezb M5 = izb.M(i5);
             frameLayout.setBackground(c02);
-            gzb.j(frameLayout, c02, null, M5, aybVar);
-            gzb.i(view2, gzb.K(0.4f, i4), aybVar);
+            izb.j(frameLayout, c02, null, M5, cybVar);
+            izb.i(view2, izb.K(0.4f, i4), cybVar);
             u0 = u02;
         } else {
             i2 = M3;
             if (i3 == 2) {
-                cq4Var.setBackground(eyb.c0(553648127, 1, -1));
-                frameLayout.setBackground(eyb.c0(553648127, 2, -1));
+                cq4Var.setBackground(gyb.c0(553648127, 1, -1));
+                frameLayout.setBackground(gyb.c0(553648127, 2, -1));
                 view2.setBackgroundColor(553648127);
                 u0 = -328966;
             } else {
-                u0 = eyb.u0(eyb.A6, aybVar);
-                int i6 = eyb.c6;
-                xv9 c03 = eyb.c0(eyb.u0(i6, aybVar), 1, -1);
-                czb M6 = gzb.M(i6);
+                u0 = gyb.u0(gyb.A6, cybVar);
+                int i6 = gyb.c6;
+                zv9 c03 = gyb.c0(gyb.u0(i6, cybVar), 1, -1);
+                ezb M6 = izb.M(i6);
                 cq4Var.setBackground(c03);
-                gzb.j(cq4Var, c03, null, M6, aybVar);
-                xv9 c04 = eyb.c0(eyb.u0(i6, aybVar), 2, -1);
-                czb M7 = gzb.M(i6);
+                izb.j(cq4Var, c03, null, M6, cybVar);
+                zv9 c04 = gyb.c0(gyb.u0(i6, cybVar), 2, -1);
+                ezb M7 = izb.M(i6);
                 frameLayout.setBackground(c04);
-                gzb.j(frameLayout, c04, null, M7, aybVar);
-                gzb.h(eyb.X6, aybVar, view2);
+                izb.j(frameLayout, c04, null, M7, cybVar);
+                izb.h(gyb.X6, cybVar, view2);
             }
         }
         mutate2.setTint(u0);
@@ -230,21 +230,21 @@ public final class hq4 {
         animatedVectorDrawable2.setTint(u0);
         textView.setTextColor(u0);
         if (i3 != 2) {
-            int i7 = i3 == 0 ? eyb.d5 : eyb.A6;
-            gzb.X(textView, i7, aybVar);
+            int i7 = i3 == 0 ? gyb.d5 : gyb.A6;
+            izb.X(textView, i7, cybVar);
             PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            gzb.x(cq4Var, mutate2, i7, aybVar, mode);
-            gzb.x(cq4Var, mutate, i7, aybVar, mode);
-            gzb.x(cq4Var, animatedVectorDrawable, i7, aybVar, mode);
-            gzb.x(cq4Var, animatedVectorDrawable2, i7, aybVar, mode);
+            izb.x(cq4Var, mutate2, i7, cybVar, mode);
+            izb.x(cq4Var, mutate, i7, cybVar, mode);
+            izb.x(cq4Var, animatedVectorDrawable, i7, cybVar, mode);
+            izb.x(cq4Var, animatedVectorDrawable2, i7, cybVar, mode);
         }
         cq4Var.setOnClickListener(new xp4(this, (byte) 2));
-        frameLayout.addView(cq4Var, j3f.e(-2, -2, 19));
-        frameLayout.addView(textView, j3f.d(-1, -2.0f, 19, 56.0f, 0.0f, 0.0f, 0.0f));
-        frameLayout.addView(view2, j3f.a(-1.0f, f / bm.p, 55));
+        frameLayout.addView(cq4Var, l3f.e(-2, -2, 19));
+        frameLayout.addView(textView, l3f.d(-1, -2.0f, 19, 56.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(view2, l3f.a(-1.0f, f / bm.p, 55));
         cq4Var.measure(0, 0);
         this.H = new Size(cq4Var.getMeasuredWidth(), cq4Var.getMeasuredHeight());
-        this.g = new syb((byte) 6, context, this);
+        this.g = new uyb((byte) 6, context, this);
         this.q = new gq4(this, context, i2);
         final fq4 fq4Var = new fq4(this);
         fq4Var.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
@@ -287,7 +287,7 @@ public final class hq4 {
         AnimatorSet animatorSet = new AnimatorSet();
         animatorSet.playTogether(ObjectAnimator.ofFloat(relativeLayout, (Property<RelativeLayout, Float>) View.ALPHA, 0.0f, 1.0f).setDuration(150L));
         this.v = animatorSet;
-        this.w = jq4.a(relativeLayout, sv7.f2, new dq4(this, (byte) 0));
+        this.w = jq4.a(relativeLayout, uv7.f2, new dq4(this, (byte) 0));
         this.x = jq4.a(relativeLayout, 0, new dq4(this, b));
     }
 
@@ -326,7 +326,7 @@ public final class hq4 {
 
     public final int c() {
         int i = this.O;
-        return i < 150 ? sv7.d3 : i > 300 ? sv7.W4 : sv7.Y3;
+        return i < 150 ? uv7.d3 : i > 300 ? uv7.W4 : uv7.Y3;
     }
 
     public final boolean d() {
@@ -344,7 +344,7 @@ public final class hq4 {
         boolean z = this.N;
         Interpolator interpolator = this.t;
         fq4 fq4Var = this.h;
-        syb sybVar = this.g;
+        uyb uybVar = this.g;
         eq4 eq4Var = this.r;
         Interpolator interpolator2 = this.s;
         FrameLayout frameLayout = this.i;
@@ -376,7 +376,7 @@ public final class hq4 {
             relativeLayout.startAnimation(animationSet);
             this.N = false;
             n();
-            sybVar.animate().alpha(1.0f).withLayer().setInterpolator(this.u).setDuration(100L).start();
+            uybVar.animate().alpha(1.0f).withLayer().setInterpolator(this.u).setDuration(100L).start();
             fq4Var.animate().alpha(0.0f).withLayer().setInterpolator(interpolator).setDuration(150L).start();
             return;
         }
@@ -407,7 +407,7 @@ public final class hq4 {
         relativeLayout.startAnimation(animationSet2);
         this.N = true;
         n();
-        sybVar.animate().alpha(0.0f).withLayer().setInterpolator(interpolator).setDuration(250L).start();
+        uybVar.animate().alpha(0.0f).withLayer().setInterpolator(interpolator).setDuration(250L).start();
         RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) frameLayout.getLayoutParams();
         layoutParams.width = fq4Var.getWidth();
         frameLayout.setLayoutParams(layoutParams);
@@ -520,59 +520,59 @@ public final class hq4 {
         Size size = this.H;
         int i2 = this.e;
         RelativeLayout relativeLayout = this.f;
-        syb sybVar = this.g;
+        uyb uybVar = this.g;
         if (z) {
             m(relativeLayout, this.I);
-            sybVar.setAlpha(0.0f);
-            sybVar.setVisibility(4);
+            uybVar.setAlpha(0.0f);
+            uybVar.setVisibility(4);
             fq4Var.setAlpha(1.0f);
             fq4Var.setVisibility(0);
             cq4Var.setImageDrawable(this.m);
-            frameLayout.setContentDescription(ii6.M0(2131754834, null));
+            frameLayout.setContentDescription(ki6.M0(2131754834, null));
             relativeLayout.setX((popupWindow.getWidth() - r3.getWidth()) - i);
-            sybVar.setX(-relativeLayout.getX());
+            uybVar.setX(-relativeLayout.getX());
             frameLayout.setX(0.0f);
             fq4Var.setX(0.0f);
             if (this.M) {
                 relativeLayout.setY(i2);
-                sybVar.setY(r3.getHeight() - relativeLayout.getHeight());
+                uybVar.setY(r3.getHeight() - relativeLayout.getHeight());
                 frameLayout.setY(r3.getHeight() - size.getHeight());
                 fq4Var.setY(0.0f);
                 return;
             }
             relativeLayout.setY(i2);
-            sybVar.setY(0.0f);
+            uybVar.setY(0.0f);
             frameLayout.setY(0.0f);
             fq4Var.setY(size.getHeight());
             return;
         }
         m(relativeLayout, this.J);
-        sybVar.setAlpha(1.0f);
-        sybVar.setVisibility(0);
+        uybVar.setAlpha(1.0f);
+        uybVar.setVisibility(0);
         fq4Var.setAlpha(0.0f);
         fq4Var.setVisibility(4);
         cq4Var.setImageDrawable(this.n);
-        frameLayout.setContentDescription(ii6.M0(2131754834, null));
+        frameLayout.setContentDescription(ki6.M0(2131754834, null));
         if (this.I == null) {
             relativeLayout.setX(i);
             relativeLayout.setY(i2);
-            sybVar.setX(0.0f);
-            sybVar.setY(0.0f);
+            uybVar.setX(0.0f);
+            uybVar.setY(0.0f);
             return;
         }
         relativeLayout.setX((popupWindow.getWidth() - r3.getWidth()) - i);
-        sybVar.setX(0.0f);
+        uybVar.setX(0.0f);
         frameLayout.setX(r3.getWidth() - size.getWidth());
         fq4Var.setX(r3.getWidth() - this.I.getWidth());
         if (this.M) {
             relativeLayout.setY((this.I.getHeight() + i2) - r3.getHeight());
-            sybVar.setY(0.0f);
+            uybVar.setY(0.0f);
             frameLayout.setY(0.0f);
             fq4Var.setY(r3.getHeight() - this.I.getHeight());
             return;
         }
         relativeLayout.setY(i2);
-        sybVar.setY(0.0f);
+        uybVar.setY(0.0f);
         frameLayout.setY(0.0f);
         fq4Var.setY(size.getHeight());
     }

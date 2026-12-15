@@ -1,139 +1,147 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class yu8 extends View {
-    public final /* synthetic */ zu8 a;
+public final class yu8 extends hu8 {
+    public final ArrayList H2;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yu8(zu8 zu8Var, Context context) {
-        super(context);
-        this.a = zu8Var;
+    public yu8(e eVar, int i, ArrayList arrayList, cyb cybVar) {
+        super(eVar, i, null, null, null, cybVar);
+        ArrayList arrayList2 = new ArrayList();
+        this.H2 = arrayList2;
+        arrayList2.addAll(arrayList);
+        a1();
+        this.R0 = false;
+        this.t0 = false;
+        this.r0 = 0;
+        p8 p8Var = new p8(getContext(), this.H0);
+        p8Var.setOnClickListener(new su8(this, (byte) 1));
+        p8Var.setCloseStyle(true);
+        this.b.addView(p8Var, l3f.d(-1, 64.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        gg9 gg9Var = this.j1;
+        int i2 = this.s0;
+        gg9Var.setPadding(i2, 0, i2, bm.M(64.0f));
+        Context context = getContext();
+        int i3 = xu8.f;
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setClipChildren(false);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setClipChildren(false);
+        if (arrayList2.size() == 1) {
+            frameLayout.addView(frameLayout2, l3f.d(-1, 94.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+            xu8 xu8Var = new xu8(context, 47.0f);
+            xu8Var.d = false;
+            TLRPC.User user = (TLRPC.User) arrayList2.get(0);
+            ad0 ad0Var = xu8Var.e;
+            ad0Var.q(user);
+            xu8Var.a.g(user, ad0Var);
+            frameLayout2.addView(xu8Var, 0, l3f.e(94, 94, 17));
+        } else {
+            frameLayout.addView(frameLayout2, l3f.d(-1, 83.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+            int i4 = 0;
+            for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                TLRPC.User user2 = (TLRPC.User) arrayList2.get(i5);
+                xu8 xu8Var2 = new xu8(context, 41.5f);
+                ad0 ad0Var2 = xu8Var2.e;
+                ad0Var2.q(user2);
+                xu8Var2.a.g(user2, ad0Var2);
+                frameLayout2.addView(xu8Var2, 0, l3f.e(83, 83, 17));
+                xu8Var2.setTranslationX(bm.M(29.0f) * (-i5));
+                if (i5 == 0 && arrayList2.size() > 3) {
+                    wu8 wu8Var = xu8Var2.b;
+                    wu8Var.setAlpha(1.0f);
+                    wu8Var.b = arrayList2.size() - 3;
+                }
+                i4++;
+                if (i5 == 2) {
+                    break;
+                }
+            }
+            frameLayout.setTranslationX((i4 - 1) * bm.M(14.5f));
+        }
+        this.s2 = frameLayout;
+        G();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00a6  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00ca  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00ed  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0148  */
-    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00f8  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d5  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0095  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0051  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        ImageReceiver imageReceiver;
-        boolean z;
-        boolean z2;
-        super.draw(canvas);
-        zu8 zu8Var = this.a;
-        mt8 mt8Var = zu8Var.w;
-        ImageReceiver imageReceiver2 = zu8Var.c;
-        ImageReceiver imageReceiver3 = zu8Var.d;
-        if (zu8Var.s) {
-            imageReceiver2.d0(tt5.b(zu8Var.r), null, ls3.f(zu8Var.r, eyb.U6, 0.5f, null), "webp", null, 1);
-            if (bb7.Y3(zu8Var.r)) {
-                imageReceiver = imageReceiver3;
-                imageReceiver.b0(tt5.d(bb7.G1(zu8Var.r), zu8Var.r), "140_140", null, null, "tgs", null, 1);
-                if (!zu8Var.e) {
-                    if (zu8Var.h == 0.0f) {
-                        zu8Var.h = 1.0f;
-                        if (imageReceiver.y() != null) {
-                            imageReceiver.y().J(0, false, false);
-                        }
-                    }
-                    if (imageReceiver.y() != null) {
-                        imageReceiver.y().start();
-                    }
-                    if (imageReceiver.y() != null && imageReceiver.y().w() && mt8Var.w3) {
-                        bm.r(mt8Var.n3);
-                        bm.g3(mt8Var.n3, 0L);
-                    }
-                } else if (imageReceiver.y() != null) {
-                    imageReceiver.y().stop();
-                }
-                if (zu8Var.f) {
-                    if (imageReceiver2.y() != null) {
-                        imageReceiver2.y().stop();
-                    }
-                } else if (imageReceiver2.y() != null) {
-                    imageReceiver2.y().start();
-                }
-                z = zu8Var.f;
-                float f = zu8Var.n;
-                if (z) {
-                    if (f != 0.0f) {
-                        zu8Var.n = f - 0.10666667f;
-                        invalidate();
-                    }
-                } else if (f != 1.0f) {
-                    zu8Var.n = f + 0.10666667f;
-                    invalidate();
-                }
-                zu8Var.n = Utilities.i(zu8Var.n, 1.0f, 0.0f);
-                z2 = zu8Var.e;
-                float f2 = zu8Var.h;
-                if (z2) {
-                    if (f2 != 0.0f) {
-                        zu8Var.h = f2 - 0.10666667f;
-                        invalidate();
-                    }
-                } else if (f2 != 1.0f) {
-                    zu8Var.h = f2 + 0.10666667f;
-                    invalidate();
-                }
-                zu8Var.h = Utilities.i(zu8Var.h, 1.0f, 0.0f);
-                float f3 = mt8Var.t3 * 0.45f;
-                float f4 = 1.499267f * f3;
-                float measuredWidth = getMeasuredWidth() - f4;
-                float measuredHeight = (getMeasuredHeight() - f4) / 2.0f;
-                float f5 = f4 - f3;
-                imageReceiver2.i0((f5 - (0.02f * f4)) + measuredWidth, (f5 / 2.0f) + measuredHeight, f3, f3);
-                imageReceiver2.setAlpha((zu8Var.n * 0.7f) + 0.3f);
-                imageReceiver2.h(canvas, null);
-                if (zu8Var.h == 0.0f) {
-                    imageReceiver.i0(measuredWidth, measuredHeight, f4, f4);
-                    imageReceiver.setAlpha(zu8Var.h);
-                    imageReceiver.h(canvas, null);
-                    return;
-                }
-                return;
-            }
+    public static void b1(ArrayList arrayList) {
+        e Q = LaunchActivity.Q();
+        if (Q == null) {
+            return;
         }
-        imageReceiver = imageReceiver3;
-        if (!zu8Var.e) {
+        yu8 yu8Var = new yu8(Q, ilc.t0, arrayList, Q.getResourceProvider());
+        yu8Var.A2 = true;
+        yu8Var.B2 = true;
+        yu8Var.show();
+    }
+
+    @Override // hu8
+    public final void T0(int i, View view) {
+        if (i == 0) {
+            view.setOutlineProvider(new sj((byte) 11));
+            view.setClipToOutline(true);
+            izb.h(gyb.U6, this.H0, view);
+            ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).topMargin = -bm.M(6.0f);
         }
-        if (zu8Var.f) {
+    }
+
+    @Override // hu8
+    public final void U0(uyb uybVar) {
+        View view = this.s2;
+        ArrayList arrayList = this.H2;
+        uybVar.addView(view, l3f.k(0.0f, arrayList.size() == 1 ? 28.0f : 34.0f, 0.0f, arrayList.size() == 1 ? 9.0f : 14.0f, -1, arrayList.size() == 1 ? 94 : 83));
+    }
+
+    @Override // hu8
+    public final void Z0(boolean z) {
+        String a0;
+        this.F2[0].setTextSize(1, 20.0f);
+        this.G2.setPadding(bm.M(30.0f), 0, bm.M(30.0f), 0);
+        this.G2.setLineSpacing(bm.M(2.0f), 1.0f);
+        id6 id6Var = this.F2[0];
+        ArrayList arrayList = this.H2;
+        id6Var.setText(ki6.J0(arrayList.size(), "GiftPremiumGiftsSent"));
+        ((ViewGroup.MarginLayoutParams) this.G2.getLayoutParams()).bottomMargin = bm.M(16.0f);
+        ((ViewGroup.MarginLayoutParams) this.G2.getLayoutParams()).topMargin = bm.M(4.0f);
+        int size = arrayList.size();
+        if (size == 1) {
+            a0 = ki6.a0(null, null, 2131749409, ki6.a0(null, null, 2131749411, wlc.k((TLRPC.User) arrayList.get(0), true)));
+        } else if (size == 2) {
+            a0 = ki6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749409, ki6.a0("GiftPremiumUsersTwo", null, 2131749404, wlc.k((TLRPC.User) arrayList.get(0), true), wlc.k((TLRPC.User) arrayList.get(1), true)));
+        } else if (size != 3) {
+            a0 = ki6.G(arrayList.size() - 3, "GiftPremiumUsersPurchasedMany", ki6.a0("GiftPremiumUsersThree", null, 2131749405, wlc.k((TLRPC.User) arrayList.get(0), true), wlc.k((TLRPC.User) arrayList.get(1), true), wlc.k((TLRPC.User) arrayList.get(2), true)));
+        } else {
+            a0 = ki6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749409, ki6.a0("GiftPremiumUsersThree", null, 2131749405, wlc.k((TLRPC.User) arrayList.get(0), true), wlc.k((TLRPC.User) arrayList.get(1), true), wlc.k((TLRPC.User) arrayList.get(2), true)));
         }
-        z = zu8Var.f;
-        float f6 = zu8Var.n;
-        if (z) {
+        this.G2.setText(bm.V2(a0));
+        this.G2.append("\n");
+        this.G2.append("\n");
+        int size2 = arrayList.size();
+        id6 id6Var2 = this.G2;
+        if (size2 == 1) {
+            id6Var2.append(bm.V2(ki6.a0("GiftPremiumGiftsSentStatusForUser", null, 2131749424, wlc.k((TLRPC.User) arrayList.get(0), true))));
+        } else {
+            id6Var2.append(bm.V2(ki6.M0(2131749425, "GiftPremiumGiftsSentStatus")));
         }
-        zu8Var.n = Utilities.i(zu8Var.n, 1.0f, 0.0f);
-        z2 = zu8Var.e;
-        float f22 = zu8Var.h;
-        if (z2) {
-        }
-        zu8Var.h = Utilities.i(zu8Var.h, 1.0f, 0.0f);
-        float f32 = mt8Var.t3 * 0.45f;
-        float f42 = 1.499267f * f32;
-        float measuredWidth2 = getMeasuredWidth() - f42;
-        float measuredHeight2 = (getMeasuredHeight() - f42) / 2.0f;
-        float f52 = f42 - f32;
-        imageReceiver2.i0((f52 - (0.02f * f42)) + measuredWidth2, (f52 / 2.0f) + measuredHeight2, f32, f32);
-        imageReceiver2.setAlpha((zu8Var.n * 0.7f) + 0.3f);
-        imageReceiver2.h(canvas, null);
-        if (zu8Var.h == 0.0f) {
-        }
+    }
+
+    @Override // hu8
+    public final void a1() {
+        this.W1 = 1;
+        this.X1 = 0;
+        this.a2 = 1;
+        int size = this.O1.size();
+        int i = 1 + size;
+        this.b2 = i;
+        this.W1 = size + 2;
+        this.e2 = i;
     }
 }

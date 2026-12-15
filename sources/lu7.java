@@ -1,21 +1,43 @@
 // default package
 
-import android.app.Activity;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class lu7 extends eec {
-    public final /* synthetic */ mu7 x;
+public final /* synthetic */ class lu7 implements cnc {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ yl4 d;
+    public final /* synthetic */ boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lu7(mu7 mu7Var, Activity activity, ayb aybVar) {
-        super(activity, aybVar);
-        this.x = mu7Var;
+    public /* synthetic */ lu7(boolean[] zArr, int[] iArr, boolean z, yl4 yl4Var, boolean z2) {
+        this.a = zArr;
+        this.b = iArr;
+        this.c = z;
+        this.d = yl4Var;
+        this.e = z2;
     }
 
-    @Override // eec, xxb
-    public final void updateColors() {
-        super.updateColors();
-        this.c.setTextColor(eyb.u0(eyb.F6, this.x.getResourceProvider()));
+    @Override // cnc
+    public final void a(Object obj) {
+        yl4 yl4Var;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        boolean[] zArr = this.a;
+        if (!booleanValue) {
+            zArr[0] = true;
+        }
+        int[] iArr = this.b;
+        int i = iArr[0] - 1;
+        iArr[0] = i;
+        if (i != 0 || zArr[0] || !this.c || (yl4Var = this.d) == null) {
+            return;
+        }
+        pt7 pt7Var = (pt7) yl4Var.b;
+        if (pt7Var.h) {
+            return;
+        }
+        if (this.e) {
+            pt7Var.t1(1, true);
+        }
+        bm.g3(new os7(pt7Var, (byte) 3), 150L);
     }
 }

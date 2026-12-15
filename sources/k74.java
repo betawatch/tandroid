@@ -2,7 +2,7 @@
 
 import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class k74 {
     public final String a;
@@ -19,7 +19,7 @@ public final class k74 {
         if (!this.c) {
             synchronized (this) {
                 if (!this.c) {
-                    SharedPreferences sharedPreferences = gla.a;
+                    SharedPreferences sharedPreferences = ila.a;
                     String str = this.a;
                     Enum r2 = this.b;
                     String string = sharedPreferences.getString(str, r2.name());
@@ -40,6 +40,6 @@ public final class k74 {
     public final synchronized void b(Enum r3) {
         this.d = r3;
         this.c = true;
-        gla.a.edit().putString(this.a, r3.name()).apply();
+        ila.a.edit().putString(this.a, r3.name()).apply();
     }
 }

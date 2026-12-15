@@ -1,26 +1,28 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class igc implements ValueAnimator.AnimatorUpdateListener {
-    public int a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ mgc c;
+public final class igc implements peb {
+    public final /* synthetic */ ogc a;
 
-    public igc(mgc mgcVar, int i) {
-        this.c = mgcVar;
-        this.b = i;
+    public igc(ogc ogcVar) {
+        this.a = ogcVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
-        mgc mgcVar = this.c;
-        mgcVar.O = true;
-        mgcVar.n.scrollBy(0, floatValue - this.a);
-        mgcVar.O = false;
-        this.a = floatValue;
+    @Override // peb
+    public final boolean b() {
+        return this.a.b.a();
+    }
+
+    @Override // peb
+    public final boolean c() {
+        return this.a.b.c();
+    }
+
+    @Override // peb
+    public final void e(TLRPC.Document document, String str, Object obj, za7 za7Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

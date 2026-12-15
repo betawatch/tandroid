@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class d34 extends FrameLayout {
     public final Paint a;
@@ -30,7 +30,7 @@ public final class d34 extends FrameLayout {
         if (M != 0.0f) {
             canvas.clipRect(0.0f, M, getMeasuredWidth(), getMeasuredHeight());
         }
-        int y = p54Var.y(eyb.tf);
+        int y = p54Var.y(gyb.tf);
         Paint paint = this.a;
         paint.setColor(y);
         canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), c34Var.getExpandedOffset() + bm.M(36.0f), paint);

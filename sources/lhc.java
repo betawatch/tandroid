@@ -1,9 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public interface lhc {
-    void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP);
+public final class lhc extends xhc {
+    public final /* synthetic */ TwoStepVerificationActivity h0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lhc(TwoStepVerificationActivity twoStepVerificationActivity, int i, TL_account.Password password) {
+        super(i, 4, password);
+        this.h0 = twoStepVerificationActivity;
+    }
+
+    @Override // xhc
+    public final void C0() {
+        this.h0.J = true;
+    }
 }

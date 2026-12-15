@@ -1,30 +1,51 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class pbc {
-    public static final pbc a;
-    public static final pbc b;
-    public static final pbc c;
-    public static final /* synthetic */ pbc[] d;
+public final class pbc extends jic {
+    public static final /* synthetic */ int b = 0;
 
     static {
-        pbc pbcVar = new pbc("TOP", 0);
-        a = pbcVar;
-        pbc pbcVar2 = new pbc("LEFT", 1);
-        b = pbcVar2;
-        pbc pbcVar3 = new pbc("BOTTOM", 2);
-        c = pbcVar3;
-        d = new pbc[]{pbcVar, pbcVar2, pbcVar3};
+        jic.h(new pbc());
     }
 
-    public static pbc valueOf(String str) {
-        return (pbc) Enum.valueOf(pbc.class, str);
+    @Override // jic
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        qbc qbcVar = (qbc) view;
+        boolean z2 = false;
+        if (kicVar.s) {
+            qbcVar.f();
+        } else {
+            Object obj = kicVar.H;
+            if (obj == null) {
+                if (kicVar.d == -2) {
+                    qbcVar.c();
+                } else {
+                    qbcVar.d((kicVar.z & 1) != 0, kicVar.r, kicVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                boolean z3 = kicVar.J;
+                long j = kicVar.y;
+                if (z3) {
+                    qbcVar.b(j, (TLRPC.TL_forumTopic) obj, kicVar.e);
+                } else {
+                    qbcVar.g(j, (TLRPC.TL_forumTopic) obj, kicVar.e);
+                }
+            }
+        }
+        qbcVar.M = n4e.a(kicVar.z, 8) ? bm.M(10.0f) : 0;
+        if (akcVar != null && akcVar.l3 && qbcVar.s) {
+            z2 = true;
+        }
+        qbcVar.setReorder(z2);
     }
 
-    public static pbc[] values() {
-        return (pbc[]) d.clone();
+    @Override // jic
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        return new qbc(i, cybVar, context);
     }
 }

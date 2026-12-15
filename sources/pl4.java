@@ -9,25 +9,25 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class pl4 extends FrameLayout implements xxb {
-    public final ayb a;
+public final class pl4 extends FrameLayout implements zxb {
+    public final cyb a;
     public final mf0 b;
     public final TextView c;
     public lp2 d;
     public ql4 e;
 
-    public pl4(Context context, ayb aybVar) {
+    public pl4(Context context, cyb cybVar) {
         super(context);
-        this.a = aybVar;
+        this.a = cybVar;
         mf0 mf0Var = new mf0(context);
         this.b = mf0Var;
-        addView(mf0Var, j3f.c(30.0f, 30));
+        addView(mf0Var, l3f.c(30.0f, 30));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTextSize(1, 14.0f);
-        addView(textView, j3f.d(-2, -2.0f, 16, 36.0f, 0.0f, 14.0f, 0.0f));
+        addView(textView, l3f.d(-2, -2.0f, 16, 36.0f, 0.0f, 14.0f, 0.0f));
         updateColors();
     }
 
@@ -38,39 +38,39 @@ public final class pl4 extends FrameLayout implements xxb {
         byte b = ql4Var.d;
         String str = ql4Var.c;
         TextView textView = this.c;
-        ayb aybVar = this.a;
+        cyb cybVar = this.a;
         if (b == 7) {
-            lp2 J = eyb.J(bm.M(32.0f), R.drawable.chats_archive);
+            lp2 J = gyb.J(bm.M(32.0f), R.drawable.chats_archive);
             this.d = J;
             int M = bm.M(16.0f);
             int M2 = bm.M(16.0f);
             J.e = M;
             J.f = M2;
-            eyb.z1(this.d, eyb.u0(eyb.xi, aybVar), false);
-            eyb.z1(this.d, eyb.u0(eyb.Bi, aybVar), true);
+            gyb.z1(this.d, gyb.u0(gyb.xi, cybVar), false);
+            gyb.z1(this.d, gyb.u0(gyb.Bi, cybVar), true);
             mf0Var.setImageDrawable(this.d);
             textView.setText(str);
             return;
         }
-        lp2 J2 = eyb.J(bm.M(32.0f), ql4Var.a);
+        lp2 J2 = gyb.J(bm.M(32.0f), ql4Var.a);
         this.d = J2;
-        int i = eyb.xi;
-        eyb.z1(J2, eyb.u0(i, aybVar), false);
+        int i = gyb.xi;
+        gyb.z1(J2, gyb.u0(i, cybVar), false);
         lp2 lp2Var = this.d;
-        int i2 = eyb.Bi;
-        eyb.z1(lp2Var, eyb.u0(i2, aybVar), true);
+        int i2 = gyb.Bi;
+        gyb.z1(lp2Var, gyb.u0(i2, cybVar), true);
         if (ql4Var.d == 4) {
             TLObject tLObject = ql4Var.f;
             if (tLObject instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) tLObject;
-                if (glc.h(glc.t0).f().id == user.id) {
-                    lp2 J3 = eyb.J(bm.M(32.0f), R.drawable.chats_saved);
+                if (ilc.h(ilc.t0).f().id == user.id) {
+                    lp2 J3 = gyb.J(bm.M(32.0f), R.drawable.chats_saved);
                     int M3 = bm.M(16.0f);
                     int M4 = bm.M(16.0f);
                     J3.e = M3;
                     J3.f = M4;
-                    eyb.z1(J3, eyb.u0(i, aybVar), false);
-                    eyb.z1(J3, eyb.u0(i2, aybVar), true);
+                    gyb.z1(J3, gyb.u0(i, cybVar), false);
+                    gyb.z1(J3, gyb.u0(i2, cybVar), true);
                     mf0Var.setImageDrawable(J3);
                 } else {
                     mf0Var.getImageReceiver().q0(bm.M(16.0f));
@@ -87,35 +87,35 @@ public final class pl4 extends FrameLayout implements xxb {
         textView.setText(str);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         ql4 ql4Var;
         boolean z = getBackground() instanceof ShapeDrawable;
-        ayb aybVar = this.a;
+        cyb cybVar = this.a;
         if (z) {
-            eyb.A1(eyb.u0(eyb.Li, aybVar), getBackground());
+            gyb.A1(gyb.u0(gyb.Li, cybVar), getBackground());
             invalidate();
         } else {
-            setBackground(eyb.Y(bm.M(28.0f), eyb.u0(eyb.Li, aybVar)));
+            setBackground(gyb.Y(bm.M(28.0f), gyb.u0(gyb.Li, cybVar)));
         }
         TextView textView = this.c;
         if (textView != null) {
-            textView.setTextColor(eyb.u0(eyb.A6, aybVar));
+            textView.setTextColor(gyb.u0(gyb.A6, cybVar));
         }
         lp2 lp2Var = this.d;
         if (lp2Var == null || (ql4Var = this.e) == null) {
             return;
         }
         if (ql4Var.d == 7) {
-            eyb.z1(lp2Var, eyb.u0(eyb.xi, aybVar), false);
-            eyb.z1(this.d, eyb.u0(eyb.Bi, aybVar), true);
+            gyb.z1(lp2Var, gyb.u0(gyb.xi, cybVar), false);
+            gyb.z1(this.d, gyb.u0(gyb.Bi, cybVar), true);
         } else {
-            eyb.z1(lp2Var, eyb.u0(eyb.xi, aybVar), false);
-            eyb.z1(this.d, eyb.u0(eyb.Bi, aybVar), true);
+            gyb.z1(lp2Var, gyb.u0(gyb.xi, cybVar), false);
+            gyb.z1(this.d, gyb.u0(gyb.Bi, cybVar), true);
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

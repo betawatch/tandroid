@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ucf implements gz7 {
-    public static final ucf a = new ucf();
-
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class ucf {
+    public static void a(View view, CharSequence charSequence) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            y7c.a(view, charSequence);
+            return;
         }
-        throw null;
+        a8c a8cVar = a8c.w;
+        if (a8cVar != null && a8cVar.a == view) {
+            a8c.b(null);
+        }
+        if (!TextUtils.isEmpty(charSequence)) {
+            new a8c(view, charSequence);
+            return;
+        }
+        a8c a8cVar2 = a8c.x;
+        if (a8cVar2 != null && a8cVar2.a == view) {
+            a8cVar2.a();
+        }
+        view.setOnLongClickListener(null);
+        view.setLongClickable(false);
+        view.setOnHoverListener(null);
     }
 }

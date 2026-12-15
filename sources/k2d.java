@@ -1,28 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class k2d implements rv3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q2d b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class k2d {
+    public final float a;
+    public final float b;
+    public final boolean c;
+    public final boolean d;
 
-    public /* synthetic */ k2d(q2d q2dVar, byte b) {
-        this.a = b;
-        this.b = q2dVar;
-    }
-
-    @Override // rv3
-    public final void a(nza nzaVar, float f, float f2) {
-        byte b = this.a;
-        q2d q2dVar = this.b;
-        switch (b) {
-            case 0:
-                q2dVar.c.setScaleX(f);
-                q2dVar.c.setScaleY(f);
-                break;
-            default:
-                q2dVar.Q = f2;
-                break;
-        }
+    public k2d(float f, float f2, boolean z, boolean z2) {
+        this.a = f;
+        this.b = f2;
+        this.c = z;
+        this.d = z2;
     }
 }

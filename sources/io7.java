@@ -1,48 +1,51 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class io7 extends w06 {
-    public final long e;
-    public final ArrayList f;
-    public final ArrayList g;
+public final class io7 implements lm7 {
+    public final float a;
+    public final ho7 b;
+    public final ho7 c;
 
-    public io7(int i, long j) {
-        super(i, (byte) 1);
-        this.e = j;
-        this.f = new ArrayList();
-        this.g = new ArrayList();
+    public io7(float f, ho7 ho7Var, ho7 ho7Var2) {
+        this.a = f;
+        this.b = ho7Var;
+        this.c = ho7Var2;
     }
 
-    @Override // w06
+    @Override // lm7
+    public final is4 a() {
+        return null;
+    }
+
+    @Override // lm7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof io7)) {
+            return false;
+        }
+        io7 io7Var = (io7) obj;
+        return Float.compare(this.a, io7Var.a) == 0 && Objects.equals(this.b, io7Var.b) && Objects.equals(this.c, io7Var.c);
+    }
+
+    public final int hashCode() {
+        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
+        ho7 ho7Var = this.b;
+        int hashCode = (floatToIntBits + (ho7Var != null ? ho7Var.hashCode() : 0)) * 31;
+        ho7 ho7Var2 = this.c;
+        return hashCode + (ho7Var2 != null ? ho7Var2.hashCode() : 0);
+    }
+
     public final String toString() {
-        return w06.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
+        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
     }
 
-    public final io7 u(int i) {
-        ArrayList arrayList = this.g;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            io7 io7Var = (io7) arrayList.get(i2);
-            if (io7Var.b == i) {
-                return io7Var;
-            }
-        }
-        return null;
-    }
-
-    public final jo7 v(int i) {
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            jo7 jo7Var = (jo7) arrayList.get(i2);
-            if (jo7Var.b == i) {
-                return jo7Var;
-            }
-        }
-        return null;
+    @Override // lm7
+    public final void b(tz6 tz6Var) {
     }
 }

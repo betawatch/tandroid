@@ -5,10 +5,10 @@ import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Looper;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class k10 {
-    public final rpb a;
+    public final tpb a;
     public final Handler b;
     public ba4 c;
     public y00 d;
@@ -18,7 +18,7 @@ public final class k10 {
     public byte e = 0;
 
     public k10(Context context, Looper looper, ba4 ba4Var) {
-        this.a = zaf.a(new j10(context, (byte) 0));
+        this.a = bbf.a(new j10(context, (byte) 0));
         this.c = ba4Var;
         this.b = new Handler(looper);
     }

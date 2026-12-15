@@ -3,16 +3,16 @@
 import android.widget.LinearLayout;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class k33 extends LinearLayout implements xxb {
-    @Override // xxb
+public final class k33 extends LinearLayout implements zxb {
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.U6));
-        hashSet.add(Integer.valueOf(eyb.B6));
+        hashSet.add(Integer.valueOf(gyb.U6));
+        hashSet.add(Integer.valueOf(gyb.B6));
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
     }
 }

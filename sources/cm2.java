@@ -7,7 +7,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public abstract class cm2 extends Drawable {
     public final Paint a;
@@ -22,7 +22,7 @@ public abstract class cm2 extends Drawable {
         Paint paint = new Paint(1);
         this.a = paint;
         this.c = new RectF();
-        this.g = sv7.d4;
+        this.g = uv7.d4;
         paint.setColor(-1);
         paint.setStrokeWidth(bm.M(f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -31,7 +31,7 @@ public abstract class cm2 extends Drawable {
     }
 
     public int a() {
-        return eyb.v0(null, eyb.Zf, false);
+        return gyb.v0(null, gyb.Zf, false);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:32:0x0149  */
@@ -59,7 +59,7 @@ public abstract class cm2 extends Drawable {
         Paint paint2 = this.a;
         if (a != 0) {
             this.g = Color.alpha(a);
-            paint2.setColor(hp2.o(a, sv7.d4));
+            paint2.setColor(hp2.o(a, uv7.d4));
         }
         long j = this.b;
         if (j != 0) {

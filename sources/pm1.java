@@ -4,9 +4,9 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pm1 implements zmc {
+public final /* synthetic */ class pm1 implements cnc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ gw1 b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class pm1 implements zmc {
         this.b = gw1Var;
     }
 
-    @Override // zmc
+    @Override // cnc
     public final void a(Object obj) {
         byte b = this.a;
         gw1 gw1Var = this.b;
@@ -32,7 +32,7 @@ public final /* synthetic */ class pm1 implements zmc {
                 break;
             case 2:
             case 9:
-                gw1Var.ec((qd7) obj);
+                gw1Var.ec((sd7) obj);
                 break;
             case 3:
                 TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
@@ -101,9 +101,9 @@ public final /* synthetic */ class pm1 implements zmc {
                 break;
             case 6:
                 Long l = (Long) obj;
-                tbc tbcVar = gw1Var.g2;
-                if (tbcVar != null) {
-                    tbcVar.k(l.longValue(), true);
+                vbc vbcVar = gw1Var.g2;
+                if (vbcVar != null) {
+                    vbcVar.k(l.longValue(), true);
                     break;
                 }
                 break;
@@ -111,10 +111,10 @@ public final /* synthetic */ class pm1 implements zmc {
                 gw1Var.f0.c.add(((t7) obj).getIconView());
                 break;
             case 8:
-                qd7 qd7Var = (qd7) obj;
+                sd7 sd7Var = (sd7) obj;
                 gw1 gw1Var2 = this.b;
-                gw1Var2.y5 = qd7Var;
-                gw1Var2.H5.k.suggested_post = qd7Var.c();
+                gw1Var2.y5 = sd7Var;
+                gw1Var2.H5.k.suggested_post = sd7Var.c();
                 gw1Var2.Zb(true, null, gw1Var2.H5, null, null, true, 0, null, false, 0L, null, true);
                 break;
             default:

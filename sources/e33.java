@@ -5,7 +5,7 @@ import android.content.DialogInterface;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class e33 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a = 0;
@@ -16,11 +16,11 @@ public final /* synthetic */ class e33 implements DialogInterface.OnDismissListe
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ e33(boolean[] zArr, nv6 nv6Var, boolean[] zArr2, zmc zmcVar, int[] iArr, int i) {
+    public /* synthetic */ e33(boolean[] zArr, pv6 pv6Var, boolean[] zArr2, cnc cncVar, int[] iArr, int i) {
         this.b = zArr;
-        this.e = nv6Var;
+        this.e = pv6Var;
         this.c = zArr2;
-        this.f = zmcVar;
+        this.f = cncVar;
         this.h = iArr;
         this.d = i;
     }
@@ -36,13 +36,13 @@ public final /* synthetic */ class e33 implements DialogInterface.OnDismissListe
         boolean[] zArr2 = this.b;
         switch (b) {
             case 0:
-                zmc zmcVar = (zmc) obj2;
+                cnc cncVar = (cnc) obj2;
                 int[] iArr = (int[]) obj;
                 zArr2[0] = true;
-                ((nv6) obj3).run();
+                ((pv6) obj3).run();
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    zmcVar.a(null);
+                    cncVar.a(null);
                 }
                 if (iArr[0] >= 0) {
                     ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
@@ -56,7 +56,7 @@ public final /* synthetic */ class e33 implements DialogInterface.OnDismissListe
                 hv0 hv0Var = (hv0) obj;
                 if (!zArr2[0] && !zArr[0]) {
                     zArr[0] = true;
-                    wla.e(context, i, user.id);
+                    yla.e(context, i, user.id);
                     hv0Var.a(Boolean.TRUE, "cancelled");
                     break;
                 }

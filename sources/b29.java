@@ -1,128 +1,153 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.messenger.Utilities;
+import j$.util.Comparator$-CC;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class b29 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c29 b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class b29 {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public int e;
+    public long f;
+    public int g;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public /* synthetic */ b29(c29 c29Var, byte b) {
-        this.a = b;
-        this.b = c29Var;
+    public b29(int i) {
+        this.a = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0075, code lost:
-    
-        if (r2.getHeight() == r4.b.getHeight()) goto L41;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        byte b;
-        x39[] x39VarArr;
-        byte b2 = this.a;
-        c29 c29Var = this.b;
-        switch (b2) {
-            case 0:
-                synchronized (c29Var.b) {
-                    x39[] x39VarArr2 = c29Var.c;
-                    x39 x39Var = x39VarArr2[0];
-                    x39[] x39VarArr3 = c29Var.d;
-                    b = 2;
-                    x39VarArr = new x39[]{x39Var, x39VarArr3[0], x39VarArr2[1], x39VarArr3[1], x39VarArr2[2], x39VarArr3[2]};
+    public final void a() {
+        int i = 0;
+        this.b = false;
+        this.c = true;
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+        arrayList.clear();
+    }
+
+    public final void b(TLRPC.UserFull userFull) {
+        ArrayList arrayList = this.d;
+        if (userFull == null || (userFull.flags2 & 64) == 0) {
+            this.e++;
+            this.c = true;
+            arrayList.clear();
+            a();
+            return;
+        }
+        long j = userFull.personal_channel_id;
+        int i = userFull.personal_channel_message;
+        if (this.c || this.b) {
+            if (this.f == j && this.g == i) {
+                return;
+            }
+            this.c = false;
+            arrayList.clear();
+        }
+        int i2 = this.e + 1;
+        this.e = i2;
+        this.b = true;
+        this.f = j;
+        this.g = i;
+        int i3 = this.a;
+        long e = ilc.h(i3).e();
+        cm7 a0 = cm7.a0(i3);
+        a0.a.b(new mk7(this, i, a0, j, e, i2));
+    }
+
+    public final /* synthetic */ void c(TLObject tLObject, cm7 cm7Var, long j, int i, ArrayList arrayList) {
+        if (!(tLObject instanceof TLRPC.messages_Messages)) {
+            if (i != this.e) {
+                return;
+            }
+            a();
+            return;
+        }
+        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+        int i2 = this.a;
+        oj7.s1(i2).k4(messages_messages.users, false);
+        oj7.s1(i2).d4(messages_messages.chats, false);
+        cm7Var.q1(messages_messages.users, messages_messages.chats, true, true);
+        cm7Var.l1(3, 0, 0, -j, 0L, messages_messages, false);
+        if (i != this.e || messages_messages.messages.isEmpty()) {
+            return;
+        }
+        ArrayList arrayList2 = this.d;
+        arrayList2.clear();
+        Collections.sort(arrayList, Comparator$-CC.comparingInt(new hn((byte) 10)));
+        TLRPC.Message message = (TLRPC.Message) o40.h(1, messages_messages.messages);
+        long j2 = message.grouped_id;
+        if (j2 != 0) {
+            ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
+            int size = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size) {
+                TLRPC.Message message2 = arrayList3.get(i3);
+                i3++;
+                TLRPC.Message message3 = message2;
+                if (message3.grouped_id == j2) {
+                    arrayList2.add(new db7(i2, message3, false, true));
                 }
-                boolean z = false;
-                for (int i = 0; i < 6; i += 2) {
-                    x39 x39Var2 = x39VarArr[i];
-                    x39 x39Var3 = x39VarArr[i + 1];
-                    if (x39Var2 != null && !x39Var2.c && x39Var2.f) {
-                        x39Var2.e = true;
-                        if (x39Var3 != null) {
-                            Bitmap bitmap = x39Var3.b;
-                            if (!x39Var3.d) {
-                                if (bitmap.getWidth() == x39Var2.b.getWidth()) {
-                                    break;
-                                }
-                            }
-                        }
-                        if (x39Var3 != null) {
-                            x39Var3.a();
-                        }
-                        x39Var3 = new x39();
-                        Bitmap createBitmap = Bitmap.createBitmap(x39Var2.b.getWidth(), x39Var2.b.getHeight(), Bitmap.Config.ARGB_8888);
-                        x39Var3.b = createBitmap;
-                        x39Var3.a = new Canvas(createBitmap);
-                        synchronized (c29Var.b) {
-                            x39[] x39VarArr4 = c29Var.d;
-                            int i2 = 0;
-                            while (true) {
-                                x39[] x39VarArr5 = c29Var.c;
-                                if (i2 >= x39VarArr5.length) {
-                                    i2 = 0;
-                                } else if (x39VarArr5[i2] != x39Var2) {
-                                    i2++;
-                                }
-                            }
-                            x39VarArr4[i2] = x39Var3;
-                        }
-                        Bitmap bitmap2 = x39Var2.b;
-                        Utilities.stackBlurBitmap(bitmap2, Math.max(10, bitmap2.getWidth() / sv7.J2));
-                        synchronized (c29Var.b) {
-                            if (!x39Var3.d) {
-                                x39Var3.f = false;
-                                x39Var3.b.eraseColor(0);
-                            }
-                            x39Var3.a.drawBitmap(bitmap2, 0.0f, 0.0f, (Paint) null);
-                            x39Var3.f = true;
-                            Bitmap bitmap3 = x39Var3.b;
-                            int i3 = 0;
-                            while (true) {
-                                x39[] x39VarArr6 = c29Var.c;
-                                if (i3 >= x39VarArr6.length) {
-                                    i3 = 0;
-                                } else if (x39VarArr6[i3] != x39Var2) {
-                                    i3++;
-                                }
-                            }
-                            c29Var.a(i3, bitmap3);
-                        }
-                        if (!x39Var2.d) {
-                            x39Var2.f = false;
-                            x39Var2.b.eraseColor(0);
-                        }
-                        x39Var2.e = false;
-                        if (!x39Var2.d && x39Var2.c) {
-                            x39Var2.d = true;
-                            x39Var2.b.recycle();
-                        }
-                        z = true;
+            }
+        } else {
+            arrayList2.add(new db7(i2, message, false, true));
+        }
+        if (arrayList2.isEmpty()) {
+            return;
+        }
+        a();
+    }
+
+    public final /* synthetic */ void d(int i, int i2, long j, cm7 cm7Var, ArrayList arrayList) {
+        if (i != this.e) {
+            return;
+        }
+        boolean isEmpty = arrayList.isEmpty();
+        int i3 = this.a;
+        if (!isEmpty) {
+            ArrayList arrayList2 = this.d;
+            arrayList2.clear();
+            Collections.sort(arrayList, Comparator$-CC.comparingInt(new hn((byte) 9)));
+            TLRPC.Message message = (TLRPC.Message) arrayList.get(arrayList.size() - 1);
+            long j2 = message.grouped_id;
+            if (j2 != 0) {
+                int size = arrayList.size();
+                int i4 = 0;
+                while (i4 < size) {
+                    Object obj = arrayList.get(i4);
+                    i4++;
+                    TLRPC.Message message2 = (TLRPC.Message) obj;
+                    if (message2.grouped_id == j2) {
+                        arrayList2.add(new db7(i3, message2, false, true));
                     }
                 }
-                if (z && c29Var.e && c29Var.h != null) {
-                    c29Var.postInvalidateOnAnimation();
-                }
-                if (c29Var.e && (c29Var.G || c29Var.I)) {
-                    bm.f3(new b29(c29Var, b));
-                    return;
-                } else {
-                    c29Var.e = false;
-                    return;
-                }
-            case 1:
-                c29Var.I = true;
-                c29Var.postInvalidateOnAnimation();
+            } else {
+                arrayList2.add(new db7(i3, message, false, true));
+            }
+            if (!arrayList2.isEmpty()) {
+                a();
                 return;
-            default:
-                c29Var.b();
-                y39.a.postRunnable(c29Var.s);
-                return;
+            }
         }
+        TLRPC.TL_channels_getMessages tL_channels_getMessages = new TLRPC.TL_channels_getMessages();
+        tL_channels_getMessages.channel = oj7.s1(i3).h1(j);
+        for (int i5 = 10; i5 >= 0; i5--) {
+            int i6 = i2 - i5;
+            if (i6 >= 0) {
+                tL_channels_getMessages.id.add(Integer.valueOf(i6));
+            }
+        }
+        ConnectionsManager.getInstance(i3).sendRequest(tL_channels_getMessages, new ci7(this, cm7Var, j, i, arrayList));
     }
 }

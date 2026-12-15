@@ -1,140 +1,195 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.os.Build;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class p55 {
-    public static final p55 E;
-    public static final p55 F;
-    public static final p55 G;
-    public static final p55 H;
-    public static final p55 I;
-    public static final p55 J;
-    public static final p55 K;
-    public static final p55 L;
-    public static final p55 M;
-    public static final p55 N;
-    public static final p55 O;
-    public static final p55 P;
-    public static final p55 Q;
-    public static final p55 R;
-    public static final p55 S;
-    public static final p55 T;
-    public static final /* synthetic */ p55[] U;
-    public static final p55 f;
-    public static final p55 h;
-    public static final p55 n;
-    public static final p55 r;
-    public static final p55 s;
-    public static final p55 w;
-    public static final p55 x;
-    public static final p55 y;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+public final class p55 implements g55, sm0, p45 {
+    public final g55 a;
+    public ij9 c;
+    public tt3 d;
+    public int e;
+    public g55 f;
+    public c45 h;
+    public boolean n;
+    public boolean r;
+    public RecordingCanvas s;
+    public final th9 w = new th9(0, false);
+    public final RenderNode b = iw1.k();
 
-    /* JADX INFO: Fake field, exist only in values array */
-    p55 EF9;
-
-    /* JADX INFO: Fake field, exist only in values array */
-    p55 EF1;
-
-    static {
-        p55 p55Var = new p55("CONTACTS", 0, R.raw.tab_contacts);
-        f = p55Var;
-        p55 p55Var2 = new p55("NEWS", 1, R.raw.tab_news);
-        h = p55Var2;
-        p55 p55Var3 = new p55("CALLS", 2, R.raw.tab_calls);
-        n = p55Var3;
-        p55 p55Var4 = new p55("CHATS", 3, R.raw.tab_chats);
-        r = p55Var4;
-        p55 p55Var5 = new p55("SETTINGS", 4, R.raw.tab_settings);
-        s = p55Var5;
-        p55 p55Var6 = new p55(5, R.raw.tab_checklist, R.raw.tab_checklist_reverse, "CHECKLIST");
-        w = p55Var6;
-        p55 p55Var7 = new p55(6, R.raw.tab_colors, R.raw.tab_colors_reverse, "COLORS");
-        x = p55Var7;
-        p55 p55Var8 = new p55(7, R.raw.tab_files, R.raw.tab_files_reverse, "FILES");
-        y = p55Var8;
-        p55 p55Var9 = new p55(8, R.raw.tab_gallery, R.raw.tab_gallery_reverse, "GALLERY");
-        E = p55Var9;
-        p55 p55Var10 = new p55(9, R.raw.tab_gift, R.raw.tab_gift_reverse, "GIFT");
-        p55 p55Var11 = new p55(10, R.raw.tab_location, R.raw.tab_location_reverse, "LOCATION");
-        F = p55Var11;
-        p55 p55Var12 = new p55(11, R.raw.tab_sticker, R.raw.tab_sticker_reverse, "STICKER");
-        G = p55Var12;
-        p55 p55Var13 = new p55(12, R.raw.tab_emoji, R.raw.tab_emoji_reverse, "EMOJI");
-        H = p55Var13;
-        p55 p55Var14 = new p55(13, R.raw.tab_models, R.raw.tab_models_reverse, "MODELS");
-        I = p55Var14;
-        p55 p55Var15 = new p55(14, R.raw.tab_music, R.raw.tab_music_reverse, "MUSIC");
-        J = p55Var15;
-        p55 p55Var16 = new p55(15, R.raw.tab_poll, R.raw.tab_poll_reverse, "POLL");
-        K = p55Var16;
-        p55 p55Var17 = new p55(16, R.raw.tab_symbols, R.raw.tab_symbols_reverse, "SYMBOLS");
-        L = p55Var17;
-        p55 p55Var18 = new p55(17, R.raw.tab_reply, R.raw.tab_reply_reverse, "REPLIES");
-        M = p55Var18;
-        p55 p55Var19 = new p55(18, R.raw.tab_wallet, R.raw.tab_wallet_reverse, "WALLET");
-        p55 p55Var20 = new p55();
-        N = p55Var20;
-        p55 p55Var21 = new p55(20, R.raw.tab_article, R.raw.tab_article_reverse, "ARTICLE");
-        O = p55Var21;
-        p55 p55Var22 = new p55(21, R.raw.gram, R.raw.gram_reverse, "GRAM");
-        P = p55Var22;
-        p55 p55Var23 = new p55(22, R.raw.boosts, 25, 49, "BOOSTS");
-        Q = p55Var23;
-        p55 p55Var24 = new p55(23, R.raw.monetize, 19, 45, "MONETIZATION");
-        R = p55Var24;
-        p55 p55Var25 = new p55(24, R.raw.msg_stories_saved, 20, 40, "STORIES_SAVED");
-        S = p55Var25;
-        p55 p55Var26 = new p55("STORIES_ARCHIVE", 25, R.raw.msg_stories_archive);
-        T = p55Var26;
-        U = new p55[]{p55Var, p55Var2, p55Var3, p55Var4, p55Var5, p55Var6, p55Var7, p55Var8, p55Var9, p55Var10, p55Var11, p55Var12, p55Var13, p55Var14, p55Var15, p55Var16, p55Var17, p55Var18, p55Var19, p55Var20, p55Var21, p55Var22, p55Var23, p55Var24, p55Var25, p55Var26};
+    public p55(g55 g55Var) {
+        this.a = g55Var;
     }
 
-    public p55() {
-        this.c = R.drawable.tabs_link_24;
-        this.a = -1;
-        this.b = -1;
-        this.d = -1;
-        this.e = -1;
+    @Override // g55
+    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
+        if (!canvas.isHardwareAccelerated()) {
+            g55 g55Var = this.a;
+            if (g55Var != null) {
+                g55Var.J(f, f2, f3, f4, canvas);
+                return;
+            }
+            return;
+        }
+        if (this.r) {
+            vrb.a();
+            return;
+        }
+        g55 g55Var2 = this.f;
+        if (g55Var2 != null) {
+            g55Var2.J(f, f2, f3, f4, canvas);
+        }
+        canvas.save();
+        if (!this.n) {
+            canvas.clipRect(f, f2, f3, f4);
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            c45 c45Var = this.h;
+            if (c45Var != null) {
+                c45Var.J(f, f2, f3, f4, canvas);
+            } else {
+                tt3 tt3Var = this.d;
+                if (tt3Var != null) {
+                    tt3Var.c(canvas, this.e);
+                }
+            }
+            canvas.restore();
+        }
+        canvas.drawRenderNode(this.b);
+        canvas.restore();
     }
 
-    public static p55 valueOf(String str) {
-        return (p55) Enum.valueOf(p55.class, str);
+    @Override // p45
+    public final int a() {
+        c45 c45Var = this.h;
+        if (c45Var == null) {
+            c45Var = null;
+        }
+        if (c45Var != null) {
+            return c45Var.a();
+        }
+        return 0;
     }
 
-    public static p55[] values() {
-        return (p55[]) U.clone();
+    @Override // sm0
+    public final rm0 b() {
+        rm0 rm0Var = new rm0(this, this, this);
+        c(rm0Var);
+        return rm0Var;
     }
 
-    public p55(int i, int i2, int i3, int i4, String str) {
-        this.a = i2;
-        this.b = i2;
-        this.d = i3;
-        this.e = i4;
-        this.c = -1;
+    @Override // sm0
+    public final void c(rm0 rm0Var) {
+        this.w.add(rm0Var);
     }
 
-    public p55(String str, int i, int i2) {
-        this.a = i2;
-        this.b = i2;
-        this.d = -1;
-        this.e = -1;
-        this.c = -1;
+    @Override // p45
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        tt3 tt3Var;
+        c45 c45Var = this.h;
+        if (c45Var == null) {
+            c45Var = null;
+        }
+        if (this.f != null || c45Var == null) {
+            canvas.save();
+            float f3 = 1.0f / i;
+            canvas.scale(f3, f3);
+            canvas.translate(-f, -f2);
+            g55 g55Var = this.f;
+            if (g55Var != null) {
+                float f4 = i << 1;
+                g55Var.J(rectF.left - f4, rectF.top - f4, rectF.right + f4, rectF.bottom + f4, canvas);
+            }
+            if (c45Var == null && Build.VERSION.SDK_INT >= 31 && (tt3Var = this.d) != null) {
+                tt3Var.c(canvas, this.e);
+            }
+            canvas.restore();
+        }
+        if (c45Var != null) {
+            c45Var.d(f, f2, i, canvas, rectF);
+        }
     }
 
-    public p55(int i, int i2, int i3, String str) {
-        this.a = i2;
-        this.b = i3;
-        this.d = -1;
-        this.e = -1;
-        this.c = -1;
+    @Override // p45
+    public final int e() {
+        tt3 tt3Var;
+        rt3 rt3Var;
+        c45 c45Var = this.h;
+        if (c45Var == null) {
+            c45Var = null;
+        }
+        if (c45Var != null) {
+            return c45Var.e();
+        }
+        if (Build.VERSION.SDK_INT < 31 || (tt3Var = this.d) == null) {
+            return 1;
+        }
+        int i = this.e;
+        if (!tt3Var.a || tt3Var.k == 0) {
+            return 1;
+        }
+        st3 st3Var = (st3) tt3Var.j.get(0);
+        return ((i == -2 || i == -4) && (rt3Var = st3Var.c) != null) ? rt3Var.e : st3Var.b.e;
+    }
+
+    @Override // p45
+    public final int f() {
+        c45 c45Var = this.h;
+        if (c45Var == null) {
+            c45Var = null;
+        }
+        if (c45Var != null) {
+            return c45Var.f();
+        }
+        return 0;
+    }
+
+    @Override // p45
+    public final boolean g() {
+        return e() > 1;
+    }
+
+    public final RecordingCanvas h(int i, int i2) {
+        if (this.r) {
+            vrb.a();
+            return null;
+        }
+        this.r = true;
+        this.b.setPosition(0, 0, i, i2);
+        RecordingCanvas beginRecording = this.b.beginRecording(i, i2);
+        this.s = beginRecording;
+        return beginRecording;
+    }
+
+    public final void i() {
+        if (!this.r) {
+            vrb.a();
+            return;
+        }
+        this.b.endRecording();
+        this.r = false;
+        this.s = null;
+    }
+
+    public final boolean j(int i, int i2) {
+        return (this.b.hasDisplayList() && this.b.getWidth() == i && this.b.getHeight() == i2) ? false : true;
+    }
+
+    public final void k(float f) {
+        this.b.setRenderEffect(f > 0.0f ? RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP) : null);
+    }
+
+    public final void l(float f, RenderEffect renderEffect) {
+        this.b.setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP), renderEffect));
+    }
+
+    public final void m(int i, int i2) {
+        this.b.setPosition(0, 0, i, i2);
     }
 }

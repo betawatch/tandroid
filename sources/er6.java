@@ -1,23 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class er6 extends c4 {
-    public static final Parcelable.Creator<er6> CREATOR = new jee(22);
-    public final String a;
+public abstract class er6 {
+    public static final dr6 a;
+    public static final dr6 b;
 
-    public er6(String str) {
-        l7f.i(str, "json must not be null");
-        this.a = str;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.l(parcel, 2, this.a);
-        o9f.s(parcel, r);
+    static {
+        w59 w59Var = w59.c;
+        dr6 dr6Var = null;
+        try {
+            dr6Var = (dr6) Class.forName("androidx.datastore.preferences.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = dr6Var;
+        b = new dr6();
     }
 }

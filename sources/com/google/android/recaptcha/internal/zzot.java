@@ -1,29 +1,29 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class zzot {
     public static Object zza(Object obj, String str) {
         if (obj != null) {
             return obj;
         }
-        zad.f(str.concat(" must not be null"));
+        bbd.f(str.concat(" must not be null"));
         return null;
     }
 
     public static String zzb(String str) {
         if (str.isEmpty()) {
-            hi6.j("identifier must not be empty");
+            ji6.j("identifier must not be empty");
             return null;
         }
         if (!zzc(str.charAt(0))) {
-            hi6.j("identifier must start with an ASCII letter: ".concat(str));
+            ji6.j("identifier must start with an ASCII letter: ".concat(str));
             return null;
         }
         for (int i = 1; i < str.length(); i++) {
             char charAt = str.charAt(i);
             if (!zzc(charAt) && ((charAt < '0' || charAt > '9') && charAt != '_')) {
-                hi6.j("identifier must contain only ASCII letters, digits or underscore: ".concat(str));
+                ji6.j("identifier must contain only ASCII letters, digits or underscore: ".concat(str));
                 return null;
             }
         }

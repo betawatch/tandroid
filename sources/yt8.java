@@ -1,34 +1,108 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yt8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fu8 b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 
-    public /* synthetic */ yt8(fu8 fu8Var, byte b) {
-        this.a = b;
-        this.b = fu8Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class yt8 {
+    public static yt8 j;
+    public final xt8 a;
+    public final Paint b;
+    public Paint c;
+    public final Drawable d;
+    public final Drawable e;
+    public wt8 f;
+    public wt8 g;
+    public final wt8 h;
+    public int i;
+
+    public yt8() {
+        xt8 xt8Var = new xt8(gyb.uk, gyb.vk, gyb.wk, gyb.xk, null);
+        this.a = xt8Var;
+        xt8 xt8Var2 = new xt8(gyb.Ok, gyb.Pk, -1, -1, null);
+        this.b = xt8Var.f;
+        this.e = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
+        this.f = c(a.b.getDrawable(R.drawable.msg_settings_premium), xt8Var);
+        this.h = c(a.b.getDrawable(R.drawable.msg_settings_premium), xt8Var2);
+        this.g = c(a.b.getDrawable(R.drawable.msg_premium_normal), xt8Var);
+        this.d = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
+        xt8Var.a();
+        b();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fu8 fu8Var = this.b;
-        switch (b) {
-            case 0:
-                v11.u(fu8Var.getContext(), "https://" + mj7.s1(fu8Var.P1).P2 + "/nft/" + fu8Var.u2.slug);
-                break;
-            case 1:
-                try {
-                    fu8Var.c.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                fu8Var.f2.c(fu8Var.B2);
-                break;
-            default:
-                fu8Var.F2[0].setVisibility(8);
-                break;
+    public static wt8 c(Drawable drawable, xt8 xt8Var) {
+        if (drawable == null) {
+            return null;
         }
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int minimumHeight = drawable.getMinimumHeight();
+        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
+        drawable.draw(canvas);
+        xt8Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        xt8Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
+        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, xt8Var.f);
+        xt8Var.f.setXfermode(null);
+        int[] iArr = xt8Var.l;
+        wt8 wt8Var = new wt8(a.b.getResources(), createBitmap);
+        wt8Var.b = drawable;
+        int[] iArr2 = new int[iArr.length];
+        wt8Var.a = iArr2;
+        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
+        return wt8Var;
+    }
+
+    public static yt8 d() {
+        yt8 yt8Var = j;
+        if (yt8Var != null) {
+            return yt8Var;
+        }
+        yt8 yt8Var2 = new yt8();
+        j = yt8Var2;
+        return yt8Var2;
+    }
+
+    public final wt8 a(wt8 wt8Var) {
+        xt8 xt8Var = this.a;
+        int[] iArr = xt8Var.l;
+        int i = iArr[0];
+        int[] iArr2 = wt8Var.a;
+        return (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) ? wt8Var : c(wt8Var.b, xt8Var);
+    }
+
+    public final void b() {
+        int i = gyb.t9;
+        if (gyb.v0(null, i, false) != this.i) {
+            this.i = gyb.v0(null, i, false);
+            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
+        }
+        this.f = a(this.f);
+        this.g = a(this.g);
+    }
+
+    public final Paint e() {
+        if (!oj7.s1(ilc.t0).N3()) {
+            return this.b;
+        }
+        Paint paint = this.c;
+        if (paint == null) {
+            paint = new Paint(1);
+            this.c = paint;
+        }
+        paint.setColor(gyb.v0(null, gyb.xi, false));
+        return this.c;
+    }
+
+    public final void f(float f, float f2, int i, int i2) {
+        this.a.d(0, f, 0, i, f2, i2);
     }
 }

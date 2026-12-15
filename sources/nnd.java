@@ -1,59 +1,53 @@
 // default package
 
-import java.util.Map;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nnd implements gz7 {
-    public static final /* synthetic */ nnd b = new nnd(0);
-    public static final /* synthetic */ nnd c = new nnd(1);
-    public static final /* synthetic */ nnd d = new nnd(2);
-    public static final /* synthetic */ nnd e = new nnd(3);
-    public static final /* synthetic */ nnd f = new nnd(4);
-    public static final /* synthetic */ nnd g = new nnd(5);
-    public static final /* synthetic */ nnd h = new nnd(6);
-    public static final /* synthetic */ nnd i = new nnd(7);
-    public final /* synthetic */ byte a;
+public final class nnd extends xmd {
+    public static final nnd w = new nnd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public /* synthetic */ nnd(byte b2) {
-        this.a = b2;
+    public nnd(int i, Object[] objArr) {
+        super((byte) 3);
+        this.r = objArr;
+        this.s = i;
     }
 
-    @Override // m64
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Map.Entry entry = (Map.Entry) obj;
-                hz7 hz7Var = (hz7) obj2;
-                hz7Var.a(tnd.f, entry.getKey());
-                hz7Var.a(tnd.g, entry.getValue());
-                return;
-            case 1:
-                throw new p64("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 2:
-                Map.Entry entry2 = (Map.Entry) obj;
-                hz7 hz7Var2 = (hz7) obj2;
-                hz7Var2.a(jod.f, entry2.getKey());
-                hz7Var2.a(jod.g, entry2.getValue());
-                return;
-            case 3:
-                throw new p64("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 4:
-                Map.Entry entry3 = (Map.Entry) obj;
-                hz7 hz7Var3 = (hz7) obj2;
-                hz7Var3.a(jyd.f, entry3.getKey());
-                hz7Var3.a(jyd.g, entry3.getValue());
-                return;
-            case 5:
-                throw new p64("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 6:
-                Map.Entry entry4 = (Map.Entry) obj;
-                hz7 hz7Var4 = (hz7) obj2;
-                hz7Var4.a(n0e.f, entry4.getKey());
-                hz7Var4.a(n0e.g, entry4.getValue());
-                return;
-            default:
-                throw new p64("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        lkf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // efd
+    public final Object[] r() {
+        return this.r;
+    }
+
+    @Override // efd
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // efd
+    public final int t() {
+        return this.s;
+    }
+
+    @Override // xmd, efd
+    public final int w(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 }

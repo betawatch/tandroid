@@ -18,7 +18,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class oh4 {
     public byte[] A;
@@ -210,11 +210,11 @@ public final class oh4 {
                 if (!this.E && j > 10485760) {
                     this.D = true;
                 }
-                long f = mj7.s1(i2).n4.w3.f();
-                if (glc.h(k5.a(i2).a).p()) {
+                long f = oj7.s1(i2).n4.w3.f();
+                if (ilc.h(k5.a(i2).a).p()) {
                     i3 = 1024;
                     if (this.t > 2097152000) {
-                        f = mj7.s1(i2).n4.x3.f();
+                        f = oj7.s1(i2).n4.x3.f();
                     }
                 } else {
                     i3 = 1024;
@@ -231,7 +231,7 @@ public final class oh4 {
                     this.h = max;
                 }
                 this.e = Math.max(1, (this.i ? 32 : TLObject.FLAG_13) / max);
-                this.f = glc.h(k5.a(i2).a).p() ? (byte) 8 : (byte) 4;
+                this.f = ilc.h(k5.a(i2).a).p() ? (byte) 8 : (byte) 4;
                 if (z4) {
                     this.j = new ArrayList(this.e);
                     for (int i8 = 0; i8 < this.e; i8++) {
@@ -341,7 +341,7 @@ public final class oh4 {
                                                         System.arraycopy(this.z, 0, bArr6, 32, 32);
                                                         byte[] digest = messageDigest.digest(bArr6);
                                                         for (int i15 = 0; i15 < 4; i15++) {
-                                                            this.C |= ((digest[i15] ^ digest[i15 + 4]) & sv7.d4) << (i15 << 3);
+                                                            this.C |= ((digest[i15] ^ digest[i15 + 4]) & uv7.d4) << (i15 << 3);
                                                         }
                                                     } catch (Exception e3) {
                                                         cg4.g(e3, true);
@@ -576,22 +576,22 @@ public final class oh4 {
                         int f2 = tLObject != null ? tLObject.networkType : a.f();
                         if (i34 == 50331648) {
                             iArr3 = iArr4;
-                            xbb.c(i35).h(f2, 3, i30);
+                            zbb.c(i35).h(f2, 3, i30);
                             b3 = 3;
                         } else {
                             iArr3 = iArr4;
                             b3 = 3;
                             if (i34 != 33554432) {
                                 if (i34 == 16777216) {
-                                    xbb.c(i35).h(f2, 4, i30);
+                                    zbb.c(i35).h(f2, 4, i30);
                                     b4 = 4;
                                 } else {
                                     b4 = 4;
                                     if (i34 == 67108864) {
                                         if (str2 == null || !(str2.toLowerCase().endsWith("mp3") || str2.toLowerCase().endsWith("m4a"))) {
-                                            xbb.c(i35).h(f2, 5, i30);
+                                            zbb.c(i35).h(f2, 5, i30);
                                         } else {
-                                            xbb.c(i35).h(f2, 7, i30);
+                                            zbb.c(i35).h(f2, 7, i30);
                                         }
                                     }
                                 }
@@ -612,13 +612,13 @@ public final class oh4 {
                                     long max2 = j7 != 0 ? Math.max(oh4Var2.O, j7) : oh4Var2.t;
                                     uf4 uf4Var = oh4Var2.o;
                                     long j8 = oh4Var2.w;
-                                    ct5 ct5Var = uf4Var.d.F;
-                                    if (ct5Var != null) {
+                                    et5 et5Var = uf4Var.d.F;
+                                    if (et5Var != null) {
                                         bArr9 = bArr10;
                                         oh4Var = oh4Var2;
                                         b5 = b3;
                                         i27 = i35;
-                                        ct5Var.a(oh4Var, uf4Var.b, j8, max2, uf4Var.a);
+                                        et5Var.a(oh4Var, uf4Var.b, j8, max2, uf4Var.a);
                                     } else {
                                         i27 = i35;
                                         bArr9 = bArr10;
@@ -692,7 +692,7 @@ public final class oh4 {
                                         uf4 uf4Var2 = oh4Var4.o;
                                         uf4Var2.getClass();
                                         b6 = b5;
-                                        xf4.K.b(new of7(uf4Var2, uf4Var2.a, uf4Var2.b, uf4Var2.c, inputFile, (TLRPC.InputEncryptedFile) null, (byte[]) null, (byte[]) null, oh4Var4));
+                                        xf4.K.b(new qf7(uf4Var2, uf4Var2.a, uf4Var2.b, uf4Var2.c, inputFile, (TLRPC.InputEncryptedFile) null, (byte[]) null, (byte[]) null, oh4Var4));
                                         oh4Var4.b();
                                     } else {
                                         oh4 oh4Var5 = oh4Var;
@@ -711,27 +711,27 @@ public final class oh4 {
                                         byte[] bArr14 = oh4Var5.y;
                                         byte[] bArr15 = oh4Var5.z;
                                         uf4Var3.getClass();
-                                        xf4.K.b(new of7(uf4Var3, uf4Var3.a, uf4Var3.b, uf4Var3.c, (TLRPC.InputFile) null, inputEncryptedFile, bArr14, bArr15, oh4Var5));
+                                        xf4.K.b(new qf7(uf4Var3, uf4Var3.a, uf4Var3.b, uf4Var3.c, (TLRPC.InputFile) null, inputEncryptedFile, bArr14, bArr15, oh4Var5));
                                         oh4Var5.b();
                                     }
                                     if (i34 == 50331648) {
-                                        xbb.c(i27).i(a.f(), b6, 1);
+                                        zbb.c(i27).i(a.f(), b6, 1);
                                         return;
                                     }
                                     if (i34 == 33554432) {
-                                        xbb.c(i27).i(a.f(), 2, 1);
+                                        zbb.c(i27).i(a.f(), 2, 1);
                                         return;
                                     }
                                     if (i34 == 16777216) {
-                                        xbb.c(i27).i(a.f(), 4, 1);
+                                        zbb.c(i27).i(a.f(), 4, 1);
                                         return;
                                     }
                                     if (i34 == 67108864) {
                                         if (str2 == null || !(str2.toLowerCase().endsWith("mp3") || str2.toLowerCase().endsWith("m4a"))) {
-                                            xbb.c(i27).i(a.f(), 5, 1);
+                                            zbb.c(i27).i(a.f(), 5, 1);
                                             return;
                                         } else {
-                                            xbb.c(i27).i(a.f(), 7, 1);
+                                            zbb.c(i27).i(a.f(), 7, 1);
                                             return;
                                         }
                                     }
@@ -739,7 +739,7 @@ public final class oh4 {
                                 }
                                 return;
                             }
-                            xbb.c(i35).h(f2, 2, i30);
+                            zbb.c(i35).h(f2, 2, i30);
                         }
                         b4 = 4;
                         if (bArr10 != null) {
@@ -760,7 +760,7 @@ public final class oh4 {
                     sb2.append(" isBig=");
                     sb2.append(this.D);
                     sb2.append(" file_id=");
-                    dt8.r(this.s, sb2);
+                    ft8.r(this.s, sb2);
                 }
                 this.p.put(i19, iArr2[b]);
                 bm.f3(new mh4(this, iArr2, b));

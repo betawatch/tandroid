@@ -1,24 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class ndf {
-    public static final Object a(h3a h3aVar, h3a h3aVar2, hw4 hw4Var) {
-        Object js2Var;
-        Object C;
-        try {
-            xhc.a(2, hw4Var);
-            js2Var = hw4Var.invoke(h3aVar2, h3aVar);
-        } catch (Throwable th) {
-            js2Var = new js2(th, false);
-        }
-        m03 m03Var = m03.a;
-        if (js2Var == m03Var || (C = h3aVar.C(js2Var)) == gqd.b) {
-            return m03Var;
-        }
-        if (C instanceof js2) {
-            throw ((js2) C).a;
-        }
-        return gqd.a(C);
+public final class ndf {
+    public static mxf j;
+    public static final zld k;
+    public final String a;
+    public final String b;
+    public final tcf c;
+    public final ysa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new zld(objArr);
+    }
+
+    public ndf(Context context, ysa ysaVar, tcf tcfVar, String str) {
+        this.a = context.getPackageName();
+        this.b = tp2.a(context);
+        this.d = ysaVar;
+        this.c = tcfVar;
+        cff.l();
+        this.g = str;
+        aj9.O();
+        this.e = aj9.T(new ln7(this, (byte) 5));
+        aj9.O();
+        ysaVar.getClass();
+        this.f = aj9.T(new cdf(ysaVar, (byte) 0));
+        zld zldVar = k;
+        this.h = zldVar.containsKey(str) ? wv3.d(context, (String) zldVar.get(str), false) : -1;
     }
 }

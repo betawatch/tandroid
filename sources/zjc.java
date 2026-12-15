@@ -1,23 +1,45 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class zjc extends ve3 {
+    public final /* synthetic */ akc F;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class zjc extends bh0 {
-    public ByteBuffer d;
-
-    static {
-        Logger.getLogger(zjc.class.getName());
+    public zjc(akc akcVar) {
+        this.F = akcVar;
     }
 
-    @Override // bh0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
+    @Override // ve3
+    public final void M() {
+        akc akcVar = this.F;
+        if (akcVar.g1()) {
+            akcVar.invalidate();
+        }
+        akcVar.M1();
     }
 
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
+    @Override // ve3
+    public final void O() {
+        akc akcVar = this.F;
+        if (akcVar.g1()) {
+            akcVar.invalidate();
+        }
+        akcVar.M1();
+    }
+
+    @Override // ve3
+    public final void P(hh9 hh9Var) {
+        akc akcVar = this.F;
+        akcVar.invalidate();
+        akcVar.M1();
+    }
+
+    @Override // ve3
+    public final void Q() {
+        akc akcVar = this.F;
+        if (akcVar.g1()) {
+            akcVar.invalidate();
+        }
+        akcVar.M1();
     }
 }

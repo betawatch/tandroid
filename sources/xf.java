@@ -8,7 +8,7 @@ import org.json.JSONObject;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xf implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -40,7 +40,7 @@ public final /* synthetic */ class xf implements DialogInterface.OnDismissListen
                 }
                 break;
             case 1:
-                ((zmc) obj3).a(Integer.valueOf(((vi) obj).getValue() + (((ti) obj2).getValue() * 60)));
+                ((cnc) obj3).a(Integer.valueOf(((vi) obj).getValue() + (((ti) obj2).getValue() * 60)));
                 break;
             case 2:
                 e eVar2 = (e) obj2;
@@ -84,22 +84,22 @@ public final /* synthetic */ class xf implements DialogInterface.OnDismissListen
                 ((ChatActivityEnterView) obj3).M0 = null;
                 break;
             case 6:
-                ko6 ko6Var = (ko6) obj3;
+                mo6 mo6Var = (mo6) obj3;
                 boolean[] zArr2 = (boolean[]) obj;
-                if (ko6Var.d0 == ((de) obj2)) {
-                    ko6Var.d0 = null;
+                if (mo6Var.d0 == ((de) obj2)) {
+                    mo6Var.d0 = null;
                 }
-                if (!zArr2[0] && ko6Var.o()) {
-                    ko6Var.t(false);
+                if (!zArr2[0] && mo6Var.o()) {
+                    mo6Var.t(false);
                     break;
                 }
                 break;
             default:
                 boolean[] zArr3 = (boolean[]) obj2;
-                zmc zmcVar = (zmc) obj;
+                cnc cncVar = (cnc) obj;
                 if (!((boolean[]) obj3)[0] && !zArr3[0]) {
                     zArr3[0] = true;
-                    zmcVar.a("USER_DECLINED");
+                    cncVar.a("USER_DECLINED");
                     break;
                 }
                 break;

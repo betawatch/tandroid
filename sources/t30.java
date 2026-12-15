@@ -7,9 +7,9 @@ import java.io.File;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class t30 implements iuf {
+public final class t30 implements kuf {
     public long a;
     public Object b;
     public Object c;
@@ -52,30 +52,30 @@ public final class t30 implements iuf {
 
     public final u30 a() {
         Object obj;
-        if (!((j2c) this.b).p() && (obj = this.c) != null) {
-            m7f.f(((j2c) this.b).b(obj) != -1);
+        if (!((l2c) this.b).p() && (obj = this.c) != null) {
+            o7f.f(((l2c) this.b).b(obj) != -1);
         }
         return new u30(this);
     }
 
-    @Override // iuf
+    @Override // kuf
     public final oy zza() {
-        n2f n2fVar = (n2f) this.b;
-        elf elfVar = (elf) this.c;
+        p2f p2fVar = (p2f) this.b;
+        glf glfVar = (glf) this.c;
         long j = this.a;
         hh4 hh4Var = new hh4();
-        hh4Var.c = nkf.b;
-        byd bydVar = new byd((byte) 13);
-        bydVar.d = n2fVar.e.a();
-        bydVar.b = elfVar;
-        bydVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        hh4Var.e = new erf(bydVar);
+        hh4Var.c = pkf.b;
+        dyd dydVar = new dyd((byte) 13);
+        dydVar.d = p2fVar.e.a();
+        dydVar.b = glfVar;
+        dydVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        hh4Var.e = new grf(dydVar);
         return new oy(hh4Var, 0);
     }
 
     public t30() {
         this.a = 0L;
-        this.b = j2c.a;
+        this.b = l2c.a;
         this.c = null;
     }
 

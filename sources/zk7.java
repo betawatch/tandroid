@@ -1,45 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class zk7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ cm7 b;
+    public final /* synthetic */ TLRPC.TL_chatFull c;
 
-    public /* synthetic */ zk7(Object obj, int i, int i2, int i3, int i4, byte b) {
+    public /* synthetic */ zk7(cm7 cm7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
         this.a = b;
-        this.f = obj;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+        this.b = cm7Var;
+        this.c = tL_chatFull;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = this.b;
-        Object obj = this.f;
+        TLRPC.TL_chatFull tL_chatFull = this.c;
+        cm7 cm7Var = this.b;
         switch (b) {
             case 0:
-                ((am7) obj).F1(i4, i3, i2, i);
+                uv7 notificationCenter = cm7Var.getNotificationCenter();
+                Boolean bool = Boolean.FALSE;
+                notificationCenter.k(33, tL_chatFull, 0, bool, bool);
                 break;
             default:
-                hxb hxbVar = (hxb) obj;
-                hxbVar.J = null;
-                hxbVar.h = i4;
-                hxbVar.n = i3;
-                hxbVar.e = i2;
-                hxbVar.f = i;
-                hxbVar.g();
-                hxbVar.requestLayout();
+                uv7 notificationCenter2 = cm7Var.getNotificationCenter();
+                Boolean bool2 = Boolean.FALSE;
+                notificationCenter2.k(33, tL_chatFull, 0, bool2, bool2);
                 break;
         }
     }

@@ -1,100 +1,90 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ScrollView;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Field;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class qt8 extends FrameLayout {
-    private final Path a;
-    public final /* synthetic */ ScrollView b;
-    public final /* synthetic */ Drawable c;
-    public final /* synthetic */ st8 d;
+public final class qt8 extends rsc {
+    public final /* synthetic */ ut8 A0;
+    public long x0;
+    public boolean y0;
+    public final pt8 z0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qt8(st8 st8Var, Context context, ScrollView scrollView, Drawable drawable) {
+    public qt8(ut8 ut8Var, Context context) {
         super(context);
-        this.d = st8Var;
-        this.b = scrollView;
-        this.c = drawable;
-        this.a = new Path();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        st8 st8Var = this.d;
-        st8Var.q0.setBounds(0, ds1.k(2.0f, st8Var.C1 + st8Var.r0, 1), getMeasuredWidth(), getMeasuredHeight());
-        st8Var.q0.draw(canvas);
-        super.dispatchDraw(canvas);
-        e30 e30Var = st8Var.D1;
-        if (e30Var == null || e30Var.getVisibility() != 0 || st8Var.D1.getAlpha() == 0.0f) {
-            return;
+        this.A0 = ut8Var;
+        try {
+            Field declaredField = rsc.class.getDeclaredField("r");
+            declaredField.setAccessible(true);
+            pt8 pt8Var = new pt8(this, getContext());
+            this.z0 = pt8Var;
+            declaredField.set(this, pt8Var);
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
-        int bottom = st8Var.D1.getBottom();
-        int measuredWidth = getMeasuredWidth();
-        int bottom2 = st8Var.D1.getBottom();
-        Drawable drawable = this.c;
-        drawable.setBounds(0, bottom, measuredWidth, drawable.getIntrinsicHeight() + bottom2);
-        drawable.setAlpha((int) (st8Var.D1.getAlpha() * 255.0f));
-        drawable.draw(canvas);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+    public final boolean A(MotionEvent motionEvent) {
+        pt8 pt8Var;
         if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            st8 st8Var = this.d;
-            if (y < bm.M(2.0f) + (st8Var.C1 - st8Var.r0)) {
-                st8Var.dismiss();
+            this.x0 = System.currentTimeMillis();
+            return true;
+        }
+        if (motionEvent.getAction() == 1) {
+            if (System.currentTimeMillis() - this.x0 <= ViewConfiguration.getTapTimeout() && (pt8Var = this.z0) != null && pt8Var.isFinished()) {
+                this.y0 = true;
+                float x = motionEvent.getX();
+                float width = getWidth() * 0.45f;
+                ut8 ut8Var = this.A0;
+                int i = ut8Var.w1;
+                if (x <= width) {
+                    int i2 = i - 1;
+                    if (i2 >= 0) {
+                        x(i2, true);
+                    }
+                } else if (i + 1 < ut8Var.j1.size()) {
+                    x(ut8Var.w1 + 1, true);
+                }
+                this.y0 = false;
+                return false;
             }
+        } else if (motionEvent.getAction() == 3) {
+            this.x0 = -1L;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != this.b) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        this.a.rewind();
-        RectF rectF = bm.P;
-        rectF.set(getPaddingLeft(), bm.M(18.0f) + this.d.C1, getMeasuredWidth() - getPaddingRight(), getMeasuredHeight());
-        this.a.addRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), Path.Direction.CW);
-        canvas.clipPath(this.a);
-        super.drawChild(canvas, view, j);
-        canvas.restore();
-        return true;
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
         return false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        st8 st8Var = this.d;
-        st8Var.B1 = 0;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_31);
-        ScrollView scrollView = this.b;
-        scrollView.measure(i, makeMeasureSpec);
-        st8Var.B1 = (View.MeasureSpec.getSize(i2) - scrollView.getMeasuredHeight()) + st8Var.r0;
-        super.onMeasure(i, i2);
-        st8Var.y0();
+    @Override // rsc, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        try {
+            A(motionEvent);
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (Exception unused) {
+            return false;
+        }
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.a0(f);
+    @Override // rsc, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M = bm.M(100.0f);
+        if (getChildCount() > 0) {
+            getChildAt(0).measure(i, 0);
+            M = getChildAt(0).getMeasuredHeight();
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M + this.A0.B1, TLObject.FLAG_30));
+    }
+
+    @Override // rsc, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.A0.r1) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent) || A(motionEvent);
     }
 }

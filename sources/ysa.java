@@ -1,25 +1,33 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ysa extends rz2 {
-    public zsa a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ zsa c;
-    public int d;
+public final class ysa {
+    public static final qs2 b;
+    public final Context a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ysa(zsa zsaVar, rz2 rz2Var) {
-        super(rz2Var);
-        this.c = zsaVar;
+    static {
+        ps2 b2 = qs2.b(ysa.class);
+        b2.a(lh3.b(cn7.class));
+        b2.a(lh3.b(Context.class));
+        b2.f = new cmd((byte) 4);
+        b = b2.b();
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.a(null, this);
+    public ysa(Context context) {
+        this.a = context;
+    }
+
+    public final synchronized String a() {
+        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
+        if (string != null) {
+            return string;
+        }
+        String uuid = UUID.randomUUID().toString();
+        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
+        return uuid;
     }
 }

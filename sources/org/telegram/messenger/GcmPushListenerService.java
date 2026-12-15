@@ -5,17 +5,17 @@ import android.util.Log;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class GcmPushListenerService extends FirebaseMessagingService {
     public static final /* synthetic */ int n = 0;
 
     @Override // com.google.firebase.messaging.FirebaseMessagingService
-    public final void c(wi9 wi9Var) {
+    public final void c(yi9 yi9Var) {
         long parseLong;
-        Bundle bundle = wi9Var.a;
+        Bundle bundle = yi9Var.a;
         String string = bundle.getString("from");
-        if (wi9Var.b == null) {
+        if (yi9Var.b == null) {
             pt ptVar = new pt(0);
             for (String str : bundle.keySet()) {
                 Object obj = bundle.get(str);
@@ -26,9 +26,9 @@ public class GcmPushListenerService extends FirebaseMessagingService {
                     }
                 }
             }
-            wi9Var.b = ptVar;
+            yi9Var.b = ptVar;
         }
-        HashMap hashMap = new HashMap(wi9Var.b);
+        HashMap hashMap = new HashMap(yi9Var.b);
         Object obj2 = bundle.get("google.sent_time");
         if (obj2 instanceof Long) {
             parseLong = ((Long) obj2).longValue();

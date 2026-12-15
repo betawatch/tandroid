@@ -1,80 +1,48 @@
 // default package
 
-import android.content.Context;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public abstract class ebb extends dbb {
-    public final int w;
-    public final /* synthetic */ tbb x;
+public final class ebb {
+    public final qo4 a;
+    public hb6 b;
+    public final int c;
+    public final /* synthetic */ fbb d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ebb(tbb tbbVar, Context context, int i, int i2, wg0 wg0Var) {
-        super(context, i2, wg0Var, null);
-        this.x = tbbVar;
-        this.w = i;
-    }
-
-    @Override // dbb
-    public final void b(fbb fbbVar) {
-        int i;
-        tbb tbbVar = this.x;
-        i = ((e) tbbVar).classGuid;
-        fbbVar.a(this.w, i, tbbVar.a.stats_dc, new eq1(tbbVar, this.r, (byte) 1));
-    }
-
-    @Override // dbb
-    public final void c() {
-        int i;
-        if (this.r.c <= 0) {
-            performClick();
-            xg0 xg0Var = this.b;
-            if (xg0Var.u0.H) {
-                long selectedDate = xg0Var.getSelectedDate();
-                fbb fbbVar = this.r;
-                if (this.s == 4) {
-                    fbbVar.e = new a0b(fbbVar.d, selectedDate);
-                    g(false);
-                    return;
-                }
-                if (fbbVar.g == null) {
-                    return;
-                }
-                tbb tbbVar = this.x;
-                tbbVar.d0();
-                String str = this.r.g + "_" + selectedDate;
-                am1 am1Var = (am1) tbbVar.V.i(str);
-                if (am1Var != null) {
-                    this.r.e = am1Var;
-                    g(false);
-                    return;
-                }
-                TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
-                tL_loadAsyncGraph.token = this.r.g;
-                if (selectedDate != 0) {
-                    tL_loadAsyncGraph.x = selectedDate;
-                    tL_loadAsyncGraph.flags |= 1;
-                }
-                sbb sbbVar = new sbb();
-                tbbVar.Z = sbbVar;
-                tbbVar.T.getClass();
-                sbbVar.a = RecyclerView.T(this);
-                xg0Var.u0.d(true, false);
-                int i2 = this.w;
-                int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tL_loadAsyncGraph, new iw8(this, str, sbbVar, (byte) 23), null, null, 0, tbbVar.a.stats_dc, 1, true);
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                i = ((e) tbbVar).classGuid;
-                connectionsManager.bindRequestToGuid(sendRequest, i);
-            }
-        }
-    }
-
-    @Override // dbb
-    public final void f() {
-        this.x.d0();
+    public ebb(fbb fbbVar, int i) {
+        this.d = fbbVar;
+        this.c = i;
+        qo4 qo4Var = new qo4(fbbVar.getContext());
+        qo4Var.c = true;
+        TextPaint textPaint = new TextPaint(1);
+        qo4Var.e = textPaint;
+        qo4Var.f = new Paint(1);
+        Paint paint = new Paint(1);
+        qo4Var.h = paint;
+        Paint paint2 = new Paint(1);
+        qo4Var.n = paint2;
+        qo4Var.x = bm.M(35.0f);
+        qo4Var.y = bm.M(22.0f);
+        qo4Var.E = bm.M(8.0f);
+        qo4Var.F = bm.M(3.5f);
+        qo4Var.G = new RectF();
+        qo4Var.H = 0.0f;
+        textPaint.setTextSize(bm.M(14.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
+        paint.setStrokeWidth(bm.O(1.5f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStrokeWidth(bm.M(2.0f));
+        this.a = qo4Var;
+        qo4Var.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
+        fbbVar.h.addView(qo4Var);
+        fbbVar.n.add(this);
     }
 }

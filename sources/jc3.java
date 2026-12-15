@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class jc3 extends bh0 {
     public static final Logger m = Logger.getLogger(jc3.class.getName());
@@ -21,18 +21,18 @@ public final class jc3 extends bh0 {
 
     @Override // bh0
     public final void b(ByteBuffer byteBuffer) {
-        this.d = i1f.a(byteBuffer.get());
-        int a = i1f.a(byteBuffer.get());
+        this.d = k1f.a(byteBuffer.get());
+        int a = k1f.a(byteBuffer.get());
         this.e = a >>> 2;
         this.f = (a >> 1) & 1;
-        this.g = i1f.a(byteBuffer.get()) + (i1f.f(byteBuffer) << 8);
-        this.h = i1f.g(byteBuffer);
-        this.i = i1f.g(byteBuffer);
+        this.g = k1f.a(byteBuffer.get()) + (k1f.f(byteBuffer) << 8);
+        this.h = k1f.g(byteBuffer);
+        this.i = k1f.g(byteBuffer);
         int remaining = byteBuffer.remaining();
         Logger logger = m;
         if (remaining > 2) {
             int position = byteBuffer.position();
-            bh0 a2 = fz7.a(this.d, byteBuffer);
+            bh0 a2 = hz7.a(this.d, byteBuffer);
             int position2 = byteBuffer.position() - position;
             logger.finer(a2 + " - DecoderConfigDescr1 read: " + position2 + ", size: " + Integer.valueOf(a2.a()));
             int a3 = a2.a();
@@ -47,7 +47,7 @@ public final class jc3 extends bh0 {
         }
         while (byteBuffer.remaining() > 2) {
             long position3 = byteBuffer.position();
-            bh0 a4 = fz7.a(this.d, byteBuffer);
+            bh0 a4 = hz7.a(this.d, byteBuffer);
             logger.finer(a4 + " - DecoderConfigDescr2 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a4.a()));
         }
     }
@@ -72,7 +72,7 @@ public final class jc3 extends bh0 {
         if (bArr == null) {
             bArr = new byte[0];
         }
-        sb.append(bqd.a(0, bArr));
+        sb.append(dqd.a(0, bArr));
         sb.append(", profileLevelIndicationDescriptors=");
         ArrayList arrayList = this.k;
         sb.append(arrayList == null ? "null" : Arrays.asList(arrayList).toString());

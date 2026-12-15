@@ -6,7 +6,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class p92 implements q44 {
     public final /* synthetic */ q92 a;
@@ -47,7 +47,7 @@ public final class p92 implements q44 {
 
     @Override // q44
     public final void j(int i) {
-        zo9 focusedEditTextOrNull;
+        bp9 focusedEditTextOrNull;
         q92 q92Var = this.a;
         if (i != 0 && (focusedEditTextOrNull = q92Var.K.getFocusedEditTextOrNull()) != null) {
             q92Var.R = focusedEditTextOrNull;
@@ -64,7 +64,7 @@ public final class p92 implements q44 {
 
     @Override // q44
     public final boolean l() {
-        zo9 n0 = this.a.n0();
+        bp9 n0 = this.a.n0();
         if (n0 == null || n0.length() == 0) {
             return false;
         }
@@ -75,7 +75,7 @@ public final class p92 implements q44 {
     @Override // q44
     public final void m(String str) {
         q92 q92Var = this.a;
-        zo9 n0 = q92Var.n0();
+        bp9 n0 = q92Var.n0();
         if (n0 != null) {
             int o0 = q92Var.o0(n0);
             try {
@@ -99,7 +99,7 @@ public final class p92 implements q44 {
     @Override // q44
     public final void w(long j, TLRPC.Document document, String str, boolean z) {
         q92 q92Var = this.a;
-        zo9 n0 = q92Var.n0();
+        bp9 n0 = q92Var.n0();
         if (n0 != null) {
             int o0 = q92Var.o0(n0);
             try {
@@ -143,7 +143,7 @@ public final class p92 implements q44 {
     }
 
     @Override // q44
-    public final void g(mgc mgcVar) {
+    public final void g(ogc ogcVar) {
     }
 
     @Override // q44
@@ -179,6 +179,6 @@ public final class p92 implements q44 {
     }
 
     @Override // q44
-    public final void x(View view, TLRPC.Document document, String str, Object obj, xa7 xa7Var, boolean z, int i) {
+    public final void x(View view, TLRPC.Document document, String str, Object obj, za7 za7Var, boolean z, int i) {
     }
 }

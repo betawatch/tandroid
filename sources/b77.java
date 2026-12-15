@@ -1,30 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class b77 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k77 b;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ b77(k77 k77Var, byte b) {
-        this.a = b;
-        this.b = k77Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class b77 extends m77 {
+    public final /* synthetic */ byte E = 1;
+    public final /* synthetic */ Object F;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b77(zv0 zv0Var, zv0 zv0Var2, FrameLayout frameLayout, long j) {
+        super(zv0Var2, frameLayout, j, true);
+        this.F = zv0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        k77 k77Var = this.b;
+    @Override // m77
+    public final void f(String str, boolean z, boolean z2) {
+        a aVar;
+        byte b = this.E;
+        Object obj = this.F;
         switch (b) {
             case 0:
-                k77Var.e();
-                break;
-            case 1:
-                k77.k(k77Var.q, true, true);
-                break;
+                if (!z2) {
+                    super.f(str, z, z2);
+                    break;
+                } else {
+                    aVar = ((e) ((zv0) obj)).actionBar;
+                    aVar.setSearchFieldText("");
+                    break;
+                }
             default:
-                k77Var.e();
+                u02 u02Var = (u02) obj;
+                zcb zcbVar = u02Var.M1;
+                if (!this.e.isEmpty()) {
+                    if (!z2) {
+                        super.f(str, z, z2);
+                        break;
+                    } else {
+                        u02Var.r1.L.setText("");
+                        break;
+                    }
+                } else if (zcbVar.getVisibility() != 4) {
+                    zcbVar.setVisibility(4);
+                    break;
+                }
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b77(u02 u02Var, e eVar, my0 my0Var, long j) {
+        super(eVar, my0Var, j, false);
+        this.F = u02Var;
     }
 }

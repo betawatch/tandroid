@@ -1,15 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public interface xx5 {
-    Object a(ib3 ib3Var);
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class xx5 {
+    public final int a;
+    public final int b;
 
-    Object b(qz2 qz2Var);
+    public xx5(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
 
-    Object c(tv4 tv4Var, qz2 qz2Var);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && xx5.class == obj.getClass()) {
+            xx5 xx5Var = (xx5) obj;
+            if (this.a == xx5Var.a && this.b == xx5Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    kq4 d();
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
+    }
 
-    Object e(hw4 hw4Var, qz2 qz2Var);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return ss9.k(sb, this.b, ")");
+    }
 }

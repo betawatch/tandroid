@@ -1,37 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class xh6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ii6 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ uz5 b;
+    public final /* synthetic */ gi6 c;
 
-    public /* synthetic */ xh6(ii6 ii6Var, int i, byte b) {
+    public /* synthetic */ xh6(uz5 uz5Var, gi6 gi6Var, byte b) {
         this.a = b;
-        this.b = ii6Var;
-        this.c = i;
+        this.b = uz5Var;
+        this.c = gi6Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        ii6 ii6Var = this.b;
+        gi6 gi6Var = this.c;
+        uz5 uz5Var = this.b;
         switch (b) {
             case 0:
-                ii6Var.P = false;
-                ii6Var.j(i);
-                break;
-            case 1:
-                ii6Var.P = false;
-                ii6Var.j(i);
-                break;
-            case 2:
-                ii6Var.Z0(i, null, true, null);
+                uz5Var.run();
+                gi6Var.a();
                 break;
             default:
-                ii6Var.Z0(i, null, true, null);
+                uz5Var.run();
+                gi6Var.a();
                 break;
         }
     }

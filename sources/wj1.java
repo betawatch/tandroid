@@ -3,22 +3,22 @@
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class wj1 extends ng0 {
-    public vu5 i;
-    public vu5 j;
+    public xu5 i;
+    public xu5 j;
 
     @Override // w30
     public final void d(ByteBuffer byteBuffer) {
-        vu5 vu5Var = this.j;
-        vu5Var.getClass();
+        xu5 xu5Var = this.j;
+        xu5Var.getClass();
         int position = byteBuffer.position();
         int limit = byteBuffer.limit();
         ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
         while (position < limit) {
-            for (int i = 0; i < vu5Var.b; i++) {
-                int u = (pmc.u(this.b.c) * vu5Var.b(i)) + position;
+            for (int i = 0; i < xu5Var.b; i++) {
+                int u = (smc.u(this.b.c) * xu5Var.b(i)) + position;
                 int i2 = this.b.c;
                 if (i2 != 2) {
                     if (i2 != 3) {
@@ -31,7 +31,7 @@ public final class wj1 extends ng0 {
                                                 if (i2 != 1879048192) {
                                                     if (i2 != 1895825408) {
                                                         if (i2 != 1912602624) {
-                                                            zad.d(this.b.c, "Unexpected encoding: ");
+                                                            bbd.d(this.b.c, "Unexpected encoding: ");
                                                             return;
                                                         }
                                                     }
@@ -51,9 +51,9 @@ public final class wj1 extends ng0 {
                                 u += 2;
                             }
                             int i3 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(u) << 8) & 65280)) >> 8;
-                            m7f.h(((-16777216) & i3) == 0 || (i3 & (-8388608)) == -8388608, "Value out of range of 24-bit integer: %s", Integer.toHexString(i3));
-                            m7f.f(l.remaining() >= 3);
-                            l.put((byte) (l.order() == byteOrder ? (i3 & 16711680) >> 16 : i3 & sv7.d4)).put((byte) ((65280 & i3) >> 8)).put((byte) (l.order() == byteOrder ? i3 & sv7.d4 : (i3 & 16711680) >> 16));
+                            o7f.h(((-16777216) & i3) == 0 || (i3 & (-8388608)) == -8388608, "Value out of range of 24-bit integer: %s", Integer.toHexString(i3));
+                            o7f.f(l.remaining() >= 3);
+                            l.put((byte) (l.order() == byteOrder ? (i3 & 16711680) >> 16 : i3 & uv7.d4)).put((byte) ((65280 & i3) >> 8)).put((byte) (l.order() == byteOrder ? i3 & uv7.d4 : (i3 & 16711680) >> 16));
                         }
                         l.putFloat(byteBuffer.getFloat(u));
                     } else {
@@ -71,21 +71,21 @@ public final class wj1 extends ng0 {
     @Override // ng0
     public final s30 h(s30 s30Var) {
         int i = s30Var.c;
-        vu5 vu5Var = this.i;
-        if (vu5Var == null) {
+        xu5 xu5Var = this.i;
+        if (xu5Var == null) {
             return s30.e;
         }
         int i2 = s30Var.b;
-        if (!pmc.N(i)) {
+        if (!smc.N(i)) {
             throw new v30(s30Var);
         }
-        int i3 = vu5Var.b;
+        int i3 = xu5Var.b;
         boolean z = i2 != i3;
         int i4 = 0;
         while (i4 < i3) {
-            int b = vu5Var.b(i4);
+            int b = xu5Var.b(i4);
             if (b >= i2) {
-                throw new v30("Channel map (" + vu5Var + ") trying to access non-existent input channel.", s30Var);
+                throw new v30("Channel map (" + xu5Var + ") trying to access non-existent input channel.", s30Var);
             }
             z |= b != i4;
             i4++;

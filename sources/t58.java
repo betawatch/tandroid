@@ -1,62 +1,48 @@
 // default package
 
-import android.view.GestureDetector;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class t58 extends GestureDetector.SimpleOnGestureListener {
-    public float a;
-    public boolean b;
-    public float c;
-    public final /* synthetic */ v58 d;
+public final class t58 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public float U;
+    public float V;
+    public final e61 W;
+    public boolean a0;
 
-    public t58(v58 v58Var) {
-        this.d = v58Var;
+    public t58(u58 u58Var, Context context) {
+        super(context, u58Var.h1);
+        this.W = new e61(this);
+        this.a0 = true;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        v58 v58Var = this.d;
-        boolean contains = v58Var.e.contains(motionEvent.getX(), motionEvent.getY());
-        if (v58Var.f != contains) {
-            v58Var.f = contains;
-            v58Var.invalidate();
-            if (contains) {
-                u58 u58Var = v58Var.L;
-                this.a = u58Var != null ? u58Var.get() : v58Var.I.c;
-                this.b = false;
-            }
+    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float a = this.W.a(0.05f);
+        if (a < 1.0f) {
+            canvas.save();
+            canvas.scale(a, a, this.U, this.V);
         }
-        return v58Var.f;
+        super.dispatchDraw(canvas);
+        if (a < 1.0f) {
+            canvas.restore();
+        }
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        v58 v58Var = this.d;
-        if (v58Var.f) {
-            if (!this.b) {
-                this.c = motionEvent.getY() - motionEvent2.getY();
-                this.b = true;
-            }
-            float f3 = this.a;
-            float y = ((motionEvent.getY() - motionEvent2.getY()) - this.c) / v58Var.e.height();
-            float f4 = v58Var.H;
-            float f5 = v58Var.G;
-            float a = o4f.a(jo4.z(f4, f5, y, f3), f5, f4);
-            u58 u58Var = v58Var.L;
-            if (u58Var != null) {
-                u58Var.K1(a);
-            } else {
-                v58Var.I.c = a;
-            }
-            v58Var.x.e(true, a);
-            Runnable runnable = v58Var.J;
-            if (runnable != null) {
-                runnable.run();
-            }
-            v58Var.invalidate();
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        e61 e61Var = this.W;
+        if (action == 0) {
+            this.U = motionEvent.getX();
+            this.V = motionEvent.getY();
+            e61Var.c(this.a0);
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            e61Var.c(false);
         }
-        return v58Var.f;
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

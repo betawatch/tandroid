@@ -1,44 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ln1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ k3a b;
+    public final /* synthetic */ m3a b;
 
-    public /* synthetic */ ln1(k3a k3aVar, byte b) {
+    public /* synthetic */ ln1(m3a m3aVar, byte b) {
         this.a = b;
-        this.b = k3aVar;
+        this.b = m3aVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        k3a k3aVar = this.b;
+        m3a m3aVar = this.b;
         switch (b) {
             case 0:
-                if (!k3aVar.N) {
-                    k3aVar.N = true;
-                    k3aVar.a(new ln1(k3aVar, (byte) 2), false);
-                    k3aVar.s.invalidate();
+                if (!m3aVar.N) {
+                    m3aVar.N = true;
+                    m3aVar.a(new ln1(m3aVar, (byte) 2), false);
+                    m3aVar.s.invalidate();
                     break;
                 }
                 break;
             case 1:
-                k3aVar.dismiss();
+                m3aVar.dismiss();
                 break;
             case 2:
-                k3aVar.getClass();
-                bm.f3(new ln1(k3aVar, (byte) 4));
+                m3aVar.getClass();
+                bm.f3(new ln1(m3aVar, (byte) 4));
                 break;
             case 3:
-                bm.f3(new ln1(k3aVar, (byte) 5));
+                bm.f3(new ln1(m3aVar, (byte) 5));
                 break;
             case 4:
-                k3aVar.c();
+                m3aVar.c();
                 break;
             default:
-                k3aVar.b();
+                m3aVar.b();
                 break;
         }
     }

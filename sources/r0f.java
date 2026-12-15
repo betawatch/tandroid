@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class r0f implements gz7 {
-    public static final r0f a = new r0f();
+public final class r0f {
+    public final Long a;
+    public final i0f b;
+    public final hze c;
+    public final Integer d;
+    public final Integer e;
+    public final Integer f;
+    public final Integer g;
 
-    static {
-        l4c.y(l4c.p(zxd.class, new uvd(1)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ r0f(it2 it2Var) {
+        this.a = (Long) it2Var.a;
+        this.b = (i0f) it2Var.b;
+        this.c = (hze) it2Var.c;
+        this.d = (Integer) it2Var.d;
+        this.e = (Integer) it2Var.e;
+        this.f = (Integer) it2Var.f;
+        this.g = (Integer) it2Var.h;
     }
 }

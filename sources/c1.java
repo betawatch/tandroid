@@ -20,7 +20,7 @@ import org.telegram.ui.j;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class c1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -96,19 +96,19 @@ public final /* synthetic */ class c1 implements Runnable {
                 break;
             case 1:
                 q1 q1Var = (q1) this.b;
-                oh6 oh6Var = q1Var.d;
-                if (oh6Var != null) {
-                    q1Var.h.F.m(oh6Var, true);
+                qh6 qh6Var = q1Var.d;
+                if (qh6Var != null) {
+                    q1Var.h.F.m(qh6Var, true);
                     return;
                 }
                 return;
             case 2:
-                ((ql7) this.b).run();
+                ((sl7) this.b).run();
                 return;
             case 3:
-                nv6 nv6Var = (nv6) this.b;
+                pv6 pv6Var = (pv6) this.b;
                 Drawable drawable = ActionBarLayout.w1;
-                bm.f3(nv6Var);
+                bm.f3(pv6Var);
                 return;
             case 4:
                 ((s7) this.b).setSelectedForDelete(false);
@@ -186,9 +186,9 @@ public final /* synthetic */ class c1 implements Runnable {
                 bm.H3((EditText) this.b);
                 return;
             case 14:
-                upa upaVar = (upa) this.b;
-                if (upaVar.getAdapter() != null) {
-                    upaVar.getAdapter().f();
+                wpa wpaVar = (wpa) this.b;
+                if (wpaVar.getAdapter() != null) {
+                    wpaVar.getAdapter().f();
                     return;
                 }
                 return;
@@ -201,14 +201,14 @@ public final /* synthetic */ class c1 implements Runnable {
                 mm mmVar = (mm) this.b;
                 ArrayList arrayList = new ArrayList(mmVar.c);
                 mmVar.c.clear();
-                am7.a0(mmVar.e).a.b(new im(mmVar, arrayList, (byte) 0));
+                cm7.a0(mmVar.e).a.b(new im(mmVar, arrayList, (byte) 0));
                 mmVar.d = null;
                 return;
             case 17:
                 ((om) this.b).invalidate();
                 return;
             case 18:
-                ((nza) this.b).h();
+                ((pza) this.b).h();
                 return;
             case 19:
                 ((bt) this.b).presentFragment(new PremiumPreviewFragment(0, "settings"));
@@ -230,7 +230,7 @@ public final /* synthetic */ class c1 implements Runnable {
                 o oVar2 = ((j) ((ov) this.b).b).y;
                 View view2 = oVar2.P;
                 if (view2 != null) {
-                    oVar2.Q.addView(view2, j3f.c(-1.0f, -1));
+                    oVar2.Q.addView(view2, l3f.c(-1.0f, -1));
                     oVar2.Q.setVisibility(0);
                     return;
                 }
@@ -280,7 +280,7 @@ public final /* synthetic */ class c1 implements Runnable {
                     }
                     TL_iv.PageBlock pageBlock = (i3 < 0 || i3 >= arrayList2.size()) ? null : (TL_iv.PageBlock) arrayList2.get(i3);
                     if (pageBlock == null || pageBlock.cachedHeight == 0 || pageBlock.cachedWidth != View.MeasureSpec.getSize(makeMeasureSpec)) {
-                        fh9 a = ayVar.a(exVar, ay.I(pageBlock));
+                        hh9 a = ayVar.a(exVar, ay.I(pageBlock));
                         View view3 = a.a;
                         i4 = i11;
                         i5 = i12;
@@ -308,7 +308,7 @@ public final /* synthetic */ class c1 implements Runnable {
                         i6 = 0;
                     }
                 }
-                bm.f3(new ql7(ayVar, i12, iArr, iArr2));
+                bm.f3(new sl7(ayVar, i12, iArr, iArr2));
                 return;
             case 27:
                 a();

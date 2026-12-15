@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y30 implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
@@ -32,9 +32,9 @@ public final /* synthetic */ class y30 implements DialogInterface.OnClickListene
         Object obj = this.b;
         switch (b) {
             case 0:
-                jy9 jy9Var = (jy9) obj;
-                usd.a.b(i == 0 ? m40.a : m40.b);
-                ((z30) jy9Var.c).g(1);
+                ly9 ly9Var = (ly9) obj;
+                wsd.a.b(i == 0 ? m40.a : m40.b);
+                ((z30) ly9Var.c).g(1);
                 break;
             case 1:
                 om3 om3Var = (om3) obj;
@@ -57,22 +57,22 @@ public final /* synthetic */ class y30 implements DialogInterface.OnClickListene
                         }
                     }
                 } else {
-                    am7 messagesStorage = om3Var.getMessagesStorage();
-                    messagesStorage.a.b(new tj7(messagesStorage, i3, b2));
+                    cm7 messagesStorage = om3Var.getMessagesStorage();
+                    messagesStorage.a.b(new vj7(messagesStorage, i3, b2));
                     break;
                 }
                 break;
             case 2:
-                ko6 ko6Var = (ko6) obj;
+                mo6 mo6Var = (mo6) obj;
                 if (i != 0) {
-                    ProfileActivity.x3(ko6Var.h0.getParentActivity(), false);
+                    ProfileActivity.x3(mo6Var.h0.getParentActivity(), false);
                     break;
                 } else {
                     o21.a = !o21.a;
                     a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", o21.a).commit();
-                    m41.b0(ko6Var.h0).Q(R.raw.chats_infotip, 36, o21.a ? "Logs enabled." : "Logs disabled.").j();
+                    m41.b0(mo6Var.h0).Q(R.raw.chats_infotip, 36, o21.a ? "Logs enabled." : "Logs disabled.").j();
                     if (o21.a) {
-                        dt8.r(a.s, new StringBuilder("app start time = "));
+                        ft8.r(a.s, new StringBuilder("app start time = "));
                         try {
                             cg4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
                             break;
@@ -84,16 +84,16 @@ public final /* synthetic */ class y30 implements DialogInterface.OnClickListene
                 }
                 break;
             case 3:
-                s98 s98Var = (s98) obj;
+                u98 u98Var = (u98) obj;
                 if (i != 0) {
                     if (i == 1) {
-                        s98Var.x = "female";
-                        s98Var.Z[4].setText(ii6.M0(2131747211, null));
+                        u98Var.x = "female";
+                        u98Var.Z[4].setText(ki6.M0(2131747211, null));
                         break;
                     }
                 } else {
-                    s98Var.x = "male";
-                    s98Var.Z[4].setText(ii6.M0(2131747150, null));
+                    u98Var.x = "male";
+                    u98Var.Z[4].setText(ki6.M0(2131747150, null));
                     break;
                 }
                 break;
@@ -102,18 +102,18 @@ public final /* synthetic */ class y30 implements DialogInterface.OnClickListene
                 break;
             default:
                 mo2 mo2Var = (mo2) obj;
-                t6d t6dVar = (t6d) mo2Var.e;
+                v6d v6dVar = (v6d) mo2Var.e;
                 Activity activity = (Activity) mo2Var.c;
                 try {
                     if (i != 0) {
                         if (i != 1) {
                             if (i != 2) {
                                 if (i == 3) {
-                                    t6dVar.b(null, null, false);
+                                    v6dVar.b(null, null, false);
                                     break;
                                 }
                             } else {
-                                t6dVar.a();
+                                v6dVar.a();
                                 break;
                             }
                         } else {

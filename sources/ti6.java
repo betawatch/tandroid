@@ -1,88 +1,59 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.Serializable;
-import org.telegram.messenger.Utilities;
+import android.location.Address;
+import android.location.Geocoder;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ti6 implements xmc, vd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nj6 b;
+public final /* synthetic */ class ti6 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ pj6 b;
+    public final /* synthetic */ qj6 c;
+    public final /* synthetic */ de d;
 
-    public /* synthetic */ ti6(nj6 nj6Var, byte b) {
-        this.a = b;
-        this.b = nj6Var;
+    public /* synthetic */ ti6(pj6 pj6Var, de deVar, qj6 qj6Var) {
+        this.b = pj6Var;
+        this.d = deVar;
+        this.c = qj6Var;
     }
 
-    @Override // xmc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        nj6 nj6Var = this.b;
-        iic iicVar = (iic) obj;
-        int i = iicVar.d;
-        byte b = 3;
-        if (i != 1 && iicVar.c != nj6Var.f) {
-            if (i == 2) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(nj6Var.getParentActivity());
-                alertDialog$Builder.a.S = ii6.M0(2131752669, null);
-                alertDialog$Builder.a.U = ii6.M0(2131752670, null);
-                alertDialog$Builder.j(ii6.M0(2131745963, null), new ti6(nj6Var, b));
-                alertDialog$Builder.g(ii6.M0(2131752564, null), null);
-                nj6Var.showDialog(alertDialog$Builder.a);
-                return;
-            }
-            return;
-        }
-        if (nj6Var.x != null && iicVar.c != nj6Var.f) {
-            nj6Var.x = null;
-            nj6Var.a.h3.O(true);
-            return;
-        }
-        oj6 oj6Var = new oj6(8);
-        TLRPC.GeoPoint geoPoint = nj6Var.x;
-        if (geoPoint != null) {
-            TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
-            tL_channelLocation.address = nj6Var.y;
-            TLRPC.GeoPoint geoPoint2 = nj6Var.x;
-            tL_channelLocation.geo_point = geoPoint2;
-            oj6Var.I0 = tL_channelLocation;
-            geoPoint = geoPoint2;
-        }
-        oj6Var.M0 = new v64(nj6Var, oj6Var, (byte) 22);
-        if (geoPoint != null || TextUtils.isEmpty(nj6Var.y)) {
-            nj6Var.presentFragment(oj6Var);
-            return;
-        }
-        de deVar = new de(3, null, nj6Var.getParentActivity());
-        deVar.j0 = false;
-        deVar.r(200L);
-        Utilities.g.b(new ri6(nj6Var, oj6Var, deVar));
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        nj6 nj6Var = this.b;
+        de deVar = this.d;
+        qj6 qj6Var = this.c;
+        pj6 pj6Var = this.b;
         switch (b) {
-            case 1:
-                nj6Var.c0();
-                break;
-            case 2:
-                nj6Var.finishFragment();
+            case 0:
+                deVar.dismiss();
+                pj6Var.presentFragment(qj6Var);
                 break;
             default:
-                nj6Var.b.b(true);
-                TLRPC.UserFull Y1 = nj6Var.getMessagesController().Y1(nj6Var.getUserConfig().e());
-                TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
-                if (Y1 != null) {
-                    Y1.business_location = null;
-                    Y1.flags2 &= -3;
+                try {
+                    List<Address> fromLocationName = new Geocoder(pj6Var.getParentActivity(), ki6.D0().y).getFromLocationName(pj6Var.y, 1);
+                    if (!fromLocationName.isEmpty()) {
+                        Address address = fromLocationName.get(0);
+                        TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
+                        tL_channelLocation.address = pj6Var.y;
+                        TLRPC.TL_geoPoint tL_geoPoint = new TLRPC.TL_geoPoint();
+                        tL_channelLocation.geo_point = tL_geoPoint;
+                        tL_geoPoint.lat = address.getLatitude();
+                        tL_channelLocation.geo_point._long = address.getLongitude();
+                        qj6Var.I0 = tL_channelLocation;
+                    }
+                } catch (Exception e) {
+                    cg4.g(e, true);
                 }
-                nj6Var.getConnectionsManager().sendRequest(updatebusinesslocation, new aj6(nj6Var, (byte) 1));
+                bm.f3(new ti6(pj6Var, deVar, qj6Var));
                 break;
         }
+    }
+
+    public /* synthetic */ ti6(pj6 pj6Var, qj6 qj6Var, de deVar) {
+        this.b = pj6Var;
+        this.c = qj6Var;
+        this.d = deVar;
     }
 }

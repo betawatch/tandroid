@@ -4,11 +4,11 @@ import android.util.Log;
 import com.google.android.gms.cast.MediaError;
 import com.google.android.gms.cast.MediaInfo;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class uj2 extends ui9 {
-    public final vi9 a;
-    public final hja b;
+public final class uj2 extends wi9 {
+    public final xi9 a;
+    public final jja b;
     public final af1 c;
     public ak2 d;
     public int e;
@@ -16,18 +16,18 @@ public final class uj2 extends ui9 {
     public int g;
     public int h;
 
-    public uj2(af1 af1Var, hja hjaVar, vi9 vi9Var) {
+    public uj2(af1 af1Var, jja jjaVar, xi9 xi9Var) {
         this.c = af1Var;
-        this.b = hjaVar;
-        this.a = vi9Var;
+        this.b = jjaVar;
+        this.a = xi9Var;
     }
 
-    @Override // ui9
+    @Override // wi9
     public final void a() {
         Log.d("CAST_CLIENT", "onAdBreakStatusUpdated " + this.c.a());
     }
 
-    @Override // ui9
+    @Override // wi9
     public final void b(MediaError mediaError) {
         StringBuilder sb = new StringBuilder("onMediaError ");
         sb.append(this.c.a());
@@ -40,27 +40,27 @@ public final class uj2 extends ui9 {
         this.e = num != null ? num.intValue() : -1;
     }
 
-    @Override // ui9
+    @Override // wi9
     public final void c() {
         Log.d("CAST_CLIENT", "onMetadataUpdated " + this.c.a());
     }
 
-    @Override // ui9
+    @Override // wi9
     public final void d() {
         Log.d("CAST_CLIENT", "onPreloadStatusUpdated " + this.c.a());
     }
 
-    @Override // ui9
+    @Override // wi9
     public final void e() {
         Log.d("CAST_CLIENT", "onQueueStatusUpdated " + this.c.a());
     }
 
-    @Override // ui9
+    @Override // wi9
     public final void f() {
         Log.d("CAST_CLIENT", "onSendingRemoteMediaRequest " + this.c.a());
     }
 
-    @Override // ui9
+    @Override // wi9
     public final void g() {
         Log.d("CAST_CLIENT", "onStatusUpdated " + this.c.a());
         int b = this.a.b();
@@ -90,13 +90,13 @@ public final class uj2 extends ui9 {
         }
         String h = xj2.h();
         zj2 e = this.g < this.d.a.size() ? this.d.e(this.g) : xj2.l;
-        qz6 qz6Var = new qz6(new MediaInfo(xj2.i(h, e.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, e.a, e.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
-        l7f.e("Must be called from the main thread.");
-        vi9 vi9Var = this.a;
-        if (vi9Var.w()) {
-            vi9.x(new kpd(vi9Var, qz6Var, (byte) 1));
+        sz6 sz6Var = new sz6(new MediaInfo(xj2.i(h, e.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, e.a, e.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
+        n7f.e("Must be called from the main thread.");
+        xi9 xi9Var = this.a;
+        if (xi9Var.w()) {
+            xi9.x(new mpd(xi9Var, sz6Var, (byte) 1));
         } else {
-            vi9.t();
+            xi9.t();
         }
     }
 

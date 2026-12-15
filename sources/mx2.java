@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class mx2 implements RequestDelegate {
     public final /* synthetic */ byte a = 0;
@@ -117,7 +117,7 @@ public final /* synthetic */ class mx2 implements RequestDelegate {
                     z = z6;
                     zArr[z ? 1 : 0] = true;
                     if (o21.a) {
-                        qs9.r(tL_error.text, new StringBuilder("import contacts error "));
+                        ss9.r(tL_error.text, new StringBuilder("import contacts error "));
                     }
                 }
                 if (by2Var.n0 == i) {
@@ -125,13 +125,13 @@ public final /* synthetic */ class mx2 implements RequestDelegate {
                         boolean z7 = z;
                         by2Var.getMessagesStorage().d1(hashMap, z7, z7);
                     }
-                    Utilities.d.b(new uw6(by2Var, hashMap3, hashMap2, z3, hashMap4, arrayList, hashMap5, zArr));
+                    Utilities.d.b(new ww6(by2Var, hashMap3, hashMap2, z3, hashMap4, arrayList, hashMap5, zArr));
                     break;
                 }
                 break;
             default:
                 LaunchActivity launchActivity = (LaunchActivity) this.d;
-                a86 a86Var = (a86) this.e;
+                d86 d86Var = (d86) this.e;
                 boolean z8 = this.b;
                 Long l = (Long) this.f;
                 u11 u11Var = (u11) this.g;
@@ -143,14 +143,14 @@ public final /* synthetic */ class mx2 implements RequestDelegate {
                 int i6 = this.c;
                 Bundle bundle = (Bundle) this.m;
                 String str = LaunchActivity.D1;
-                bm.f3(new r66(launchActivity, a86Var, tLObject, z8, l, u11Var, l2, num, num2, bArr, eVar, i6, bundle));
+                bm.f3(new t66(launchActivity, d86Var, tLObject, z8, l, u11Var, l2, num, num2, bArr, eVar, i6, bundle));
                 break;
         }
     }
 
-    public /* synthetic */ mx2(LaunchActivity launchActivity, a86 a86Var, boolean z, Long l, u11 u11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
+    public /* synthetic */ mx2(LaunchActivity launchActivity, d86 d86Var, boolean z, Long l, u11 u11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
         this.d = launchActivity;
-        this.e = a86Var;
+        this.e = d86Var;
         this.b = z;
         this.f = l;
         this.g = u11Var;

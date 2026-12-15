@@ -1,37 +1,40 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class li7 extends n81 {
-    public final /* synthetic */ mj7 e;
+    public final /* synthetic */ oj7 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public li7(mj7 mj7Var) {
-        super(3600000);
-        this.e = mj7Var;
+    public li7(oj7 oj7Var) {
+        this.e = oj7Var;
     }
 
     @Override // n81
-    public final void e(int i, Object obj, smc smcVar) {
-        am7.a0(i).a.b(new f33(i, smcVar, (byte) 29));
+    public final boolean b(Object obj) {
+        return true;
+    }
+
+    @Override // n81
+    public final void e(int i, Object obj, vmc vmcVar) {
+        this.e.getMessagesStorage().a.b(new hi7(i, (f) vmcVar, (byte) 1));
     }
 
     @Override // n81
     public final void f(int i, Object obj, long j, m81 m81Var) {
-        TL_account.getWebBrowserSettings getwebbrowsersettings = new TL_account.getWebBrowserSettings();
-        getwebbrowsersettings.hash = j;
-        this.e.getConnectionsManager().sendRequestTyped(getwebbrowsersettings, new tc((byte) 0), new hy4((Object) m81Var, (byte) 21));
+        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
+        tL_messages_getAvailableEffects.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new ii7(m81Var, (byte) 1));
     }
 
     @Override // n81
     public final void g(int i, Object obj, Object obj2) {
-        am7.a0(i).a.b(new ki7(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 0));
+        cm7.a0(i).a.b(new f33(i, obj2, (byte) 28));
     }
 
     @Override // n81
-    public final boolean j(Object obj) {
-        return false;
+    public final void h(int i, long j) {
+        this.e.a4.edit().putLong("effects_last_" + i, j).apply();
     }
 }

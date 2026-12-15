@@ -1,55 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class mjb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vjb b;
+public final class mjb extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
 
-    public /* synthetic */ mjb(vjb vjbVar, byte b) {
-        this.a = b;
-        this.b = vjbVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vjb vjbVar = this.b;
-        switch (b) {
-            case 0:
-                vjbVar.V = false;
-                break;
-            case 1:
-                bkb bkbVar = vjbVar.a0;
-                e41.h(bkbVar.c);
-                super/*vy0*/.dismiss();
-                break;
-            case 2:
-                vjbVar.w.setLoading(false);
-                bkb bkbVar2 = vjbVar.a0;
-                bkbVar2.A0();
-                bkbVar2.h1.E(0);
-                break;
-            case 3:
-                bkb bkbVar3 = vjbVar.a0;
-                bkbVar3.C1 = 6;
-                bkbVar3.h1.E(1);
-                break;
-            case 4:
-                vjbVar.n.g(2);
-                vjbVar.f.forceLayout();
-                vjbVar.k();
-                break;
-            default:
-                int i = vjbVar.a;
-                bkb bkbVar4 = vjbVar.a0;
-                if (i != 0) {
-                    bkbVar4.onBackPressed();
-                    break;
-                } else {
-                    bkbVar4.dismiss();
-                    break;
-                }
+    public mjb(cyb cybVar, Context context, boolean z) {
+        super(context);
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        zu2.s(textView, gyb.d5, cybVar, 1, 20.0f);
+        addView(textView, l3f.t(-1, -2, 55, 27, 16, 27, z ? 4 : 13));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        izb.X(textView2, gyb.k5, cybVar);
+        textView2.setTextSize(1, 14.0f);
+        if (z) {
+            addView(textView2, l3f.t(-1, -2, 55, 27, 0, 27, 13));
         }
     }
 }

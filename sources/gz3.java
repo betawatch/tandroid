@@ -10,11 +10,11 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class gz3 extends eg9 {
+public final class gz3 extends gg9 {
     public static final /* synthetic */ int r3 = 0;
-    public l27 g3;
+    public n27 g3;
     public boolean h3;
     public float i3;
     public float j3;
@@ -38,24 +38,24 @@ public final class gz3 extends eg9 {
     }
 
     public final void G1(int i, int i2) {
-        if (this.g3 == null || !(getLayoutManager() instanceof bc5)) {
+        if (this.g3 == null || !(getLayoutManager() instanceof dc5)) {
             return;
         }
-        bc5 bc5Var = (bc5) getLayoutManager();
-        View m = bc5Var.m(i);
-        int K0 = bc5Var.K0();
-        if ((m == null && Math.abs(i - K0) > bc5Var.J * 9.0f) || !hoa.c()) {
-            this.g3.b = bc5Var.K0() < i ? 0 : 1;
+        dc5 dc5Var = (dc5) getLayoutManager();
+        View m = dc5Var.m(i);
+        int K0 = dc5Var.K0();
+        if ((m == null && Math.abs(i - K0) > dc5Var.J * 9.0f) || !joa.c()) {
+            this.g3.b = dc5Var.K0() < i ? 0 : 1;
             this.g3.d(i, i2, false, false);
         } else {
             dz3 dz3Var = new dz3((byte) 0, getContext(), this);
             dz3Var.a = i;
             dz3Var.p = i2;
-            bc5Var.v0(dz3Var);
+            dc5Var.v0(dz3Var);
         }
     }
 
-    @Override // eg9, android.view.ViewGroup, android.view.View
+    @Override // gg9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         SparseArray sparseArray;
         ArrayList arrayList;
@@ -192,14 +192,14 @@ public final class gz3 extends eg9 {
     }
 
     @Override // androidx.recyclerview.widget.RecyclerView
-    public final void setLayoutManager(qg9 qg9Var) {
-        super.setLayoutManager(qg9Var);
+    public final void setLayoutManager(sg9 sg9Var) {
+        super.setLayoutManager(sg9Var);
         this.g3 = null;
-        if (qg9Var instanceof ob6) {
-            l27 l27Var = new l27(this, (ob6) qg9Var);
-            this.g3 = l27Var;
-            l27Var.i = new cz3(this, (byte) 0);
-            l27Var.h = new hx3(this, (byte) 2);
+        if (sg9Var instanceof qb6) {
+            n27 n27Var = new n27(this, (qb6) sg9Var);
+            this.g3 = n27Var;
+            n27Var.i = new cz3(this, (byte) 0);
+            n27Var.h = new hx3(this, (byte) 2);
         }
     }
 }

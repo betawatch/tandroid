@@ -1,41 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class i3f implements w9f {
-    public static final i3f b = new i3f(0);
-    public final /* synthetic */ byte a;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import org.telegram.messenger.a;
 
-    public /* synthetic */ i3f(byte b2) {
-        this.a = b2;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public abstract class i3f {
+    public static boolean a(y86 y86Var) {
+        Context context = a.b;
+        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(y86Var.a(context));
+        return componentEnabledSetting == 1 || (componentEnabledSetting == 0 && y86Var == y86.h);
     }
 
-    @Override // w9f
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return f3f.class.isAssignableFrom(cls);
-            default:
-                return false;
-        }
-    }
-
-    @Override // w9f
-    public final kcf zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (!f3f.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
-                }
-                try {
-                    return (kcf) f3f.f(cls.asSubclass(f3f.class)).d(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
+    public static void b(y86 y86Var) {
+        Context context = a.b;
+        PackageManager packageManager = context.getPackageManager();
+        y86[] values = y86.values();
+        int length = values.length;
+        for (int i = 0; i < length; i++) {
+            y86 y86Var2 = values[i];
+            packageManager.setComponentEnabledSetting(y86Var2.a(context), y86Var2 == y86Var ? 1 : 2, 1);
         }
     }
 }

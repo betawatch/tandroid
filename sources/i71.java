@@ -9,7 +9,7 @@ import java.util.concurrent.CountDownLatch;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class i71 {
     public final int a;
@@ -53,11 +53,11 @@ public final class i71 {
         if (i == 3) {
             return 6;
         }
-        return hoa.F;
+        return joa.F;
     }
 
     public static String f(int i) {
-        return i == 5 ? ii6.G(1, "Minutes", new Object[0]) : i == 3 ? ii6.G(1, "Days", new Object[0]) : i == 6 ? ii6.G(2, "Days", new Object[0]) : i == 0 ? ii6.G(1, "Weeks", new Object[0]) : i == 1 ? ii6.G(1, "Months", new Object[0]) : ii6.M0(2131753837, null);
+        return i == 5 ? ki6.G(1, "Minutes", new Object[0]) : i == 3 ? ki6.G(1, "Days", new Object[0]) : i == 6 ? ki6.G(2, "Days", new Object[0]) : i == 0 ? ki6.G(1, "Weeks", new Object[0]) : i == 1 ? ki6.G(1, "Months", new Object[0]) : ki6.M0(2131753837, null);
     }
 
     public final int c(int i) {
@@ -66,17 +66,17 @@ public final class i71 {
         if (!z) {
             this.b = true;
             for (int i2 = 0; i2 < 4; i2++) {
-                iArr[i2] = hoa.q().getInt(qs9.j(i2, "keep_media_type_"), b(i2));
+                iArr[i2] = joa.q().getInt(ss9.j(i2, "keep_media_type_"), b(i2));
             }
         }
         int i3 = iArr[i];
-        return i3 == -1 ? hoa.F : i3;
+        return i3 == -1 ? joa.F : i3;
     }
 
     public final ArrayList d(int i) {
         ArrayList arrayList = new ArrayList();
         HashSet hashSet = new HashSet();
-        String string = glc.h(this.a).j().getString("keep_media_exceptions_" + i, "");
+        String string = ilc.h(this.a).j().getString("keep_media_exceptions_" + i, "");
         if (TextUtils.isEmpty(string)) {
             return arrayList;
         }
@@ -126,9 +126,9 @@ public final class i71 {
                 i = 0;
             } else {
                 long j = -keyAt;
-                TLRPC.Chat M0 = mj7.s1(i2).M0(Long.valueOf(j));
+                TLRPC.Chat M0 = oj7.s1(i2).M0(Long.valueOf(j));
                 if (M0 == null) {
-                    M0 = am7.a0(i2).Q(j);
+                    M0 = cm7.a0(i2).Q(j);
                 }
                 i = M0 == null ? -1 : bf2.T(M0) ? 2 : 1;
             }
@@ -146,11 +146,11 @@ public final class i71 {
     }
 
     public final void h(int i, ArrayList arrayList) {
-        String j = qs9.j(i, "keep_media_exceptions_");
+        String j = ss9.j(i, "keep_media_exceptions_");
         boolean isEmpty = arrayList.isEmpty();
         int i2 = this.a;
         if (isEmpty) {
-            glc.h(i2).j().edit().remove(j).apply();
+            ilc.h(i2).j().edit().remove(j).apply();
             return;
         }
         int size = arrayList.size();
@@ -160,7 +160,7 @@ public final class i71 {
             allocate.putLong(((g71) arrayList.get(i3)).a);
             allocate.putInt(((g71) arrayList.get(i3)).b);
         }
-        glc.h(i2).j().edit().putString(j, Utilities.f(allocate.array())).apply();
+        ilc.h(i2).j().edit().putString(j, Utilities.f(allocate.array())).apply();
         allocate.clear();
     }
 }

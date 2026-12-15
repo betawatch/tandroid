@@ -1,281 +1,96 @@
 // default package
 
-import android.app.Dialog;
 import android.content.Context;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.view.SurfaceView;
-import android.view.WindowManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class hmb implements bf8 {
-    public final /* synthetic */ vfb a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ qmb d;
+public final class hmb extends ep5 {
+    public final /* synthetic */ smb d;
 
-    public hmb(qmb qmbVar, vfb vfbVar, ArrayList arrayList, Context context) {
-        this.d = qmbVar;
-        this.a = vfbVar;
-        this.b = arrayList;
-        this.c = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hmb(smb smbVar, Context context) {
+        super(context);
+        this.d = smbVar;
     }
 
-    public final void a(int i, long j) {
-        qmb qmbVar = this.d;
-        if (qmbVar.K == i && qmbVar.J == j) {
-            return;
-        }
-        qmbVar.J = j;
-        qmbVar.K = i;
-    }
-
-    public final void b(boolean z) {
-        qmb qmbVar = this.d;
-        e eVar = qmbVar.f;
-        if (qmbVar.b) {
-            if (qmbVar.c) {
-                return;
-            }
-            if (z) {
-                bm.X2(eVar.getParentActivity(), eVar.getClassGuid());
-                return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        smb smbVar = this.d;
+        hf8 currentPeerView = smbVar.o0.getCurrentPeerView();
+        hda hdaVar = smbVar.x;
+        if (hdaVar != null && currentPeerView != null) {
+            ne8 ne8Var = currentPeerView.D0;
+            hdaVar.setOffset(smbVar.f0);
+            float f = smbVar.x.f;
+            imb imbVar = smbVar.o0;
+            if (f == 1.0f) {
+                imbVar.setVisibility(4);
             } else {
-                bm.Y2(eVar.getParentActivity(), eVar.getClassGuid());
-                return;
+                imbVar.setVisibility(0);
             }
-        }
-        WindowManager.LayoutParams layoutParams = qmbVar.r;
-        layoutParams.softInputMode = z ? 48 : 16;
-        try {
-            qmbVar.n.updateViewLayout(qmbVar.s, layoutParams);
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    public final void c(TLRPC.Document document, Uri uri, long j, k40 k40Var) {
-        long j2;
-        pmb pmbVar;
-        qmb qmbVar = this.d;
-        ArrayList arrayList = qmbVar.M0;
-        if (qmbVar.H0 || qmbVar.V < 0.9f) {
-            rg6 rg6Var = qmbVar.E0;
-            if (rg6Var != null) {
-                rg6Var.e(0L, null);
+            smbVar.o0.B();
+            float top = ne8Var.getTop() + currentPeerView.getTop();
+            float f2 = smbVar.x.f;
+            getMeasuredHeight();
+            getMeasuredHeight();
+            if (ne8Var.getMeasuredHeight() > 0) {
+                smbVar.q1 = ne8Var.getMeasuredHeight();
             }
-            qg6 qg6Var = qmbVar.B0;
-            if (qg6Var != null) {
-                if (qg6Var.n) {
-                    qg6Var.d();
-                } else {
-                    qg6Var.h();
-                }
-                qmbVar.B0 = null;
-            }
-            cg4.b("StoryViewer requestPlayer ignored, because closed: " + qmbVar.H0 + ", " + qmbVar.V);
-            k40Var.a = false;
-            k40Var.c = null;
-            k40Var.b = null;
-            return;
-        }
-        Uri uri2 = qmbVar.F0;
-        boolean equals = TextUtils.equals(uri2 == null ? null : uri2.toString(), uri == null ? null : uri.toString());
-        if (!equals || (pmbVar = qmbVar.A0) == null) {
-            qmbVar.F0 = uri;
-            rg6 rg6Var2 = qmbVar.E0;
-            if (rg6Var2 != null) {
-                rg6Var2.e(0L, null);
-            }
-            qg6 qg6Var2 = qmbVar.B0;
-            if (qg6Var2 != null) {
-                if (qg6Var2.n) {
-                    qg6Var2.d();
-                } else {
-                    qg6Var2.h();
-                }
-                qmbVar.B0 = null;
-            }
-            pmb pmbVar2 = qmbVar.A0;
-            if (pmbVar2 != null) {
-                pmbVar2.release(null);
-                qmbVar.A0 = null;
-            }
-            k40 k40Var2 = qmbVar.G0;
-            if (k40Var2 != null) {
-                k40Var2.c = null;
-                k40Var2.b = null;
-                k40Var2.a = false;
-                k40Var2.e = null;
-                k40Var2.f = null;
-                k40Var2.d = null;
-                k40Var2.m();
-                qmbVar.G0 = null;
-            }
-            if (uri != null) {
-                qmbVar.G0 = k40Var;
-                int i = 0;
-                while (true) {
-                    if (i >= arrayList.size()) {
-                        break;
-                    }
-                    if (((pmb) arrayList.get(i)).uri.equals(uri)) {
-                        qmbVar.A0 = (pmb) arrayList.remove(i);
-                        break;
-                    }
-                    i++;
-                }
-                pmb pmbVar3 = qmbVar.A0;
-                if (pmbVar3 == null) {
-                    pmbVar3 = new pmb(qmbVar, qmbVar.D0, qmbVar.C0);
-                    qmbVar.A0 = pmbVar3;
-                    pmbVar3.document = document;
-                }
-                pmbVar3.uri = uri;
-                pmbVar3.setSpeed(qmb.B1);
-                k40 k40Var3 = qmbVar.G0;
-                pmb pmbVar4 = qmbVar.A0;
-                k40Var3.c = pmbVar4;
-                k40Var3.a = false;
-                k40Var3.e = qmbVar.z0;
-                k40Var3.f = qmbVar.C0;
-                k40Var3.d = qmbVar.D0;
-                k40Var3.b = null;
-                TLRPC.Document document2 = pmbVar4.document;
-                if (document2 != null) {
-                    ih4.J.put(Long.valueOf(document2.id), 3);
-                } else {
-                    ConcurrentHashMap concurrentHashMap = ih4.I;
-                }
-                xf4.H(qmbVar.h).i(3, qmbVar.A0.document, null, null, null, null);
-                if (j == 0) {
-                    long j3 = qmbVar.t1;
-                    if (j3 != 0) {
-                        qmbVar.G0.a = true;
-                        j2 = j3;
-                        cg4.b("StoryViewer requestPlayer: currentPlayerScope.player start " + uri);
-                        ((pmb) qmbVar.G0.c).start(false, qmbVar.A(), uri, j2, qmb.D1, qmb.B1);
-                        qmbVar.G0.m();
-                    }
-                }
-                j2 = j;
-                cg4.b("StoryViewer requestPlayer: currentPlayerScope.player start " + uri);
-                ((pmb) qmbVar.G0.c).start(false, qmbVar.A(), uri, j2, qmb.D1, qmb.B1);
-                qmbVar.G0.m();
+            float U1 = bm.U1(1.0f, smbVar.x.n / smbVar.q1, f2);
+            smbVar.o0.setPivotY(top);
+            smbVar.o0.setPivotX(getMeasuredWidth() / 2.0f);
+            smbVar.o0.setScaleX(U1);
+            smbVar.o0.setScaleY(U1);
+            currentPeerView.w2 = true;
+            if (smbVar.f0 == 0.0f) {
+                currentPeerView.M0(0.0f, 0.0f, null);
             } else {
-                cg4.b("StoryViewer requestPlayer: url is null (1)");
+                currentPeerView.M0(f2, U1, smbVar.x.getCrossfadeToImage());
             }
-        } else if (equals) {
-            qmbVar.G0 = k40Var;
-            k40Var.c = pmbVar;
-            k40Var.b = null;
-            pmbVar.setSpeed(qmb.B1);
-            k40 k40Var4 = qmbVar.G0;
-            k40Var4.a = qmbVar.A0.firstFrameRendered;
-            k40Var4.e = qmbVar.z0;
-            k40Var4.f = qmbVar.C0;
-            k40Var4.d = qmbVar.D0;
-            cg4.b("StoryViewer requestPlayer: same url");
+            currentPeerView.invalidate();
+            currentPeerView.Z0.b = (int) bm.U1(10.0f, 6.0f / r6, smbVar.x.f);
+            ne8Var.invalidateOutline();
+            smbVar.o0.setTranslationY((smbVar.x.b - top) * f2);
         }
-        i(false, uri != null);
-        qmbVar.t1 = 0L;
-        qmbVar.U();
-    }
-
-    public final void d(float f) {
-        qmb qmbVar = this.d;
-        if (qmbVar.s0 != f) {
-            qmbVar.s0 = f;
-            qmbVar.w.invalidate();
+        if (currentPeerView != null) {
+            smbVar.d1.setTranslationY(((currentPeerView.D0.getY() + currentPeerView.getY()) - smbVar.d1.getTop()) - bm.M(4.0f));
         }
+        super.dispatchDraw(canvas);
     }
 
-    public final void e() {
-        this.d.m1 = false;
-    }
-
-    public final void f(boolean z) {
-        pmb pmbVar;
-        qmb qmbVar = this.d;
-        if (!qmbVar.f1 && z && qmbVar.l0) {
-            qmbVar.l0 = false;
-            k40 k40Var = qmbVar.G0;
-            if (k40Var != null && (pmbVar = (pmb) k40Var.c) != null) {
-                pmbVar.setSeeking(false);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        smb smbVar = this.d;
+        if (!smbVar.b || smbVar.c) {
+            View rootView = getRootView();
+            Rect rect = bm.Q;
+            getWindowVisibleDisplayFrame(rect);
+            int i3 = 0;
+            if (rect.bottom != 0 || rect.top != 0) {
+                i3 = Math.max(0, ((rootView.getHeight() - (rect.top != 0 ? bm.m : 0)) - bm.r1(rootView)) - (rect.bottom - rect.top));
             }
-            ff8 w = qmbVar.w();
-            if (w != null) {
-                w.invalidate();
-            }
+            smbVar.g(i3);
+            size += smbVar.q0;
         }
-        qmbVar.f1 = z;
-        qmbVar.U();
-    }
-
-    public final void g(boolean z) {
-        qmb qmbVar = this.d;
-        qmbVar.X0 = z;
-        qmbVar.U();
-    }
-
-    public final void h(Dialog dialog) {
-        this.d.t(dialog);
-    }
-
-    public final void i(boolean z, boolean z2) {
-        qmb qmbVar = this.d;
-        rg6 rg6Var = qmbVar.E0;
-        if (rg6Var != null) {
-            rg6Var.setVisibility(z ? 0 : 8);
-        }
-        SurfaceView surfaceView = qmbVar.D0;
-        if (surfaceView != null) {
-            surfaceView.setVisibility(z ? 8 : z2 ? 0 : 4);
-        }
-        imb imbVar = qmbVar.C0;
-        if (imbVar != null) {
-            imbVar.setVisibility(z ? 8 : 0);
-        }
-    }
-
-    public final void j() {
-        qmb qmbVar = this.d;
-        vfb vfbVar = this.a;
-        if (vfbVar == null) {
-            ArrayList arrayList = new ArrayList(this.b);
-            int indexOf = arrayList.indexOf(Long.valueOf(qmbVar.o0.getCurrentPeerView().getCurrentPeer()));
-            if (indexOf < 0) {
-                qmbVar.o(false);
-                return;
-            }
-            arrayList.remove(indexOf);
-            if (qmbVar.o0.E(true)) {
-                qmbVar.o0.H0 = new jy8((Object) this, (Object) arrayList, indexOf, (byte) 25);
-                return;
-            } else {
-                qmbVar.o(false);
-                return;
-            }
-        }
-        if (qmbVar.o0.y0 == null) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList(qmbVar.o0.y0);
-        int indexOf2 = qmbVar.o0.getCurrentPeerView() == null ? -1 : arrayList2.indexOf(qmbVar.o0.getCurrentPeerView().getCurrentDay());
-        if (indexOf2 < 0) {
-            qmbVar.o(false);
-            return;
-        }
-        arrayList2.remove(indexOf2);
-        if (qmbVar.o0.E(true)) {
-            qmbVar.o0.H0 = new kza((Object) this, (Object) vfbVar, (Object) arrayList2, (byte) 28);
+        int size2 = View.MeasureSpec.getSize(i);
+        int i4 = (int) ((size2 * 16.0f) / 9.0f);
+        imb imbVar = smbVar.o0;
+        if (size > i4) {
+            imbVar.getLayoutParams().width = -1;
+            size = i4;
         } else {
-            qmbVar.o(false);
+            int i5 = (int) ((size / 16.0f) * 9.0f);
+            imbVar.getLayoutParams().width = i5;
+            size2 = i5;
         }
+        smbVar.z0.getLayoutParams().height = size + 1;
+        smbVar.z0.getLayoutParams().width = size2;
+        ((FrameLayout.LayoutParams) smbVar.z0.getLayoutParams()).topMargin = bm.m;
+        super.onMeasure(i, i2);
     }
 }

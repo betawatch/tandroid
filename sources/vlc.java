@@ -1,31 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vlc implements zmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ amc b;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.util.LruCache;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ vlc(amc amcVar, byte b) {
-        this.a = b;
-        this.b = amcVar;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class vlc {
+    public final int a;
+    public final LruCache b = new LruCache(100);
+    public final HashMap c = new HashMap();
+
+    public vlc(int i) {
+        this.a = i;
     }
 
-    @Override // zmc
-    public final void a(Object obj) {
-        byte b = this.a;
-        amc amcVar = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).getClass();
-                amcVar.dismiss();
-                break;
-            default:
-                amcVar.e2 = (String) obj;
-                bua buaVar = amcVar.l2;
-                bm.r(buaVar);
-                bm.g3(buaVar, 350L);
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final o2c a(String str, String str2, cnc cncVar) {
+        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername;
+        if (TextUtils.isEmpty(str2)) {
+            LruCache lruCache = this.b;
+            ulc ulcVar = (ulc) lruCache.get(str);
+            if (ulcVar != null) {
+                long j = ulcVar.a;
+                if (System.currentTimeMillis() - ulcVar.b < 3600000) {
+                    cncVar.a(Long.valueOf(j));
+                    cg4.b("resolve username from cache " + str + " " + j);
+                    return null;
+                }
+                lruCache.remove(str);
+            }
+        }
+        HashMap hashMap = this.c;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList != null) {
+            arrayList.add(cncVar);
+            return null;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(cncVar);
+        hashMap.put(str, arrayList2);
+        Typeface typeface = bm.a;
+        try {
+            Double.parseDouble(str);
+            TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
+            tL_contacts_resolvePhone.phone = str;
+            tL_contacts_resolveUsername = tL_contacts_resolvePhone;
+        } catch (NumberFormatException unused) {
+            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername2 = new TLRPC.TL_contacts_resolveUsername();
+            tL_contacts_resolveUsername2.username = str;
+            if (!TextUtils.isEmpty(str2)) {
+                tL_contacts_resolveUsername2.flags |= 1;
+                tL_contacts_resolveUsername2.referer = str2;
+            }
+            tL_contacts_resolveUsername = tL_contacts_resolveUsername2;
+        }
+        return new o2c((Object) this, (Object) str, ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolveUsername, new w2b(this, str, (byte) 20)), (byte) 3);
+    }
+
+    public final void b(TLRPC.User user, TLRPC.User user2) {
+        String str;
+        if (user == null || user2 == null || (str = user.username) == null || TextUtils.equals(str, user2.username)) {
+            return;
+        }
+        String str2 = user.username;
+        LruCache lruCache = this.b;
+        lruCache.remove(str2);
+        String str3 = user2.username;
+        if (str3 != null) {
+            lruCache.put(str3, new ulc(user2.id));
         }
     }
 }

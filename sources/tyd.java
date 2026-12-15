@@ -1,26 +1,19 @@
 // default package
 
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class tyd extends qxd {
-    public final /* synthetic */ zyd r;
+public final class tyd implements iz7 {
+    public static final tyd a = new tyd();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tyd(zyd zydVar) {
-        super((byte) 4);
-        this.r = zydVar;
+    static {
+        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
     }
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        hzd hzdVar = this.r.s;
-        return new AbstractMap.SimpleImmutableEntry(hzdVar.c.x.get(i), hzdVar.d.get(i));
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.s.d.size();
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

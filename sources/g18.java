@@ -1,61 +1,254 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
+import android.os.SystemClock;
+import android.text.SpannableStringBuilder;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g18 implements Runnable {
-    public final /* synthetic */ m1b E;
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ ayb e;
-    public final /* synthetic */ zmc f;
-    public final /* synthetic */ m41 h;
-    public final /* synthetic */ long n;
-    public final /* synthetic */ TLRPC.TL_textWithEntities r;
-    public final /* synthetic */ boolean s;
-    public final /* synthetic */ Runnable w;
-    public final /* synthetic */ Runnable x;
-    public final /* synthetic */ j49 y;
+public abstract class g18 {
+    public static final HashMap a = new HashMap();
+    public static final HashSet b = new HashSet();
+    public static final HashMap c = new HashMap();
+    public static final HashMap d = new HashMap();
 
-    public /* synthetic */ g18(Context context, int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, ayb aybVar, zmc zmcVar, m41 m41Var, long j2, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, Runnable runnable, Runnable runnable2, j49 j49Var, m1b m1bVar) {
-        this.a = context;
-        this.b = i;
-        this.c = tL_starGiftUnique;
-        this.d = j;
-        this.e = aybVar;
-        this.f = zmcVar;
-        this.h = m41Var;
-        this.n = j2;
-        this.r = tL_textWithEntities;
-        this.s = z;
-        this.w = runnable;
-        this.x = runnable2;
-        this.y = j49Var;
-        this.E = m1bVar;
+    public static String a(int i, long j) {
+        return i + ":" + j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Context context = this.a;
-        int i = this.b;
-        long j = this.n;
-        TLRPC.TL_textWithEntities tL_textWithEntities = this.r;
-        boolean z = this.s;
-        ayb aybVar = this.e;
-        zmc zmcVar = this.f;
-        m41 m41Var = this.h;
-        n18 n18Var = new n18(context, i, j, tL_textWithEntities, z, aybVar, zmcVar, m41Var, this.w, this.x, this.y, this.E);
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        Boolean valueOf = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
-        zmcVar.a(Boolean.TRUE);
-        TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-        getuniquestargift.slug = tL_starGiftUnique.slug;
-        ConnectionsManager.getInstance(i).sendRequest(getuniquestargift, new m75(zmcVar, i, context, aybVar, m41Var, valueOf, this.d, n18Var));
+    public static boolean b(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        Long valueOf = Long.valueOf(j);
+        HashMap hashMap = a;
+        Long l = (Long) hashMap.get(valueOf);
+        if (l != null && l.longValue() > elapsedRealtime) {
+            return false;
+        }
+        hashMap.put(Long.valueOf(j), Long.valueOf(elapsedRealtime + 30000));
+        c();
+        return true;
+    }
+
+    public static void c() {
+        uv7.e().k(uv7.M3, new Object[0]);
+    }
+
+    public static SpannableStringBuilder d(TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
+        TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
+        String replace = (starGift != null ? y18.j(starGift) : "").replace(' ', (char) 160);
+        String replace2 = y18.n(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
+        if (tL_messageActionStarGiftOnchainOffer.buyer) {
+            return bm.V2(ki6.a0(null, null, 2131749508, replace2, replace));
+        }
+        String z = y18.z(tL_messageActionStarGiftOnchainOffer.amount);
+        String replace3 = z == null ? null : z.replace(' ', (char) 160);
+        return bm.V2(replace3 != null ? ki6.a0(null, null, 2131749519, replace2, replace3, replace) : ki6.a0(null, null, 2131749518, replace2, replace));
+    }
+
+    public static void e(final int i, final int i2, final m41 m41Var, final t08 t08Var, final cyb cybVar, final Context context, final TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
+        if (k(i, tL_messageActionStarGiftOnchainOffer.offer_id)) {
+            r(m41Var);
+            return;
+        }
+        if (m(i, tL_messageActionStarGiftOnchainOffer.offer_id)) {
+            return;
+        }
+        TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
+        String j = starGift != null ? y18.j(starGift) : "";
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar, context);
+        String M0 = ki6.M0(2131749531, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        deVar.U = bm.V2(ki6.a0(null, null, 2131749532, y18.n(tL_messageActionStarGiftOnchainOffer.amount), j));
+        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
+        alertDialog$Builder.j(ki6.M0(2131749533, null), new vd() { // from class: f18
+            @Override // vd
+            public final void o(de deVar2, int i3) {
+                TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer2 = tL_messageActionStarGiftOnchainOffer;
+                long j2 = tL_messageActionStarGiftOnchainOffer2.offer_id;
+                int i4 = i;
+                boolean k = g18.k(i4, j2);
+                m41 m41Var2 = m41Var;
+                if (k) {
+                    g18.r(m41Var2);
+                    return;
+                }
+                if (g18.m(i4, tL_messageActionStarGiftOnchainOffer2.offer_id)) {
+                    return;
+                }
+                String a2 = g18.a(i4, tL_messageActionStarGiftOnchainOffer2.offer_id);
+                g18.c.put(a2, Long.valueOf(SystemClock.elapsedRealtime() + 30000));
+                g18.c();
+                TL_stars.declineStarGiftOnchainOffer declinestargiftonchainoffer = new TL_stars.declineStarGiftOnchainOffer();
+                declinestargiftonchainoffer.offer_msg_id = i2;
+                ConnectionsManager.getInstance(i4).sendRequestTyped(declinestargiftonchainoffer, new tc((byte) 0), new jb5(a2, i4, t08Var, context, cybVar, m41Var2));
+            }
+        });
+        alertDialog$Builder.c(-1);
+        alertDialog$Builder.o();
+    }
+
+    public static void f(Activity activity, int i, int i2, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer, cyb cybVar, m41 m41Var) {
+        e(i, i2, m41Var, null, cybVar, activity, tL_messageActionStarGiftOnchainOffer);
+    }
+
+    public static void g(long j) {
+        a.remove(Long.valueOf(j));
+        b.remove(Long.valueOf(j));
+        c();
+    }
+
+    public static m41 h() {
+        e S = LaunchActivity.S();
+        return S != null ? m41.b0(S) : m41.Y();
+    }
+
+    public static boolean i(int i, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
+        boolean z = tL_messageActionStarGiftOnchainOffer.buyer;
+        return z ? (!z || tL_messageActionStarGiftOnchainOffer.accepted || tL_messageActionStarGiftOnchainOffer.declined || tL_messageActionStarGiftOnchainOffer.cancelled || tL_messageActionStarGiftOnchainOffer.expired || tL_messageActionStarGiftOnchainOffer.settled || tL_messageActionStarGiftOnchainOffer.cancelling) ? false : true : n(i, tL_messageActionStarGiftOnchainOffer);
+    }
+
+    public static void j(long j, long j2) {
+        a.put(Long.valueOf(j), Long.valueOf(j2 != Long.MAX_VALUE ? SystemClock.elapsedRealtime() + j2 : Long.MAX_VALUE));
+        c();
+    }
+
+    public static boolean k(int i, long j) {
+        String a2 = a(i, j);
+        HashMap hashMap = d;
+        Long l = (Long) hashMap.get(a2);
+        if (l == null) {
+            return false;
+        }
+        if (l.longValue() > SystemClock.elapsedRealtime()) {
+            return true;
+        }
+        hashMap.remove(a(i, j));
+        return false;
+    }
+
+    public static boolean l(int i, long j) {
+        Long l = (Long) a.get(Long.valueOf(j));
+        return (l != null && l.longValue() > SystemClock.elapsedRealtime()) || k(i, j) || m(i, j);
+    }
+
+    public static boolean m(int i, long j) {
+        String a2 = a(i, j);
+        HashMap hashMap = c;
+        Long l = (Long) hashMap.get(a2);
+        if (l == null) {
+            return false;
+        }
+        if (l.longValue() > SystemClock.elapsedRealtime()) {
+            return true;
+        }
+        hashMap.remove(a(i, j));
+        return false;
+    }
+
+    public static boolean n(int i, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
+        return (tL_messageActionStarGiftOnchainOffer.accepted || tL_messageActionStarGiftOnchainOffer.declined || tL_messageActionStarGiftOnchainOffer.cancelled || tL_messageActionStarGiftOnchainOffer.expired || tL_messageActionStarGiftOnchainOffer.settled || tL_messageActionStarGiftOnchainOffer.cancelling || tL_messageActionStarGiftOnchainOffer.expires_at <= ConnectionsManager.getInstance(i).getCurrentTime()) ? false : true;
+    }
+
+    public static boolean o(TLRPC.Message message) {
+        TLRPC.MessageReplyHeader messageReplyHeader;
+        return (message == null || !(message.action instanceof TLRPC.TL_messageActionStarGiftOnchainOffer) || (messageReplyHeader = message.reply_to) == null || messageReplyHeader.reply_to_msg_id == 0) ? false : true;
+    }
+
+    public static z85 p(Context context, cyb cybVar, m41 m41Var, int i, TL_stars.TL_payments_starGiftOnchainOfferTx tL_payments_starGiftOnchainOfferTx) {
+        try {
+            return z85.b(tL_payments_starGiftOnchainOfferTx.message);
+        } catch (Exception e) {
+            cg4.g(e, true);
+            y18.v(context, i, cybVar, m41Var, "WALLET_UNSUPPORTED_SEND_MODE", null);
+            return null;
+        }
+    }
+
+    public static SpannableStringBuilder q(TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
+        ArrayList arrayList = new ArrayList();
+        TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
+        String replace = (starGift != null ? y18.j(starGift) : "").replace(' ', (char) 160);
+        String replace2 = y18.n(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
+        boolean z = tL_messageActionStarGiftOnchainOffer.accepted || tL_messageActionStarGiftOnchainOffer.settled;
+        if (tL_messageActionStarGiftOnchainOffer.buyer) {
+            if (z) {
+                arrayList.add(bm.V2(ki6.a0(null, null, 2131749516, replace2, replace)));
+            } else if (tL_messageActionStarGiftOnchainOffer.declined) {
+                arrayList.add(bm.V2(ki6.a0(null, null, 2131749515, replace2, replace)));
+            } else if (tL_messageActionStarGiftOnchainOffer.cancelled) {
+                arrayList.add(bm.V2(ki6.a0(null, null, 2131749512, replace2, replace)));
+            }
+            if (!z && (tL_messageActionStarGiftOnchainOffer.flags & 16) != 0) {
+                arrayList.add(bm.V2(ki6.a0(null, null, 2131749513, y18.n(tL_messageActionStarGiftOnchainOffer.buyer_refund).replace(' ', (char) 160))));
+            }
+            if (tL_messageActionStarGiftOnchainOffer.cancelled && (tL_messageActionStarGiftOnchainOffer.flags & 32) != 0) {
+                long j = tL_messageActionStarGiftOnchainOffer.fine;
+                if (j > 0) {
+                    arrayList.add(bm.V2(ki6.a0(null, null, 2131749514, y18.n(j).replace(' ', (char) 160))));
+                }
+            }
+        } else if (z) {
+            arrayList.add(ki6.M0(2131749511, null));
+            arrayList.add(bm.V2(ki6.a0(null, null, 2131749509, replace, replace2)));
+        } else if (tL_messageActionStarGiftOnchainOffer.declined) {
+            arrayList.add(ki6.M0(2131749510, null));
+        }
+        if (arrayList.isEmpty()) {
+            return t(tL_messageActionStarGiftOnchainOffer);
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (i > 0) {
+                spannableStringBuilder.append('\n');
+            }
+            spannableStringBuilder.append((CharSequence) arrayList.get(i));
+        }
+        return spannableStringBuilder;
+    }
+
+    public static void r(m41 m41Var) {
+        if (m41Var == null) {
+            m41Var = h();
+        }
+        zu2.u(null, 2131749540, m41Var, R.raw.error, 36);
+    }
+
+    public static void s(int i, TL_stars.StarGift starGift) {
+        bm.f3(new z08(i, starGift != null ? y18.j(starGift) : ""));
+    }
+
+    public static SpannableStringBuilder t(TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
+        TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
+        String replace = (starGift != null ? y18.j(starGift) : "").replace(' ', (char) 160);
+        String replace2 = y18.n(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
+        boolean z = tL_messageActionStarGiftOnchainOffer.accepted || tL_messageActionStarGiftOnchainOffer.settled;
+        boolean z2 = tL_messageActionStarGiftOnchainOffer.buyer;
+        if (z2) {
+            if (z) {
+                return bm.V2(ki6.a0(null, null, 2131749516, replace2, replace));
+            }
+            if (tL_messageActionStarGiftOnchainOffer.declined) {
+                return bm.V2(ki6.a0(null, null, 2131749515, replace2, replace));
+            }
+            if (tL_messageActionStarGiftOnchainOffer.cancelled) {
+                return bm.V2(ki6.a0(null, null, 2131749512, replace2, replace));
+            }
+        } else if (z) {
+            return bm.V2(ki6.a0(null, null, 2131749509, replace, replace2));
+        }
+        int i = tL_messageActionStarGiftOnchainOffer.declined ? 2131749483 : tL_messageActionStarGiftOnchainOffer.cancelled ? 2131749484 : tL_messageActionStarGiftOnchainOffer.expired ? z2 ? 2131749482 : 2131749485 : 0;
+        return i == 0 ? d(tL_messageActionStarGiftOnchainOffer) : bm.V2(ki6.a0(null, null, i, replace2, replace));
     }
 }

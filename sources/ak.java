@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ak {
     public final int a;
@@ -16,7 +16,7 @@ public final class ak {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public ak(ayb aybVar) {
+    public ak(cyb cybVar) {
         this(r11, r12, r13, r14, r15, r16, r17, r18, r19);
         int i;
         int v0;
@@ -27,17 +27,17 @@ public final class ak {
         int i6;
         int i7;
         int i8;
-        if (aybVar != null) {
-            int f = aybVar.f(eyb.d5);
-            int f2 = aybVar.f(eyb.b5);
-            aybVar.f(eyb.sj);
-            int f3 = aybVar.f(eyb.wj);
-            int f4 = aybVar.f(eyb.y8);
-            int f5 = aybVar.f(eyb.A8);
-            int f6 = aybVar.f(eyb.c6);
-            int f7 = aybVar.f(eyb.Bi);
-            int f8 = aybVar.f(eyb.xi);
-            v0 = aybVar.f(eyb.zi);
+        if (cybVar != null) {
+            int f = cybVar.f(gyb.d5);
+            int f2 = cybVar.f(gyb.b5);
+            cybVar.f(gyb.sj);
+            int f3 = cybVar.f(gyb.wj);
+            int f4 = cybVar.f(gyb.y8);
+            int f5 = cybVar.f(gyb.A8);
+            int f6 = cybVar.f(gyb.c6);
+            int f7 = cybVar.f(gyb.Bi);
+            int f8 = cybVar.f(gyb.xi);
+            v0 = cybVar.f(gyb.zi);
             i = f;
             i2 = f2;
             i3 = f3;
@@ -47,17 +47,17 @@ public final class ak {
             i7 = f7;
             i8 = f8;
         } else {
-            int v02 = eyb.v0(null, eyb.d5, false);
-            int v03 = eyb.v0(null, eyb.b5, false);
-            eyb.v0(null, eyb.sj, false);
-            int v04 = eyb.v0(null, eyb.wj, false);
-            int v05 = eyb.v0(null, eyb.y8, false);
-            int v06 = eyb.v0(null, eyb.A8, false);
-            int v07 = eyb.v0(null, eyb.c6, false);
-            int v08 = eyb.v0(null, eyb.Bi, false);
-            int v09 = eyb.v0(null, eyb.xi, false);
+            int v02 = gyb.v0(null, gyb.d5, false);
+            int v03 = gyb.v0(null, gyb.b5, false);
+            gyb.v0(null, gyb.sj, false);
+            int v04 = gyb.v0(null, gyb.wj, false);
+            int v05 = gyb.v0(null, gyb.y8, false);
+            int v06 = gyb.v0(null, gyb.A8, false);
+            int v07 = gyb.v0(null, gyb.c6, false);
+            int v08 = gyb.v0(null, gyb.Bi, false);
+            int v09 = gyb.v0(null, gyb.xi, false);
             i = v02;
-            v0 = eyb.v0(null, eyb.zi, false);
+            v0 = gyb.v0(null, gyb.zi, false);
             i2 = v03;
             i3 = v04;
             i4 = v05;

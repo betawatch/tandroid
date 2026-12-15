@@ -4,7 +4,7 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ok3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -30,7 +30,7 @@ public final /* synthetic */ class ok3 implements Runnable {
                 if (km3Var != null && km3Var.getScrollState() == 0 && nm3Var.a.getChildCount() > 0 && nm3Var.a.getLayoutManager() != null) {
                     boolean z = nm3Var.s == 0 && om3Var.y3() && nm3Var.w == 2;
                     float f = om3Var.O;
-                    ob6 ob6Var = (ob6) nm3Var.a.getLayoutManager();
+                    qb6 qb6Var = (qb6) nm3Var.a.getLayoutManager();
                     View view = null;
                     int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                     int i3 = -1;
@@ -54,7 +54,7 @@ public final /* synthetic */ class ok3 implements Runnable {
                             } else {
                                 i = i3;
                             }
-                            ob6Var.g1(i, (int) top);
+                            qb6Var.g1(i, (int) top);
                             break;
                         }
                     }

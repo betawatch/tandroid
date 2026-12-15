@@ -13,14 +13,14 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class y83 implements d07, iha {
+public final class y83 implements f07, kha {
     public static final Pattern T = Pattern.compile("CC([1-4])=(.+)");
     public static final Pattern U = Pattern.compile("([1-4])=lang:(\\w+)(,.+)?");
     public final kq F;
     public final mu3 G;
-    public c07 H;
+    public e07 H;
     public ut2 K;
     public u83 L;
     public int M;
@@ -31,24 +31,24 @@ public final class y83 implements d07, iha {
     public boolean S;
     public final int a;
     public final vj2 b;
-    public final ddc c;
+    public final fdc c;
     public final pu3 d;
-    public final aif e;
-    public final aia f;
+    public final cif e;
+    public final cia f;
     public final long h;
-    public final kh6 n;
-    public final w37 r;
-    public final ccc s;
+    public final mh6 n;
+    public final y37 r;
+    public final ecc s;
     public final x83[] w;
-    public final in7 x;
-    public final bp8 y;
+    public final kn7 x;
+    public final dp8 y;
     public boolean O = true;
     public gk2[] I = new gk2[0];
     public g84[] J = new g84[0];
     public final IdentityHashMap E = new IdentityHashMap();
 
     /* JADX WARN: Multi-variable type inference failed */
-    public y83(int i, u83 u83Var, aia aiaVar, int i2, vj2 vj2Var, ddc ddcVar, pu3 pu3Var, mu3 mu3Var, aif aifVar, kq kqVar, long j, kh6 kh6Var, w37 w37Var, in7 in7Var, zv9 zv9Var, dp8 dp8Var) {
+    public y83(int i, u83 u83Var, cia ciaVar, int i2, vj2 vj2Var, fdc fdcVar, pu3 pu3Var, mu3 mu3Var, cif cifVar, kq kqVar, long j, mh6 mh6Var, y37 y37Var, kn7 kn7Var, bw9 bw9Var, fp8 fp8Var) {
         int i3;
         int[][] iArr;
         boolean[] zArr;
@@ -60,31 +60,31 @@ public final class y83 implements d07, iha {
         pu3 pu3Var2 = pu3Var;
         this.a = i;
         this.L = u83Var;
-        this.f = aiaVar;
+        this.f = ciaVar;
         this.M = i2;
         this.b = vj2Var2;
-        this.c = ddcVar;
+        this.c = fdcVar;
         this.d = pu3Var2;
         this.G = mu3Var;
-        this.e = aifVar;
+        this.e = cifVar;
         this.F = kqVar;
         this.h = j;
-        this.n = kh6Var;
-        this.r = w37Var;
-        this.x = in7Var;
+        this.n = mh6Var;
+        this.r = y37Var;
+        this.x = kn7Var;
         boolean z = true;
-        this.y = new bp8(u83Var, zv9Var, w37Var);
+        this.y = new dp8(u83Var, bw9Var, y37Var);
         int i5 = 0;
-        in7Var.getClass();
-        xu5 xu5Var = zu5.b;
-        ji9 ji9Var = ji9.e;
-        this.K = new ut2(ji9Var, ji9Var);
-        mf8 b = u83Var.b(i2);
+        kn7Var.getClass();
+        zu5 zu5Var = bv5.b;
+        li9 li9Var = li9.e;
+        this.K = new ut2(li9Var, li9Var);
+        of8 b = u83Var.b(i2);
         List list = b.d;
         this.N = list;
         List list2 = b.c;
         int size = list2.size();
-        HashMap hashMap = new HashMap(g4f.a(size));
+        HashMap hashMap = new HashMap(i4f.a(size));
         ArrayList arrayList = new ArrayList(size);
         SparseArray sparseArray = new SparseArray(size);
         for (int i6 = 0; i6 < size; i6++) {
@@ -105,7 +105,7 @@ public final class y83 implements d07, iha {
             int intValue = (i8 == null || (num = (Integer) hashMap.get(Long.valueOf(Long.parseLong(i8.b)))) == null || !b(iaVar, (ia) list2.get(num.intValue()))) ? i7 : num.intValue();
             if (intValue == i7 && (i4 = i("urn:mpeg:dash:adaptation-set-switching:2016", list4)) != null) {
                 String str = i4.b;
-                String str2 = pmc.a;
+                String str2 = smc.a;
                 String[] split = str.split(",", -1);
                 int length = split.length;
                 for (int i9 = i5; i9 < length; i9++) {
@@ -130,7 +130,7 @@ public final class y83 implements d07, iha {
         int size2 = arrayList.size();
         int[][] iArr2 = new int[size2][];
         for (int i10 = 0; i10 < size2; i10++) {
-            int[] e = h1f.e((Collection) arrayList.get(i10));
+            int[] e = j1f.e((Collection) arrayList.get(i10));
             iArr2[i10] = e;
             Arrays.sort(e);
         }
@@ -150,7 +150,7 @@ public final class y83 implements d07, iha {
                 List list7 = ((ia) list2.get(iArr3[i13])).c;
                 iArr = iArr2;
                 for (int i14 = 0; i14 < list7.size(); i14++) {
-                    if (!((wk9) list7.get(i14)).d.isEmpty()) {
+                    if (!((yk9) list7.get(i14)).d.isEmpty()) {
                         zArr2[i11] = z3;
                         i12++;
                         break;
@@ -180,15 +180,15 @@ public final class y83 implements d07, iha {
                     is4VarArr = is4VarArr3;
                     if ("urn:scte:dash:cc:cea-608:2015".equals(oh3Var.a)) {
                         hs4 hs4Var = new hs4();
-                        hs4Var.s = um7.n("application/cea-608");
-                        hs4Var.a = e37.p(new StringBuilder(), iaVar2.a, ":cea608");
+                        hs4Var.s = wm7.n("application/cea-608");
+                        hs4Var.a = g37.p(new StringBuilder(), iaVar2.a, ":cea608");
                         is4VarArr2 = o(oh3Var, T, new is4(hs4Var));
                         break;
                     }
                     if ("urn:scte:dash:cc:cea-708:2015".equals(oh3Var.a)) {
                         hs4 hs4Var2 = new hs4();
-                        hs4Var2.s = um7.n("application/cea-708");
-                        hs4Var2.a = e37.p(new StringBuilder(), iaVar2.a, ":cea708");
+                        hs4Var2.s = wm7.n("application/cea-708");
+                        hs4Var2.a = g37.p(new StringBuilder(), iaVar2.a, ":cea708");
                         is4VarArr2 = o(oh3Var, U, new is4(hs4Var2));
                         break;
                     }
@@ -210,7 +210,7 @@ public final class y83 implements d07, iha {
         boolean[] zArr3 = zArr2;
         is4[][] is4VarArr4 = is4VarArr3;
         int size3 = list.size() + i12 + size2;
-        bcc[] bccVarArr = new bcc[size3];
+        dcc[] dccVarArr = new dcc[size3];
         x83[] x83VarArr = new x83[size3];
         int i18 = 0;
         int i19 = 0;
@@ -225,7 +225,7 @@ public final class y83 implements d07, iha {
             int i21 = 0;
             while (i21 < size4) {
                 int i22 = size2;
-                is4 is4Var = ((wk9) arrayList3.get(i21)).a;
+                is4 is4Var = ((yk9) arrayList3.get(i21)).a;
                 int i23 = i18;
                 hs4 a = is4Var.a();
                 a.W = pu3Var2.o(is4Var);
@@ -238,7 +238,7 @@ public final class y83 implements d07, iha {
             int i25 = i18;
             ia iaVar3 = (ia) list2.get(iArr7[0]);
             long j2 = iaVar3.a;
-            String l = j2 != -1 ? Long.toString(j2) : qs9.j(i19, "unset:");
+            String l = j2 != -1 ? Long.toString(j2) : ss9.j(i19, "unset:");
             int i26 = i25 + 1;
             if (zArr3[i19]) {
                 i3 = i25 + 2;
@@ -249,7 +249,7 @@ public final class y83 implements d07, iha {
             int i27 = is4VarArr4[i19].length != 0 ? i3 : -1;
             l(vj2Var2, is4VarArr5);
             List list9 = list2;
-            bccVarArr[i25] = new bcc(l, is4VarArr5);
+            dccVarArr[i25] = new dcc(l, is4VarArr5);
             int i28 = i25;
             x83VarArr[i28] = new x83(iaVar3.b, 0, iArr7, i25, i26, i27, is4VarArr4[i19].length, -1, null);
             int i29 = -1;
@@ -257,11 +257,11 @@ public final class y83 implements d07, iha {
                 String o = jo4.o(l, ":emsg");
                 hs4 hs4Var3 = new hs4();
                 hs4Var3.a = o;
-                hs4Var3.s = um7.n("application/x-emsg");
+                hs4Var3.s = wm7.n("application/x-emsg");
                 hs4Var3.m = l;
                 is4[] is4VarArr6 = new is4[z3];
                 is4VarArr6[0] = new is4(hs4Var3);
-                bccVarArr[i26] = new bcc(o, is4VarArr6);
+                dccVarArr[i26] = new dcc(o, is4VarArr6);
                 x83 x83Var = new x83(5, 1, iArr7, i28, -1, -1, -1, -1, null);
                 i28 = i28;
                 x83VarArr[i26] = x83Var;
@@ -279,7 +279,7 @@ public final class y83 implements d07, iha {
                     int i31 = i28;
                     is4VarArr8[i30] = new is4(a2);
                     x83VarArr[i27] = new x83(3, 1, iArr7, i31, -1, -1, -1, -1, is4Var2);
-                    bccVarArr[i27] = new bcc(l + ":cc:" + i30, is4VarArr4[i19][i30]);
+                    dccVarArr[i27] = new dcc(l + ":cc:" + i30, is4VarArr4[i19][i30]);
                     i27++;
                     i30++;
                     i28 = i31;
@@ -299,14 +299,14 @@ public final class y83 implements d07, iha {
             h84 h84Var = (h84) list.get(i32);
             hs4 hs4Var4 = new hs4();
             hs4Var4.a = h84Var.a();
-            hs4Var4.s = um7.n("application/x-emsg");
-            bccVarArr[i18] = new bcc(h84Var.a() + ":" + i32, new is4(hs4Var4));
+            hs4Var4.s = wm7.n("application/x-emsg");
+            dccVarArr[i18] = new dcc(h84Var.a() + ":" + i32, new is4(hs4Var4));
             x83VarArr[i18] = new x83(5, 2, new int[0], -1, -1, -1, -1, i32, null);
             i32++;
             i18++;
         }
-        Pair create = Pair.create(new ccc(bccVarArr), x83VarArr);
-        this.s = (ccc) create.first;
+        Pair create = Pair.create(new ecc(dccVarArr), x83VarArr);
+        this.s = (ecc) create.first;
         this.w = (x83[]) create.second;
         this.R = Long.MIN_VALUE;
     }
@@ -320,8 +320,8 @@ public final class y83 implements d07, iha {
             if (list.isEmpty() || list2.isEmpty()) {
                 return true;
             }
-            is4 is4Var = ((wk9) list.get(0)).a;
-            is4 is4Var2 = ((wk9) list2.get(0)).a;
+            is4 is4Var = ((yk9) list.get(0)).a;
+            is4 is4Var2 = ((yk9) list2.get(0)).a;
             int i3 = is4Var.f & (-16385);
             int i4 = is4Var2.f & (-16385);
             if (Objects.equals(is4Var.d, is4Var2.d) && i3 == i4) {
@@ -345,11 +345,11 @@ public final class y83 implements d07, iha {
         for (int i = 0; i < is4VarArr.length; i++) {
             is4 is4Var = is4VarArr[i];
             w41 w41Var = (w41) vj2Var.c;
-            if (w41Var.b && ((wtf) w41Var.c).g(is4Var)) {
+            if (w41Var.b && ((ytf) w41Var.c).g(is4Var)) {
                 hs4 a = is4Var.a();
                 String str = is4Var.l;
-                a.s = um7.n("application/x-media3-cues");
-                a.T = ((wtf) w41Var.c).y(is4Var);
+                a.s = wm7.n("application/x-media3-cues");
+                a.T = ((ytf) w41Var.c).y(is4Var);
                 StringBuilder sb = new StringBuilder();
                 sb.append(is4Var.t);
                 sb.append(str != null ? " ".concat(str) : "");
@@ -366,7 +366,7 @@ public final class y83 implements d07, iha {
         if (str == null) {
             return new is4[]{is4Var};
         }
-        String str2 = pmc.a;
+        String str2 = smc.a;
         String[] split = str.split(";", -1);
         is4[] is4VarArr = new is4[split.length];
         for (int i = 0; i < split.length; i++) {
@@ -384,12 +384,12 @@ public final class y83 implements d07, iha {
         return is4VarArr;
     }
 
-    @Override // iha
-    public final void c(jha jhaVar) {
+    @Override // kha
+    public final void c(lha lhaVar) {
         this.H.c(this);
     }
 
-    @Override // jha
+    @Override // lha
     public final boolean d() {
         return this.K.d();
     }
@@ -419,11 +419,11 @@ public final class y83 implements d07, iha {
     /* JADX WARN: Type inference failed for: r9v20 */
     /* JADX WARN: Type inference failed for: r9v35 */
     /* JADX WARN: Type inference failed for: r9v8 */
-    @Override // d07
+    @Override // f07
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final long e(da4[] da4VarArr, boolean[] zArr, y1a[] y1aVarArr, boolean[] zArr2, long j) {
+    public final long e(da4[] da4VarArr, boolean[] zArr, a2a[] a2aVarArr, boolean[] zArr2, long j) {
         int i;
         boolean z;
         int[] iArr;
@@ -431,9 +431,9 @@ public final class y83 implements d07, iha {
         int i2;
         int i3;
         int i4;
-        bcc bccVar;
+        dcc dccVar;
         int i5;
-        ap8 ap8Var;
+        cp8 cp8Var;
         int[] iArr3;
         long j2;
         ?? r13;
@@ -458,17 +458,17 @@ public final class y83 implements d07, iha {
         }
         for (int i8 = 0; i8 < da4VarArr2.length; i8++) {
             if (da4VarArr2[i8] == null || !zArr[i8]) {
-                ?? r4 = y1aVarArr[i8];
+                ?? r4 = a2aVarArr[i8];
                 if (r4 instanceof gk2) {
                     ((gk2) r4).F(this);
                 } else if (r4 instanceof fk2) {
                     fk2 fk2Var = (fk2) r4;
                     boolean[] zArr3 = fk2Var.e.d;
                     int i9 = fk2Var.c;
-                    m7f.p(zArr3[i9]);
+                    o7f.p(zArr3[i9]);
                     zArr3[i9] = false;
                 }
-                y1aVarArr[i8] = null;
+                a2aVarArr[i8] = null;
             }
         }
         int i10 = 0;
@@ -477,25 +477,25 @@ public final class y83 implements d07, iha {
             if (i10 >= da4VarArr2.length) {
                 break;
             }
-            ?? r42 = y1aVarArr[i10];
+            ?? r42 = a2aVarArr[i10];
             if ((r42 instanceof a64) || (r42 instanceof fk2)) {
                 int j3 = j(iArr4, i10);
                 if (j3 == -1) {
-                    z3 = y1aVarArr[i10] instanceof a64;
+                    z3 = a2aVarArr[i10] instanceof a64;
                 } else {
-                    ?? r10 = y1aVarArr[i10];
-                    z3 = (r10 instanceof fk2) && ((fk2) r10).a == y1aVarArr[j3];
+                    ?? r10 = a2aVarArr[i10];
+                    z3 = (r10 instanceof fk2) && ((fk2) r10).a == a2aVarArr[j3];
                 }
                 if (!z3) {
-                    ?? r43 = y1aVarArr[i10];
+                    ?? r43 = a2aVarArr[i10];
                     if (r43 instanceof fk2) {
                         fk2 fk2Var2 = (fk2) r43;
                         boolean[] zArr4 = fk2Var2.e.d;
                         int i11 = fk2Var2.c;
-                        m7f.p(zArr4[i11]);
+                        o7f.p(zArr4[i11]);
                         zArr4[i11] = false;
                     }
-                    y1aVarArr[i10] = null;
+                    a2aVarArr[i10] = null;
                 }
             }
             i10++;
@@ -508,7 +508,7 @@ public final class y83 implements d07, iha {
                 i2 = i6;
                 i3 = i12;
             } else {
-                ?? r12 = y1aVarArr[i12];
+                ?? r12 = a2aVarArr[i12];
                 if (r12 == null) {
                     zArr2[i12] = z;
                     x83 x83Var = this.w[iArr4[i12]];
@@ -517,13 +517,13 @@ public final class y83 implements d07, iha {
                         int i13 = x83Var.f;
                         ?? r29 = i13 != i ? z ? 1 : 0 : i6;
                         if (r29 != 0) {
-                            bccVar = this.s.a(i13);
+                            dccVar = this.s.a(i13);
                             i4 = z ? 1 : 0;
                         } else {
                             i4 = i6;
-                            bccVar = null;
+                            dccVar = null;
                         }
-                        wu5 p = zu5.p();
+                        yu5 p = bv5.p();
                         int i14 = i6;
                         if (x83Var.g != i) {
                             int i15 = i14;
@@ -540,19 +540,19 @@ public final class y83 implements d07, iha {
                             }
                         }
                         int i16 = z;
-                        ji9 f = p.f();
+                        li9 f = p.f();
                         int i17 = i4 + f.d;
                         int i18 = i12;
                         is4[] is4VarArr = new is4[i17];
                         int[] iArr5 = new int[i17];
                         if (r29 != 0) {
-                            is4VarArr[i14] = bccVar.d[i14];
+                            is4VarArr[i14] = dccVar.d[i14];
                             iArr5[i14] = 5;
                             i5 = i16;
                         } else {
                             i5 = i14;
                         }
-                        wu5 p2 = zu5.p();
+                        yu5 p2 = bv5.p();
                         for (int i19 = i14; i19 < f.d; i19++) {
                             is4 is4Var2 = (is4) f.get(i19);
                             is4VarArr[i5] = is4Var2;
@@ -560,12 +560,12 @@ public final class y83 implements d07, iha {
                             p2.c(is4Var2);
                             i5++;
                         }
-                        ji9 f2 = p2.f();
+                        li9 f2 = p2.f();
                         if (!this.L.d || r29 == 0) {
-                            ap8Var = null;
+                            cp8Var = null;
                         } else {
-                            bp8 bp8Var = this.y;
-                            ap8Var = new ap8(bp8Var, bp8Var.a);
+                            dp8 dp8Var = this.y;
+                            cp8Var = new cp8(dp8Var, dp8Var.a);
                         }
                         u83 u83Var = this.L;
                         int i20 = this.M;
@@ -582,7 +582,7 @@ public final class y83 implements d07, iha {
                             List list2 = ((ia) list.get(iArr6[i21])).c;
                             iArr3 = iArr4;
                             for (int i22 = i14; i22 < list2.size(); i22++) {
-                                e93 b2 = ((wk9) list2.get(i22)).b();
+                                e93 b2 = ((yk9) list2.get(i22)).b();
                                 if (b2 != null && b2.Z1(d) != 0) {
                                     j2 = b2.c(b2.A0(j, d));
                                     break;
@@ -597,15 +597,15 @@ public final class y83 implements d07, iha {
                             int i23 = this.M;
                             int[] iArr7 = x83Var.a;
                             List list3 = u83Var2.b(i23).c;
-                            wu5 p3 = zu5.p();
+                            yu5 p3 = bv5.p();
                             int length = iArr7.length;
                             for (int i24 = i14; i24 < length; i24++) {
                                 p3.d(((ia) list3.get(iArr7[i24])).c);
                             }
-                            ji9 f3 = p3.f();
+                            li9 f3 = p3.f();
                             for (int i25 = i14; i25 < da4Var2.length(); i25++) {
-                                is4 is4Var3 = ((wk9) f3.get(da4Var2.j(i25))).a;
-                                if (!um7.a(is4Var3.t, is4Var3.l)) {
+                                is4 is4Var3 = ((yk9) f3.get(da4Var2.j(i25))).a;
+                                if (!wm7.a(is4Var3.t, is4Var3.l)) {
                                     r13 = i16;
                                     break;
                                 }
@@ -613,22 +613,22 @@ public final class y83 implements d07, iha {
                         }
                         r13 = i14;
                         vj2 vj2Var = this.b;
-                        kh6 kh6Var = this.n;
+                        mh6 mh6Var = this.n;
                         u83 u83Var3 = this.L;
-                        aia aiaVar = this.f;
+                        cia ciaVar = this.f;
                         int i26 = this.M;
                         int[] iArr8 = x83Var.a;
                         int i27 = x83Var.b;
                         long j5 = this.h;
-                        ddc ddcVar = this.c;
+                        fdc fdcVar = this.c;
                         ca3 createDataSource = ((aa3) vj2Var.b).createDataSource();
-                        if (ddcVar != null) {
-                            createDataSource.addTransferListener(ddcVar);
+                        if (fdcVar != null) {
+                            createDataSource.addTransferListener(fdcVar);
                         }
                         i3 = i18;
-                        ap8 ap8Var2 = ap8Var;
+                        cp8 cp8Var2 = cp8Var;
                         iArr2 = iArr3;
-                        gk2 gk2Var = new gk2(x83Var.b, iArr5, is4VarArr, new kd3((w41) vj2Var.c, kh6Var, u83Var3, aiaVar, i26, iArr8, da4Var2, i27, createDataSource, j5, r29, f2, ap8Var), this, this.r, j, this.d, this.G, this.e, this.F, r13, j4, null);
+                        gk2 gk2Var = new gk2(x83Var.b, iArr5, is4VarArr, new kd3((w41) vj2Var.c, mh6Var, u83Var3, ciaVar, i26, iArr8, da4Var2, i27, createDataSource, j5, r29, f2, cp8Var), this, this.r, j, this.d, this.G, this.e, this.F, r13, j4, null);
                         long j6 = this.R;
                         if (gk2Var.S) {
                             long j7 = gk2Var.R;
@@ -636,8 +636,8 @@ public final class y83 implements d07, iha {
                                 z2 = true;
                                 gk2Var.R = j6;
                                 gk2Var.y.K(j6);
-                                for (w1a w1aVar : gk2Var.E) {
-                                    w1aVar.K(j6);
+                                for (y1a y1aVar : gk2Var.E) {
+                                    y1aVar.K(j6);
                                 }
                                 i2 = 0;
                                 if (z2) {
@@ -645,9 +645,9 @@ public final class y83 implements d07, iha {
                                     gk2Var.f.c(gk2Var);
                                 }
                                 synchronized (this) {
-                                    this.E.put(gk2Var, ap8Var2);
+                                    this.E.put(gk2Var, cp8Var2);
                                 }
-                                y1aVarArr[i3] = gk2Var;
+                                a2aVarArr[i3] = gk2Var;
                             }
                         }
                         z2 = false;
@@ -665,7 +665,7 @@ public final class y83 implements d07, iha {
                         i2 = i6;
                         i3 = i12;
                         if (b == 2) {
-                            y1aVarArr[i3] = new g84((h84) this.N.get(x83Var.d), da4Var2.c().d[i2], this.L.d);
+                            a2aVarArr[i3] = new g84((h84) this.N.get(x83Var.d), da4Var2.c().d[i2], this.L.d);
                         }
                     }
                 } else {
@@ -688,7 +688,7 @@ public final class y83 implements d07, iha {
         ?? r1 = i6;
         int i28 = r1;
         while (i28 < da4VarArr.length) {
-            if (y1aVarArr[i28] != null || da4VarArr[i28] == null) {
+            if (a2aVarArr[i28] != null || da4VarArr[i28] == null) {
                 iArr = iArr9;
             } else {
                 iArr = iArr9;
@@ -698,22 +698,22 @@ public final class y83 implements d07, iha {
                 } else {
                     int j8 = j(iArr, i28);
                     if (j8 != -1) {
-                        gk2 gk2Var2 = (gk2) y1aVarArr[j8];
+                        gk2 gk2Var2 = (gk2) a2aVarArr[j8];
                         int i29 = x83Var2.b;
                         boolean[] zArr5 = gk2Var2.d;
-                        w1a[] w1aVarArr = gk2Var2.E;
-                        for (int i30 = r1; i30 < w1aVarArr.length; i30++) {
+                        y1a[] y1aVarArr = gk2Var2.E;
+                        for (int i30 = r1; i30 < y1aVarArr.length; i30++) {
                             if (gk2Var2.b[i30] == i29) {
-                                m7f.p(!zArr5[i30]);
+                                o7f.p(!zArr5[i30]);
                                 zArr5[i30] = true;
-                                w1aVarArr[i30].J(j, true);
-                                y1aVarArr[i28] = new fk2(gk2Var2, gk2Var2, w1aVarArr[i30], i30);
+                                y1aVarArr[i30].J(j, true);
+                                a2aVarArr[i28] = new fk2(gk2Var2, gk2Var2, y1aVarArr[i30], i30);
                             }
                         }
-                        trb.a();
+                        vrb.a();
                         return 0L;
                     }
-                    y1aVarArr[i28] = new a64();
+                    a2aVarArr[i28] = new a64();
                 }
             }
             i28++;
@@ -721,9 +721,9 @@ public final class y83 implements d07, iha {
         }
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
-        int length2 = y1aVarArr.length;
+        int length2 = a2aVarArr.length;
         for (int i31 = r1; i31 < length2; i31++) {
-            ?? r9 = y1aVarArr[i31];
+            ?? r9 = a2aVarArr[i31];
             if (r9 instanceof gk2) {
                 gk2 gk2Var3 = (gk2) r9;
                 if (this.P) {
@@ -740,9 +740,9 @@ public final class y83 implements d07, iha {
         g84[] g84VarArr = new g84[arrayList2.size()];
         this.J = g84VarArr;
         arrayList2.toArray(g84VarArr);
-        in7 in7Var = this.x;
-        AbstractList b3 = a4f.b(arrayList, new y41((byte) 4));
-        in7Var.getClass();
+        kn7 kn7Var = this.x;
+        AbstractList b3 = c4f.b(arrayList, new y41((byte) 4));
+        kn7Var.getClass();
         this.K = new ut2(arrayList, b3);
         if (this.O) {
             this.O = r1;
@@ -771,12 +771,12 @@ public final class y83 implements d07, iha {
         return j;
     }
 
-    @Override // d07
+    @Override // f07
     public final void f() {
         this.P = true;
     }
 
-    @Override // jha
+    @Override // lha
     public final long g() {
         return this.K.g();
     }
@@ -785,11 +785,11 @@ public final class y83 implements d07, iha {
     
         if (r3 < (((r9.P1() + r7) + r10) - 1)) goto L18;
      */
-    @Override // d07
+    @Override // f07
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final long h(long j, z7a z7aVar) {
+    public final long h(long j, b8a b8aVar) {
         long j2;
         long j3 = j;
         gk2[] gk2VarArr = this.I;
@@ -820,10 +820,10 @@ public final class y83 implements d07, iha {
                                     e93Var2.getClass();
                                 }
                                 j2 = id3Var.e(A0 + 1);
-                                return z7aVar.a(j3, e, j2);
+                                return b8aVar.a(j3, e, j2);
                             }
                             j2 = e;
-                            return z7aVar.a(j3, e, j2);
+                            return b8aVar.a(j3, e, j2);
                         }
                     }
                     i++;
@@ -852,7 +852,7 @@ public final class y83 implements d07, iha {
         return -1;
     }
 
-    @Override // d07
+    @Override // f07
     public final void k() {
         this.n.b();
     }
@@ -865,7 +865,7 @@ public final class y83 implements d07, iha {
     /* JADX WARN: Type inference failed for: r5v2, types: [int] */
     /* JADX WARN: Type inference failed for: r5v25 */
     /* JADX WARN: Type inference failed for: r5v26 */
-    @Override // d07
+    @Override // f07
     public final long m(long j) {
         int i;
         zh0 zh0Var;
@@ -879,9 +879,9 @@ public final class y83 implements d07, iha {
         int i3 = 0;
         while (i3 < length) {
             gk2 gk2Var = gk2VarArr[i3];
-            w1a[] w1aVarArr = gk2Var.E;
-            w1a w1aVar = gk2Var.y;
-            w37 w37Var = gk2Var.r;
+            y1a[] y1aVarArr = gk2Var.E;
+            y1a y1aVar = gk2Var.y;
+            y37 y37Var = gk2Var.r;
             ?? r14 = gk2Var.w;
             gk2Var.K = j;
             gk2Var.N = z2;
@@ -911,41 +911,41 @@ public final class y83 implements d07, iha {
                 }
                 zh0Var = null;
                 if (zh0Var != null) {
-                    J = w1aVar.I(zh0Var.e(0));
+                    J = y1aVar.I(zh0Var.e(0));
                 } else {
                     long g = gk2Var.g();
-                    J = w1aVar.J(j, g == Long.MIN_VALUE || j < g);
+                    J = y1aVar.J(j, g == Long.MIN_VALUE || j < g);
                 }
                 if (!J || (zh0Var2 = gk2Var.M) == null) {
                     i2 = 0;
                 } else {
                     i2 = 0;
-                    if (zh0Var2.e(0) <= w1aVar.v()) {
+                    if (zh0Var2.e(0) <= y1aVar.v()) {
                         J = false;
                     }
                 }
                 if (J) {
-                    gk2Var.L = gk2Var.E(w1aVar.v(), i2);
-                    for (w1a w1aVar2 : w1aVarArr) {
-                        w1aVar2.J(j, true);
+                    gk2Var.L = gk2Var.E(y1aVar.v(), i2);
+                    for (y1a y1aVar2 : y1aVarArr) {
+                        y1aVar2.J(j, true);
                     }
                 } else {
                     gk2Var.J = j;
                     gk2Var.S = false;
                     r14.clear();
                     gk2Var.L = 0;
-                    if (w37Var.Y()) {
-                        w1aVar.l();
-                        for (w1a w1aVar3 : w1aVarArr) {
-                            w1aVar3.l();
+                    if (y37Var.Y()) {
+                        y1aVar.l();
+                        for (y1a y1aVar3 : y1aVarArr) {
+                            y1aVar3.l();
                         }
-                        w37Var.s();
+                        y37Var.s();
                     } else {
-                        w37Var.d = null;
+                        y37Var.d = null;
                         z = false;
-                        w1aVar.G(false);
-                        for (w1a w1aVar4 : gk2Var.E) {
-                            w1aVar4.G(false);
+                        y1aVar.G(false);
+                        for (y1a y1aVar4 : gk2Var.E) {
+                            y1aVar4.G(false);
                         }
                     }
                 }
@@ -958,43 +958,43 @@ public final class y83 implements d07, iha {
         int length2 = g84VarArr.length;
         for (?? r5 = z2; r5 < length2; r5++) {
             g84 g84Var = g84VarArr[r5];
-            int b = pmc.b(g84Var.c, j, true);
+            int b = smc.b(g84Var.c, j, true);
             g84Var.h = b;
             g84Var.n = (g84Var.d && b == g84Var.c.length) ? j : -9223372036854775807L;
         }
         return j;
     }
 
-    @Override // d07
+    @Override // f07
     public final void n(long j) {
         for (gk2 gk2Var : this.I) {
-            w1a w1aVar = gk2Var.y;
+            y1a y1aVar = gk2Var.y;
             if (!gk2Var.B()) {
-                int i = w1aVar.q;
-                w1aVar.k(j, true);
-                int i2 = w1aVar.q;
+                int i = y1aVar.q;
+                y1aVar.k(j, true);
+                int i2 = y1aVar.q;
                 if (i2 > i) {
-                    long r = w1aVar.r();
+                    long r = y1aVar.r();
                     int i3 = 0;
                     while (true) {
-                        w1a[] w1aVarArr = gk2Var.E;
-                        if (i3 >= w1aVarArr.length) {
+                        y1a[] y1aVarArr = gk2Var.E;
+                        if (i3 >= y1aVarArr.length) {
                             break;
                         }
-                        w1aVarArr[i3].k(r, gk2Var.d[i3]);
+                        y1aVarArr[i3].k(r, gk2Var.d[i3]);
                         i3++;
                     }
                 }
                 int min = Math.min(gk2Var.E(i2, 0), gk2Var.L);
                 if (min > 0) {
-                    pmc.Y(0, min, gk2Var.w);
+                    smc.Y(0, min, gk2Var.w);
                     gk2Var.L -= min;
                 }
             }
         }
     }
 
-    @Override // d07
+    @Override // f07
     public final long p() {
         if (!this.S) {
             return -9223372036854775807L;
@@ -1033,28 +1033,28 @@ public final class y83 implements d07, iha {
         return -9223372036854775807L;
     }
 
-    @Override // d07
-    public final void q(c07 c07Var, long j) {
-        this.H = c07Var;
-        c07Var.a(this);
+    @Override // f07
+    public final void q(e07 e07Var, long j) {
+        this.H = e07Var;
+        e07Var.a(this);
     }
 
-    @Override // d07
-    public final ccc s() {
+    @Override // f07
+    public final ecc s() {
         return this.s;
     }
 
-    @Override // jha
-    public final boolean u(qh6 qh6Var) {
-        return this.K.u(qh6Var);
+    @Override // lha
+    public final boolean u(sh6 sh6Var) {
+        return this.K.u(sh6Var);
     }
 
-    @Override // jha
+    @Override // lha
     public final long v() {
         return this.K.v();
     }
 
-    @Override // jha
+    @Override // lha
     public final void w(long j) {
         int i;
         gk2[] gk2VarArr = this.I;
@@ -1064,8 +1064,8 @@ public final class y83 implements d07, iha {
             gk2 gk2Var = gk2VarArr[i2];
             if (!gk2Var.r.Y()) {
                 long d = this.L.d(this.M);
-                w1a w1aVar = gk2Var.y;
-                m7f.p(!gk2Var.r.Y());
+                y1a y1aVar = gk2Var.y;
+                o7f.p(!gk2Var.r.Y());
                 if (!gk2Var.B() && d != -9223372036854775807L && !gk2Var.w.isEmpty()) {
                     zh0 y = gk2Var.y();
                     long j2 = y.x;
@@ -1073,15 +1073,15 @@ public final class y83 implements d07, iha {
                         j2 = y.n;
                     }
                     if (j2 > d) {
-                        long s = w1aVar.s();
+                        long s = y1aVar.s();
                         if (s > d) {
-                            w1aVar.m(Math.max(d, w1aVar.t() + 1));
-                            w1a[] w1aVarArr = gk2Var.E;
-                            int length2 = w1aVarArr.length;
+                            y1aVar.m(Math.max(d, y1aVar.t() + 1));
+                            y1a[] y1aVarArr = gk2Var.E;
+                            int length2 = y1aVarArr.length;
                             int i3 = 0;
                             while (i3 < length2) {
-                                w1a w1aVar2 = w1aVarArr[i3];
-                                w1aVar2.m(Math.max(d, w1aVar2.t() + 1));
+                                y1a y1aVar2 = y1aVarArr[i3];
+                                y1aVar2.m(Math.max(d, y1aVar2.t() + 1));
                                 i3++;
                                 i2 = i2;
                             }

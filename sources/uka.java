@@ -1,34 +1,20 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class uka extends hic {
-    public static final /* synthetic */ int b = 0;
+public final class uka extends m19 {
+    public final /* synthetic */ cla H;
 
-    static {
-        hic.h(new uka());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uka(cla claVar, cla claVar2, Context context) {
+        super(claVar2, context);
+        this.H = claVar;
     }
 
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        ((vka) view).set(iicVar.A);
-    }
-
-    @Override // hic
-    public final boolean c(iic iicVar, iic iicVar2) {
-        return iicVar.A == iicVar2.A;
-    }
-
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new vka(context, aybVar);
-    }
-
-    @Override // hic
-    public final boolean e(iic iicVar, iic iicVar2) {
-        return iicVar.d == iicVar2.d;
+    @Override // lg9
+    public final void f() {
+        this.H.c.h3.O(true);
     }
 }

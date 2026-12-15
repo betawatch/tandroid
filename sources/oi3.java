@@ -3,9 +3,9 @@
 import android.app.Dialog;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class oi3 extends oye {
+public final class oi3 extends qye {
     public final /* synthetic */ byte a = 1;
     public final /* synthetic */ et4 b;
 
@@ -13,7 +13,7 @@ public final class oi3 extends oye {
         this.b = pi3Var;
     }
 
-    @Override // oye
+    @Override // qye
     public final View b(int i) {
         byte b = this.a;
         et4 et4Var = this.b;
@@ -29,7 +29,7 @@ public final class oi3 extends oye {
         }
     }
 
-    @Override // oye
+    @Override // qye
     public final boolean c() {
         switch (this.a) {
             case 0:

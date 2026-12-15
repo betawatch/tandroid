@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class x71 extends j91 {
     public final /* synthetic */ byte I = 0;
@@ -19,20 +19,20 @@ public final class x71 extends j91 {
     }
 
     public final void f(boolean z) {
-        cva cvaVar;
-        cva cvaVar2;
+        eva evaVar;
+        eva evaVar2;
         l81 l81Var = (l81) this.J;
         if (!z) {
-            cvaVar = ((e) l81Var).simpleActionBar;
-            cvaVar.L();
+            evaVar = ((e) l81Var).simpleActionBar;
+            evaVar.L();
             return;
         }
         on0 on0Var = l81Var.T;
         if (on0Var != null) {
             on0Var.a(true, true);
         }
-        cvaVar2 = ((e) l81Var).simpleActionBar;
-        cvaVar2.f0();
+        evaVar2 = ((e) l81Var).simpleActionBar;
+        evaVar2.f0();
     }
 
     @Override // j91, android.widget.FrameLayout, android.view.View
@@ -48,8 +48,8 @@ public final class x71 extends j91 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x71(l81 l81Var, Context context, l81 l81Var2, m45 m45Var, iua iuaVar) {
-        super(context, l81Var2, m45Var, iuaVar);
+    public x71(l81 l81Var, Context context, l81 l81Var2, o45 o45Var, kua kuaVar) {
+        super(context, l81Var2, o45Var, kuaVar);
         this.J = l81Var;
     }
 }

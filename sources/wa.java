@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wa implements Comparator {
     public final /* synthetic */ byte a;
@@ -97,13 +97,13 @@ public final /* synthetic */ class wa implements Comparator {
             case 19:
                 return ((Integer) obj2).compareTo((Integer) obj);
             case 20:
-                return ((bb7) obj).f1() - ((bb7) obj2).f1();
+                return ((db7) obj).f1() - ((db7) obj2).f1();
             case 21:
-                return ((bb7) obj2).f1() - ((bb7) obj).f1();
+                return ((db7) obj2).f1() - ((db7) obj).f1();
             case 22:
-                return ((bb7) obj2).f1() - ((bb7) obj).f1();
+                return ((db7) obj2).f1() - ((db7) obj).f1();
             case 23:
-                return ((fh9) obj2).a.getTop() - ((fh9) obj).a.getTop();
+                return ((hh9) obj2).a.getTop() - ((hh9) obj).a.getTop();
             case 24:
                 xd2 xd2Var = (xd2) obj;
                 xd2 xd2Var2 = (xd2) obj2;
@@ -132,7 +132,7 @@ public final /* synthetic */ class wa implements Comparator {
                     return -1;
                 }
                 if ((tLObject instanceof TLRPC.ChannelParticipant) && (tLObject2 instanceof TLRPC.ChannelParticipant)) {
-                    return (int) (bb7.C1(((TLRPC.ChannelParticipant) tLObject).peer) - bb7.C1(((TLRPC.ChannelParticipant) tLObject2).peer));
+                    return (int) (db7.C1(((TLRPC.ChannelParticipant) tLObject).peer) - db7.C1(((TLRPC.ChannelParticipant) tLObject2).peer));
                 }
                 return 0;
             case 27:

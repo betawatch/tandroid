@@ -1,23 +1,37 @@
 // default package
 
-import android.media.MediaRouter;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class co8 extends f27 {
-    public final MediaRouter.RouteInfo a;
+public abstract class co8 {
+    public static final Method a;
 
-    public co8(MediaRouter.RouteInfo routeInfo) {
-        this.a = routeInfo;
-    }
-
-    @Override // f27
-    public final void f(int i) {
-        this.a.requestSetVolume(i);
-    }
-
-    @Override // f27
-    public final void i(int i) {
-        this.a.requestUpdateVolume(i);
+    static {
+        Method method;
+        Method[] methods = Throwable.class.getMethods();
+        methods.getClass();
+        int length = methods.length;
+        int i = 0;
+        while (true) {
+            method = null;
+            if (i >= length) {
+                break;
+            }
+            Method method2 = methods[i];
+            if (gy5.a(method2.getName(), "addSuppressed")) {
+                Class<?>[] parameterTypes = method2.getParameterTypes();
+                parameterTypes.getClass();
+                if (gy5.a(parameterTypes.length == 1 ? parameterTypes[0] : null, Throwable.class)) {
+                    method = method2;
+                    break;
+                }
+            }
+            i++;
+        }
+        a = method;
+        int length2 = methods.length;
+        for (int i2 = 0; i2 < length2 && !gy5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+        }
     }
 }

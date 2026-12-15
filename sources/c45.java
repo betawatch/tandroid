@@ -1,63 +1,52 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public abstract class c45 extends Drawable {
-    public final Rect a = new Rect();
-    public d55 b = m45.f();
-    public int c = sv7.d4;
-    public float d;
-    public float e;
+public final class c45 implements g55, p45 {
+    public final int a;
+    public final /* synthetic */ d45 b;
 
-    public abstract void a();
-
-    public void b(Rect rect) {
-        rect.set(getBounds());
+    public c45(d45 d45Var, int i) {
+        this.b = d45Var;
+        this.a = i;
     }
 
-    public int c() {
-        return 0;
+    @Override // g55
+    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
+        this.b.c(canvas, this.a, f, f2, f3, f4);
     }
 
-    public int d() {
-        return 0;
+    @Override // p45
+    public final int a() {
+        boolean c = jo4.c(this.a);
+        d45 d45Var = this.b;
+        return c ? d45Var.s : d45Var.q;
     }
 
-    public abstract boolean e();
-
-    public abstract void f(int i);
-
-    public abstract void g(d55 d55Var);
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.c;
+    @Override // p45
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        this.b.b(this.a, canvas, rectF, i, f, f2);
     }
 
-    public final void i(float f, float f2) {
-        if (this.d == f && this.e == f2) {
-            return;
-        }
-        this.d = f;
-        this.e = f2;
-        h();
+    @Override // p45
+    public final int e() {
+        boolean c = jo4.c(this.a);
+        d45 d45Var = this.b;
+        return c ? d45Var.n : d45Var.m;
     }
 
-    public abstract boolean j();
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            f(i);
-        }
+    @Override // p45
+    public final int f() {
+        boolean c = jo4.c(this.a);
+        d45 d45Var = this.b;
+        return c ? d45Var.r : d45Var.p;
     }
 
-    public abstract void updateColors();
-
-    public void h() {
+    @Override // p45
+    public final boolean g() {
+        return true;
     }
 }

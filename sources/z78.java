@@ -1,70 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class z78 extends hic {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class z78 implements vmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PasskeysActivity b;
 
-    static {
-        hic.h(new z78());
+    public /* synthetic */ z78(PasskeysActivity passkeysActivity, byte b) {
+        this.a = b;
+        this.b = passkeysActivity;
     }
 
-    @Override // hic
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        a88 a88Var = (a88) view;
-        TL_account.Passkey passkey = (TL_account.Passkey) iicVar.H;
-        View.OnClickListener onClickListener = iicVar.E;
-        ayb aybVar = a88Var.d;
-        FrameLayout frameLayout = a88Var.e;
-        mf0 mf0Var = a88Var.f;
-        a88Var.w = passkey.id;
-        long j = passkey.software_emoji_id;
-        if (j != 0) {
-            mf0Var.setAnimatedEmojiDrawable(qm.m(a88Var.c, j, null, 3));
-            frameLayout.setBackground(null);
-            mf0Var.setColorFilter(null);
-            a88Var.a = false;
-            mf0Var.setScaleX(1.0f);
-            mf0Var.setScaleY(1.0f);
-        } else {
-            int M = bm.M(4.0f);
-            int i = eyb.A6;
-            gzb.B(frameLayout, eyb.Y(M, eyb.p1(0.04f, eyb.u0(i, aybVar))), gzb.K(0.04f, i), aybVar);
-            a88Var.a();
-            mf0Var.setImageResource(R.drawable.msg2_permissions);
-            mf0Var.setScaleX(0.666f);
-            mf0Var.setScaleY(0.666f);
-            mf0Var.setAnimatedEmojiDrawable(null);
+    @Override // vmc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        PasskeysActivity passkeysActivity = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                ArrayList arrayList2 = passkeysActivity.b;
+                passkeysActivity.addPasskeyRow = -1;
+                String M0 = ki6.M0(2131747271, null);
+                kic kicVar = new kic(2);
+                kicVar.m = M0;
+                kicVar.k = R.raw.passkey;
+                arrayList.add(kicVar);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    TL_account.Passkey passkey = (TL_account.Passkey) arrayList2.get(i);
+                    gc7 gc7Var = new gc7(passkeysActivity, (byte) 10);
+                    int i2 = b88.b;
+                    kic M = kic.M(b88.class);
+                    M.H = passkey;
+                    M.E = gc7Var;
+                    arrayList.add(M);
+                }
+                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().n4.H.f()) {
+                    passkeysActivity.addPasskeyRow = arrayList.size();
+                    kic c = kic.c(-1, R.drawable.menu_passkey_add, ki6.M0(2131747292, null));
+                    c.r = true;
+                    arrayList.add(c);
+                }
+                arrayList.add(kic.E(bm.G2(bm.Q2(ki6.M0(2131747277, null), -1, 0, new j28(passkeysActivity, (byte) 6), null), true)));
+                break;
+            default:
+                passkeysActivity.c0((TL_account.Passkey) obj, (String) obj2);
+                break;
         }
-        boolean isEmpty = TextUtils.isEmpty(passkey.name);
-        TextView textView = a88Var.h;
-        if (isEmpty) {
-            textView.setText(ii6.M0(2131747270, null));
-        } else {
-            textView.setText(passkey.name);
-        }
-        int i2 = passkey.last_usage_date;
-        TextView textView2 = a88Var.n;
-        if (i2 != 0) {
-            textView2.setText(ii6.a0(null, null, 2131747276, ii6.x(i2, false)));
-        } else {
-            textView2.setText(ii6.a0(null, null, 2131747289, ii6.x(passkey.date, false)));
-        }
-        a88Var.r.setOnClickListener(onClickListener);
-        a88Var.s = z;
-        a88Var.setWillNotDraw(!z);
-    }
-
-    @Override // hic
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new a88(i, aybVar, context);
     }
 }

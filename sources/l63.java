@@ -8,13 +8,13 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public abstract class l63 extends FrameLayout {
     public final p63 E;
     public boolean F;
-    public final mlb a;
-    public mi8 b;
+    public final olb a;
+    public oi8 b;
     public final gn c;
     public final gn d;
     public final k63 e;
@@ -27,7 +27,7 @@ public abstract class l63 extends FrameLayout {
     public final int[] x;
     public final int[] y;
 
-    public l63(Context context, mlb mlbVar) {
+    public l63(Context context, olb olbVar) {
         super(context);
         this.s = 0.0f;
         final byte b = 2;
@@ -35,7 +35,7 @@ public abstract class l63 extends FrameLayout {
         this.x = new int[2];
         this.y = new int[2];
         this.E = new p63();
-        this.a = mlbVar;
+        this.a = olbVar;
         k63 k63Var = new k63(this, context);
         this.e = k63Var;
         f73 f73Var = f73.h;
@@ -44,26 +44,26 @@ public abstract class l63 extends FrameLayout {
         final byte b2 = 1;
         d63 d63Var = new d63(this, context, b2);
         this.h = d63Var;
-        d63Var.setListener(new ckd(this));
+        d63Var.setListener(new ekd(this));
         addView(d63Var);
         FrameLayout frameLayout = new FrameLayout(context);
         this.f = frameLayout;
-        addView(frameLayout, j3f.e(-1, -1, sv7.D1));
+        addView(frameLayout, l3f.e(-1, -1, uv7.D1));
         o63 o63Var = new o63(context);
         this.n = o63Var;
         o63Var.setListener(new e63(this, b2));
-        frameLayout.addView(o63Var, j3f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
+        frameLayout.addView(o63Var, l3f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.r = frameLayout2;
-        frameLayout.addView(frameLayout2, j3f.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(frameLayout2, l3f.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         zu2.r(textView, 1, 14.0f);
         final byte b3 = 0;
-        textView.setBackground(eyb.c0(-12763843, 0, -1));
+        textView.setBackground(gyb.c0(-12763843, 0, -1));
         textView.setTextColor(-1);
-        textView.setText(ii6.M0(2131752564, null));
+        textView.setText(ki6.M0(2131752564, null));
         textView.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        frameLayout2.addView(textView, j3f.e(-2, -1, sv7.z1));
+        frameLayout2.addView(textView, l3f.e(-2, -1, uv7.z1));
         textView.setOnClickListener(new View.OnClickListener(this) { // from class: j63
             public final /* synthetic */ l63 b;
 
@@ -77,7 +77,7 @@ public abstract class l63 extends FrameLayout {
                 l63 l63Var = this.b;
                 switch (b4) {
                     case 0:
-                        ((jlb) l63Var).G.l0(-1, false, true);
+                        ((llb) l63Var).G.l0(-1, false, true);
                         break;
                     case 1:
                         l63Var.h.l(true);
@@ -87,19 +87,19 @@ public abstract class l63 extends FrameLayout {
                         o63Var2.b(0.0f);
                         break;
                     default:
-                        mi8 mi8Var = l63Var.b;
-                        if (mi8Var != null) {
-                            mi8Var.J0 = new lu6();
+                        oi8 oi8Var = l63Var.b;
+                        if (oi8Var != null) {
+                            oi8Var.J0 = new nu6();
                             l63Var.h.a(l63Var.b.J0);
-                            mi8 mi8Var2 = l63Var.b;
-                            mi8Var2.J0.z = mi8Var2.getOrientation();
+                            oi8 oi8Var2 = l63Var.b;
+                            oi8Var2.J0.z = oi8Var2.getOrientation();
                             l63Var.b.k();
                             l63Var.b.requestLayout();
                             l63Var.b.B0.requestLayout();
                             l63Var.b.B0.invalidate();
                             l63Var.b.B0.post(new pe2(l63Var, (byte) 23));
                         }
-                        ((jlb) l63Var).G.l0(-1, false, true);
+                        ((llb) l63Var).G.l0(-1, false, true);
                         break;
                 }
             }
@@ -107,11 +107,11 @@ public abstract class l63 extends FrameLayout {
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(bm.o());
-        textView2.setBackground(eyb.c0(-12763843, 0, -1));
+        textView2.setBackground(gyb.c0(-12763843, 0, -1));
         textView2.setTextColor(-1);
-        textView2.setText(ii6.M0(2131751655, null));
+        textView2.setText(ki6.M0(2131751655, null));
         textView2.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        frameLayout2.addView(textView2, j3f.e(-2, -1, sv7.x1));
+        frameLayout2.addView(textView2, l3f.e(-2, -1, uv7.x1));
         textView2.setOnClickListener(new View.OnClickListener(this) { // from class: j63
             public final /* synthetic */ l63 b;
 
@@ -125,7 +125,7 @@ public abstract class l63 extends FrameLayout {
                 l63 l63Var = this.b;
                 switch (b4) {
                     case 0:
-                        ((jlb) l63Var).G.l0(-1, false, true);
+                        ((llb) l63Var).G.l0(-1, false, true);
                         break;
                     case 1:
                         l63Var.h.l(true);
@@ -135,19 +135,19 @@ public abstract class l63 extends FrameLayout {
                         o63Var2.b(0.0f);
                         break;
                     default:
-                        mi8 mi8Var = l63Var.b;
-                        if (mi8Var != null) {
-                            mi8Var.J0 = new lu6();
+                        oi8 oi8Var = l63Var.b;
+                        if (oi8Var != null) {
+                            oi8Var.J0 = new nu6();
                             l63Var.h.a(l63Var.b.J0);
-                            mi8 mi8Var2 = l63Var.b;
-                            mi8Var2.J0.z = mi8Var2.getOrientation();
+                            oi8 oi8Var2 = l63Var.b;
+                            oi8Var2.J0.z = oi8Var2.getOrientation();
                             l63Var.b.k();
                             l63Var.b.requestLayout();
                             l63Var.b.B0.requestLayout();
                             l63Var.b.B0.invalidate();
                             l63Var.b.B0.post(new pe2(l63Var, (byte) 23));
                         }
-                        ((jlb) l63Var).G.l0(-1, false, true);
+                        ((llb) l63Var).G.l0(-1, false, true);
                         break;
                 }
             }
@@ -155,11 +155,11 @@ public abstract class l63 extends FrameLayout {
         TextView textView3 = new TextView(context);
         textView3.setTextSize(1, 14.0f);
         textView3.setTypeface(bm.o());
-        textView3.setBackground(eyb.c0(-12763843, 0, -1));
+        textView3.setBackground(gyb.c0(-12763843, 0, -1));
         textView3.setTextColor(-15098625);
-        textView3.setText(ii6.M0(2131744245, null));
+        textView3.setText(ki6.M0(2131744245, null));
         textView3.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        frameLayout2.addView(textView3, j3f.e(-2, -1, sv7.B1));
+        frameLayout2.addView(textView3, l3f.e(-2, -1, uv7.B1));
         textView3.setOnClickListener(new View.OnClickListener(this) { // from class: j63
             public final /* synthetic */ l63 b;
 
@@ -173,7 +173,7 @@ public abstract class l63 extends FrameLayout {
                 l63 l63Var = this.b;
                 switch (b4) {
                     case 0:
-                        ((jlb) l63Var).G.l0(-1, false, true);
+                        ((llb) l63Var).G.l0(-1, false, true);
                         break;
                     case 1:
                         l63Var.h.l(true);
@@ -183,19 +183,19 @@ public abstract class l63 extends FrameLayout {
                         o63Var2.b(0.0f);
                         break;
                     default:
-                        mi8 mi8Var = l63Var.b;
-                        if (mi8Var != null) {
-                            mi8Var.J0 = new lu6();
+                        oi8 oi8Var = l63Var.b;
+                        if (oi8Var != null) {
+                            oi8Var.J0 = new nu6();
                             l63Var.h.a(l63Var.b.J0);
-                            mi8 mi8Var2 = l63Var.b;
-                            mi8Var2.J0.z = mi8Var2.getOrientation();
+                            oi8 oi8Var2 = l63Var.b;
+                            oi8Var2.J0.z = oi8Var2.getOrientation();
                             l63Var.b.k();
                             l63Var.b.requestLayout();
                             l63Var.b.B0.requestLayout();
                             l63Var.b.B0.invalidate();
                             l63Var.b.B0.post(new pe2(l63Var, (byte) 23));
                         }
-                        ((jlb) l63Var).G.l0(-1, false, true);
+                        ((llb) l63Var).G.l0(-1, false, true);
                         break;
                 }
             }
@@ -205,20 +205,20 @@ public abstract class l63 extends FrameLayout {
 
     /* JADX INFO: Access modifiers changed from: private */
     public int getCurrentHeight() {
-        mi8 mi8Var = this.b;
-        if (mi8Var == null) {
+        oi8 oi8Var = this.b;
+        if (oi8Var == null) {
             return 1;
         }
-        return (mi8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentWidth() : this.b.getContentHeight();
+        return (oi8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentWidth() : this.b.getContentHeight();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public int getCurrentWidth() {
-        mi8 mi8Var = this.b;
-        if (mi8Var == null) {
+        oi8 oi8Var = this.b;
+        if (oi8Var == null) {
             return 1;
         }
-        return (mi8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentHeight() : this.b.getContentWidth();
+        return (oi8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentHeight() : this.b.getContentWidth();
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -239,32 +239,32 @@ public abstract class l63 extends FrameLayout {
         super.onLayout(z, i, i2, i3, i4);
     }
 
-    public void set(mi8 mi8Var) {
-        if (mi8Var == null) {
+    public void set(oi8 oi8Var) {
+        if (oi8Var == null) {
             return;
         }
-        this.b = mi8Var;
+        this.b = oi8Var;
         setVisibility(0);
         this.F = false;
         d63 d63Var = this.h;
         d63Var.K = true;
         getLocationOnScreen(this.w);
         this.a.getLocationOnScreen(this.x);
-        mi8Var.getLocationOnScreen(this.y);
-        lu6 lu6Var = mi8Var.J0;
-        if (lu6Var == null) {
-            lu6Var = null;
+        oi8Var.getLocationOnScreen(this.y);
+        nu6 nu6Var = oi8Var.J0;
+        if (nu6Var == null) {
+            nu6Var = null;
         }
-        d63Var.p(mi8Var.getOrientation(), this.E, lu6Var);
+        d63Var.p(oi8Var.getOrientation(), this.E, nu6Var);
         float rotation = d63Var.getRotation();
         o63 o63Var = this.n;
         o63Var.setRotation(rotation);
         gn gnVar = this.c;
-        if (lu6Var != null) {
-            o63Var.b(lu6Var.d);
-            o63Var.setRotated(lu6Var.k != 0);
-            o63Var.setMirrored(lu6Var.l);
-            gnVar.f(lu6Var.l, false);
+        if (nu6Var != null) {
+            o63Var.b(nu6Var.d);
+            o63Var.setRotated(nu6Var.k != 0);
+            o63Var.setMirrored(nu6Var.l);
+            gnVar.f(nu6Var.l, false);
         } else {
             o63Var.b(0.0f);
             o63Var.setRotated(false);

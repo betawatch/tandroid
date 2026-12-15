@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class l70 implements gz7 {
+public final class l70 implements iz7 {
     public static final l70 a = new l70();
     public static final se4 b = se4.c("execution");
     public static final se4 c = se4.c("customAttributes");
@@ -15,14 +15,14 @@ public final class l70 implements gz7 {
     @Override // m64
     public final void a(Object obj, Object obj2) {
         i23 i23Var = (i23) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.a(b, ((ea0) i23Var).a);
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.a(b, ((ea0) i23Var).a);
         ea0 ea0Var = (ea0) i23Var;
-        hz7Var.a(c, ea0Var.b);
-        hz7Var.a(d, ea0Var.c);
-        hz7Var.a(e, ea0Var.d);
-        hz7Var.a(f, ea0Var.e);
-        hz7Var.a(g, ea0Var.f);
-        hz7Var.e(h, ea0Var.g);
+        jz7Var.a(c, ea0Var.b);
+        jz7Var.a(d, ea0Var.c);
+        jz7Var.a(e, ea0Var.d);
+        jz7Var.a(f, ea0Var.e);
+        jz7Var.a(g, ea0Var.f);
+        jz7Var.e(h, ea0Var.g);
     }
 }

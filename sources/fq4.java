@@ -13,7 +13,7 @@ import android.view.animation.PathInterpolator;
 import android.widget.ListView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class fq4 extends ListView {
     public final hq4 a;
@@ -26,13 +26,13 @@ public final class fq4 extends ListView {
         super(hq4Var.a);
         float M = bm.M(16.0f);
         int[] iArr = new int[8];
-        PathInterpolator pathInterpolator = j75.i;
-        j75.a(pathInterpolator, -16777216, iArr);
+        PathInterpolator pathInterpolator = l75.i;
+        l75.a(pathInterpolator, -16777216, iArr);
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
         LinearGradient linearGradient = new LinearGradient(0.0f, M, 0.0f, 0.0f, iArr, (float[]) null, tileMode);
         float M2 = bm.M(16.0f);
         int[] iArr2 = new int[8];
-        j75.a(pathInterpolator, -16777216, iArr2);
+        l75.a(pathInterpolator, -16777216, iArr2);
         LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, M2, iArr2, (float[]) null, tileMode);
         this.b = linearGradient2;
         Paint paint = new Paint(1);

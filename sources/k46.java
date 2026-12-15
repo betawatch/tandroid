@@ -1,63 +1,71 @@
 // default package
 
-import android.view.View;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class k46 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k56 b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class k46 {
+    public final HashMap a = new HashMap();
+    public final short b;
 
-    public /* synthetic */ k46(k56 k56Var, byte b) {
-        this.a = b;
-        this.b = k56Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public k46(int i) {
+        this.b = i;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        byte b2 = 0;
-        byte b3 = 1;
-        k56 k56Var = this.b;
-        switch (b) {
-            case 0:
-                if (!k56Var.u0) {
-                    k56Var.y0(0);
-                    break;
-                } else {
-                    k56Var.n0(null, true);
-                    break;
-                }
-            case 1:
-                int i = k56Var.H0;
-                k56Var.y0(1);
-                k56Var.postDelayed(new o46(k56Var, b3), 350L);
-                y46 y46Var = new y46(k56Var, k56Var.getContext(), k56Var.r1);
-                k56Var.B1 = y46Var;
-                y46Var.u1 = new r46(k56Var);
-                y46Var.E0(new d32(k56Var, (byte) 4));
-                y46Var.setOnDismissListener(new t46(k56Var, y46Var, i, b2));
-                y46Var.show();
-                k56Var.k0(true);
-                break;
-            case 2:
-                k56Var.a0();
-                o8 o8Var = k56Var.s1;
-                if (o8Var != null && o8Var.isShowing()) {
-                    k56Var.s1.d(true);
-                    break;
-                }
-                break;
-            case 3:
-                k56Var.h0();
-                break;
-            default:
-                k56Var.y0(2);
-                if (!(k56Var.t0 instanceof yvb)) {
-                    k56Var.Z(true);
-                    break;
-                }
-                break;
+    public static String b(int i, String str) {
+        if (str != null) {
+            str = str.trim();
+            if (str.length() > i) {
+                return str.substring(0, i);
+            }
+        }
+        return str;
+    }
+
+    public final synchronized Map a() {
+        return DesugarCollections.unmodifiableMap(new HashMap(this.a));
+    }
+
+    public final synchronized boolean c(String str, String str2) {
+        String b = b(this.b, str);
+        if (this.a.size() >= 64 && !this.a.containsKey(b)) {
+            Log.w("FirebaseCrashlytics", "Ignored entry \"" + str + "\" when adding custom keys. Maximum allowable: 64", null);
+            return false;
+        }
+        String b2 = b(this.b, str2);
+        String str3 = (String) this.a.get(b);
+        if (str3 == null ? b2 == null : str3.equals(b2)) {
+            return false;
+        }
+        HashMap hashMap = this.a;
+        if (str2 == null) {
+            b2 = "";
+        }
+        hashMap.put(b, b2);
+        return true;
+    }
+
+    public final synchronized void d(Map map) {
+        int i = 0;
+        for (Map.Entry entry : map.entrySet()) {
+            String str = (String) entry.getKey();
+            if (str == null) {
+                throw new IllegalArgumentException("Custom attribute key must not be null.");
+            }
+            String b = b(this.b, str);
+            if (this.a.size() < 64 || this.a.containsKey(b)) {
+                String str2 = (String) entry.getValue();
+                this.a.put(b, str2 == null ? "" : b(this.b, str2));
+            } else {
+                i++;
+            }
+        }
+        if (i > 0) {
+            Log.w("FirebaseCrashlytics", "Ignored " + i + " entries when adding custom keys. Maximum allowable: 64", null);
         }
     }
 }

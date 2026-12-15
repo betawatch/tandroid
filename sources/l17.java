@@ -1,67 +1,92 @@
 // default package
 
+import android.net.Uri;
 import android.os.Bundle;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class l17 {
     public final Bundle a;
-    public h27 b;
 
-    public l17(h27 h27Var, boolean z) {
-        if (h27Var == null) {
-            hi6.j("selector must not be null");
-            throw null;
-        }
-        Bundle bundle = new Bundle();
+    public l17(Bundle bundle) {
         this.a = bundle;
-        this.b = h27Var;
-        bundle.putBundle("selector", h27Var.a);
-        bundle.putBoolean("activeScan", z);
     }
 
-    public final void a() {
-        if (this.b == null) {
-            h27 b = h27.b(this.a.getBundle("selector"));
-            this.b = b;
-            if (b == null) {
-                this.b = h27.c;
-            }
-        }
+    public final HashSet a() {
+        Bundle bundle = this.a;
+        return !bundle.containsKey("allowedPackages") ? new HashSet() : new HashSet(bundle.getStringArrayList("allowedPackages"));
     }
 
-    public final boolean b() {
-        return this.a.getBoolean("activeScan");
+    public final ArrayList b() {
+        Bundle bundle = this.a;
+        return !bundle.containsKey("controlFilters") ? new ArrayList() : new ArrayList(bundle.getParcelableArrayList("controlFilters"));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof l17) {
-            l17 l17Var = (l17) obj;
-            a();
-            h27 h27Var = this.b;
-            l17Var.a();
-            if (h27Var.equals(l17Var.b) && b() == l17Var.b()) {
-                return true;
-            }
-        }
-        return false;
+    public final ArrayList c() {
+        Bundle bundle = this.a;
+        return !bundle.containsKey("groupMemberIds") ? new ArrayList() : new ArrayList(bundle.getStringArrayList("groupMemberIds"));
     }
 
-    public final int hashCode() {
-        a();
-        return this.b.hashCode() ^ (b() ? 1 : 0);
+    public final String d() {
+        return this.a.getString("id");
+    }
+
+    public final boolean e() {
+        return (TextUtils.isEmpty(d()) || TextUtils.isEmpty(this.a.getString("name")) || b().contains(null)) ? false : true;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
-        a();
-        sb.append(this.b);
-        sb.append(", activeScan=");
-        sb.append(b());
+        StringBuilder sb = new StringBuilder("MediaRouteDescriptor{ id=");
+        sb.append(d());
+        sb.append(", groupMemberIds=");
+        sb.append(c());
+        sb.append(", name=");
+        Bundle bundle = this.a;
+        sb.append(bundle.getString("name"));
+        sb.append(", description=");
+        sb.append(bundle.getString("status"));
+        sb.append(", iconUri=");
+        String string = bundle.getString("iconUri");
+        sb.append(string == null ? null : Uri.parse(string));
+        sb.append(", isEnabled=");
+        sb.append(bundle.getBoolean("enabled", true));
+        sb.append(", isSystemRoute=");
+        sb.append(bundle.getBoolean("isSystemRoute", false));
+        sb.append(", connectionState=");
+        sb.append(bundle.getInt("connectionState", 0));
+        sb.append(", controlFilters=");
+        sb.append(Arrays.toString(b().toArray()));
+        sb.append(", playbackType=");
+        sb.append(bundle.getInt("playbackType", 1));
+        sb.append(", playbackStream=");
+        sb.append(bundle.getInt("playbackStream", -1));
+        sb.append(", deviceType=");
+        sb.append(bundle.getInt("deviceType"));
+        sb.append(", volume=");
+        sb.append(bundle.getInt("volume"));
+        sb.append(", volumeMax=");
+        sb.append(bundle.getInt("volumeMax"));
+        sb.append(", volumeHandling=");
+        sb.append(bundle.getInt("volumeHandling", 0));
+        sb.append(", presentationDisplayId=");
+        sb.append(bundle.getInt("presentationDisplayId", -1));
+        sb.append(", extras=");
+        sb.append(bundle.getBundle("extras"));
         sb.append(", isValid=");
-        a();
-        this.b.a();
-        sb.append(!r2.b.contains(null));
+        sb.append(e());
+        sb.append(", minClientVersion=");
+        sb.append(bundle.getInt("minClientVersion", 1));
+        sb.append(", maxClientVersion=");
+        sb.append(bundle.getInt("maxClientVersion", ConnectionsManager.DEFAULT_DATACENTER_ID));
+        sb.append(", isVisibilityPublic=");
+        sb.append(bundle.getBoolean("isVisibilityPublic", true));
+        sb.append(", allowedPackages=");
+        sb.append(Arrays.toString(a().toArray()));
         sb.append(" }");
         return sb.toString();
     }

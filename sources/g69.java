@@ -1,76 +1,49 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import android.app.Activity;
+import android.graphics.Point;
+import android.view.View;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class g69 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h69 b;
+public final class g69 extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ j69 b;
 
-    public /* synthetic */ g69(h69 h69Var, byte b) {
-        this.a = b;
-        this.b = h69Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g69(j69 j69Var, Activity activity) {
+        super(activity);
+        this.b = j69Var;
+        this.a = false;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        h69 h69Var = this.b;
-        switch (b) {
-            case 1:
-                AnimatorSet animatorSet = h69Var.s;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    h69Var.s = null;
-                    h69Var.getClass();
-                    break;
-                }
-                break;
-            case 2:
-                AnimatorSet animatorSet2 = h69Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    h69Var.s = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        j69 j69Var = this.b;
+        ry7 ry7Var = j69Var.I;
+        ry7 ry7Var2 = j69Var.H;
+        this.a = true;
+        Point point = bm.q;
+        int i3 = point.x > point.y ? 3 : 5;
+        ry7Var2.setItemCount(i3);
+        ry7Var.setItemCount(i3);
+        ry7Var2.getLayoutParams().height = bm.M(54.0f) * i3;
+        ry7Var.getLayoutParams().height = bm.M(54.0f) * i3;
+        this.a = false;
+        int size = View.MeasureSpec.getSize(i);
+        j69Var.O = size;
+        if (size != 0) {
+            j69Var.c(false);
         }
+        super.onMeasure(i, i2);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        h69 h69Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = h69Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    h69Var.h = null;
-                }
-                sv7.e().k(sv7.m1, 512);
-                break;
-            case 1:
-                AnimatorSet animatorSet2 = h69Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    h69Var.s = null;
-                    if (h69Var.x) {
-                        h69Var.setLayerType(0, null);
-                    }
-                }
-                sv7.e().k(sv7.m1, 512);
-                break;
-            default:
-                AnimatorSet animatorSet3 = h69Var.s;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    h69Var.s = null;
-                    bm.f3(new j49(this, (byte) 2));
-                }
-                sv7.e().k(sv7.m1, 512);
-                break;
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
+            return;
         }
+        super.requestLayout();
     }
 }

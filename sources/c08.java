@@ -1,55 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.window.BackEvent;
+import android.window.OnBackAnimationCallback;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class c08 implements v96, gc1 {
-    public final q96 a;
-    public final au4 b;
-    public d08 c;
-    public final /* synthetic */ e08 d;
+public final class c08 implements OnBackAnimationCallback {
+    public final /* synthetic */ vv4 a;
+    public final /* synthetic */ vv4 b;
+    public final /* synthetic */ tv4 c;
+    public final /* synthetic */ tv4 d;
 
-    public c08(e08 e08Var, q96 q96Var, au4 au4Var) {
-        au4Var.getClass();
-        this.d = e08Var;
-        this.a = q96Var;
-        this.b = au4Var;
-        q96Var.a(this);
+    public c08(vv4 vv4Var, vv4 vv4Var2, tv4 tv4Var, tv4 tv4Var2) {
+        this.a = vv4Var;
+        this.b = vv4Var2;
+        this.c = tv4Var;
+        this.d = tv4Var2;
     }
 
-    @Override // v96
-    public final void b(y96 y96Var, o96 o96Var) {
-        if (o96Var == o96.ON_START) {
-            e08 e08Var = this.d;
-            kt ktVar = e08Var.b;
-            au4 au4Var = this.b;
-            ktVar.addLast(au4Var);
-            d08 d08Var = new d08(e08Var, au4Var);
-            au4Var.b.add(d08Var);
-            e08Var.c();
-            au4Var.c = new z23(0, e08Var, e08.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 4);
-            this.c = d08Var;
-            return;
-        }
-        if (o96Var != o96.ON_STOP) {
-            if (o96Var == o96.ON_DESTROY) {
-                cancel();
-            }
-        } else {
-            d08 d08Var2 = this.c;
-            if (d08Var2 != null) {
-                d08Var2.cancel();
-            }
-        }
+    public final void onBackCancelled() {
+        this.d.invoke();
     }
 
-    @Override // gc1
-    public final void cancel() {
-        this.a.b(this);
-        this.b.b.remove(this);
-        d08 d08Var = this.c;
-        if (d08Var != null) {
-            d08Var.cancel();
-        }
-        this.c = null;
+    public final void onBackInvoked() {
+        this.c.invoke();
+    }
+
+    public final void onBackProgressed(BackEvent backEvent) {
+        backEvent.getClass();
+        this.b.invoke(new qe0(backEvent));
+    }
+
+    public final void onBackStarted(BackEvent backEvent) {
+        backEvent.getClass();
+        this.a.invoke(new qe0(backEvent));
     }
 }

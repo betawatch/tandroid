@@ -1,37 +1,22 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class dn7 extends hs5 {
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
+public final class dn7 extends Exception {
+    public final byte a;
 
-    public dn7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        super("MLLT");
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = iArr2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dn7(String str, Throwable th) {
+        super(str, th);
+        n7f.g(str, "Provided message must not be empty.");
+        this.a = (byte) 13;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || dn7.class != obj.getClass()) {
-            return false;
-        }
-        dn7 dn7Var = (dn7) obj;
-        return this.b == dn7Var.b && this.c == dn7Var.c && this.d == dn7Var.d && Arrays.equals(this.e, dn7Var.e) && Arrays.equals(this.f, dn7Var.f);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.f) + ((Arrays.hashCode(this.e) + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public dn7(String str, int i) {
+        super(str);
+        n7f.g(str, "Provided message must not be empty.");
+        this.a = i;
     }
 }

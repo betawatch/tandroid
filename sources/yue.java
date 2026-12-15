@@ -1,19 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class yue implements gz7 {
-    public static final yue a = new yue();
+import android.net.Uri;
+import android.os.Build;
+import android.os.SystemClock;
+import java.io.IOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)));
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class yue {
+    public static wy6 a(ca3 ca3Var, String str, byte[] bArr, Map map) {
+        Throwable th;
+        Throwable th2;
+        Map map2;
+        List list;
+        byte[] b;
+        ia3 ia3Var;
+        acb acbVar = new acb(ca3Var);
+        Map map3 = Collections.EMPTY_MAP;
+        Uri parse = Uri.parse(str);
+        o7f.l(parse, "The uri must be set.");
+        ia3 ia3Var2 = new ia3(parse, 2, bArr, map, 0L, -1L, null, 1);
+        int i = 0;
+        ia3 ia3Var3 = ia3Var2;
+        while (true) {
+            try {
+                ga3 ga3Var = new ga3(acbVar, ia3Var3);
+                try {
+                    b = v61.b(ga3Var);
+                    ia3Var = ia3Var2;
+                } catch (zo5 e) {
+                    e = e;
+                }
+                try {
+                    dh6 dh6Var = new dh6(-1L, ia3Var, SystemClock.elapsedRealtime());
+                    dh6Var.d = acbVar.c;
+                    dh6Var.e = acbVar.d;
+                    dh6Var.g = b.length;
+                    eh6 eh6Var = new eh6(dh6Var);
+                    rq4 rq4Var = new rq4(b);
+                    rq4Var.c = eh6Var;
+                    wy6 wy6Var = new wy6(rq4Var);
+                    String str2 = smc.a;
+                    try {
+                        ga3Var.close();
+                    } catch (IOException unused) {
+                    }
+                    return wy6Var;
+                } catch (zo5 e2) {
+                    e = e2;
+                    ia3Var2 = ia3Var;
+                    try {
+                        int i2 = e.c;
+                        String str3 = null;
+                        if ((i2 == 307 || i2 == 308) && i < 5 && (map2 = e.d) != null && (list = (List) map2.get("Location")) != null && !list.isEmpty()) {
+                            str3 = (String) list.get(0);
+                        }
+                        if (str3 == null) {
+                            throw e;
+                        }
+                        i++;
+                        ha3 a = ia3Var3.a();
+                        a.a = Uri.parse(str3);
+                        ia3Var3 = a.a();
+                        String str4 = smc.a;
+                        try {
+                            ga3Var.close();
+                        } catch (IOException unused2) {
+                        }
+                    } catch (Throwable th3) {
+                        th = th3;
+                        th2 = th;
+                        String str5 = smc.a;
+                        try {
+                            ga3Var.close();
+                            throw th2;
+                        } catch (IOException unused3) {
+                            throw th2;
+                        }
+                    }
+                } catch (Throwable th4) {
+                    th = th4;
+                    th2 = th;
+                    String str52 = smc.a;
+                    ga3Var.close();
+                    throw th2;
+                }
+            } catch (Exception e3) {
+                throw new xy6(ia3Var2, acbVar.c, acbVar.a.getResponseHeaders(), acbVar.b, e3);
+            }
+        }
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static boolean b(Throwable th) {
+        return Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/NotProvisionedException;.<init>(");
+    }
+
+    public static boolean c(Throwable th) {
+        return Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/ResourceBusyException;.<init>(");
     }
 }

@@ -1,101 +1,134 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.app.Activity;
+import android.content.Context;
+import android.os.Trace;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class j0b implements TextWatcher {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ y28 d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ TextView f;
+public final /* synthetic */ class j0b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    public j0b(int i, EditTextBoldCursor editTextBoldCursor, y28 y28Var, int[] iArr, TextView textView) {
-        this.b = i;
-        this.c = editTextBoldCursor;
-        this.d = y28Var;
-        this.e = iArr;
-        this.f = textView;
+    public /* synthetic */ j0b(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0107  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        double d;
-        if (this.a) {
-            return;
-        }
-        try {
-            d = TextUtils.isEmpty(editable) ? 0.0d : Double.parseDouble(editable.toString());
-            try {
-                if (d > mj7.s1(this.b).n4.W2.f() / 1.0E9d) {
-                    this.a = true;
-                    d = mj7.s1(this.b).n4.W2.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor = this.c;
-                    editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
-                    y28 y28Var = this.d;
-                    int[] iArr = this.e;
-                    int i = -iArr[0];
-                    iArr[0] = i;
-                    bm.D3(i, y28Var, null);
-                } else if (d > 0.0d && d < mj7.s1(this.b).n4.V2.f() / 1.0E9d) {
-                    this.a = true;
-                    d = mj7.s1(this.b).n4.V2.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor2 = this.c;
-                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                    y28 y28Var2 = this.d;
-                    int[] iArr2 = this.e;
-                    int i2 = -iArr2[0];
-                    iArr2[0] = i2;
-                    bm.D3(i2, y28Var2, null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        long j = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((y0) obj).a(Long.valueOf(j));
+                return;
+            case 1:
+                m41.b0((m9b) obj).I(R.raw.stars_topup, ki6.M0(2131750170, null), ki6.H(',', "Gift2Converted", (int) j)).k(true);
+                return;
+            case 2:
+                m41.b0((vbb) obj).I(R.raw.stars_topup, ki6.M0(2131750170, null), ki6.H(',', "Gift2ConvertedChannel", (int) j)).k(true);
+                return;
+            case 3:
+                e f0 = vbb.f0(oj7.s1(((egb) obj).a).M0(Long.valueOf(-j)), true);
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    zlb zlbVar = zlb.H2;
+                    if (zlbVar == null || !zlbVar.d) {
+                        Q.presentFragment(f0);
+                        return;
+                    }
+                    kh0 kh0Var = new kh0();
+                    kh0Var.a = true;
+                    Q.showAsSheet(f0, kh0Var);
+                    return;
                 }
-            } catch (Exception unused) {
-                this.a = true;
-                this.c.setText(d <= 0.0d ? "" : Double.toString(d));
-                EditTextBoldCursor editTextBoldCursor3 = this.c;
-                editTextBoldCursor3.setSelection(editTextBoldCursor3.getText().length());
-                this.a = false;
-                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-                TextView textView = this.f;
-                if (d != 0.0d) {
+                return;
+            case 4:
+                cm7 cm7Var = ((pgb) obj).b;
+                SQLiteDatabase sQLiteDatabase = cm7Var.b;
+                try {
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j).stepThis().dispose();
+                    return;
+                } catch (Throwable th) {
+                    cm7Var.p(th, true);
+                    return;
                 }
-            }
-        } catch (Exception unused2) {
-            d = 0.0d;
+            case 5:
+                xjb xjbVar = (xjb) obj;
+                Context context = xjbVar.getContext();
+                dkb dkbVar = xjbVar.a0;
+                e eVar = dkbVar.f1;
+                int i2 = dkb.T1;
+                dk.P(context, eVar, dkbVar.H0, new m12((Object) xjbVar, j, (byte) 12));
+                return;
+            case 6:
+                zlb zlbVar2 = (zlb) obj;
+                ulb ulbVar = zlbVar2.G;
+                if (ulbVar != null) {
+                    ulbVar.f(true);
+                    zlbVar2.G = null;
+                }
+                qlb qlbVar = zlbVar2.y;
+                ulb a = qlbVar != null ? qlbVar.a(j) : null;
+                zlbVar2.G = a;
+                if (a != null) {
+                    zlbVar2.K = a.a;
+                    zlbVar2.r.c();
+                    mlb mlbVar = zlbVar2.i0;
+                    boolean z = zlbVar2.K;
+                    if (!z && z) {
+                        i = -14737633;
+                    }
+                    mlbVar.setBackgroundColor(i);
+                    zlbVar2.I.set(zlbVar2.G.c);
+                    ulb ulbVar2 = zlbVar2.G;
+                    zlbVar2.H = ulbVar2.b;
+                    ulbVar2.e();
+                    if (joa.o() > 1) {
+                        bf6.e(360928);
+                    }
+                }
+                zlbVar2.y = null;
+                Activity activity = zlbVar2.b;
+                if (activity instanceof LaunchActivity) {
+                    ((LaunchActivity) activity).y0.post(new ikb(zlbVar2, (byte) 6));
+                    return;
+                } else {
+                    zlbVar2.p(true);
+                    return;
+                }
+            case 7:
+                q2c q2cVar = ((w2c) obj).a;
+                if (q2cVar != null) {
+                    q2cVar.p(j, false);
+                    return;
+                }
+                return;
+            case 8:
+                ((VideoPlayerHolderBase) obj).lambda$seekTo$11(j);
+                return;
+            default:
+                z zVar = (z) obj;
+                Trace.beginSection("WidgetSandbox:Destroy");
+                try {
+                    zVar.c.d(j);
+                    return;
+                } finally {
+                    Trace.endSection();
+                }
         }
-        this.a = false;
-        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-        TextView textView2 = this.f;
-        if (d != 0.0d) {
-            textView2.animate().alpha(0.0f).start();
-            this.f.setText("");
-            return;
-        }
-        textView2.animate().alpha(1.0f).start();
-        TextView textView3 = this.f;
-        StringBuilder sb = new StringBuilder("≈");
-        mj0.h();
-        sb.append(mj0.f("USD", 2, (long) (d * mj7.s1(this.b).n4.k.i * 100.0d), false));
-        textView3.setText(sb.toString());
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

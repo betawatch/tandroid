@@ -1,119 +1,116 @@
 // default package
 
-import android.view.MotionEvent;
+import android.os.Bundle;
 import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class jh9 implements ug9 {
-    public RecyclerView a;
-    public boolean c;
-    public int d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public final ih9 k;
-    public int b = -1;
-    public final int j = bm.M(80.0f);
-    public final hd7 l = new hd7(this, (byte) 15);
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public final class jh9 extends r4 {
+    public final RecyclerView d;
+    public final ih9 e = new ih9(this);
 
-    public jh9(ih9 ih9Var) {
-        this.k = ih9Var;
+    public jh9(RecyclerView recyclerView) {
+        this.d = recyclerView;
     }
 
-    @Override // ug9
-    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
-        View G = recyclerView.G(motionEvent.getX(), motionEvent.getY());
-        int T = G != null ? RecyclerView.T(G) : -1;
-        float y = motionEvent.getY();
-        int action = motionEvent.getAction();
-        ih9 ih9Var = this.k;
-        hd7 hd7Var = this.l;
-        if (action == 1) {
-            this.c = false;
-            this.g = false;
-            this.h = false;
-            bm.r(hd7Var);
-            ih9Var.m(false);
+    @Override // r4
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        super.b(view, accessibilityEvent);
+        if (!(view instanceof RecyclerView) || e()) {
             return;
         }
-        if (action == 2) {
-            if (this.j > -1) {
-                if (y >= 0.0f && y <= this.d) {
-                    this.h = false;
-                    if (!this.g) {
-                        this.g = true;
-                        bm.r(hd7Var);
-                        bm.f3(hd7Var);
-                    }
-                    this.i = ((int) (this.d - (y - 0.0f))) / 2;
-                } else if (y >= this.e && y <= this.f) {
-                    this.g = false;
-                    if (!this.h) {
-                        this.h = true;
-                        bm.r(hd7Var);
-                        bm.f3(hd7Var);
-                    }
-                    this.i = ((int) ((y + this.f) - (this.e + r11))) / 2;
-                } else if (this.g || this.h) {
-                    bm.r(hd7Var);
-                    this.g = false;
-                    this.h = false;
+        RecyclerView recyclerView = (RecyclerView) view;
+        if (recyclerView.getLayoutManager() != null) {
+            qb6 qb6Var = (qb6) recyclerView.getLayoutManager();
+            RecyclerView recyclerView2 = qb6Var.b;
+            yj2 yj2Var = recyclerView2.b;
+            if (accessibilityEvent != null) {
+                boolean z = true;
+                if (!recyclerView2.canScrollVertically(1) && !qb6Var.b.canScrollVertically(-1) && !qb6Var.b.canScrollHorizontally(-1) && !qb6Var.b.canScrollHorizontally(1)) {
+                    z = false;
+                }
+                accessibilityEvent.setScrollable(z);
+                lg9 lg9Var = qb6Var.b.x;
+                if (lg9Var != null) {
+                    accessibilityEvent.setItemCount(lg9Var.b());
                 }
             }
-            if (T == -1 || this.b == T) {
-                return;
-            }
-            this.b = T;
-            ih9Var.S(G, !ih9Var.c0(T));
-        }
-    }
-
-    @Override // ug9
-    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
-        boolean z = this.c && !(recyclerView.getAdapter() == null || recyclerView.getAdapter().b() == 0);
-        if (z) {
-            this.a = recyclerView;
-            int i = this.j;
-            if (i > -1) {
-                this.d = i;
-                this.e = recyclerView.getMeasuredHeight() - i;
-                this.f = recyclerView.getMeasuredHeight();
+            if (qb6Var.r() > 0) {
+                accessibilityEvent.setFromIndex(qb6Var.K0());
+                accessibilityEvent.setToIndex(qb6Var.M0());
             }
         }
-        if (z && motionEvent.getAction() == 1) {
-            this.c = false;
-            this.g = false;
-            this.h = false;
-            bm.r(this.l);
-            this.k.m(false);
-        }
-        return z;
     }
 
-    public final void d(int i, View view, boolean z) {
-        if (this.c) {
+    @Override // r4
+    public final void c(View view, v4 v4Var) {
+        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+        if (e()) {
             return;
         }
-        this.b = -1;
-        bm.r(this.l);
-        this.g = false;
-        this.h = false;
-        ih9 ih9Var = this.k;
-        if (!ih9Var.t(i)) {
-            this.c = false;
-            return;
+        RecyclerView recyclerView = this.d;
+        if (recyclerView.getLayoutManager() != null) {
+            sg9 layoutManager = recyclerView.getLayoutManager();
+            RecyclerView recyclerView2 = layoutManager.b;
+            layoutManager.R(recyclerView2.b, recyclerView2.v0, v4Var);
         }
-        ih9Var.m(true);
-        ih9Var.S(view, z);
-        this.c = true;
-        this.b = i;
     }
 
-    @Override // ug9
-    public final void c(boolean z) {
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0082 A[ADDED_TO_REGION] */
+    @Override // r4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d(View view, int i, Bundle bundle) {
+        int E;
+        int C;
+        if (super.d(view, i, bundle)) {
+            return true;
+        }
+        if (!e()) {
+            RecyclerView recyclerView = this.d;
+            if (recyclerView.getLayoutManager() != null) {
+                sg9 layoutManager = recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = layoutManager.b;
+                yj2 yj2Var = recyclerView2.b;
+                if (i == 4096) {
+                    E = recyclerView2.canScrollVertically(1) ? (layoutManager.n - layoutManager.E()) - layoutManager.B() : 0;
+                    if (layoutManager.b.canScrollHorizontally(1)) {
+                        C = (layoutManager.m - layoutManager.C()) - layoutManager.D();
+                        if (E == 0) {
+                        }
+                        layoutManager.b.B0(C, E, null);
+                        return true;
+                    }
+                    C = 0;
+                    if (E == 0) {
+                    }
+                    layoutManager.b.B0(C, E, null);
+                    return true;
+                }
+                if (i != 8192) {
+                    E = 0;
+                    C = 0;
+                } else {
+                    E = recyclerView2.canScrollVertically(-1) ? -((layoutManager.n - layoutManager.E()) - layoutManager.B()) : 0;
+                    if (layoutManager.b.canScrollHorizontally(-1)) {
+                        C = -((layoutManager.m - layoutManager.C()) - layoutManager.D());
+                    }
+                    C = 0;
+                }
+                if (E == 0 || C != 0) {
+                    layoutManager.b.B0(C, E, null);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final boolean e() {
+        RecyclerView recyclerView = this.d;
+        return recyclerView.c0() || recyclerView.v0.g;
     }
 }

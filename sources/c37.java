@@ -1,32 +1,23 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class c37 {
-    public final zu5 a;
-    public final int b;
-    public final long c;
+public interface c37 {
+    void a(int i, pia piaVar);
 
-    public c37(List list, int i, long j) {
-        this.a = zu5.q(list);
-        this.b = i;
-        this.c = j;
-    }
+    void b(int i);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof c37)) {
-            return false;
-        }
-        c37 c37Var = (c37) obj;
-        return this.a.equals(c37Var.a) && this.b == c37Var.b && this.c == c37Var.c;
-    }
+    void c(int i, int i2, int i3);
 
-    public final int hashCode() {
-        return f4f.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
-    }
+    void d(int i, m96 m96Var);
+
+    void e();
+
+    void f(int i, wo8 wo8Var);
+
+    void g(int i, pja pjaVar);
+
+    void h(int i, hp8 hp8Var, wo8 wo8Var, boolean z, boolean z2);
+
+    void i(int i, lja ljaVar, boolean z, boolean z2, int i2);
 }

@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class cw2 {
     public String a;
 
-    public static cw2 a(t68 t68Var) {
+    public static cw2 a(v68 v68Var) {
         String str;
-        t68Var.O(2);
-        int A = t68Var.A();
+        v68Var.O(2);
+        int A = v68Var.A();
         int i = A >> 1;
-        int A2 = ((A & 1) << 5) | ((t68Var.A() >> 3) & 31);
+        int A2 = ((A & 1) << 5) | ((v68Var.A() >> 3) & 31);
         if (i == 4 || i == 5 || i == 7 || i == 8) {
             str = "dvhe";
         } else if (i == 9) {

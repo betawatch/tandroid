@@ -1,35 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class d2d extends AnimatorListenerAdapter {
-    public final /* synthetic */ b32 a;
-    public final /* synthetic */ q2d b;
-    public final /* synthetic */ e2d c;
+public final class d2d extends FrameLayout {
+    public final /* synthetic */ g2d a;
 
-    public d2d(e2d e2dVar, b32 b32Var, q2d q2dVar) {
-        this.c = e2dVar;
-        this.a = b32Var;
-        this.b = q2dVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d2d(g2d g2dVar, Context context) {
+        super(context);
+        this.a = g2dVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        this.c.a(false);
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.c.a(true);
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            bm.w1(this.b);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        z4d z4dVar = this.a.j;
+        z4dVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (z4dVar.d()) {
+            postInvalidateOnAnimation();
         }
     }
 }

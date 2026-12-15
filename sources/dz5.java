@@ -1,28 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class dz5 extends ac6 {
-    public final /* synthetic */ hz5 N;
+public final class dz5 extends ClickableSpan {
+    public final /* synthetic */ vy0[] a;
+    public final /* synthetic */ TLRPC.TL_chatInviteImporter b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dz5(hz5 hz5Var, Context context, e eVar, vy0 vy0Var, boolean z) {
-        super(context, eVar, vy0Var, false, z);
-        this.N = hz5Var;
+    public dz5(vy0[] vy0VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
+        this.a = vy0VarArr;
+        this.b = tL_chatInviteImporter;
     }
 
-    @Override // ac6
-    public final void f(SpannableStringBuilder spannableStringBuilder) {
-        mz5 mz5Var = this.N.c;
-        my0 my0Var = mz5Var.c;
-        int i = mz5.d2;
-        e41 Q = new m41(my0Var, mz5Var.H0).Q(R.raw.forward, 36, spannableStringBuilder);
-        Q.s = false;
-        Q.k(true);
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(ProfileActivity.b3(this.b.user_id));
+        }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

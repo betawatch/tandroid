@@ -1,16 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class l8b extends u11 {
-    public final /* synthetic */ o61 d;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-    public l8b(o61 o61Var) {
-        this.d = o61Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class l8b extends ClickableSpan {
+    public final /* synthetic */ n7b a;
+
+    public l8b(n7b n7bVar) {
+        this.a = n7bVar;
     }
 
-    @Override // u11
-    public final void b() {
-        this.d.setLoading(false);
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a.run();
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

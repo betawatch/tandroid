@@ -2,9 +2,9 @@
 
 import java.io.File;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class bh4 extends o56 implements rv4 {
+public final class bh4 extends q56 implements tv4 {
     public final /* synthetic */ byte b;
     public final /* synthetic */ Object c;
 
@@ -15,7 +15,7 @@ public final class bh4 extends o56 implements rv4 {
         this.c = obj;
     }
 
-    @Override // rv4
+    @Override // tv4
     public final Object invoke() {
         switch (this.b) {
             case 0:
@@ -24,12 +24,12 @@ public final class bh4 extends o56 implements rv4 {
                 synchronized (obj) {
                     ch4.d.remove(file.getAbsolutePath());
                 }
-                return ojc.a;
+                return qjc.a;
             case 1:
-                ((uk5) this.c).dispose();
-                return ojc.a;
+                ((wk5) this.c).dispose();
+                return qjc.a;
             case 2:
-                File file2 = (File) ((ts8) this.c).invoke();
+                File file2 = (File) ((vs8) this.c).invoke();
                 String name = file2.getName();
                 name.getClass();
                 int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
@@ -40,7 +40,7 @@ public final class bh4 extends o56 implements rv4 {
                 }
                 throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
             default:
-                return osd.c((dsc) this.c);
+                return qsd.c((fsc) this.c);
         }
     }
 }

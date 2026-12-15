@@ -1,197 +1,271 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
+import android.view.WindowManager;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class dha extends View implements xxb {
-    public static final tva x;
-    public ImageReceiver a;
-    public ad0 b;
-    public xv9 c;
-    public Paint d;
-    public Paint e;
-    public nza f;
-    public ValueAnimator h;
-    public float n;
+public abstract class dha extends o8 {
+    public ArrayList A;
+    public boolean B;
+    public aha C;
+    public wy9 D;
+    public boolean E;
+    public int F;
+    public int G;
+    public ArrayList H;
+    public xga p;
+    public TextView q;
     public boolean r;
-    public boolean s;
-    public int w;
+    public TLRPC.Peer s;
+    public TLRPC.TL_channels_sendAsPeers t;
+    public v86 u;
+    public View v;
+    public gg9 w;
+    public qb6 x;
+    public Boolean y;
+    public boolean z;
 
-    static {
-        tva tvaVar = new tva(new hy9((byte) 26), new hy9((byte) 27));
-        tvaVar.c = 100.0f;
-        x = tvaVar;
+    @Override // o8, android.widget.PopupWindow
+    public void dismiss() {
+        if (this.B) {
+            return;
+        }
+        aha ahaVar = this.C;
+        if (ahaVar != null && ahaVar.getAlpha() == 1.0f) {
+            this.C.animate().alpha(0.0f).setDuration(150L).setListener(new c98((Object) this, this.C.getContext().getSystemService("window"), (byte) 18));
+        }
+        this.B = true;
+        d(true);
     }
 
-    public final void a(boolean z, boolean z2, float f) {
-        if (!z) {
-            this.n = f;
-            invalidate();
+    public final void k(List list, Context context, gw1 gw1Var, cf cfVar, View view, int i) {
+        TLRPC.User X1;
+        TLRPC.TL_sendAsPeer tL_sendAsPeer = (TLRPC.TL_sendAsPeer) list.get(i);
+        if (this.z) {
             return;
         }
-        nza nzaVar = this.f;
-        if (nzaVar != null) {
-            nzaVar.d();
-        }
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.s = false;
-        this.r = false;
-        float f2 = this.n;
-        if (!z2) {
-            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
-            this.h = duration;
-            duration.setInterpolator(f73.f);
-            this.h.addUpdateListener(new eaa(this, (byte) 4));
-            this.h.addListener(new a19((Object) this, (byte) 19));
-            this.h.start();
-            return;
-        }
-        final float f3 = f2 * 100.0f;
-        nza nzaVar2 = new nza(this, x);
-        nzaVar2.b = f3;
-        nzaVar2.c = true;
-        this.f = nzaVar2;
-        final boolean z3 = f < this.n;
-        final float f4 = f * 100.0f;
-        this.s = z3;
-        this.r = !z3;
-        oza ozaVar = new oza(f4);
-        ozaVar.i = f4;
-        ozaVar.b(450.0f);
-        ozaVar.a(1.0f);
-        nzaVar2.m = ozaVar;
-        this.f.b(new rv3() { // from class: cha
-            @Override // rv3
-            public final void a(nza nzaVar3, float f5, float f6) {
-                dha dhaVar = dha.this;
-                boolean z4 = z3;
-                if (z4) {
-                    if (f5 > f3 / 2.0f || !dhaVar.s) {
-                        return;
-                    }
-                } else if (f5 < f4 / 2.0f || !dhaVar.r) {
-                    return;
+        if (tL_sendAsPeer.premium_required && !ilc.h(ilc.t0).p()) {
+            try {
+                view.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+            WindowManager windowManager = (WindowManager) context.getSystemService("window");
+            if (this.C == null) {
+                this.C = new aha(this, context);
+            }
+            wy9 wy9Var = this.D;
+            if (wy9Var != null) {
+                bm.r(wy9Var);
+            }
+            if (this.C.getParent() == null) {
+                WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+                layoutParams.height = -1;
+                layoutParams.width = -1;
+                layoutParams.format = -3;
+                layoutParams.type = 99;
+                layoutParams.flags |= TLObject.FLAG_31;
+                if (Build.VERSION.SDK_INT >= 28) {
+                    layoutParams.layoutInDisplayCutoutMode = 1;
                 }
-                dhaVar.s = !z4;
-                dhaVar.r = z4;
+                bm.v3(windowManager, this.C, layoutParams);
+                windowManager.addView(this.C, layoutParams);
+            }
+            if (gw1Var != null) {
+                aha ahaVar = this.C;
+                ew1 ew1Var = gw1Var.Ga;
+                wy9 wy9Var2 = new wy9((Object) this, (Object) gw1Var, (byte) 22);
+                kba kbaVar = new kba(context, ew1Var);
+                Drawable drawable = context.getDrawable(R.drawable.msg_premium_prolfilestar);
+                mf0 mf0Var = kbaVar.a;
+                mf0Var.setImageDrawable(drawable);
+                int themedColor = kbaVar.getThemedColor(gyb.qj);
+                kbaVar.c = themedColor;
+                mf0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
+                kbaVar.b.setText(bm.V2(ki6.M0(2131745289, null)));
+                c41 c41Var = new c41(ew1Var, context, true);
+                c41Var.e(ki6.M0(2131745288, null));
+                c41Var.b = wy9Var2;
+                kbaVar.setButton(c41Var);
+                e41 f = e41.f(ahaVar, kbaVar, 1500);
+                f.e.addCallback(new bha(this, f));
+                f.j();
+            }
+            wy9 wy9Var3 = new wy9((Object) this, (Object) windowManager, (byte) 23);
+            this.D = wy9Var3;
+            bm.g3(wy9Var3, 2500L);
+            return;
+        }
+        this.z = true;
+        gg9 gg9Var = this.w;
+        cha chaVar = (cha) view;
+        TLRPC.Peer peer = tL_sendAsPeer.peer;
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) cfVar.b;
+        TLRPC.ChatFull chatFull = (TLRPC.ChatFull) cfVar.c;
+        oj7 oj7Var = (oj7) cfVar.d;
+        int i2 = ChatActivityEnterView.U7;
+        if (chatActivityEnterView.r0 == null) {
+            return;
+        }
+        if (chatFull != null) {
+            chatFull.default_send_as = peer;
+        }
+        chatActivityEnterView.F2(true);
+        e02 e02Var = chatActivityEnterView.O3;
+        if (e02Var == null || !e02Var.s0(si3.n(peer))) {
+            long j = chatActivityEnterView.F3;
+            long n = si3.n(peer);
+            TLRPC.ChatFull N0 = oj7Var.N0(-j);
+            if (N0 != null) {
+                N0.default_send_as = oj7Var.y1(n);
+                oj7Var.getMessagesStorage().S1(N0, false);
+                oj7Var.getNotificationCenter().k(uv7.F, Long.valueOf(j), N0.default_send_as);
+            }
+            TLRPC.TL_messages_saveDefaultSendAs tL_messages_saveDefaultSendAs = new TLRPC.TL_messages_saveDefaultSendAs();
+            tL_messages_saveDefaultSendAs.peer = oj7Var.j1(j);
+            tL_messages_saveDefaultSendAs.send_as = oj7Var.j1(n);
+            oj7Var.getConnectionsManager().sendRequest(tL_messages_saveDefaultSendAs, new wd7(oj7Var, j, (byte) 16), 64);
+        }
+        int[] iArr = new int[2];
+        pva pvaVar = chaVar.a;
+        boolean isSelected = pvaVar.isSelected();
+        pvaVar.getLocationInWindow(iArr);
+        pvaVar.a(true, true);
+        pva pvaVar2 = new pva(chatActivityEnterView.getContext());
+        long j2 = peer.channel_id;
+        if (j2 != 0) {
+            TLRPC.Chat M0 = oj7Var.M0(Long.valueOf(j2));
+            if (M0 != null) {
+                pvaVar2.setAvatar(M0);
+            }
+        } else {
+            long j3 = peer.user_id;
+            if (j3 != 0 && (X1 = oj7Var.X1(Long.valueOf(j3))) != null) {
+                pvaVar2.setAvatar(X1);
+            }
+        }
+        for (int i3 = 0; i3 < gg9Var.getChildCount(); i3++) {
+            View childAt = gg9Var.getChildAt(i3);
+            if ((childAt instanceof cha) && childAt != chaVar) {
+                ((cha) childAt).a.a(false, true);
+            }
+        }
+        bm.g3(new kp1(chatActivityEnterView, pvaVar2, iArr, chaVar, (byte) 3), isSelected ? 0L : 200L);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void l(pza... pzaVarArr) {
+        xga xgaVar = this.p;
+        v86 v86Var = this.u;
+        ArrayList arrayList = this.A;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        int size = arrayList2.size();
+        int i = 0;
+        Object[] objArr = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            ((pza) obj).d();
+        }
+        arrayList.clear();
+        v86Var.setPivotX(bm.M(8.0f));
+        v86Var.setPivotY(v86Var.getMeasuredHeight() - bm.M(8.0f));
+        xgaVar.setPivotX(0.0f);
+        xgaVar.setPivotY(0.0f);
+        v86Var.setScaleX(1.0f);
+        v86Var.setScaleY(1.0f);
+        xgaVar.setAlpha(1.0f);
+        ArrayList arrayList3 = new ArrayList();
+        pza pzaVar = new pza(v86Var, pza.q);
+        pzaVar.m = ds1.n(0.25f, 750.0f, 1.0f);
+        final Object[] objArr2 = objArr == true ? 1 : 0;
+        pzaVar.b(new rv3(this) { // from class: uga
+            public final /* synthetic */ dha b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // rv3
+            public final void a(pza pzaVar2, float f, float f2) {
+                byte b = objArr2;
+                dha dhaVar = this.b;
+                switch (b) {
+                    case 0:
+                        dhaVar.p.setScaleX(1.0f / f);
+                        break;
+                    default:
+                        dhaVar.p.setScaleY(1.0f / f);
+                        break;
+                }
             }
         });
-        this.f.a(new qx0(this, (byte) 10));
-        this.f.h();
-    }
+        pza pzaVar2 = new pza(v86Var, pza.r);
+        pzaVar2.m = ds1.n(0.25f, 750.0f, 1.0f);
+        final char c = 1 == true ? 1 : 0;
+        pzaVar2.b(new rv3(this) { // from class: uga
+            public final /* synthetic */ dha b;
 
-    @Override // android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        this.c.setState(getDrawableState());
-    }
-
-    public float getProgress() {
-        return this.n;
-    }
-
-    @Override // android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        this.c.jumpToCurrentState();
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.d;
-        Paint paint2 = this.e;
-        canvas.save();
-        float f = 1.0f;
-        if (this.r) {
-            f = 1.0f - this.n;
-        } else if (this.s) {
-            f = this.n;
-        }
-        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.onDraw(canvas);
-        this.a.h(canvas, null);
-        int i = (int) (this.n * 255.0f);
-        paint.setAlpha(i);
-        canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth(), getHeight()) / 2.0f, paint);
-        canvas.save();
-        paint2.setAlpha(i);
-        float strokeWidth = paint2.getStrokeWidth() + bm.M(10.0f);
-        canvas.drawLine(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth, paint2);
-        canvas.drawLine(strokeWidth, getHeight() - strokeWidth, getWidth() - strokeWidth, strokeWidth, paint2);
-        canvas.restore();
-        this.c.setBounds(0, 0, getWidth(), getHeight());
-        this.c.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getLayoutParams().width, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getLayoutParams().height, TLObject.FLAG_30));
-        this.a.i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-    }
-
-    public void setAvatar(TLObject tLObject) {
-        ad0 ad0Var = this.b;
-        setContentDescription(ii6.a0("AccDescrSendAsPeer", null, 2131754770, tLObject instanceof TLRPC.User ? tlc.k((TLRPC.User) tLObject, true) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : tLObject instanceof TLRPC.ChatInvite ? ((TLRPC.ChatInvite) tLObject).title : ""));
-        ad0Var.k(tLObject);
-        this.a.U(tLObject, ad0Var, null);
-    }
-
-    public void setProgress(float f) {
-        a(true, f != 0.0f, f);
-    }
-
-    @Override // xxb
-    public final void updateColors() {
-        this.d.setColor(eyb.v0(null, eyb.Of, false));
-        this.e.setColor(eyb.v0(null, eyb.Nf, false));
-        if (this.c != null) {
-            int p1 = eyb.p1(0.2f, eyb.v0(null, eyb.X5, false));
-            if (p1 != this.w) {
-                this.w = p1;
-                eyb.F1(this.c, p1, true);
+            {
+                this.b = this;
             }
-            invalidate();
-            return;
+
+            @Override // rv3
+            public final void a(pza pzaVar22, float f, float f2) {
+                byte b = c;
+                dha dhaVar = this.b;
+                switch (b) {
+                    case 0:
+                        dhaVar.p.setScaleX(1.0f / f);
+                        break;
+                    default:
+                        dhaVar.p.setScaleY(1.0f / f);
+                        break;
+                }
+            }
+        });
+        pv3 pv3Var = pza.v;
+        pza pzaVar3 = new pza(v86Var, pv3Var);
+        pzaVar3.m = ds1.n(0.0f, 750.0f, 1.0f);
+        pza pzaVar4 = new pza(xgaVar, pv3Var);
+        pzaVar4.m = ds1.n(0.25f, 750.0f, 1.0f);
+        arrayList3.addAll(Arrays.asList(pzaVar, pzaVar2, pzaVar3, pzaVar4));
+        for (pza pzaVar5 : pzaVarArr) {
+            if (pzaVar5 != null) {
+                arrayList3.add(pzaVar5);
+            }
         }
-        this.w = eyb.p1(0.2f, eyb.v0(null, eyb.X5, false));
-        int M = bm.M(18.0f);
-        int i = this.w;
-        xv9 g0 = eyb.g0(M, M, M, M, 0, i, i);
-        this.c = g0;
-        g0.setCallback(this);
+        this.r = pzaVarArr.length > 0;
+        ((pza) arrayList3.get(0)).a(new qx0(this, (byte) 9));
+        int size2 = arrayList3.size();
+        while (i < size2) {
+            Object obj2 = arrayList3.get(i);
+            i++;
+            pza pzaVar6 = (pza) obj2;
+            arrayList.add(pzaVar6);
+            pzaVar6.a(new g31(this, pzaVar6, (byte) 5));
+            pzaVar6.h();
+        }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || this.c == drawable;
-    }
-
-    @Override // xxb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // o8, android.widget.PopupWindow
+    public final void showAtLocation(View view, int i, int i2, int i3) {
+        this.F = i2;
+        this.G = i3;
+        super.showAtLocation(view, i, i2, i3);
     }
 }

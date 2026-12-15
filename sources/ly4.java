@@ -1,31 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class ly4 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final jj2 e;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.MotionEvent;
 
-    public ly4(String str, String str2, String str3, String str4, jj2 jj2Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = jj2Var;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final class ly4 extends vy0 {
+    public final ky4 h1;
+    public ValueAnimator i1;
+    public pza j1;
+    public Boolean k1;
+    public cnc l1;
+
+    public ly4(Context context, cyb cybVar, String str, float f) {
+        super(1, cybVar, context, false);
+        H(-14737633);
+        ky4 ky4Var = new ky4(ilc.t0, context, new s83(), f, str);
+        this.h1 = ky4Var;
+        ky4Var.H.setVisibility(8);
+        ky4Var.setMultipleOnClick(false);
+        ky4Var.setOnBackClickListener(new iy4(this, (byte) 0));
+        ky4Var.setOnSelectListener(new jy4((Object) this, (byte) 0));
+        pwa pwaVar = new pwa(context, null);
+        this.b = pwaVar;
+        int i = this.s0;
+        pwaVar.setPadding(i, 0, i, 0);
+        this.b.addView(ky4Var);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ly4)) {
-            return false;
+    @Override // vy0
+    public final boolean A() {
+        return !this.h1.x;
+    }
+
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        y0(false, new iy4(this, (byte) 1));
+        super.dismiss();
+    }
+
+    @Override // vy0, android.app.Dialog, android.view.Window.Callback
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.h1.h()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        ly4 ly4Var = (ly4) obj;
-        return this.a.equals(ly4Var.a) && this.b.equals(ly4Var.b) && this.c.equals(ly4Var.c) && this.d.equals(ly4Var.d) && this.e == ly4Var.e;
+        dismiss();
+        return true;
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override // vy0, android.app.Dialog
+    public final void show() {
+        super.show();
+        y0(true, null);
+    }
+
+    public final void y0(boolean z, iy4 iy4Var) {
+        ky4 ky4Var = this.h1;
+        float translationY = ky4Var.getTranslationY();
+        float height = z ? 0.0f : (this.b.getHeight() - ky4Var.h()) + (bm.n * 2.5f);
+        this.k1 = Boolean.valueOf(z);
+        if (z) {
+            pza pzaVar = new pza(ky4Var, pza.p, height);
+            this.j1 = pzaVar;
+            pzaVar.m.a(0.75f);
+            this.j1.m.b(350.0f);
+            this.j1.a(new el(this, height, iy4Var));
+            this.j1.h();
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
+        this.i1 = ofFloat;
+        ofFloat.addUpdateListener(new nd4((Object) this, (byte) 10));
+        this.i1.addListener(new v5(this, iy4Var, (byte) 27));
+        this.i1.setDuration(450L);
+        this.i1.setInterpolator(f73.h);
+        this.i1.start();
+    }
+
+    public final /* synthetic */ void z0() {
+        super.dismiss();
     }
 }

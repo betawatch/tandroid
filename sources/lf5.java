@@ -1,55 +1,163 @@
 // default package
 
-import android.animation.ValueAnimator;
-import java.util.HashSet;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class lf5 extends ve3 {
-    public float F;
-    public ValueAnimator G;
-    public final HashSet H = new HashSet();
-    public final HashSet I = new HashSet();
-    public float J;
-    public float K;
-    public final /* synthetic */ vf5 L;
+public final class lf5 {
+    public final xub d;
+    public final xub e;
+    public final xub f;
+    public wb g;
+    public int j;
+    public final Paint a = new Paint(1);
+    public final Paint b = new Paint(1);
+    public final mf5[] c = new mf5[4];
+    public boolean h = true;
+    public final gn i = new gn(new ra5(this, 4), 320, f73.h, 0);
+    public final RectF k = new RectF();
+    public final RectF l = new RectF();
+    private final Path m = new Path();
 
-    public lf5(vf5 vf5Var) {
-        this.L = vf5Var;
+    public lf5() {
+        int i = 0;
+        while (true) {
+            mf5[] mf5VarArr = this.c;
+            if (i >= mf5VarArr.length) {
+                this.a.setColor(gyb.v0(null, gyb.ch, false));
+                this.d = new xub(ki6.M0(2131751780, null), 12.0f, bm.o());
+                xub xubVar = new xub(ki6.M0(2131751778, null), 11.0f, null);
+                xubVar.l(99);
+                xubVar.o(bm.M(200.0f));
+                xubVar.k(bm.M(2.66f));
+                this.e = xubVar;
+                this.f = new xub(ki6.M0(2131751779, null), 14.0f, bm.o());
+                b(null);
+                return;
+            }
+            mf5VarArr[i] = new mf5(i);
+            i++;
+        }
     }
 
-    @Override // ve3, og9
-    public final void g() {
-        super.g();
-        this.I.clear();
-        this.H.clear();
-        this.K = Float.MAX_VALUE;
-        this.L.F1.invalidate();
+    public final boolean a(Canvas canvas, float f, float f2) {
+        canvas.save();
+        xub xubVar = this.d;
+        xubVar.p = f - bm.M(132.0f);
+        int f3 = hp2.f(f2, this.j, gyb.v0(null, gyb.ch, false));
+        Paint paint = this.a;
+        paint.setColor(f3);
+        float d = this.i.d(this.h);
+        float j = xubVar.j() + bm.M(86.0f) + bm.M(14.0f);
+        float M = bm.M(28.0f);
+        float M2 = bm.M(232.0f);
+        float h = this.e.h() + bm.M(54.0f) + bm.M(50.0f);
+        float U1 = bm.U1(j, M2, f2);
+        float U12 = bm.U1(M, h, f2);
+        float X1 = bm.X1(f2, bm.M(14.0f), bm.M(16.0f));
+        RectF rectF = bm.P;
+        rectF.set((f - U1) / 2.0f, 0.0f, (f + U1) / 2.0f, U12);
+        canvas.drawRoundRect(rectF, X1, X1, paint);
+        this.m.rewind();
+        this.m.addRoundRect(rectF, X1, X1, Path.Direction.CW);
+        canvas.clipPath(this.m);
+        int M3 = bm.M(18.0f);
+        int M4 = bm.M(30.0f);
+        int i = M3 / 2;
+        int centerY = ((int) rectF.centerY()) - i;
+        int centerY2 = ((int) rectF.centerY()) + i;
+        float M5 = bm.M(10.0f) + bm.M(7.0f) + ((int) rectF.left);
+        float f4 = M3 / 2.0f;
+        float f5 = centerY;
+        float f6 = centerY2;
+        RectF rectF2 = this.k;
+        rectF2.set(M5 - f4, f5, bm.M(10.0f) + bm.M(7.0f) + ((int) rectF.left) + f4, f6);
+        float f7 = f / 2.0f;
+        float f8 = f7 - (r4 << 1);
+        float M6 = (int) ((M2 - bm.M(32.0f)) / 4.0f);
+        float f9 = (int) ((0.5f * M6) + f8);
+        float f10 = M4 / 2.0f;
+        float M7 = (int) (rectF.top + bm.M(27.33f) + f10);
+        RectF rectF3 = this.l;
+        rectF3.set(f9 - f10, (int) ((rectF.top + bm.M(27.33f)) - f10), f9 + f10, M7);
+        bm.d2(f2, rectF2, rectF3, rectF3);
+        mf5[] mf5VarArr = this.c;
+        boolean b = mf5VarArr[0].b(canvas, rectF3, f2);
+        rectF2.set((bm.M(10.0f) + (bm.M(27.0f) + ((int) rectF.left))) - f4, f5, bm.M(10.0f) + bm.M(27.0f) + ((int) rectF.left) + f4, f6);
+        float f11 = (int) ((1.5f * M6) + f8);
+        boolean z = b;
+        rectF3.set(f11 - f10, (int) ((rectF.top + bm.M(27.33f)) - f10), f11 + f10, (int) (rectF.top + bm.M(27.33f) + f10));
+        bm.d2(f2, rectF2, rectF3, rectF3);
+        if (mf5VarArr[1].b(canvas, rectF3, f2)) {
+            z = true;
+        }
+        xubVar.c(f7 - (xubVar.j() / 2.0f), M / 2.0f, bm.U1(1.0f, 0.75f, d) * (1.0f - f2), -1, canvas);
+        rectF2.set((bm.M(10.0f) + (((int) rectF.right) - bm.M(47.0f))) - f4, f5, bm.M(10.0f) + (((int) rectF.right) - bm.M(47.0f)) + f4, f6);
+        float f12 = (int) ((M6 * 2.5f) + f8);
+        rectF3.set(f12 - f10, (int) ((rectF.top + bm.M(27.33f)) - f10), f12 + f10, (int) (rectF.top + bm.M(27.33f) + f10));
+        bm.d2(f2, rectF2, rectF3, rectF3);
+        if (mf5VarArr[2].b(canvas, rectF3, f2)) {
+            z = true;
+        }
+        rectF2.set((bm.M(10.0f) + (((int) rectF.right) - bm.M(27.0f))) - f4, f5, bm.M(10.0f) + (((int) rectF.right) - bm.M(27.0f)) + f4, f6);
+        float f13 = (int) ((M6 * 3.5f) + f8);
+        rectF3.set(f13 - f10, (int) ((rectF.top + bm.M(27.33f)) - f10), f13 + f10, (int) (rectF.top + bm.M(27.33f) + f10));
+        bm.d2(f2, rectF2, rectF3, rectF3);
+        boolean z2 = mf5VarArr[3].b(canvas, rectF3, f2) ? true : z;
+        if (f2 > 0.0f) {
+            this.e.c(bm.M(16.0f) + (rectF.centerX() - (M2 / 2.0f)), bm.M(54.0f), f2, -1, canvas);
+            Paint paint2 = this.b;
+            paint2.setColor(-16777216);
+            paint2.setAlpha((int) (255.0f * f2));
+            canvas.drawRect(rectF.left, h - bm.M(40.0f), rectF.right, bm.M(0.66f) + (h - bm.M(40.0f)), paint2);
+            this.f.c(rectF.centerX() - (this.f.j() / 2.0f), h - bm.M(20.0f), f2, -1, canvas);
+        }
+        canvas.restore();
+        return z2;
     }
 
-    @Override // ve3, og9
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.q.isEmpty();
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.G = null;
+    public final void b(String[] strArr) {
+        this.h = strArr == null;
+        for (int i = 0; i < 4; i++) {
+            mf5 mf5Var = this.c[i];
+            String str = strArr == null ? null : strArr[i];
+            jd2 jd2Var = mf5Var.k;
+            boolean z = mf5Var.f;
+            mf5Var.f = str != null;
+            if (str != null && (mf5Var.d == null || !TextUtils.equals(mf5Var.l, str))) {
+                qm qmVar = mf5Var.d;
+                if (qmVar != null) {
+                    qmVar.n(jd2Var);
+                }
+                mf5Var.c = ry3.g(str);
+                int k = ilc.k();
+                qm qmVar2 = new qm();
+                qmVar2.l = 1.0f;
+                qmVar2.n = null;
+                qmVar2.o = null;
+                qmVar2.g = 21;
+                qmVar2.h = k;
+                qmVar2.x();
+                qm.w();
+                mf5Var.d = qmVar2;
+                mf5Var.l = str;
+                qmVar2.q(str);
+                mf5Var.c();
+                if (mf5Var.j) {
+                    mf5Var.d.a(jd2Var);
+                }
+            }
+            if (mf5Var.f && !z) {
+                mf5Var.e = false;
+            }
         }
-        if (!isEmpty || !isEmpty2 || !isEmpty3) {
-            this.F = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new nd4(this, (byte) 16));
-            this.G.addListener(new qx4(this, (byte) 6));
-            this.G.setDuration(350L);
-            this.G.setInterpolator(f73.f);
-            this.G.start();
-            vf5 vf5Var = this.L;
-            vf5Var.F1.invalidate();
-            vf5Var.P3.invalidate();
+        wb wbVar = this.g;
+        if (wbVar != null) {
+            wbVar.invalidate();
         }
-        super.m();
     }
 }

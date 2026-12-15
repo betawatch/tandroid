@@ -1,43 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class ghf {
-    public void a(qff qffVar, qff qffVar2) {
-        qffVar.b = qffVar2;
-    }
-
-    public void b(qff qffVar, Thread thread) {
-        qffVar.a = thread;
-    }
-
-    public boolean c(qkf qkfVar, yre yreVar, yre yreVar2) {
-        synchronized (qkfVar) {
-            if (qkfVar.b != yreVar) {
-                return false;
-            }
-            qkfVar.b = yreVar2;
-            return true;
+    public static int a(iyd iydVar) {
+        Iterator it = iydVar.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
         }
-    }
-
-    public boolean d(qkf qkfVar, Object obj, Object obj2) {
-        synchronized (qkfVar) {
-            if (qkfVar.a != obj) {
-                return false;
-            }
-            qkfVar.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean e(qkf qkfVar, qff qffVar, qff qffVar2) {
-        synchronized (qkfVar) {
-            if (qkfVar.c != qffVar) {
-                return false;
-            }
-            qkfVar.c = qffVar2;
-            return true;
-        }
+        return i;
     }
 }

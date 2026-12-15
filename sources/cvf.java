@@ -1,51 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class cvf extends xmf {
-    public static final cvf r = new cvf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class cvf extends c4 {
+    public static final Parcelable.Creator<cvf> CREATOR = new rvf((byte) 5);
+    public final boolean a;
 
-    public cvf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
+    public cvf(boolean z) {
+        this.a = z;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        rhf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof cvf) && this.a == ((cvf) obj).a;
     }
 
-    @Override // xmf, tod
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final int hashCode() {
+        return this.a ? 1 : 0;
     }
 
-    @Override // tod
-    public final int i() {
-        return this.n;
-    }
-
-    @Override // tod
-    public final int j() {
-        return 0;
-    }
-
-    @Override // tod
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        q9f.s(parcel, r);
     }
 }

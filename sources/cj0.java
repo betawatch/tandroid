@@ -2,7 +2,7 @@
 
 import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class cj0 {
     public static final String b;
@@ -12,7 +12,7 @@ public final class cj0 {
     public final boolean a;
 
     static {
-        w41 w41Var = kvb.c;
+        w41 w41Var = mvb.c;
         b = "\u200e";
         c = "\u200f";
         d = new cj0(false);
@@ -20,7 +20,7 @@ public final class cj0 {
     }
 
     public cj0(boolean z) {
-        w41 w41Var = kvb.a;
+        w41 w41Var = mvb.a;
         this.a = z;
     }
 
@@ -208,13 +208,13 @@ public final class cj0 {
     */
     public final SpannableStringBuilder c(CharSequence charSequence) {
         String str;
-        w41 w41Var = kvb.c;
+        w41 w41Var = mvb.c;
         if (charSequence == null) {
             return null;
         }
         boolean j = w41Var.j(charSequence.length(), charSequence);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        boolean j2 = (j ? kvb.b : kvb.a).j(charSequence.length(), charSequence);
+        boolean j2 = (j ? mvb.b : mvb.a).j(charSequence.length(), charSequence);
         String str2 = "";
         String str3 = c;
         String str4 = b;
@@ -225,7 +225,7 @@ public final class cj0 {
                 spannableStringBuilder.append((CharSequence) str);
                 if (j == z) {
                 }
-                boolean j3 = (!j ? kvb.b : kvb.a).j(charSequence.length(), charSequence);
+                boolean j3 = (!j ? mvb.b : mvb.a).j(charSequence.length(), charSequence);
                 if (z) {
                 }
                 spannableStringBuilder.append((CharSequence) str2);
@@ -235,7 +235,7 @@ public final class cj0 {
             spannableStringBuilder.append((CharSequence) str);
             if (j == z) {
             }
-            boolean j32 = (!j ? kvb.b : kvb.a).j(charSequence.length(), charSequence);
+            boolean j32 = (!j ? mvb.b : mvb.a).j(charSequence.length(), charSequence);
             if (z) {
             }
             spannableStringBuilder.append((CharSequence) str2);
@@ -251,7 +251,7 @@ public final class cj0 {
             } else {
                 spannableStringBuilder.append(charSequence);
             }
-            boolean j322 = (!j ? kvb.b : kvb.a).j(charSequence.length(), charSequence);
+            boolean j322 = (!j ? mvb.b : mvb.a).j(charSequence.length(), charSequence);
             if (z) {
                 if (j322 || b(charSequence) == 1) {
                     str2 = str4;
@@ -266,7 +266,7 @@ public final class cj0 {
         spannableStringBuilder.append((CharSequence) str);
         if (j == z) {
         }
-        boolean j3222 = (!j ? kvb.b : kvb.a).j(charSequence.length(), charSequence);
+        boolean j3222 = (!j ? mvb.b : mvb.a).j(charSequence.length(), charSequence);
         if (z) {
         }
         spannableStringBuilder.append((CharSequence) str2);

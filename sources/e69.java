@@ -1,49 +1,53 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Point;
-import android.view.View;
-import android.widget.LinearLayout;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class e69 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ h69 b;
+public final /* synthetic */ class e69 implements ny7, py7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j69 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e69(h69 h69Var, Activity activity) {
-        super(activity);
-        this.b = h69Var;
-        this.a = false;
+    public /* synthetic */ e69(j69 j69Var, byte b) {
+        this.a = b;
+        this.b = j69Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        h69 h69Var = this.b;
-        py7 py7Var = h69Var.I;
-        py7 py7Var2 = h69Var.H;
-        this.a = true;
-        Point point = bm.q;
-        int i3 = point.x > point.y ? 3 : 5;
-        py7Var2.setItemCount(i3);
-        py7Var.setItemCount(i3);
-        py7Var2.getLayoutParams().height = bm.M(54.0f) * i3;
-        py7Var.getLayoutParams().height = bm.M(54.0f) * i3;
-        this.a = false;
-        int size = View.MeasureSpec.getSize(i);
-        h69Var.O = size;
-        if (size != 0) {
-            h69Var.c(false);
+    @Override // ny7
+    public final String c(int i) {
+        byte b = this.a;
+        j69 j69Var = this.b;
+        switch (b) {
+            case 0:
+                return j69Var.P ? ki6.a0("MilesShort", null, 2131748138, Integer.valueOf(i)) : ki6.a0("KMetersShort", null, 2131748782, Integer.valueOf(i));
+            default:
+                if (!j69Var.P) {
+                    if (i == 1) {
+                        return ki6.a0("MetersShort", null, 2131748153, 50);
+                    }
+                    if (i > 1) {
+                        i--;
+                    }
+                    return ki6.a0("MetersShort", null, 2131748153, Integer.valueOf(i * 100));
+                }
+                if (i == 1) {
+                    return ki6.a0("FootsShort", null, 2131750555, Integer.valueOf(uv7.Y3));
+                }
+                if (i > 1) {
+                    i--;
+                }
+                Locale locale = Locale.US;
+                return ss9.j(i, ".");
         }
-        super.onMeasure(i, i2);
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
-            return;
+    @Override // py7
+    public final void k(ry7 ry7Var, int i) {
+        j69 j69Var = this.b;
+        try {
+            j69Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
         }
-        super.requestLayout();
+        j69Var.c(true);
     }
 }

@@ -4,9 +4,9 @@ import android.os.Bundle;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ss2 implements s2a {
+public final /* synthetic */ class ss2 implements u2a {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class ss2 implements s2a {
         this.b = obj;
     }
 
-    @Override // s2a
+    @Override // u2a
     public final Bundle c() {
         byte b = this.a;
         Object obj = this.b;
@@ -34,12 +34,12 @@ public final /* synthetic */ class ss2 implements s2a {
                 ht4 ht4Var = (ht4) obj;
                 while (ht4.u(ht4Var.t())) {
                 }
-                ht4Var.L.e(o96.ON_STOP);
+                ht4Var.L.e(q96.ON_STOP);
                 return new Bundle();
             case 2:
                 return ((iu4) obj).Y();
             default:
-                return m2a.a((m2a) obj);
+                return o2a.a((o2a) obj);
         }
     }
 }

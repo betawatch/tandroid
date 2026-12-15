@@ -14,7 +14,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class e30 extends a {
     public final /* synthetic */ byte I1;
@@ -163,9 +163,9 @@ public final class e30 extends a {
         switch (this.I1) {
             case 5:
                 ProfileActivity profileActivity = (ProfileActivity) this.J1;
-                t86 t86Var = profileActivity.Y;
+                v86 v86Var = profileActivity.Y;
                 Rect rect = profileActivity.M2;
-                t86Var.getHitRect(rect);
+                v86Var.getHitRect(rect);
                 if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
                     break;
                 }
@@ -212,12 +212,12 @@ public final class e30 extends a {
                 break;
             case 3:
                 super.setAlpha(f);
-                ((qr8) obj).b.invalidate();
+                ((sr8) obj).b.invalidate();
                 break;
             case 4:
                 if (getAlpha() != f) {
                     super.setAlpha(f);
-                    ((st8) obj).b.invalidate();
+                    ((ut8) obj).b.invalidate();
                     break;
                 }
                 break;
@@ -250,15 +250,15 @@ public final class e30 extends a {
         switch (this.I1) {
             case 4:
                 super.setTag(obj);
-                st8 st8Var = (st8) this.J1;
-                e30 e30Var = st8Var.D1;
+                ut8 ut8Var = (ut8) this.J1;
+                e30 e30Var = ut8Var.D1;
                 if (e30Var != null && e30Var.getTag() != null) {
-                    bm.o3(st8Var, hp2.h(eyb.u0(eyb.b5, st8Var.H0)) > 0.699999988079071d);
+                    bm.o3(ut8Var, hp2.h(gyb.u0(gyb.b5, ut8Var.H0)) > 0.699999988079071d);
                     break;
                 } else {
-                    e eVar = st8Var.h1;
+                    e eVar = ut8Var.h1;
                     if (eVar != null) {
-                        bm.o3(st8Var, eVar.isLightStatusBar());
+                        bm.o3(ut8Var, eVar.isLightStatusBar());
                         break;
                     }
                 }
@@ -286,9 +286,9 @@ public final class e30 extends a {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ e30(ov7 ov7Var, Context context, ayb aybVar, byte b) {
-        super(context, aybVar);
+    public /* synthetic */ e30(qv7 qv7Var, Context context, cyb cybVar, byte b) {
+        super(context, cybVar);
         this.I1 = b;
-        this.J1 = ov7Var;
+        this.J1 = qv7Var;
     }
 }

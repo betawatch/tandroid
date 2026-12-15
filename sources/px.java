@@ -14,7 +14,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class px implements jh0, mz0 {
     public ValueAnimator E;
@@ -35,7 +35,7 @@ public final class px implements jh0, mz0 {
     public boolean n;
     public boolean r;
     public boolean s;
-    public oe8 w;
+    public qe8 w;
     public float x;
     public float y;
 
@@ -45,7 +45,7 @@ public final class px implements jh0, mz0 {
         eVar.getResourceProvider();
         ox oxVar = new ox(this, eVar.getContext());
         this.c = oxVar;
-        new e46(oxVar, true, new ah2(this, (byte) 4));
+        new g46(oxVar, true, new ah2(this, (byte) 4));
     }
 
     public final void A() {
@@ -89,9 +89,9 @@ public final class px implements jh0, mz0 {
         gz0Var.J = oVar;
         m mVar = oVar.v0[0];
         Bitmap bitmap = null;
-        gz0Var.q = (mVar == null || !hoa.r0) ? eyb.v0(null, eyb.yl, false) : mVar.getActionBarColor();
+        gz0Var.q = (mVar == null || !joa.r0) ? gyb.v0(null, gyb.yl, false) : mVar.getActionBarColor();
         m mVar2 = oVar.v0[0];
-        gz0Var.r = (mVar2 == null || !hoa.r0) ? eyb.v0(null, eyb.yl, false) : mVar2.getBackgroundColor();
+        gz0Var.r = (mVar2 == null || !joa.r0) ? gyb.v0(null, gyb.yl, false) : mVar2.getBackgroundColor();
         gz0Var.n = true;
         gz0Var.I = !this.G ? 0.0f : oVar.v0[0].getProgress();
         m mVar3 = oVar.v0[0];
@@ -106,7 +106,7 @@ public final class px implements jh0, mz0 {
             gz0Var.h = gz0Var.c.getHeight();
         }
         gz0Var.i = y();
-        gz0Var.D = eyb.I.o();
+        gz0Var.D = gyb.I.o();
         return gz0Var;
     }
 
@@ -136,11 +136,11 @@ public final class px implements jh0, mz0 {
         int f;
         float min = this.n ? 0.0f : (1.0f - this.J) * Math.min(this.x, 1.0f - this.y);
         if (this.G && min > 0.25f) {
-            if (hoa.r0) {
+            if (joa.r0) {
                 o oVar = this.L;
                 f = hp2.f(1.0f - (oVar.v0[0].getVisibility() == 0 ? 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth()) : 0.0f), oVar.v0[0].getActionBarColor(), oVar.v0[1].getActionBarColor());
             } else {
-                f = eyb.v0(null, eyb.yl, false);
+                f = gyb.v0(null, gyb.yl, false);
             }
             if (bm.B(f) >= 0.721f) {
                 return true;
@@ -215,7 +215,7 @@ public final class px implements jh0, mz0 {
 
     @Override // jh0
     public final void n(Runnable runnable) {
-        this.w = (oe8) runnable;
+        this.w = (qe8) runnable;
     }
 
     public final void o() {
@@ -365,9 +365,9 @@ public final class px implements jh0, mz0 {
         if (this.e == null) {
             bm.E2(this.c);
         }
-        oe8 oe8Var = this.w;
-        if (oe8Var != null) {
-            oe8Var.run();
+        qe8 qe8Var = this.w;
+        if (qe8Var != null) {
+            qe8Var.run();
             this.w = null;
         }
         o.d1.remove(oVar);
@@ -396,10 +396,10 @@ public final class px implements jh0, mz0 {
         bz0 bz0Var2 = this.e;
         if (bz0Var2 == null) {
             LaunchActivity.I1.H(true, true, true);
-            bm.m3(oxVar, bm.B(e(eyb.v0(null, eyb.U6, false))) >= 0.721f);
+            bm.m3(oxVar, bm.B(e(gyb.v0(null, gyb.U6, false))) >= 0.721f);
             return;
         }
-        int e = bz0Var2.a.e(eyb.v0(null, eyb.U6, false));
+        int e = bz0Var2.a.e(gyb.v0(null, gyb.U6, false));
         bz0Var2.d.setColor(e);
         bz0Var2.c.invalidate();
         bm.r3(bz0Var2, e, true, null);
@@ -408,8 +408,8 @@ public final class px implements jh0, mz0 {
     }
 
     public final int v() {
-        if (!hoa.r0) {
-            return eyb.v0(null, eyb.Bl, false);
+        if (!joa.r0) {
+            return gyb.v0(null, gyb.Bl, false);
         }
         o oVar = this.L;
         return hp2.f(1.0f - (oVar.v0[0].getVisibility() != 0 ? 0.0f : 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth())), oVar.v0[0].getBackgroundColor(), oVar.v0[1].getBackgroundColor());
@@ -418,7 +418,7 @@ public final class px implements jh0, mz0 {
     public final int w() {
         int M = bm.M(16.0f);
         View view = this.d;
-        return qs9.f(20.0f, y(), M + (view == null ? bm.q.y : view.getHeight()));
+        return ss9.f(20.0f, y(), M + (view == null ? bm.q.y : view.getHeight()));
     }
 
     @Override // jh0

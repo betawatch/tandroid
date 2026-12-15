@@ -1,176 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.os.ParcelFileDescriptor;
-import android.system.ErrnoException;
-import android.system.Os;
-import android.system.OsConstants;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public class zhc extends idf {
-    public static Class a = null;
-    public static Constructor b = null;
-    public static Method c = null;
-    public static Method d = null;
-    public static boolean e = false;
+public abstract class zhc {
+    public static final bl9 a = new bl9("UNDEFINED", (byte) 1);
+    public static final bl9 b = new bl9("REUSABLE_CLAIMED", (byte) 1);
 
-    public static boolean f(Object obj, String str, int i, boolean z) {
-        g();
-        try {
-            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException e2) {
-            trb.c(e2);
-            return false;
-        }
-    }
-
-    public static void g() {
-        Method method;
-        Class<?> cls;
-        Method method2;
-        if (e) {
+    public static void a(int i, Object obj) {
+        if (obj == null || b(i, obj)) {
             return;
         }
-        e = true;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e2) {
-            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
-            method = null;
-            cls = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
+        ClassCastException classCastException = new ClassCastException(jo4.x(obj.getClass().getName(), " cannot be cast to ", ss9.j(i, "kotlin.jvm.functions.Function")));
+        gy5.d(classCastException, zhc.class.getName());
+        throw classCastException;
     }
 
-    @Override // idf
-    public Typeface a(Context context, as4 as4Var, Resources resources, int i) {
-        g();
+    public static boolean b(int i, Object obj) {
+        if (obj instanceof kw4) {
+            if ((obj instanceof tw4 ? ((tw4) obj).getArity() : obj instanceof tv4 ? 0 : obj instanceof vv4 ? 1 : obj instanceof jw4 ? 2 : obj instanceof lw4 ? 3 : -1) == i) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static final void c(qz2 qz2Var, Object obj) {
+        if (!(qz2Var instanceof yr3)) {
+            qz2Var.resumeWith(obj);
+            return;
+        }
+        yr3 yr3Var = (yr3) qz2Var;
+        g03 g03Var = yr3Var.d;
+        rz2 rz2Var = yr3Var.e;
+        Throwable a2 = fn9.a(obj);
+        Object js2Var = a2 == null ? obj : new js2(a2, false);
+        if (g03Var.d(rz2Var.getContext())) {
+            yr3Var.f = js2Var;
+            yr3Var.c = 1;
+            g03Var.c(rz2Var.getContext(), yr3Var);
+            return;
+        }
+        y74 a3 = o1c.a();
+        if (a3.c >= 4294967296L) {
+            yr3Var.f = js2Var;
+            yr3Var.c = 1;
+            kt ktVar = a3.e;
+            if (ktVar == null) {
+                ktVar = new kt();
+                a3.e = ktVar;
+            }
+            ktVar.addLast(yr3Var);
+            return;
+        }
+        a3.g(true);
         try {
-            Object newInstance = b.newInstance(null);
-            for (bs4 bs4Var : as4Var.a) {
-                File c2 = jdf.c(context);
-                if (c2 == null) {
-                    return null;
-                }
+            u16 u16Var = (u16) rz2Var.getContext().get(cm5.c);
+            if (u16Var == null || u16Var.isActive()) {
+                Object obj2 = yr3Var.h;
+                d03 context = rz2Var.getContext();
+                Object c = itd.c(context, obj2);
+                hjc c2 = c != itd.a ? hpe.c(rz2Var, context, c) : null;
                 try {
-                    if (jdf.a(c2, resources, bs4Var.f) && f(newInstance, c2.getPath(), bs4Var.b, bs4Var.c)) {
-                        c2.delete();
+                    rz2Var.resumeWith(obj);
+                } finally {
+                    if (c2 == null || c2.S()) {
+                        itd.a(context, c);
                     }
-                } catch (RuntimeException unused) {
-                } catch (Throwable th) {
-                    c2.delete();
-                    throw th;
                 }
-                c2.delete();
-                return null;
+            } else {
+                yr3Var.resumeWith(e9f.a(u16Var.getCancellationException()));
             }
-            g();
-            try {
-                Object newInstance2 = Array.newInstance((Class<?>) a, 1);
-                Array.set(newInstance2, 0, newInstance);
-                return (Typeface) d.invoke(null, newInstance2);
-            } catch (IllegalAccessException | InvocationTargetException e2) {
-                trb.c(e2);
-                return null;
+            while (a3.i()) {
             }
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
-            trb.c(e3);
-            return null;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0065 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    @Override // idf
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public Typeface b(Context context, es4[] es4VarArr, int i) {
-        File file;
-        File c2;
-        Typeface createFromFile;
-        String readlink;
-        if (es4VarArr.length >= 1) {
+        } finally {
             try {
-                ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(idf.e(es4VarArr, i).a, "r", null);
-                if (openFileDescriptor != null) {
-                    try {
-                        try {
-                            readlink = Os.readlink("/proc/self/fd/" + openFileDescriptor.getFd());
-                        } finally {
-                        }
-                    } catch (ErrnoException unused) {
-                    }
-                    try {
-                        if (OsConstants.S_ISREG(Os.stat(readlink).st_mode)) {
-                            file = new File(readlink);
-                            if (file == null && file.canRead()) {
-                                Typeface createFromFile2 = Typeface.createFromFile(file);
-                                openFileDescriptor.close();
-                                return createFromFile2;
-                            }
-                            FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
-                            c2 = jdf.c(context);
-                            if (c2 != null) {
-                                try {
-                                } catch (RuntimeException unused2) {
-                                } catch (Throwable th) {
-                                    c2.delete();
-                                    throw th;
-                                }
-                                if (jdf.b(c2, fileInputStream)) {
-                                    createFromFile = Typeface.createFromFile(c2.getPath());
-                                    c2.delete();
-                                    fileInputStream.close();
-                                    openFileDescriptor.close();
-                                    return createFromFile;
-                                }
-                                c2.delete();
-                            }
-                            createFromFile = null;
-                            fileInputStream.close();
-                            openFileDescriptor.close();
-                            return createFromFile;
-                        }
-                        c2 = jdf.c(context);
-                        if (c2 != null) {
-                        }
-                        createFromFile = null;
-                        fileInputStream.close();
-                        openFileDescriptor.close();
-                        return createFromFile;
-                    } finally {
-                    }
-                    file = null;
-                    if (file == null) {
-                    }
-                    FileInputStream fileInputStream2 = new FileInputStream(openFileDescriptor.getFileDescriptor());
-                } else if (openFileDescriptor != null) {
-                    openFileDescriptor.close();
-                    return null;
-                }
-            } catch (IOException unused3) {
+            } finally {
             }
         }
-        return null;
     }
 }

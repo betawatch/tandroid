@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ps implements jm7 {
+public final class ps implements lm7 {
     public final int a;
     public final String b;
 
@@ -11,12 +11,12 @@ public final class ps implements jm7 {
         this.b = str;
     }
 
-    @Override // jm7
+    @Override // lm7
     public final is4 a() {
         return null;
     }
 
-    @Override // jm7
+    @Override // lm7
     public final byte[] c() {
         return null;
     }
@@ -28,7 +28,7 @@ public final class ps implements jm7 {
         return o40.l(sb, this.b, ")");
     }
 
-    @Override // jm7
-    public final void b(rz6 rz6Var) {
+    @Override // lm7
+    public final void b(tz6 tz6Var) {
     }
 }

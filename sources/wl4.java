@@ -36,9 +36,9 @@ import java.util.concurrent.atomic.AtomicMarkableReference;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class wl4 implements aa3, yh8, eb4 {
+public final class wl4 implements aa3, ai8, eb4 {
     public static final vl4 e = new vl4();
     public static wl4 f;
     public boolean a;
@@ -52,7 +52,7 @@ public final class wl4 implements aa3, yh8, eb4 {
         this.c = new ArrayList();
         AnimatorSet animatorSet = new AnimatorSet();
         this.d = animatorSet;
-        animatorSet.playTogether(o(mlVarArr[0], 0, sv7.d4, 0, sv7.W4), o(mlVarArr[1], 0, sv7.d4, sv7.f2, sv7.W4), o(mlVarArr[2], 0, sv7.d4, sv7.W4, sv7.W4), o(mlVarArr[0], sv7.d4, 0, 1000, 400), o(mlVarArr[1], sv7.d4, 0, 1000, 400), o(mlVarArr[2], sv7.d4, 0, 1000, 400));
+        animatorSet.playTogether(o(mlVarArr[0], 0, uv7.d4, 0, uv7.W4), o(mlVarArr[1], 0, uv7.d4, uv7.f2, uv7.W4), o(mlVarArr[2], 0, uv7.d4, uv7.W4, uv7.W4), o(mlVarArr[0], uv7.d4, 0, 1000, 400), o(mlVarArr[1], uv7.d4, 0, 1000, 400), o(mlVarArr[2], uv7.d4, 0, 1000, 400));
         animatorSet.addListener(new k8(this, view));
     }
 
@@ -62,10 +62,10 @@ public final class wl4 implements aa3, yh8, eb4 {
         return (d2 * d2) + (d * d);
     }
 
-    public static void a(wm7[][][] wm7VarArr, int i, wm7 wm7Var) {
-        wm7[] wm7VarArr2 = wm7VarArr[i + wm7Var.d][wm7Var.c];
-        gn7 gn7Var = wm7Var.a;
-        int ordinal = gn7Var.ordinal();
+    public static void a(ym7[][][] ym7VarArr, int i, ym7 ym7Var) {
+        ym7[] ym7VarArr2 = ym7VarArr[i + ym7Var.d][ym7Var.c];
+        in7 in7Var = ym7Var.a;
+        int ordinal = in7Var.ordinal();
         char c = 2;
         if (ordinal != 1) {
             if (ordinal == 2) {
@@ -74,20 +74,20 @@ public final class wl4 implements aa3, yh8, eb4 {
                 c = 3;
             } else {
                 if (ordinal != 6) {
-                    lm4.i(gn7Var, "Illegal mode ");
+                    lm4.i(in7Var, "Illegal mode ");
                     return;
                 }
                 c = 0;
             }
         }
-        wm7 wm7Var2 = wm7VarArr2[c];
-        if (wm7Var2 == null || wm7Var2.f > wm7Var.f) {
-            wm7VarArr2[c] = wm7Var;
+        ym7 ym7Var2 = ym7VarArr2[c];
+        if (ym7Var2 == null || ym7Var2.f > ym7Var.f) {
+            ym7VarArr2[c] = ym7Var;
         }
     }
 
-    public static boolean g(gn7 gn7Var, char c) {
-        int ordinal = gn7Var.ordinal();
+    public static boolean g(in7 in7Var, char c) {
+        int ordinal = in7Var.ordinal();
         if (ordinal != 1) {
             if (ordinal == 2) {
                 if ((c < '`' ? l64.a[c] : -1) == -1) {
@@ -146,9 +146,9 @@ public final class wl4 implements aa3, yh8, eb4 {
         return wl4Var2;
     }
 
-    public static hoc v(int i) {
-        int F = dt8.F(i);
-        return F != 0 ? F != 1 ? hoc.c(40) : hoc.c(26) : hoc.c(9);
+    public static koc v(int i) {
+        int F = ft8.F(i);
+        return F != 0 ? F != 1 ? koc.c(40) : koc.c(26) : koc.c(9);
     }
 
     public final Boolean A() {
@@ -211,20 +211,20 @@ public final class wl4 implements aa3, yh8, eb4 {
         ((eb4) this.b).C();
         if (this.a) {
             for (int i = 0; i < sparseArray.size(); i++) {
-                ((xob) sparseArray.valueAt(i)).i = true;
+                ((zob) sparseArray.valueAt(i)).i = true;
             }
         }
     }
 
-    public final hoc D() {
-        hoc hocVar = (hoc) this.c;
-        if (hocVar != null) {
-            return hocVar;
+    public final koc D() {
+        koc kocVar = (koc) this.c;
+        if (kocVar != null) {
+            return kocVar;
         }
         int i = ((bl0) this.b).b;
         int i2 = (i - 17) / 4;
         if (i2 <= 6) {
-            return hoc.c(i2);
+            return koc.c(i2);
         }
         int i3 = i - 11;
         int i4 = 0;
@@ -234,7 +234,7 @@ public final class wl4 implements aa3, yh8, eb4 {
                 i5 = n(i7, i6, i5);
             }
         }
-        hoc b = hoc.b(i5);
+        koc b = koc.b(i5);
         if (b != null && (b.a << 2) + 17 == i) {
             this.c = b;
             return b;
@@ -244,7 +244,7 @@ public final class wl4 implements aa3, yh8, eb4 {
                 i4 = n(i8, i9, i4);
             }
         }
-        hoc b2 = hoc.b(i4);
+        koc b2 = koc.b(i4);
         if (b2 == null || (b2.a << 2) + 17 != i) {
             throw js4.a();
         }
@@ -254,7 +254,7 @@ public final class wl4 implements aa3, yh8, eb4 {
 
     public final void E() {
         if (((ks4) this.d) != null) {
-            int i = dt8.G(8)[((ks4) this.d).b];
+            int i = ft8.G(8)[((ks4) this.d).b];
             bl0 bl0Var = (bl0) this.b;
             int i2 = bl0Var.b;
             for (int i3 = 0; i3 < i2; i3++) {
@@ -277,26 +277,28 @@ public final class wl4 implements aa3, yh8, eb4 {
 
     public final void G() {
         if (this.a) {
-            ((crb) this.d).e(new uz(this, (byte) 2));
+            ((erb) this.d).e(new uz(this, (byte) 2));
             this.a = false;
         }
     }
 
     public final boolean H(String str, String str2) {
         synchronized (this) {
-            if (!((i46) ((AtomicMarkableReference) this.b).getReference()).c(str, str2)) {
+            boolean c = ((k46) ((AtomicMarkableReference) this.b).getReference()).c(str, str2);
+            byte b = 0;
+            if (!c) {
                 return false;
             }
             AtomicMarkableReference atomicMarkableReference = (AtomicMarkableReference) this.b;
-            atomicMarkableReference.set((i46) atomicMarkableReference.getReference(), true);
-            fub fubVar = new fub(this, (byte) 29);
+            atomicMarkableReference.set((k46) atomicMarkableReference.getReference(), true);
+            tlc tlcVar = new tlc(this, b);
             AtomicReference atomicReference = (AtomicReference) this.c;
-            while (!atomicReference.compareAndSet(null, fubVar)) {
+            while (!atomicReference.compareAndSet(null, tlcVar)) {
                 if (atomicReference.get() != null) {
                     return true;
                 }
             }
-            ((y23) ((w37) ((it2) this.d).b).c).a(fubVar);
+            ((y23) ((y37) ((it2) this.d).b).c).a(tlcVar);
             return true;
         }
     }
@@ -305,12 +307,12 @@ public final class wl4 implements aa3, yh8, eb4 {
         if (((boolean[]) this.c)[0]) {
             return;
         }
-        yxc yxcVar = (yxc) ((oy) this.d).d;
-        yxcVar.K3 = z;
-        yxcVar.invalidate();
+        ayc aycVar = (ayc) ((oy) this.d).d;
+        aycVar.K3 = z;
+        aycVar.invalidate();
     }
 
-    public final void J(ViewGroup viewGroup, ayb aybVar, hd0 hd0Var, fd0 fd0Var) {
+    public final void J(ViewGroup viewGroup, cyb cybVar, hd0 hd0Var, fd0 fd0Var) {
         Objects.requireNonNull(viewGroup);
         Context context = viewGroup.getContext();
         if (((ViewGroup) this.b) != viewGroup) {
@@ -321,11 +323,11 @@ public final class wl4 implements aa3, yh8, eb4 {
             }
             this.b = viewGroup;
             this.c = (WindowManager) context.getSystemService(WindowManager.class);
-            cd0 cd0Var2 = new cd0(this, context, aybVar, fd0Var);
+            cd0 cd0Var2 = new cd0(this, context, cybVar, fd0Var);
             this.d = cd0Var2;
             m0 m0Var = new m0(this, (byte) 27);
-            WeakHashMap weakHashMap = trc.a;
-            lrc.i(cd0Var2, m0Var);
+            WeakHashMap weakHashMap = vrc.a;
+            nrc.i(cd0Var2, m0Var);
         }
         ((cd0) this.d).a(hd0Var);
         if (this.a) {
@@ -347,7 +349,7 @@ public final class wl4 implements aa3, yh8, eb4 {
     public final void L(Runnable runnable, Executor executor) {
         synchronized (this.b) {
             if (this.a) {
-                ((ArrayDeque) this.c).add(new yvf(runnable, executor));
+                ((ArrayDeque) this.c).add(new awf(runnable, executor));
             } else {
                 this.a = true;
                 O(runnable, executor);
@@ -370,14 +372,14 @@ public final class wl4 implements aa3, yh8, eb4 {
                 this.a = false;
                 return;
             }
-            yvf yvfVar = (yvf) ((ArrayDeque) this.c).remove();
-            O(yvfVar.b, yvfVar.a);
+            awf awfVar = (awf) ((ArrayDeque) this.c).remove();
+            O(awfVar.b, awfVar.a);
         }
     }
 
     public final void O(Runnable runnable, Executor executor) {
         try {
-            executor.execute(new ww4((Object) this, (Object) runnable, (byte) 24));
+            executor.execute(new yw4((Object) this, (Object) runnable, (byte) 24));
         } catch (RejectedExecutionException unused) {
             N();
         }
@@ -391,15 +393,15 @@ public final class wl4 implements aa3, yh8, eb4 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b(hoc hocVar, wm7[][][] wm7VarArr, int i, wm7 wm7Var) {
+    public final void b(koc kocVar, ym7[][][] ym7VarArr, int i, ym7 ym7Var) {
         int i2;
         int i3;
         char charAt;
-        gn7 gn7Var;
+        in7 in7Var;
         char charAt2;
-        gn7 gn7Var2;
+        in7 in7Var2;
         char charAt3;
-        gn7 gn7Var3;
+        in7 in7Var3;
         int i4;
         String str = (String) this.b;
         yv3 yv3Var = (yv3) this.c;
@@ -412,38 +414,38 @@ public final class wl4 implements aa3, yh8, eb4 {
                 i2 = length;
                 for (i3 = i5; i3 < i2; i3++) {
                     if (charsetEncoderArr[i3].canEncode(String.valueOf(str.charAt(i)))) {
-                        a(wm7VarArr, i, new wm7(this, gn7.h, i, i3, 1, wm7Var, hocVar));
+                        a(ym7VarArr, i, new ym7(this, in7.h, i, i3, 1, ym7Var, kocVar));
                     }
                 }
                 charAt = str.charAt(i);
-                gn7Var = gn7.r;
-                if (g(gn7Var, charAt)) {
-                    a(wm7VarArr, i, new wm7(this, gn7Var, i, 0, 1, wm7Var, hocVar));
+                in7Var = in7.r;
+                if (g(in7Var, charAt)) {
+                    a(ym7VarArr, i, new ym7(this, in7Var, i, 0, 1, ym7Var, kocVar));
                 }
                 int length2 = str.length();
                 charAt2 = str.charAt(i);
-                gn7Var2 = gn7.e;
+                in7Var2 = in7.e;
                 int i6 = 2;
-                if (g(gn7Var2, charAt2)) {
+                if (g(in7Var2, charAt2)) {
                     int i7 = i + 1;
-                    a(wm7VarArr, i, new wm7(this, gn7Var2, i, 0, (i7 >= length2 || !g(gn7Var2, str.charAt(i7))) ? 1 : 2, wm7Var, hocVar));
+                    a(ym7VarArr, i, new ym7(this, in7Var2, i, 0, (i7 >= length2 || !g(in7Var2, str.charAt(i7))) ? 1 : 2, ym7Var, kocVar));
                 }
                 charAt3 = str.charAt(i);
-                gn7Var3 = gn7.d;
-                if (g(gn7Var3, charAt3)) {
+                in7Var3 = in7.d;
+                if (g(in7Var3, charAt3)) {
                     return;
                 }
                 int i8 = i + 1;
-                if (i8 >= length2 || !g(gn7Var3, str.charAt(i8))) {
+                if (i8 >= length2 || !g(in7Var3, str.charAt(i8))) {
                     i4 = 1;
                 } else {
                     int i9 = i + 2;
-                    if (i9 < length2 && g(gn7Var3, str.charAt(i9))) {
+                    if (i9 < length2 && g(in7Var3, str.charAt(i9))) {
                         i6 = 3;
                     }
                     i4 = i6;
                 }
-                a(wm7VarArr, i, new wm7(this, gn7Var3, i, 0, i4, wm7Var, hocVar));
+                a(ym7VarArr, i, new ym7(this, in7Var3, i, 0, i4, ym7Var, kocVar));
                 return;
             }
         }
@@ -452,18 +454,18 @@ public final class wl4 implements aa3, yh8, eb4 {
         while (i3 < i2) {
         }
         charAt = str.charAt(i);
-        gn7Var = gn7.r;
-        if (g(gn7Var, charAt)) {
+        in7Var = in7.r;
+        if (g(in7Var, charAt)) {
         }
         int length22 = str.length();
         charAt2 = str.charAt(i);
-        gn7Var2 = gn7.e;
+        in7Var2 = in7.e;
         int i62 = 2;
-        if (g(gn7Var2, charAt2)) {
+        if (g(in7Var2, charAt2)) {
         }
         charAt3 = str.charAt(i);
-        gn7Var3 = gn7.d;
-        if (g(gn7Var3, charAt3)) {
+        in7Var3 = in7.d;
+        if (g(in7Var3, charAt3)) {
         }
     }
 
@@ -481,35 +483,35 @@ public final class wl4 implements aa3, yh8, eb4 {
     @Override // aa3
     public final ca3 createDataSource() {
         le3 le3Var = new le3((String) this.d, 8000, 8000, this.a, (yt4) this.b);
-        ddc ddcVar = (ddc) this.c;
-        if (ddcVar != null) {
-            le3Var.addTransferListener(ddcVar);
+        fdc fdcVar = (fdc) this.c;
+        if (fdcVar != null) {
+            le3Var.addTransferListener(fdcVar);
         }
         return le3Var;
     }
 
-    public final void d(w9d w9dVar) {
+    public final void d(y9d y9dVar) {
         ArrayList arrayList = (ArrayList) u();
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            y95 y95Var = (y95) obj;
+            aa5 aa5Var = (aa5) obj;
             try {
                 try {
-                    bm.f3(new nv6((Object) y95Var.c, this.b, y95Var.a, (Object) "websocket error: ".concat(z95.b(w9dVar)), (byte) 25));
+                    bm.f3(new pv6((Object) aa5Var.c, this.b, aa5Var.a, (Object) "websocket error: ".concat(ba5.b(y9dVar)), (byte) 25));
                 } catch (Throwable unused) {
-                    y95Var.getClass();
+                    aa5Var.getClass();
                 }
             } catch (Throwable unused2) {
             }
         }
     }
 
-    @Override // yh8
+    @Override // ai8
     public final boolean e() {
-        return ((ju5) this.d).b.e();
+        return ((lu5) this.d).b.e();
     }
 
     public final void f() {
@@ -519,54 +521,54 @@ public final class wl4 implements aa3, yh8, eb4 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            y95 y95Var = (y95) obj;
+            aa5 aa5Var = (aa5) obj;
             try {
                 try {
-                    y95Var.getClass();
+                    aa5Var.getClass();
                 } catch (Throwable unused) {
-                    y95Var.getClass();
+                    aa5Var.getClass();
                 }
             } catch (Throwable unused2) {
             }
         }
     }
 
-    @Override // yh8
+    @Override // ai8
     public final void l(int i, boolean z, boolean z2) {
         ArrayList arrayList = (ArrayList) this.c;
-        ju5 ju5Var = (ju5) this.d;
+        lu5 lu5Var = (lu5) this.d;
         HashMap hashMap = (HashMap) this.b;
-        if (hashMap.isEmpty() || ju5Var.b == null || this.a || z) {
+        if (hashMap.isEmpty() || lu5Var.b == null || this.a || z) {
             return;
         }
         this.a = true;
         ArrayList arrayList2 = new ArrayList();
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
             Object obj = hashMap.get(arrayList.get(i2));
-            qga qgaVar = new qga();
-            arrayList2.add(qgaVar);
-            if (obj instanceof yu6) {
-                yu6 yu6Var = (yu6) obj;
-                String str = yu6Var.h;
+            sga sgaVar = new sga();
+            arrayList2.add(sgaVar);
+            if (obj instanceof av6) {
+                av6 av6Var = (av6) obj;
+                String str = av6Var.h;
                 if (str != null) {
-                    qgaVar.c = str;
+                    sgaVar.c = str;
                 } else {
-                    qgaVar.l = yu6Var;
+                    sgaVar.l = av6Var;
                 }
-                qgaVar.k = yu6Var.s;
-                qgaVar.e = yu6Var.c;
-                CharSequence charSequence = yu6Var.I;
-                qgaVar.d = charSequence != null ? charSequence.toString() : null;
-                qgaVar.i = yu6Var.n;
-                qgaVar.j = yu6Var.r;
-                qgaVar.h = yu6Var.x;
+                sgaVar.k = av6Var.s;
+                sgaVar.e = av6Var.c;
+                CharSequence charSequence = av6Var.I;
+                sgaVar.d = charSequence != null ? charSequence.toString() : null;
+                sgaVar.i = av6Var.n;
+                sgaVar.j = av6Var.r;
+                sgaVar.h = av6Var.x;
             }
         }
-        ju5Var.e(arrayList2, false);
+        lu5Var.e(arrayList2, false);
     }
 
     @Override // eb4
-    public final fcc m0(int i, int i2) {
+    public final hcc m0(int i, int i2) {
         SparseArray sparseArray = (SparseArray) this.d;
         eb4 eb4Var = (eb4) this.b;
         if (i2 != 3 && i2 != 5) {
@@ -575,13 +577,13 @@ public final class wl4 implements aa3, yh8, eb4 {
         if (i2 != 3) {
             return eb4Var.m0(i, i2);
         }
-        xob xobVar = (xob) sparseArray.get(i);
-        if (xobVar != null) {
-            return xobVar;
+        zob zobVar = (zob) sparseArray.get(i);
+        if (zobVar != null) {
+            return zobVar;
         }
-        xob xobVar2 = new xob(eb4Var.m0(i, i2), (uob) this.c);
-        sparseArray.put(i, xobVar2);
-        return xobVar2;
+        zob zobVar2 = new zob(eb4Var.m0(i, i2), (wob) this.c);
+        sparseArray.put(i, zobVar2);
+        return zobVar2;
     }
 
     public final int n(int i, int i2, int i3) {
@@ -600,19 +602,19 @@ public final class wl4 implements aa3, yh8, eb4 {
         return ofInt;
     }
 
-    public final lp3 p(hoc hocVar) {
+    public final lp3 p(koc kocVar) {
         int i;
         String str = (String) this.b;
         int length = str.length();
         CharsetEncoder[] charsetEncoderArr = ((yv3) this.c).a;
-        wm7[][][] wm7VarArr = (wm7[][][]) Array.newInstance((Class<?>) wm7.class, length + 1, charsetEncoderArr.length, 4);
-        b(hocVar, wm7VarArr, 0, null);
+        ym7[][][] ym7VarArr = (ym7[][][]) Array.newInstance((Class<?>) ym7.class, length + 1, charsetEncoderArr.length, 4);
+        b(kocVar, ym7VarArr, 0, null);
         for (int i2 = 1; i2 <= length; i2++) {
             for (int i3 = 0; i3 < charsetEncoderArr.length; i3++) {
                 for (int i4 = 0; i4 < 4; i4++) {
-                    wm7 wm7Var = wm7VarArr[i2][i3][i4];
-                    if (wm7Var != null && i2 < length) {
-                        b(hocVar, wm7VarArr, i2, wm7Var);
+                    ym7 ym7Var = ym7VarArr[i2][i3][i4];
+                    if (ym7Var != null && i2 < length) {
+                        b(kocVar, ym7VarArr, i2, ym7Var);
                     }
                 }
             }
@@ -622,8 +624,8 @@ public final class wl4 implements aa3, yh8, eb4 {
         int i7 = -1;
         for (int i8 = 0; i8 < charsetEncoderArr.length; i8++) {
             for (int i9 = 0; i9 < 4; i9++) {
-                wm7 wm7Var2 = wm7VarArr[length][i8][i9];
-                if (wm7Var2 != null && (i = wm7Var2.f) < i6) {
+                ym7 ym7Var2 = ym7VarArr[length][i8][i9];
+                if (ym7Var2 != null && (i = ym7Var2.f) < i6) {
                     i5 = i8;
                     i7 = i9;
                     i6 = i;
@@ -631,12 +633,12 @@ public final class wl4 implements aa3, yh8, eb4 {
             }
         }
         if (i5 >= 0) {
-            return new lp3(this, hocVar, wm7VarArr[length][i5][i7]);
+            return new lp3(this, kocVar, ym7VarArr[length][i5][i7]);
         }
         throw new e50(jo4.x("Internal error: failed to encode \"", str, "\""));
     }
 
-    public final uy6 q(UUID uuid, a94 a94Var) {
+    public final wy6 q(UUID uuid, a94 a94Var) {
         String str = a94Var.b;
         if (this.a || TextUtils.isEmpty(str)) {
             str = (String) this.c;
@@ -644,8 +646,8 @@ public final class wl4 implements aa3, yh8, eb4 {
         if (TextUtils.isEmpty(str)) {
             Map map = Collections.EMPTY_MAP;
             Uri uri = Uri.EMPTY;
-            m7f.l(uri, "The uri must be set.");
-            throw new vy6(new ia3(uri, 1, null, map, 0L, -1L, null, 0), uri, oi9.h, 0L, new IllegalStateException("No license URL"));
+            o7f.l(uri, "The uri must be set.");
+            throw new xy6(new ia3(uri, 1, null, map, 0L, -1L, null, 0), uri, qi9.h, 0L, new IllegalStateException("No license URL"));
         }
         HashMap hashMap = new HashMap();
         UUID uuid2 = a71.f;
@@ -656,10 +658,10 @@ public final class wl4 implements aa3, yh8, eb4 {
         synchronized (((HashMap) this.d)) {
             hashMap.putAll((HashMap) this.d);
         }
-        return wue.a(((wl4) this.b).createDataSource(), str, a94Var.a, hashMap);
+        return yue.a(((wl4) this.b).createDataSource(), str, a94Var.a, hashMap);
     }
 
-    public final uy6 r(b94 b94Var) {
+    public final wy6 r(b94 b94Var) {
         Charset charset = StandardCharsets.UTF_8;
         byte[][] bArr = {"{\"signedRequest\":\"".getBytes(charset), b94Var.a, "\"}".getBytes(charset)};
         long j = 0;
@@ -667,7 +669,7 @@ public final class wl4 implements aa3, yh8, eb4 {
             j += bArr[i].length;
         }
         int i2 = (int) j;
-        m7f.d(j, "the total number of elements (%s) in the arrays must fit in an int", j == ((long) i2));
+        o7f.d(j, "the total number of elements (%s) in the arrays must fit in an int", j == ((long) i2));
         byte[] bArr2 = new byte[i2];
         int i3 = 0;
         for (int i4 = 0; i4 < 3; i4++) {
@@ -677,10 +679,10 @@ public final class wl4 implements aa3, yh8, eb4 {
         }
         ca3 createDataSource = ((wl4) this.b).createDataSource();
         String str = b94Var.b;
-        String u67Var = u67.i.toString();
+        String w67Var = w67.i.toString();
         String valueOf = String.valueOf(i2);
-        u7e.a("Content-Length", valueOf);
-        return wue.a(createDataSource, str, bArr2, oi9.g(2, new Object[]{"Content-Type", u67Var, "Content-Length", valueOf}, null));
+        w7e.a("Content-Length", valueOf);
+        return yue.a(createDataSource, str, bArr2, qi9.g(2, new Object[]{"Content-Type", w67Var, "Content-Length", valueOf}, null));
     }
 
     public final List u() {
@@ -695,7 +697,7 @@ public final class wl4 implements aa3, yh8, eb4 {
             while (i < size) {
                 Object obj = arrayList2.get(i);
                 i++;
-                arrayList.add((y95) obj);
+                arrayList.add((aa5) obj);
             }
             this.d = arrayList;
             this.a = false;
@@ -968,8 +970,8 @@ public final class wl4 implements aa3, yh8, eb4 {
     }
 
     @Override // eb4
-    public final void w0(y7a y7aVar) {
-        ((eb4) this.b).w0(y7aVar);
+    public final void w0(a8a a8aVar) {
+        ((eb4) this.b).w0(a8aVar);
     }
 
     public final boolean x() {
@@ -1012,7 +1014,7 @@ public final class wl4 implements aa3, yh8, eb4 {
         Boolean A = A();
         this.c = A;
         if (A == null) {
-            ((w74) ((kob) this.b)).a(new lm4((byte) 2));
+            ((w74) ((mob) this.b)).a(new lm4((byte) 2));
         }
         this.a = true;
     }
@@ -1024,21 +1026,21 @@ public final class wl4 implements aa3, yh8, eb4 {
         return bool != null ? bool.booleanValue() : ((FirebaseMessaging) this.d).a.h();
     }
 
-    @Override // yh8
+    @Override // ai8
     public final void h() {
     }
 
-    @Override // yh8
+    @Override // ai8
     public final void j() {
     }
 
-    @Override // yh8
+    @Override // ai8
     public final void i(Editable editable) {
     }
 
-    public wl4(eb4 eb4Var, uob uobVar) {
+    public wl4(eb4 eb4Var, wob wobVar) {
         this.b = eb4Var;
-        this.c = uobVar;
+        this.c = wobVar;
         this.d = new SparseArray();
     }
 
@@ -1076,6 +1078,6 @@ public final class wl4 implements aa3, yh8, eb4 {
         this.d = it2Var;
         this.c = new AtomicReference(null);
         this.a = z;
-        this.b = new AtomicMarkableReference(new i46(z ? TLObject.FLAG_13 : 1024), false);
+        this.b = new AtomicMarkableReference(new k46(z ? TLObject.FLAG_13 : 1024), false);
     }
 }

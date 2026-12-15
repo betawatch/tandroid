@@ -11,22 +11,22 @@ import android.util.AttributeSet;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public class jq extends ImageButton {
-    public final ry4 a;
+    public final ty4 a;
     public final kq b;
     public boolean c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public jq(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        i3c.a(context);
+        k3c.a(context);
         this.c = false;
-        l1c.a(getContext(), this);
-        ry4 ry4Var = new ry4(this);
-        this.a = ry4Var;
-        ry4Var.h(attributeSet, i);
+        n1c.a(getContext(), this);
+        ty4 ty4Var = new ty4(this);
+        this.a = ty4Var;
+        ty4Var.h(attributeSet, i);
         kq kqVar = new kq(this);
         this.b = kqVar;
         kqVar.t(attributeSet, i);
@@ -35,9 +35,9 @@ public class jq extends ImageButton {
     @Override // android.widget.ImageView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        ry4 ry4Var = this.a;
-        if (ry4Var != null) {
-            ry4Var.b();
+        ty4 ty4Var = this.a;
+        if (ty4Var != null) {
+            ty4Var.b();
         }
         kq kqVar = this.b;
         if (kqVar != null) {
@@ -46,17 +46,17 @@ public class jq extends ImageButton {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        ry4 ry4Var = this.a;
-        if (ry4Var != null) {
-            return ry4Var.f();
+        ty4 ty4Var = this.a;
+        if (ty4Var != null) {
+            return ty4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ry4 ry4Var = this.a;
-        if (ry4Var != null) {
-            return ry4Var.g();
+        ty4 ty4Var = this.a;
+        if (ty4Var != null) {
+            return ty4Var.g();
         }
         return null;
     }
@@ -87,18 +87,18 @@ public class jq extends ImageButton {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        ry4 ry4Var = this.a;
-        if (ry4Var != null) {
-            ry4Var.i();
+        ty4 ty4Var = this.a;
+        if (ty4Var != null) {
+            ty4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        ry4 ry4Var = this.a;
-        if (ry4Var != null) {
-            ry4Var.j(i);
+        ty4 ty4Var = this.a;
+        if (ty4Var != null) {
+            ty4Var.j(i);
         }
     }
 
@@ -141,7 +141,7 @@ public class jq extends ImageButton {
         kq kqVar = this.b;
         ImageView imageView = (ImageView) kqVar.c;
         if (i != 0) {
-            Drawable a = g2e.a(imageView.getContext(), i);
+            Drawable a = i2e.a(imageView.getContext(), i);
             if (a != null) {
                 cu3.a(a);
             }
@@ -162,16 +162,16 @@ public class jq extends ImageButton {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ry4 ry4Var = this.a;
-        if (ry4Var != null) {
-            ry4Var.p(colorStateList);
+        ty4 ty4Var = this.a;
+        if (ty4Var != null) {
+            ty4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ry4 ry4Var = this.a;
-        if (ry4Var != null) {
-            ry4Var.q(mode);
+        ty4 ty4Var = this.a;
+        if (ty4Var != null) {
+            ty4Var.q(mode);
         }
     }
 

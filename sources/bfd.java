@@ -1,73 +1,136 @@
 // default package
 
 import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
-import android.os.Build;
-import android.util.Base64;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
+import android.content.Intent;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class bfd {
-    public static final igd a = new igd("PhoneskyVerificationUtils");
-
-    public static int a(Context context) {
-        try {
-            PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.android.vending", 64);
-            ApplicationInfo applicationInfo = packageInfo.applicationInfo;
-            if (applicationInfo != null && applicationInfo.enabled && b(packageInfo.signatures)) {
-                return packageInfo.versionCode;
+public final class bfd {
+    public static final HashMap o = new HashMap();
+    public final Context a;
+    public final kgd b;
+    public final String c;
+    public boolean g;
+    public final Intent h;
+    public final sgd i;
+    public zha m;
+    public IInterface n;
+    public final ArrayList d = new ArrayList();
+    public final HashSet e = new HashSet();
+    public final Object f = new Object();
+    public final ogd k = new IBinder.DeathRecipient() { // from class: ogd
+        @Override // android.os.IBinder.DeathRecipient
+        public final void binderDied() {
+            bfd bfdVar = bfd.this;
+            int i = 0;
+            bfdVar.b.b("reportBinderDeath", new Object[0]);
+            if (bfdVar.j.get() != null) {
+                rfc.e();
+                return;
             }
-            return 0;
-        } catch (PackageManager.NameNotFoundException unused) {
-            return 0;
+            bfdVar.b.b("%s : Binder has died.", bfdVar.c);
+            ArrayList arrayList = bfdVar.d;
+            int size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((mgd) obj).a(new RemoteException(String.valueOf(bfdVar.c).concat(" : Binder has died.")));
+            }
+            bfdVar.d.clear();
+            synchronized (bfdVar.f) {
+                bfdVar.e();
+            }
         }
+    };
+    public final AtomicInteger l = new AtomicInteger(0);
+    public final WeakReference j = new WeakReference(null);
+
+    /* JADX WARN: Type inference failed for: r0v3, types: [ogd] */
+    public bfd(Context context, kgd kgdVar, String str, Intent intent, sgd sgdVar) {
+        this.a = context;
+        this.b = kgdVar;
+        this.c = str;
+        this.h = intent;
+        this.i = sgdVar;
     }
 
-    public static boolean b(Signature[] signatureArr) {
-        String str;
-        igd igdVar = a;
-        if (signatureArr == null || (signatureArr.length) == 0) {
-            igdVar.c("Play Store package is not signed -- possibly self-built package. Could not verify.", new Object[0]);
-            return false;
-        }
-        ArrayList arrayList = new ArrayList();
-        for (Signature signature : signatureArr) {
-            byte[] byteArray = signature.toByteArray();
-            try {
-                MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-                messageDigest.update(byteArray);
-                str = Base64.encodeToString(messageDigest.digest(), 11);
-            } catch (NoSuchAlgorithmException unused) {
-                str = "";
-            }
-            arrayList.add(str);
-            if ("8P1sW0EPJcslw7UzRsiXL64w-O50Ed-RBICtay1g24M".equals(str)) {
-                return true;
-            }
-            String str2 = Build.TAGS;
-            if ((str2.contains("dev-keys") || str2.contains("test-keys")) && "GXWy8XF3vIml3_MfnmSmyuKBpT3B0dWbHRR_4cgq-gA".equals(str)) {
-                return true;
+    public static void b(bfd bfdVar, mgd mgdVar) {
+        IInterface iInterface = bfdVar.n;
+        kgd kgdVar = bfdVar.b;
+        ArrayList arrayList = bfdVar.d;
+        int i = 0;
+        if (iInterface != null || bfdVar.g) {
+            if (!bfdVar.g) {
+                mgdVar.run();
+                return;
+            } else {
+                kgdVar.b("Waiting to bind to the service.", new Object[0]);
+                arrayList.add(mgdVar);
+                return;
             }
         }
-        StringBuilder sb = new StringBuilder();
-        Iterator it = arrayList.iterator();
-        if (it.hasNext()) {
-            while (true) {
-                sb.append((CharSequence) it.next());
-                if (!it.hasNext()) {
-                    break;
-                }
-                sb.append((CharSequence) ", ");
-            }
+        kgdVar.b("Initiate binding to the service.", new Object[0]);
+        arrayList.add(mgdVar);
+        zha zhaVar = new zha(bfdVar, (byte) 1);
+        bfdVar.m = zhaVar;
+        bfdVar.g = true;
+        if (bfdVar.a.bindService(bfdVar.h, zhaVar, 1)) {
+            return;
         }
-        igdVar.c(jo4.x("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
-        return false;
+        kgdVar.b("Failed to bind to the service.", new Object[0]);
+        bfdVar.g = false;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((mgd) obj).a(new cfd("Failed to bind to the service."));
+        }
+        arrayList.clear();
+    }
+
+    public final Handler a() {
+        Handler handler;
+        HashMap hashMap = o;
+        synchronized (hashMap) {
+            if (!hashMap.containsKey(this.c)) {
+                HandlerThread handlerThread = new HandlerThread(this.c, 10);
+                handlerThread.start();
+                hashMap.put(this.c, new Handler(handlerThread.getLooper()));
+            }
+            handler = (Handler) hashMap.get(this.c);
+        }
+        return handler;
+    }
+
+    public final void c(mgd mgdVar, TaskCompletionSource taskCompletionSource) {
+        a().post(new qgd(this, mgdVar.c(), taskCompletionSource, mgdVar));
+    }
+
+    public final void d(TaskCompletionSource taskCompletionSource) {
+        synchronized (this.f) {
+            this.e.remove(taskCompletionSource);
+        }
+        a().post(new afd(this, (byte) 1));
+    }
+
+    public final void e() {
+        HashSet hashSet = this.e;
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            ((TaskCompletionSource) it.next()).trySetException(new RemoteException(String.valueOf(this.c).concat(" : Binder has died.")));
+        }
+        hashSet.clear();
     }
 }

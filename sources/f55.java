@@ -1,30 +1,30 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.Build;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class f55 extends BitmapShader {
-    public final Bitmap a;
-    public final g55 b;
-    public final Matrix c;
+public final class f55 {
+    public final boolean a;
+    public final boolean b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public f55(Bitmap bitmap) {
-        super(bitmap, r0, r0);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.b = new g55();
-        this.c = new Matrix();
-        this.a = bitmap;
-        if (Build.VERSION.SDK_INT >= 33) {
-            setFilterMode(2);
+    public f55(boolean z, boolean z2) {
+        this.a = z;
+        this.b = z2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof f55)) {
+            return false;
+        }
+        f55 f55Var = (f55) obj;
+        return this.a == f55Var.a && this.b == f55Var.b;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b));
     }
 }

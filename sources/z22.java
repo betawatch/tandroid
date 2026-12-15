@@ -6,16 +6,16 @@ import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class z22 extends View {
-    public final s45 a;
+    public final u45 a;
     public final y22 b;
 
     public z22(Context context, b32 b32Var, y22 y22Var) {
         super(context);
         this.b = y22Var;
-        s45 a = oh0.a(b32Var.e, b32Var.I4, b32Var.J4, this);
+        u45 a = oh0.a(b32Var.e, b32Var.I4, b32Var.J4, this);
         this.a = a;
         a.setCallback(this);
         a.setAlpha(0);
@@ -31,19 +31,19 @@ public final class z22 extends View {
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         int min = Math.min(getHeight(), (int) Math.ceil(this.b.get() + bm.M(5.33f)));
-        s45 s45Var = this.a;
-        Rect bounds = s45Var.getBounds();
+        u45 u45Var = this.a;
+        Rect bounds = u45Var.getBounds();
         if (bounds.right != getWidth() || bounds.bottom != min || bounds.left != 0 || bounds.top != 0) {
-            s45Var.setBounds(0, 0, getWidth(), min);
+            u45Var.setBounds(0, 0, getWidth(), min);
         }
-        s45Var.draw(canvas);
+        u45Var.draw(canvas);
     }
 
     public void setFadeAlpha(float f) {
         int i = (int) (f * 255.0f);
-        s45 s45Var = this.a;
-        if (s45Var.c != i) {
-            s45Var.setAlpha(i);
+        u45 u45Var = this.a;
+        if (u45Var.c != i) {
+            u45Var.setAlpha(i);
         }
         setVisibility(i > 0 ? 0 : 4);
     }

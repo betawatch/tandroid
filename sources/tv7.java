@@ -1,63 +1,39 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class tv7 {
-    public final IconCompat a;
-    public final CharSequence b;
-    public final PendingIntent c;
-    public boolean d;
-    public final Bundle e;
-    public ArrayList f;
-    public byte g;
-    public boolean h;
+public final class tv7 implements qv7 {
+    public final uv7 a;
+    public final WeakReference b;
+    public final int c;
 
-    public tv7(int i, PendingIntent pendingIntent, String str) {
-        IconCompat e = i == 0 ? null : IconCompat.e(null, "", i);
-        Bundle bundle = new Bundle();
-        this.d = true;
-        this.h = true;
-        this.a = e;
-        this.b = fw7.c(str);
-        this.c = pendingIntent;
-        this.e = bundle;
-        this.f = null;
-        this.d = true;
-        this.g = (byte) 0;
-        this.h = true;
+    public tv7(uv7 uv7Var, qv7 qv7Var) {
+        this.a = uv7Var;
+        this.b = new WeakReference(qv7Var);
+        this.c = System.identityHashCode(qv7Var);
     }
 
-    public final void a(ti9 ti9Var) {
-        ArrayList arrayList = this.f;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            this.f = arrayList;
+    @Override // qv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        qv7 qv7Var = (qv7) this.b.get();
+        if (qv7Var != null) {
+            qv7Var.didReceivedNotification(i, i2, objArr);
+        } else {
+            this.a.n(this, i);
         }
-        arrayList.add(ti9Var);
     }
 
-    public final uv7 b() {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = this.f;
-        if (arrayList3 != null) {
-            int size = arrayList3.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList3.get(i);
-                i++;
-                ti9 ti9Var = (ti9) obj;
-                ti9Var.getClass();
-                arrayList2.add(ti9Var);
-            }
+    public final boolean equals(Object obj) {
+        qv7 qv7Var;
+        if (this != obj) {
+            return (obj instanceof tv7) && (qv7Var = (qv7) this.b.get()) != null && qv7Var == ((tv7) obj).b.get();
         }
-        if (!arrayList.isEmpty()) {
-        }
-        return new uv7(this.a, this.b, this.c, this.e, arrayList2.isEmpty() ? null : (ti9[]) arrayList2.toArray(new ti9[arrayList2.size()]), this.d, this.g, this.h);
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.c;
     }
 }

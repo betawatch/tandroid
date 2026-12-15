@@ -1,50 +1,150 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.animation.ValueAnimator;
 import android.graphics.RectF;
-import android.view.View;
+import android.opengl.Matrix;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final class m3b extends View {
-    public final Paint a;
-    public final gn b;
-    public final gn c;
-    public float d;
-    public float e;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes3.dex */
+public final class m3b {
+    public final n3b a;
+    public d2b d;
+    public int f;
+    public byte g;
+    public float j;
+    public float k;
+    public final ArrayList b = new ArrayList();
+    public int c = 0;
+    public boolean e = false;
+    public final float[] h = new float[16];
+    public float[] i = new float[16];
+    public boolean l = false;
 
-    public m3b(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        byte b = 24;
-        afa afaVar = new afa(this, b);
-        f73 f73Var = f73.h;
-        this.b = new gn(afaVar, 420L, f73Var, 0);
-        this.c = new gn(new afa(this, b), 420L, f73Var, 0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public m3b(n3b n3bVar) {
+        this.a = n3bVar;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float e = this.b.e(false, this.d);
-        float d = this.c.d(this.d > 0.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f = this.e;
-        RectF rectF = bm.P;
-        rectF.set(width - f, height - f, width + f, height + f);
-        int p1 = eyb.p1(0.25f, -1);
-        Paint paint = this.a;
-        paint.setColor(p1);
-        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
-        if (d > 0.0f) {
-            paint.setColor(eyb.p1(d, -1));
-            canvas.drawArc(rectF, 135.0f, e * 270.0f, false, paint);
+    public final void a(int i) {
+        this.b.add(new l3b(3, 0.0f, 0.0f, i, -1, 0.0f, null, null));
+    }
+
+    public final void b() {
+        d2b d2bVar;
+        boolean z = this.e;
+        n3b n3bVar = this.a;
+        if (!z) {
+            int i = this.c;
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                l3b l3bVar = (l3b) arrayList.get(this.c);
+                this.c++;
+                int i2 = l3bVar.a;
+                int i3 = l3bVar.e;
+                float f = l3bVar.b;
+                byte b = l3bVar.d;
+                int F = ft8.F(i2);
+                if (F == 0) {
+                    ly8 ly8Var = l3bVar.h;
+                    if (ly8Var != null) {
+                        ly8Var.run();
+                    }
+                    b();
+                    return;
+                }
+                if (F == 1) {
+                    n3bVar.d = (l3bVar.c * 0.01f) + n3bVar.d;
+                    n3bVar.e = (f * 0.01f) + n3bVar.e;
+                    this.f = 1;
+                    this.g = (byte) 1;
+                    return;
+                }
+                if (F == 2) {
+                    this.f = b;
+                    this.g = b;
+                    return;
+                }
+                if (F == 3) {
+                    System.arraycopy(n3bVar.c, 0, this.h, 0, 16);
+                    float f2 = l3bVar.f;
+                    float[] fArr = new float[16];
+                    Matrix.setIdentityM(fArr, 0);
+                    if (f2 != 0.0f) {
+                        Matrix.rotateM(fArr, 0, -f2, 0.0f, 0.0f, 1.0f);
+                    }
+                    if (i3 == 0) {
+                        Matrix.rotateM(fArr, 0, 90.0f, 0.0f, 1.0f, 0.0f);
+                    } else if (i3 == 1) {
+                        Matrix.rotateM(fArr, 0, -90.0f, 0.0f, 1.0f, 0.0f);
+                    } else if (i3 == 2) {
+                        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
+                    } else if (i3 == 3) {
+                        Matrix.rotateM(fArr, 0, -90.0f, 1.0f, 0.0f, 0.0f);
+                    } else if (i3 == 4) {
+                        Matrix.rotateM(fArr, 0, 180.0f, 0.0f, 1.0f, 0.0f);
+                    }
+                    this.i = fArr;
+                    this.g = b;
+                    this.f = b;
+                    this.j = n3bVar.d;
+                    this.k = n3bVar.e;
+                    return;
+                }
+                if (F != 4) {
+                    if (F == 5) {
+                        n3bVar.f = f > 0.0f;
+                        b();
+                        return;
+                    }
+                    return;
+                }
+                this.l = true;
+                r3b r3bVar = l3bVar.g;
+                int i4 = n3b.K;
+                ValueAnimator valueAnimator = n3bVar.H;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    n3bVar.H = null;
+                }
+                RectF rectF = new RectF();
+                rectF.left = r3bVar.getX() - n3bVar.getX();
+                rectF.top = r3bVar.getY() - n3bVar.getY();
+                rectF.right = rectF.left + r3bVar.getWidth();
+                rectF.bottom = rectF.top + r3bVar.getHeight();
+                bm.E2(r3bVar);
+                int childCount = n3bVar.getChildCount();
+                n3bVar.addView(r3bVar, l3f.e(64, 64, 17));
+                n3bVar.w.add(Integer.valueOf(i3));
+                n3bVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
+                n3bVar.y.put(Integer.valueOf(childCount), rectF);
+                n3bVar.G = childCount;
+                n3bVar.F = 0.0f;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                n3bVar.H = ofFloat;
+                ofFloat.addUpdateListener(new gaa(n3bVar, (byte) 15));
+                n3bVar.H.addListener(new c19(n3bVar, (byte) 27));
+                n3bVar.H.setDuration(b << 4);
+                n3bVar.H.setInterpolator(f73.h);
+                n3bVar.H.start();
+                return;
+            }
         }
+        n3bVar.I = null;
+        if (this.e || (d2bVar = this.d) == null) {
+            return;
+        }
+        d2bVar.run();
+    }
+
+    public final void c(float f, float f2) {
+        this.b.add(new l3b(2, f, f2, 0, -1, 0.0f, null, null));
+    }
+
+    public final void d(boolean z) {
+        this.b.add(new l3b(6, z ? 1.0f : -1.0f, 0.0f, 0, -1, 0.0f, null, null));
+    }
+
+    public final void e(r3b r3bVar, int i, float f) {
+        this.b.add(new l3b(5, 0.0f, 0.0f, 32, i, f, r3bVar, null));
     }
 }

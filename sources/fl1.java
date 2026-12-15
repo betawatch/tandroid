@@ -2,28 +2,28 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class fl1 implements dl1 {
     public final long a;
     public final long b;
     public final boolean c;
-    public final l56 d;
+    public final n56 d;
 
-    public fl1(long j, long j2, boolean z, l56 l56Var) {
-        m7f.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
+    public fl1(long j, long j2, boolean z, n56 n56Var) {
+        o7f.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
         this.a = j;
         this.b = j2;
         this.c = z;
-        this.d = l56Var;
+        this.d = n56Var;
     }
 
-    @Override // jm7
+    @Override // lm7
     public final is4 a() {
         return null;
     }
 
-    @Override // jm7
+    @Override // lm7
     public final byte[] c() {
         return null;
     }
@@ -40,9 +40,9 @@ public final class fl1 implements dl1 {
     }
 
     public final int hashCode() {
-        int b = (((f4f.b(this.b) + ((f4f.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        l56 l56Var = this.d;
-        return b + (l56Var != null ? l56Var.hashCode() : 0);
+        int b = (((h4f.b(this.b) + ((h4f.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
+        n56 n56Var = this.d;
+        return b + (n56Var != null ? n56Var.hashCode() : 0);
     }
 
     public final String toString() {
@@ -51,17 +51,17 @@ public final class fl1 implements dl1 {
         sb.append(j == -9223372036854775807L ? "UNSET" : Long.valueOf(j));
         long j2 = this.b;
         String str = "";
-        sb.append(j2 == -9223372036854775807L ? "" : e37.n(j2, ", endTimeMs="));
+        sb.append(j2 == -9223372036854775807L ? "" : g37.n(j2, ", endTimeMs="));
         sb.append(this.c ? ", hidden" : "");
-        l56 l56Var = this.d;
-        if (l56Var != null) {
-            str = ", title=" + l56Var;
+        n56 n56Var = this.d;
+        if (n56Var != null) {
+            str = ", title=" + n56Var;
         }
         sb.append(str);
         return sb.toString();
     }
 
-    @Override // jm7
-    public final void b(rz6 rz6Var) {
+    @Override // lm7
+    public final void b(tz6 tz6Var) {
     }
 }

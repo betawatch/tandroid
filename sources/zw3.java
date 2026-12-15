@@ -8,20 +8,20 @@ import android.view.ActionMode;
 import android.view.Menu;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class zw3 extends yw3 {
     public final /* synthetic */ int f2;
-    public final /* synthetic */ ayb g2;
+    public final /* synthetic */ cyb g2;
     public final /* synthetic */ boolean h2;
     public final /* synthetic */ ax3 i2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zw3(ax3 ax3Var, Context context, ayb aybVar, int i, ayb aybVar2, boolean z) {
-        super(context, aybVar);
+    public zw3(ax3 ax3Var, Context context, cyb cybVar, int i, cyb cybVar2, boolean z) {
+        super(context, cybVar);
         this.i2 = ax3Var;
         this.f2 = i;
-        this.g2 = aybVar2;
+        this.g2 = cybVar2;
         this.h2 = z;
     }
 
@@ -30,7 +30,7 @@ public final class zw3 extends yw3 {
         super.dispatchDraw(canvas);
         ax3 ax3Var = this.i2;
         io ioVar = ax3Var.y;
-        ioVar.u(ax3Var.w.a(eyb.u0(ax3Var.x <= 0 ? eyb.j7 : eyb.J5, this.g2), false));
+        ioVar.u(ax3Var.w.a(gyb.u0(ax3Var.x <= 0 ? gyb.j7 : gyb.J5, this.g2), false));
         ioVar.setBounds(getScrollX(), getHeight() - Math.min(bm.M(52.0f), getHeight()), bm.M(42.0f) + ((getWidth() + getScrollX()) - getPaddingRight()), getHeight());
         ioVar.draw(canvas);
     }
@@ -39,18 +39,18 @@ public final class zw3 extends yw3 {
     public final void o(ActionMode actionMode, Menu menu) {
         if (this.h2 && menu.findItem(R.id.menu_bold) == null) {
             menu.removeItem(android.R.id.shareText);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ii6.M0(2131753658, null));
-            spannableStringBuilder.setSpan(new fic(bm.o()), 0, spannableStringBuilder.length(), 33);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ki6.M0(2131753658, null));
+            spannableStringBuilder.setSpan(new hic(bm.o()), 0, spannableStringBuilder.length(), 33);
             menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 6, spannableStringBuilder);
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ii6.M0(2131748808, null));
-            spannableStringBuilder2.setSpan(new fic(bm.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ki6.M0(2131748808, null));
+            spannableStringBuilder2.setSpan(new hic(bm.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
             menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 7, spannableStringBuilder2);
-            SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(ii6.M0(2131743993, null));
-            xwb xwbVar = new xwb();
-            xwbVar.a |= 8;
-            spannableStringBuilder3.setSpan(new ywb(xwbVar, 0), 0, spannableStringBuilder3.length(), 33);
+            SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(ki6.M0(2131743993, null));
+            zwb zwbVar = new zwb();
+            zwbVar.a |= 8;
+            spannableStringBuilder3.setSpan(new axb(zwbVar, 0), 0, spannableStringBuilder3.length(), 33);
             menu.add(R.id.menu_groupbolditalic, R.id.menu_strike, 8, spannableStringBuilder3);
-            menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, ii6.M0(2131745979, null));
+            menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, ki6.M0(2131745979, null));
         }
     }
 

@@ -1,15 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class n6f extends xfe {
-    public final void c(boolean z) {
-        b();
-        v6f.n((v6f) this.b, z);
+public final class n6f {
+    public final d6f a;
+    public final Integer b;
+
+    public /* synthetic */ n6f(hza hzaVar) {
+        this.a = (d6f) hzaVar.b;
+        this.b = (Integer) hzaVar.c;
     }
 
-    public final void d(int i) {
-        b();
-        v6f.o((v6f) this.b, i);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof n6f)) {
+            return false;
+        }
+        n6f n6fVar = (n6f) obj;
+        return l6f.a(this.a, n6fVar.a) && l6f.a(this.b, n6fVar.b) && l6f.a(null, null) && l6f.a(null, null);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

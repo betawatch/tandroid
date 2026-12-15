@@ -6,15 +6,15 @@ import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-final class ExperimentalFfmpegVideoDecoder extends qva {
+final class ExperimentalFfmpegVideoDecoder extends sva {
     public final String r;
     public long s;
     public volatile int t;
     public final ArrayDeque u;
 
-    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
     private static final class PendingInput {
         public final ByteBuffer a;
         public final long b;
@@ -67,12 +67,12 @@ final class ExperimentalFfmpegVideoDecoder extends qva {
 
     private native int ffmpegSendPacket(long j, ByteBuffer byteBuffer, int i, long j2);
 
-    @Override // qva
+    @Override // sva
     public final nc3 f() {
         return new nc3(2, FfmpegLibrary.b());
     }
 
-    @Override // qva
+    @Override // sva
     public final pc3 g() {
         return new VideoDecoderOutputBuffer(new oc3() { // from class: androidx.media3.decoder.ffmpeg.a
             @Override // oc3
@@ -87,12 +87,12 @@ final class ExperimentalFfmpegVideoDecoder extends qva {
         return "ffmpeg" + FfmpegLibrary.c() + "-" + this.r;
     }
 
-    @Override // qva
+    @Override // sva
     public final lc3 h(Throwable th) {
         return new FfmpegDecoderException("Unexpected decode error", th);
     }
 
-    @Override // qva
+    @Override // sva
     public final lc3 i(nc3 nc3Var, pc3 pc3Var, boolean z) {
         VideoDecoderOutputBuffer videoDecoderOutputBuffer = (VideoDecoderOutputBuffer) pc3Var;
         if (z) {
@@ -104,7 +104,7 @@ final class ExperimentalFfmpegVideoDecoder extends qva {
             this.u.clear();
         }
         ByteBuffer byteBuffer = nc3Var.c;
-        String str = pmc.a;
+        String str = smc.a;
         boolean l = l(nc3Var.e);
         boolean z2 = !l;
         while (!this.u.isEmpty()) {
@@ -175,11 +175,11 @@ final class ExperimentalFfmpegVideoDecoder extends qva {
         }
         int ffmpegRenderFrame = ffmpegRenderFrame(this.s, surface, videoDecoderOutputBuffer, videoDecoderOutputBuffer.width, videoDecoderOutputBuffer.height);
         if (ffmpegRenderFrame == -2 || ffmpegRenderFrame == -4) {
-            throw new FfmpegDecoderException(qs9.j(ffmpegRenderFrame, "Buffer render error: "));
+            throw new FfmpegDecoderException(ss9.j(ffmpegRenderFrame, "Buffer render error: "));
         }
     }
 
-    @Override // qva, ic3
+    @Override // sva, ic3
     public final void release() {
         super.release();
         ffmpegRelease(this.s);

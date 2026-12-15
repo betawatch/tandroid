@@ -5,7 +5,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class mp2 {
     public int a;
@@ -17,7 +17,7 @@ public final class mp2 {
     public Object g;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public mp2(due dueVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
+    public mp2(fue fueVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
         int i;
         int i2;
         this.d = arrayList;
@@ -25,10 +25,10 @@ public final class mp2 {
         this.f = iArr2;
         Arrays.fill(iArr, 0);
         Arrays.fill(iArr2, 0);
-        this.g = dueVar;
-        int d = dueVar.d();
+        this.g = fueVar;
+        int d = fueVar.d();
         this.a = d;
-        int c = dueVar.c();
+        int c = fueVar.c();
         this.b = c;
         this.c = z;
         lr3 lr3Var = arrayList.isEmpty() ? null : (lr3) arrayList.get(0);
@@ -70,7 +70,7 @@ public final class mp2 {
                 if (i7 < i8) {
                     int i9 = i + i7;
                     int i10 = i2 + i7;
-                    int i11 = ((due) this.g).a(i9, i10) ? 1 : 2;
+                    int i11 = ((fue) this.g).a(i9, i10) ? 1 : 2;
                     iArr[i9] = (i10 << 5) | i11;
                     iArr2[i10] = (i9 << 5) | i11;
                     i7++;
@@ -101,8 +101,8 @@ public final class mp2 {
 
     public final np2 a() {
         int i;
-        m7f.o("Exactly one of sessionCommand and playerCommand should be set", (((nia) this.d) == null) != (this.a == -1));
-        if (((vu5) this.f) == null) {
+        o7f.o("Exactly one of sessionCommand and playerCommand should be set", (((pia) this.d) == null) != (this.a == -1));
+        if (((xu5) this.f) == null) {
             int i2 = this.a;
             if (i2 != 1) {
                 if (i2 != 11 && i2 != 7) {
@@ -117,17 +117,17 @@ public final class mp2 {
             } else {
                 i = 1;
             }
-            this.f = new vu5(new int[]{i}, 1);
+            this.f = new xu5(new int[]{i}, 1);
         }
-        return new np2((nia) this.d, this.a, this.b, (Bundle) this.e, this.c, (vu5) this.f, this.g);
+        return new np2((pia) this.d, this.a, this.b, (Bundle) this.e, this.c, (xu5) this.f, this.g);
     }
 
-    public final void b(me6 me6Var) {
+    public final void b(oe6 oe6Var) {
         int i;
         int[] iArr = (int[]) this.e;
         ArrayList arrayList = (ArrayList) this.d;
-        due dueVar = (due) this.g;
-        li0 li0Var = me6Var instanceof li0 ? (li0) me6Var : new li0(me6Var);
+        fue fueVar = (fue) this.g;
+        li0 li0Var = oe6Var instanceof li0 ? (li0) oe6Var : new li0(oe6Var);
         ArrayList arrayList2 = new ArrayList();
         int i2 = this.a;
         int size = arrayList.size() - 1;
@@ -148,7 +148,7 @@ public final class mp2 {
                         int i10 = iArr2[i9];
                         ArrayList arrayList3 = arrayList;
                         int i11 = i10 & 31;
-                        due dueVar2 = dueVar;
+                        fue fueVar2 = fueVar;
                         if (i11 == 0) {
                             i = i8;
                             boolean z2 = true;
@@ -169,11 +169,11 @@ public final class mp2 {
                             li0Var.z(i9, e.b - 1);
                             if (i11 == 4) {
                                 int i14 = e.b - 1;
-                                dueVar2.getClass();
+                                fueVar2.getClass();
                                 li0Var.e2(i14, 1);
                             }
                         } else if (i11 != 16) {
-                            pfc.i(qs9.l(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
+                            rfc.i(ss9.l(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
                             return;
                         } else {
                             arrayList2.add(new jr3(i9, i9, true));
@@ -181,14 +181,14 @@ public final class mp2 {
                         }
                         i8 = i - 1;
                         arrayList = arrayList3;
-                        dueVar = dueVar2;
+                        fueVar = fueVar2;
                     }
                 } else {
                     li0Var.l1(i5, i7);
                 }
             }
             ArrayList arrayList4 = arrayList;
-            due dueVar3 = dueVar;
+            fue fueVar3 = fueVar;
             if (i6 < i3) {
                 int i15 = i3 - i6;
                 if (z) {
@@ -210,12 +210,12 @@ public final class mp2 {
                         } else if (i19 == 4 || i19 == 8) {
                             li0Var.z(e(i18 >> 5, arrayList2, true).b, i5);
                             if (i19 == 4) {
-                                dueVar3.getClass();
+                                fueVar3.getClass();
                                 li0Var.e2(i5, 1);
                             }
                         } else {
                             if (i19 != 16) {
-                                pfc.i(qs9.l(i17, "unknown flag for pos ", " "), Long.toBinaryString(i19));
+                                rfc.i(ss9.l(i17, "unknown flag for pos ", " "), Long.toBinaryString(i19));
                                 return;
                             }
                             arrayList2.add(new jr3(i17, i5, false));
@@ -231,7 +231,7 @@ public final class mp2 {
                 if (i4 >= 0) {
                     int i21 = i2 + i4;
                     if ((iArr2[i21] & 31) == 2) {
-                        dueVar3.getClass();
+                        fueVar3.getClass();
                         li0Var.e2(i21, 1);
                     }
                 }
@@ -240,13 +240,13 @@ public final class mp2 {
             size--;
             iArr = iArr2;
             arrayList = arrayList4;
-            dueVar = dueVar3;
+            fueVar = fueVar3;
         }
         li0Var.a();
     }
 
-    public final void c(jg9 jg9Var) {
-        b(new ckd(jg9Var));
+    public final void c(lg9 lg9Var) {
+        b(new ekd(lg9Var));
     }
 
     public final void d(int i, int i2, int i3, boolean z) {
@@ -255,7 +255,7 @@ public final class mp2 {
         int i6;
         int[] iArr = (int[]) this.e;
         int[] iArr2 = (int[]) this.f;
-        due dueVar = (due) this.g;
+        fue fueVar = (fue) this.g;
         if (z) {
             i2--;
             i5 = i;
@@ -272,8 +272,8 @@ public final class mp2 {
             int i10 = lr3Var.b + i8;
             if (z) {
                 for (int i11 = i5 - 1; i11 >= i9; i11--) {
-                    if (dueVar.b(i11, i4)) {
-                        i6 = dueVar.a(i11, i4) ? 8 : 4;
+                    if (fueVar.b(i11, i4)) {
+                        i6 = fueVar.a(i11, i4) ? 8 : 4;
                         iArr2[i4] = (i11 << 5) | 16;
                         iArr[i11] = (i4 << 5) | i6;
                         return;
@@ -281,8 +281,8 @@ public final class mp2 {
                 }
             } else {
                 for (int i12 = i2 - 1; i12 >= i10; i12--) {
-                    if (dueVar.b(i4, i12)) {
-                        i6 = dueVar.a(i4, i12) ? 8 : 4;
+                    if (fueVar.b(i4, i12)) {
+                        i6 = fueVar.a(i4, i12) ? 8 : 4;
                         int i13 = i - 1;
                         iArr[i13] = (i12 << 5) | 16;
                         iArr2[i12] = (i13 << 5) | i6;

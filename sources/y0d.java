@@ -4,34 +4,33 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class y0d extends w1d {
-    public final /* synthetic */ k1d m0;
+public final class y0d extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m1d b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y0d(k1d k1dVar, Context context) {
+    public /* synthetic */ y0d(m1d m1dVar, Context context, byte b) {
         super(context);
-        this.m0 = k1dVar;
+        this.a = b;
+        this.b = m1dVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        k1d k1dVar = this.m0;
-        if (k1dVar.r <= 0 || getMeasuredHeight() <= k1dVar.r) {
-            return;
+        byte b = this.a;
+        m1d m1dVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                m1dVar.f0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - bm.M(24.0f)), TLObject.FLAG_30), 0);
+                setMeasuredDimension(size, bm.M(36.0f) + m1dVar.f0.getMeasuredHeight());
+                break;
+            default:
+                m1dVar.e.measure(i, 0);
+                setMeasuredDimension(View.MeasureSpec.getSize(i), m1dVar.e.getMeasuredHeight());
+                break;
         }
-        int paddingRight = getPaddingRight() + getPaddingLeft();
-        int paddingBottom = getPaddingBottom() + getPaddingTop();
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, k1dVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
-    }
-
-    @Override // w1d
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        k1d k1dVar = this.m0;
-        k1dVar.d1(k1dVar.F0);
-        k1dVar.e1(fArr);
     }
 }

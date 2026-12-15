@@ -1,52 +1,23 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class saf {
-    public static String a(String str, Object... objArr) {
-        int indexOf;
-        String sb;
-        String valueOf = String.valueOf(str);
-        int i = 0;
-        for (int i2 = 0; i2 < objArr.length; i2++) {
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
-            } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").log(Level.WARNING, "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = dt8.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
-                }
-            }
-            objArr[i2] = sb;
-        }
-        StringBuilder sb2 = new StringBuilder(valueOf.length() + (objArr.length << 4));
-        int i3 = 0;
-        while (i < objArr.length && (indexOf = valueOf.indexOf("%s", i3)) != -1) {
-            sb2.append((CharSequence) valueOf, i3, indexOf);
-            sb2.append(objArr[i]);
-            i3 = indexOf + 2;
-            i++;
-        }
-        sb2.append((CharSequence) valueOf, i3, valueOf.length());
-        if (i < objArr.length) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
-            }
-            sb2.append(']');
-        }
-        return sb2.toString();
+public final class saf implements iz7 {
+    public static final saf a = new saf();
+    public static final se4 b = new se4("inferenceCommonLogEvent", o40.o(n4c.p(byd.class, new wvd(1))));
+    public static final se4 c = new se4("imageInfo", o40.o(n4c.p(byd.class, new wvd(2))));
+    public static final se4 d = new se4("subjectSegmenterOptions", o40.o(n4c.p(byd.class, new wvd(3))));
+    public static final se4 e = new se4("subjectInfos", o40.o(n4c.p(byd.class, new wvd(4))));
+    public static final se4 f = new se4("qualityScores", o40.o(n4c.p(byd.class, new wvd(5))));
+
+    @Override // m64
+    public final void a(Object obj, Object obj2) {
+        drf drfVar = (drf) obj;
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.a(b, drfVar.a);
+        jz7Var.a(c, drfVar.b);
+        jz7Var.a(d, drfVar.c);
+        jz7Var.a(e, drfVar.d);
+        jz7Var.a(f, drfVar.e);
     }
 }

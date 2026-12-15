@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class kt extends AbstractList implements List {
     public static final Object[] d = new Object[0];
@@ -224,7 +224,7 @@ public final class kt extends AbstractList implements List {
 
     public final void i(int i) {
         if (i < 0) {
-            trb.b("Deque is too big.");
+            vrb.b("Deque is too big.");
             return;
         }
         Object[] objArr = this.b;
@@ -263,7 +263,7 @@ public final class kt extends AbstractList implements List {
         int i2 = this.a;
         if (i2 < m) {
             while (i2 < m) {
-                if (ey5.a(obj, this.b[i2])) {
+                if (gy5.a(obj, this.b[i2])) {
                     i = this.a;
                 } else {
                     i2++;
@@ -278,14 +278,14 @@ public final class kt extends AbstractList implements List {
         while (true) {
             if (i2 >= length) {
                 for (int i3 = 0; i3 < m; i3++) {
-                    if (ey5.a(obj, this.b[i3])) {
+                    if (gy5.a(obj, this.b[i3])) {
                         i2 = i3 + this.b.length;
                         i = this.a;
                     }
                 }
                 return -1;
             }
-            if (ey5.a(obj, this.b[i2])) {
+            if (gy5.a(obj, this.b[i2])) {
                 i = this.a;
                 break;
             }
@@ -330,7 +330,7 @@ public final class kt extends AbstractList implements List {
         if (i2 < m) {
             length = m - 1;
             if (i2 <= length) {
-                while (!ey5.a(obj, this.b[length])) {
+                while (!gy5.a(obj, this.b[length])) {
                     if (length != i2) {
                         length--;
                     }
@@ -349,14 +349,14 @@ public final class kt extends AbstractList implements List {
                     length = objArr.length - 1;
                     int i3 = this.a;
                     if (i3 <= length) {
-                        while (!ey5.a(obj, this.b[length])) {
+                        while (!gy5.a(obj, this.b[length])) {
                             if (length != i3) {
                                 length--;
                             }
                         }
                         i = this.a;
                     }
-                } else if (ey5.a(obj, objArr[m])) {
+                } else if (gy5.a(obj, objArr[m])) {
                     length = m + this.b.length;
                     i = this.a;
                     break;
@@ -531,7 +531,7 @@ public final class kt extends AbstractList implements List {
 
     @Override // java.util.AbstractList
     public final void removeRange(int i, int i2) {
-        c1e.a(i, i2, this.c);
+        e1e.a(i, i2, this.c);
         int i3 = i2 - i;
         if (i3 == 0) {
             return;

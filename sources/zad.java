@@ -1,76 +1,50 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import com.google.android.recaptcha.internal.zzdm;
-import com.google.android.recaptcha.internal.zzsw;
-import com.google.android.recaptcha.internal.zzsx;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zad implements Continuation {
-    public static /* synthetic */ void b() {
-        throw new UnsupportedOperationException();
+public abstract class zad {
+    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
+
+    public static boolean a(v68 v68Var) {
+        String n = v68Var.n(StandardCharsets.UTF_8);
+        return n != null && n.startsWith("WEBVTT");
     }
 
-    public static /* synthetic */ void c(int i, int i2, Throwable th) {
-        throw new zzdm(i, i2, th);
-    }
-
-    public static /* synthetic */ void d(int i, String str) {
-        throw new IllegalStateException(str + i);
-    }
-
-    public static /* synthetic */ void e(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static /* synthetic */ void f(String str) {
-        throw new NullPointerException(str);
-    }
-
-    public static /* synthetic */ void g(Throwable th) {
-        throw new ks2(th);
-    }
-
-    public static /* synthetic */ void h() {
-        throw new zzsw("Protocol message tag had invalid wire type.");
-    }
-
-    public static /* synthetic */ void i(String str) {
-        throw new mje(str);
-    }
-
-    public static /* synthetic */ void j(String str) {
-        throw new zzsx(str);
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        Task forException;
-        String message;
-        task.getClass();
-        ah4 ah4Var = ah4.e;
-        boolean isSuccessful = task.isSuccessful();
-        vi0 vi0Var = zfd.b;
-        if (isSuccessful) {
-            vi0Var.a("Successfully completed the operation", new Object[0]);
-            Task forResult = Tasks.forResult(ah4Var.invoke(task.getResult()));
-            forResult.getClass();
-            return forResult;
+    public static float b(String str) {
+        if (str.endsWith("%")) {
+            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
         }
-        Log.e(vi0Var.b, vi0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
-        Exception exception = task.getException();
-        if (exception == null || (message = exception.getMessage()) == null || inb.f(0, 2, message, "test_number_token is invalid") < 0) {
-            forException = Tasks.forException(new fm4(exception instanceof bp ? ((bp) exception).getStatus().a : 55501, "Failed to fetch the Verification Support Info"));
-        } else {
-            vi0Var.a("Backend rejected the test number token.", new Object[0]);
-            forException = Tasks.forException(new fm4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
+        throw new NumberFormatException("Percentages must end with %");
+    }
+
+    public static long c(String str) {
+        String str2 = smc.a;
+        String[] split = str.split("\\.", 2);
+        long j = 0;
+        for (String str3 : split[0].split(":", -1)) {
+            j = (j * 60) + Long.parseLong(str3);
         }
-        forException.getClass();
-        return forException;
+        long j2 = j * 1000;
+        if (split.length == 2) {
+            String trim = split[1].trim();
+            if (trim.length() != 3) {
+                ji6.j("Expected 3 decimal places, got: ".concat(trim));
+                return 0L;
+            }
+            j2 += Long.parseLong(trim);
+        }
+        return j2 * 1000;
+    }
+
+    public static void d(v68 v68Var) {
+        int i = v68Var.b;
+        if (a(v68Var)) {
+            return;
+        }
+        v68Var.N(i);
+        throw y68.a("Expected WEBVTT. Got " + v68Var.n(StandardCharsets.UTF_8), null);
     }
 }

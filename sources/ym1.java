@@ -8,9 +8,9 @@ import android.graphics.Shader;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ym1 implements smc {
+public final /* synthetic */ class ym1 implements vmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ gw1 b;
 
@@ -19,15 +19,15 @@ public final /* synthetic */ class ym1 implements smc {
         this.b = gw1Var;
     }
 
-    @Override // smc
+    @Override // vmc
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                i55 i55Var = gw1Var.R8;
-                i55Var.c((Bitmap) obj2);
-                em0.d(i55Var, gw1Var.fragmentView);
+                k55 k55Var = gw1Var.R8;
+                k55Var.c((Bitmap) obj2);
+                em0.d(k55Var, gw1Var.fragmentView);
                 gw1Var.S8.d();
                 break;
             case 1:
@@ -40,9 +40,9 @@ public final /* synthetic */ class ym1 implements smc {
                 gw1Var.U8 = bitmapShader;
                 paint.setShader(bitmapShader);
                 gw1Var.W8 = new Matrix();
-                i55 i55Var2 = gw1Var.R8;
-                i55Var2.c((Bitmap) obj2);
-                em0.d(i55Var2, gw1Var.fragmentView);
+                k55 k55Var2 = gw1Var.R8;
+                k55Var2.c((Bitmap) obj2);
+                em0.d(k55Var2, gw1Var.fragmentView);
                 gw1Var.S8.d();
                 break;
             case 2:
@@ -55,7 +55,7 @@ public final /* synthetic */ class ym1 implements smc {
                 }
                 m41 b0 = z ? m41.b0(gw1Var) : m41.Y();
                 if (bool.booleanValue()) {
-                    b0.I(R.raw.contact_check, ii6.M0(2131747765, null), ii6.M0(2131747766, null)).j();
+                    b0.I(R.raw.contact_check, ki6.M0(2131747765, null), ki6.M0(2131747766, null)).j();
                 } else {
                     b0.Z(tL_error).j();
                 }

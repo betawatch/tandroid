@@ -5,11 +5,11 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class te4 {
     public static final /* synthetic */ int c = 0;
-    public final exa a = exa.g();
+    public final gxa a = gxa.g();
     public boolean b;
 
     static {
@@ -21,14 +21,14 @@ public final class te4 {
         a();
     }
 
-    public static void b(jn2 jn2Var, ced cedVar, int i, Object obj) {
-        if (cedVar == ced.d) {
+    public static void b(jn2 jn2Var, eed eedVar, int i, Object obj) {
+        if (eedVar == eed.d) {
             jn2Var.A(i, 3);
             ((p3) obj).b(jn2Var);
             jn2Var.A(i, 4);
         }
-        jn2Var.A(i, cedVar.b);
-        switch (cedVar.ordinal()) {
+        jn2Var.A(i, eedVar.b);
+        switch (eedVar.ordinal()) {
             case 0:
                 jn2Var.t(Double.doubleToRawLongBits(((Double) obj).doubleValue()));
                 break;
@@ -66,7 +66,7 @@ public final class te4 {
                 break;
             case 10:
                 p3 p3Var = (p3) obj;
-                jn2Var.C(((az4) p3Var).a(null));
+                jn2Var.C(((cz4) p3Var).a(null));
                 p3Var.b(jn2Var);
                 break;
             case 11:
@@ -107,60 +107,60 @@ public final class te4 {
         if (this.b) {
             return;
         }
-        exa exaVar = this.a;
-        int size = exaVar.a.size();
+        gxa gxaVar = this.a;
+        int size = gxaVar.a.size();
         for (int i = 0; i < size; i++) {
-            Map.Entry d = exaVar.d(i);
-            if (d.getValue() instanceof az4) {
-                az4 az4Var = (az4) d.getValue();
-                az4Var.getClass();
-                u59 u59Var = u59.c;
-                u59Var.getClass();
-                u59Var.a(az4Var.getClass()).c(az4Var);
-                az4Var.h();
+            Map.Entry d = gxaVar.d(i);
+            if (d.getValue() instanceof cz4) {
+                cz4 cz4Var = (cz4) d.getValue();
+                cz4Var.getClass();
+                w59 w59Var = w59.c;
+                w59Var.getClass();
+                w59Var.a(cz4Var.getClass()).c(cz4Var);
+                cz4Var.h();
             }
         }
-        if (!exaVar.c) {
-            if (exaVar.a.size() > 0) {
-                exaVar.d(0).getKey().getClass();
-                pfc.e();
+        if (!gxaVar.c) {
+            if (gxaVar.a.size() > 0) {
+                gxaVar.d(0).getKey().getClass();
+                rfc.e();
                 return;
             } else {
-                Iterator it = exaVar.e().iterator();
+                Iterator it = gxaVar.e().iterator();
                 if (it.hasNext()) {
                     ((Map.Entry) it.next()).getKey().getClass();
-                    pfc.e();
+                    rfc.e();
                     return;
                 }
             }
         }
-        if (!exaVar.c) {
-            exaVar.b = exaVar.b.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(exaVar.b);
-            exaVar.e = exaVar.e.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(exaVar.e);
-            exaVar.c = true;
+        if (!gxaVar.c) {
+            gxaVar.b = gxaVar.b.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(gxaVar.b);
+            gxaVar.e = gxaVar.e.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(gxaVar.e);
+            gxaVar.c = true;
         }
         this.b = true;
     }
 
     public final Object clone() {
         te4 te4Var = new te4();
-        exa exaVar = this.a;
-        if (exaVar.a.size() > 0) {
-            Map.Entry d = exaVar.d(0);
+        gxa gxaVar = this.a;
+        if (gxaVar.a.size() > 0) {
+            Map.Entry d = gxaVar.d(0);
             if (d.getKey() != null) {
-                pfc.e();
+                rfc.e();
                 return null;
             }
             d.getValue();
             throw null;
         }
-        Iterator it = exaVar.e().iterator();
+        Iterator it = gxaVar.e().iterator();
         if (!it.hasNext()) {
             return te4Var;
         }
         Map.Entry entry = (Map.Entry) it.next();
         if (entry.getKey() != null) {
-            pfc.e();
+            rfc.e();
             return null;
         }
         entry.getValue();

@@ -7,7 +7,7 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ga4 {
     public boolean a;
@@ -24,30 +24,30 @@ public final class ga4 {
     public final void a(yd2 yd2Var) {
         TLRPC.Message message;
         String str;
-        SpannableStringBuilder e = sgb.e(new Object[0], 2131750833, false);
-        bb7 messageObject = yd2Var.getMessageObject();
+        SpannableStringBuilder e = ugb.e(new Object[0], 2131750833, false);
+        db7 messageObject = yd2Var.getMessageObject();
         if (messageObject != null && (message = messageObject.k) != null) {
             TLRPC.MessageMedia messageMedia = message.media;
             if (messageMedia instanceof TLRPC.TL_messageMediaStory) {
-                TLRPC.User X1 = mj7.s1(yd2Var.d6).X1(Long.valueOf(((TLRPC.TL_messageMediaStory) messageMedia).user_id));
+                TLRPC.User X1 = oj7.s1(yd2Var.d6).X1(Long.valueOf(((TLRPC.TL_messageMediaStory) messageMedia).user_id));
                 String str2 = X1 == null ? "DELETED" : X1.first_name;
                 int R0 = (int) ((bm.R1() ? bm.R0() : yd2Var.getParentWidth()) * 0.4f);
-                int ceil = (int) Math.ceil(eyb.R2.measureText(ii6.M0(2131750459, null).concat(" ")));
+                int ceil = (int) Math.ceil(gyb.R2.measureText(ki6.M0(2131750459, null).concat(" ")));
                 if (str2 == null) {
                     str2 = "";
                 }
-                String str3 = (String) TextUtils.ellipsize(str2.replace('\n', ' '), eyb.S2, R0 - ceil, TextUtils.TruncateAt.END);
-                String M0 = ii6.M0(2131750455, null);
+                String str3 = (String) TextUtils.ellipsize(str2.replace('\n', ' '), gyb.S2, R0 - ceil, TextUtils.TruncateAt.END);
+                String M0 = ki6.M0(2131750455, null);
                 int indexOf = M0.indexOf("%1$s");
                 String format = String.format(M0, str3);
                 if (indexOf >= 0) {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(format);
-                    spannableStringBuilder.setSpan(new fic(bm.o()), indexOf, str3.length() + indexOf, 33);
+                    spannableStringBuilder.setSpan(new hic(bm.o()), indexOf, str3.length() + indexOf, 33);
                     str = spannableStringBuilder;
                 } else {
                     str = format;
                 }
-                TextPaint textPaint = eyb.T2;
+                TextPaint textPaint = gyb.T2;
                 int M = bm.M(10.0f) + ((int) (textPaint.measureText(e, 0, e.length()) + 1.0f));
                 Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
                 this.b = new StaticLayout(e, textPaint, M, alignment, 1.0f, 0.0f, false);

@@ -1,41 +1,94 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class r19 implements yt5 {
-    public final /* synthetic */ Runnable[] a;
+public final class r19 extends b49 {
+    public final Drawable R;
+    public final Drawable S;
+    public final xub T;
+    public xub U;
+    public final Paint V;
+    private final Path W;
+    public float a0;
+    public final DecimalFormat b0;
 
-    public r19(Runnable[] runnableArr) {
-        this.a = runnableArr;
+    public r19(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.V = paint;
+        Path path = new Path();
+        this.W = path;
+        this.b0 = new DecimalFormat("#,##0.#########", new DecimalFormatSymbols(Locale.US));
+        this.R = o40.e(context, R.drawable.profile_balance_gram);
+        this.S = o40.e(context, R.drawable.profile_balance_gram_color);
+        this.T = new xub(ki6.M0(2131744715, null).concat(":"), 11.0f, null);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(bm.O(1.16f));
+        path.moveTo(0.0f, -bm.O(3.33f));
+        path.lineTo(bm.O(3.16f), 0.0f);
+        path.lineTo(0.0f, bm.O(3.33f));
+        setBalance(0L);
     }
 
-    @Override // yt5
-    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (imageReceiver.B()) {
-            Runnable[] runnableArr = this.a;
-            if (runnableArr[0] != null) {
-                eb9 y = imageReceiver.y();
-                if (y == null) {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                } else if (y.u()) {
-                    y.B0 = new hl8(runnableArr, (byte) 27);
-                } else {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                }
-            }
+    @Override // b49
+    public final void b(Canvas canvas, float f) {
+        float height = getHeight() / 2.0f;
+        canvas.translate(0.0f, (-bm.M(20.0f)) * this.a0);
+        float f2 = f * 0.85f;
+        this.T.c(0.0f, height, f2, this.F, canvas);
+        canvas.translate(this.T.j() + bm.M(4.0f), 0.0f);
+        Drawable drawable = (this.G || this.H >= 0.8f) ? this.S : this.R;
+        int M = bm.M(13.0f);
+        int i = ((int) height) - (M / 2);
+        drawable.setBounds(0, i, M, i + M);
+        drawable.setAlpha((int) (255.0f * f));
+        drawable.draw(canvas);
+        canvas.translate(bm.M(2.0f) + M, 0.0f);
+        this.U.c(0.0f, height, f, this.F, canvas);
+        canvas.translate(bm.O(4.8f) + this.U.j(), height);
+        int p1 = gyb.p1(f2, this.F);
+        Paint paint = this.V;
+        paint.setColor(p1);
+        canvas.drawPath(this.W, paint);
+    }
+
+    @Override // b49
+    public final float c(float f) {
+        xub xubVar = this.T;
+        xubVar.p = -1.0f;
+        this.U.p = -1.0f;
+        float max = Math.max(0.0f, f - bm.M(43.0f));
+        xubVar.p = Math.max(0.0f, max - this.U.j());
+        this.U.p = Math.max(0.0f, max - xubVar.j());
+        return this.U.j() + xubVar.j() + bm.M(27.0f);
+    }
+
+    public void setBalance(long j) {
+        String format = this.b0.format(new BigDecimal(c.t(j, false)));
+        this.U = new xub(format, 11.0f, bm.o());
+        setContentDescription(ki6.M0(2131744715, null) + ": " + format);
+        invalidate();
+    }
+
+    public void setEjectProgress(float f) {
+        if (this.a0 == f) {
+            return;
         }
-    }
-
-    @Override // yt5
-    public final void q(ImageReceiver imageReceiver) {
-    }
-
-    @Override // yt5
-    public final void x(int i, Drawable drawable) {
+        this.a0 = f;
+        invalidate();
     }
 }

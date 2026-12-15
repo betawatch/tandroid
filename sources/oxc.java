@@ -1,31 +1,35 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class oxc extends AnimatorListenerAdapter {
+public final /* synthetic */ class oxc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qxc b;
+    public final /* synthetic */ txc b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ oxc(qxc qxcVar, byte b) {
+    public /* synthetic */ oxc(txc txcVar, int i, byte b) {
         this.a = b;
-        this.b = qxcVar;
+        this.b = txcVar;
+        this.c = i;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        qxc qxcVar = this.b;
+        int i = this.c;
+        txc txcVar = this.b;
         switch (b) {
             case 0:
-                qxcVar.r = 0;
-                qxcVar.invalidate();
+                bm.f3(new oxc(txcVar, i, (byte) 2));
+                break;
+            case 1:
+                bm.f3(new oxc(txcVar, i, (byte) 3));
+                break;
+            case 2:
+                txcVar.c(i);
                 break;
             default:
-                qxcVar.s = 0;
-                qxcVar.invalidate();
+                txcVar.a(i);
                 break;
         }
     }

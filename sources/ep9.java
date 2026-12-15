@@ -1,33 +1,62 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ep9 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class ep9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ up9 b;
+    public final /* synthetic */ wp9 b;
 
-    public /* synthetic */ ep9(up9 up9Var, byte b) {
+    public /* synthetic */ ep9(wp9 wp9Var, byte b) {
         this.a = b;
-        this.b = up9Var;
+        this.b = wp9Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        up9 up9Var = this.b;
+        wp9 wp9Var = this.b;
         switch (b) {
             case 0:
-                up9Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                up9Var.B0();
-                up9Var.Q.setTranslationX(bm.X1(up9Var.J, up9Var.H[0] - up9Var.I[0], 0));
-                up9Var.Q.setTranslationY(bm.X1(up9Var.J, up9Var.H[1] - up9Var.I[1], 0));
-                up9Var.P.invalidate();
+                wp9Var.H0();
+                break;
+            case 1:
+                if (wp9Var.L0 != 0) {
+                    wp9Var.b0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 2:
+                if (wp9Var.L0 != 1) {
+                    wp9Var.i0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 3:
+                if (wp9Var.L0 != 2) {
+                    wp9Var.w0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 4:
+                wp9Var.o0();
+                break;
+            case 5:
+                wp9Var.x0(2147483646, 0, true);
+                ed7 ed7Var = wp9Var.P0;
+                if (ed7Var != null) {
+                    ed7Var.f(false);
+                    wp9Var.P0 = null;
+                    break;
+                }
                 break;
             default:
-                up9Var.R0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                up9Var.d0();
+                wp9Var.x0(0, 0, false);
+                ed7 ed7Var2 = wp9Var.P0;
+                if (ed7Var2 != null) {
+                    ed7Var2.f(true);
+                    wp9Var.P0 = null;
+                    break;
+                }
                 break;
         }
     }

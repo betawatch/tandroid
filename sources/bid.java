@@ -1,20 +1,20 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class bid extends bub {
-    public final /* synthetic */ aub d;
+public final class bid {
+    public final te6 a;
+    public final yb4[] b;
+    public final boolean c;
+    public final short d;
+    public final /* synthetic */ ii9 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bid(aub aubVar, yb4[] yb4VarArr, boolean z, int i) {
-        super(yb4VarArr, z, i);
-        this.d = aubVar;
-    }
-
-    @Override // bub
-    public final void c(z55 z55Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(z55Var, taskCompletionSource);
+    /* JADX WARN: Multi-variable type inference failed */
+    public bid(ii9 ii9Var, te6 te6Var, yb4[] yb4VarArr, boolean z, int i) {
+        this.e = ii9Var;
+        this.a = te6Var;
+        this.b = yb4VarArr;
+        this.c = z;
+        this.d = i;
     }
 }

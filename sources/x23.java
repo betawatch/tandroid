@@ -4,17 +4,17 @@ import android.util.Log;
 import java.lang.Thread;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class x23 implements Thread.UncaughtExceptionHandler {
-    public final ckd a;
+    public final ekd a;
     public final ud1 b;
     public final Thread.UncaughtExceptionHandler c;
     public final q13 d;
     public final AtomicBoolean e = new AtomicBoolean(false);
 
-    public x23(ckd ckdVar, ud1 ud1Var, Thread.UncaughtExceptionHandler uncaughtExceptionHandler, q13 q13Var) {
-        this.a = ckdVar;
+    public x23(ekd ekdVar, ud1 ud1Var, Thread.UncaughtExceptionHandler uncaughtExceptionHandler, q13 q13Var) {
+        this.a = ekdVar;
         this.b = ud1Var;
         this.c = uncaughtExceptionHandler;
         this.d = q13Var;
@@ -51,14 +51,14 @@ public final class x23 implements Thread.UncaughtExceptionHandler {
                     Log.d("FirebaseCrashlytics", "Uncaught exception will not be recorded by Crashlytics.", null);
                 }
             } catch (Exception e) {
-                wle wleVar = wle.b;
-                if (wleVar.g(6)) {
+                yle yleVar = yle.b;
+                if (yleVar.g(6)) {
                     Log.e("FirebaseCrashlytics", "An error occurred in the uncaught exception handler", e);
                 }
                 if (uncaughtExceptionHandler != null) {
-                    wleVar.h("Completed exception processing. Invoking default exception handler.");
+                    yleVar.h("Completed exception processing. Invoking default exception handler.");
                 } else {
-                    wleVar.h("Completed exception processing, but no default exception handler.");
+                    yleVar.h("Completed exception processing, but no default exception handler.");
                 }
             }
         } finally {

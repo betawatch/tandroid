@@ -1,54 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class mhe extends f3f {
-    private static final mhe zzf;
-    private static volatile vbf zzg;
+public final class mhe extends h3f {
+    private static final mhe zzi;
+    private static volatile xbf zzj;
     private int zzc;
-    private long zzd;
+    private int zzd;
     private long zze;
+    private long zzf;
+    private long zzg;
+    private long zzh;
 
     static {
         mhe mheVar = new mhe();
-        zzf = mheVar;
-        f3f.g(mhe.class, mheVar);
+        zzi = mheVar;
+        h3f.g(mhe.class, mheVar);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, vbf] */
-    @Override // f3f
+    public static lhe j() {
+        return (lhe) ((d3f) zzi.d(5));
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, xbf] */
+    @Override // h3f
     public final Object d(int i) {
-        vbf vbfVar;
-        switch (eie.a[i - 1]) {
+        xbf xbfVar;
+        switch (gie.a[i - 1]) {
             case 1:
                 return new mhe();
             case 2:
-                return new sge(zzf);
+                return new lhe(zzi);
             case 3:
-                return new kcf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဂ\u0001", new Object[]{"zzc", "zzd", "zze"});
+                return new mcf(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဂ\u0004\u0005ဂ\u0003", new Object[]{"zzc", "zzd", wie.g, "zze", "zzf", "zzh", "zzg"});
             case 4:
-                return zzf;
+                return zzi;
             case 5:
-                vbf vbfVar2 = zzg;
-                if (vbfVar2 != null) {
-                    return vbfVar2;
+                xbf xbfVar2 = zzj;
+                if (xbfVar2 != null) {
+                    return xbfVar2;
                 }
                 synchronized (mhe.class) {
-                    vbf vbfVar3 = zzg;
-                    vbfVar = vbfVar3;
-                    if (vbfVar3 == null) {
-                        ?? a3fVar = new a3f();
-                        zzg = a3fVar;
-                        vbfVar = a3fVar;
+                    xbf xbfVar3 = zzj;
+                    xbfVar = xbfVar3;
+                    if (xbfVar3 == null) {
+                        ?? c3fVar = new c3f();
+                        zzj = c3fVar;
+                        xbfVar = c3fVar;
                     }
                 }
-                return vbfVar;
+                return xbfVar;
             case 6:
                 return (byte) 1;
             default:
-                zad.b();
+                bbd.b();
             case 7:
                 return null;
         }
+    }
+
+    public final void k(long j) {
+        this.zzc |= 2;
+        this.zze = j;
+    }
+
+    public final void l(long j) {
+        this.zzc |= 4;
+        this.zzf = j;
+    }
+
+    public final void m(long j) {
+        this.zzc |= 8;
+        this.zzg = j;
+    }
+
+    public final void n(long j) {
+        this.zzc |= 16;
+        this.zzh = j;
     }
 }

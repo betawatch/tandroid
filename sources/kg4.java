@@ -6,7 +6,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class kg4 {
     public final String a;
@@ -20,14 +20,14 @@ public final class kg4 {
         String encodedPath = uri.getEncodedPath();
         int indexOf = encodedPath.indexOf(47, 1);
         if (indexOf == -1) {
-            hi6.i(uri, "Unable to find path from root: ");
+            ji6.i(uri, "Unable to find path from root: ");
             return null;
         }
         String decode = Uri.decode(encodedPath.substring(1, indexOf));
         String decode2 = Uri.decode(encodedPath.substring(indexOf + 1));
         File file = (File) this.b.get(decode);
         if (file == null) {
-            hi6.i(uri, "Unable to find configured root for ");
+            ji6.i(uri, "Unable to find configured root for ");
             return null;
         }
         File file2 = new File(file, decode2);
@@ -38,7 +38,7 @@ public final class kg4 {
             }
             throw new SecurityException("Resolved path jumped beyond configured root");
         } catch (IOException unused) {
-            hi6.i(file2, "Failed to resolve canonical path for ");
+            ji6.i(file2, "Failed to resolve canonical path for ");
             return null;
         }
     }

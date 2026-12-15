@@ -2,18 +2,18 @@
 
 import java.util.concurrent.ThreadPoolExecutor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class k04 extends hve {
-    public final /* synthetic */ hve a;
+public final class k04 extends jve {
+    public final /* synthetic */ jve a;
     public final /* synthetic */ ThreadPoolExecutor b;
 
-    public k04(hve hveVar, ThreadPoolExecutor threadPoolExecutor) {
-        this.a = hveVar;
+    public k04(jve jveVar, ThreadPoolExecutor threadPoolExecutor) {
+        this.a = jveVar;
         this.b = threadPoolExecutor;
     }
 
-    @Override // hve
+    @Override // jve
     public final void a(Throwable th) {
         ThreadPoolExecutor threadPoolExecutor = this.b;
         try {
@@ -23,11 +23,11 @@ public final class k04 extends hve {
         }
     }
 
-    @Override // hve
-    public final void b(q9d q9dVar) {
+    @Override // jve
+    public final void b(s9d s9dVar) {
         ThreadPoolExecutor threadPoolExecutor = this.b;
         try {
-            this.a.b(q9dVar);
+            this.a.b(s9dVar);
         } finally {
             threadPoolExecutor.shutdown();
         }

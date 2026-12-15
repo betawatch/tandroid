@@ -1,30 +1,34 @@
 // default package
 
-import android.media.AudioManager;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lwc implements Runnable {
+public final /* synthetic */ class lwc implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ AudioManager b;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ cm7 c;
 
-    public /* synthetic */ lwc(AudioManager audioManager, byte b) {
+    public /* synthetic */ lwc(VoIPService voIPService, cm7 cm7Var, byte b) {
         this.a = b;
-        this.b = audioManager;
+        this.b = voIPService;
+        this.c = cm7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        AudioManager audioManager = this.b;
+        cm7 cm7Var = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                VoIPService.lambda$onDestroy$95(audioManager);
+                voIPService.lambda$startOutgoingCall$11(cm7Var, tLObject, tL_error);
                 break;
             default:
-                VoipAudioManager.lambda$stopBluetooth$2(audioManager);
+                voIPService.lambda$acceptIncomingCall$100(cm7Var, tLObject, tL_error);
                 break;
         }
     }

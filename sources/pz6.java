@@ -1,24 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class pz6 {
-    public final byte a;
-    public final int b;
-    public final is4 c;
-    public final int d;
-    public final Object e;
-    public final long f;
-    public final long g;
+    public static final String a;
+    public static final String b;
+    public static final String c;
+    public static final String d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pz6(int i, int i2, is4 is4Var, int i3, Object obj, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = is4Var;
-        this.d = i3;
-        this.e = obj;
-        this.f = j;
-        this.g = j2;
+    static {
+        String str = smc.a;
+        a = "0";
+        b = "1";
+        c = "2";
+        d = "3";
+    }
+
+    public static pz6 a(Bundle bundle) {
+        Bundle o = smc.o(bundle.getBundle(a));
+        bundle.getBoolean(b, false);
+        bundle.getBoolean(c, false);
+        bundle.getBoolean(d, false);
+        if (o == null) {
+            o = Bundle.EMPTY;
+        }
+        pz6 pz6Var = new pz6();
+        new Bundle(o);
+        return pz6Var;
     }
 }

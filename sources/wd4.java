@@ -12,16 +12,16 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class wd4 extends FrameLayout implements xxb {
+public abstract class wd4 extends FrameLayout implements zxb {
     public int E;
-    public final ayb a;
+    public final cyb a;
     public int b;
-    public final it7 c;
+    public final kt7 c;
     public final FrameLayout d;
     public final ok2 e;
-    public final ki7 f;
+    public final mi7 f;
     public final int h;
     public float n;
     public float r;
@@ -30,24 +30,24 @@ public abstract class wd4 extends FrameLayout implements xxb {
     public boolean x;
     public boolean y;
 
-    public wd4(Context context, it7 it7Var, ayb aybVar, ki7 ki7Var) {
+    public wd4(Context context, kt7 kt7Var, cyb cybVar, mi7 mi7Var) {
         super(context);
         int i;
         this.E = -1;
-        this.c = it7Var;
-        this.f = ki7Var;
+        this.c = kt7Var;
+        this.f = mi7Var;
         this.h = ViewConfiguration.get(context).getScaledTouchSlop();
-        addView(it7Var, j3f.c(-1.0f, -1));
+        addView(kt7Var, l3f.c(-1.0f, -1));
         FrameLayout frameLayout = new FrameLayout(context);
         this.d = frameLayout;
         int M = bm.M(20.0f);
-        int i2 = eyb.X5;
-        ShapeDrawable Y = eyb.Y(M, eyb.u0(i2, aybVar));
-        czb M2 = gzb.M(i2);
+        int i2 = gyb.X5;
+        ShapeDrawable Y = gyb.Y(M, gyb.u0(i2, cybVar));
+        ezb M2 = izb.M(i2);
         frameLayout.setBackground(Y);
-        gzb.j(frameLayout, Y, M2, null, aybVar);
+        izb.j(frameLayout, Y, M2, null, cybVar);
         frameLayout.setElevation(bm.M(4.0f));
-        addView(frameLayout, j3f.e(40, 40, 49));
+        addView(frameLayout, l3f.e(40, 40, 49));
         ok2 ok2Var = new ok2(context);
         this.e = ok2Var;
         float f = ok2Var.c.getDisplayMetrics().density;
@@ -64,8 +64,8 @@ public abstract class wd4 extends FrameLayout implements xxb {
         mk2Var.h = M3;
         mk2Var.b.setStrokeWidth(M3);
         ok2Var.invalidateSelf();
-        this.a = aybVar;
-        int u0 = eyb.u0(eyb.xi, aybVar);
+        this.a = cybVar;
+        int u0 = gyb.u0(gyb.xi, cybVar);
         this.b = u0;
         mk2Var.i = new int[]{u0};
         mk2Var.a(0);
@@ -73,18 +73,18 @@ public abstract class wd4 extends FrameLayout implements xxb {
         ok2Var.invalidateSelf();
         ImageView imageView = new ImageView(context);
         imageView.setImageDrawable(ok2Var);
-        frameLayout.addView(imageView, j3f.e(32, 32, 17));
+        frameLayout.addView(imageView, l3f.e(32, 32, 17));
         frameLayout.setImportantForAccessibility(2);
-        String M0 = ii6.M0(2131745982, null);
-        v64 v64Var = new v64((ct7) this, ki7Var, (byte) 1);
-        ArrayList f3 = trc.f(it7Var);
+        String M0 = ki6.M0(2131745982, null);
+        v64 v64Var = new v64((et7) this, mi7Var, (byte) 1);
+        ArrayList f3 = vrc.f(kt7Var);
         int i3 = 0;
         while (true) {
             if (i3 >= f3.size()) {
                 int i4 = -1;
                 int i5 = 0;
                 while (true) {
-                    int[] iArr = trc.d;
+                    int[] iArr = vrc.d;
                     if (i5 >= 32 || i4 != -1) {
                         break;
                     }
@@ -109,11 +109,11 @@ public abstract class wd4 extends FrameLayout implements xxb {
         }
         if (i != -1) {
             s4 s4Var = new s4(null, i, M0, v64Var, null);
-            View.AccessibilityDelegate e = trc.e(it7Var);
+            View.AccessibilityDelegate e = vrc.e(kt7Var);
             r4 r4Var = e != null ? e instanceof q4 ? ((q4) e).a : new r4(e) : null;
-            trc.l(it7Var, r4Var == null ? new r4() : r4Var);
+            vrc.l(kt7Var, r4Var == null ? new r4() : r4Var);
             int a = s4Var.a();
-            ArrayList f4 = trc.f(it7Var);
+            ArrayList f4 = vrc.f(kt7Var);
             int i8 = 0;
             while (true) {
                 if (i8 >= f4.size()) {
@@ -125,8 +125,8 @@ public abstract class wd4 extends FrameLayout implements xxb {
                 }
                 i8++;
             }
-            trc.f(it7Var).add(s4Var);
-            trc.h(0, it7Var);
+            vrc.f(kt7Var).add(s4Var);
+            vrc.h(0, kt7Var);
         }
         b();
     }
@@ -190,7 +190,7 @@ public abstract class wd4 extends FrameLayout implements xxb {
     */
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         int actionMasked = motionEvent.getActionMasked();
-        it7 it7Var = this.c;
+        kt7 kt7Var = this.c;
         if (actionMasked != 0) {
             if (actionMasked != 1) {
                 if (actionMasked == 2) {
@@ -202,7 +202,7 @@ public abstract class wd4 extends FrameLayout implements xxb {
                         float f = this.h;
                         if ((abs > f && Math.abs(x) > Math.abs(y)) || y < (-r6)) {
                             this.w = false;
-                        } else if (y > f && y > Math.abs(x) && !it7Var.canScrollVertically(-1)) {
+                        } else if (y > f && y > Math.abs(x) && !kt7Var.canScrollVertically(-1)) {
                             this.x = true;
                             getParent().requestDisallowInterceptTouchEvent(true);
                             return true;
@@ -216,7 +216,7 @@ public abstract class wd4 extends FrameLayout implements xxb {
             this.E = motionEvent.getPointerId(0);
             this.n = motionEvent.getX();
             this.r = motionEvent.getY();
-            this.w = (this.y || it7Var.canScrollVertically(-1)) ? false : true;
+            this.w = (this.y || kt7Var.canScrollVertically(-1)) ? false : true;
             this.x = false;
         }
         return this.x;
@@ -250,9 +250,9 @@ public abstract class wd4 extends FrameLayout implements xxb {
         frameLayout.setVisibility(0);
         frameLayout.setAlpha(Math.min(1.0f, this.s / bm.M(48.0f)));
         frameLayout.setTranslationY((this.s - bm.M(40.0f)) / 2.0f);
-        it7 it7Var = this.c;
-        it7Var.animate().cancel();
-        it7Var.setTranslationY(this.s);
+        kt7 kt7Var = this.c;
+        kt7Var.animate().cancel();
+        kt7Var.setTranslationY(this.s);
         float max = (Math.max(Math.min(1.0f, this.s / bm.M(72.0f)) - 0.4f, 0.0f) * 5.0f) / 3.0f;
         ok2 ok2Var = this.e;
         mk2 mk2Var = ok2Var.a;
@@ -288,10 +288,10 @@ public abstract class wd4 extends FrameLayout implements xxb {
         this.y = z;
         FrameLayout frameLayout = this.d;
         frameLayout.animate().cancel();
-        it7 it7Var = this.c;
-        it7Var.animate().cancel();
+        kt7 kt7Var = this.c;
+        kt7Var.animate().cancel();
         if (!z) {
-            it7Var.animate().translationY(0.0f).setDuration(180L).start();
+            kt7Var.animate().translationY(0.0f).setDuration(180L).start();
             frameLayout.animate().translationY(-bm.M(20.0f)).alpha(0.0f).setDuration(180L).withEndAction(new wy3((Object) this, (byte) 16)).start();
             return;
         }
@@ -300,15 +300,15 @@ public abstract class wd4 extends FrameLayout implements xxb {
             this.e.start();
         }
         frameLayout.animate().translationY(bm.M(16.0f)).alpha(1.0f).setDuration(180L).start();
-        it7Var.animate().translationY(bm.M(72.0f)).setDuration(180L).start();
+        kt7Var.animate().translationY(bm.M(72.0f)).setDuration(180L).start();
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         ok2 ok2Var = this.e;
         if (ok2Var != null) {
             try {
-                int u0 = eyb.u0(eyb.xi, this.a);
+                int u0 = gyb.u0(gyb.xi, this.a);
                 if (u0 != this.b) {
                     this.b = u0;
                     int[] iArr = {u0};
@@ -324,7 +324,7 @@ public abstract class wd4 extends FrameLayout implements xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

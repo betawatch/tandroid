@@ -4,9 +4,9 @@ import android.os.Bundle;
 import org.webrtc.MediaStreamTrack;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j94 implements se6, ez4, ew2, NativeLifecycleLock.NativePointerCallable, qw4 {
+public final /* synthetic */ class j94 implements ue6, gz4, ew2, NativeLifecycleLock.NativePointerCallable, sw4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class j94 implements se6, ez4, ew2, NativeLifecycle
         this.b = z;
     }
 
-    @Override // qw4
+    @Override // sw4
     public final e41 a(m41 m41Var) {
         return m41Var.k(this.b);
     }
@@ -24,16 +24,16 @@ public final /* synthetic */ class j94 implements se6, ez4, ew2, NativeLifecycle
     public final void accept(Object obj) {
         byte b = this.a;
         boolean z = this.b;
-        jp8 jp8Var = (jp8) obj;
+        lp8 lp8Var = (lp8) obj;
         switch (b) {
             case 3:
-                jp8Var.V(z);
+                lp8Var.V(z);
                 break;
             case 4:
-                jp8Var.o0(z);
+                lp8Var.o0(z);
                 break;
             default:
-                jp8Var.v(z);
+                lp8Var.v(z);
                 break;
         }
     }
@@ -45,26 +45,26 @@ public final /* synthetic */ class j94 implements se6, ez4, ew2, NativeLifecycle
         return lambda$setEnabled$3;
     }
 
-    @Override // se6
+    @Override // ue6
     public final void invoke(Object obj) {
         byte b = this.a;
         boolean z = this.b;
-        wo8 wo8Var = (wo8) obj;
+        yo8 yo8Var = (yo8) obj;
         switch (b) {
             case 0:
-                wo8Var.v(z);
+                yo8Var.v(z);
                 break;
             default:
-                wo8Var.j(z);
+                yo8Var.j(z);
                 break;
         }
     }
 
-    @Override // ez4
+    @Override // gz4
     public final Object n(Object obj) {
         Bundle j = zu2.j("afterSignup", this.b);
-        zp6 zp6Var = new zp6();
-        zp6Var.u0(j);
-        return zp6Var;
+        bq6 bq6Var = new bq6();
+        bq6Var.u0(j);
+        return bq6Var;
     }
 }

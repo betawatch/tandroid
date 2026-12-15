@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-final class zzli extends dqb implements hw4 {
+final class zzli extends fqb implements jw4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzly zzc;
@@ -22,9 +22,9 @@ final class zzli extends dqb implements hw4 {
         return new zzli(this.zzc, this.zzd, qz2Var);
     }
 
-    @Override // hw4
+    @Override // jw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzli) create((zzgr) obj, (qz2) obj2)).invokeSuspend(ojc.a);
+        return ((zzli) create((zzgr) obj, (qz2) obj2)).invokeSuspend(qjc.a);
     }
 
     @Override // yg0
@@ -33,9 +33,9 @@ final class zzli extends dqb implements hw4 {
         try {
             if (this.zzb != 0) {
                 zza = (String) this.zza;
-                c9f.b(obj);
+                e9f.b(obj);
             } else {
-                c9f.b(obj);
+                e9f.b(obj);
                 zzly zzlyVar = this.zzc;
                 zza = zzly.zzm(zzlyVar).zza();
                 this.zza = zza;
@@ -47,7 +47,7 @@ final class zzli extends dqb implements hw4 {
                 }
             }
             ((WebView) obj).loadDataWithBaseURL(zza, this.zzd, "text/html", "utf-8", null);
-            return ojc.a;
+            return qjc.a;
         } catch (Exception e) {
             zzcg zzcgVar = new zzcg(zzce.zzb, zzcd.zzU, e.getMessage(), null, 8, null);
             ((gs2) this.zzc.zzz()).P(zzcgVar);

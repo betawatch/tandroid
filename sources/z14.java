@@ -6,9 +6,9 @@ import android.text.method.TransformationMethod;
 import android.util.SparseArray;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class z14 extends lve {
+public final class z14 extends nve {
     public final TextView a;
     public final p04 b;
     public boolean c = true;
@@ -18,7 +18,7 @@ public final class z14 extends lve {
         this.b = new p04(textView);
     }
 
-    @Override // lve
+    @Override // nve
     public final InputFilter[] a(InputFilter[] inputFilterArr) {
         if (!this.c) {
             SparseArray sparseArray = new SparseArray(1);
@@ -59,14 +59,14 @@ public final class z14 extends lve {
         }
     }
 
-    @Override // lve
+    @Override // nve
     public final void b(boolean z) {
         if (z) {
             d();
         }
     }
 
-    @Override // lve
+    @Override // nve
     public final void c(boolean z) {
         this.c = z;
         d();

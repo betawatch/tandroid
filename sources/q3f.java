@@ -1,80 +1,224 @@
 // default package
 
-import java.util.List;
+import java.nio.charset.Charset;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.RandomAccess;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class q3f {
-    public static void a(mob mobVar, int i, ew2 ew2Var) {
-        long d = mobVar.d(i);
-        List g = mobVar.g(d);
-        if (g.isEmpty()) {
+public final class q3f extends iue implements sbf, RandomAccess {
+    public static final q3f d;
+    public int[] b;
+    public int c;
+
+    static {
+        q3f q3fVar = new q3f(new int[0], 0);
+        d = q3fVar;
+        q3fVar.a = false;
+    }
+
+    public q3f(int[] iArr, int i) {
+        this.b = iArr;
+        this.c = i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ void add(int i, Object obj) {
+        int i2;
+        int intValue = ((Integer) obj).intValue();
+        h();
+        if (i < 0 || i > (i2 = this.c)) {
+            wu3.g(k(i));
             return;
         }
-        if (i == mobVar.h() - 1) {
-            trb.a();
-            return;
+        int[] iArr = this.b;
+        if (i2 < iArr.length) {
+            System.arraycopy(iArr, i, iArr, i + 1, i2 - i);
+        } else {
+            int[] iArr2 = new int[g37.y(i2, 3, 2, 1)];
+            System.arraycopy(iArr, 0, iArr2, 0, i);
+            System.arraycopy(this.b, i, iArr2, i + 1, this.c - i);
+            this.b = iArr2;
         }
-        long d2 = mobVar.d(i + 1) - mobVar.d(i);
-        if (d2 > 0) {
-            ew2Var.accept(new k73(d, d2, g));
+        this.b[i] = intValue;
+        this.c++;
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // iue, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        h();
+        Charset charset = a4f.a;
+        collection.getClass();
+        if (!(collection instanceof q3f)) {
+            return super.addAll(collection);
+        }
+        q3f q3fVar = (q3f) collection;
+        int i = q3fVar.c;
+        if (i == 0) {
+            return false;
+        }
+        int i2 = this.c;
+        if (ConnectionsManager.DEFAULT_DATACENTER_ID - i2 < i) {
+            throw new OutOfMemoryError();
+        }
+        int i3 = i2 + i;
+        int[] iArr = this.b;
+        if (i3 > iArr.length) {
+            iArr = Arrays.copyOf(iArr, i3);
+            this.b = iArr;
+        }
+        System.arraycopy(q3fVar.b, 0, iArr, this.c, q3fVar.c);
+        this.c = i3;
+        ((AbstractList) this).modCount++;
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) != -1;
+    }
+
+    @Override // iue, java.util.AbstractList, java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof q3f)) {
+            return super.equals(obj);
+        }
+        q3f q3fVar = (q3f) obj;
+        if (this.c != q3fVar.c) {
+            return false;
+        }
+        int[] iArr = q3fVar.b;
+        for (int i = 0; i < this.c; i++) {
+            if (this.b[i] != iArr[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        j(i);
+        return Integer.valueOf(this.b[i]);
+    }
+
+    @Override // iue, java.util.AbstractList, java.util.Collection, java.util.List
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.c; i2++) {
+            i = (i * 31) + this.b[i2];
+        }
+        return i;
+    }
+
+    public final void i(int i) {
+        h();
+        int i2 = this.c;
+        int[] iArr = this.b;
+        if (i2 == iArr.length) {
+            int[] iArr2 = new int[g37.y(i2, 3, 2, 1)];
+            System.arraycopy(iArr, 0, iArr2, 0, i2);
+            this.b = iArr2;
+            iArr = iArr2;
+        }
+        int i3 = this.c;
+        this.c = i3 + 1;
+        iArr[i3] = i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int indexOf(Object obj) {
+        if (!(obj instanceof Integer)) {
+            return -1;
+        }
+        int intValue = ((Integer) obj).intValue();
+        int i = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (this.b[i2] == intValue) {
+                return i2;
+            }
+        }
+        return -1;
+    }
+
+    public final void j(int i) {
+        if (i < 0 || i >= this.c) {
+            wu3.g(k(i));
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0059 A[LOOP:0: B:14:0x0053->B:16:0x0059, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0063  */
-    /* JADX WARN: Removed duplicated region for block: B:31:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(mob mobVar, vob vobVar, ew2 ew2Var) {
-        int b;
-        boolean z;
-        int i;
-        long j = vobVar.a;
-        if (j == -9223372036854775807L) {
-            b = 0;
-        } else {
-            b = mobVar.b(j);
-            if (b == -1) {
-                b = mobVar.h();
-            }
-            if (b > 0 && mobVar.d(b - 1) == j) {
-                b--;
-            }
+    public final String k(int i) {
+        int i2 = this.c;
+        StringBuilder sb = new StringBuilder(35);
+        sb.append("Index:");
+        sb.append(i);
+        sb.append(", Size:");
+        sb.append(i2);
+        return sb.toString();
+    }
+
+    @Override // iue, java.util.AbstractList, java.util.List
+    public final /* synthetic */ Object remove(int i) {
+        h();
+        j(i);
+        int[] iArr = this.b;
+        int i2 = iArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(iArr, i + 1, iArr, i, (r2 - i) - 1);
         }
-        if (j != -9223372036854775807L && b < mobVar.h()) {
-            List g = mobVar.g(j);
-            long d = mobVar.d(b);
-            if (!g.isEmpty()) {
-                long j2 = vobVar.a;
-                if (j2 < d) {
-                    ew2Var.accept(new k73(j2, d - j2, g));
-                    z = true;
-                    for (i = b; i < mobVar.h(); i++) {
-                        a(mobVar, i, ew2Var);
-                    }
-                    if (vobVar.b) {
-                        return;
-                    }
-                    if (z) {
-                        b--;
-                    }
-                    for (int i2 = 0; i2 < b; i2++) {
-                        a(mobVar, i2, ew2Var);
-                    }
-                    if (z) {
-                        ew2Var.accept(new k73(mobVar.d(b), j - mobVar.d(b), mobVar.g(j)));
-                        return;
-                    }
-                    return;
-                }
-            }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return Integer.valueOf(i2);
+    }
+
+    @Override // java.util.AbstractList
+    public final void removeRange(int i, int i2) {
+        h();
+        if (i2 < i) {
+            wu3.g("toIndex < fromIndex");
+            return;
         }
-        z = false;
-        while (i < mobVar.h()) {
+        int[] iArr = this.b;
+        System.arraycopy(iArr, i2, iArr, i, this.c - i2);
+        this.c -= i2 - i;
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ Object set(int i, Object obj) {
+        int intValue = ((Integer) obj).intValue();
+        h();
+        j(i);
+        int[] iArr = this.b;
+        int i2 = iArr[i];
+        iArr[i] = intValue;
+        return Integer.valueOf(i2);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c;
+    }
+
+    @Override // e5f
+    public final /* synthetic */ e5f zza(int i) {
+        if (i >= this.c) {
+            return new q3f(Arrays.copyOf(this.b, i), this.c);
         }
-        if (vobVar.b) {
-        }
+        ld8.h();
+        return null;
+    }
+
+    @Override // iue, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final /* synthetic */ boolean add(Object obj) {
+        i(((Integer) obj).intValue());
+        return true;
     }
 }

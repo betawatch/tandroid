@@ -5,9 +5,9 @@ import android.text.TextUtils;
 import android.widget.TextView;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class ud4 extends TextView implements xxb {
+public final class ud4 extends TextView implements zxb {
     public final boolean a;
     public final /* synthetic */ vd4 b;
 
@@ -24,7 +24,7 @@ public final class ud4 extends TextView implements xxb {
         setEllipsize(TextUtils.TruncateAt.END);
         setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
         setMinWidth(bm.M(72.0f));
-        t9f.b(this, 0.04f, 1.2f);
+        v9f.b(this, 0.04f, 1.2f);
         updateColors();
     }
 
@@ -34,15 +34,15 @@ public final class ud4 extends TextView implements xxb {
         updateColors();
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         float f;
-        ayb aybVar = this.b.a;
+        cyb cybVar = this.b.a;
         boolean z = this.a;
-        int u0 = eyb.u0(z ? eyb.xi : eyb.h6, aybVar);
-        int u02 = eyb.u0(z ? eyb.Bi : eyb.h6, aybVar);
-        setTextColor(isEnabled() ? u02 : eyb.p1(0.6f, u02));
-        setBackground(eyb.Y(bm.M(15.0f), z ? u0 : eyb.p1(0.1f, u0)));
+        int u0 = gyb.u0(z ? gyb.xi : gyb.h6, cybVar);
+        int u02 = gyb.u0(z ? gyb.Bi : gyb.h6, cybVar);
+        setTextColor(isEnabled() ? u02 : gyb.p1(0.6f, u02));
+        setBackground(gyb.Y(bm.M(15.0f), z ? u0 : gyb.p1(0.1f, u0)));
         int M = bm.M(15.0f);
         if (z) {
             f = 0.18f;
@@ -50,12 +50,12 @@ public final class ud4 extends TextView implements xxb {
         } else {
             f = 0.25f;
         }
-        int p1 = eyb.p1(f, u0);
-        setForeground(eyb.g0(M, M, M, M, 0, p1, p1));
+        int p1 = gyb.p1(f, u0);
+        setForeground(gyb.g0(M, M, M, M, 0, p1, p1));
         invalidate();
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

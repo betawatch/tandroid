@@ -1,45 +1,28 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class fz5 implements mc6 {
-    public final /* synthetic */ gz5 a;
+public final class fz5 extends cc6 {
+    public final /* synthetic */ jz5 N;
 
-    public fz5(gz5 gz5Var) {
-        this.a = gz5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fz5(jz5 jz5Var, Context context, e eVar, vy0 vy0Var, boolean z) {
+        super(context, eVar, vy0Var, false, z);
+        this.N = jz5Var;
     }
 
-    @Override // mc6
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        int i;
-        yg1 yg1Var = this.a.a.c.Z1;
-        if (yg1Var != null) {
-            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
-            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
-            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
-            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
-            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
-            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
-            ih1 ih1Var = yg1Var.a;
-            tL_channelAdminLogEvent.user_id = glc.h(ih1Var.getAccountInstance().a).n;
-            i = ((e) ih1Var).currentAccount;
-            if (new bb7(i, tL_channelAdminLogEvent, ih1Var.p0, ih1Var.o0, ih1Var.f, ih1Var.U, true).U != bc2.y) {
-                ih1Var.P0();
-                ih1Var.F.f();
-                ih1Var.Z0();
-            }
-        }
-    }
-
-    @Override // mc6
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override // mc6
-    public final void c(TLObject tLObject) {
+    @Override // cc6
+    public final void f(SpannableStringBuilder spannableStringBuilder) {
+        oz5 oz5Var = this.N.c;
+        my0 my0Var = oz5Var.c;
+        int i = oz5.d2;
+        e41 Q = new m41(my0Var, oz5Var.H0).Q(R.raw.forward, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

@@ -3,9 +3,9 @@
 import androidx.appcompat.widget.ActionBarContextView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ee3 implements mtc {
+public final class ee3 implements otc {
     public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
     public boolean a;
     public byte b;
@@ -29,18 +29,18 @@ public final class ee3 implements mtc {
         arrayList.add(Integer.valueOf(i));
     }
 
-    @Override // mtc
+    @Override // otc
     public final void a() {
         this.a = true;
     }
 
-    @Override // mtc
+    @Override // otc
     public final void b() {
         super/*android.view.ViewGroup*/.setVisibility(0);
         this.a = false;
     }
 
-    @Override // mtc
+    @Override // otc
     public final void c() {
         if (this.a) {
             return;
@@ -51,13 +51,13 @@ public final class ee3 implements mtc {
     }
 
     public final is4 e(is4 is4Var) {
-        if (!this.a || !((wtf) this.c).g(is4Var)) {
+        if (!this.a || !((ytf) this.c).g(is4Var)) {
             return is4Var;
         }
         hs4 a = is4Var.a();
         String str = is4Var.l;
-        a.s = um7.n("application/x-media3-cues");
-        a.T = ((wtf) this.c).y(is4Var);
+        a.s = wm7.n("application/x-media3-cues");
+        a.T = ((ytf) this.c).y(is4Var);
         StringBuilder sb = new StringBuilder();
         sb.append(is4Var.t);
         sb.append(str != null ? " ".concat(str) : "");

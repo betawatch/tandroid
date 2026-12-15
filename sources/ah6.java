@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ah6 {
-    public final byte a;
-    public final int b;
+    public final fp8 a;
+    public final l2c b;
+    public final c67 c;
+    public final long d;
+    public final float e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ah6(int i, long j) {
-        m7f.f(j >= 0);
-        this.a = i;
-        this.b = (int) j;
+    public ah6(fp8 fp8Var, l2c l2cVar, c67 c67Var, long j, float f, boolean z, long j2) {
+        this.a = fp8Var;
+        this.b = l2cVar;
+        this.c = c67Var;
+        this.d = j;
+        this.e = f;
     }
 }

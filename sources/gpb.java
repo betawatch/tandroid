@@ -1,96 +1,92 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.e;
+import android.view.animation.OvershootInterpolator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes3.dex */
-public final class gpb extends e implements ov7 {
-    public final long a;
-    public yjc b;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class gpb extends View {
+    public static final /* synthetic */ int h = 0;
+    public String a;
+    public Drawable b;
+    public boolean c;
+    public int d;
+    public final gn e;
+    public final /* synthetic */ hpb f;
 
-    public gpb(long j) {
-        super(null);
-        this.a = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gpb(hpb hpbVar, Context context) {
+        super(context);
+        this.f = hpbVar;
+        this.d = 0;
+        this.e = new gn(350L, this, new OvershootInterpolator(5.0f));
     }
 
-    public final void a0(ArrayList arrayList, tjc tjcVar) {
-        ru0 e = tu0.g(this.currentAccount).e(this.a);
-        ArrayList arrayList2 = e.e;
-        for (int i = 0; i < arrayList2.size(); i++) {
-            Object obj = arrayList2.get(i);
-            int i2 = vh1.b;
-            iic M = iic.M(vh1.class);
-            M.H = obj;
-            M.s = false;
-            arrayList.add(M);
-        }
-        if (e.h) {
-            arrayList.add(iic.p(29));
-            arrayList.add(iic.p(29));
-            arrayList.add(iic.p(29));
-        }
-    }
-
-    public final void b0(iic iicVar) {
-        Object obj = iicVar.H;
-        if (obj instanceof TL_payments.starRefProgram) {
-            zh1.K0(getParentActivity(), this.currentAccount, (TL_payments.starRefProgram) obj, this.a, this.resourceProvider, false);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float e = ((1.0f - this.e.e(false, isPressed() ? 1.0f : 0.0f)) * 0.2f) + 0.8f;
+        if (this.b != null) {
+            int width = getWidth() / 2;
+            int paddingTop = (getPaddingTop() + (getHeight() - getPaddingBottom())) / 2;
+            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            canvas.scale(e, e, width, paddingTop);
+            Drawable drawable = this.b;
+            if (drawable instanceof qm) {
+                ((qm) drawable).p(System.currentTimeMillis());
+            }
+            this.b.draw(canvas);
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ii6.M0(2131752440, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new pw8(this, (byte) 18));
-        nwa nwaVar = new nwa(context, null);
-        gzb.h(eyb.U6, this.resourceProvider, nwaVar);
-        yjc yjcVar = new yjc(this, new g9b(this, (byte) 4), new npa(this, (byte) 24), null);
-        this.b = yjcVar;
-        nwaVar.addView(yjcVar, j3f.e(-1, -1, sv7.D1));
-        this.b.y1();
-        this.fragmentView = nwaVar;
-        return nwaVar;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof qm) {
+            ((qm) drawable).b(this);
+        }
+        this.c = true;
     }
 
-    @Override // ov7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        yjc yjcVar;
-        if (i == sv7.O3 && ((Long) objArr[0]).longValue() == this.a && (yjcVar = this.b) != null && (yjcVar.getAdapter() instanceof tjc)) {
-            ((tjc) this.b.getAdapter()).O(true);
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof qm) {
+            ((qm) drawable).o(this);
+        }
+        this.c = false;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(bm.M(3.0f), bm.M((this.d == 0 ? 0.0f : 6.66f) + 3.0f), bm.M(3.0f), bm.M((this.d != 0 ? 0.0f : 6.66f) + 3.0f));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(44.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(52.0f), TLObject.FLAG_30));
+    }
+
+    public void setDirection(int i) {
+        this.d = i;
+        invalidate();
+    }
+
+    public void setImageDrawable(Drawable drawable) {
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof qm) {
+            ((qm) drawable2).o(this);
+        }
+        this.b = drawable;
+        if ((drawable instanceof qm) && this.c) {
+            ((qm) drawable).b(this);
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final eg9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        sv7.f(this.currentAccount).b(this, sv7.O3);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        sv7.f(this.currentAccount).n(this, sv7.O3);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        invalidate();
     }
 }

@@ -1,26 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ita extends rz2 {
-    public String a;
-    public gta b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ jta d;
-    public int e;
+public final class ita {
+    public static final ita a;
+    public static final ita b;
+    public static final /* synthetic */ ita[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ita(jta jtaVar, qz2 qz2Var) {
-        super(qz2Var);
-        this.d = jtaVar;
+    static {
+        ita itaVar = new ita("GENERAL", 0);
+        a = itaVar;
+        ita itaVar2 = new ita("FALLBACK", 1);
+        b = itaVar2;
+        c = new ita[]{itaVar, itaVar2};
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.e(null, null, this);
+    public static ita valueOf(String str) {
+        return (ita) Enum.valueOf(ita.class, str);
+    }
+
+    public static ita[] values() {
+        return (ita[]) c.clone();
     }
 }

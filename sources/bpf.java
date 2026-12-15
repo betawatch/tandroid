@@ -1,110 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.content.ServiceConnection;
-import android.os.HandlerThread;
-import android.os.Looper;
-import java.util.HashMap;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class bpf {
-    public static final Object g = new Object();
-    public static bpf h;
-    public static HandlerThread i;
-    public final HashMap a = new HashMap();
-    public final Context b;
-    public volatile bi9 c;
-    public final pv2 d;
-    public final short e;
-    public final int f;
+public final class bpf extends eub implements uh0 {
+    public TaskCompletionSource d;
+    public final /* synthetic */ axd[] e;
 
-    public bpf(Context context, Looper looper) {
-        xkf xkfVar = new xkf(this, (byte) 1);
-        this.b = context.getApplicationContext();
-        bi9 bi9Var = new bi9(looper, xkfVar);
-        Looper.getMainLooper();
-        this.c = bi9Var;
-        this.d = pv2.R();
-        this.e = (short) 5000;
-        this.f = 300000;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bpf(axd[] axdVarArr) {
+        super(null, false, 9004);
+        this.e = axdVarArr;
     }
 
-    public static HandlerThread a() {
-        synchronized (g) {
-            HandlerThread handlerThread = i;
-            if (handlerThread != null) {
-                return handlerThread;
-            }
-            HandlerThread handlerThread2 = new HandlerThread("GoogleApiHandler", 9);
-            i = handlerThread2;
-            handlerThread2.start();
-            return i;
+    @Override // uh0
+    public final void a(gn9 gn9Var) {
+        Exception km4Var;
+        Status status = (Status) gn9Var;
+        boolean b = status.b();
+        TaskCompletionSource taskCompletionSource = this.d;
+        if (b) {
+            taskCompletionSource.setResult(null);
+            return;
         }
-    }
-
-    public final mv2 b(pif pifVar, g9e g9eVar, String str) {
-        mv2 mv2Var;
-        HashMap hashMap = this.a;
-        synchronized (hashMap) {
-            zkf zkfVar = (zkf) hashMap.get(pifVar);
-            if (zkfVar == null) {
-                zkfVar = new zkf(this, pifVar);
-                zkfVar.a.put(g9eVar, g9eVar);
-                mv2Var = zkfVar.a(str);
-                hashMap.put(pifVar, zkfVar);
-            } else {
-                this.c.removeMessages(0, pifVar);
-                if (zkfVar.a.containsKey(g9eVar)) {
-                    String pifVar2 = pifVar.toString();
-                    StringBuilder sb = new StringBuilder(pifVar2.length() + 81);
-                    sb.append("Trying to bind a GmsServiceConnection that was already connected before.  config=");
-                    sb.append(pifVar2);
-                    throw new IllegalStateException(sb.toString());
-                }
-                zkfVar.a.put(g9eVar, g9eVar);
-                byte b = zkfVar.b;
-                if (b == 1) {
-                    g9eVar.onServiceConnected(zkfVar.f, zkfVar.d);
-                } else if (b == 2) {
-                    mv2Var = zkfVar.a(str);
-                }
-                mv2Var = null;
-            }
-            if (zkfVar.c) {
-                return mv2.f;
-            }
-            if (mv2Var == null) {
-                mv2Var = new mv2(-1, null, null);
-            }
-            return mv2Var;
+        String str = status.b;
+        if (str == null || str.isEmpty()) {
+            str = "User Action indexing error, please try again.";
         }
+        switch (status.a) {
+            case 17510:
+                km4Var = new km4(str);
+                break;
+            case 17511:
+                km4Var = new km4(str);
+                break;
+            case 17512:
+            default:
+                km4Var = new fm4(str);
+                break;
+            case 17513:
+                km4Var = new km4(str);
+                break;
+            case 17514:
+                km4Var = new vkd(str);
+                break;
+        }
+        taskCompletionSource.setException(km4Var);
     }
 
-    public final void c(String str, String str2, ServiceConnection serviceConnection, boolean z) {
-        pif pifVar = new pif(str, str2, z);
-        l7f.i(serviceConnection, "ServiceConnection must not be null");
-        HashMap hashMap = this.a;
-        synchronized (hashMap) {
-            zkf zkfVar = (zkf) hashMap.get(pifVar);
-            if (zkfVar == null) {
-                String pifVar2 = pifVar.toString();
-                StringBuilder sb = new StringBuilder(pifVar2.length() + 50);
-                sb.append("Nonexistent connection status for service config: ");
-                sb.append(pifVar2);
-                throw new IllegalStateException(sb.toString());
-            }
-            if (!zkfVar.a.containsKey(serviceConnection)) {
-                String pifVar3 = pifVar.toString();
-                StringBuilder sb2 = new StringBuilder(pifVar3.length() + 76);
-                sb2.append("Trying to unbind a GmsServiceConnection  that was not bound before.  config=");
-                sb2.append(pifVar3);
-                throw new IllegalStateException(sb2.toString());
-            }
-            zkfVar.a.remove(serviceConnection);
-            if (zkfVar.a.isEmpty()) {
-                this.c.sendMessageDelayed(this.c.obtainMessage(0, pifVar), this.e);
-            }
+    @Override // eub
+    public final void c(b65 b65Var, TaskCompletionSource taskCompletionSource) {
+        this.d = taskCompletionSource;
+        eld eldVar = (eld) ((fmd) b65Var).k();
+        k83 k83Var = new k83(this);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        int i = kwd.a;
+        obtain.writeStrongBinder(k83Var);
+        obtain.writeTypedArray(this.e, 0);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            eldVar.a.transact(7, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
         }
     }
 }

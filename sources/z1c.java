@@ -1,42 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class z1c implements y1a {
-    public final y1a a;
+public final class z1c {
+    public static final y1c Companion = new y1c();
+    public final long a;
     public final long b;
+    public final long c;
 
-    public z1c(y1a y1aVar, long j) {
-        this.a = y1aVar;
-        this.b = j;
-    }
-
-    @Override // y1a
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override // y1a
-    public final void b() {
-        this.a.b();
-    }
-
-    @Override // y1a
-    public final boolean j() {
-        return this.a.j();
-    }
-
-    @Override // y1a
-    public final int o(long j) {
-        return this.a.o(j - this.b);
-    }
-
-    @Override // y1a
-    public final int t(rq4 rq4Var, nc3 nc3Var, int i) {
-        int t = this.a.t(rq4Var, nc3Var, i);
-        if (t == -4) {
-            nc3Var.e += this.b;
+    public /* synthetic */ z1c(int i, long j, long j2, long j3) {
+        if (1 != (i & 1)) {
+            j7f.a(i, 1, x1c.a.d());
+            throw null;
         }
-        return t;
+        this.a = j;
+        this.b = (i & 2) == 0 ? j * 1000 : j2;
+        if ((i & 4) == 0) {
+            this.c = j / 1000;
+        } else {
+            this.c = j3;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof z1c) && this.a == ((z1c) obj).a;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public final String toString() {
+        return "Time(ms=" + this.a + ')';
+    }
+
+    public z1c(long j) {
+        this.a = j;
+        this.b = j * 1000;
+        this.c = j / 1000;
     }
 }

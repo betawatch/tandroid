@@ -1,57 +1,19 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class kvd extends wsd {
-    public final transient and h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public final class kvd implements iz7 {
+    public static final kvd a = new kvd();
 
-    public kvd(and andVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = andVar;
-        this.n = objArr;
-        this.r = true;
+    static {
+        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)));
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    @Override // tod
-    public final int h(Object[] objArr) {
-        jsd jsdVar = this.f;
-        if (jsdVar == null) {
-            jsdVar = new gvd(this);
-            this.f = jsdVar;
-        }
-        return jsdVar.h(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        jsd jsdVar = this.f;
-        if (jsdVar == null) {
-            jsdVar = new gvd(this);
-            this.f = jsdVar;
-        }
-        return jsdVar.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
+        throw null;
     }
 }

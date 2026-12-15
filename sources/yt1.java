@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class yt1 implements v22 {
     public final /* synthetic */ gw1 a;
@@ -39,9 +39,9 @@ public final class yt1 implements v22 {
             return;
         }
         boolean z8 = o51Var.H0;
-        bb7 bb7Var = o51Var.L2;
-        gw1Var.H5 = bb7Var;
-        if (bb7Var != null && (message = bb7Var.k) != null) {
+        db7 db7Var = o51Var.L2;
+        gw1Var.H5 = db7Var;
+        if (db7Var != null && (message = db7Var.k) != null) {
             message.invert_media = z3;
         }
         if (i != 8 && i != 7 && (i != 4 || o51Var.p1.getSelectedPhotos().isEmpty())) {
@@ -75,49 +75,49 @@ public final class yt1 implements v22 {
                         hashMap2 = selectedPhotos;
                         z7 = z8;
                     } else {
-                        uu6 uu6Var = (uu6) selectedPhotos.get(selectedPhotosOrder.get(i10));
-                        qga qgaVar = new qga();
-                        qgaVar.b = uu6Var.h;
-                        boolean d = uu6Var.d();
-                        qgaVar.p = d;
-                        boolean z9 = uu6Var.b;
+                        wu6 wu6Var = (wu6) selectedPhotos.get(selectedPhotosOrder.get(i10));
+                        sga sgaVar = new sga();
+                        sgaVar.b = wu6Var.h;
+                        boolean d = wu6Var.d();
+                        sgaVar.p = d;
+                        boolean z9 = wu6Var.b;
                         if (z8 && d) {
-                            qgaVar.p = false;
+                            sgaVar.p = false;
                             z9 = false;
                         }
-                        if (z9 || (str = uu6Var.h) == null) {
-                            String str2 = uu6Var.I;
+                        if (z9 || (str = wu6Var.h) == null) {
+                            String str2 = wu6Var.I;
                             if (str2 != null) {
-                                qgaVar.c = str2;
+                                sgaVar.c = str2;
                             }
                         } else {
-                            qgaVar.c = str;
-                            if (!z8 && uu6Var.c()) {
-                                qgaVar.y = uu6Var.clone();
+                            sgaVar.c = str;
+                            if (!z8 && wu6Var.c()) {
+                                sgaVar.y = wu6Var.clone();
                             }
                         }
-                        qgaVar.e = uu6Var.c;
-                        qgaVar.f = uu6Var.g;
-                        qgaVar.g = uu6Var.e;
-                        qgaVar.o = z9;
-                        qgaVar.q = uu6Var.i();
+                        sgaVar.e = wu6Var.c;
+                        sgaVar.f = wu6Var.g;
+                        sgaVar.g = wu6Var.e;
+                        sgaVar.o = z9;
+                        sgaVar.q = wu6Var.i();
                         hashMap2 = selectedPhotos;
                         z7 = z8;
-                        qgaVar.z = uu6Var.m;
-                        qgaVar.A = uu6Var.P;
-                        CharSequence charSequence = uu6Var.a;
-                        qgaVar.d = charSequence != null ? charSequence.toString() : null;
-                        qgaVar.i = uu6Var.n;
-                        qgaVar.j = uu6Var.r;
-                        qgaVar.h = uu6Var.x;
-                        qgaVar.k = uu6Var.s;
-                        qgaVar.r = uu6Var.L;
-                        qgaVar.t = rga.h(uu6Var.a);
-                        qgaVar.u = uu6Var.M;
-                        qgaVar.w = uu6Var.N;
-                        qgaVar.x = !z7 && uu6Var.c();
-                        arrayList2.add(qgaVar);
-                        uu6Var.e();
+                        sgaVar.z = wu6Var.m;
+                        sgaVar.A = wu6Var.P;
+                        CharSequence charSequence = wu6Var.a;
+                        sgaVar.d = charSequence != null ? charSequence.toString() : null;
+                        sgaVar.i = wu6Var.n;
+                        sgaVar.j = wu6Var.r;
+                        sgaVar.h = wu6Var.x;
+                        sgaVar.k = wu6Var.s;
+                        sgaVar.r = wu6Var.L;
+                        sgaVar.t = tga.h(wu6Var.a);
+                        sgaVar.u = wu6Var.M;
+                        sgaVar.w = wu6Var.N;
+                        sgaVar.x = !z7 && wu6Var.c();
+                        arrayList2.add(sgaVar);
+                        wu6Var.e();
                     }
                     i9++;
                     z8 = z7;
@@ -126,28 +126,28 @@ public final class yt1 implements v22 {
                 HashMap<Object, Object> hashMap3 = selectedPhotos;
                 boolean z10 = z8;
                 if (i7 == 0) {
-                    gw1Var.E6(((qga) arrayList2.get(0)).d, ((qga) arrayList2.get(0)).i);
-                    z5 = ((qga) arrayList2.get(0)).t;
+                    gw1Var.E6(((sga) arrayList2.get(0)).d, ((sga) arrayList2.get(0)).i);
+                    z5 = ((sga) arrayList2.get(0)).t;
                 } else {
                     z5 = false;
                 }
-                bb7 bb7Var2 = gw1Var.H5;
-                if (bb7Var2 == null || !bb7Var2.t5()) {
+                db7 db7Var2 = gw1Var.H5;
+                if (db7Var2 == null || !db7Var2.t5()) {
                     i5 = ceil;
                     i6 = i7;
-                    rga.W(gw1Var.getAccountInstance(), arrayList2, gw1Var.l6, gw1Var.F5, gw1Var.m4, null, gw1Var.D5, i == 4 || z4, z, gw1Var.H5, null, z2, i2, i3, z5, null, gw1Var.W6(), j, z3, j2, gw1Var.i7(), gw1Var.y5, null, false);
+                    tga.W(gw1Var.getAccountInstance(), arrayList2, gw1Var.l6, gw1Var.F5, gw1Var.m4, null, gw1Var.D5, i == 4 || z4, z, gw1Var.H5, null, z2, i2, i3, z5, null, gw1Var.W6(), j, z3, j2, gw1Var.i7(), gw1Var.y5, null, false);
                 } else {
-                    qd7 qd7Var = gw1Var.y5;
-                    if (qd7Var == null) {
-                        qd7Var = qd7.b(gw1Var.H5.k.suggested_post);
+                    sd7 sd7Var = gw1Var.y5;
+                    if (sd7Var == null) {
+                        sd7Var = sd7.b(gw1Var.H5.k.suggested_post);
                     }
-                    qd7 qd7Var2 = qd7Var;
+                    sd7 sd7Var2 = sd7Var;
                     k5 accountInstance = gw1Var.getAccountInstance();
                     int i11 = ceil;
                     long j3 = gw1Var.l6;
-                    bb7 bb7Var3 = gw1Var.H5;
+                    db7 db7Var3 = gw1Var.H5;
                     int i12 = i7;
-                    bb7 bb7Var4 = gw1Var.m4;
+                    db7 db7Var4 = gw1Var.m4;
                     vv1 vv1Var = gw1Var.D5;
                     if (i == 4 || z4) {
                         arrayList = arrayList2;
@@ -158,7 +158,7 @@ public final class yt1 implements v22 {
                     }
                     i5 = i11;
                     i6 = i12;
-                    rga.W(accountInstance, arrayList, j3, bb7Var3, bb7Var4, null, vv1Var, z6, z, null, null, z2, i2, i3, z5, null, gw1Var.W6(), j, z3, j2, gw1Var.i7(), qd7Var2, null, false);
+                    tga.W(accountInstance, arrayList, j3, db7Var3, db7Var4, null, vv1Var, z6, z, null, null, z2, i2, i3, z5, null, gw1Var.W6(), j, z3, j2, gw1Var.i7(), sd7Var2, null, false);
                 }
                 i7 = i6 + 1;
                 z8 = z10;
@@ -198,7 +198,7 @@ public final class yt1 implements v22 {
 
     @Override // v22
     public final void i1(TLRPC.User user) {
-        String p = tlc.p(user);
+        String p = wlc.p(user);
         gw1 gw1Var = this.a;
         if (gw1Var.a0 == null || user == null || TextUtils.isEmpty(p)) {
             return;

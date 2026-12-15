@@ -1,36 +1,31 @@
 // default package
 
-import android.graphics.Path;
 import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o06 implements zmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ View d;
+public final class o06 extends o8 {
+    public final /* synthetic */ ViewGroup p;
+    public final /* synthetic */ v06 q;
 
-    public /* synthetic */ o06(View view, float f, float f2, byte b) {
-        this.a = b;
-        this.d = view;
-        this.b = f;
-        this.c = f2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o06(v06 v06Var, View view, ViewGroup viewGroup) {
+        super(view, -2, -2);
+        this.q = v06Var;
+        this.p = viewGroup;
     }
 
-    @Override // zmc
-    public final void a(Object obj) {
-        byte b = this.a;
-        float f = this.c;
-        float f2 = this.b;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                ((p06) view).b(f2, f, (Path) obj);
-                break;
-            default:
-                ((usa) view).n(f2, f);
-                break;
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        ViewGroup viewGroup = this.p;
+        v06 v06Var = this.q;
+        v06Var.w(viewGroup);
+        Runnable runnable = v06Var.p;
+        if (runnable != null) {
+            runnable.run();
+            v06Var.p = null;
         }
     }
 }

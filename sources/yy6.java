@@ -1,50 +1,117 @@
 // default package
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.List;
+import java.nio.ByteBuffer;
+import java.util.Date;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class yy6 {
-    public String a;
-    public Uri b;
-    public final zy6 c = new zy6();
-    public final cz6 d = new cz6();
-    public final List e = Collections.EMPTY_LIST;
-    public final zu5 f;
-    public final long g;
-    public final ez6 h;
-    public hz6 i;
+public final class yy6 extends h2 {
+    public static final /* synthetic */ yl4 E;
+    public static final /* synthetic */ yl4 F;
+    public static final /* synthetic */ yl4 G;
+    public static final /* synthetic */ yl4 H;
+    public static final /* synthetic */ yl4 I;
+    public static final /* synthetic */ yl4 J;
+    public static final /* synthetic */ yl4 s;
+    public static final /* synthetic */ yl4 w;
+    public static final /* synthetic */ yl4 x;
+    public static final /* synthetic */ yl4 y;
+    public Date e;
+    public Date f;
+    public long h;
+    public long n;
+    public String r;
 
-    public yy6() {
-        xu5 xu5Var = zu5.b;
-        this.f = ji9.e;
-        this.h = new ez6();
-        this.i = hz6.d;
-        this.g = -9223372036854775807L;
+    static {
+        sb4 sb4Var = new sb4(yy6.class, "MediaHeaderBox.java");
+        s = sb4Var.e(sb4Var.d("getCreationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.util.Date"));
+        w = sb4Var.e(sb4Var.d("getModificationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.util.Date"));
+        J = sb4Var.e(sb4Var.d("toString", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.lang.String"));
+        x = sb4Var.e(sb4Var.d("getTimescale", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "long"));
+        y = sb4Var.e(sb4Var.d("getDuration", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "long"));
+        E = sb4Var.e(sb4Var.d("getLanguage", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.lang.String"));
+        F = sb4Var.e(sb4Var.d("setCreationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "java.util.Date", "creationTime", "void"));
+        sb4Var.e(sb4Var.d("setModificationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "java.util.Date", "modificationTime", "void"));
+        G = sb4Var.e(sb4Var.d("setTimescale", "com.coremedia.iso.boxes.MediaHeaderBox", "long", "timescale", "void"));
+        H = sb4Var.e(sb4Var.d("setDuration", "com.coremedia.iso.boxes.MediaHeaderBox", "long", "duration", "void"));
+        I = sb4Var.e(sb4Var.d("setLanguage", "com.coremedia.iso.boxes.MediaHeaderBox", "java.lang.String", "language", "void"));
     }
 
-    public final lz6 a() {
-        gz6 gz6Var;
-        cz6 cz6Var = this.d;
-        m7f.p(cz6Var.b == null || cz6Var.a != null);
-        Uri uri = this.b;
-        if (uri != null) {
-            gz6Var = new gz6(uri, null, cz6Var.a != null ? new dz6(cz6Var) : null, null, this.e, null, this.f, this.g);
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        if (e() == 1) {
+            this.e = dte.b(k1f.h(byteBuffer));
+            this.f = dte.b(k1f.h(byteBuffer));
+            this.h = k1f.g(byteBuffer);
+            this.n = k1f.h(byteBuffer);
         } else {
-            gz6Var = null;
+            this.e = dte.b(k1f.g(byteBuffer));
+            this.f = dte.b(k1f.g(byteBuffer));
+            this.h = k1f.g(byteBuffer);
+            this.n = k1f.g(byteBuffer);
         }
-        String str = this.a;
-        if (str == null) {
-            str = "";
+        int f = k1f.f(byteBuffer);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 3; i++) {
+            sb.append((char) (((f >> ((2 - i) * 5)) & 31) + 96));
         }
-        String str2 = str;
-        zy6 zy6Var = this.c;
-        zy6Var.getClass();
-        bz6 bz6Var = new bz6(zy6Var);
-        ez6 ez6Var = this.h;
-        ez6Var.getClass();
-        return new lz6(str2, bz6Var, gz6Var, new fz6(ez6Var), tz6.M, this.i);
+        this.r = sb.toString();
+        k1f.f(byteBuffer);
+    }
+
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        int e = e();
+        Date date = this.e;
+        if (e == 1) {
+            byteBuffer.putLong(dte.a(date));
+            byteBuffer.putLong(dte.a(this.f));
+            byteBuffer.putInt((int) this.h);
+            byteBuffer.putLong(this.n);
+        } else {
+            byteBuffer.putInt((int) dte.a(date));
+            byteBuffer.putInt((int) dte.a(this.f));
+            byteBuffer.putInt((int) this.h);
+            byteBuffer.putInt((int) this.n);
+        }
+        String str = this.r;
+        if (str.getBytes().length != 3) {
+            ji6.j(jo4.x("\"", str, "\" language string isn't exactly 3 characters long!"));
+            return;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < 3; i2++) {
+            i += (str.getBytes()[i2] - 96) << ((2 - i2) * 5);
+        }
+        l1f.d(i, byteBuffer);
+        l1f.d(0, byteBuffer);
+    }
+
+    @Override // z1
+    public final long getContentSize() {
+        return (e() == 1 ? 32L : 20L) + 4;
+    }
+
+    public final String toString() {
+        cia b = sb4.b(J, this, this);
+        el9.a().getClass();
+        el9.b(b);
+        StringBuilder sb = new StringBuilder("MediaHeaderBox[creationTime=");
+        ds1.s(sb4.b(s, this, this));
+        sb.append(this.e);
+        sb.append(";modificationTime=");
+        ds1.s(sb4.b(w, this, this));
+        sb.append(this.f);
+        sb.append(";timescale=");
+        ds1.s(sb4.b(x, this, this));
+        sb.append(this.h);
+        sb.append(";duration=");
+        ds1.s(sb4.b(y, this, this));
+        sb.append(this.n);
+        sb.append(";language=");
+        ds1.s(sb4.b(E, this, this));
+        return o40.l(sb, this.r, "]");
     }
 }

@@ -1,29 +1,27 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class lc9 extends vg9 {
-    public final /* synthetic */ ob6 a;
-    public final /* synthetic */ rc9 b;
+public final class lc9 extends gg9 {
+    public final /* synthetic */ tc9 g3;
 
-    public lc9(rc9 rc9Var, ob6 ob6Var) {
-        this.b = rc9Var;
-        this.a = ob6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lc9(tc9 tc9Var, Context context, cyb cybVar) {
+        super(context, cybVar);
+        this.g3 = tc9Var;
     }
 
-    @Override // vg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int loadCount;
-        rc9 rc9Var = this.b;
-        if (rc9Var.x && rc9Var.y && !rc9Var.w) {
-            int M0 = this.a.M0();
-            int b = rc9Var.f.b() - 1;
-            loadCount = rc9Var.getLoadCount();
-            if (M0 >= b - loadCount) {
-                rc9Var.c();
-            }
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        tc9 tc9Var = this.g3;
+        y97 y97Var = tc9Var.K;
+        if (y97Var != null) {
+            y97Var.measure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 0));
         }
+        super.onMeasure(i, i2);
+        tc9Var.f();
     }
 }

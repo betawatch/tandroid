@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ih implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
@@ -47,21 +47,21 @@ public final /* synthetic */ class ih implements DialogInterface.OnClickListener
                 p pVar = (p) obj4;
                 ArrayList arrayList = (ArrayList) obj2;
                 ArrayList arrayList2 = (ArrayList) obj;
-                hb8 hb8Var = new hb8(pVar, (Runnable) obj3);
+                jb8 jb8Var = new jb8(pVar, (Runnable) obj3);
                 TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard = pVar.z0;
                 int i3 = (tL_paymentSavedCredentialsCard == null && pVar.y0 == null) ? 0 : 1;
                 if ((tL_paymentSavedCredentialsCard == null && pVar.y0 == null) || i != 0) {
                     if (i >= i3 && i < arrayList.size() + i3) {
                         TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard2 = (TLRPC.TL_paymentSavedCredentialsCard) arrayList.get(i - i3);
                         pVar.z0 = tL_paymentSavedCredentialsCard2;
-                        hb8Var.c(null, tL_paymentSavedCredentialsCard2.title, true, null, tL_paymentSavedCredentialsCard2);
+                        jb8Var.c(null, tL_paymentSavedCredentialsCard2.title, true, null, tL_paymentSavedCredentialsCard2);
                         break;
                     } else if (i >= arrayList2.size() - 1) {
                         if (i == arrayList2.size() - 1) {
                             p pVar2 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 2, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
                             pVar2.d1 = pVar.d1;
                             pVar2.e1 = pVar.e1;
-                            pVar2.U = hb8Var;
+                            pVar2.U = jb8Var;
                             pVar.presentFragment(pVar2);
                             break;
                         }
@@ -71,7 +71,7 @@ public final /* synthetic */ class ih implements DialogInterface.OnClickListener
                         pVar3.d1 = pVar.d1;
                         pVar3.e1 = pVar.e1;
                         pVar3.G0 = tL_paymentFormMethod;
-                        pVar3.U = hb8Var;
+                        pVar3.U = jb8Var;
                         pVar.presentFragment(pVar3);
                         break;
                     }

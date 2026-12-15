@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_ephemeral;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class n74 {
     public final l74 a = new l74();
@@ -27,10 +27,10 @@ public final class n74 {
             return;
         }
         TLRPC.TL_message b = o74.b(ephemeralMessage);
-        bb7 bb7Var = new bb7(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true);
+        db7 db7Var = new db7(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true);
         b.edit_date = ConnectionsManager.getInstance(i).getCurrentTime();
         b.flags |= 32768;
-        this.b.a(ephemeralMessage, b, bb7Var);
+        this.b.a(ephemeralMessage, b, db7Var);
     }
 
     public final void b(TL_update.TL_updateNewEphemeralMessage tL_updateNewEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
@@ -43,7 +43,7 @@ public final class n74 {
                 return;
             }
             TLRPC.TL_message b = o74.b(ephemeralMessage);
-            this.a.a(ephemeralMessage, b, new bb7(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true));
+            this.a.a(ephemeralMessage, b, new db7(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true));
         }
     }
 }

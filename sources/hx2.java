@@ -8,7 +8,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hx2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -35,7 +35,7 @@ public final /* synthetic */ class hx2 implements Runnable {
         synchronized (by2Var.c) {
             by2Var.b = false;
         }
-        by2Var.getNotificationCenter().k(sv7.N, new Object[0]);
+        by2Var.getNotificationCenter().k(uv7.N, new Object[0]);
     }
 
     @Override // java.lang.Runnable
@@ -53,7 +53,7 @@ public final /* synthetic */ class hx2 implements Runnable {
                         int i2 = 0;
                         while (true) {
                             if (i2 < 4) {
-                                TLRPC.User f = glc.h(i2).f();
+                                TLRPC.User f = ilc.h(i2).f();
                                 if (f != null) {
                                     if (account.name.equals("" + f.id)) {
                                         if (i2 == by2Var.currentAccount) {
@@ -135,8 +135,8 @@ public final /* synthetic */ class hx2 implements Runnable {
                 b();
                 return;
             case 8:
-                am7 messagesStorage = this.b.getMessagesStorage();
-                messagesStorage.a.b(new al7(messagesStorage, z, b));
+                cm7 messagesStorage = this.b.getMessagesStorage();
+                messagesStorage.a.b(new cl7(messagesStorage, z, b));
                 return;
             default:
                 by2 by2Var6 = this.b;

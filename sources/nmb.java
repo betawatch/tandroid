@@ -1,25 +1,10 @@
 // default package
 
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class nmb {
-    public View a;
-    public ImageReceiver b;
-    public ImageReceiver c;
-    public jb9 d;
-    public lmb e;
-    public kmb f;
-    public View g;
-    public float h;
-    public float i;
-    public Paint j;
-    public float k;
-    public ImageReceiver l;
-    public pgb m;
-    public boolean n;
-    public int o;
+public interface nmb {
+    void m(Canvas canvas, RectF rectF, float f);
 }

@@ -3,7 +3,7 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class d52 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a = 0;
@@ -24,13 +24,13 @@ public final class d52 extends AnimatorListenerAdapter {
             default:
                 ro4 ro4Var = e52Var.b;
                 ro4Var.setAlpha(1.0f);
-                qg9.w0(ro4Var);
+                sg9.w0(ro4Var);
                 ((g52) e52Var.d).Y.K.removeView(ro4Var);
                 break;
         }
     }
 
-    public d52(e52 e52Var, qg9 qg9Var) {
+    public d52(e52 e52Var, sg9 sg9Var) {
         this.b = e52Var;
     }
 }

@@ -5,7 +5,7 @@ import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ht3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -34,13 +34,13 @@ public final /* synthetic */ class ht3 implements Runnable {
                         if (byteBufferValue != null) {
                             TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
                             if (TLdeserialize != null) {
-                                TLdeserialize.readAttachPath(byteBufferValue, glc.h(lt3Var.currentAccount).n);
-                                bb7 bb7Var = new bb7(lt3Var.currentAccount, TLdeserialize, false, false);
-                                arrayList3.add(bb7Var);
+                                TLdeserialize.readAttachPath(byteBufferValue, ilc.h(lt3Var.currentAccount).n);
+                                db7 db7Var = new db7(lt3Var.currentAccount, TLdeserialize, false, false);
+                                arrayList3.add(db7Var);
                                 if (intValue == 0) {
-                                    arrayList.add(bb7Var);
+                                    arrayList.add(db7Var);
                                 } else {
-                                    arrayList2.add(bb7Var);
+                                    arrayList2.add(db7Var);
                                 }
                             }
                             byteBufferValue.reuse();
@@ -55,12 +55,12 @@ public final /* synthetic */ class ht3 implements Runnable {
                 bm.f3(new g33(lt3Var, arrayList, arrayList2, (byte) 11));
                 break;
             case 1:
-                lt3Var.getNotificationCenter().a(lt3Var, sv7.b2);
-                lt3Var.getNotificationCenter().a(lt3Var, sv7.a2);
-                lt3Var.getNotificationCenter().a(lt3Var, sv7.Z1);
-                lt3Var.getNotificationCenter().a(lt3Var, sv7.Y1);
-                lt3Var.getNotificationCenter().a(lt3Var, sv7.T1);
-                lt3Var.getNotificationCenter().a(lt3Var, sv7.U1);
+                lt3Var.getNotificationCenter().a(lt3Var, uv7.b2);
+                lt3Var.getNotificationCenter().a(lt3Var, uv7.a2);
+                lt3Var.getNotificationCenter().a(lt3Var, uv7.Z1);
+                lt3Var.getNotificationCenter().a(lt3Var, uv7.Y1);
+                lt3Var.getNotificationCenter().a(lt3Var, uv7.T1);
+                lt3Var.getNotificationCenter().a(lt3Var, uv7.U1);
                 lt3Var.s(false);
                 break;
             default:

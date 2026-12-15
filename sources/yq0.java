@@ -4,31 +4,31 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yq0 implements smc {
+public final /* synthetic */ class yq0 implements vmc {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ yq0(byte b) {
         this.a = b;
     }
 
-    @Override // smc
+    @Override // vmc
     public final void a(Object obj, Object obj2) {
         switch (this.a) {
             case 0:
                 break;
             case 1:
                 ArrayList arrayList = (ArrayList) obj;
-                ArrayList n = jfc.n();
+                ArrayList n = lfc.n();
                 int size = n.size();
                 int i = 0;
                 while (i < size) {
                     Object obj3 = n.get(i);
                     i++;
                     int i2 = qs0.b;
-                    iic M = iic.M(qs0.class);
-                    M.H = (bfc) obj3;
+                    kic M = kic.M(qs0.class);
+                    M.H = (dfc) obj3;
                     arrayList.add(M);
                 }
                 break;

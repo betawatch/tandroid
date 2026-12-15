@@ -8,7 +8,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.RandomAccessFile;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class we4 extends ah0 {
     public RandomAccessFile a;
@@ -76,7 +76,7 @@ public final class we4 extends ah0 {
             String path2 = uri.getPath();
             String query = uri.getQuery();
             String fragment = uri.getFragment();
-            StringBuilder l = l4c.l("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
+            StringBuilder l = n4c.l("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
             l.append(fragment);
             throw new ve4(l.toString(), e2, 1004);
         } catch (SecurityException e3) {
@@ -97,7 +97,7 @@ public final class we4 extends ah0 {
         }
         try {
             RandomAccessFile randomAccessFile = this.a;
-            String str = pmc.a;
+            String str = smc.a;
             int read = randomAccessFile.read(bArr, i, (int) Math.min(j, i2));
             if (read > 0) {
                 this.c -= read;

@@ -1,29 +1,30 @@
 // default package
 
-import java.util.TimerTask;
+import android.content.Context;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class on6 extends TimerTask {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pn6 b;
+public final class on6 extends lm2 {
+    public final /* synthetic */ byte h;
+    public final /* synthetic */ rn6 n;
 
-    public /* synthetic */ on6(pn6 pn6Var, byte b) {
-        this.a = b;
-        this.b = pn6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ on6(rn6 rn6Var, Context context, byte b) {
+        super(context);
+        this.h = b;
+        this.n = rn6Var;
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // lm2
+    public final void a() {
+        byte b = this.h;
+        rn6 rn6Var = this.n;
+        switch (b) {
             case 0:
-                bm.f3(new g86(this, (byte) 14));
+                rn6Var.h(null);
                 break;
             default:
-                if (this.b.U != null) {
-                    bm.f3(new g86(this, (byte) 15));
-                    break;
-                }
+                rn6Var.h(null);
                 break;
         }
     }

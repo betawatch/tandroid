@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class en3 {
     public final int a;
@@ -31,7 +31,7 @@ public final class en3 {
         int i = this.a;
         if (!z) {
             dn3 dn3Var = new dn3(this, (byte) 0);
-            am7 a0 = am7.a0(i);
+            cm7 a0 = cm7.a0(i);
             a0.a.b(new g33(this, a0, dn3Var, (byte) 4));
             return;
         }

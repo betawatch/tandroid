@@ -8,7 +8,7 @@ import androidx.core.content.FileProvider;
 import java.io.File;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public class ApplicationLoaderImpl extends a {
     @Override // org.telegram.messenger.a
@@ -16,7 +16,7 @@ public class ApplicationLoaderImpl extends a {
         boolean z = false;
         try {
             xf4.s(null, document);
-            xf4.H(glc.t0);
+            xf4.H(ilc.t0);
             File L = xf4.L(document, null, true, true);
             z = L.exists();
             if (z) {

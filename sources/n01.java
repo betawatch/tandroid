@@ -4,7 +4,7 @@ import android.text.Editable;
 import android.text.style.CharacterStyle;
 import android.view.Surface;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class n01 implements y01, xw3, ew2 {
     public final /* synthetic */ byte a;
@@ -31,7 +31,7 @@ public final /* synthetic */ class n01 implements y01, xw3, ew2 {
         CharacterStyle[] characterStyleArr = (CharacterStyle[]) text.getSpans(i, i2, CharacterStyle.class);
         if (characterStyleArr != null && characterStyleArr.length > 0) {
             for (CharacterStyle characterStyle : characterStyleArr) {
-                if (!(characterStyle instanceof bn) && !(characterStyle instanceof ta9)) {
+                if (!(characterStyle instanceof bn) && !(characterStyle instanceof va9)) {
                     int spanStart = text.getSpanStart(characterStyle);
                     int spanEnd = text.getSpanEnd(characterStyle);
                     text.removeSpan(characterStyle);
@@ -59,17 +59,17 @@ public final /* synthetic */ class n01 implements y01, xw3, ew2 {
 
     @Override // ew2
     public final void accept(Object obj) {
-        x57 x57Var = (x57) this.b;
+        z57 z57Var = (z57) this.b;
         Surface surface = (Surface) this.e;
-        jp8 jp8Var = (jp8) obj;
-        ((e47) x57Var.a.get()).getClass();
+        lp8 lp8Var = (lp8) obj;
+        ((g47) z57Var.a.get()).getClass();
         if (surface == null) {
-            jp8Var.Q(null);
-            x57Var.n = null;
+            lp8Var.Q(null);
+            z57Var.n = null;
         } else {
-            v57 v57Var = new v57(surface, this.c, this.d);
-            x57Var.n = v57Var;
-            jp8Var.Q(v57Var);
+            x57 x57Var = new x57(surface, this.c, this.d);
+            z57Var.n = x57Var;
+            lp8Var.Q(x57Var);
         }
     }
 
@@ -98,9 +98,9 @@ public final /* synthetic */ class n01 implements y01, xw3, ew2 {
         this.d = i2;
     }
 
-    public /* synthetic */ n01(x57 x57Var, Surface surface, int i, int i2) {
+    public /* synthetic */ n01(z57 z57Var, Surface surface, int i, int i2) {
         this.a = (byte) 3;
-        this.b = x57Var;
+        this.b = z57Var;
         this.e = surface;
         this.c = i;
         this.d = i2;

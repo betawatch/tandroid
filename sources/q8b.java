@@ -1,75 +1,97 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class q8b extends mf0 {
-    public cza H;
-    private Path I;
-    public final RectF J;
-    public final Drawable K;
+public final class q8b implements TextWatcher {
+    public boolean a;
+    public int b = 2;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ b38 d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ o61 h;
+    public final /* synthetic */ TextView n;
 
-    public q8b(Context context, Context context2) {
-        super(context);
-        this.I = new Path();
-        this.J = new RectF();
-        this.K = o40.e(context2, R.drawable.large_locked_post);
+    public q8b(EditTextBoldCursor editTextBoldCursor, b38 b38Var, long j, boolean z, o61 o61Var, TextView textView) {
+        this.c = editTextBoldCursor;
+        this.d = b38Var;
+        this.e = j;
+        this.f = z;
+        this.h = o61Var;
+        this.n = textView;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        q8b q8bVar;
-        Canvas canvas2;
-        super.dispatchDraw(canvas);
-        cza czaVar = this.H;
-        if (czaVar == null) {
-            czaVar = cza.e(this);
-            this.H = czaVar;
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0086  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x00ac  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00be  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        long j;
+        if (this.a) {
+            return;
         }
-        if (czaVar != null) {
-            float width = getWidth();
-            float height = getHeight();
-            RectF rectF = this.J;
-            rectF.set(0.0f, 0.0f, width, height);
-            this.I.rewind();
-            this.I.addRoundRect(rectF, bm.M(24.0f), bm.M(24.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.I);
-            q8bVar = this;
-            canvas2 = canvas;
-            this.H.c(canvas2, q8bVar, getWidth(), getHeight(), 1.0f, false);
-            canvas2.restore();
-        } else {
-            q8bVar = this;
-            canvas2 = canvas;
+        try {
+            j = TextUtils.isEmpty(editable) ? 0L : Long.parseLong(editable.toString());
+            try {
+                if (j > oj7.s1(ilc.t0).n4.A2.f()) {
+                    this.a = true;
+                    EditTextBoldCursor editTextBoldCursor = this.c;
+                    j = oj7.s1(ilc.t0).n4.A2.f();
+                    editTextBoldCursor.setText(Long.toString(j));
+                    EditTextBoldCursor editTextBoldCursor2 = this.c;
+                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                    b38 b38Var = this.d;
+                    int i = -this.b;
+                    this.b = i;
+                    bm.D3(i, b38Var, null);
+                }
+            } catch (Exception unused) {
+                this.a = true;
+                EditTextBoldCursor editTextBoldCursor3 = this.c;
+                long j2 = this.e;
+                editTextBoldCursor3.setText(j2 <= 0 ? "" : Long.toString(j2));
+                EditTextBoldCursor editTextBoldCursor4 = this.c;
+                editTextBoldCursor4.setSelection(editTextBoldCursor4.getText().length());
+                this.a = false;
+                if (!this.f) {
+                }
+                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+                TextView textView = this.n;
+                if (j != 0) {
+                }
+            }
+        } catch (Exception unused2) {
+            j = 0;
         }
-        int width2 = q8bVar.getWidth();
-        Drawable drawable = q8bVar.K;
-        drawable.setBounds((width2 - drawable.getIntrinsicWidth()) / 2, (q8bVar.getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + q8bVar.getWidth()) / 2, (drawable.getIntrinsicHeight() + q8bVar.getHeight()) / 2);
-        drawable.draw(canvas2);
+        this.a = false;
+        if (!this.f) {
+            this.h.setEnabled(j > 0);
+        }
+        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+        TextView textView2 = this.n;
+        if (j != 0) {
+            textView2.animate().alpha(0.0f).start();
+            this.n.setText("");
+            return;
+        }
+        textView2.animate().alpha(1.0f).start();
+        this.n.setText("≈" + mj0.h().e((long) ((j / 1000.0d) * oj7.s1(ilc.t0).n4.B3.i), "USD"));
     }
 
-    @Override // mf0, android.view.View
-    public final void onAttachedToWindow() {
-        cza czaVar = this.H;
-        if (czaVar != null) {
-            czaVar.a(this);
-        }
-        super.onAttachedToWindow();
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    @Override // mf0, android.view.View
-    public final void onDetachedFromWindow() {
-        cza czaVar = this.H;
-        if (czaVar != null) {
-            czaVar.b(this);
-        }
-        super.onDetachedFromWindow();
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

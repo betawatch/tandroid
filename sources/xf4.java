@@ -20,7 +20,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class xf4 extends zg0 {
     public static Pattern J;
@@ -29,7 +29,7 @@ public final class xf4 extends zg0 {
     public static final xf4[] M = new xf4[4];
     public static final pf4 N = new pf4();
     public final HashMap E;
-    public ct5 F;
+    public et5 F;
     public int G;
     public final ConcurrentHashMap H;
     public final qf4 I;
@@ -160,7 +160,7 @@ public final class xf4 extends zg0 {
 
     public static ig4 F(Object obj) {
         if (!(obj instanceof String)) {
-            if (!(obj instanceof bb7)) {
+            if (!(obj instanceof db7)) {
                 if (!(obj instanceof TL_stories.StoryItem)) {
                     return null;
                 }
@@ -169,12 +169,12 @@ public final class xf4 extends zg0 {
                 ig4Var.c = 23;
                 return ig4Var;
             }
-            bb7 bb7Var = (bb7) obj;
+            db7 db7Var = (db7) obj;
             ig4 ig4Var2 = new ig4();
-            ig4Var2.b = bb7Var.f1();
-            ig4Var2.a = bb7.B0(bb7Var.k);
-            ig4Var2.c = bb7Var.D;
-            ig4Var2.d = bb7Var.T1();
+            ig4Var2.b = db7Var.f1();
+            ig4Var2.a = db7.B0(db7Var.k);
+            ig4Var2.c = db7Var.D;
+            ig4Var2.d = db7Var.T1();
             return ig4Var2;
         }
         String str = (String) obj;
@@ -257,7 +257,7 @@ public final class xf4 extends zg0 {
                 if (!TextUtils.isEmpty(document.localPath)) {
                     return new File(document.localPath);
                 }
-                int i7 = document.key == null ? bb7.S4(document) ? 1 : bb7.M4(document) ? 2 : 3 : 4;
+                int i7 = document.key == null ? db7.S4(document) ? 1 : db7.M4(document) ? 2 : 3 : 4;
                 j = document.id;
                 i = document.dc_id;
                 A = A(i7);
@@ -316,10 +316,10 @@ public final class xf4 extends zg0 {
                     i2 = i6;
                 } else if ((tLObject instanceof TLRPC.UserProfilePhoto) || (tLObject instanceof TLRPC.ChatPhoto)) {
                     A = "s".equals("s") ? A(4) : A(0);
-                } else if (tLObject instanceof n8d) {
-                    n8d n8dVar = (n8d) tLObject;
-                    A = n8dVar.e.startsWith("image/") ? A(0) : n8dVar.e.startsWith("audio/") ? A(1) : n8dVar.e.startsWith("video/") ? A(2) : A(3);
-                } else if ((tLObject instanceof TLRPC.TL_secureFile) || (tLObject instanceof l7a)) {
+                } else if (tLObject instanceof p8d) {
+                    p8d p8dVar = (p8d) tLObject;
+                    A = p8dVar.e.startsWith("image/") ? A(0) : p8dVar.e.startsWith("audio/") ? A(1) : p8dVar.e.startsWith("video/") ? A(2) : A(3);
+                } else if ((tLObject instanceof TLRPC.TL_secureFile) || (tLObject instanceof n7a)) {
                     A = A(4);
                 } else {
                     i = 0;
@@ -333,7 +333,7 @@ public final class xf4 extends zg0 {
                 A = A2;
                 i2 = i6;
             }
-            return A != null ? new File("") : (j == 0 || (g = H(glc.t0).d.g(i, i2, j, z2)) == null) ? new File(A, s(str, tLObject)) : new File(g);
+            return A != null ? new File("") : (j == 0 || (g = H(ilc.t0).d.g(i, i2, j, z2)) == null) ? new File(A, s(str, tLObject)) : new File(g);
         }
         A = A(4);
         j = 0;
@@ -367,26 +367,26 @@ public final class xf4 extends zg0 {
                 }
             }
         } else {
-            if (bb7.o1(message) instanceof TLRPC.TL_messageMediaDocument) {
-                return L(bb7.o1(message).document, null, z || bb7.o1(message).ttl_seconds != 0, z2);
+            if (db7.o1(message) instanceof TLRPC.TL_messageMediaDocument) {
+                return L(db7.o1(message).document, null, z || db7.o1(message).ttl_seconds != 0, z2);
             }
-            if (bb7.o1(message) instanceof TLRPC.TL_messageMediaPhoto) {
-                ArrayList<TLRPC.PhotoSize> arrayList2 = bb7.o1(message).photo.sizes;
+            if (db7.o1(message) instanceof TLRPC.TL_messageMediaPhoto) {
+                ArrayList<TLRPC.PhotoSize> arrayList2 = db7.o1(message).photo.sizes;
                 if (arrayList2.size() > 0 && (x2 = x(arrayList2, bm.a1(true), false, null, true)) != null) {
-                    return L(x2, null, z || bb7.o1(message).ttl_seconds != 0, z2);
+                    return L(x2, null, z || db7.o1(message).ttl_seconds != 0, z2);
                 }
-            } else if (bb7.o1(message) instanceof TLRPC.TL_messageMediaWebPage) {
-                if (bb7.o1(message).webpage.document != null) {
-                    return L(bb7.o1(message).webpage.document, null, z, z2);
+            } else if (db7.o1(message) instanceof TLRPC.TL_messageMediaWebPage) {
+                if (db7.o1(message).webpage.document != null) {
+                    return L(db7.o1(message).webpage.document, null, z, z2);
                 }
-                if (bb7.o1(message).webpage.photo != null) {
-                    ArrayList<TLRPC.PhotoSize> arrayList3 = bb7.o1(message).webpage.photo.sizes;
+                if (db7.o1(message).webpage.photo != null) {
+                    ArrayList<TLRPC.PhotoSize> arrayList3 = db7.o1(message).webpage.photo.sizes;
                     if (arrayList3.size() > 0 && (x = x(arrayList3, bm.a1(false), false, null, false)) != null) {
                         return L(x, null, z, z2);
                     }
                 }
-            } else if (bb7.o1(message) instanceof TLRPC.TL_messageMediaInvoice) {
-                return L(((TLRPC.TL_messageMediaInvoice) bb7.o1(message)).photo, null, true, z2);
+            } else if (db7.o1(message) instanceof TLRPC.TL_messageMediaInvoice) {
+                return L(((TLRPC.TL_messageMediaInvoice) db7.o1(message)).photo, null, true, z2);
             }
         }
         return new File("");
@@ -453,7 +453,7 @@ public final class xf4 extends zg0 {
     }
 
     public static boolean n(int i, long j) {
-        boolean p = glc.h(k5.a(i).a).p();
+        boolean p = ilc.h(k5.a(i).a).p();
         if (j >= 2097152000) {
             return j < 4194304000L && p;
         }
@@ -503,27 +503,27 @@ public final class xf4 extends zg0 {
                 StringBuilder sb = new StringBuilder();
                 sb.append(i);
                 sb.append("_");
-                return e37.p(sb, document.id, substring);
+                return g37.p(sb, document.id, substring);
             }
             return i + "_" + document.id;
         }
-        if (tLObject instanceof l7a) {
-            TLRPC.TL_secureFile tL_secureFile = ((l7a) tLObject).b;
+        if (tLObject instanceof n7a) {
+            TLRPC.TL_secureFile tL_secureFile = ((n7a) tLObject).b;
             StringBuilder sb2 = new StringBuilder();
             sb2.append(tL_secureFile.dc_id);
             sb2.append("_");
-            return e37.p(sb2, tL_secureFile.id, ".jpg");
+            return g37.p(sb2, tL_secureFile.id, ".jpg");
         }
         if (tLObject instanceof TLRPC.TL_secureFile) {
             TLRPC.TL_secureFile tL_secureFile2 = (TLRPC.TL_secureFile) tLObject;
             StringBuilder sb3 = new StringBuilder();
             sb3.append(tL_secureFile2.dc_id);
             sb3.append("_");
-            return e37.p(sb3, tL_secureFile2.id, ".jpg");
+            return g37.p(sb3, tL_secureFile2.id, ".jpg");
         }
-        if (tLObject instanceof n8d) {
-            n8d n8dVar = (n8d) tLObject;
-            return Utilities.a(n8dVar.a) + "." + st5.x(n8dVar.a, I(n8dVar.e));
+        if (tLObject instanceof p8d) {
+            p8d p8dVar = (p8d) tLObject;
+            return Utilities.a(p8dVar.a) + "." + ut5.x(p8dVar.a, I(p8dVar.e));
         }
         if (tLObject instanceof TLRPC.PhotoSize) {
             TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) tLObject;
@@ -725,7 +725,7 @@ public final class xf4 extends zg0 {
         arrayList.clear();
         arrayList.addAll(getDownloadController().I);
         for (int i = 0; i < arrayList.size(); i++) {
-            ((bb7) arrayList.get(i)).Q = true;
+            ((db7) arrayList.get(i)).Q = true;
         }
     }
 
@@ -743,16 +743,16 @@ public final class xf4 extends zg0 {
         return this.E.containsKey(sb.toString());
     }
 
-    public final void X(tt5 tt5Var, Object obj, String str, int i, int i2) {
-        if (tt5Var == null) {
+    public final void X(vt5 vt5Var, Object obj, String str, int i, int i2) {
+        if (vt5Var == null) {
             return;
         }
-        Y(tt5Var.i, tt5Var.h, tt5Var.v, tt5Var.f, tt5Var, obj, str, tt5Var.r(), i, (i2 != 0 || (tt5Var.c == null && (tt5Var.k == null || tt5Var.r() != 0))) ? i2 : 1);
+        Y(vt5Var.i, vt5Var.h, vt5Var.v, vt5Var.f, vt5Var, obj, str, vt5Var.r(), i, (i2 != 0 || (vt5Var.c == null && (vt5Var.k == null || vt5Var.r() != 0))) ? i2 : 1);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v4, types: [java.lang.Runnable, of4] */
-    public final void Y(final TLRPC.Document document, final l7a l7aVar, final n8d n8dVar, final TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated, final tt5 tt5Var, final Object obj, final String str, final long j, final int i, final int i2) {
+    public final void Y(final TLRPC.Document document, final n7a n7aVar, final p8d p8dVar, final TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated, final vt5 vt5Var, final Object obj, final String str, final long j, final int i, final int i2) {
         String str2;
         if (tL_fileLocationToBeDeprecated != null) {
             str2 = s(str, tL_fileLocationToBeDeprecated);
@@ -760,15 +760,15 @@ public final class xf4 extends zg0 {
             str2 = null;
             if (document != null) {
                 str2 = s(null, document);
-            } else if (n8dVar != null) {
-                str2 = s(null, n8dVar);
+            } else if (p8dVar != null) {
+                str2 = s(null, p8dVar);
             }
         }
         String str3 = str2;
         ?? r0 = new Runnable() { // from class: of4
             @Override // java.lang.Runnable
             public final void run() {
-                xf4.this.a0(document, l7aVar, n8dVar, tL_fileLocationToBeDeprecated, tt5Var, obj, str, j, i, null, 0L, false, i2);
+                xf4.this.a0(document, n7aVar, p8dVar, tL_fileLocationToBeDeprecated, vt5Var, obj, str, j, i, null, 0L, false, i2);
             }
         };
         if (i2 != 10 && !TextUtils.isEmpty(str3) && !str3.contains("-2147483648")) {
@@ -799,7 +799,7 @@ public final class xf4 extends zg0 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final hf4 a0(TLRPC.Document document, l7a l7aVar, n8d n8dVar, TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated, tt5 tt5Var, Object obj, String str, long j, int i, if4 if4Var, long j2, boolean z, int i2) {
+    public final hf4 a0(TLRPC.Document document, n7a n7aVar, p8d p8dVar, TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated, vt5 vt5Var, Object obj, String str, long j, int i, if4 if4Var, long j2, boolean z, int i2) {
         int i3;
         Object obj2;
         int i4;
@@ -820,14 +820,14 @@ public final class xf4 extends zg0 {
         boolean z2;
         ig4 F;
         File file3;
-        bb7 bb7Var;
+        db7 db7Var;
         String str4;
         boolean z3;
-        bb7 bb7Var2;
+        db7 db7Var2;
         File A2;
         boolean z4;
         ConcurrentHashMap concurrentHashMap = this.w;
-        String s = tL_fileLocationToBeDeprecated != null ? s(str, tL_fileLocationToBeDeprecated) : l7aVar != null ? s(null, l7aVar) : document != null ? s(null, document) : n8dVar != null ? s(null, n8dVar) : null;
+        String s = tL_fileLocationToBeDeprecated != null ? s(str, tL_fileLocationToBeDeprecated) : n7aVar != null ? s(null, n7aVar) : document != null ? s(null, document) : p8dVar != null ? s(null, p8dVar) : null;
         if (s == null || s.contains("-2147483648")) {
             return null;
         }
@@ -841,14 +841,14 @@ public final class xf4 extends zg0 {
             i3 = 1;
             this.x.put(s, new wf4());
         }
-        if (document != null && (obj instanceof bb7)) {
-            bb7 bb7Var3 = (bb7) obj;
-            if (bb7Var3.P && !bb7Var3.O2()) {
+        if (document != null && (obj instanceof db7)) {
+            db7 db7Var3 = (db7) obj;
+            if (db7Var3.P && !db7Var3.O2()) {
                 lt3 downloadController = getDownloadController();
                 downloadController.getClass();
-                TLRPC.Document F0 = bb7Var3.F0();
+                TLRPC.Document F0 = db7Var3.F0();
                 if (F0 != null) {
-                    bm.f3(new it3(downloadController, F0, bb7Var3, (byte) 0));
+                    bm.f3(new it3(downloadController, F0, db7Var3, (byte) 0));
                 }
             }
         }
@@ -884,7 +884,7 @@ public final class xf4 extends zg0 {
         }
         File A3 = A(4);
         int i9 = 3;
-        if (l7aVar != null) {
+        if (n7aVar != null) {
             obj2 = obj;
             i4 = Q;
             i5 = 4;
@@ -893,7 +893,7 @@ public final class xf4 extends zg0 {
             i6 = 3;
             j3 = 0;
             i7 = 0;
-            hf4Var = new hf4(l7aVar);
+            hf4Var = new hf4(n7aVar);
         } else if (tL_fileLocationToBeDeprecated != null) {
             long j8 = tL_fileLocationToBeDeprecated.volume_id;
             obj2 = obj;
@@ -903,7 +903,7 @@ public final class xf4 extends zg0 {
             file = A3;
             i7 = tL_fileLocationToBeDeprecated.dc_id + (tL_fileLocationToBeDeprecated.local_id << 16);
             j3 = j8;
-            hf4Var = new hf4(tt5Var, obj2, str, j);
+            hf4Var = new hf4(vt5Var, obj2, str, j);
             i6 = 0;
         } else {
             obj2 = obj;
@@ -913,39 +913,39 @@ public final class xf4 extends zg0 {
             file = A3;
             if (document != null) {
                 hf4Var2 = new hf4(obj2, document);
-                if (bb7.S4(document)) {
+                if (db7.S4(document)) {
                     i9 = i3;
                     j4 = 0;
                     i8 = 0;
                 } else {
-                    boolean M4 = bb7.M4(document);
+                    boolean M4 = db7.M4(document);
                     j4 = document.id;
                     i8 = document.dc_id;
                     if (M4) {
                         i9 = 2;
                     }
                 }
-                if (!bb7.j4(document)) {
+                if (!db7.j4(document)) {
                     i7 = i8;
                     j3 = j4;
                     i6 = i9;
                     hf4Var = hf4Var2;
                 }
             } else {
-                if (n8dVar != null) {
-                    hf4Var2 = new hf4(this.currentAccount, n8dVar);
-                    if (n8dVar.b != null) {
+                if (p8dVar != null) {
+                    hf4Var2 = new hf4(this.currentAccount, p8dVar);
+                    if (p8dVar.b != null) {
                         i6 = 4;
                         hf4Var = hf4Var2;
-                    } else if (n8dVar.e.equals("audio/ogg")) {
+                    } else if (p8dVar.e.equals("audio/ogg")) {
                         hf4Var = hf4Var2;
                         i6 = i3;
                     } else {
-                        if (n8dVar.e.startsWith("video/")) {
+                        if (p8dVar.e.startsWith("video/")) {
                             hf4Var = hf4Var2;
                             j3 = 0;
                             i6 = 2;
-                        } else if (!bb7.t3(n8dVar) && n8dVar.e.startsWith("image/")) {
+                        } else if (!db7.t3(p8dVar) && p8dVar.e.startsWith("image/")) {
                             hf4Var = hf4Var2;
                             j3 = 0;
                             i6 = 0;
@@ -999,13 +999,13 @@ public final class xf4 extends zg0 {
                             if ((i6 == 0 || i6 == 2) && !o21.b && (F = F(obj2)) != null) {
                                 long j10 = F.a;
                                 if (!getMessagesController().E2(j10) && !si3.B(j10)) {
-                                    if (obj2 instanceof bb7) {
-                                        bb7 bb7Var4 = (bb7) obj2;
-                                        if (!bb7Var4.i4()) {
+                                    if (obj2 instanceof db7) {
+                                        db7 db7Var4 = (db7) obj2;
+                                        if (!db7Var4.i4()) {
                                             file3 = A;
-                                            if (!bb7.T4(bb7Var4.k) && !bb7Var4.O2() && !bb7Var4.k.noforwards) {
-                                                bb7Var = bb7Var4;
-                                                if (r9f.d(j10 < 0 ? 1 : bf2.V(getMessagesController().M0(Long.valueOf(-j10))) ? 4 : 2, F, bb7Var, this.currentAccount)) {
+                                            if (!db7.T4(db7Var4.k) && !db7Var4.O2() && !db7Var4.k.noforwards) {
+                                                db7Var = db7Var4;
+                                                if (t9f.d(j10 < 0 ? 1 : bf2.V(getMessagesController().M0(Long.valueOf(-j10))) ? 4 : 2, F, db7Var, this.currentAccount)) {
                                                     A = i6 == 0 ? A(100) : A(101);
                                                     if (A == null) {
                                                         A = file3;
@@ -1014,9 +1014,9 @@ public final class xf4 extends zg0 {
                                                     z3 = true;
                                                 }
                                             }
-                                            if (!TextUtils.isEmpty(C(document)) && (obj2 instanceof bb7)) {
-                                                bb7Var2 = (bb7) obj2;
-                                                if (bb7Var2.W2() && !bb7Var2.i4() && !bb7.T4(bb7Var2.k)) {
+                                            if (!TextUtils.isEmpty(C(document)) && (obj2 instanceof db7)) {
+                                                db7Var2 = (db7) obj2;
+                                                if (db7Var2.W2() && !db7Var2.i4() && !db7.T4(db7Var2.k)) {
                                                     String C = C(document);
                                                     A2 = A(5);
                                                     str4 = C;
@@ -1044,13 +1044,13 @@ public final class xf4 extends zg0 {
                                         file3 = A;
                                         int i11 = F.c;
                                         if (i11 != 5 && i11 != 13 && i11 != 2) {
-                                            bb7Var = null;
-                                            if (r9f.d(j10 < 0 ? 1 : bf2.V(getMessagesController().M0(Long.valueOf(-j10))) ? 4 : 2, F, bb7Var, this.currentAccount)) {
+                                            db7Var = null;
+                                            if (t9f.d(j10 < 0 ? 1 : bf2.V(getMessagesController().M0(Long.valueOf(-j10))) ? 4 : 2, F, db7Var, this.currentAccount)) {
                                             }
                                         }
                                         if (!TextUtils.isEmpty(C(document))) {
-                                            bb7Var2 = (bb7) obj2;
-                                            if (bb7Var2.W2()) {
+                                            db7Var2 = (db7) obj2;
+                                            if (db7Var2.W2()) {
                                                 String C2 = C(document);
                                                 A2 = A(5);
                                                 str4 = C2;
@@ -1129,7 +1129,7 @@ public final class xf4 extends zg0 {
         zf4Var.a(hf4Var);
         zf4Var.b((!hf4Var.j || i13 < 1048576) ? false : z4);
         if (o21.a) {
-            StringBuilder p = dt8.p("create load operation fileName=", str5, " documentName=");
+            StringBuilder p = ft8.p("create load operation fileName=", str5, " documentName=");
             p.append(C(document));
             p.append(" size=");
             p.append(bm.j0(hf4Var.b0, false, false));
@@ -1149,7 +1149,7 @@ public final class xf4 extends zg0 {
         if (str == null) {
             return;
         }
-        K.b(new qg7((Object) this, z, (Object) str, (byte) 18));
+        K.b(new sg7((Object) this, z, (Object) str, (byte) 18));
     }
 
     public final void b0(TLRPC.Document document, boolean z, boolean z2) {
@@ -1179,7 +1179,7 @@ public final class xf4 extends zg0 {
         StringBuilder r = jo4.r(s);
         r.append(z ? "p" : "");
         if (this.E.remove(r.toString()) != null) {
-            getNotificationCenter().k(sv7.j1, s);
+            getNotificationCenter().k(uv7.j1, s);
         }
     }
 
@@ -1198,9 +1198,9 @@ public final class xf4 extends zg0 {
         }
     }
 
-    public final void e(TLRPC.Document document, l7a l7aVar, n8d n8dVar, TLRPC.FileLocation fileLocation, String str, String str2) {
+    public final void e(TLRPC.Document document, n7a n7aVar, p8d p8dVar, TLRPC.FileLocation fileLocation, String str, String str2) {
         boolean z;
-        if (fileLocation == null && document == null && n8dVar == null && l7aVar == null && TextUtils.isEmpty(str2)) {
+        if (fileLocation == null && document == null && p8dVar == null && n7aVar == null && TextUtils.isEmpty(str2)) {
             return;
         }
         of4 of4Var = null;
@@ -1208,10 +1208,10 @@ public final class xf4 extends zg0 {
             str2 = s(str, fileLocation);
         } else if (document != null) {
             str2 = s(null, document);
-        } else if (l7aVar != null) {
-            str2 = s(null, l7aVar);
-        } else if (n8dVar != null) {
-            str2 = s(null, n8dVar);
+        } else if (n7aVar != null) {
+            str2 = s(null, n7aVar);
+        } else if (p8dVar != null) {
+            str2 = s(null, p8dVar);
         }
         wf4 wf4Var = (wf4) this.x.remove(str2);
         byte b = 1;
@@ -1242,7 +1242,7 @@ public final class xf4 extends zg0 {
                 StringBuilder r2 = jo4.r(s);
                 r2.append(z ? "p" : "");
                 hashMap.put(r2.toString(), Boolean.TRUE);
-                getNotificationCenter().k(sv7.j1, s);
+                getNotificationCenter().k(uv7.j1, s);
             }
         }
     }
@@ -1256,7 +1256,7 @@ public final class xf4 extends zg0 {
         StringBuilder r = jo4.r(s);
         r.append(z ? "p" : "");
         this.E.put(r.toString(), Boolean.TRUE);
-        getNotificationCenter().k(sv7.j1, s);
+        getNotificationCenter().k(uv7.j1, s);
     }
 
     public final void g(TLRPC.Document document) {
@@ -1268,7 +1268,7 @@ public final class xf4 extends zg0 {
         jg4 jg4Var = this.d;
         if (z) {
             TLRPC.Document document = (TLRPC.Document) tLObject;
-            int i = document.key == null ? bb7.S4(document) ? 1 : bb7.M4(document) ? 2 : 3 : 4;
+            int i = document.key == null ? db7.S4(document) ? 1 : db7.M4(document) ? 2 : 3 : 4;
             long j = document.id;
             int i2 = document.dc_id;
             jg4Var.getClass();
@@ -1298,39 +1298,39 @@ public final class xf4 extends zg0 {
         }
     }
 
-    public final void h0(final zmc zmcVar, final String str) {
+    public final void h0(final cnc cncVar, final String str) {
         final a34 a34Var = new a34(this, r0, (byte) 17);
-        ov7[] ov7VarArr = {new ov7() { // from class: lf4
-            @Override // ov7
+        qv7[] qv7VarArr = {new qv7() { // from class: lf4
+            @Override // qv7
             public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-                int i3 = sv7.W1;
+                int i3 = uv7.W1;
                 String str2 = str;
-                zmc zmcVar2 = zmcVar;
+                cnc cncVar2 = cncVar;
                 a34 a34Var2 = a34Var;
                 if (i == i3) {
                     if (objArr[0] == str2) {
-                        zmcVar2.a((TLRPC.InputFile) objArr[1]);
+                        cncVar2.a((TLRPC.InputFile) objArr[1]);
                         a34Var2.run();
                         return;
                     }
                     return;
                 }
-                if (i == sv7.X1 && objArr[0] == str2) {
-                    zmcVar2.a(null);
+                if (i == uv7.X1 && objArr[0] == str2) {
+                    cncVar2.a(null);
                     a34Var2.run();
                 }
             }
         }};
-        getNotificationCenter().a(ov7VarArr[0], sv7.W1);
-        getNotificationCenter().a(ov7VarArr[0], sv7.X1);
+        getNotificationCenter().a(qv7VarArr[0], uv7.W1);
+        getNotificationCenter().a(qv7VarArr[0], uv7.X1);
         j0(false, 67108864, str, false);
     }
 
-    public final void i(int i, TLRPC.Document document, l7a l7aVar, n8d n8dVar, TLRPC.FileLocation fileLocation, String str) {
-        if (fileLocation == null && document == null && n8dVar == null && l7aVar == null) {
+    public final void i(int i, TLRPC.Document document, n7a n7aVar, p8d p8dVar, TLRPC.FileLocation fileLocation, String str) {
+        if (fileLocation == null && document == null && p8dVar == null && n7aVar == null) {
             return;
         }
-        K.b(new sf4((Object) this, (Object) (fileLocation != null ? s(str, fileLocation) : document != null ? s(null, document) : l7aVar != null ? s(null, l7aVar) : n8dVar != null ? s(null, n8dVar) : null), i, (byte) 0));
+        K.b(new sf4((Object) this, (Object) (fileLocation != null ? s(str, fileLocation) : document != null ? s(null, document) : n7aVar != null ? s(null, n7aVar) : p8dVar != null ? s(null, p8dVar) : null), i, (byte) 0));
     }
 
     public final void i0(final String str, final boolean z, final boolean z2, final long j, final int i, final boolean z3) {
@@ -1363,9 +1363,9 @@ public final class xf4 extends zg0 {
                 }
                 String str3 = str2;
                 oh4 oh4Var = new oh4(xf4Var.currentAccount, i, j2, str3, z4);
-                ct5 ct5Var = xf4Var.F;
-                if (ct5Var != null && j3 != 0) {
-                    ct5Var.a(oh4Var, str3, 0L, j3, z4);
+                et5 et5Var = xf4Var.F;
+                if (et5Var != null && j3 != 0) {
+                    et5Var.a(oh4Var, str3, 0L, j3, z4);
                     oh4Var = oh4Var;
                     str3 = str3;
                     z4 = z4;
@@ -1406,9 +1406,9 @@ public final class xf4 extends zg0 {
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList(getDownloadController().I);
         for (int i = 0; i < arrayList2.size(); i++) {
-            ((bb7) arrayList2.get(i)).K(true);
-            if (((bb7) arrayList2.get(i)).z0) {
-                arrayList.add((bb7) arrayList2.get(i));
+            ((db7) arrayList2.get(i)).K(true);
+            if (((db7) arrayList2.get(i)).z0) {
+                arrayList.add((db7) arrayList2.get(i));
             }
         }
         if (arrayList.isEmpty()) {
@@ -1466,7 +1466,7 @@ public final class xf4 extends zg0 {
         sb.append(" time=");
         sb.append(System.currentTimeMillis() - currentTimeMillis);
         sb.append(" thread_time=");
-        dt8.r(jArr[0], sb);
+        ft8.r(jArr[0], sb);
         boolean z = o21.a;
         if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
             cg4.g(new Exception("warning, not allowed in main thread"), true);
@@ -1492,7 +1492,7 @@ public final class xf4 extends zg0 {
         arrayList.clear();
         arrayList.addAll(getDownloadController().H);
         for (int i = 0; i < arrayList.size(); i++) {
-            ((bb7) arrayList.get(i)).Q = true;
+            ((db7) arrayList.get(i)).Q = true;
         }
     }
 }

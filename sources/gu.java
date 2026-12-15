@@ -3,7 +3,7 @@
 import org.telegram.ui.o;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gu implements Runnable {
     public final /* synthetic */ byte a;
@@ -36,31 +36,31 @@ public final /* synthetic */ class gu implements Runnable {
                 ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
                 break;
             case 3:
-                yw8 yw8Var = (yw8) obj;
-                suc sucVar = yw8Var.c;
-                int i = sucVar.x;
+                ax8 ax8Var = (ax8) obj;
+                uuc uucVar = ax8Var.c;
+                int i = uucVar.x;
                 if (f > 0.0f) {
                     if (i < 2) {
-                        sucVar.c(i + 1, true);
+                        uucVar.c(i + 1, true);
                     }
                 } else if (i > 0) {
-                    sucVar.c(i - 1, true);
+                    uucVar.c(i - 1, true);
                 }
-                yw8Var.b = false;
+                ax8Var.b = false;
                 break;
             case 4:
-                d0a d0aVar = ((sz9) obj).a;
-                if (d0aVar.t0 != f) {
-                    d0aVar.t0 = f;
-                    d0aVar.r();
-                    d0aVar.f.requestLayout();
+                f0a f0aVar = ((uz9) obj).a;
+                if (f0aVar.t0 != f) {
+                    f0aVar.t0 = f;
+                    f0aVar.r();
+                    f0aVar.f.requestLayout();
                     break;
                 }
                 break;
             default:
-                p0a p0aVar = (p0a) obj;
-                p0aVar.i = f;
-                r94 r94Var = p0aVar.f;
+                r0a r0aVar = (r0a) obj;
+                r0aVar.i = f;
+                r94 r94Var = r0aVar.f;
                 if (r94Var != null) {
                     r94Var.R(f);
                     break;

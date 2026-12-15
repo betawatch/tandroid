@@ -1,21 +1,36 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class isf implements IInterface {
-    public final IBinder a;
-    public final String b;
+public final class isf {
+    public final Boolean a;
+    public final Boolean b;
+    public final Boolean c;
+    public final Boolean d;
+    public final Boolean e;
 
-    public isf(IBinder iBinder, String str) {
-        this.a = iBinder;
-        this.b = str;
+    public /* synthetic */ isf(mo2 mo2Var) {
+        this.a = (Boolean) mo2Var.b;
+        this.b = (Boolean) mo2Var.c;
+        this.c = (Boolean) mo2Var.d;
+        this.d = (Boolean) mo2Var.e;
+        this.e = (Boolean) mo2Var.f;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof isf)) {
+            return false;
+        }
+        isf isfVar = (isf) obj;
+        return l6f.a(this.a, isfVar.a) && l6f.a(this.b, isfVar.b) && l6f.a(this.c, isfVar.c) && l6f.a(this.d, isfVar.d) && l6f.a(this.e, isfVar.e);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
     }
 }

@@ -1,25 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public enum nkf implements mxd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF23(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    nkf(int i) {
-        this.a = i;
+public abstract class nkf {
+    public jrf a(prf prfVar) {
+        jrf jrfVar;
+        jrf jrfVar2 = jrf.d;
+        synchronized (prfVar) {
+            jrfVar = prfVar.b;
+            if (jrfVar != jrfVar2) {
+                prfVar.b = jrfVar2;
+            }
+        }
+        return jrfVar;
     }
 
-    @Override // mxd
-    public final int zza() {
-        return this.a;
+    public nrf b(prf prfVar) {
+        nrf nrfVar;
+        nrf nrfVar2 = nrf.c;
+        synchronized (prfVar) {
+            nrfVar = prfVar.c;
+            if (nrfVar != nrfVar2) {
+                prfVar.c = nrfVar2;
+            }
+        }
+        return nrfVar;
+    }
+
+    public void c(nrf nrfVar, nrf nrfVar2) {
+        nrfVar.b = nrfVar2;
+    }
+
+    public void d(nrf nrfVar, Thread thread) {
+        nrfVar.a = thread;
+    }
+
+    public boolean e(prf prfVar, jrf jrfVar, jrf jrfVar2) {
+        synchronized (prfVar) {
+            if (prfVar.b != jrfVar) {
+                return false;
+            }
+            prfVar.b = jrfVar2;
+            return true;
+        }
+    }
+
+    public boolean f(prf prfVar, Object obj, Object obj2) {
+        synchronized (prfVar) {
+            if (prfVar.a != obj) {
+                return false;
+            }
+            prfVar.a = obj2;
+            return true;
+        }
+    }
+
+    public boolean g(prf prfVar, nrf nrfVar, nrf nrfVar2) {
+        synchronized (prfVar) {
+            if (prfVar.c != nrfVar) {
+                return false;
+            }
+            prfVar.c = nrfVar2;
+            return true;
+        }
     }
 }

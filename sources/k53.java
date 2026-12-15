@@ -11,7 +11,7 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public abstract class k53 {
     public static final f53 a = new f53();
@@ -26,7 +26,7 @@ public abstract class k53 {
         if (length == 0) {
             set = b64.a;
         } else if (length != 1) {
-            set = new LinkedHashSet(or6.b(numArr.length));
+            set = new LinkedHashSet(qr6.b(numArr.length));
             for (Integer num : numArr) {
                 set.add(num);
             }
@@ -46,13 +46,13 @@ public abstract class k53 {
         intent.setFlags(65536);
     }
 
-    public static boolean b(Bundle bundle, hw4 hw4Var, Executor executor, a53 a53Var, CancellationSignal cancellationSignal) {
+    public static boolean b(Bundle bundle, jw4 jw4Var, Executor executor, a53 a53Var, CancellationSignal cancellationSignal) {
         executor.getClass();
         a53Var.getClass();
         if (!bundle.getBoolean("FAILURE_RESPONSE")) {
             return false;
         }
-        Object invoke = hw4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
+        Object invoke = jw4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
         CredentialProviderPlayServicesImpl.Companion.getClass();
         if (y53.a(cancellationSignal)) {
             return true;

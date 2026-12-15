@@ -3,15 +3,15 @@
 import android.content.Context;
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ss1 extends pw1 {
     public final /* synthetic */ byte f;
     public boolean h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ss1(Context context, gr5 gr5Var, Bundle bundle, byte b) {
-        super(context, gr5Var, bundle);
+    public /* synthetic */ ss1(Context context, ir5 ir5Var, Bundle bundle, byte b) {
+        super(context, ir5Var, bundle);
         this.f = b;
     }
 

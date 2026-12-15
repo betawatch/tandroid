@@ -1,39 +1,25 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nxc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qxc b;
+public final class nxc extends View {
+    public pxa a;
+    public boolean b;
 
-    public /* synthetic */ nxc(qxc qxcVar, byte b) {
-        this.a = b;
-        this.b = qxcVar;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        pxa pxaVar;
+        if (this.b || (pxaVar = this.a) == null) {
+            return;
+        }
+        pxaVar.b(canvas, this);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        qxc qxcVar = this.b;
-        switch (b) {
-            case 0:
-                qxcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qxcVar.invalidate();
-                break;
-            case 1:
-                qxcVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                qxcVar.invalidate();
-                break;
-            case 2:
-                qxcVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                qxcVar.invalidate();
-                break;
-            default:
-                qxcVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                qxcVar.invalidate();
-                break;
-        }
+    public void setState(boolean z) {
+        this.b = z;
+        invalidate();
     }
 }

@@ -7,9 +7,9 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class xk4 extends dg9 {
+public final class xk4 extends fg9 {
     public final Context c;
     public final /* synthetic */ zk4 d;
 
@@ -18,12 +18,12 @@ public final class xk4 extends dg9 {
         this.c = context;
     }
 
-    @Override // dg9
-    public final boolean D(fh9 fh9Var) {
+    @Override // fg9
+    public final boolean D(hh9 hh9Var) {
         return false;
     }
 
-    @Override // jg9
+    @Override // lg9
     public final int b() {
         zk4 zk4Var = this.d;
         if (zk4Var.f.isEmpty()) {
@@ -32,19 +32,19 @@ public final class xk4 extends dg9 {
         return ((int) Math.ceil(r0.size() / zk4Var.s)) + (!zk4Var.O ? 1 : 0);
     }
 
-    @Override // jg9
+    @Override // lg9
     public final int d(int i) {
         zk4 zk4Var = this.d;
         return i < ((int) Math.ceil((double) (((float) zk4Var.f.size()) / ((float) zk4Var.s)))) ? 0 : 1;
     }
 
-    @Override // jg9
-    public final void t(fh9 fh9Var, int i) {
+    @Override // lg9
+    public final void t(hh9 hh9Var, int i) {
         zk4 zk4Var = this.d;
         rk4 rk4Var = zk4Var.T;
         ArrayList arrayList = zk4Var.f;
-        int i2 = fh9Var.f;
-        View view = fh9Var.a;
+        int i2 = hh9Var.f;
+        View view = hh9Var.a;
         if (i2 != 0) {
             if (i2 != 3) {
                 if (i2 == 1) {
@@ -57,44 +57,44 @@ public final class xk4 extends dg9 {
             }
             ki3 ki3Var = (ki3) view;
             ki3Var.s2 = i != b() - 1;
-            bb7 bb7Var = (bb7) arrayList.get(i);
-            boolean z = ki3Var.getMessage() != null && ki3Var.getMessage().f1() == bb7Var.f1();
+            db7 db7Var = (db7) arrayList.get(i);
+            boolean z = ki3Var.getMessage() != null && ki3Var.getMessage().f1() == db7Var.f1();
             ki3Var.O = zk4Var.q0;
-            ki3Var.d0(bb7.B0(bb7Var.k), bb7Var, bb7Var.k.date, false, false);
+            ki3Var.d0(db7.B0(db7Var.k), db7Var, db7Var.k.date, false, false);
             if (!zk4Var.p0.u()) {
                 ki3Var.c0(false, z);
                 return;
             }
-            int f1 = bb7Var.f1();
-            rk4Var.a = bb7.B0(bb7Var.k);
+            int f1 = db7Var.f1();
+            rk4Var.a = db7.B0(db7Var.k);
             rk4Var.b = f1;
             ki3Var.c0(zk4Var.p0.b(rk4Var), z);
             return;
         }
-        vsa vsaVar = (vsa) view;
-        vsaVar.setItemsCount(zk4Var.s);
-        vsaVar.setIsFirst(i == 0);
+        xsa xsaVar = (xsa) view;
+        xsaVar.setItemsCount(zk4Var.s);
+        xsaVar.setIsFirst(i == 0);
         int i3 = 0;
         while (true) {
             byte b2 = zk4Var.s;
             if (i3 >= b2) {
-                vsaVar.requestLayout();
+                xsaVar.requestLayout();
                 return;
             }
             int i4 = (b2 * i) + i3;
             if (i4 < arrayList.size()) {
-                bb7 bb7Var2 = (bb7) arrayList.get(i4);
-                vsaVar.c(i3, arrayList.indexOf(bb7Var2), bb7Var2);
+                db7 db7Var2 = (db7) arrayList.get(i4);
+                xsaVar.c(i3, arrayList.indexOf(db7Var2), db7Var2);
                 if (zk4Var.p0.u()) {
-                    int f12 = bb7Var2.f1();
-                    rk4Var.a = bb7.B0(bb7Var2.k);
+                    int f12 = db7Var2.f1();
+                    rk4Var.a = db7.B0(db7Var2.k);
                     rk4Var.b = f12;
-                    vsaVar.b(i3, zk4Var.p0.b(rk4Var), true);
+                    xsaVar.b(i3, zk4Var.p0.b(rk4Var), true);
                 } else {
-                    vsaVar.b(i3, false, true);
+                    xsaVar.b(i3, false, true);
                 }
             } else {
-                vsaVar.c(i3, i4, null);
+                xsaVar.c(i3, i4, null);
             }
             i3++;
         }
@@ -102,41 +102,41 @@ public final class xk4 extends dg9 {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r7v10, types: [mk4, ro4] */
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    @Override // lg9
+    public final hh9 x(ViewGroup viewGroup, int i) {
         FrameLayout frameLayout;
         byte b = 1;
         Context context = this.c;
         if (i == 0) {
-            vsa vsaVar = new vsa(context);
+            xsa xsaVar = new xsa(context);
             Paint paint = new Paint();
-            vsaVar.n = paint;
-            vsaVar.s = glc.t0;
-            vsaVar.r = true;
-            paint.setColor(eyb.v0(null, eyb.ui, false));
-            vsaVar.b = new bb7[6];
-            vsaVar.a = new ssa[6];
-            vsaVar.c = new int[6];
+            xsaVar.n = paint;
+            xsaVar.s = ilc.t0;
+            xsaVar.r = true;
+            paint.setColor(gyb.v0(null, gyb.ui, false));
+            xsaVar.b = new db7[6];
+            xsaVar.a = new usa[6];
+            xsaVar.c = new int[6];
             for (int i2 = 0; i2 < 6; i2++) {
-                vsaVar.a[i2] = new ssa(vsaVar, context);
-                vsaVar.addView(vsaVar.a[i2]);
-                vsaVar.a[i2].setVisibility(4);
-                vsaVar.a[i2].setTag(Integer.valueOf(i2));
-                vsaVar.a[i2].setOnClickListener(new nra(vsaVar, b));
-                vsaVar.a[i2].setOnLongClickListener(new yt(vsaVar, (byte) 17));
+                xsaVar.a[i2] = new usa(xsaVar, context);
+                xsaVar.addView(xsaVar.a[i2]);
+                xsaVar.a[i2].setVisibility(4);
+                xsaVar.a[i2].setTag(Integer.valueOf(i2));
+                xsaVar.a[i2].setOnClickListener(new pra(xsaVar, b));
+                xsaVar.a[i2].setOnLongClickListener(new yt(xsaVar, (byte) 17));
             }
-            vsaVar.setDelegate(new pd3(this, (byte) 5));
-            frameLayout = vsaVar;
+            xsaVar.setDelegate(new pd3(this, (byte) 5));
+            frameLayout = xsaVar;
         } else if (i != 2) {
             ?? mk4Var = new mk4((byte) 1, context, this);
             mk4Var.setIsSingleCell(true);
             mk4Var.setViewType(2);
             frameLayout = mk4Var;
         } else {
-            FrameLayout vb5Var = new vb5(context, null);
-            vb5Var.setBackgroundColor(eyb.v0(null, eyb.Y6, false) & (-218103809));
-            frameLayout = vb5Var;
+            FrameLayout yb5Var = new yb5(context, null);
+            yb5Var.setBackgroundColor(gyb.v0(null, gyb.Y6, false) & (-218103809));
+            frameLayout = yb5Var;
         }
-        return e37.h(frameLayout, frameLayout, -1, -2);
+        return g37.h(frameLayout, frameLayout, -1, -2);
     }
 }

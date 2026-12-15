@@ -1,26 +1,71 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class bcb extends BasePendingResult {
-    public final /* synthetic */ byte o;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class bcb {
+    public final om a;
+    public lp2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bcb(phd phdVar, byte b) {
-        super(phdVar);
-        this.o = b;
+    public bcb(int i, View view) {
+        this.a = new om(bm.M(i), view);
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* synthetic */ en9 d(Status status) {
-        switch (this.o) {
-            case 0:
-                return status;
-            default:
-                return new rsd(status, (byte) 0);
+    public final om a(TLObject tLObject, int i, boolean z) {
+        return tLObject instanceof TLRPC.User ? b((TLRPC.User) tLObject, null, i, z) : tLObject instanceof TLRPC.Chat ? b(null, (TLRPC.Chat) tLObject, i, z) : b(null, null, i, z);
+    }
+
+    public final om b(TLRPC.User user, TLRPC.Chat chat, int i, boolean z) {
+        om omVar = this.a;
+        if (chat != null) {
+            if (chat.verified) {
+                lp2 lp2Var = this.b;
+                if (lp2Var == null) {
+                    lp2Var = new lp2(gyb.c1, gyb.g1);
+                }
+                this.b = lp2Var;
+                omVar.g(lp2Var, z);
+                omVar.k(null);
+                return omVar;
+            }
+            if (si3.f(chat.emoji_status) != 0) {
+                omVar.j(si3.f(chat.emoji_status), z);
+                omVar.k(Integer.valueOf(i));
+                return omVar;
+            }
         }
+        if (user != null) {
+            if (user.verified) {
+                lp2 lp2Var2 = this.b;
+                if (lp2Var2 == null) {
+                    lp2Var2 = new lp2(gyb.c1, gyb.g1);
+                }
+                this.b = lp2Var2;
+                omVar.g(lp2Var2, z);
+                omVar.k(null);
+                return omVar;
+            }
+            if (si3.f(user.emoji_status) != 0) {
+                omVar.j(si3.f(user.emoji_status), z);
+                omVar.k(Integer.valueOf(i));
+                return omVar;
+            }
+            if (user.premium) {
+                omVar.g(yt8.d().e, z);
+                omVar.k(Integer.valueOf(i));
+                return omVar;
+            }
+        }
+        omVar.g(null, z);
+        omVar.k(null);
+        return omVar;
+    }
+
+    public bcb(FrameLayout frameLayout) {
+        this(18, frameLayout);
     }
 }

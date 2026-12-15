@@ -1,36 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i35 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k35 b;
-    public final /* synthetic */ boolean c;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-    public /* synthetic */ i35(k35 k35Var, boolean z, byte b) {
-        this.a = b;
-        this.b = k35Var;
-        this.c = z;
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class i35 extends om {
+    public final /* synthetic */ j35 N;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i35(j35 j35Var, View view, int i) {
+        super(i, view);
+        this.N = j35Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        k35 k35Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    k35Var.H.setVisibility(8);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    k35Var.w.setVisibility(8);
-                    break;
-                }
-                break;
+    @Override // om, ym
+    public final void invalidate() {
+        super.invalidate();
+        Drawable drawable = this.N;
+        if (drawable.getCallback() != null) {
+            drawable.getCallback().invalidateDrawable(drawable);
         }
     }
 }

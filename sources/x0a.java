@@ -1,27 +1,26 @@
 // default package
 
-import java.security.SecureRandom;
-import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class x0a {
-    public static final /* synthetic */ int a = 0;
+public final class x0a extends rz2 {
+    public cia a;
+    public mq7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ cia d;
+    public int e;
 
-    static {
-        try {
-            Class<?>[] clsArr = {String.class};
-            SecureRandom secureRandom = ym7.a;
-            try {
-                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
-            } catch (Exception unused) {
-            }
-            try {
-                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
-            } catch (Exception unused2) {
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x0a(cia ciaVar, rz2 rz2Var) {
+        super(rz2Var);
+        this.d = ciaVar;
+    }
+
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.a0(this);
     }
 }

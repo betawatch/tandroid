@@ -4,7 +4,7 @@ import android.content.Context;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class FirebasePhoneNumberVerificationRegistrar implements ComponentRegistrar {
     /* JADX INFO: Access modifiers changed from: private */
@@ -16,19 +16,19 @@ public final class FirebasePhoneNumberVerificationRegistrar implements Component
         jm4Var.a();
         Context context2 = jm4Var.a;
         context2.getClass();
-        ued uedVar = new ued(context2, ofd.a, xo.g, c65.c);
+        wed wedVar = new wed(context2, qfd.a, xo.g, e65.c);
         jm4Var.a();
         Context context3 = jm4Var.a;
         context3.getClass();
         b53 b53Var = new b53(context3, (byte) 0);
-        sfd sfdVar = new sfd();
+        ufd ufdVar = new ufd();
         jm4Var.a();
         String str = jm4Var.c.b;
         str.getClass();
         jm4Var.a();
         String str2 = jm4Var.c.a;
         str2.getClass();
-        return new zfd(context, uedVar, b53Var, sfdVar, str, str2);
+        return new bgd(context, wedVar, b53Var, ufdVar, str, str2);
     }
 
     @Override // com.google.firebase.components.ComponentRegistrar

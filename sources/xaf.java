@@ -1,23 +1,19 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class xaf {
-    public static e3e a(iob iobVar) {
-        zwd zwdVar = (zwd) an7.c().a(zwd.class);
-        n2f n2fVar = (n2f) zwdVar.a.c(iobVar);
-        Executor executor = (Executor) zwdVar.b.a.get();
-        kuf b = suf.b();
-        e3e e3eVar = new e3e(n2fVar, executor);
-        hh4 hh4Var = new hh4();
-        hh4Var.c = nkf.b;
-        fza fzaVar = new fza((byte) 21, false);
-        fzaVar.c = iobVar.a();
-        fzaVar.b = elf.b;
-        hh4Var.d = new pqf(fzaVar);
-        l4c.c(1, new re1(b, new oy(hh4Var, 1), hlf.O4, b.c(), (byte) 5));
-        return e3eVar;
+public final class xaf implements iz7 {
+    public static final xaf a = new xaf();
+    public static final se4 b = new se4("errorCode", o40.o(n4c.p(byd.class, new wvd(1))));
+    public static final se4 c = new se4("durationMs", o40.o(n4c.p(byd.class, new wvd(2))));
+    public static final se4 d = new se4("subjectSegmenterOptions", o40.o(n4c.p(byd.class, new wvd(3))));
+
+    @Override // m64
+    public final void a(Object obj, Object obj2) {
+        grf grfVar = (grf) obj;
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.a(b, grfVar.a);
+        jz7Var.a(c, grfVar.b);
+        jz7Var.a(d, grfVar.c);
     }
 }

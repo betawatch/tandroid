@@ -14,10 +14,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class fw extends View implements gwb {
-    public final hp5 a;
+public final class fw extends View implements iwb {
+    public final jp5 a;
     public final ay b;
     public yw c;
     public yw d;
@@ -30,18 +30,18 @@ public final class fw extends View implements gwb {
     public final int w;
     public int x;
 
-    public fw(Activity activity, hp5 hp5Var, ay ayVar) {
+    public fw(Activity activity, jp5 jp5Var, ay ayVar) {
         super(activity);
         this.s = bm.M(18.0f);
         this.w = bm.M(10.0f);
-        this.a = hp5Var;
+        this.a = jp5Var;
         this.b = ayVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.h = imageReceiver;
         imageReceiver.q0(bm.M(6.0f));
     }
 
-    @Override // gwb
+    @Override // iwb
     public final void j(ArrayList arrayList) {
         yw ywVar = this.c;
         if (ywVar != null) {
@@ -89,10 +89,10 @@ public final class fw extends View implements gwb {
             canvas.save();
             canvas.translate(this.s, bm.M(10.0f));
             yw ywVar = this.c;
-            hp5 hp5Var = this.a;
+            jp5 jp5Var = this.a;
             int i2 = 0;
             if (ywVar != null) {
-                o.s(hp5Var, canvas, this, 0);
+                o.s(jp5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 i = 1;
             } else {
@@ -100,7 +100,7 @@ public final class fw extends View implements gwb {
             }
             if (this.d != null) {
                 canvas.translate(0.0f, this.x);
-                o.s(hp5Var, canvas, this, i);
+                o.s(jp5Var, canvas, this, i);
                 this.d.d(canvas, this);
             }
             canvas.restore();
@@ -127,12 +127,12 @@ public final class fw extends View implements gwb {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         yw ywVar = this.c;
         ay ayVar = this.b;
-        hp5 hp5Var = this.a;
-        if (ywVar != null && (g2 = o.g(hp5Var, ayVar, ywVar)) != null) {
+        jp5 jp5Var = this.a;
+        if (ywVar != null && (g2 = o.g(jp5Var, ayVar, ywVar)) != null) {
             spannableStringBuilder.append(g2);
         }
         yw ywVar2 = this.d;
-        if (ywVar2 != null && (g = o.g(hp5Var, ayVar, ywVar2)) != null) {
+        if (ywVar2 != null && (g = o.g(jp5Var, ayVar, ywVar2)) != null) {
             if (spannableStringBuilder.length() > 0) {
                 spannableStringBuilder.append((CharSequence) ", ");
             }
@@ -141,7 +141,7 @@ public final class fw extends View implements gwb {
         if (spannableStringBuilder.length() == 0) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) ii6.M0(2131754853, null));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) ki6.M0(2131754853, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -160,7 +160,7 @@ public final class fw extends View implements gwb {
         this.e = wxVar.b != wxVar.a.articles.size() - 1;
         wx wxVar2 = this.n;
         TL_iv.pageRelatedArticle pagerelatedarticle = wxVar2.a.articles.get(wxVar2.b);
-        int M = bm.M(hoa.V0 - 16);
+        int M = bm.M(joa.V0 - 16);
         long j = pagerelatedarticle.photo_id;
         ay ayVar = this.b;
         TLRPC.Photo e = j != 0 ? ayVar != null ? zx.e(ayVar.F, j) : zx.d(j, this.r) : null;
@@ -172,7 +172,7 @@ public final class fw extends View implements gwb {
             if (x == x2) {
                 x2 = null;
             }
-            imageReceiver2.Z(tt5.i(x, e), "64_64", tt5.i(x2, e), "64_64_b", null, x.size, null, this.r, 1);
+            imageReceiver2.Z(vt5.i(x, e), "64_64", vt5.i(x2, e), "64_64_b", null, x.size, null, this.r, 1);
             imageReceiver = imageReceiver2;
         } else {
             imageReceiver = imageReceiver2;
@@ -205,7 +205,7 @@ public final class fw extends View implements gwb {
         if (ywVar != null) {
             int lineCount = ywVar.d.getLineCount();
             i6 = 4 - lineCount;
-            this.x = qs9.v(f, this.c.d.getHeight(), M);
+            this.x = ss9.v(f, this.c.d.getHeight(), M);
             M5 = this.c.d.getHeight() + M5;
             int i10 = 0;
             while (true) {
@@ -230,25 +230,25 @@ public final class fw extends View implements gwb {
         }
         int i11 = i6;
         if (pagerelatedarticle.published_date != 0 && !TextUtils.isEmpty(pagerelatedarticle.author)) {
-            String format2 = ii6.D0().h0().format(pagerelatedarticle.published_date * 1000);
+            String format2 = ki6.D0().h0().format(pagerelatedarticle.published_date * 1000);
             String str2 = pagerelatedarticle.author;
             Object[] objArr = new Object[2];
             objArr[0] = format2;
             objArr[i5] = str2;
-            format = ii6.a0(null, null, 2131754025, objArr);
+            format = ki6.a0(null, null, 2131754025, objArr);
         } else if (TextUtils.isEmpty(pagerelatedarticle.author)) {
-            format = pagerelatedarticle.published_date != 0 ? ii6.D0().h0().format(pagerelatedarticle.published_date * 1000) : !TextUtils.isEmpty(pagerelatedarticle.description) ? pagerelatedarticle.description : pagerelatedarticle.url;
+            format = pagerelatedarticle.published_date != 0 ? ki6.D0().h0().format(pagerelatedarticle.published_date * 1000) : !TextUtils.isEmpty(pagerelatedarticle.description) ? pagerelatedarticle.description : pagerelatedarticle.url;
         } else {
             Object[] objArr2 = new Object[i5];
             objArr2[0] = pagerelatedarticle.author;
-            format = ii6.a0(null, null, 2131754041, objArr2);
+            format = ki6.a0(null, null, 2131754041, objArr2);
         }
-        yw n = o.n(this.a, this, format, null, i4, this.x + i9, this.n, ((ayVar == null || !ayVar.H) && i7 == 0) ? Layout.Alignment.ALIGN_NORMAL : lab.a(), i11, this.b);
+        yw n = o.n(this.a, this, format, null, i4, this.x + i9, this.n, ((ayVar == null || !ayVar.H) && i7 == 0) ? Layout.Alignment.ALIGN_NORMAL : nab.a(), i11, this.b);
         this.d = n;
         if (n != null) {
             int height = n.d.getHeight() + M5;
             if (this.c != null) {
-                height = qs9.v(f, M, height);
+                height = ss9.v(f, M, height);
             }
             M5 = height;
             yw ywVar3 = this.d;

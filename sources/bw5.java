@@ -1,50 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class bw5 extends bk2 {
-    public final x41 s;
-    public vj2 w;
-    public long x;
-    public volatile boolean y;
+public final class bw5 extends c4 {
+    public static final Parcelable.Creator<bw5> CREATOR = new lee((byte) 0);
 
-    public bw5(ca3 ca3Var, ia3 ia3Var, is4 is4Var, int i, Object obj, x41 x41Var) {
-        super(ca3Var, ia3Var, 2, is4Var, i, obj, -9223372036854775807L, -9223372036854775807L, null);
-        this.s = x41Var;
+    public final boolean equals(Object obj) {
+        return this == obj || (obj instanceof bw5);
     }
 
-    @Override // hh6
-    public final void a() {
-        if (this.x == 0) {
-            this.s.b(this.w, -9223372036854775807L, -9223372036854775807L);
-        }
-        try {
-            ia3 b = this.b.b(this.x);
-            ybb ybbVar = this.r;
-            yd3 yd3Var = new yd3(ybbVar, b.e, ybbVar.open(b));
-            while (!this.y) {
-                try {
-                    int b2 = this.s.a.b(yd3Var, x41.s);
-                    boolean z = false;
-                    m7f.p(b2 != 1);
-                    if (b2 == 0) {
-                        z = true;
-                    }
-                    if (!z) {
-                        break;
-                    }
-                } finally {
-                    this.x = yd3Var.d - this.b.e;
-                    this.s.a();
-                }
-            }
-        } finally {
-            sse.a(this.r);
-        }
+    public final int hashCode() {
+        return 0;
     }
 
-    @Override // hh6
-    public final void c() {
-        this.y = true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        q9f.s(parcel, q9f.r(parcel, 20293));
     }
 }

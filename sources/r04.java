@@ -2,21 +2,21 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class r04 {
     public static final ThreadLocal d = new ThreadLocal();
     public final int a;
-    public final q9d b;
+    public final s9d b;
     public volatile byte c = 0;
 
-    public r04(q9d q9dVar, int i) {
-        this.b = q9dVar;
+    public r04(s9d s9dVar, int i) {
+        this.b = s9dVar;
         this.a = i;
     }
 
     public final int a(int i) {
-        om7 b = b();
+        qm7 b = b();
         int a = b.a(16);
         if (a == 0) {
             return 0;
@@ -26,33 +26,33 @@ public final class r04 {
         return byteBuffer.getInt(byteBuffer.getInt(i2) + i2 + 4 + (i << 2));
     }
 
-    public final om7 b() {
+    public final qm7 b() {
         ThreadLocal threadLocal = d;
-        om7 om7Var = (om7) threadLocal.get();
-        if (om7Var == null) {
-            om7Var = new om7();
-            threadLocal.set(om7Var);
+        qm7 qm7Var = (qm7) threadLocal.get();
+        if (qm7Var == null) {
+            qm7Var = new qm7();
+            threadLocal.set(qm7Var);
         }
-        pm7 pm7Var = (pm7) this.b.a;
-        int a = pm7Var.a(6);
+        rm7 rm7Var = (rm7) this.b.a;
+        int a = rm7Var.a(6);
         if (a != 0) {
-            int i = a + pm7Var.a;
-            int i2 = pm7Var.b.getInt(i) + i + 4 + (this.a << 2);
-            int i3 = pm7Var.b.getInt(i2) + i2;
-            ByteBuffer byteBuffer = pm7Var.b;
-            om7Var.b = byteBuffer;
+            int i = a + rm7Var.a;
+            int i2 = rm7Var.b.getInt(i) + i + 4 + (this.a << 2);
+            int i3 = rm7Var.b.getInt(i2) + i2;
+            ByteBuffer byteBuffer = rm7Var.b;
+            qm7Var.b = byteBuffer;
             if (byteBuffer != null) {
-                om7Var.a = i3;
+                qm7Var.a = i3;
                 int i4 = i3 - byteBuffer.getInt(i3);
-                om7Var.c = i4;
-                om7Var.d = om7Var.b.getShort(i4);
-                return om7Var;
+                qm7Var.c = i4;
+                qm7Var.d = qm7Var.b.getShort(i4);
+                return qm7Var;
             }
-            om7Var.a = 0;
-            om7Var.c = 0;
-            om7Var.d = 0;
+            qm7Var.a = 0;
+            qm7Var.c = 0;
+            qm7Var.d = 0;
         }
-        return om7Var;
+        return qm7Var;
     }
 
     public final String toString() {
@@ -60,11 +60,11 @@ public final class r04 {
         StringBuilder sb = new StringBuilder();
         sb.append(super.toString());
         sb.append(", id:");
-        om7 b = b();
+        qm7 b = b();
         int a = b.a(4);
         sb.append(Integer.toHexString(a != 0 ? b.b.getInt(a + b.a) : 0));
         sb.append(", codepoints:");
-        om7 b2 = b();
+        qm7 b2 = b();
         int a2 = b2.a(16);
         if (a2 != 0) {
             int i2 = a2 + b2.a;

@@ -1,17 +1,90 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
-public final class eyc {
-    public final ArrayList a = new ArrayList();
-    public long b;
-    public float c;
-    public float d;
-    public String e;
-    public String f;
-    public int g;
-    public boolean h;
-    public String i;
+public final class eyc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jyc b;
+
+    public /* synthetic */ eyc(jyc jycVar, byte b) {
+        this.a = b;
+        this.b = jycVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jyc jycVar = this.b;
+        switch (b) {
+            case 0:
+                if (jycVar.c == 3) {
+                    if (jycVar.b.c()) {
+                        bm.g3(this, 300L);
+                        break;
+                    } else {
+                        jycVar.j("draft gone", true);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                float[] fArr = jycVar.Z;
+                if (jycVar.c == 4) {
+                    if (jycVar.b.b(fArr)) {
+                        float f = fArr[0];
+                        float f2 = fArr[1];
+                        boolean z = fArr[2] > 0.5f;
+                        if (Math.abs(f - jycVar.T) > 5.0E-4f || Math.abs(f2 - jycVar.U) > 5.0E-4f || z != jycVar.X) {
+                            if (z && !jycVar.X) {
+                                jycVar.V = jycVar.T;
+                                jycVar.W = jycVar.U;
+                            }
+                            if (z != jycVar.X) {
+                                StringBuilder sb = new StringBuilder("VoiceLive: field: trim ");
+                                sb.append(z ? "drag" : "release");
+                                sb.append(" l=");
+                                sb.append(f);
+                                sb.append(" r=");
+                                sb.append(f2);
+                                sb.append(" total=");
+                                sb.append(jycVar.S);
+                                sb.append(" frozen=");
+                                sb.append(jycVar.j0 != null);
+                                cg4.b(sb.toString());
+                            }
+                            jycVar.T = f;
+                            jycVar.U = f2;
+                            jycVar.X = z;
+                            jycVar.r();
+                            if (!z) {
+                                int i = 0;
+                                for (boolean z2 : jycVar.g(jycVar.b(), jycVar.T, jycVar.U)) {
+                                    if (z2) {
+                                        i++;
+                                    }
+                                }
+                                StringBuilder l = ss9.l(i, "VoiceLive: field: trim applied, ", " of ");
+                                l.append(jycVar.b().size());
+                                l.append(" words cut, text ");
+                                l.append(jycVar.n.length());
+                                l.append(" chars");
+                                cg4.b(l.toString());
+                            }
+                        }
+                    }
+                    bm.g3(this, 50L);
+                    break;
+                }
+                break;
+            default:
+                if (jycVar.c != 0) {
+                    jycVar.v();
+                    if (jycVar.c != 0) {
+                        bm.g3(this, 250L);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
 }

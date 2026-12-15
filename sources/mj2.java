@@ -8,40 +8,40 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class mj2 extends vjc {
-    public final klc e;
+public final class mj2 extends xjc {
+    public final mlc e;
     public final long f;
-    public final ilc h;
+    public final klc h;
     public String n;
-    public jva r;
+    public lva r;
     public boolean s = false;
 
-    public mj2(klc klcVar, long j, ilc ilcVar) {
-        this.e = klcVar;
+    public mj2(mlc mlcVar, long j, klc klcVar) {
+        this.e = mlcVar;
         this.f = j;
-        this.h = ilcVar;
+        this.h = klcVar;
         lj2 lj2Var = new lj2(this, (byte) 0);
-        if (klcVar.b) {
+        if (mlcVar.b) {
             lj2Var.run();
         } else {
-            klcVar.e.add(lj2Var);
+            mlcVar.e.add(lj2Var);
         }
     }
 
-    @Override // vjc
-    public final void a0(ArrayList arrayList, tjc tjcVar) {
+    @Override // xjc
+    public final void a0(ArrayList arrayList, vjc vjcVar) {
         boolean isEmpty = TextUtils.isEmpty(this.n);
         long j = this.f;
         if (isEmpty && j != 0) {
-            iic c = iic.c(1, R.drawable.msg_archive_hide, ii6.M0(2131751194, null));
+            kic c = kic.c(1, R.drawable.msg_archive_hide, ki6.M0(2131751194, null));
             c.s = true;
             arrayList.add(c);
-            arrayList.add(iic.E(null));
+            arrayList.add(kic.E(null));
         }
         if (TextUtils.isEmpty(this.n)) {
-            arrayList.add(iic.v(ii6.M0(2131751193, null)));
+            arrayList.add(kic.v(ki6.M0(2131751193, null)));
         }
         ArrayList arrayList2 = this.e.d;
         int size = arrayList2.size();
@@ -58,68 +58,68 @@ public final class mj2 extends vjc {
                     String L3 = bm.L3(lowerCase);
                     String lowerCase2 = chat.title.toLowerCase();
                     String L32 = bm.L3(lowerCase2);
-                    if (!lowerCase2.startsWith(lowerCase) && !qs9.s(" ", lowerCase, lowerCase2) && !L32.startsWith(L3) && !L32.contains(" ".concat(L3))) {
+                    if (!lowerCase2.startsWith(lowerCase) && !ss9.s(" ", lowerCase, lowerCase2) && !L32.startsWith(L3) && !L32.contains(" ".concat(L3))) {
                     }
                 }
                 long j2 = chat.id;
-                iic iicVar = new iic(11);
-                iicVar.x = true;
-                iicVar.y = -j2;
-                iicVar.N(j == j2);
-                arrayList.add(iicVar);
+                kic kicVar = new kic(11);
+                kicVar.x = true;
+                kicVar.y = -j2;
+                kicVar.N(j == j2);
+                arrayList.add(kicVar);
             }
         }
         if (TextUtils.isEmpty(this.n) && i == 0) {
-            iic c2 = iic.c(2, R.drawable.msg_channel_create, ii6.M0(2131751191, null));
+            kic c2 = kic.c(2, R.drawable.msg_channel_create, ki6.M0(2131751191, null));
             c2.r = true;
             arrayList.add(c2);
         }
-        arrayList.add(iic.E(null));
-        jva jvaVar = this.r;
-        if (jvaVar != null) {
-            jvaVar.setVisibility(i > 5 ? 0 : 8);
+        arrayList.add(kic.E(null));
+        lva lvaVar = this.r;
+        if (lvaVar != null) {
+            lvaVar.setVisibility(i > 5 ? 0 : 8);
         }
     }
 
-    @Override // vjc
+    @Override // xjc
     public final CharSequence b0() {
-        return ii6.M0(2131751190, null);
+        return ki6.M0(2131751190, null);
     }
 
-    @Override // vjc
-    public final void c0(iic iicVar, View view) {
-        int i = iicVar.d;
-        ilc ilcVar = this.h;
+    @Override // xjc
+    public final void c0(kic kicVar, View view) {
+        int i = kicVar.d;
+        klc klcVar = this.h;
         if (i == 1) {
-            ilcVar.a(null);
+            klcVar.a(null);
             finishFragment();
             return;
         }
         if (i != 2) {
-            if (iicVar.a == 12) {
+            if (kicVar.a == 12) {
                 finishFragment();
-                ilcVar.a(getMessagesController().M0(Long.valueOf(-iicVar.y)));
+                klcVar.a(getMessagesController().M0(Long.valueOf(-kicVar.y)));
                 return;
             }
             return;
         }
         this.s = true;
-        SharedPreferences e1 = mj7.e1();
+        SharedPreferences e1 = oj7.e1();
         boolean z = o21.a;
         presentFragment(new x8(0));
         e1.edit().putBoolean("channel_intro", true).apply();
     }
 
-    @Override // vjc, org.telegram.ui.ActionBar.e
+    @Override // xjc, org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
-        iva D = this.simpleActionBar.D();
+        kva D = this.simpleActionBar.D();
         getResourceProvider();
-        jva a = D.a(0, R.drawable.outline_header_search);
+        lva a = D.a(0, R.drawable.outline_header_search);
         a.N();
         a.E0 = new y20(this, (byte) 6);
         this.r = a;
-        a.setSearchFieldHint(ii6.M0(2131745476, null));
-        this.r.setContentDescription(ii6.M0(2131745476, null));
+        a.setSearchFieldHint(ki6.M0(2131745476, null));
+        this.r.setContentDescription(ki6.M0(2131745476, null));
         this.r.setVisibility(8);
         setHasOwnBackground(true);
         super.createView(context);
@@ -128,13 +128,13 @@ public final class mj2 extends vjc {
         return this.fragmentView;
     }
 
-    @Override // vjc
-    public final boolean d0(iic iicVar, View view) {
+    @Override // xjc
+    public final boolean d0(kic kicVar, View view) {
         return false;
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final eg9 getListViewForSimpleGlass() {
+    public final gg9 getListViewForSimpleGlass() {
         return this.a;
     }
 
@@ -147,9 +147,9 @@ public final class mj2 extends vjc {
     public final void onResume() {
         super.onResume();
         if (this.s) {
-            klc klcVar = this.e;
-            klcVar.b = false;
-            klcVar.e.add(new lj2(this, (byte) 1));
+            mlc mlcVar = this.e;
+            mlcVar.b = false;
+            mlcVar.e.add(new lj2(this, (byte) 1));
             this.s = false;
         }
     }

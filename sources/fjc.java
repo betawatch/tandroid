@@ -1,62 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class fjc extends h3a {
-    public final ThreadLocal f;
-    private volatile boolean threadLocalIsSet;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public fjc(qz2 qz2Var, d03 d03Var) {
-        super(qz2Var, d03Var.get(r0) == null ? d03Var.plus(r0) : d03Var);
-        gjc gjcVar = gjc.a;
-        this.f = new ThreadLocal();
-        if (qz2Var.getContext().get(bm2.b) instanceof g03) {
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes2.dex */
+public final class fjc extends TextView {
+    public boolean a;
+    public final gn b;
+    public nk2 c;
+
+    public fjc(Activity activity) {
+        super(activity);
+        this.b = new gn(this, 0L, 350L, f73.h);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        this.a = z;
+        boolean z3 = true;
+        if (!z2) {
+            this.b.f(z, true);
+        }
+        if (!isPressed() && !z) {
+            z3 = false;
+        }
+        super.setPressed(z3);
+        invalidate();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(this.a);
+        if (d <= 0.0f) {
+            super.onDraw(canvas);
             return;
         }
-        Object c = gtd.c(d03Var, null);
-        gtd.a(d03Var, c);
-        T(d03Var, c);
-    }
-
-    public final boolean S() {
-        boolean z = this.threadLocalIsSet && this.f.get() == null;
-        this.f.remove();
-        return !z;
-    }
-
-    public final void T(d03 d03Var, Object obj) {
-        this.threadLocalIsSet = true;
-        this.f.set(new g68(d03Var, obj));
-    }
-
-    @Override // h3a, g26
-    public final void g(Object obj) {
-        if (this.threadLocalIsSet) {
-            g68 g68Var = (g68) this.f.get();
-            if (g68Var != null) {
-                gtd.a((d03) g68Var.a, g68Var.b);
-            }
-            this.f.remove();
+        if (d < 1.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+            float f = 1.0f - (0.2f * d);
+            canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
+            canvas2.translate(0.0f, bm.M(-12.0f) * d);
+            super.onDraw(canvas2);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
         }
-        Object a = dae.a(obj);
-        qz2 qz2Var = this.e;
-        d03 context = qz2Var.getContext();
-        Object c = gtd.c(context, null);
-        fjc c2 = c != gtd.a ? fpe.c(qz2Var, context, c) : null;
-        try {
-            this.e.resumeWith(a);
-            if (c2 == null || c2.S()) {
-                gtd.a(context, c);
-            }
-        } catch (Throwable th) {
-            if (c2 == null || c2.S()) {
-                gtd.a(context, c);
-            }
-            throw th;
+        if (this.c == null) {
+            nk2 nk2Var = new nk2(bm.M(16.0f), bm.M(2.0f), getCurrentTextColor());
+            this.c = nk2Var;
+            nk2Var.setCallback(this);
         }
+        this.c.b(getCurrentTextColor());
+        float f2 = 1.0f - d;
+        this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (bm.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * bm.M(12.0f))));
+        this.c.setAlpha((int) (d * 255.0f));
+        this.c.draw(canvas2);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        super.setPressed(z || this.a);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.c == drawable || super.verifyDrawable(drawable);
     }
 }

@@ -5,7 +5,7 @@ import android.util.Log;
 import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes3.dex */
 public final class hb4 {
     public static hb4 e;
@@ -31,43 +31,43 @@ public final class hb4 {
     /* JADX WARN: Multi-variable type inference failed */
     public final ib4 a() {
         boolean z;
-        lee leeVar = new lee();
+        nee neeVar = new nee();
         boolean z2 = this.c;
-        leeVar.a = z2 ? 1 : 0;
+        neeVar.a = z2 ? 1 : 0;
         boolean z3 = this.a;
-        leeVar.b = z3 ? 1 : 0;
+        neeVar.b = z3 ? 1 : 0;
         boolean z4 = false;
-        leeVar.c = 0;
-        leeVar.d = false;
-        leeVar.e = this.b;
-        leeVar.f = -1.0f;
+        neeVar.c = 0;
+        neeVar.d = false;
+        neeVar.e = this.b;
+        neeVar.f = -1.0f;
         if (z2 == 2 || z3 != 2) {
             z = true;
         } else {
             Log.e("FaceDetector", "Contour is not supported for non-SELFIE mode.");
             z = false;
         }
-        if (leeVar.b == 2 && leeVar.c == 1) {
+        if (neeVar.b == 2 && neeVar.c == 1) {
             Log.e("FaceDetector", "Classification is not supported with contour.");
         } else {
             z4 = z;
         }
         if (z4) {
-            return new ib4(new frd((Context) this.d, leeVar));
+            return new ib4(new hrd((Context) this.d, neeVar));
         }
-        hi6.j("Invalid build options");
+        ji6.j("Invalid build options");
         return null;
     }
 
-    public final b9d b(String str) {
+    public final d9d b(String str) {
         d();
-        b9d b9dVar = (b9d) ((HashMap) this.d).get(str);
-        if (b9dVar == null) {
+        d9d d9dVar = (d9d) ((HashMap) this.d).get(str);
+        if (d9dVar == null) {
             return null;
         }
-        b9dVar.a = Math.max(b9dVar.a, System.currentTimeMillis());
+        d9dVar.a = Math.max(d9dVar.a, System.currentTimeMillis());
         e();
-        return b9dVar;
+        return d9dVar;
     }
 
     public final void d() {
@@ -78,18 +78,18 @@ public final class hb4 {
         if (((HashMap) this.d) == null) {
             this.d = new HashMap();
         }
-        Utilities.e.b(new y8d(this, (byte) 1));
+        Utilities.e.b(new a9d(this, (byte) 1));
     }
 
     public final void e() {
         byte b = 0;
-        bm.r(new y8d(this, b));
+        bm.r(new a9d(this, b));
         if (this.c) {
             return;
         }
-        y8d y8dVar = new y8d(this, b);
+        a9d a9dVar = new a9d(this, b);
         boolean z = o21.a;
-        bm.g3(y8dVar, 1000L);
+        bm.g3(a9dVar, 1000L);
     }
 
     /* JADX WARN: Multi-variable type inference failed */

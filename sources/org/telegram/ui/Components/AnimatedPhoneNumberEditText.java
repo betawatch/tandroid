@@ -10,9 +10,9 @@ import android.util.TypedValue;
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public class AnimatedPhoneNumberEditText extends qm5 {
+public class AnimatedPhoneNumberEditText extends sm5 {
     public static final /* synthetic */ int c2 = 0;
     public final ArrayList Q1;
     public final ArrayList R1;
@@ -25,7 +25,7 @@ public class AnimatedPhoneNumberEditText extends qm5 {
     public final ArrayList Y1;
     public Boolean Z1;
     public String a2;
-    public qg7 b2;
+    public sg7 b2;
 
     public AnimatedPhoneNumberEditText(Context context) {
         super(context);
@@ -38,7 +38,7 @@ public class AnimatedPhoneNumberEditText extends qm5 {
         this.Y1 = new ArrayList();
     }
 
-    @Override // qm5
+    @Override // sm5
     public final void B(int i) {
         ArrayList arrayList = this.X1;
         if (i < arrayList.size()) {
@@ -54,7 +54,7 @@ public class AnimatedPhoneNumberEditText extends qm5 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((nza) obj).d();
+            ((pza) obj).d();
         }
         if (z) {
             return;
@@ -62,7 +62,7 @@ public class AnimatedPhoneNumberEditText extends qm5 {
         super.setHintText(str);
     }
 
-    @Override // qm5
+    @Override // sm5
     public String getHintText() {
         return this.a2;
     }
@@ -71,7 +71,7 @@ public class AnimatedPhoneNumberEditText extends qm5 {
         return this.U1;
     }
 
-    @Override // qm5
+    @Override // sm5
     public void setHintText(String str) {
         boolean isEmpty;
         float f;
@@ -87,7 +87,7 @@ public class AnimatedPhoneNumberEditText extends qm5 {
             while (i < size) {
                 Object obj = arrayList2.get(i);
                 i++;
-                ((nza) obj).d();
+                ((pza) obj).d();
             }
             arrayList2.clear();
             this.Z1 = Boolean.valueOf(z);
@@ -105,7 +105,7 @@ public class AnimatedPhoneNumberEditText extends qm5 {
         }
         if (isEmpty) {
             int length = str2.length();
-            qg7 qg7Var = new qg7((Object) this, z, (Object) str, (byte) 5);
+            sg7 sg7Var = new sg7((Object) this, z, (Object) str, (byte) 5);
             Runnable runnable = this.b2;
             if (runnable != null) {
                 removeCallbacks(runnable);
@@ -118,21 +118,21 @@ public class AnimatedPhoneNumberEditText extends qm5 {
                     f = 0.0f;
                     f2 = 1.0f;
                 }
-                nza nzaVar = new nza(Integer.valueOf(i2), this.W1);
+                pza pzaVar = new pza(Integer.valueOf(i2), this.W1);
                 float f3 = f2 * 100.0f;
-                oza ozaVar = new oza(f3);
-                ozaVar.b(500.0f);
-                ozaVar.a(1.0f);
-                ozaVar.i = f3;
-                nzaVar.m = ozaVar;
-                nzaVar.b = 100.0f * f;
-                nzaVar.c = true;
-                arrayList2.add(nzaVar);
+                qza qzaVar = new qza(f3);
+                qzaVar.b(500.0f);
+                qzaVar.a(1.0f);
+                qzaVar.i = f3;
+                pzaVar.m = qzaVar;
+                pzaVar.b = 100.0f * f;
+                pzaVar.c = true;
+                arrayList2.add(pzaVar);
                 arrayList.add(Float.valueOf(f));
-                postDelayed(new c1(nzaVar, (byte) 18), i2 * 5);
+                postDelayed(new c1(pzaVar, (byte) 18), i2 * 5);
             }
-            this.b2 = qg7Var;
-            postDelayed(qg7Var, (length * 5) + 150);
+            this.b2 = sg7Var;
+            postDelayed(sg7Var, (length * 5) + 150);
         }
     }
 
@@ -198,7 +198,7 @@ public class AnimatedPhoneNumberEditText extends qm5 {
         this.S1.setColor(i);
     }
 
-    @Override // qm5, org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView
+    @Override // sm5, org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView
     public final void setTextSize(int i, float f) {
         super.setTextSize(i, f);
         this.S1.setTextSize(TypedValue.applyDimension(i, f, getResources().getDisplayMetrics()));

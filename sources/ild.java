@@ -1,32 +1,53 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class ild extends c4 {
-    public static final Parcelable.Creator<ild> CREATOR = new okd((byte) 11);
-    public final long a;
+public final class ild extends xed {
+    public final /* synthetic */ byte b;
+    public final TaskCompletionSource c;
 
-    public ild(long j) {
-        this.a = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ild(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 14);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof ild) && this.a == ((ild) obj).a;
+    @Override // xed
+    public final void Q(Status status, boolean z) {
+        switch (this.b) {
+            case 1:
+                hbf.a(status, Boolean.valueOf(z), this.c);
+                break;
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
+    @Override // xed
+    public final void R(Status status, na8 na8Var) {
+        switch (this.b) {
+            case 0:
+                int i = w80.b;
+                boolean b = status.b();
+                TaskCompletionSource taskCompletionSource = this.c;
+                if (!b) {
+                    taskCompletionSource.setException(d2e.a(status));
+                    break;
+                } else {
+                    taskCompletionSource.setResult(na8Var);
+                    break;
+                }
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        o9f.s(parcel, r);
+    @Override // xed
+    public final void S(int i, boolean z) {
+        switch (this.b) {
+            case 1:
+                hbf.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                break;
+        }
     }
 }

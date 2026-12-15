@@ -35,9 +35,9 @@ import org.telegram.ui.BubbleActivity;
 import org.telegram.ui.Components.Switch;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mh0 implements i45, vd, qb4, ja6, xmc, tmc, uf9, wz7, cad, s78, hm0, tf9, hua, gua, pwa, lmb, hf9, CameraView.CameraViewDelegate, vd1 {
+public final /* synthetic */ class mh0 implements k45, vd, qb4, la6, anc, wmc, wf9, yz7, ead, u78, hm0, vf9, jua, iua, rwa, nmb, jf9, CameraView.CameraViewDelegate, vd1 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -46,62 +46,62 @@ public final /* synthetic */ class mh0 implements i45, vd, qb4, ja6, xmc, tmc, u
         this.b = obj;
     }
 
-    @Override // hua
+    @Override // jua
     public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
-        eg9 eg9Var = (eg9) recyclerView;
-        em0.a(eg9Var, canvas, rectF, eg9Var, (iua) this.b);
+        gg9 gg9Var = (gg9) recyclerView;
+        em0.a(gg9Var, canvas, rectF, gg9Var, (kua) this.b);
     }
 
-    @Override // s78
-    public final void b(u78 u78Var) {
+    @Override // u78
+    public final void b(w78 w78Var) {
         BubbleActivity bubbleActivity = (BubbleActivity) this.b;
         BubbleActivity bubbleActivity2 = BubbleActivity.b0;
-        hoa.B = false;
+        joa.B = false;
         Intent intent = bubbleActivity.V;
         if (intent != null) {
             bubbleActivity.z(intent, bubbleActivity.W, bubbleActivity.Y, true, bubbleActivity.X);
             bubbleActivity.V = null;
         }
         bubbleActivity.T.d0();
-        sv7.e().k(sv7.q0, u78Var);
+        uv7.e().k(uv7.q0, w78Var);
     }
 
-    @Override // uf9
+    @Override // wf9
     public final boolean c(int i, View view) {
-        lpa lpaVar = ((ps0) this.b).a0;
-        if (lpaVar.H.F1 || !(view instanceof usa)) {
+        npa npaVar = ((ps0) this.b).a0;
+        if (npaVar.H.F1 || !(view instanceof wsa)) {
             return false;
         }
-        bb7 messageObject = ((usa) view).getMessageObject();
-        if (lpaVar.c(messageObject)) {
-            lpaVar.g(messageObject);
+        db7 messageObject = ((wsa) view).getMessageObject();
+        if (npaVar.c(messageObject)) {
+            npaVar.g(messageObject);
             return true;
         }
-        lpaVar.e(messageObject);
+        npaVar.e(messageObject);
         return true;
     }
 
-    @Override // gua
+    @Override // iua
     public final float d(RecyclerView recyclerView) {
-        return iua.j(recyclerView);
+        return kua.j(recyclerView);
     }
 
-    @Override // hf9
+    @Override // jf9
     public final void e() {
-        ((m45) this.b).g();
+        ((o45) this.b).g();
     }
 
-    @Override // tmc
+    @Override // wmc
     public final Object f(Integer num, Object obj) {
-        lpa lpaVar = (lpa) this.b;
+        npa npaVar = (npa) this.b;
         if (num.intValue() != -1) {
             return Boolean.FALSE;
         }
-        new ss0(lpaVar.a, ii6.M0(2131746335, null), new ah2(lpaVar, (byte) 8)).show();
+        new ss0(npaVar.a, ki6.M0(2131746335, null), new ah2(npaVar, (byte) 8)).show();
         return Boolean.TRUE;
     }
 
-    @Override // tf9
+    @Override // vf9
     public final void g(float f, float f2, int i, View view) {
         p71 p71Var = (p71) this.b;
         ArrayList arrayList = p71Var.c;
@@ -109,14 +109,14 @@ public final /* synthetic */ class mh0 implements i45, vd, qb4, ja6, xmc, tmc, u
         if (((o71) arrayList.get(i)).a != 1) {
             if (((o71) arrayList.get(i)).a == 2) {
                 g71 g71Var = ((o71) arrayList.get(i)).c;
-                b46 b46Var = new b46(p71Var, view.getContext());
-                b46Var.h(false);
-                b46Var.setParentWindow(dk.N(p71Var, b46Var, view, f, f2));
-                b46Var.setCallback(new m71(p71Var, g71Var, b));
+                d46 d46Var = new d46(p71Var, view.getContext());
+                d46Var.h(false);
+                d46Var.setParentWindow(dk.N(p71Var, d46Var, view, f, f2));
+                d46Var.setCallback(new m71(p71Var, g71Var, b));
                 return;
             }
             if (((o71) arrayList.get(i)).a == 4) {
-                de deVar = dk.L(p71Var.getParentActivity(), ii6.M0(2131747555, null), ii6.M0(2131747556, null), ii6.M0(2131751557, null), new ct0(p71Var, (byte) 14), null).a;
+                de deVar = dk.L(p71Var.getParentActivity(), ki6.M0(2131747555, null), ki6.M0(2131747556, null), ki6.M0(2131751557, null), new ct0(p71Var, (byte) 14), null).a;
                 deVar.show();
                 deVar.i();
                 return;
@@ -140,13 +140,13 @@ public final /* synthetic */ class mh0 implements i45, vd, qb4, ja6, xmc, tmc, u
         p71Var.presentFragment(om3Var);
     }
 
-    @Override // gua
+    @Override // iua
     public final RecyclerView h(View view) {
         return ((x71) this.b).a(view);
     }
 
-    @Override // cad
-    public final void i(WebView webView, oy oyVar, Uri uri, boolean z, q16 q16Var) {
+    @Override // ead
+    public final void i(WebView webView, oy oyVar, Uri uri, boolean z, s16 s16Var) {
         uw0 uw0Var = (uw0) this.b;
         zw0 zw0Var = uw0Var.R;
         if (webView != uw0Var || zw0Var == null) {
@@ -174,28 +174,28 @@ public final /* synthetic */ class mh0 implements i45, vd, qb4, ja6, xmc, tmc, u
             if (string.isEmpty() || string.length() > 128) {
                 zw0Var.e("onBotWebMessage ignored: invalid event type");
             } else {
-                bm.f3(new wg7((Object) zw0Var, (Object) webView, (Object) d, (Object) string, (Object) jSONObject.optString("eventData", null), (byte) 7));
+                bm.f3(new yg7((Object) zw0Var, (Object) webView, (Object) d, (Object) string, (Object) jSONObject.optString("eventData", null), (byte) 7));
             }
         } catch (JSONException e) {
             cg4.g(e, true);
         }
     }
 
-    @Override // xmc
+    @Override // anc
     public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         int i;
-        ayb aybVar;
+        cyb cybVar;
         byte b = this.a;
         Object obj3 = this.b;
         switch (b) {
             case 9:
-                ((eq0) obj3).b0((iic) obj);
+                ((eq0) obj3).b0((kic) obj);
                 break;
             default:
                 iu0 iu0Var = (iu0) obj3;
-                iic iicVar = (iic) obj;
+                kic kicVar = (kic) obj;
                 ju0 ju0Var = iu0Var.r;
-                if (!(iicVar.H instanceof TL_stars.StarsTransaction)) {
+                if (!(kicVar.H instanceof TL_stars.StarsTransaction)) {
                     if (iu0Var.h) {
                         iu0Var.h = false;
                         iu0Var.a();
@@ -205,23 +205,23 @@ public final /* synthetic */ class mh0 implements i45, vd, qb4, ja6, xmc, tmc, u
                     Context context = iu0Var.getContext();
                     long j = ju0Var.b;
                     i = ((e) ju0Var).currentAccount;
-                    TL_stars.StarsTransaction starsTransaction = (TL_stars.StarsTransaction) iicVar.H;
-                    aybVar = ((e) ju0Var).resourceProvider;
-                    k9b.m1(context, true, j, i, starsTransaction, aybVar);
+                    TL_stars.StarsTransaction starsTransaction = (TL_stars.StarsTransaction) kicVar.H;
+                    cybVar = ((e) ju0Var).resourceProvider;
+                    m9b.m1(context, true, j, i, starsTransaction, cybVar);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // pwa
+    @Override // rwa
     public final void k(int i) {
-        hoa.q().edit().putInt("cache_limit", ((Integer) ((ArrayList) this.b).get(i)).intValue()).apply();
+        joa.q().edit().putInt("cache_limit", ((Integer) ((ArrayList) this.b).get(i)).intValue()).apply();
     }
 
-    @Override // lmb
+    @Override // nmb
     public final void m(Canvas canvas, RectF rectF, float f) {
-        y91 y91Var = (y91) ((ckd) this.b).a;
+        y91 y91Var = (y91) ((ekd) this.b).a;
         Paint paint = y91Var.x;
         TextPaint textPaint = y91Var.e;
         paint.setAlpha((int) (80.0f * f));
@@ -266,24 +266,24 @@ public final /* synthetic */ class mh0 implements i45, vd, qb4, ja6, xmc, tmc, u
                     return;
                 }
             case 4:
-                ((nba) obj).run();
+                ((pba) obj).run();
                 break;
             case 5:
-                ((nba) obj).run();
+                ((pba) obj).run();
                 break;
             case 6:
-                ((yz4) obj).run();
+                ((a05) obj).run();
                 break;
             case 7:
                 TLRPC.TL_payments_giveawayInfoResults tL_payments_giveawayInfoResults = (TLRPC.TL_payments_giveawayInfoResults) obj;
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
-                    m05.U0(Q, tL_payments_giveawayInfoResults.gift_code_slug, null);
+                    o05.U0(Q, tL_payments_giveawayInfoResults.gift_code_slug, null);
                     break;
                 }
                 break;
             case 15:
-                ((wg7) obj).run();
+                ((yg7) obj).run();
                 break;
             case 23:
                 d81 d81Var = (d81) obj;
@@ -293,54 +293,54 @@ public final /* synthetic */ class mh0 implements i45, vd, qb4, ja6, xmc, tmc, u
                 c81Var.setCancelable(false);
                 Context context = d81Var.getContext();
                 byte b3 = 5;
-                n7a n7aVar = new n7a(context, b3);
-                hb9 hb9Var = new hb9(context);
-                hb9Var.setAutoRepeat(true);
-                hb9Var.f(R.raw.utyan_cache, sv7.f2, sv7.f2, null);
-                n7aVar.addView(hb9Var, j3f.d(sv7.f2, 150.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
-                hb9Var.d();
+                p7a p7aVar = new p7a(context, b3);
+                jb9 jb9Var = new jb9(context);
+                jb9Var.setAutoRepeat(true);
+                jb9Var.f(R.raw.utyan_cache, uv7.f2, uv7.f2, null);
+                p7aVar.addView(jb9Var, l3f.d(uv7.f2, 150.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
+                jb9Var.d();
                 jo joVar = new jo(context, false, true, true);
-                n7aVar.b = joVar;
+                p7aVar.b = joVar;
                 f73 f73Var = f73.g;
                 joVar.b(0.35f, 120L, f73Var);
                 joVar.setGravity(1);
-                int i2 = eyb.d5;
-                gzb.U(joVar, i2, null);
+                int i2 = gyb.d5;
+                izb.U(joVar, i2, null);
                 joVar.setTextSize(bm.M(24.0f));
                 joVar.setTypeface(bm.o());
-                n7aVar.addView(joVar, j3f.d(-1, 32.0f, 49, 0.0f, 176.0f, 0.0f, 0.0f));
+                p7aVar.addView(joVar, l3f.d(-1, 32.0f, 49, 0.0f, 176.0f, 0.0f, 0.0f));
                 e81 e81Var = new e81(context);
                 Paint paint = new Paint(1);
                 e81Var.a = paint;
                 Paint paint2 = new Paint(1);
                 e81Var.b = paint2;
                 e81Var.d = new gn(350L, e81Var, f73Var);
-                int i3 = eyb.H6;
-                paint.setColor(eyb.v0(null, i3, false));
-                paint2.setColor(eyb.p1(0.2f, eyb.v0(null, i3, false)));
-                n7aVar.c = e81Var;
-                n7aVar.addView(e81Var, j3f.d(sv7.O3, 5.0f, 49, 0.0f, 226.0f, 0.0f, 0.0f));
+                int i3 = gyb.H6;
+                paint.setColor(gyb.v0(null, i3, false));
+                paint2.setColor(gyb.p1(0.2f, gyb.v0(null, i3, false)));
+                p7aVar.c = e81Var;
+                p7aVar.addView(e81Var, l3f.d(uv7.O3, 5.0f, 49, 0.0f, 226.0f, 0.0f, 0.0f));
                 TextView textView = new TextView(context);
                 textView.setGravity(1);
                 zu2.s(textView, i2, null, 1, 16.0f);
-                textView.setText(ii6.M0(2131752005, null));
-                n7aVar.addView(textView, j3f.d(-1, -2.0f, 49, 0.0f, 261.0f, 0.0f, 0.0f));
+                textView.setText(ki6.M0(2131752005, null));
+                p7aVar.addView(textView, l3f.d(-1, -2.0f, 49, 0.0f, 261.0f, 0.0f, 0.0f));
                 TextView textView2 = new TextView(context);
                 textView2.setGravity(1);
-                gzb.X(textView2, i2, null);
+                izb.X(textView2, i2, null);
                 zu2.p(14.0f, 1, 2131752004, textView2, null);
-                n7aVar.addView(textView2, j3f.d(sv7.O3, -2.0f, 49, 0.0f, 289.0f, 0.0f, 0.0f));
-                n7aVar.f(0.0f);
-                c81Var.N = n7aVar;
+                p7aVar.addView(textView2, l3f.d(uv7.O3, -2.0f, 49, 0.0f, 289.0f, 0.0f, 0.0f));
+                p7aVar.f(0.0f);
+                c81Var.N = p7aVar;
                 boolean[] zArr = {false};
                 float[] fArr = {0.0f};
                 boolean[] zArr2 = {false};
-                cg7 cg7Var = new cg7(d81Var, n7aVar, fArr, zArr2, (byte) 17);
+                eg7 eg7Var = new eg7(d81Var, p7aVar, fArr, zArr2, (byte) 17);
                 long[] jArr = {-1};
-                bm.g3(new cg7(d81Var, zArr, jArr, c81Var, (byte) 18), 150L);
+                bm.g3(new eg7(d81Var, zArr, jArr, c81Var, (byte) 18), 150L);
                 l81 l81Var = d81Var.d;
-                p pVar = new p(fArr, zArr2, cg7Var, b3);
-                b81 b81Var = new b81(zArr, n7aVar, jArr, c81Var, (byte) 0);
+                p pVar = new p(fArr, zArr2, eg7Var, b3);
+                b81 b81Var = new b81(zArr, p7aVar, jArr, c81Var, (byte) 0);
                 p81 p81Var = l81Var.e0;
                 if (p81Var != null) {
                     p81Var.d();
@@ -361,36 +361,36 @@ public final /* synthetic */ class mh0 implements i45, vd, qb4, ja6, xmc, tmc, u
                 }
                 break;
             default:
-                xlb xlbVar = ((nlb) ((md1) obj)).S1;
-                mlb mlbVar = xlbVar.Y0;
-                if (mlbVar != null) {
-                    mlbVar.s(null, null, true);
+                zlb zlbVar = ((plb) ((md1) obj)).S1;
+                olb olbVar = zlbVar.Y0;
+                if (olbVar != null) {
+                    olbVar.s(null, null, true);
                 }
-                blb blbVar = xlbVar.w1;
-                if (blbVar != null) {
-                    blbVar.h0();
+                dlb dlbVar = zlbVar.w1;
+                if (dlbVar != null) {
+                    dlbVar.h0();
                 }
-                nlb nlbVar = xlbVar.d1;
-                if (nlbVar != null) {
-                    nlbVar.setHasRoundVideo(false);
+                plb plbVar = zlbVar.d1;
+                if (plbVar != null) {
+                    plbVar.setHasRoundVideo(false);
                 }
-                gib gibVar = xlbVar.L1;
-                if (gibVar != null) {
-                    File file = gibVar.o0;
+                iib iibVar = zlbVar.L1;
+                if (iibVar != null) {
+                    File file = iibVar.o0;
                     if (file != null) {
                         try {
                             file.delete();
                         } catch (Exception unused) {
                         }
-                        gibVar = xlbVar.L1;
-                        gibVar.o0 = null;
+                        iibVar = zlbVar.L1;
+                        iibVar.o0 = null;
                     }
-                    if (gibVar.p0 != null) {
+                    if (iibVar.p0 != null) {
                         try {
-                            new File(xlbVar.L1.p0).delete();
+                            new File(zlbVar.L1.p0).delete();
                         } catch (Exception unused2) {
                         }
-                        xlbVar.L1.p0 = null;
+                        zlbVar.L1.p0 = null;
                         break;
                     }
                 }
@@ -406,48 +406,48 @@ public final /* synthetic */ class mh0 implements i45, vd, qb4, ja6, xmc, tmc, u
         zb1Var.f = new Handler(handlerThread.getLooper());
         bm.g3(zb1Var.f0, 0L);
         if (zb1Var.g0()) {
-            nza nzaVar = zb1Var.F;
-            if (nzaVar != null) {
-                nzaVar.d();
+            pza pzaVar = zb1Var.F;
+            if (pzaVar != null) {
+                pzaVar.d();
                 zb1Var.F = null;
             }
-            nza nzaVar2 = new nza(new vo4(0.0f));
-            zb1Var.F = nzaVar2;
-            nzaVar2.b(new tb1(zb1Var, (byte) 1));
+            pza pzaVar2 = new pza(new vo4(0.0f));
+            zb1Var.F = pzaVar2;
+            pzaVar2.b(new tb1(zb1Var, (byte) 1));
             zb1Var.F.a(new qx0(zb1Var, (byte) 3));
-            zb1Var.F.m = new oza(500.0f);
+            zb1Var.F.m = new qza(500.0f);
             zb1Var.F.m.a(0.8f);
             zb1Var.F.m.b(250.0f);
             zb1Var.F.h();
         }
     }
 
-    @Override // i45
+    @Override // k45
     public final void q(int i) {
         oh0 oh0Var = (oh0) this.b;
-        m45 m45Var = oh0Var.a;
-        b45 b45Var = oh0Var.h;
-        if (Build.VERSION.SDK_INT < 31 || b45Var == null) {
+        o45 o45Var = oh0Var.a;
+        d45 d45Var = oh0Var.h;
+        if (Build.VERSION.SDK_INT < 31 || d45Var == null) {
             return;
         }
-        if (oh0Var.m || m45.f().a) {
-            if (l4e.a(i, 4) || l4e.a(i, 2)) {
-                w45 e = m45Var.e();
+        if (oh0Var.m || o45.f().a) {
+            if (n4e.a(i, 4) || n4e.a(i, 2)) {
+                y45 e = o45Var.e();
                 ViewGroup viewGroup = oh0Var.o;
                 if (viewGroup != null) {
                     e.b(viewGroup.getY(), oh0Var.n.getWidth(), oh0Var.o.getY() + oh0Var.o.getHeight());
                 }
-                b45Var.g(e);
+                d45Var.g(e);
             }
-            b45Var.c = oh0Var.p;
-            b45Var.d = oh0Var.n;
-            b45Var.f(!(m45Var.j > 0));
-            int i2 = m45Var.k;
-            int i3 = m45Var.l;
-            b45Var.t = i2;
-            b45Var.u = i3;
-            b45Var.h();
-            b45Var.e();
+            d45Var.c = oh0Var.p;
+            d45Var.d = oh0Var.n;
+            d45Var.f(!(o45Var.j > 0));
+            int i2 = o45Var.k;
+            int i3 = o45Var.l;
+            d45Var.t = i2;
+            d45Var.u = i3;
+            d45Var.h();
+            d45Var.e();
             Runnable runnable = oh0Var.k;
             if (runnable != null) {
                 runnable.run();
@@ -455,18 +455,18 @@ public final /* synthetic */ class mh0 implements i45, vd, qb4, ja6, xmc, tmc, u
         }
     }
 
-    @Override // gua
+    @Override // iua
     public final /* synthetic */ void r(RecyclerView recyclerView) {
-        qs9.d(recyclerView);
+        ss9.d(recyclerView);
     }
 
-    @Override // wz7
-    public final pdd r1(View view, pdd pddVar) {
+    @Override // yz7
+    public final rdd r1(View view, rdd rddVar) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 12:
-                vw5 I0 = bm.I0(pddVar, false);
+                xw5 I0 = bm.I0(rddVar, false);
                 at0 at0Var = ((zs0) obj).d;
                 int i = I0.a;
                 int i2 = I0.b;
@@ -485,11 +485,11 @@ public final /* synthetic */ class mh0 implements i45, vd, qb4, ja6, xmc, tmc, u
                 break;
             case 16:
                 pz0 pz0Var = (pz0) obj;
-                pz0Var.s = pddVar.a.f(2).d;
+                pz0Var.s = rddVar.a.f(2).d;
                 pz0Var.invalidate();
                 break;
             default:
-                vw5 I02 = bm.I0(pddVar, false);
+                xw5 I02 = bm.I0(rddVar, false);
                 w21 w21Var = ((x21) obj).a;
                 if (w21Var != null) {
                     w21Var.setPadding(I02.a, I02.b, I02.c, I02.d);
@@ -497,7 +497,7 @@ public final /* synthetic */ class mh0 implements i45, vd, qb4, ja6, xmc, tmc, u
                 view.requestLayout();
                 break;
         }
-        return pdd.b;
+        return rdd.b;
     }
 
     @Override // qb4
@@ -505,12 +505,12 @@ public final /* synthetic */ class mh0 implements i45, vd, qb4, ja6, xmc, tmc, u
         ((Switch) this.b).invalidate();
     }
 
-    @Override // tf9
+    @Override // vf9
     public final boolean z(View view) {
         return false;
     }
 
-    @Override // pwa
+    @Override // rwa
     public final void p() {
     }
 
@@ -518,7 +518,7 @@ public final /* synthetic */ class mh0 implements i45, vd, qb4, ja6, xmc, tmc, u
     public final void E(float f, int i) {
     }
 
-    @Override // tf9
+    @Override // vf9
     public final void l(View view, float f, float f2) {
     }
 }

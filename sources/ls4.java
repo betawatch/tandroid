@@ -8,13 +8,13 @@ import android.view.View;
 import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class ls4 extends URLSpan {
     public static final /* synthetic */ int e = 0;
     public final String a;
     public final TLRPC.TL_messageEntityFormattedDate b;
-    public final xwb c;
+    public final zwb c;
     public final boolean d;
 
     public ls4(ls4 ls4Var, boolean z) {
@@ -50,7 +50,7 @@ public final class ls4 extends URLSpan {
                     int spanStart = r4.getSpanStart(ls4Var);
                     int spanEnd = r4.getSpanEnd(ls4Var);
                     if (spanStart >= 0 && spanEnd >= spanStart) {
-                        String A = z ? ii6.A(ls4Var.b, System.currentTimeMillis(), Locale.getDefault(), false) : ls4Var.a;
+                        String A = z ? ki6.A(ls4Var.b, System.currentTimeMillis(), Locale.getDefault(), false) : ls4Var.a;
                         r4.removeSpan(ls4Var);
                         r4.replace(spanStart, spanEnd, A);
                         r4.setSpan(new ls4(ls4Var, z), spanStart, A.length() + spanStart, 33);
@@ -72,18 +72,18 @@ public final class ls4 extends URLSpan {
         int i = textPaint.linkColor;
         int color = textPaint.getColor();
         super.updateDrawState(textPaint);
-        xwb xwbVar = this.c;
-        if (xwbVar != null) {
-            xwbVar.a(textPaint);
+        zwb zwbVar = this.c;
+        if (zwbVar != null) {
+            zwbVar.a(textPaint);
         }
         textPaint.setUnderlineText(i == color);
     }
 
-    public ls4(String str, xwb xwbVar, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate) {
+    public ls4(String str, zwb zwbVar, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate) {
         super(str);
         this.a = str;
         this.b = tL_messageEntityFormattedDate;
-        this.c = xwbVar;
+        this.c = zwbVar;
         this.d = false;
     }
 

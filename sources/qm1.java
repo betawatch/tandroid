@@ -3,7 +3,7 @@
 import android.net.Uri;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qm1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final /* synthetic */ class qm1 implements Runnable {
                     gw1Var.getMessagesController().N4(str, gw1Var.f);
                     break;
                 } else {
-                    gw1Var.getSendMessagesHelper().q0(pga.b("/start", gw1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                    gw1Var.getSendMessagesHelper().q0(rga.b("/start", gw1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
                     break;
                 }
                 break;
@@ -46,7 +46,7 @@ public final /* synthetic */ class qm1 implements Runnable {
             case 5:
                 gw1 gw1Var2 = this.b;
                 bm.g(this.c);
-                m41.b0(gw1Var2).i(ii6.M0(2131746937, null)).j();
+                m41.b0(gw1Var2).i(ki6.M0(2131746937, null)).j();
                 break;
             case 6:
                 this.b.T8(this.c);
@@ -57,13 +57,13 @@ public final /* synthetic */ class qm1 implements Runnable {
             case 8:
                 gw1 gw1Var3 = this.b;
                 bm.g(this.c);
-                m41.b0(gw1Var3).i(ii6.M0(2131746937, null)).j();
+                m41.b0(gw1Var3).i(ki6.M0(2131746937, null)).j();
                 break;
             case 9:
                 gw1 gw1Var4 = this.b;
                 String str2 = this.c;
                 gw1Var4.getClass();
-                gw1Var4.presentFragment(new v4d(str2));
+                gw1Var4.presentFragment(new x4d(str2));
                 break;
             case 10:
                 gw1 gw1Var5 = this.b;

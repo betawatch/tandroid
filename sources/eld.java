@@ -1,38 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class eld {
-    public final /* synthetic */ af1 a;
+public final class eld implements IInterface {
+    public final IBinder a;
 
-    public eld(af1 af1Var) {
-        this.a = af1Var;
+    public eld(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    public final void a() {
-        af1 af1Var = this.a;
-        aod aodVar = af1Var.e;
-        if (aodVar != null) {
-            try {
-                vi9 vi9Var = af1Var.j;
-                if (vi9Var != null) {
-                    vi9Var.u();
-                }
-                pnd pndVar = (pnd) aodVar;
-                Parcel R = pndVar.R();
-                int i = cwd.a;
-                R.writeInt(0);
-                pndVar.V(R, 1);
-            } catch (RemoteException e) {
-                af1.m.a(e, "Unable to call %s on %s.", "onConnected", aod.class.getSimpleName());
-            }
-            cjd cjdVar = af1Var.l;
-            if (cjdVar != null) {
-                mo2.L((mo2) cjdVar.b, new pxf(new kn8(3)));
-            }
-        }
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

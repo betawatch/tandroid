@@ -1,42 +1,82 @@
 // default package
 
 import android.content.Context;
-import android.view.ViewGroup;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class mu8 extends dg9 {
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ nu8 d;
+public final class mu8 extends gg9 {
+    public final Paint g3;
+    private Path h3;
+    public final /* synthetic */ pu8 i3;
 
-    public mu8(nu8 nu8Var, Context context) {
-        this.d = nu8Var;
-        this.c = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mu8(pu8 pu8Var, Context context) {
+        super(context, null);
+        this.i3 = pu8Var;
+        Paint paint = new Paint(1);
+        this.g3 = paint;
+        paint.setColor(gyb.v0(null, gyb.b5, false));
+        this.h3 = new Path();
     }
 
-    @Override // dg9
-    public final boolean D(fh9 fh9Var) {
-        return !((pu8) this.d.n.d.get(fh9Var.b())).a.current;
+    @Override // gg9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        this.h3.rewind();
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.h3.addRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
+        int v0 = gyb.v0(null, gyb.b5, false);
+        Paint paint = this.g3;
+        paint.setColor(v0);
+        canvas.drawPath(this.h3, paint);
+        canvas.save();
+        canvas.clipPath(this.h3);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // jg9
-    public final int b() {
-        return this.d.n.d.size();
+    @Override // gg9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.i3.n.r0 >= 1.0f) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // jg9
-    public final void t(fh9 fh9Var, int i) {
-        bv8 bv8Var = (bv8) fh9Var.a;
-        PremiumPreviewFragment premiumPreviewFragment = this.d.n;
-        bv8Var.a((pu8) premiumPreviewFragment.d.get(i), i != b() - 1);
-        bv8Var.c(premiumPreviewFragment.e == i, false);
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.i3.n.r0 >= 1.0f) {
+            return false;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // jg9
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        lu8 lu8Var = new lu8(this, this.c);
-        lu8Var.setCirclePaintProvider(new qe8((Object) this, (Object) lu8Var, (byte) 10));
-        return new of9(lu8Var);
+    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        PremiumPreviewFragment premiumPreviewFragment = this.i3.n;
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            ArrayList arrayList = premiumPreviewFragment.d;
+            if (i5 >= arrayList.size()) {
+                premiumPreviewFragment.P = i6;
+                return;
+            }
+            premiumPreviewFragment.N.a((ru8) arrayList.get(i5), false);
+            premiumPreviewFragment.N.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
+            ((ru8) arrayList.get(i5)).h = i6;
+            i6 += premiumPreviewFragment.N.getMeasuredHeight();
+            i5++;
+        }
     }
 }

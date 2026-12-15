@@ -1,243 +1,127 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class p3b extends FrameLayout {
-    public final h35 a;
-    public final FrameLayout b;
-    public final mf0 c;
-    public final TextView d;
-    public final FrameLayout e;
-    public final ImageView f;
-    public final RadialProgressView h;
-    public boolean n;
-    public TL_stars.StarGift r;
-    public boolean s;
+public final class p3b extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final RadialGradient[] d;
+    public final Matrix e;
+    public final gn f;
+    public final RadialGradient h;
+    private final Path n;
+    public int r;
+    public int s;
 
     public p3b(Context context) {
         super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, j3f.d(-1, -1.0f, sv7.D1, 6.0f, 6.0f, 6.0f, 6.0f));
-        frameLayout.setBackground(eyb.Y(bm.M(18.0f), eyb.p1(0.12f, -4530177)));
-        frameLayout.setForeground(new f4b(bm.M(18.0f), 0));
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(R.drawable.filled_add_album);
-        imageView.setScaleX(1.25f);
-        imageView.setScaleY(1.25f);
-        frameLayout.addView(imageView, j3f.e(24, 24, 17));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.b = frameLayout2;
-        h35 h35Var = new h35(null, frameLayout2, false);
-        this.a = h35Var;
-        frameLayout2.setBackground(h35Var);
-        h35Var.t = bm.M(18.0f);
-        h35Var.w = false;
-        frameLayout.addView(frameLayout2, j3f.e(-1, -1, sv7.D1));
-        frameLayout2.setAlpha(0.0f);
-        frameLayout2.setScaleX(0.6f);
-        frameLayout2.setScaleY(0.6f);
-        mf0 mf0Var = new mf0(context);
-        this.c = mf0Var;
-        frameLayout2.addView(mf0Var, j3f.e(52, 52, 17));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setPadding(bm.M(5.0f), 0, bm.M(5.0f), 0);
-        textView.setGravity(17);
-        textView.setTypeface(bm.o());
-        textView.setTextSize(1, 10.0f);
-        textView.setTextColor(-1);
-        textView.setAlpha(0.0f);
-        addView(textView, j3f.d(-2, 15.33f, 51, 2.0f, 0.0f, 2.0f, 0.0f));
-        FrameLayout frameLayout3 = new FrameLayout(context);
-        this.e = frameLayout3;
-        frameLayout3.setAlpha(0.0f);
-        addView(frameLayout3, j3f.d(20, 20.0f, 53, 2.0f, 0.0f, 2.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.f = imageView2;
-        imageView2.setImageResource(R.drawable.msg_close);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        frameLayout3.addView(imageView2, j3f.e(12, 12, 17));
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        this.h = radialProgressView;
-        radialProgressView.setSize(bm.M(13.0f));
-        radialProgressView.setStrokeWidth(2.0f);
-        radialProgressView.setProgressColor(-1);
-        radialProgressView.setVisibility(8);
-        frameLayout3.addView(radialProgressView, j3f.e(16, 16, 17));
-        b(false, false);
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new RadialGradient[2];
+        this.e = new Matrix();
+        this.f = new gn(1.0f, this, 0L, 420L, f73.h);
+        this.h = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{0, -1, -1, 0}, new float[]{0.15f, 0.35f, 0.65f, 0.88f}, Shader.TileMode.CLAMP);
+        this.n = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
     }
 
-    public final void a(TL_stars.StarGift starGift, boolean z) {
-        boolean z2 = false;
-        c(false);
-        this.r = starGift;
-        if (starGift != null) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) e7b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-            TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) e7b.i(starGift.attributes, TL_stars.starGiftAttributePattern.class);
-            TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) e7b.i(starGift.attributes, TL_stars.starGiftAttributeModel.class);
-            h35 h35Var = this.a;
-            h35Var.e(stargiftattributebackdrop);
-            h35Var.f(stargiftattributepattern);
-            k9b.f1(this.c.getImageReceiver(), stargiftattributemodel.document, 52);
-            int a = eyb.a(-0.05f, -0.15f, eyb.p1(0.88f, stargiftattributebackdrop.edge_color | (-16777216)));
-            String K0 = fc.K0(starGift.craft_chance_permille);
-            TextView textView = this.d;
-            textView.setText(K0);
-            textView.setBackground(new f4b(bm.M(10.0f), a));
-            this.e.setBackground(new f4b(bm.M(10.0f), a));
-            z2 = true;
-        }
-        b(z2, z);
-    }
-
-    public final void b(final boolean z, boolean z2) {
-        FrameLayout frameLayout = this.b;
-        frameLayout.animate().cancel();
-        TextView textView = this.d;
-        textView.animate().cancel();
-        FrameLayout frameLayout2 = this.e;
-        frameLayout2.animate().cancel();
-        if (!z2) {
-            frameLayout.setVisibility(z ? 0 : 8);
-            frameLayout.setScaleX(z ? 1.0f : 0.6f);
-            frameLayout.setScaleY(z ? 1.0f : 0.6f);
-            frameLayout.setAlpha(z ? 1.0f : 0.0f);
-            textView.setVisibility(z ? 0 : 8);
-            textView.setAlpha(z ? 1.0f : 0.0f);
-            frameLayout2.setVisibility(z ? (byte) 0 : (byte) 8);
-            frameLayout2.setAlpha(z ? 1.0f : 0.0f);
+    public final void a(int i, int i2) {
+        if (this.r == i && this.s == i2) {
             return;
         }
-        frameLayout.setVisibility(0);
-        ViewPropertyAnimator alpha = frameLayout.animate().scaleX(z ? 1.0f : 0.6f).scaleY(z ? 1.0f : 0.6f).alpha(z ? 1.0f : 0.0f);
-        f73 f73Var = f73.h;
-        alpha.setInterpolator(f73Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: o3b
-            public final /* synthetic */ p3b b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b = r3;
-                boolean z3 = z;
-                p3b p3bVar = this.b;
-                switch (b) {
-                    case 0:
-                        if (!z3) {
-                            p3bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (!z3) {
-                            p3bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (!z3) {
-                            p3bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                }
-            }
-        }).start();
-        textView.setVisibility(0);
-        final byte b = 1;
-        textView.animate().alpha(z ? 1.0f : 0.0f).setInterpolator(f73Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: o3b
-            public final /* synthetic */ p3b b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                boolean z3 = z;
-                p3b p3bVar = this.b;
-                switch (b2) {
-                    case 0:
-                        if (!z3) {
-                            p3bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (!z3) {
-                            p3bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (!z3) {
-                            p3bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                }
-            }
-        }).start();
-        frameLayout2.setVisibility(0);
-        final byte b2 = 2;
-        frameLayout2.animate().alpha(z ? 1.0f : 0.0f).setInterpolator(f73Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: o3b
-            public final /* synthetic */ p3b b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                boolean z3 = z;
-                p3b p3bVar = this.b;
-                switch (b22) {
-                    case 0:
-                        if (!z3) {
-                            p3bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (!z3) {
-                            p3bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (!z3) {
-                            p3bVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                }
-            }
-        }).start();
+        RadialGradient[] radialGradientArr = this.d;
+        radialGradientArr[0] = radialGradientArr[1];
+        this.r = i;
+        this.s = i2;
+        radialGradientArr[1] = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.f.e(true, 0.0f);
+        invalidate();
     }
 
-    public final void c(boolean z) {
-        this.n = z;
-        this.f.setVisibility(z ? 8 : 0);
-        this.h.setVisibility(z ? 0 : 8);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(76.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(76.0f), TLObject.FLAG_30));
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2 = 1.0f;
+        float e = this.f.e(false, 1.0f);
+        float currentTimeMillis = ((System.currentTimeMillis() % 15000) / 15000.0f) * 360.0f;
+        if (getAlpha() > 0.0f) {
+            invalidate();
+        }
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeWidth(bm.M(2.0f));
+        this.n.rewind();
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float min = Math.min(getWidth(), getHeight()) / 2.0f;
+        for (int i = 0; i < 6; i++) {
+            float f3 = zu2.f(i, 60.0f, 12.5f, currentTimeMillis);
+            this.n.moveTo(width, height);
+            double d = ((f3 - 12.5f) / 180.0f) * 3.141592653589793d;
+            this.n.lineTo((((float) Math.cos(d)) * min) + width, (((float) Math.sin(d)) * min) + height);
+            double d2 = ((f3 + 12.5f) / 180.0f) * 3.141592653589793d;
+            this.n.lineTo((((float) Math.cos(d2)) * min) + width, (((float) Math.sin(d2)) * min) + height);
+            this.n.lineTo(width, height);
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), uv7.d4, 31);
+        int i2 = 0;
+        while (true) {
+            RadialGradient[] radialGradientArr = this.d;
+            int length = radialGradientArr.length;
+            Matrix matrix = this.e;
+            if (i2 >= length) {
+                matrix.reset();
+                float f4 = min / 100.0f;
+                matrix.postScale(f4, f4);
+                matrix.postTranslate(width, height);
+                RadialGradient radialGradient = this.h;
+                radialGradient.setLocalMatrix(matrix);
+                Paint paint2 = this.c;
+                paint2.setShader(radialGradient);
+                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint2);
+                canvas.restore();
+                return;
+            }
+            if (radialGradientArr[i2] == null) {
+                f = e;
+            } else {
+                f = e;
+                float pow = (float) Math.pow(f2 - Math.abs(i2 - e), 0.5d);
+                if (pow > 0.0f) {
+                    matrix.reset();
+                    float f5 = min / 100.0f;
+                    matrix.postScale(f5, f5);
+                    matrix.postTranslate(width, height);
+                    radialGradientArr[i2].setLocalMatrix(matrix);
+                    RadialGradient radialGradient2 = radialGradientArr[i2];
+                    Paint paint3 = this.a;
+                    paint3.setShader(radialGradient2);
+                    float f6 = pow * 255.0f;
+                    paint3.setAlpha((int) (0.3f * f6));
+                    paint.setShader(radialGradientArr[i2]);
+                    paint.setAlpha((int) f6);
+                    canvas.drawPath(this.n, paint3);
+                    canvas.drawPath(this.n, paint);
+                }
+            }
+            i2++;
+            e = f;
+            f2 = 1.0f;
+        }
     }
 }

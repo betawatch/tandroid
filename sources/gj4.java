@@ -12,7 +12,7 @@ import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.PasscodeActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class gj4 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -39,28 +39,28 @@ public final class gj4 extends AnimatorListenerAdapter {
                 }
                 break;
             case 6:
-                ((hj5) obj).h = null;
+                ((jj5) obj).h = null;
                 break;
             case 8:
-                mz5 mz5Var = (mz5) obj;
-                AnimatorSet animatorSet2 = mz5Var.N1;
+                oz5 oz5Var = (oz5) obj;
+                AnimatorSet animatorSet2 = oz5Var.N1;
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    mz5Var.N1 = null;
+                    oz5Var.N1 = null;
                     break;
                 }
                 break;
             case 20:
-                ug8 ug8Var = (ug8) obj;
-                AnimatorSet animatorSet3 = ug8Var.N;
+                wg8 wg8Var = (wg8) obj;
+                AnimatorSet animatorSet3 = wg8Var.N;
                 if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    ug8Var.N = null;
+                    wg8Var.N = null;
                     break;
                 }
                 break;
             case 21:
-                ai8 ai8Var = (ai8) obj;
-                if (animator.equals(ai8Var.l0)) {
-                    ai8Var.l0 = null;
+                ci8 ci8Var = (ci8) obj;
+                if (animator.equals(ci8Var.l0)) {
+                    ci8Var.l0 = null;
                     break;
                 }
                 break;
@@ -101,39 +101,39 @@ public final class gj4 extends AnimatorListenerAdapter {
                 break;
             case 3:
                 if (!z) {
-                    ((by4) obj).J.setVisibility(8);
+                    ((dy4) obj).J.setVisibility(8);
                     break;
                 }
                 break;
             case 4:
-                vf5 vf5Var = (vf5) obj;
-                vf5Var.F4 = null;
-                vf5Var.D1.getSubtitleTextView().setTranslationY(z ? 0.0f : bm.M(20.0f));
+                xf5 xf5Var = (xf5) obj;
+                xf5Var.F4 = null;
+                xf5Var.D1.getSubtitleTextView().setTranslationY(z ? 0.0f : bm.M(20.0f));
                 break;
             case 5:
-                dh5 dh5Var = (dh5) obj;
-                bh5 bh5Var = dh5Var.a;
-                if (!dh5Var.H) {
+                fh5 fh5Var = (fh5) obj;
+                dh5 dh5Var = fh5Var.a;
+                if (!fh5Var.H) {
                     float f = z ? 1.0f : 0.0f;
-                    dh5Var.d0 = f;
-                    dh5Var.W.setPinnedProgress(f);
-                    bh5Var.setScaleX(1.0f - (dh5Var.d0 * 0.6f));
-                    bh5Var.setScaleY(1.0f - (dh5Var.d0 * 0.6f));
-                    if (dh5Var.Y) {
-                        dh5Var.j();
+                    fh5Var.d0 = f;
+                    fh5Var.W.setPinnedProgress(f);
+                    dh5Var.setScaleX(1.0f - (fh5Var.d0 * 0.6f));
+                    dh5Var.setScaleY(1.0f - (fh5Var.d0 * 0.6f));
+                    if (fh5Var.Y) {
+                        fh5Var.j();
                         break;
                     }
                 }
                 break;
             case 6:
-                hj5 hj5Var = (hj5) obj;
-                if (hj5Var.h != null && (oj1Var = hj5Var.f) != null) {
+                jj5 jj5Var = (jj5) obj;
+                if (jj5Var.h != null && (oj1Var = jj5Var.f) != null) {
                     if (z) {
                         oj1Var.setVisibility(4);
                     } else {
-                        hj5Var.n.setVisibility(4);
+                        jj5Var.n.setVisibility(4);
                     }
-                    hj5Var.h = null;
+                    jj5Var.h = null;
                     break;
                 }
                 break;
@@ -142,22 +142,22 @@ public final class gj4 extends AnimatorListenerAdapter {
                 ((View) obj).setVisibility(z ? 8 : 4);
                 break;
             case 8:
-                mz5 mz5Var = (mz5) obj;
-                AnimatorSet animatorSet2 = mz5Var.N1;
+                oz5 oz5Var = (oz5) obj;
+                AnimatorSet animatorSet2 = oz5Var.N1;
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
                     if (!z) {
-                        mz5Var.O1.setVisibility(4);
+                        oz5Var.O1.setVisibility(4);
                     }
-                    mz5Var.N1 = null;
+                    oz5Var.N1 = null;
                     break;
                 }
                 break;
             case 9:
-                xz5 xz5Var = (xz5) obj;
-                xz5Var.X1 = z ? 1.0f : 0.0f;
-                xz5Var.b.invalidate();
+                zz5 zz5Var = (zz5) obj;
+                zz5Var.X1 = z ? 1.0f : 0.0f;
+                zz5Var.b.invalidate();
                 if (!z) {
-                    xz5Var.L1.setVisibility(8);
+                    zz5Var.L1.setVisibility(8);
                     break;
                 }
                 break;
@@ -174,31 +174,31 @@ public final class gj4 extends AnimatorListenerAdapter {
                 }
                 break;
             case 11:
-                td8 td8Var = (td8) obj;
-                td8Var.c.setAlpha(z ? 0.0f : 1.0f);
-                td8Var.a.setAlpha(z ? 0.0f : 0.5f);
-                td8Var.invalidate();
+                vd8 vd8Var = (vd8) obj;
+                vd8Var.c.setAlpha(z ? 0.0f : 1.0f);
+                vd8Var.a.setAlpha(z ? 0.0f : 0.5f);
+                vd8Var.invalidate();
                 break;
             case 12:
-                lo6 lo6Var = (lo6) obj;
+                no6 no6Var = (no6) obj;
                 if (!z) {
-                    lo6Var.W.setVisibility(4);
+                    no6Var.W.setVisibility(4);
                 }
-                AnimatorSet animatorSet3 = lo6Var.M;
+                AnimatorSet animatorSet3 = no6Var.M;
                 if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    lo6Var.M = null;
+                    no6Var.M = null;
                     break;
                 }
                 break;
             case 13:
-                dc7 dc7Var = (dc7) obj;
-                if (dc7Var.getParent() != null) {
-                    ((ViewGroup) dc7Var.getParent()).removeView(dc7Var);
+                fc7 fc7Var = (fc7) obj;
+                if (fc7Var.getParent() != null) {
+                    ((ViewGroup) fc7Var.getParent()).removeView(fc7Var);
                 }
-                rt1 rt1Var = (rt1) dc7Var;
-                fb7 fb7Var = rt1Var.I.x5;
-                if (fb7Var != null) {
-                    fb7Var.x = null;
+                rt1 rt1Var = (rt1) fc7Var;
+                hb7 hb7Var = rt1Var.I.x5;
+                if (hb7Var != null) {
+                    hb7Var.x = null;
                 }
                 if (z) {
                     bm.g3(new qt1(rt1Var, b2), 15L);
@@ -206,36 +206,36 @@ public final class gj4 extends AnimatorListenerAdapter {
                 }
                 break;
             case 14:
-                xb7 xb7Var = (xb7) obj;
-                xb7Var.Q = null;
-                xb7Var.g(z, false);
+                zb7 zb7Var = (zb7) obj;
+                zb7Var.Q = null;
+                zb7Var.g(z, false);
                 break;
             case 15:
-                pj7 pj7Var = (pj7) obj;
-                pj7Var.e = z ? 1.0f : 0.0f;
-                pj7Var.invalidate();
+                rj7 rj7Var = (rj7) obj;
+                rj7Var.e = z ? 1.0f : 0.0f;
+                rj7Var.invalidate();
                 int i = 0;
                 while (i < 2) {
-                    pj7Var.c[i].setTranslationX(bm.X1(pj7Var.e, 0, -bm.M(62.0f)));
-                    pj7Var.c[i].setVisibility((i == 1) == z ? 0 : 8);
-                    pj7Var.c[i].setAlpha(bm.U1(i == 0 ? 1.0f : 0.0f, i == 1 ? 1.0f : 0.0f, pj7Var.e));
-                    pj7Var.d[i].setTranslationX(bm.X1(pj7Var.e, 0, -bm.M(62.0f)));
-                    pj7Var.d[i].setVisibility((i == 1) == z ? 0 : 8);
-                    pj7Var.d[i].setAlpha(bm.U1(i == 0 ? 1.0f : 0.0f, i == 1 ? 1.0f : 0.0f, pj7Var.e));
+                    rj7Var.c[i].setTranslationX(bm.X1(rj7Var.e, 0, -bm.M(62.0f)));
+                    rj7Var.c[i].setVisibility((i == 1) == z ? 0 : 8);
+                    rj7Var.c[i].setAlpha(bm.U1(i == 0 ? 1.0f : 0.0f, i == 1 ? 1.0f : 0.0f, rj7Var.e));
+                    rj7Var.d[i].setTranslationX(bm.X1(rj7Var.e, 0, -bm.M(62.0f)));
+                    rj7Var.d[i].setVisibility((i == 1) == z ? 0 : 8);
+                    rj7Var.d[i].setAlpha(bm.U1(i == 0 ? 1.0f : 0.0f, i == 1 ? 1.0f : 0.0f, rj7Var.e));
                     i++;
                 }
                 break;
             case 16:
                 if (!z) {
-                    ((zp7) obj).b.setVisibility(8);
+                    ((bq7) obj).b.setVisibility(8);
                     break;
                 }
                 break;
             case 17:
-                s58 s58Var = (s58) obj;
+                u58 u58Var = (u58) obj;
                 if (!z) {
-                    s58Var.A1.setVisibility(8);
-                    s58Var.A1.k();
+                    u58Var.A1.setVisibility(8);
+                    u58Var.A1.k();
                     break;
                 }
                 break;
@@ -246,9 +246,9 @@ public final class gj4 extends AnimatorListenerAdapter {
                 }
                 break;
             case 19:
-                u78 u78Var = (u78) obj;
-                TextView textView = u78Var.x;
-                b6 b6Var = u78Var.e;
+                w78 w78Var = (w78) obj;
+                TextView textView = w78Var.x;
+                b6 b6Var = w78Var.e;
                 float f2 = z ? 1.0f : 0.0f;
                 b6Var.setScaleX(bm.U1(0.8f, 1.0f, f2));
                 b6Var.setScaleY(bm.U1(0.8f, 1.0f, f2));
@@ -256,101 +256,101 @@ public final class gj4 extends AnimatorListenerAdapter {
                 textView.setScaleX(bm.U1(1.0f, 0.9f, f2));
                 textView.setScaleY(bm.U1(1.0f, 0.9f, f2));
                 textView.setAlpha(bm.U1(1.0f, 0.0f, f2));
-                u78Var.s.setAlpha(bm.U1(0.0f, 1.0f, f2));
+                w78Var.s.setAlpha(bm.U1(0.0f, 1.0f, f2));
                 break;
             case 20:
-                ug8 ug8Var = (ug8) obj;
-                AnimatorSet animatorSet4 = ug8Var.N;
+                wg8 wg8Var = (wg8) obj;
+                AnimatorSet animatorSet4 = wg8Var.N;
                 if (animatorSet4 != null && animatorSet4.equals(animator)) {
-                    ug8Var.N = null;
+                    wg8Var.N = null;
                     if (!z) {
-                        ug8Var.setBackgroundColor(0);
+                        wg8Var.setBackgroundColor(0);
                         break;
                     }
                 }
                 break;
             case 21:
-                ai8 ai8Var = (ai8) obj;
-                if (animator.equals(ai8Var.l0)) {
+                ci8 ci8Var = (ci8) obj;
+                if (animator.equals(ci8Var.l0)) {
                     if (!z) {
-                        ai8Var.a0.setVisibility(4);
-                        ai8Var.b0.setVisibility(4);
+                        ci8Var.a0.setVisibility(4);
+                        ci8Var.b0.setVisibility(4);
                     }
-                    ai8Var.l0 = null;
+                    ci8Var.l0 = null;
                     break;
                 }
                 break;
             case 22:
-                jn8 jn8Var = (jn8) obj;
-                ((uo2) jn8Var).E.n1.e();
+                ln8 ln8Var = (ln8) obj;
+                ((uo2) ln8Var).E.n1.e();
                 if (z) {
-                    jn8Var.x.accept(Integer.valueOf(jn8Var.s));
+                    ln8Var.x.accept(Integer.valueOf(ln8Var.s));
                 }
-                if (jn8Var.getParent() != null) {
-                    ((ViewGroup) jn8Var.getParent()).removeView(jn8Var);
+                if (ln8Var.getParent() != null) {
+                    ((ViewGroup) ln8Var.getParent()).removeView(ln8Var);
                     break;
                 }
                 break;
             case 23:
-                ((er8) obj).F = z ? 1.0f : 0.0f;
+                ((gr8) obj).F = z ? 1.0f : 0.0f;
                 break;
             case 24:
-                jt8 jt8Var = (jt8) obj;
-                jt8Var.P = z ? 1.0f : 0.0f;
-                jt8Var.f.invalidate();
-                ht8 ht8Var = jt8Var.h;
-                if (ht8Var != null) {
-                    ht8Var.invalidate();
+                lt8 lt8Var = (lt8) obj;
+                lt8Var.P = z ? 1.0f : 0.0f;
+                lt8Var.f.invalidate();
+                jt8 jt8Var = lt8Var.h;
+                if (jt8Var != null) {
+                    jt8Var.invalidate();
                     break;
                 }
                 break;
             case 25:
-                c19 c19Var = (c19) obj;
-                ProfileActivity profileActivity = c19Var.n;
-                if (c19Var.h) {
-                    jva jvaVar = profileActivity.U0;
-                    if (jvaVar != null) {
-                        jvaVar.setClickable(false);
+                e19 e19Var = (e19) obj;
+                ProfileActivity profileActivity = e19Var.n;
+                if (e19Var.h) {
+                    lva lvaVar = profileActivity.U0;
+                    if (lvaVar != null) {
+                        lvaVar.setClickable(false);
                     }
                 } else {
-                    c19Var.setVisibility(8);
+                    e19Var.setVisibility(8);
                 }
                 RectF rectF = ProfileActivity.s7;
                 profileActivity.t4(false);
                 break;
             case 26:
-                n69 n69Var = (n69) obj;
+                p69 p69Var = (p69) obj;
                 if (!z) {
-                    n69Var.f.setVisibility(8);
+                    p69Var.f.setVisibility(8);
                     break;
                 } else {
-                    n69Var.c.setVisibility(8);
+                    p69Var.c.setVisibility(8);
                     break;
                 }
             case 27:
                 if (!z) {
-                    ((im9) obj).w.setVisibility(8);
+                    ((km9) obj).w.setVisibility(8);
                     break;
                 }
                 break;
             case 28:
-                m5a m5aVar = (m5a) obj;
-                if (animator == m5aVar.H) {
+                o5a o5aVar = (o5a) obj;
+                if (animator == o5aVar.H) {
                     float f3 = z ? 1.0f : 0.0f;
-                    m5aVar.G = f3;
-                    m5aVar.setShown(f3);
+                    o5aVar.G = f3;
+                    o5aVar.setShown(f3);
                     if (!z) {
-                        m5aVar.setVisibility(8);
+                        o5aVar.setVisibility(8);
                     }
-                    m5aVar.b(true);
+                    o5aVar.b(true);
                     break;
                 }
                 break;
             default:
-                h7a h7aVar = (h7a) obj;
-                h7aVar.w = z ? 1.0f : 0.0f;
-                if (h7aVar.T) {
-                    h7aVar.O.invalidate();
+                j7a j7aVar = (j7a) obj;
+                j7aVar.w = z ? 1.0f : 0.0f;
+                if (j7aVar.T) {
+                    j7aVar.O.invalidate();
                     break;
                 }
                 break;
@@ -365,7 +365,7 @@ public final class gj4 extends AnimatorListenerAdapter {
         switch (b) {
             case 12:
                 if (z) {
-                    ((lo6) obj).W.setVisibility(0);
+                    ((no6) obj).W.setVisibility(0);
                     break;
                 }
                 break;
@@ -376,20 +376,20 @@ public final class gj4 extends AnimatorListenerAdapter {
                 }
                 break;
             case 25:
-                c19 c19Var = (c19) obj;
-                ProfileActivity profileActivity = c19Var.n;
-                jva jvaVar = profileActivity.U0;
-                if (jvaVar != null && !z) {
-                    jvaVar.setClickable(true);
+                e19 e19Var = (e19) obj;
+                ProfileActivity profileActivity = e19Var.n;
+                lva lvaVar = profileActivity.U0;
+                if (lvaVar != null && !z) {
+                    lvaVar.setClickable(true);
                 }
                 profileActivity.i4(true);
-                c19Var.setVisibility(0);
+                e19Var.setVisibility(0);
                 profileActivity.t4(false);
                 break;
             case 26:
-                n69 n69Var = (n69) obj;
-                ImageView imageView = n69Var.c;
-                yi2 yi2Var = n69Var.f;
+                p69 p69Var = (p69) obj;
+                ImageView imageView = p69Var.c;
+                yi2 yi2Var = p69Var.f;
                 if (!z) {
                     imageView.setAlpha(0.0f);
                     imageView.setVisibility(0);

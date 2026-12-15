@@ -1,19 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
-/* loaded from: classes.dex */
-public final class hef implements gz7 {
-    public static final hef a = new hef();
+import java.nio.charset.StandardCharsets;
 
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* loaded from: classes.dex */
+public abstract class hef {
+    public static int a(int i) {
+        int i2 = 0;
+        while (i > 0) {
+            i2++;
+            i >>>= 1;
+        }
+        return i2;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static u89 b(v68 v68Var, boolean z, boolean z2) {
+        if (z) {
+            c(3, v68Var, false);
         }
-        throw null;
+        v68Var.y((int) v68Var.r(), StandardCharsets.UTF_8);
+        long r = v68Var.r();
+        String[] strArr = new String[(int) r];
+        for (int i = 0; i < r; i++) {
+            strArr[i] = v68Var.y((int) v68Var.r(), StandardCharsets.UTF_8);
+        }
+        if (z2 && (v68Var.A() & 1) == 0) {
+            throw y68.a("framing bit expected to be set", null);
+        }
+        return new u89(strArr, (byte) 20);
+    }
+
+    public static boolean c(int i, v68 v68Var, boolean z) {
+        if (v68Var.a() < 7) {
+            if (z) {
+                return false;
+            }
+            throw y68.a("too short header: " + v68Var.a(), null);
+        }
+        if (v68Var.A() != i) {
+            if (z) {
+                return false;
+            }
+            throw y68.a("expected header type " + Integer.toHexString(i), null);
+        }
+        if (v68Var.A() == 118 && v68Var.A() == 111 && v68Var.A() == 114 && v68Var.A() == 98 && v68Var.A() == 105 && v68Var.A() == 115) {
+            return true;
+        }
+        if (z) {
+            return false;
+        }
+        throw y68.a("expected characters 'vorbis'", null);
     }
 }

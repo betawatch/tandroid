@@ -11,14 +11,14 @@ import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class gd4 extends View {
     public boolean a;
     public boolean b;
     public long c;
     public long d;
-    public final ayb e;
+    public final cyb e;
     public final Paint f;
     public final Paint h;
     public final RectF n;
@@ -29,7 +29,7 @@ public final class gd4 extends View {
     public static final float[] y = {69.1f, 53.9f, 89.5f, 41.6f};
     public static final float[] E = {35.0f, 74.4f, 123.7f, 21.1f};
 
-    public gd4(ayb aybVar, Context context, boolean z) {
+    public gd4(cyb cybVar, Context context, boolean z) {
         super(context);
         this.d = -1L;
         this.f = new Paint(1);
@@ -39,7 +39,7 @@ public final class gd4 extends View {
         this.s = SystemClock.uptimeMillis();
         this.w = 1.0f;
         this.a = z;
-        this.e = aybVar;
+        this.e = cybVar;
         setLayoutParams(new ViewGroup.LayoutParams(bm.M(143.0f), bm.M(86.0f)));
         setImportantForAccessibility(2);
     }
@@ -60,7 +60,7 @@ public final class gd4 extends View {
         if (f <= 0.0f || f4 <= 0.0f || f5 <= 0.0f) {
             return;
         }
-        int p1 = eyb.p1(f, i);
+        int p1 = gyb.p1(f, i);
         Paint paint = this.f;
         paint.setColor(p1);
         float d = d(f2);
@@ -91,7 +91,7 @@ public final class gd4 extends View {
         boolean z4 = z3 == z;
         float f9 = (z3 ? f8 : f8 - 1500.0f) + 567.0f;
         float f10 = f8 - 1500.0f;
-        int u0 = eyb.u0(eyb.xi, gd4Var.e);
+        int u0 = gyb.u0(gyb.xi, gd4Var.e);
         float width = gd4Var.getWidth();
         float height = gd4Var.getHeight();
         RectF rectF = gd4Var.n;
@@ -172,14 +172,14 @@ public final class gd4 extends View {
             float f24 = e3;
             float[] fArr4 = fArr2;
             float f25 = interpolation2;
-            float f26 = l4c.f(e2, 0.15f, f, c(6.7f, 9.6f, interpolation2));
+            float f26 = n4c.f(e2, 0.15f, f, c(6.7f, 9.6f, interpolation2));
             Paint paint = gd4Var.f;
             if (e <= f2 || e >= f) {
                 f4 = e2;
                 f5 = f26;
                 fArr = fArr3;
             } else {
-                paint.setColor(eyb.p1(gd4Var.w * (f - e) * 0.22f, i));
+                paint.setColor(gyb.p1(gd4Var.w * (f - e) * 0.22f, i));
                 f4 = e2;
                 f5 = f26;
                 fArr = fArr3;
@@ -205,7 +205,7 @@ public final class gd4 extends View {
                     float f30 = f28 / hypot;
                     float f31 = f29 / hypot;
                     float f32 = hypot + f22;
-                    LinearGradient linearGradient = new LinearGradient(d(f22), d(f23), d(f32), d(f23), eyb.p1(f2, i), eyb.p1(f24 * 0.45f, i), Shader.TileMode.CLAMP);
+                    LinearGradient linearGradient = new LinearGradient(d(f22), d(f23), d(f32), d(f23), gyb.p1(f2, i), gyb.p1(f24 * 0.45f, i), Shader.TileMode.CLAMP);
                     Paint paint2 = gd4Var.h;
                     paint2.setShader(linearGradient);
                     canvas2.save();
@@ -240,12 +240,12 @@ public final class gd4 extends View {
         if (min >= 1.0f) {
             this.d = -1L;
         }
-        int u0 = eyb.u0(eyb.xi, this.e);
+        int u0 = gyb.u0(gyb.xi, this.e);
         float width = getWidth();
         float height = getHeight();
         RectF rectF = this.n;
         rectF.set(0.0f, 0.0f, width, height);
-        int p1 = eyb.p1(0.106f, u0);
+        int p1 = gyb.p1(0.106f, u0);
         Paint paint = this.f;
         paint.setColor(p1);
         canvas.drawRoundRect(rectF, d(18.0f), d(18.0f), paint);

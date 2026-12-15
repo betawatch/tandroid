@@ -1,65 +1,63 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class jsf extends c4 {
-    public static final Parcelable.Creator<jsf> CREATOR = new uff(26);
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final int d;
-    public final boolean e;
-    public final String f;
-    public final off[] h;
-    public final String n;
-    public final avf r;
+public final class jsf extends xhf implements ScheduledFuture, qe6, Future {
+    public final prf b;
+    public final ScheduledFuture c;
 
-    public jsf(String str, String str2, boolean z, int i, boolean z2, String str3, off[] offVarArr, String str4, avf avfVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = z;
-        this.d = i;
-        this.e = z2;
-        this.f = str3;
-        this.h = offVarArr;
-        this.n = str4;
-        this.r = avfVar;
+    public jsf(prf prfVar, ScheduledFuture scheduledFuture) {
+        this.b = prfVar;
+        this.c = scheduledFuture;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // qe6
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        boolean cancel = this.b.cancel(z);
+        if (cancel) {
+            this.c.cancel(z);
         }
-        if (!(obj instanceof jsf)) {
-            return false;
-        }
-        jsf jsfVar = (jsf) obj;
-        return this.c == jsfVar.c && this.d == jsfVar.d && this.e == jsfVar.e && j6f.a(this.a, jsfVar.a) && j6f.a(this.b, jsfVar.b) && j6f.a(this.f, jsfVar.f) && j6f.a(this.n, jsfVar.n) && j6f.a(this.r, jsfVar.r) && Arrays.equals(this.h, jsfVar.h);
+        return cancel;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Boolean.valueOf(this.c), Integer.valueOf(this.d), Boolean.valueOf(this.e), this.f, Integer.valueOf(Arrays.hashCode(this.h)), this.n, this.r});
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.l(parcel, 1, this.a);
-        o9f.l(parcel, 2, this.b);
-        o9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        o9f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        o9f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        o9f.l(parcel, 6, this.f);
-        o9f.o(parcel, 7, this.h, i);
-        o9f.l(parcel, 11, this.n);
-        o9f.k(parcel, 12, this.r, i);
-        o9f.s(parcel, r);
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override // java.util.concurrent.Delayed
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.a instanceof hrf;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

@@ -10,9 +10,9 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
-public final class wt4 extends FrameLayout implements qb4, xxb {
+public final class wt4 extends FrameLayout implements qb4, zxb {
     public int E;
     public int F;
     public float G;
@@ -20,42 +20,42 @@ public final class wt4 extends FrameLayout implements qb4, xxb {
     public boolean I;
     public final on0 a;
     public final on0 b;
-    public final hb9 c;
+    public final jb9 c;
     public final RadialProgressView d;
-    public final ayb e;
+    public final cyb e;
     public ArrayList f;
     public final boolean h;
-    public final j55 n;
+    public final l55 n;
     public final rm0 r;
     public final wc1 s;
-    public xv9 w;
+    public zv9 w;
     public int x;
     public boolean y;
 
-    public wt4(ayb aybVar, Context context, boolean z) {
+    public wt4(cyb cybVar, Context context, boolean z) {
         super(context);
         f73 f73Var = f73.h;
         this.a = new on0(0, this, f73Var, 380L, true);
         this.b = new on0(1, this, f73Var, 380L, false);
-        this.e = aybVar;
+        this.e = cybVar;
         this.h = z;
-        hb9 hb9Var = new hb9(context);
-        this.c = hb9Var;
-        hb9Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(hb9Var, j3f.c(-1.0f, -1));
+        jb9 jb9Var = new jb9(context);
+        this.c = jb9Var;
+        jb9Var.setScaleType(ImageView.ScaleType.CENTER);
+        addView(jb9Var, l3f.c(-1.0f, -1));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.d = radialProgressView;
         radialProgressView.setSize(bm.M(18.0f));
         radialProgressView.setStrokeWidth(2.0f);
-        addView(radialProgressView, j3f.c(-1.0f, -1));
+        addView(radialProgressView, l3f.c(-1.0f, -1));
         d(radialProgressView, 0.0f);
-        t9f.a(this);
+        v9f.a(this);
         if (z) {
-            wc1 wc1Var = new wc1(eyb.b5, null);
+            wc1 wc1Var = new wc1(gyb.b5, null);
             this.s = wc1Var;
-            j55 j55Var = new j55();
-            this.n = j55Var;
-            rm0 rm0Var = new rm0(j55Var, j55Var, j55Var);
+            l55 l55Var = new l55();
+            this.n = l55Var;
+            rm0 rm0Var = new rm0(l55Var, l55Var, l55Var);
             this.r = rm0Var;
             rm0Var.q(wc1Var);
             float O = bm.O(0.4f);
@@ -64,20 +64,20 @@ public final class wt4 extends FrameLayout implements qb4, xxb {
             qm0Var.i = O;
             qm0Var.j = O2;
             rm0Var.R = null;
-            dt8.s(rm0Var, bm.M(18.0f), 5.66f);
+            ft8.s(rm0Var, bm.M(18.0f), 5.66f);
         } else {
-            setOutlineProvider(jsc.a);
+            setOutlineProvider(lsc.a);
             setTranslationZ(bm.O(0.5f));
         }
         updateColors();
     }
 
     public static FrameLayout.LayoutParams b() {
-        return j3f.d(48, 48.0f, (ii6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f);
+        return l3f.d(48, 48.0f, (ki6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f);
     }
 
     public static FrameLayout.LayoutParams c() {
-        return j3f.d(48, 48.0f, (ii6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f);
+        return l3f.d(48, 48.0f, (ki6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f);
     }
 
     public static void d(View view, float f) {
@@ -181,31 +181,31 @@ public final class wt4 extends FrameLayout implements qb4, xxb {
         }
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void updateColors() {
         RadialProgressView radialProgressView;
-        hb9 hb9Var = this.c;
-        if (hb9Var == null || (radialProgressView = this.d) == null) {
+        jb9 jb9Var = this.c;
+        if (jb9Var == null || (radialProgressView = this.d) == null) {
             return;
         }
         boolean z = this.w != null && getBackground() == this.w;
         boolean z2 = this.h;
-        ayb aybVar = this.e;
+        cyb cybVar = this.e;
         if (!z2) {
-            int i = eyb.I9;
-            int u0 = eyb.u0(i, aybVar);
+            int i = gyb.I9;
+            int u0 = gyb.u0(i, cybVar);
             if (u0 != this.x || !this.y) {
                 this.x = u0;
                 this.y = true;
-                hb9Var.setColorFilter(u0, PorterDuff.Mode.SRC_IN);
+                jb9Var.setColorFilter(u0, PorterDuff.Mode.SRC_IN);
             }
-            radialProgressView.setProgressColor(eyb.u0(i, aybVar));
-            int u02 = eyb.u0(eyb.xi, aybVar);
-            int u03 = eyb.u0(eyb.zi, aybVar);
+            radialProgressView.setProgressColor(gyb.u0(i, cybVar));
+            int u02 = gyb.u0(gyb.xi, cybVar);
+            int u03 = gyb.u0(gyb.zi, cybVar);
             if (!z) {
                 this.E = u02;
                 this.F = u03;
-                xv9 f0 = eyb.f0(bm.M(48.0f), u02, u03);
+                zv9 f0 = gyb.f0(bm.M(48.0f), u02, u03);
                 this.w = f0;
                 setBackground(f0);
                 return;
@@ -215,22 +215,22 @@ public final class wt4 extends FrameLayout implements qb4, xxb {
             }
             this.E = u02;
             this.F = u03;
-            eyb.F1(this.w, u02, false);
-            eyb.F1(this.w, u03, true);
+            gyb.F1(this.w, u02, false);
+            gyb.F1(this.w, u03, true);
             this.w.invalidateSelf();
             return;
         }
-        int i2 = eyb.p8;
-        int u04 = eyb.u0(i2, aybVar);
+        int i2 = gyb.p8;
+        int u04 = gyb.u0(i2, cybVar);
         if (u04 != this.x || !this.y) {
             this.x = u04;
             this.y = true;
-            hb9Var.setColorFilter(u04, PorterDuff.Mode.SRC_IN);
+            jb9Var.setColorFilter(u04, PorterDuff.Mode.SRC_IN);
         }
-        radialProgressView.setProgressColor(eyb.u0(i2, aybVar));
-        j55 j55Var = this.n;
-        if (j55Var != null) {
-            j55Var.a(eyb.v0(null, eyb.X5, false));
+        radialProgressView.setProgressColor(gyb.u0(i2, cybVar));
+        l55 l55Var = this.n;
+        if (l55Var != null) {
+            l55Var.a(gyb.v0(null, gyb.X5, false));
         }
         wc1 wc1Var = this.s;
         if (wc1Var != null) {
@@ -242,23 +242,23 @@ public final class wt4 extends FrameLayout implements qb4, xxb {
         }
         invalidate();
         int M = bm.M(18.0f);
-        int u05 = eyb.u0(eyb.c6, aybVar);
+        int u05 = gyb.u0(gyb.c6, cybVar);
         if (z) {
             if (u05 != this.F) {
                 this.F = u05;
-                eyb.F1(this.w, u05, true);
+                gyb.F1(this.w, u05, true);
                 return;
             }
             return;
         }
         this.F = u05;
         int M2 = bm.M(6.0f);
-        xv9 T = eyb.T(M, u05, M2, M2, M2, M2);
+        zv9 T = gyb.T(M, u05, M2, M2, M2, M2);
         this.w = T;
         setBackground(T);
     }
 
-    @Override // xxb
+    @Override // zxb
     public final void addColorKeys(HashSet hashSet) {
     }
 
@@ -266,7 +266,7 @@ public final class wt4 extends FrameLayout implements qb4, xxb {
     public final void E(float f, int i) {
     }
 
-    public wt4(Context context, ayb aybVar) {
-        this(aybVar, context, false);
+    public wt4(Context context, cyb cybVar) {
+        this(cybVar, context, false);
     }
 }

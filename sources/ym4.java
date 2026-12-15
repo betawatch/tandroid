@@ -4,7 +4,7 @@ import android.content.Context;
 import android.text.TextUtils;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class ym4 {
     public final String a;
@@ -17,8 +17,8 @@ public final class ym4 {
     public final String h;
 
     public ym4(String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8) {
-        int i = hnb.a;
-        l7f.j("ApplicationId must be set.", !(str == null || str.trim().isEmpty()));
+        int i = jnb.a;
+        n7f.j("ApplicationId must be set.", !(str == null || str.trim().isEmpty()));
         this.b = str;
         this.a = str2;
         this.c = str3;
@@ -30,12 +30,12 @@ public final class ym4 {
     }
 
     public static ym4 a(Context context) {
-        fza fzaVar = new fza(context);
-        String e = fzaVar.e("google_app_id");
+        hza hzaVar = new hza(context);
+        String e = hzaVar.e("google_app_id");
         if (TextUtils.isEmpty(e)) {
             return null;
         }
-        return new ym4(e, fzaVar.e("google_api_key"), fzaVar.e("firebase_database_url"), fzaVar.e("ga_trackingId"), fzaVar.e("gcm_defaultSenderId"), fzaVar.e("google_storage_bucket"), fzaVar.e("recaptcha_site_key"), fzaVar.e("project_id"));
+        return new ym4(e, hzaVar.e("google_api_key"), hzaVar.e("firebase_database_url"), hzaVar.e("ga_trackingId"), hzaVar.e("gcm_defaultSenderId"), hzaVar.e("google_storage_bucket"), hzaVar.e("recaptcha_site_key"), hzaVar.e("project_id"));
     }
 
     public final boolean equals(Object obj) {

@@ -8,7 +8,7 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class gm0 {
     public ur3 a;
@@ -31,19 +31,19 @@ public final class gm0 {
     public boolean t;
     public float u;
     public final Paint x;
-    public final ayb y;
+    public final cyb y;
     public boolean l = true;
     public boolean p = true;
     public fm0 v = new fm0(this);
     public final Paint w = new Paint(2);
 
-    public gm0(View view, n91 n91Var, ayb aybVar) {
+    public gm0(View view, n91 n91Var, cyb cybVar) {
         Paint paint = new Paint();
         this.x = paint;
         this.b = true;
         this.c = view;
         this.d = n91Var;
-        this.y = aybVar;
+        this.y = cybVar;
         paint.setColor(-16777216);
     }
 
@@ -79,9 +79,9 @@ public final class gm0 {
                 int i2 = (int) (measuredWidth / 15.0f);
                 Bitmap.Config config = Bitmap.Config.ARGB_8888;
                 bitmapArr2[i] = Bitmap.createBitmap(i2, (int) (M / 15.0f), config);
-                ayb aybVar = this.y;
+                cyb cybVar = this.y;
                 if (i == 1) {
-                    this.e[i].eraseColor(eyb.u0(eyb.X5, aybVar));
+                    this.e[i].eraseColor(gyb.u0(gyb.X5, cybVar));
                 }
                 this.j[i] = new Canvas(this.e[i]);
                 if (i == 0) {
@@ -95,7 +95,7 @@ public final class gm0 {
                 View view = this.c;
                 Drawable background = view.getBackground();
                 if (background == null) {
-                    background = aybVar instanceof ew1 ? ((ew1) aybVar).m() : eyb.q0();
+                    background = cybVar instanceof ew1 ? ((ew1) cybVar).m() : gyb.q0();
                 }
                 view.setTag(67108867, Integer.valueOf(i));
                 if (i == 0) {
@@ -113,9 +113,9 @@ public final class gm0 {
                 this.j[i].restore();
                 Utilities.stackBlurBitmap(this.e[i], 15);
                 Paint paint = this.w;
-                paint.setAlpha(sv7.d4);
+                paint.setAlpha(uv7.d4);
                 if (i == 1) {
-                    this.g[i].eraseColor(eyb.u0(eyb.X5, aybVar));
+                    this.g[i].eraseColor(gyb.u0(gyb.X5, cybVar));
                 }
                 this.h[i].drawBitmap(this.e[i], 0.0f, 0.0f, paint);
             }

@@ -1,13 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class p8f {
-    public static sx5 a(int i, int i2) {
-        if (i2 > Integer.MIN_VALUE) {
-            return new sx5(i, i2 - 1, 1);
+public final class p8f implements y9f {
+    public y9f[] a;
+
+    @Override // y9f
+    public final boolean zza(Class cls) {
+        for (y9f y9fVar : this.a) {
+            if (y9fVar.zza(cls)) {
+                return true;
+            }
         }
-        sx5 sx5Var = sx5.d;
-        return sx5.d;
+        return false;
+    }
+
+    @Override // y9f
+    public final mcf zzb(Class cls) {
+        for (y9f y9fVar : this.a) {
+            if (y9fVar.zza(cls)) {
+                return y9fVar.zzb(cls);
+            }
+        }
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

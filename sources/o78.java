@@ -2,9 +2,9 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes2.dex */
 public final class o78 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -17,28 +17,30 @@ public final class o78 extends AnimatorListenerAdapter {
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
+        EditTextBoldCursor editTextBoldCursor;
         byte b = this.a;
         p78 p78Var = this.b;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = (AnimatorSet) p78Var.e;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    p78Var.e = null;
-                    break;
-                }
-                break;
-            case 1:
-                AnimatorSet animatorSet2 = (AnimatorSet) p78Var.e;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    p78Var.e = null;
+                w78 w78Var = p78Var.d;
+                if (!w78Var.Q) {
+                    w78Var.b0 = 1.0f;
+                    w78Var.h(1.0f);
                     break;
                 }
                 break;
             default:
-                AnimatorSet animatorSet3 = (AnimatorSet) p78Var.e;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    p78Var.e = null;
-                    break;
+                w78 w78Var2 = p78Var.d;
+                if (!w78Var2.Q) {
+                    uj5 uj5Var = p78Var.c;
+                    if (uj5Var != null) {
+                        uj5Var.run();
+                    }
+                    if (joa.q == 1 && w78Var2.y.getVisibility() != 0 && (editTextBoldCursor = w78Var2.r) != null) {
+                        editTextBoldCursor.requestFocus();
+                        bm.H3(w78Var2.r);
+                        break;
+                    }
                 }
                 break;
         }

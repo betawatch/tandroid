@@ -6,7 +6,7 @@ import j$.util.Objects;
 import java.util.Arrays;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
 public final class gu3 implements Parcelable {
     public static final Parcelable.Creator<gu3> CREATOR = new p41((byte) 16);
@@ -20,7 +20,7 @@ public final class gu3 implements Parcelable {
         this.b = new UUID(parcel.readLong(), parcel.readLong());
         this.c = parcel.readString();
         String readString = parcel.readString();
-        String str = pmc.a;
+        String str = smc.a;
         this.d = readString;
         this.e = parcel.createByteArray();
     }
@@ -74,7 +74,7 @@ public final class gu3 implements Parcelable {
         this.b = uuid;
         this.c = str;
         str2.getClass();
-        this.d = um7.n(str2);
+        this.d = wm7.n(str2);
         this.e = bArr;
     }
 }
